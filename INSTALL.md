@@ -350,8 +350,11 @@ air-temperature wires:
 - **Find the two wires with a meter first.** Install guides disagree on which pins of the 1994–97 meter plug carry the
   sensor, and on one reading one of them is the meter's 5 V supply. With the ECU unplugged, ring each wire out to the
   ECU cavities in the table above. The sensor has no polarity. 1990–93: MSPNP and Speeduino use plug pins 1 and 6.
-- **Join it:** crimp two male terminals that fit the meter's plug onto the GM sensor's lead (an adapter pigtail), or
-  cut the two wires behind the plug and join them with sealed butt splices.
+- **Join it:** plug an adapter lead into the meter's plug, or cut the two wires behind the plug and join them with
+  sealed butt splices. The mating connectors for the adapter (the meter's own half, not a repair pigtail, which is the
+  harness's half) are listed in [research/iat_adapter_connectors.md](research/iat_adapter_connectors.md): 1990–93
+  Hummelink AFMNA6M (7-way), 1994–97 Ballenger CONN-100984 or its ready pigtail CONN-86059 (Yazaki 090II 5-way).
+  **Not test-fitted on this project yet.**
 - **Mount it** in the intake tube after the air filter, in a 3/8 NPT bung or grommet. With a turbo or supercharger,
   after the intercooler and close to the throttle body.
 - **Enter its curve** in TunerStudio's air-temperature sensor settings: −20 °C 28146 Ω, 40 °C 1443 Ω, 100 °C 175.3 Ω
@@ -368,6 +371,12 @@ air-temperature wires:
     method). Then JP6 stays on AFM and the Fuel pump pin stays on the FP output.
   - Bridging F/P to GND in the diagnosis box also runs the pump, but then it runs whenever the key is on, even with
     the engine stopped. Use it for testing only.
+
+### Moving the sensor on 1999–2005 (optional)
+
+If the stock air filter box comes off, its sensor goes with it. Ballenger's CONN-85972 lead plugs into the sensor's
+harness plug and takes a GM sensor; then enter the GM curve above. Details and the parts to build your own lead are in
+[research/iat_adapter_connectors.md](research/iat_adapter_connectors.md). **Not test-fitted on this project yet.**
 
 ## 8. First start
 
