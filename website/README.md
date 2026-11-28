@@ -13,15 +13,15 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 
 ## The website
 [singularityboards.com](https://singularityboards.com) is this theme rendered without a store (`render.js` with
-`SITE=1`) plus the 3D viewer at `/viewer/`, served by GitHub Pages. `.github/workflows/pages.yaml` rebuilds and
-publishes it on every push to `main` that touches `website/` or `viewer/`. Until the store opens it sells nothing:
-every product shows *Coming soon*, there's no cart, and the email sign-ups and the store's Contact / Shipping / Returns /
-Privacy links point at this repository instead (the texts are in `SITE_TEXT` in `render.js`). To build it locally:
-`NODE_PATH=…/node_modules bash site/build.sh <out dir>`.
+`SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. Until the store
+opens it sells nothing: every product shows *Coming soon*, there's no cart, and the email sign-ups and the store's
+Contact / Shipping / Returns / Privacy links point at this repository instead (the texts are in `SITE_TEXT` in
+`render.js`).
 
-DNS (at the registrar): `A` records for `singularityboards.com` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and
-185.199.111.153, and `www` a `CNAME` to `v3ai.github.io`. The domain is set in the repository's Pages settings and in
-the `CNAME` file `build.sh` writes.
+To update it: `.github/workflows/pages.yaml` builds the site on every push to `main` that touches `website/` or
+`viewer/` and keeps it as the run's `website` artifact; or build it locally with
+`NODE_PATH=…/node_modules bash site/build.sh <out dir>`. Then copy the folder's contents to the server's web root for
+the site. Nothing pulls from GitHub automatically.
 
 ## Setting up the store
 1. **Theme:** Online Store → Themes → Add theme → Upload zip file → `mono-theme.zip`. Customise, then Publish.

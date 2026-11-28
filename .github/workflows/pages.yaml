@@ -1,5 +1,6 @@
 # The website, singularityboards.com: built from website/ (the Mono theme rendered without a store) and viewer/ by
-# website/site/build.sh, and published with GitHub Pages on every push to main that touches them.
+# website/site/build.sh on every push to main that touches them. The site is hosted on our own server, not GitHub
+# Pages: download the "website" artifact from the run (or run build.sh locally) and copy it to the server.
 name: Website
 
 on:
@@ -10,12 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -29,16 +24,8 @@ jobs:
         run: |
           npm i --prefix "$RUNNER_TEMP/liq" --no-audit --no-fund liquidjs@10.30.0
           NODE_PATH="$RUNNER_TEMP/liq/node_modules" bash website/site/build.sh _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: website
           path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          retention-days: 30
