@@ -993,6 +993,24 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
 
+### Motherboards rev 0.20 / 0.16: the bottom edge (2026-11-29)
+
+- **What moved:** the bottom edge carries, left to right, J2 (wideband), U2 (MAP sensor, barb to the edge), J4
+  (USB-C) and J5, now a right-angle 2x10 box header (KiCad's `IDC-Header_2x10_P2.54mm_Horizontal`, On Shore 302-R201
+  type) with its shroud face on the edge; F1, C1-C3, R35 / R36 and J2's legend moved to make room
+  (`scripts/mb_rev20.py`). Same circuit: the sheets regenerate with no netlist change.
+- **Copper:** everything below the daughterboard (y > 169 mm) was cleared and routed afresh (`scripts/mb_rev20.sh`):
+  the supply feeds first at their widths, then the J5 VR pairs, the wideband signals, USB, the MAP sensor and the
+  rest, with rip-up and reroute, a re-routing pass that keeps a shorter route (`scripts/improve_route.py`), and the
+  ground stitching vias put back where they fit (`scripts/restitch.py`; 1989-95 / 1996-97 / 1999-2000 207 / 202 / 208
+  of 244 / 242 / 241; 2001-05 kept its own). Each board was routed both with the strip's stitching vias cleared and
+  kept; the clean one with less track and fewer vias was kept. Supply widths checked: VBAT_IN 1.2 mm, HTR_PWR and
+  LSU_HTR_N 1.0 mm, AUX_VBAT (F4, 1.1 A hold) and J5's outputs at least 0.5 mm.
+- **Checks:** KiCad DRC no errors other than starved thermals (4 / 6 / 5 / 6, was 1 / 2 / 1 / 2: ground pads in the
+  re-routed strip with one spoke, all joined), nothing unconnected; warnings as at rev 0.19 / 0.15 (library notes
+  only); `jlc_fab_check.py` OK, `jlc_spacing.py` 0 pairs; `silk_clean.py --check` 0 overlaps; `j5_clear.py --check`
+  no via under a name.
+
 ### What other Miata plug-in ECUs do (2026-11-15)
 [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md): the open designs read (rusEFI Hellen and
 uaEFI, Speeduino's NA6 board) and the makers that publish a figure (Link, ME) all use 85 °C-grade processors; all

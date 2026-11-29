@@ -85,7 +85,8 @@ def common_parts():
     # AUX: everything the stock harness has no pin for
     # Rev 0.10: 20 pins. 1-11 and 14-16 as before; 12/13 were a spare UART and are now the flex-fuel and nitrous
     # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (J5-5 on most years).
-    add('J5', 'AUX 2x10', 'Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical', '', AUX,
+    # Rev 0.20 / 0.16: right-angle header on the bottom edge (the ribbon plug goes in from the edge), same pads
+    add('J5', 'AUX 2x10', 'Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal', '', AUX,
         'Add-on I/O: COP 3/4, boost, alternator, main relay, knock, VR crank/cam, external AFR, flex-fuel sensor, nitrous '
         'arming switch, CAN for gauges, 5 V, +12 V (fused, F4)')
     # The AUX +12 V pin leaves the board, so it has its own resettable fuse. Rev 0.10: 1.1 A hold (0.5 A before): a

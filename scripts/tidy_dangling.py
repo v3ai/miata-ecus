@@ -5,10 +5,11 @@ A change order that cuts and rejoins copper (castellate_mb.sh) leaves stubs: a t
 join met it (finish_route.py joins onto the middle of a segment), a via left with one track. KiCad's own report says
 what dangles. A dangling segment is cut back to the farthest point where other copper of its net still meets it
 (another track's end, a via, a pad); with no such point beyond its connected end, or lying wholly inside other
-copper of its net, it goes. A via goes; tracks ending inside its ring off its centre are moved to the centre first
-(a via that joins tracks on one layer only).
-A batch that would leave a connection open is undone and split in two, down to single items, which are then left
-as they are. One batch per process (pcbnew's objects go bad after a Remove)."""
+copper of its net, it goes. A via goes; tracks ending inside its ring off its centre get a short link to the centre
+first (a via that joins tracks on one layer only): a link, not the end moved, which would tilt a long segment into
+its neighbours; the link lies inside the via's copper, so it is as clear as the via was.
+A batch that would leave a connection open, or add a clearance error, is undone and split in two, down to single
+items, which are then left as they are. One batch per process (pcbnew's objects go bad after a Remove)."""
 import gc
 import json
 import os
@@ -73,7 +74,7 @@ def one_round(path, ids):
                         geo.append(q if q.is_valid else q.buffer(0))
         return unary_union(geo) if geo else Polygon(), anchors
 
-    drop, trim = [], []                        # decide everything first: pcbnew's objects go bad after a Remove
+    drop, trim, links = [], [], []                      # decide everything first: pcbnew's objects go bad after a Remove
     for t in list(b.GetTracks()):
         uid = t.m_Uuid.AsString()
         if uid not in ids:
@@ -85,10 +86,10 @@ def one_round(path, ids):
             for u in b.GetTracks():
                 if u.Type() == pcbnew.PCB_VIA_T or u.GetNetname() != t.GetNetname():
                     continue
-                for get, put in ((u.GetStart, u.SetStart), (u.GetEnd, u.SetEnd)):
+                for get in (u.GetStart, u.GetEnd):
                     q = get()
                     if q != c and (q - c).EuclideanNorm() < r:
-                        trim.append((u, put, c))
+                        links.append((u, q, c))
             drop.append(t)
             continue
         s, e = t.GetStart(), t.GetEnd()
@@ -117,11 +118,24 @@ def one_round(path, ids):
         trim += [(t, t.SetStart, pcbnew.VECTOR2I(MM(a.x), MM(a.y))), (t, t.SetEnd, pcbnew.VECTOR2I(MM(c.x), MM(c.y)))]
     for _, put, q in trim:
         put(q)
+    for u, q, c in links:
+        k = pcbnew.PCB_TRACK(b)
+        k.SetStart(q)
+        k.SetEnd(c)
+        k.SetWidth(u.GetWidth())
+        k.SetLayer(u.GetLayer())
+        k.SetNet(u.GetNet())
+        b.Add(k)
     for t in drop:
         b.Remove(t)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(path, b)
     print('DONE', len(drop), len(trim))
+
+
+def clearance(d):
+    return sum(v['type'] in ('clearance', 'shorting_items', 'tracks_crossing', 'hole_clearance', 'copper_edge_clearance')
+               for v in d['violations'])
 
 
 def dangling(d):
@@ -147,7 +161,7 @@ def main(src, dst):
             shutil.move(keep, dst)
             sys.exit(f'round failed:\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
         dd = drc(dst)
-        if len(dd['unconnected_items']) > open0:
+        if len(dd['unconnected_items']) > open0 or clearance(dd) > clearance(d):
             shutil.move(keep, dst)
             return None
         os.remove(keep)

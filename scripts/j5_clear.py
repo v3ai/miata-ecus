@@ -26,7 +26,8 @@ def labels(b):
     """the texts j5_labels.py placed: J5's pin names and numbers, within a few mm of J5"""
     j5 = b.FindFootprintByReference('J5')
     cb = j5.GetBoundingBox(False)
-    x0, y0, x1, y1 = mm(cb.GetLeft()) - 6, mm(cb.GetTop()) - 8, mm(cb.GetRight()) + 6, mm(cb.GetBottom()) + 8
+    # 14 mm above: from rev 0.20 / 0.16 (right-angle header) both rows' names stand above it, in two bands
+    x0, y0, x1, y1 = mm(cb.GetLeft()) - 6, mm(cb.GetTop()) - 14, mm(cb.GetRight()) + 6, mm(cb.GetBottom()) + 8
     names = {n for n, _ in PINS.values()} | set(NUMBERS)
     out = []
     for d in b.GetDrawings():

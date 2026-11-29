@@ -22,6 +22,7 @@ env:   TW track width (0.2; a net with wider tracks is joined at its own width f
 Prints one line per connection; exits 1 if any is left open.
 """
 import collections
+import gc
 import heapq
 import math
 import os
@@ -32,6 +33,7 @@ from shapely.ops import unary_union
 from shapely import prepared
 from shapely.strtree import STRtree
 
+gc.disable()      # pcbnew's SWIG temporaries crash the cyclic collector under KiCad 9 (as the other scripts)
 mm, IU = pcbnew.ToMM, pcbnew.FromMM
 TW = float(os.environ.get('TW', '0.2'))
 TW_MIN = float(os.environ.get('TW_MIN', '0.15'))     # the narrowest track tried where TW does not fit
@@ -55,6 +57,20 @@ OUTER = {'OUT_INJ1', 'OUT_INJ2', 'OUT_INJ3', 'OUT_INJ4', 'OUT_IACV', 'OUT_VVT', 
          'BUCK_SW', 'USB_VBUS'}
 MARGINS = (3.0, 6.0, 10.0, 16.0)
 LIMIT = int(os.environ.get('LIMIT', 900000))         # search steps per window; raise it for a long join
+SLOW = os.environ.get('SLOW') == '1'               # the original pure-Python search (for comparison)
+VIA_COST = float(os.environ.get('VIA_COST', '1.5'))  # a layer change costs this many mm of track
+EDGE_CL = 0.4                                     # copper to board edge (the boards' rule)
+# rip-up and reroute (fast search only): a join that finds no free path may run through other nets' tracks at
+# RIP_COST extra per mm; the tracks it fouls are removed and their nets joined again (each net at most RIP_MAX times;
+# never the planes' or PROTECT's tracks, never through pads, vias or pours). A net's tracks cost RIP_COST x (1 + 2 x the
+# times it was ripped) to pass, so two nets do not take the same room from each other in turn (negotiated congestion,
+# as PathFinder). RIP=0 turns it off.
+RIP = os.environ.get('RIP', '1') == '1' and not SLOW
+RIP_COST = float(os.environ.get('RIP_COST', '4'))
+RIP_MAX = int(os.environ.get('RIP_MAX', '4'))
+PROTECT = set(filter(None, os.environ.get('PROTECT', '').split(',')))
+# MINW=net=mm;net=mm: a net is never joined narrower than this (a supply: its current), whatever TW_MIN allows
+MINW = {k: float(v) for k, v in (s.rsplit('=', 1) for s in os.environ.get('MINW', '').split(';') if '=' in s)}
 
 
 def sig_layers(b):
@@ -79,6 +95,15 @@ class Board:
         self.lid = {n: self.b.GetLayerID(n) for n in self.sig}
         bb = self.b.GetBoardEdgesBoundingBox()
         self.edge = box(mm(bb.GetLeft()) + 0.4, mm(bb.GetTop()) + 0.4, mm(bb.GetRight()) - 0.4, mm(bb.GetBottom()) - 0.4)
+        # the real outline (notches, rounded corners), for the fast search: copper keeps EDGE_CL from it
+        self.outline = None
+        try:
+            ps = pcbnew.SHAPE_POLY_SET()
+            if self.b.GetBoardPolygonOutlines(ps) and ps.OutlineCount():
+                o = ps.Outline(0)
+                self.outline = Polygon([(mm(o.CPoint(i).x), mm(o.CPoint(i).y)) for i in range(o.PointCount())])
+        except Exception:
+            self.outline = None
         self.load()
 
     def load(self):
@@ -97,7 +122,7 @@ class Board:
             elif t.GetLayerName() in self.lid:
                 s, e = t.GetStart(), t.GetEnd()
                 g = LineString([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))]).buffer(mm(t.GetWidth()) / 2, cap_style=1)
-                self.items[n].append(('t', t.GetLayerName(), g))
+                self.items[n].append(('t', t.GetLayerName(), g, t))
                 self.anchors[n].append([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))])
         for fp in b.GetFootprints():
             for pd in fp.Pads():
@@ -165,7 +190,7 @@ class Board:
             groups[find(i)].append(i)
         return list(groups.values())
 
-    def route(self, net, src_idx, dst_idx, plane=False, tw=TW):
+    def route(self, net, src_idx, dst_idx, plane=False, tw=TW, rip=False):
         """A* from the copper of items src_idx to the copper of items dst_idx (or, plane=True, to a via site)"""
         from shapely.ops import nearest_points
         it = self.items[net]
@@ -178,15 +203,17 @@ class Board:
             x0, y0, x1, y1 = min(pa.x, pb.x), min(pa.y, pb.y), max(pa.x, pb.x), max(pa.y, pb.y)
         if os.environ.get('WINDOW') and not plane:              # an explicit search area for a long join
             wx0, wy0, wx1, wy1 = map(float, os.environ['WINDOW'].split(','))
-            return self._search(net, src_idx, dst_idx, plane, tw, box(wx0, wy0, wx1, wy1).intersection(self.edge))
+            return self._search(net, src_idx, dst_idx, plane, tw, box(wx0, wy0, wx1, wy1).intersection(self.edge), rip)
         for margin in MARGINS:
             win = box(x0 - margin, y0 - margin, x1 + margin, y1 + margin).intersection(self.edge)
-            r = self._search(net, src_idx, dst_idx, plane, tw, win)
+            r = self._search(net, src_idx, dst_idx, plane, tw, win, rip)
             if r:
                 return r
         return None
 
-    def _search(self, net, src_idx, dst_idx, plane, tw, win):
+    def _search(self, net, src_idx, dst_idx, plane, tw, win, rip=False):
+        if not SLOW:
+            return self._search_fast(net, src_idx, dst_idx, plane, tw, win, rip)
         it = self.items[net]
         X0, Y0, X1, Y1 = win.bounds
         nx, ny = int((X1 - X0) / G) + 1, int((Y1 - Y0) / G) + 1
@@ -324,6 +351,184 @@ class Board:
         if via_at:
             vias.append(via_at)
         return [[(r[0][0], [xy(p[1], p[2]) for p in simplify(r)]) for r in segs if len(r) > 1], vias, cost[found], tw]
+
+    def _search_fast(self, net, src_idx, dst_idx, plane, tw, win, rip=False):
+        hist = getattr(self, 'ripped', {})
+        """the same search as _search on the same rules, with the rules rasterised onto the grid in one go (shapely's
+        vectorised contains_xy) and the A* in C (fastgrid.c), guided by the exact grid distance to the goal copper"""
+        import numpy as np
+        import shapely
+        import fastgrid
+        it = self.items[net]
+        X0, Y0, X1, Y1 = win.bounds
+        nx, ny = int((X1 - X0) / G) + 1, int((Y1 - Y0) / G) + 1
+        xs = X0 + np.arange(nx) * G
+        ys = Y0 + np.arange(ny) * G
+        GX, GY = np.meshgrid(xs, ys)
+        big = win.buffer(1.5)
+        obs = {l: [] for l in self.sig}
+        soft = {l: {} for l in self.sig}         # rip=True: other nets' tracks by their cost to pass, per layer
+        for n2, lst in self.items.items():
+            if n2 == net:
+                continue
+            ripable = rip and n2 not in PLANES and n2 not in PROTECT
+            for a in lst:
+                if not a[2].intersects(big):
+                    continue
+                if ripable and a[0] == 't':
+                    soft[a[1]].setdefault(RIP_COST * (1 + 2 * hist.get(n2, 0)), []).append(a[2])
+                    continue
+                for l in (self.sig if a[0] == 'v' else ([a[1]] if a[0] == 't' else a[1])):
+                    obs[l].append(a[2])
+        for n2, lst in self.zones.items():
+            if n2 != net:
+                for nm, poly in lst:
+                    if poly.intersects(big):
+                        obs[nm].append(poly)
+
+        def inside(geom):
+            if geom is None or geom.is_empty:
+                return np.zeros((ny, nx), dtype=bool)
+            shapely.prepare(geom)
+            return shapely.contains_xy(geom, GX, GY)
+        room = win if self.outline is None else win.intersection(self.outline.buffer(-(EDGE_CL + tw / 2 + 0.01)))
+        in_room = inside(room)
+        L = list(self.sig)
+        free = np.zeros((len(L), ny, nx), dtype=np.uint8)
+        for k, l in enumerate(L):
+            blocked = inside(unary_union(obs[l]).buffer(CL + tw / 2)) if obs[l] else np.zeros((ny, nx), dtype=bool)
+            free[k] = in_room & ~blocked
+        sm = None
+        if rip and any(soft.values()):
+            sm = np.zeros(free.shape, dtype=np.float32)
+            for k, l in enumerate(L):
+                if not soft[l]:
+                    continue
+                # a cell next to a pad, via or pour stays blocked: only the tracks' own clearance is soft
+                hard = inside(unary_union(obs[l]).buffer(CL + tw / 2)) if obs[l] else np.zeros((ny, nx), dtype=bool)
+                ok_ = in_room & ~free[k].astype(bool) & ~hard
+                for c_, gs in sorted(soft[l].items()):          # where tracks of several nets meet, the dearest counts
+                    sm[k][ok_ & inside(unary_union(gs).buffer(CL + tw / 2))] = c_
+        allg = [g for l in L for g in obs[l]] + [g for l in L for gs in soft[l].values() for g in gs]   # no via on a ripped track
+        vbad = inside(unary_union(allg).buffer(CL + VD / 2)) if allg else np.zeros((ny, nx), dtype=bool)
+        holes = [h for h in self.holes if h.intersects(big)]
+        if holes:
+            vbad |= inside(unary_union(holes).buffer(0.32 + VD / 2))
+        own_pads = [a[2] for a in it if a[0] == 'p']
+        if own_pads:
+            vbad |= inside(unary_union(own_pads).buffer(VD / 2 + 0.25))
+        if NOVIA is not None:
+            vbad |= inside(NOVIA.buffer(G))         # a cell on a rectangle's edge counts as under it
+        vroom = win if self.outline is None else win.intersection(self.outline.buffer(-(EDGE_CL + VD / 2 + 0.01)))
+        via = (inside(vroom) & ~vbad).astype(np.uint8)
+
+        def cells(idx, shrink=0.03):
+            m = np.zeros((len(L), ny, nx), dtype=np.uint8)
+            for k in idx:
+                a = it[k]
+                g = a[2].buffer(-shrink).intersection(win)
+                if g.is_empty:
+                    g = a[2].intersection(win)
+                    if g.is_empty:
+                        continue
+                g = g.buffer(1e-6)
+                bx0, by0, bx1, by1 = g.bounds
+                i0, i1 = max(0, int((bx0 - X0) / G)), min(nx, int((bx1 - X0) / G) + 2)
+                j0, j1 = max(0, int((by0 - Y0) / G)), min(ny, int((by1 - Y0) / G) + 2)
+                if i0 >= i1 or j0 >= j1:
+                    continue
+                shapely.prepare(g)
+                hit = shapely.contains_xy(g, GX[j0:j1, i0:i1], GY[j0:j1, i0:i1])
+                for l in (self.sig if a[0] == 'v' else ([a[1]] if a[0] == 't' else a[1])):
+                    m[L.index(l), j0:j1, i0:i1] |= hit
+            return m
+        own = cells(src_idx)
+        if not own.any():
+            return None
+        goal = np.zeros_like(own) if plane else cells(dst_idx)
+        if not plane and not goal.any():
+            return None
+        h = None if plane else fastgrid.dt_octile(goal.any(axis=0))
+        lcost = [1.0 if l in ('F.Cu', 'B.Cu') else 0.9 for l in L]
+        vl = [1 if (l in ('F.Cu', 'B.Cu') or net not in OUTER) else 0 for l in L]
+        path, cost = fastgrid.astar(free, via, own, goal, lcost, vl, h, G, VIA_COST, 0.02, plane, LIMIT, sm, 0.0)
+        if path is None:
+            return None
+
+        def xy(i, j):
+            return (X0 + i * G, Y0 + j * G)
+        path = [(L[int(l)], int(i), int(j)) for l, j, i in path]
+        ownset = lambda s: own[L.index(s[0]), s[2], s[1]]
+        k = 0
+        while k + 1 < len(path) and ownset(path[k + 1]) and path[k + 1][0] == path[k][0]:
+            k += 1
+        path = path[k:]
+        segs, vias, run = [], [], [path[0]]
+        for a, c2 in zip(path, path[1:]):
+            if a[0] != c2[0]:
+                segs.append(run); vias.append(xy(a[1], a[2])); run = [c2]
+            else:
+                run.append(c2)
+        segs.append(run)
+        if plane:
+            vias.append(xy(path[-1][1], path[-1][2]))
+        return [[(r[0][0], [xy(p[1], p[2]) for p in simplify(r)]) for r in segs if len(r) > 1], vias, cost, tw]
+
+    def fouled(self, net, res):
+        """the other nets' track items (net, index) that a path res would come within CL of: what a rip-up removes"""
+        segs, vias, _, tw = res
+        geo = {l: [] for l in self.sig}
+        for layer, pts in segs:
+            geo[layer].append(LineString(pts).buffer(tw / 2 + CL - 0.005, cap_style=1) if len(pts) > 1 else
+                              Point(pts[0]).buffer(tw / 2 + CL - 0.005))
+        for x, y in vias:
+            for l in self.sig:
+                geo[l].append(Point(x, y).buffer(VD / 2 + CL - 0.005))
+        geo = {l: unary_union(g) for l, g in geo.items() if g}
+        out = []
+        for n2, lst in self.items.items():
+            if n2 == net:
+                continue
+            for k, a in enumerate(lst):
+                if a[0] == 't' and a[1] in geo and a[2].intersects(geo[a[1]]):
+                    out.append((n2, k))
+        return out
+
+    def rip(self, items):
+        """remove the track items [(net, index)], then what of their nets' copper is left dangling from the cut: each
+        free end is trimmed back to a pad, a via or a junction, so the net is joined again from there and not from a
+        stub that ends in the same tight spot"""
+        self.dead = getattr(self, 'dead', [])
+        for n2, k in items:
+            t = self.items[n2][k][3]
+            self.b.Remove(t)
+            self.dead.append(t)          # a removed track's proxy must outlive the board's references to it
+        self.load()
+        trimmed = 0
+        for n2 in {n for n, _ in items}:
+            while True:
+                it, anc = self.items[n2], self.anchors[n2]
+                lay = [set(self.sig if a[0] == 'v' else ([a[1]] if a[0] == 't' else a[1])) for a in it]
+                loose = None
+                for i, a in enumerate(it):
+                    if a[0] != 't':
+                        continue
+                    for p in anc[i]:
+                        q = Point(p).buffer(1e-3)
+                        if not any(j != i and lay[i] & lay[j] and b_[2].intersects(q) for j, b_ in enumerate(it)):
+                            loose = i
+                            break
+                    if loose is not None:
+                        break
+                if loose is None:
+                    break
+                t = it[loose][3]
+                self.b.Remove(t)
+                self.dead.append(t)
+                trimmed += 1
+                self.load()
+        if trimmed:
+            print(f'  rip-up: {trimmed} dangling track segments trimmed back', flush=True)
 
     def commit(self, net, res):
         segs, vias, length, tw = res
@@ -477,7 +682,10 @@ def main(src, out, specs):
     first = os.environ.get('PLANE_FIRST')
     if first and not want:
         left += stitch_planes(B)
-    for net in nets:
+    queue, ripped = list(nets), collections.Counter()
+    B.ripped = ripped                                    # the search prices each net's tracks by it
+    while queue:
+        net = queue.pop(0)
         for _ in range(12):
             pcs = B.pieces(net)
             with_pads = [p for p in pcs if any(B.items[net][i][0] == 'p' for i in p)]
@@ -489,15 +697,36 @@ def main(src, out, specs):
             src_p = min(named or with_pads, key=len)
             dst = [i for p in pcs if p is not src_p for i in p]
             res = None
-            for tw in dict.fromkeys((max(TW, min(netw.get(net, 0.0), 1.0)), TW, TW_MIN)):
+            floor = MINW.get(net, 0.0)
+            for tw in dict.fromkeys(max(w, floor) for w in (max(TW, min(netw.get(net, 0.0), 1.0)), TW, TW_MIN)):
                 res = B.route(net, src_p, dst, tw=tw)
                 if res:
                     break
             pads = [f'{B.items[net][i][3]}.{B.items[net][i][4]}' for i in src_p if B.items[net][i][0] == 'p']
+            gone = []
+            if not res and RIP:
+                # rip-up: through other nets' tracks, at the narrowest width (the least to remove)
+                res = B.route(net, src_p, dst, tw=max(TW_MIN, floor), rip=True)
+                if res:
+                    gone = B.fouled(net, res)
+                    over = sorted({n2 for n2, _ in gone if ripped[n2] >= RIP_MAX})
+                    if over:
+                        print(f'{net}: a path would rip {", ".join(over)} again (ripped {RIP_MAX} times): left open',
+                              flush=True)
+                        res = None
             if not res:
                 print(f'{net}: NO PATH from the piece with {", ".join(pads[:4])}', flush=True)
                 left += 1
                 break
+            if gone:
+                nets_gone = sorted({n2 for n2, _ in gone})
+                print(f'{net}: rip-up: {len(gone)} track segments of {", ".join(nets_gone)} removed for it', flush=True)
+                # the path was found on the board as it is; ripping only removes copper, so it stays clear
+                B.rip(gone)
+                for n2 in nets_gone:
+                    ripped[n2] += 1
+                    if n2 not in queue and n2 != net:
+                        queue.append(n2)
             print(f'{net}: joined {", ".join(pads[:4])}: {sum(len(p) - 1 for _, p in res[0])} segments on '
                   f'{"/".join(dict.fromkeys(l for l, _ in res[0]))}, {len(res[1])} vias, {res[2]:.1f} mm, {res[3]} mm wide',
                   flush=True)

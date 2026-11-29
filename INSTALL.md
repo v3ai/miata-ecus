@@ -30,8 +30,9 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
   deburr the case, a multimeter and a timing light, and a laptop with TunerStudio and a USB-C cable. Parts: the
   wideband sensor and harness, vacuum hose and a tee ([What you need](#what-you-need)).
 - **Time:** about 5–9 hours for a first install, estimated; nobody has installed one yet.
-- **Three openings to cut in the stock case:** one for the wideband plug (J2), one for USB-C (J4) and one for the MAP
-  hose. If you use the add-on header J5, the ribbon cable needs a way out as well ([section 3](#3-fit-the-board-in-the-case)).
+- **Openings to cut in the stock case's bottom edge:** everything that needs one is on the board's bottom edge. Left
+  to right: the wideband plug (J2), the MAP hose, USB-C (J4) and, if you use it, the add-on header J5's ribbon plug
+  ([section 3](#3-fit-the-board-in-the-case)).
 - **The 1996–2005 case fit is unchecked:** those boards still have the 1990–95 outline and holes.
 
 ## What's what
@@ -59,8 +60,10 @@ Looking down on the board with the connector edge toward you. The same on all fo
 
 ![Pin maps of the add-on header J5 and the wideband connector J2](images/header_pinouts.png)
 
-**J5, add-on header** (2×10 box header, 2.54 mm; a 20-way ribbon cable plugs in). Pin 1 is at the right; odd pins are
-the row nearer the daughterboard.
+**J5, add-on header** (2×10 right-angle box header, 2.54 mm, on the bottom edge; a 20-way ribbon cable plugs in from
+the edge). Pin 1 is at the right; odd pins are the row nearer the daughterboard, which is the upper row when you look
+into the header from outside. The pin names are printed above the header: the band next to it names the even pins,
+the band above that the odd pins.
 
 | Pin | Signal | What it is |
 |---|---|---|
@@ -187,12 +190,12 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 2. The things on the board's bottom edge need openings in the case edge they face. Mark them from the board
    itself. Their centres, measured from the board's left edge (board width 154 mm):
 
-   | Opening | Centre from the left edge |
-   |---|---|
-   | Wideband plug (J2) | 24.5 mm |
-   | USB-C (J4) | 80 mm |
-   | Add-on ribbon cable, if used | anywhere it can leave flat: the header is 33 mm in from the bottom edge |
-   | MAP hose | wherever the hose leaves: the barb points sideways, toward the middle of the board |
+   | Opening | Centre from the left edge | Notes |
+   |---|---|---|
+   | Wideband plug (J2) | 24.5 mm | |
+   | MAP hose | 47.4 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
+   | USB-C (J4) | 80 mm | |
+   | Add-on header J5, if used | 112.6 mm | Right-angle header: its shroud's face is on the board edge and the ribbon plug goes in from outside. The plug needs about 35 × 10 mm, from the board's top face up |
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.
 4. Screw the board down through its M4 holes with the stock screws: six on 1989-95 and 2001-05, four on 1996-97 and

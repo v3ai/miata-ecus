@@ -398,8 +398,8 @@ svg text{{font-family:Inter,"DejaVu Sans",Arial,sans-serif}}
 </style><div id="wrap"><h1>Miata ECU: header pin maps</h1>
 <p class="sub">Looking down on the motherboard, the way the labelled pictures show it, with the connector edge toward you. Pin 1 is the red square. The same on all four motherboards.</p>
 <div class="grid">
-<div class="card"><h2>J5 · Add-on header (2×10 box header, 2.54 mm)</h2><p class="what">Everything the stock harness has no wire for. A 20-way ribbon cable plugs in.</p>
-<div class="row">{diagram('J5', AUX_NAMES, 17, 15, 'Odd pins are the row nearer the daughterboard, even pins the row nearer the board edge. Pin 1 is on the right. Pins 12 and 13 need a rev 0.10 or later daughterboard.')}</div></div>
+<div class="card"><h2>J5 · Add-on header (2×10 right-angle box header, 2.54 mm)</h2><p class="what">Everything the stock harness has no wire for. A 20-way ribbon cable plugs in from the board’s bottom edge.</p>
+<div class="row">{diagram('J5', AUX_NAMES, 17, 15, 'The pads as soldered: odd pins are the row nearer the daughterboard, even pins the row nearer the board edge. Pin 1 is on the right. Looking into the header from outside the edge, pin 1 is still on the right and the odd pins are the upper row. Pins 12 and 13 need a rev 0.10 or later daughterboard.')}</div></div>
 <div class="card"><h2>J2 · Wideband sensor (JST PUD, 2×4, 2 mm)</h2><p class="what">Takes AEM’s X-Series sensor harness 30-3427, which has the Bosch LSU 4.9 plug on its other end. The ring round each pad is the harness wire’s colour.</p>
 <div class="row">{diagram('J2', LSU_NAMES, 44, 15, 'The pads as soldered, pin 1 on the left. Odd pins are the row away from the board edge. The same colours are printed on the board beside the connector: compare them with the harness before the first use.', WIRE)}</div></div>
 </div>

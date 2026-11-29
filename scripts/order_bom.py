@@ -21,10 +21,12 @@ HAND = {
 NAMED = {
     'AEM 30-3427': ('Wideband sensor header, JST PUD, 2x4, 2.0 mm, side entry (takes AEM harness 30-3427)',
                     'JST', 'S08B-PUDSS-1', 'Yes', 'C412098', ''),
-    'AUX 2x10': ('Box header, 2x10, 2.54 mm, vertical (add-on header; takes a 20-way ribbon cable plug)',
-                 'On Shore Technology', '302-S201', 'Optional', '',
-                 'LCSC has had no stock of the On Shore part; LCSC C3405 (BOOMELE 2.54-2*10P) is a 2x10 2.54 mm header: '
-                 'check its listing shows the shrouded (box) vertical type before ordering it'),
+    'AUX 2x10': ('Box header, 2x10, 2.54 mm, right angle (add-on header on the bottom edge; takes a 20-way ribbon '
+                 'cable plug)',
+                 'On Shore Technology', '302-R201', 'Optional', '',
+                 'Any shrouded right-angle 2x10 2.54 mm box header with the same pin layout fits (rows 2.54 mm apart, '
+                 'the nearer row 1.84 mm from the shroud\'s back); LCSC had no right-angle one we could check against a '
+                 'drawing (2026-11-29)'),
     'PinHeader_1x02': ('Pin header, male, 1x2, 2.54mm, through-hole, vertical', 'Sullins', 'PRPC002SAAN-RC', 'Optional', '', ''),
     'R_2512': ('Resistor 1k, 2512, 1 W', 'Yageo', 'RC2512JK-071KL', 'Optional', '', ''),
     '2.2k': ('Resistor 2.2k, 1206, 1/4 W', 'Yageo', 'RC1206FR-072K2L', 'Optional', '', ''),
