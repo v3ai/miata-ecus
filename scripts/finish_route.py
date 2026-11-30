@@ -358,6 +358,7 @@ class Board:
         vectorised contains_xy) and the A* in C (fastgrid.c), guided by the exact grid distance to the goal copper"""
         import numpy as np
         import shapely
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import fastgrid
         it = self.items[net]
         X0, Y0, X1, Y1 = win.bounds
