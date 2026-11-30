@@ -14,7 +14,10 @@ MAP sensor, USB-C and the add-on header J5, so each needs only an opening in the
 straight at the edge, its tip at the board edge. J5 is a right-angle box header (On Shore 302-R201 type) with its
 shroud face on the board edge, so the ribbon plug goes in from outside the case; same pads, pin order and pin map, and
 its pin names are printed above it. The heater fuse F1, J2's wire-colour legend and R35 / R36 moved to make room.
-Same daughterboard (rev 0.14), same circuit; only the parts named here moved. The copper below the daughterboard was routed afresh with a faster finishing router (scripts/finish_route.py now searches in C, scripts/fastgrid.c, with rip-up and reroute and a re-routing pass that keeps the shorter route, scripts/improve_route.py).
+Same daughterboard (rev 0.14), same circuit; only the parts named here moved. The copper below the daughterboard was routed afresh with a faster finishing router (scripts/finish_route.py now searches in C, scripts/fastgrid.c, with rip-up and reroute and a re-routing pass that keeps the shorter route, scripts/improve_route.py). Amended 2026-11-30, same revision: the ground pads whose
+thermal spokes the new tracks cut (KiCad's starved thermals, 4–6 a board) each got a short ground track into the
+pour (scripts/thermal_spokes.py), and on 1989-95 and 1999-2000 the track hugging J5's lower row was moved off pin 16
+(scripts/pad_room.py); one is left, J5 pin 16's bottom side on 2001-05 (VERIFICATION.md).
 
 **Rev 0.14 (2026-11-23; motherboards rev 0.19 / 0.15):** the ECU reads the car's own
 air-temperature sensor by default (the firmware's curve is Mazda's), so no GM sensor is needed; on 1989–93 the airflow

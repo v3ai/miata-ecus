@@ -18,7 +18,11 @@
 #                         still open with a far larger search budget
 #   5. improve_route.py (each strip net re-routed with the rest in place, kept where better), finish_route.py again
 #      for anything open; via_out_of_pad.py, restitch.py (the stitching vias step 3 took, where they fit), stitch_islands.py (NOVIA),
-#      tidy_dangling.py; j5_clear.py --check
+#      tidy_dangling.py; with PAD_ROOM="REF.PAD:LAYER ..." pad_room.py takes the other nets' tracks out of a square
+#      round each such pad and finish_route.py joins them again round it (NOTRACK; then --trim takes off the old
+#      way's stubs the new join leaves dangling), for a pad no short ground track
+#      can reach the pour from (rev 0.20 / 0.16: PAD_ROOM=J5.16:B.Cu on 8995 and 9900); thermal_spokes.py (a ground pad whose thermal spokes the new tracks cut gets a short
+#      track into the pour or to a ground neighbour: KiCad's starved thermals); j5_clear.py --check
 #   6. backport_copper.py carries the copper into the KiCad 7 file from step 1
 #   7. silk_clean.py      the silkscreen rule (the daughterboard's outline counts as a part), then --check
 # Steps 2-7 need pcbnew 9 ($K9). Afterwards: KiCad DRC, jlc_fab_check.py, then reexport.sh.
@@ -38,7 +42,7 @@ MINW="VBAT_IN=1.0;$G/HTR_PWR=0.8;LSU_HTR_N=0.8;$G/AUX_VBAT=0.5;OUT_BOOST=0.5;OUT
 # RESUME=d2 reuses the work dir up to the improved board (d2) and runs only the last join and the tail
 if [ "$RESUME" != d2 ]; then
 python3 $S/mb_rev20.py "$SRC" $T/a.kicad_pcb $Y
-for f in a s1 r s c c1 p1 p2 p2f p3 p4 p5 p6 p7 p8 d d1 d2 d3 o o2 g t b; do cp "$PRO" $T/$f.kicad_pro; done
+for f in a s1 r s c c1 p1 p2 p2f p3 p4 p5 p6 p7 p8 d d1 d2 d3 o o2 g t tr t2 ts b; do cp "$PRO" $T/$f.kicad_pro; done
 q $K9 $S/j5_clear.py $T/a.kicad_pcb $T/s1.kicad_pcb $T/novia.txt
 # STITCH=clear (default) also takes the strip's ground stitching vias out while it is routed and puts them back after
 # (restitch.py); STITCH=keep leaves them. Which routes better depends on the board: run both, keep the better.
@@ -73,8 +77,16 @@ if [ -s $T/stitch.txt ]; then NOVIA=$T/novia.txt q $K9 $S/restitch.py $T/o.kicad
 else cp $T/o.kicad_pcb $T/o2.kicad_pcb; fi
 NOVIA=$T/novia.txt q $K9 $S/stitch_islands.py $T/o2.kicad_pcb $T/g.kicad_pcb | tail -3
 q $K9 $S/tidy_dangling.py $T/g.kicad_pcb $T/t.kicad_pcb | tail -1
-$K9 $S/j5_clear.py $T/t.kicad_pcb /dev/null $T/novia.txt --check 2>&1 | grep -v "Debug\|swig\|leak"; [ "${PIPESTATUS[0]}" = 0 ]
-python3 $S/backport_copper.py $T/a.kicad_pcb $T/t.kicad_pcb $T/b.kicad_pcb
+if [ -n "$PAD_ROOM" ]; then
+  : > $T/notrack.txt; : > $T/notrack.txt.nets
+  q $K9 $S/pad_room.py $T/t.kicad_pcb $T/tr.kicad_pcb $T/notrack.txt $PAD_ROOM
+  NOTRACK=$T/notrack.txt fin $T/tr.kicad_pcb $T/t2.kicad_pcb >> $T/finish.log
+  mapfile -t CUT < $T/notrack.txt.nets
+  q $K9 $S/finish_route.py --trim $T/t2.kicad_pcb $T/t2.kicad_pcb "${CUT[@]}"
+else cp $T/t.kicad_pcb $T/t2.kicad_pcb; fi
+q $K9 $S/thermal_spokes.py $T/t2.kicad_pcb $T/ts.kicad_pcb | tail -1
+$K9 $S/j5_clear.py $T/ts.kicad_pcb /dev/null $T/novia.txt --check 2>&1 | grep -v "Debug\|swig\|leak"; [ "${PIPESTATUS[0]}" = 0 ]
+python3 $S/backport_copper.py $T/a.kicad_pcb $T/ts.kicad_pcb $T/b.kicad_pcb
 q $K9 $S/silk_clean.py $T/b.kicad_pcb "$OUT" --keepout $MODULE
 cp "$PRO" "${OUT%.kicad_pcb}.kicad_pro" 2>/dev/null || true
 $K9 $S/silk_clean.py "$OUT" --check --keepout $MODULE 2>&1 | grep -v "Debug\|swig\|leak"; [ "${PIPESTATUS[0]}" = 0 ]

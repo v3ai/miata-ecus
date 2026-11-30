@@ -1006,8 +1006,17 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
   of 244 / 242 / 241; 2001-05 kept its own). Each board was routed both with the strip's stitching vias cleared and
   kept; the clean one with less track and fewer vias was kept. Supply widths checked: VBAT_IN 1.2 mm, HTR_PWR and
   LSU_HTR_N 1.0 mm, AUX_VBAT (F4, 1.1 A hold) and J5's outputs at least 0.5 mm.
-- **Checks:** KiCad DRC no errors other than starved thermals (4 / 6 / 5 / 6, was 1 / 2 / 1 / 2: ground pads in the
-  re-routed strip with one spoke, all joined), nothing unconnected; warnings as at rev 0.19 / 0.15 (library notes
+- **Ground pads' spokes (2026-11-30):** the re-routed strip first left 4 / 6 / 5 / 6 starved thermals (ground pads
+  whose thermal spokes the new tracks cut, joined by one). `scripts/thermal_spokes.py`, now a step of
+  `scripts/mb_rev20.sh` after `tidy_dangling.py`, gives each a short 0.3 mm ground track into the pour or to a ground
+  pad or via nearby, the one KiCad's DRC then passes (C1 / C3, U4 pin 2, J4's ground pins and shield, J5 pin 18 on
+  1996-97). J5 pin 16's bottom side was boxed in by the track under the header's lower row, which no short track
+  crosses: on 1989-95 and 1999-2000 `scripts/pad_room.py` (`PAD_ROOM=J5.16:B.Cu`) took that track out of a 3.2 mm
+  square round the pin and `finish_route.py` joined it again round the square (V5_EXT +0.9 mm, same vias; VR2_N
+  +3.4 mm, 3 more vias). On 2001-05 the same took VR1_N (the crank sensor) 28 mm and 5 vias round, so its J5 pin 16
+  keeps one spoke on the bottom: its top side keeps every spoke and the plated hole joins the two.
+- **Checks:** KiCad DRC no errors other than starved thermals (0 / 0 / 0 / 1, rev 0.19 / 0.15 had 1 / 2 / 1 / 2),
+  nothing unconnected; warnings as at rev 0.19 / 0.15 (library notes
   only); `jlc_fab_check.py` OK, `jlc_spacing.py` 0 pairs; `silk_clean.py --check` 0 overlaps; `j5_clear.py --check`
   no via under a name.
 

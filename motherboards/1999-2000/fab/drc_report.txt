@@ -1,27 +1,7 @@
 ** Drc report for miata_mb_9900.kicad_pcb **
-** Created on 2026-11-29 22:46:54 **
+** Created on 2026-11-30 05:44:47 **
 
-** Found 35 DRC violations **
-[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on F.Cu, priority 0
-    @(178.8625 mm, 199.0000 mm): Pad 2 [GND] of U4 on F.Cu
-[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on F.Cu, priority 0
-    @(161.7750 mm, 180.0000 mm): Pad 2 [GND] of C1 on F.Cu
-[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on F.Cu, priority 0
-    @(183.2000 mm, 203.9200 mm): Pad A12 [GND] of J4 on F.Cu
-[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on F.Cu, priority 0
-    @(183.2000 mm, 203.9200 mm): Pad B1 [GND] of J4 on F.Cu
-[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on B.Cu, priority 0
-    @(206.2200 mm, 200.6400 mm): PTH pad 16 [GND] of J5
+** Found 30 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'.
     Local override; warning
     @(180.0000 mm, 199.0000 mm): Footprint U4

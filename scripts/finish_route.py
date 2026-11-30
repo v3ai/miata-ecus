@@ -14,11 +14,15 @@ first and joined again.
 
 usage: finish_route.py --unclose in.kicad_pcb out.kicad_pcb                (first: remove the too-close tracks)
        finish_route.py --free in.kicad_pcb out.kicad_pcb REF.PAD ...       (make room for a via in a boxed-in pad)
+       finish_route.py --trim in.kicad_pcb out.kicad_pcb [NET ...]         (take off dangling stubs; no nets: all
+                                                                            but the planes)
        finish_route.py in.kicad_pcb out.kicad_pcb [NET[:REF:PAD] ...]      (no nets given: every net in pieces)
 env:   TW track width (0.2; a net with wider tracks is joined at its own width first), TW_MIN the narrowest tried
        (0.15), CL clearance with margin (0.17); PLANE_FIRST=1 places the plane vias before the signals;
        LIMIT search steps per window (900000); WINDOW=x0,y0,x1,y1 (mm) searches that area instead, for a long join;
-       NOVIA=file of rectangles "x0 y0 x1 y1" (mm, one per line) where no via may be placed (silkscreen text)
+       NOVIA=file of rectangles "x0 y0 x1 y1" (mm, one per line) where no via may be placed (silkscreen text);
+       NOTRACK=file of "LAYER x0 y0 x1 y1" lines (mm) where no track's copper may run on that layer (the fast
+       search only: room kept round a pad for its thermal spokes)
 Prints one line per connection; exits 1 if any is left open.
 """
 import collections
@@ -50,6 +54,20 @@ def novia():
 
 
 NOVIA = novia()
+
+
+def notrack():
+    """the NOTRACK rectangles per layer name: where no track's copper may run"""
+    f = os.environ.get('NOTRACK')
+    out = collections.defaultdict(list)
+    for ln in (open(f) if f else []):
+        if ln.strip():
+            w = ln.split()
+            out[w[0]].append(box(*map(float, w[1:5])))
+    return {k: unary_union(v) for k, v in out.items()}
+
+
+NOTRACK = notrack()
 NOVIA_P = prepared.prep(NOVIA) if NOVIA is not None else None
 PLANES = ('GND', '+3V3')
 # nets whose current needs the thicker outer copper on a six-layer board (as route.py's OUTER_ONLY)
@@ -398,6 +416,8 @@ class Board:
         free = np.zeros((len(L), ny, nx), dtype=np.uint8)
         for k, l in enumerate(L):
             blocked = inside(unary_union(obs[l]).buffer(CL + tw / 2)) if obs[l] else np.zeros((ny, nx), dtype=bool)
+            if l in NOTRACK:
+                blocked |= inside(NOTRACK[l].buffer(tw / 2))
             free[k] = in_room & ~blocked
         sm = None
         if rip and any(soft.values()):
@@ -408,6 +428,8 @@ class Board:
                 # a cell next to a pad, via or pour stays blocked: only the tracks' own clearance is soft
                 hard = inside(unary_union(obs[l]).buffer(CL + tw / 2)) if obs[l] else np.zeros((ny, nx), dtype=bool)
                 ok_ = in_room & ~free[k].astype(bool) & ~hard
+                if l in NOTRACK:
+                    ok_ &= ~inside(NOTRACK[l].buffer(tw / 2))
                 for c_, gs in sorted(soft[l].items()):          # where tracks of several nets meet, the dearest counts
                     sm[k][ok_ & inside(unary_union(gs).buffer(CL + tw / 2))] = c_
         allg = [g for l in L for g in obs[l]] + [g for l in L for gs in soft[l].values() for g in gs]   # no via on a ripped track
@@ -505,8 +527,18 @@ class Board:
             self.b.Remove(t)
             self.dead.append(t)          # a removed track's proxy must outlive the board's references to it
         self.load()
+        trimmed = self.trim({n for n, _ in items})
+        if trimmed:
+            print(f'  rip-up: {trimmed} dangling track segments trimmed back', flush=True)
+
+    def trim(self, nets):
+        """take off the nets' track segments with a free end (no other copper of the net, nor a pad, at it), again
+        until none is left: a stub is trimmed back to a pad, a via or a junction. A segment that other copper of the
+        net joins part way along is shortened to that joint instead (the nearest to its free end). Returns how many
+        segments went or were shortened."""
+        self.dead = getattr(self, 'dead', [])
         trimmed = 0
-        for n2 in {n for n, _ in items}:
+        for n2 in nets:
             while True:
                 it, anc = self.items[n2], self.anchors[n2]
                 lay = [set(self.sig if a[0] == 'v' else ([a[1]] if a[0] == 't' else a[1])) for a in it]
@@ -517,19 +549,39 @@ class Board:
                     for p in anc[i]:
                         q = Point(p).buffer(1e-3)
                         if not any(j != i and lay[i] & lay[j] and b_[2].intersects(q) for j, b_ in enumerate(it)):
-                            loose = i
+                            loose = (i, p)
                             break
                     if loose is not None:
                         break
                 if loose is None:
                     break
-                t = it[loose][3]
-                self.b.Remove(t)
-                self.dead.append(t)
+                i, p = loose
+                t = it[i][3]
+                s_, e_ = (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))
+                free_start = math.hypot(s_[0] - p[0], s_[1] - p[1]) < math.hypot(e_[0] - p[0], e_[1] - p[1])
+                fixed = e_ if free_start else s_
+                line = LineString([s_, e_])
+                joint, best = None, None
+                for j, b_ in enumerate(it):           # where the rest of the net's copper meets the centreline
+                    if j == i or not lay[i] & lay[j]:
+                        continue
+                    x = line.intersection(b_[2])
+                    for piece in getattr(x, 'geoms', [x]):
+                        if piece.is_empty or piece.length == 0 or piece.distance(Point(fixed)) < 1e-3:
+                            continue                  # (copper at the joined end is that joint, not one part way)
+                        c = piece.interpolate(0.5, normalized=True)
+                        d = math.hypot(c.x - p[0], c.y - p[1])
+                        if best is None or d < best:
+                            joint, best = (c.x, c.y), d
+                if joint is None:
+                    self.b.Remove(t)
+                    self.dead.append(t)
+                else:
+                    v = pcbnew.VECTOR2I(IU(joint[0]), IU(joint[1]))
+                    t.SetStart(v) if free_start else t.SetEnd(v)
                 trimmed += 1
                 self.load()
-        if trimmed:
-            print(f'  rip-up: {trimmed} dangling track segments trimmed back', flush=True)
+        return trimmed
 
     def commit(self, net, res):
         segs, vias, length, tw = res
@@ -768,6 +820,12 @@ def free_pads(src, out, pads):
 if __name__ == '__main__':
     if sys.argv[1] == '--free':
         free_pads(sys.argv[2], sys.argv[3], sys.argv[4:])
+        os._exit(0)
+    if sys.argv[1] == '--trim':
+        B_ = Board(sys.argv[2])
+        nets_ = sys.argv[4:] or [n for n in B_.items if n and n not in PLANES]
+        print(f'trim: {B_.trim(nets_)} dangling track segments taken off', flush=True)
+        B_.b.Save(sys.argv[3])
         os._exit(0)
     if sys.argv[1] == '--unclose':
         # its own run: pcbnew's objects go bad after a Remove, even across a reload in the same process
