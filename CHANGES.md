@@ -5,8 +5,16 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.14; motherboards rev 0.20 (1989–95) and rev 0.16 (1996–97, 1999–2000, 2001–05).
+Current boards: daughterboard rev 0.14; motherboards rev 0.20 (1989–95), rev 0.16 (1996–97) and rev 0.17 (1999–2000,
+2001–05).
 No board has been built or tested yet.
+
+**Motherboards rev 0.17, 1999–2000 and 2001–05 (2026-11-30):** footprints for a pull-up on the alternator
+control wire (1O / 3M), not fitted: D6 (1N4148W, SOD-123) and R43 (1k 1206) in series from 5 V to the alternator
+output, right of J5. The NB alternator's regulator takes a logic-level PWM signal on that wire; if it reads near 0 V
+with the key on and the stock ECU unplugged, fit both before turning alternator control on
+([firmware/README.md](firmware/README.md#first-start), step 7). Before this revision that took a resistor and diode
+wired to J5. The tracks to them were joined (scripts/mb_altpu.sh); nothing else moved, same pinout and price.
 
 **Motherboards rev 0.20 / 0.16 (2026-11-29):** the bottom edge now carries, left to right, the wideband plug J2, the
 MAP sensor, USB-C and the add-on header J5, so each needs only an opening in the case's bottom edge

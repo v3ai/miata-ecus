@@ -680,8 +680,8 @@ in the board BOMs (C124412) is already gold.
   Sense VBAT_IN directly, with its own clamp.
 - **Done in rev 0.10.** **R120 (wideband battery sense)** sits at the wideband end of 153 mm of 0.25 mm VBAT_IN track; move it to J1 so the
   long track is high impedance.
-- **Open (rev 0.12 list).** **1989-93 motherboard:** all of 1B's current (logic and LSU heater) runs through 46 mm of 0.6 mm track. About a
-  20 °C rise at the heater's 2.3 A cold peak, adequate, but widen it.
+- **Done (by rev 0.20).** **1989-93 motherboard:** all of 1B's current (logic and LSU heater) ran through 46 mm of 0.6 mm track (about a
+  20 °C rise at the heater's 2.3 A cold peak). 1B is VBAT_IN, now 1.0-1.2 mm wide everywhere (2026-11-30).
 - **Done in rev 0.10** (1.1 A fuse, 7 A inductor). **F1 / L1 (logic supply, 0.5 A):** the buck draws about 0.45 A at 8 V while cranking, and a polymer PTC holds much
   less when hot. A hot car with a weak crank could trip it. A 1206 PTC of about 1 A hold and a matching 1210 inductor
   fit the same pads (hand rework is possible on the ordered boards); otherwise hot-soak test.
@@ -993,6 +993,20 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
 
+### Motherboards rev 0.17, 1999-2000 and 2001-05: alternator control pull-up footprints (2026-11-30)
+
+- **What:** open item M5's pull-up, as footprints, not fitted: D6 (1N4148W, SOD-123) from 5 V (V5_EXT, anode) to a
+  new net ALT_PU, R43 (1k 1206) from ALT_PU to OUT_ALT (`scripts/mb_later.py`, `alt_pullup_parts`). With both fitted
+  the wire is pulled to about 4.3 V through about 4.3 mA, as the MS3 and ECUMaster set-ups (1k to 5 V); the diode
+  keeps a regulator that pulls the wire up itself out of the 5 V supply. They sit right of J5 at x 232 mm, above R35 /
+  R36, where OUT_ALT climbs from J5 pin 4 and V5_EXT runs to R35 (`scripts/mb_altpu.py`).
+- **Copper:** `scripts/mb_altpu.sh`: what DRC found too near the new pads was cut (2001-05: IN_FLEX, joined again,
+  5.3 mm) and the three nets joined (OUT_ALT at 0.6 mm, V5_EXT 0.4 mm, ALT_PU 0.25 mm); nothing else moved.
+- **Checks:** schematic against design: every pad's net matches (209 / 217 pads); KiCad DRC no errors other than the
+  starved thermal 2001-05 already had (0 / 1), nothing unconnected; warnings as at rev 0.16 plus the library note for
+  the two new footprints; `jlc_fab_check.py` OK, `jlc_spacing.py` 0 pairs; `silk_clean.py --check` 0 overlaps;
+  `j5_clear.py --check` no via under a name. Not fitted, so the price is unchanged.
+
 ### Motherboards rev 0.20 / 0.16: the bottom edge (2026-11-29)
 
 - **What moved:** the bottom edge carries, left to right, J2 (wideband), U2 (MAP sensor, barb to the edge), J4
@@ -1192,7 +1206,7 @@ IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 no
 | Heat | **Board temperature at sustained high rpm** (rev 0.10 model, 20 mH injectors): the processor's 105 °C junction is reached at 65-73 °C air around the board (sequential years) or 49-60 °C (stock-wired 1989-93). On a stock-wired 1989-93 car the clamp TVS reaches its 150 °C first: at 34-47 °C at a sustained 7200 rpm, 61-72 °C at 5000 rpm | Decided 2026-11-15: the standard processor stays, the motherboard gets no clamps, and a stock-wired 1989-93 car has one driver per injector wire as on the open designs. For sustained high rpm on such a car: injection mode Sequential, or one wire per injector ([1989-93: one driver per injector wire](#1989-93-one-driver-per-injector-wire-2026-11-15)). Measure an injector's inductance, and a board's temperature at full load on the first car |
 | A1 | **Ordered rev 0.9 daughterboards have no series resistor at the driver inputs** (ST asks for 150 Ω minimum) | Rework by hand, or accept it knowingly: [The ordered rev 0.9 boards](#the-ordered-rev-09-boards) |
 | J2 | **No AEM harness has been plugged into a board.** The connector series (JST PUD) is from AEM's instructions, and a photograph of the plug agrees with the board's pin numbering | With a harness in hand, check the wire colours from the wire side (lock up: green, orange, red, empty over white, empty, black, brown) and against the print beside J2 |
-| M5 | **NB alternator control wire: may need a pull-up.** Corrected 2026-11-12: 1O (NB1) / 3M (NB2) is a logic-level PWM input to the regulator inside the alternator, not the field coil (stock 1999 ECU scoped at 250 Hz; working MS3 and ECUMaster set-ups use a low side with a 1k pull-up to 5 V, about 5 mA). The old worry, 3-5 A of field current, doesn't apply: the VND7NV04 drives it easily. What isn't known is whether the alternator pulls the wire up itself. Firmware ships control off, at 250 Hz | Key on, ECU unplugged: measure 1O / 3M to ground. About 5 or 12 V: turn on "Alternator control". Near 0 V: fit 1k + 1N4148 from AUX J5-14 (5 V, anode) to J5-4 (OUT_ALT), then turn it on. First run: if the battery goes past about 15 V, switch it off and invert the output. Next motherboard revision: a pull-up footprint on the NB boards |
+| M5 | **NB alternator control wire: may need a pull-up.** Corrected 2026-11-12: 1O (NB1) / 3M (NB2) is a logic-level PWM input to the regulator inside the alternator, not the field coil (stock 1999 ECU scoped at 250 Hz; working MS3 and ECUMaster set-ups use a low side with a 1k pull-up to 5 V, about 5 mA). The old worry, 3-5 A of field current, doesn't apply: the VND7NV04 drives it easily. What isn't known is whether the alternator pulls the wire up itself. Firmware ships control off, at 250 Hz | Key on, ECU unplugged: measure 1O / 3M to ground. About 5 or 12 V: turn on "Alternator control". Near 0 V: fit D6 (1N4148W) and R43 (1k) right of J5 (rev 0.17 and later; on an earlier board 1k + 1N4148 from AUX J5-14, 5 V, anode, to J5-4, OUT_ALT), then turn it on. First run: if the battery goes past about 15 V, switch it off and invert the output. The footprints are on the NB boards from rev 0.17 |
 | M6 | ~~ULN2003 at full load~~ **Resolved in rev 0.8:** the relay, lamp and tach outputs are seven ZXMS6004FF protected low sides (hottest, the NB1 VICS solenoid: Tj 102 °C at 85 °C ambient) | — |
 | Tach | 1989-95 tach cavity 2I: our board drives it as an output (as Hellen does); the wiki tables call it an input | Kept as an output. Check the wiring diagram; if the igniter feeds 2I, set the tach output to none |
 | Switch inputs at cranking | ~~2.09 V at the MCU at 9 V~~ **Resolved in rev 0.8:** 22k/10k dividers give 2.81 V, above ST's tested 2.31 V | — |

@@ -1,7 +1,7 @@
 ** Drc report for miata_mb_0105.kicad_pcb **
-** Created on 2026-11-30 05:34:23 **
+** Created on 2026-11-30 06:02:36 **
 
-** Found 35 DRC violations **
+** Found 37 DRC violations **
 [starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
     Local override; error
     @(115.5000 mm, 50.0000 mm): Zone [GND] on B.Cu, priority 0
@@ -108,6 +108,12 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(158.5000 mm, 78.5000 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+    Local override; warning
+    @(232.0000 mm, 199.6000 mm): Footprint D6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(232.0000 mm, 194.6000 mm): Footprint R43
 
 ** Found 0 unconnected pads **
 

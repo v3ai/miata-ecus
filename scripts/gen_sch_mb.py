@@ -199,6 +199,11 @@ def sheet_io(s):
     if 'R37' in S.PARTS and not jps and 'R27' not in S.PARTS:     # 1996-2005 (rev 0.15): the tach pull-up on its own
         s.text('Tachometer pull-up to 12 V, NOT fitted: fit only if the car\'s wiring leaves the tach wire low', 355.6, 187.96, 1.27)
         s.o2('R37', 360.68, 203.2, 'v')
+    if 'D6' in S.PARTS and 'R43' in S.PARTS:                   # NB (rev 0.17): the alternator control pull-up
+        s.text('Alternator control pull-up to 5 V, NOT fitted: fit D6 + R43 only if the alternator control wire reads '
+               'near 0 V (firmware/README.md, First start, step 7)', 279.4, 226.06, 1.27)
+        s.o2('D6', 294.64, 248.92, 'v')
+        s.o2('R43', 314.96, 248.92, 'v')
     if jps:
         links = [r for r in ('R38', 'R39', 'R40', 'R41', 'R42') if r in S.PARTS]
         s.text('1989-95: year links R38-R42 (0R, fitted by JLCPCB for 1989-93 or 1994-95), option jumpers JP5 / JP6, '

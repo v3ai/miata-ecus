@@ -255,8 +255,9 @@ Read this before the engine runs for the first time.
    (VERIFICATION.md M5):
    1. ECU unplugged, key on: measure 1O / 3M to ground at the harness plug.
    2. **About 5 V or 12 V:** the alternator pulls it up. Turn on "Alternator control" in TunerStudio.
-   3. **Near 0 V:** fit a 1k resistor in series with a 1N4148 from AUX J5-14 (5 V, anode) to J5-4 (OUT_ALT) first,
-      then turn it on.
+   3. **Near 0 V:** the board has to pull it up. On a rev 0.17 or later 1999-2000 / 2001-05 motherboard, fit D6
+      (1N4148W, SOD-123, cathode band toward R43) and R43 (1k 1206), right of J5; on an earlier board, a 1k resistor
+      in series with a 1N4148 from AUX J5-14 (5 V, anode) to J5-4 (OUT_ALT). Then turn it on.
    4. First run: watch battery voltage. If it climbs past about 15 V, switch it off and invert the output.
    The pin, the PID, 250 Hz (as the stock ECU) and the 14.0 V target are already set up. Until it's on the car may
    not charge, so watch the battery.

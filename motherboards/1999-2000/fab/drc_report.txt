@@ -1,7 +1,7 @@
 ** Drc report for miata_mb_9900.kicad_pcb **
-** Created on 2026-11-30 05:44:47 **
+** Created on 2026-11-30 06:02:36 **
 
-** Found 30 DRC violations **
+** Found 32 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'.
     Local override; warning
     @(180.0000 mm, 199.0000 mm): Footprint U4
@@ -92,6 +92,12 @@
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(133.5000 mm, 89.5000 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+    Local override; warning
+    @(232.0000 mm, 199.6000 mm): Footprint D6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(232.0000 mm, 194.6000 mm): Footprint R43
 
 ** Found 0 unconnected pads **
 

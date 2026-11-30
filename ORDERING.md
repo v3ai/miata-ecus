@@ -1,7 +1,7 @@
 # Ordering the boards
 
 How to order the current boards: **daughterboard rev 0.14** (the castellated module) and **motherboards rev 0.20
-(1989-95) and 0.16 (1996-97, 1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
+(1989-95), 0.16 (1996-97) and 0.17 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
 
@@ -155,5 +155,5 @@ are in [bom/README.md](bom/README.md).
 | 1989-95 motherboard rev 0.20, 1989-93 version | $44.34 | $41.87 | $41.33 |
 | 1989-95 motherboard rev 0.20, 1994-95 version | $44.36 | $41.88 | $41.34 |
 | 1996-97 motherboard rev 0.16 | $46.44 | $42.85 | $40.09 |
-| 1999-2000 motherboard rev 0.16 | $46.55 | $42.96 | $40.18 |
-| 2001-05 motherboard rev 0.16 | $41.80 | $39.06 | $37.37 |
+| 1999-2000 motherboard rev 0.17 | $46.55 | $42.96 | $40.18 |
+| 2001-05 motherboard rev 0.17 | $41.80 | $39.06 | $37.37 |
