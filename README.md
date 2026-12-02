@@ -10,6 +10,10 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
 
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
 
+![A built ECU: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard](images/ecu.png)
+
+<sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard. The renders below show the current revisions.</sub>
+
 ![The daughterboard soldered onto the 1989–95 motherboard](images/assembly_1989-95.jpg)
 
 <table>
