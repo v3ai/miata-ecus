@@ -15,6 +15,11 @@ The daughterboard is a castellated module: it lies flat on the motherboard, its 
 <sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard. The renders below show the current revisions.</sub>
 </p>
 
+<p align="center">
+<a href="https://www.youtube.com/shorts/U_OP8xnMZmY"><img src="images/first_start.jpg" width="270" alt="Video: a 1996–97 Miata starting and running on this ECU"></a><br>
+<sub><a href="https://www.youtube.com/shorts/U_OP8xnMZmY">Video</a>: that board starting and running a 1996–97 Miata (rusEFI, tuned with <a href="https://github.com/v3ai/clibretune">clibretune</a>).</sub>
+</p>
+
 ![The daughterboard soldered onto the 1989–95 motherboard](images/assembly_1989-95.jpg)
 
 <table>
@@ -41,9 +46,11 @@ first-start checks:
 [**1989–93**](quickstart/1989-93.md) · [**1994–95**](quickstart/1994-95.md) · [**1996–97**](quickstart/1996-97.md) ·
 [**1999–2000**](quickstart/1999-2000.md) · [**2001–05**](quickstart/2001-05.md)
 
-**Status:** no board has been built or run yet. Every board is fully routed and passes KiCad DRC, and the designs have
-been checked on the desk and in simulation ([VERIFICATION.md](VERIFICATION.md)), but no person has reviewed the
-schematics. The supported path is an assembled unit until a first board has been built.
+**Status:** one board has been built: a 1996–97 motherboard (rev 0.7) with a rev 0.9 daughterboard, from the
+November 2026 order. It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). The other years' boards haven't been built. Every
+board is fully routed and passes KiCad DRC, and the designs have been checked on the desk and in simulation
+([VERIFICATION.md](VERIFICATION.md)), but no person has reviewed the schematics. The supported path is an assembled
+unit until more boards have been built and tested.
 
 | If you want to | Read |
 |---|---|
@@ -56,8 +63,9 @@ What changed in each revision: [CHANGES.md](CHANGES.md)
 
 ## Features and limitations
 
-No board has been built yet. "Can" below means the hardware is designed for it and the firmware is set up for it; where
-the firmware part has run in [emulation](firmware/sim/), that is as far as the proof goes.
+One board has been built so far (1996–97, see *Status* above), and it starts and runs its car. Beyond that, "can" below
+means the hardware is designed for it and the firmware is set up for it; where the firmware part has run in
+[emulation](firmware/sim/), that is as far as the proof goes.
 
 ### What it can do
 
@@ -112,7 +120,8 @@ the firmware part has run in [emulation](firmware/sim/), that is as far as the p
 
 ### What it can't do
 
-- **It is untested.** No board has been assembled, powered or run in a car.
+- **It is barely tested.** One 1996–97 board has started and run a car. Nothing else has been tested on hardware:
+  the other years' boards haven't been built, and most features here have only run in emulation.
 - **The base tune is a starting point.** The tables came from other people's cars. Nobody has tuned them under
   boost, and the 1989–97 fuel table stops at 128 kPa.
 - **No drive-by-wire throttle.** Every supported car has a cable throttle; this only matters for an engine swap.
@@ -163,7 +172,7 @@ Each board folder contains:
 The rusEFI board definition is in [`firmware/`](firmware/): pin map, year presets, and a flasher for the wideband MCU.
 GitHub Actions builds it on every push: the firmware, the rusEFI console bundle and the TunerStudio `.ini`. Released
 builds go on the *Releases* page (a `fw-v*` tag publishes one); none has been released yet.
-See [`firmware/README.md`](firmware/README.md). It compiles, but hasn't run on hardware yet.
+See [`firmware/README.md`](firmware/README.md). It compiles, and a CI build (`3f1ff59`) has started and run a 1996–97 car.
 - **One USB-C port for everything.** The USB-C on the motherboard's bottom edge goes to the main MCU (STM32F405).
   - **First flash:** ST's DFU mode (hold BOOT, tap RESET).
   - **Later updates:** from the rusEFI console through the OpenBLT bootloader, with no buttons to press.

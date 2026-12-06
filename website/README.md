@@ -44,7 +44,8 @@ is in the Creative Cloud library): make a web project with Futura PT, then in Th
 project ID and the family name (`futura-pt`). Headings switch to it; tick the box to use it for body text too.
 
 ## Before taking orders
-- **The boards haven't been built or tested.** The theme's defaults say "Prototype" for every year and point people
+- **Only one board has been built.** A 1996–97 board starts and runs its car (the homepage's *Video* section); the
+  other years' boards haven't been built and little has been tested. The theme's defaults say "Prototype" for every year and point people
   at the email list. The 1996–2005 motherboards' outlines and mounting holes are still unmeasured placeholders. Keep checkout closed (store password, or products as drafts) until a prototype run passes on the bench and in
   a car.
 - **"The most affordable Miata EFI":** the homepage backs it with "no other plug-in Miata ECU with a built-in

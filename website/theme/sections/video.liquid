@@ -1,0 +1,76 @@
+{%- comment -%}
+  A YouTube video (Shorts are 9:16) beside a heading and text. Nothing loads from YouTube until it is played: the
+  frame is a link to the video showing its thumbnail; with JavaScript a click swaps in the player
+  (youtube-nocookie.com), without it the link opens YouTube.
+{%- endcomment -%}
+{%- assign vid = section.settings.youtube_id | strip -%}
+{%- assign watch = 'https://www.youtube.com/watch?v=' | append: vid -%}
+{%- if section.settings.short -%}{%- assign watch = 'https://www.youtube.com/shorts/' | append: vid -%}{%- endif -%}
+<section id="{{ section.settings.anchor | default: section.id | handle }}" class="section{% if section.settings.invert %} scheme-invert{% endif %}">
+  <div class="page-width video-split">
+    <div class="video-split__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="h2">{{ section.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if vid != blank -%}<a class="link-arrow" href="{{ watch }}" target="_blank" rel="noopener">Watch on YouTube</a>{%- endif -%}
+    </div>
+    {%- if vid != blank -%}
+      <a class="video-frame{% if section.settings.short %} video-frame--short{% endif %}" href="{{ watch }}" target="_blank" rel="noopener"
+         data-video-id="{{ vid | escape }}" aria-label="Play the video: {{ section.settings.heading | escape }}">
+        <img src="https://i.ytimg.com/vi/{{ vid | escape }}/{% if section.settings.short %}oardefault{% else %}hqdefault{% endif %}.jpg"
+             alt="" loading="lazy" decoding="async">
+        <span class="video-frame__play" aria-hidden="true"></span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .video-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .video-split__copy { display: flex; flex-direction: column; gap: 24px; }
+  .video-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+    border: 1px solid currentColor; }
+  .video-frame--short { aspect-ratio: 9 / 16; max-width: 360px; justify-self: center; }
+  .video-frame img, .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .video-frame__play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+    border-radius: 50%; background: rgba(0, 0, 0, .65); border: 2px solid #fff; transition: transform .15s; }
+  .video-frame__play::after { content: ""; position: absolute; left: 28px; top: 21px;
+    border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent #fff; }
+  .video-frame:hover .video-frame__play, .video-frame:focus-visible .video-frame__play { transform: scale(1.08); }
+  @media (min-width: 750px) {
+    .video-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+</style>
+<script>
+  document.querySelectorAll('.video-frame[data-video-id]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.videoId) + '?autoplay=1&playsinline=1&rel=0';
+      f.title = a.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var box = document.createElement('div');   /* same frame, no longer a link */
+      box.className = a.className;
+      box.appendChild(f);
+      a.replaceWith(box);
+    }, { once: true });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Video",
+  "class": "section-video",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "For links like #video. Letters and dashes.", "default": "video" },
+    { "type": "text", "id": "youtube_id", "label": "YouTube video ID", "info": "The part after /shorts/ or watch?v=", "default": "U_OP8xnMZmY" },
+    { "type": "checkbox", "id": "short", "label": "Vertical (YouTube Short)", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "It runs" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "First start." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "invert", "label": "White on black", "default": true }
+  ],
+  "presets": [ { "name": "Video" } ]
+}
+{% endschema %}
