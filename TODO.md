@@ -47,6 +47,9 @@ item links to them.
   today only silkscreen orientation marks show which way round it goes.
 - [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see
   the case-fit item above).
+- [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
+  both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
+  with the same footprint if possible, else update the footprint and the placement.
 - [ ] **O2 sensor connector and harness:** find a solution; don't trust the current one (AEM harness on J2), its wires
   look too thin.
 - [ ] **Reroute the motherboards from scratch,** without bodging other routings: one clean route per board instead of
