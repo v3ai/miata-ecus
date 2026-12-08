@@ -250,6 +250,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | Path | What |
 |---|---|
 | `daughterboard/`, `motherboards/<years>/` | The released boards (see above) |
+| [`TODO.md`](TODO.md) | The project's to-do list: what is open, on the hardware, the design and the tooling |
 | `scripts/` | The design source. Every board is generated from Python: parts, netlist, placement, a grid router, schematic generation, release packaging |
 | `mb/ecu_mb.pretty/` | Project footprints (harness headers named by OEM terminal, the flat MPX5700AP, USB-C, M4 case hole) |
 | `research/` | Pinout research for 1996–2005 (sources compared per pin); the rev 0.10 design audit (every figure the board relies on, its source, and what could not be checked); ST's pin data files |

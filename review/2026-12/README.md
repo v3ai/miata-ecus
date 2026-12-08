@@ -13,6 +13,8 @@ What a re-read of the repository found, what was fixed on branch `worktree-revie
 | 6 | Small stale bits | "six year presets", "four motherboards", F405 in `board.mk`, CI comment path to VERIFICATION.md, U102 in the Renode model, `miata_pins.h` in `check_pins.py`'s docs, rev 0.14 fab file names in the daughterboard README | 2789cd9, 90f75ce |
 
 ## Open
+These are carried in the project's to-do list, [TODO.md](../../TODO.md), which is the one to keep up to date.
+
 - **Run the firmware unit tests** with the 2001-02 change (`firmware/board/tests/test_miata_ecu.cpp`, new
   `Nb2VariantSurvivesResetFromStoredType`). The CI firmware workflow runs them; they were being built locally on a
   small machine and had not finished when this was written.
