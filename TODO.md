@@ -35,6 +35,16 @@ item links to them.
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **20-pin male / female connector pair for at least 20 AWG wire.** The add-on header J5 is a 2x10 IDC box header
+  for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG.
+- [ ] **Make sure a daughterboard cannot go on backwards.** The castellated module is soldered flat onto the lands;
+  today only silkscreen orientation marks show which way round it goes.
+- [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see
+  the case-fit item above).
+- [ ] **O2 sensor connector and harness:** find a solution; don't trust the current one (AEM harness on J2), its wires
+  look too thin.
+- [ ] **Reroute the motherboards from scratch,** without bodging other routings: one clean route per board instead of
+  the change orders on top of earlier routing ([README, Rebuilding](README.md#rebuilding)).
 - [ ] **MAP sensor MPX5700AP is NRND:** add a connector for an external sensor on the next motherboard revision; buy
   the sensors needed now ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
 - [ ] **Harness headers going obsolete** (TE: all four "not currently available"): buy ahead, plan a replacement
@@ -50,6 +60,8 @@ item links to them.
   ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
 ## Tooling and docs
+- [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): find out whether it is mature enough to use, and switch to
+  it when it is.
 - [ ] **Motherboard schematic dates** still read 2026-10-30: `gen_sch_mb.py` hard-codes the date (the revisions are
   right).
 - [ ] **`daughter_make.sh` end to end** after the pin-header change (about an hour of routing; needs the KiCad
@@ -58,6 +70,25 @@ item links to them.
   pushes.
 - [ ] **Costed BOMs** come from a price snapshot outside the repository; regenerate after each release
   ([README](README.md#making-a-release)).
+
+## Competitors
+- [ ] **How competitors orient the MAP sensor** (ours: barb straight at the bottom edge, motherboard rev 0.20 / 0.16).
+- [ ] **Compare the ones not yet written up** (Beer Money, Haltech, Adaptronic, MS Labs) the way
+  [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md) does the others.
+
+| ECU | Product | Written up |
+|---|---|---|
+| Link | [MX5Link (MX5NAX)](https://linkecu.com/collections/mazda-ecus/products/mx5link-mx5nax) | [research](research/other_miata_pnp_boards.md) (Link G4X plug-ins, MX5X) |
+| Beer Money Motorsports | [Miata 96-97 standalone](https://www.beermoneymotorsports.com/products/miata-96-97-standalone-ecu) | no |
+| DIY-EFI | [CORE4 MK1 MX5 3-plug PnP](https://diy-efi.co.uk/product/core4_mk1_mx5_3plug_pnp) | price only ([website/README.md](website/README.md)) |
+| Speedy EFI (Speeduino) | [94-95 NA8 plug-and-play kit](https://speedyefi.com/product/94-95-na8-miata-plug-and-play-ecu-kit/) | [research](research/other_miata_pnp_boards.md) (Speeduino NA6 PNP) |
+| MegaSquirt (MSPNP2) | [Gen2 PnP, 1994-95 manual](https://www.maperformance.com/products/megasquirt-gen2-pnp-ecu-1994-1995-mazda-mx-5-miata-manual-mspnp2-mm9495) | [research](research/other_miata_pnp_boards.md) (DIYAutoTune / AMP EFI) |
+| AMP Engine Management | [AMP PNP ECU with wideband](https://trackdogracing.com/AMP-PNP-ECU-WB.aspx) | [research](research/other_miata_pnp_boards.md) (AMP EFI) |
+| Haltech | [Elite 750 NA plug-and-play adaptor harness](https://www.miataspeed.com/products/elite-750-mazda-miata-mx-5-na-plugnplay-adaptor-harness-kit) | no |
+| Motorsport Electronics | [ME221 plug-in](https://fab9tuning.com/mazda-mx-5-me221-plug-in-ecus/) | [research](research/other_miata_pnp_boards.md) (ME221 / ME442) |
+| Adaptronic | [M1200 PnP Miata](https://fab9tuning.com/m1200-adaptronic-ecu-pnp-miata-system/) | no |
+| MS Labs | [MS3 Mini plug-and-play](https://bofiracing.com/engine-performance/engine-electrical-ignition/ecus-engine-management/ms-labs-ms3-mini-plug-and-play-ecu/) | no |
+| rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
 - [x] 2026-12-08: the six review findings (docs on the first running board, 2001-02 engine type, netlist checks gate
