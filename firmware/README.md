@@ -4,8 +4,9 @@ This folder is the [rusEFI](https://github.com/rusefi/rusefi) board definition f
 (STM32F405VGT6; STM32F407VGT6 up to rev 0.11, the same firmware), plus a flasher that programs the on-board wideband MCU through the main one. One firmware serves
 all four motherboards. You pick the model year in TunerStudio.
 
-> **Status:** the board code compiles and links against rusEFI (commit `1374bd07`). It has **not run on hardware**,
-> because no board has been built yet. Work through [First start](#first-start) before the engine is started.
+> **Status:** the board code compiles and links against rusEFI (commit `1374bd07`). A CI build of it (`3f1ff59`) has
+> started and run a 1996–97 car, on a rev 0.9 daughterboard; the other years have run only in simulation. Work through
+> [First start](#first-start) before the engine is started.
 
 ## Files
 | Path | What |

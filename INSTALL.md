@@ -2,9 +2,10 @@
 
 How to fit the ECU to a 1989–2005 Miata and start the engine for the first time.
 
-> **Read this first.** No board has been built or run in a car yet. This guide is written from the design files and
-> from the published install procedures of other plug-in Miata ECUs (listed under [Sources](#sources)). Steps that
-> nobody has checked on this hardware are marked **unchecked**. Expect corrections after the first install.
+> **Read this first.** One car runs on this ECU so far: a 1996–97 with a rev 0.7 motherboard and a rev 0.9
+> daughterboard ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). This guide was written from the design files and from the published install
+> procedures of other plug-in Miata ECUs (listed under [Sources](#sources)), and it has not yet been corrected from
+> that install. Steps that nobody has checked on this hardware are marked **unchecked**; expect corrections.
 >
 > The ECU replaces an emissions-certified engine computer. It is for off-road and competition use.
 

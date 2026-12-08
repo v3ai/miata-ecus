@@ -3,9 +3,11 @@
 For people who order the bare or JLCPCB-assembled boards and finish them at home. If you bought an assembled unit,
 skip this page: it arrives flashed and tested, and you go straight to [INSTALL.md](INSTALL.md).
 
-> **Read this first.** No board has been built or run yet. Every step below is written from the design files and
-> the firmware notes, and nobody has done it on this hardware. Steps marked **unchecked** are the ones to expect
-> corrections to. Until a first board has been built, the supported path is an assembled unit.
+> **Read this first.** One board has been built and runs a car, but it is the earlier, socketed kind (a 1996–97
+> motherboard rev 0.7 with a rev 0.9 daughterboard). Nobody has soldered down the castellated module these steps
+> describe (rev 0.13 on), so every step below is written from the design files and the firmware notes. Steps marked
+> **unchecked** are the ones to expect corrections to. Until a castellated board has been built, the supported path
+> is an assembled unit.
 
 What to order and where: [ORDERING.md](ORDERING.md). The firmware: [firmware/README.md](firmware/README.md).
 

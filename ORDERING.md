@@ -5,7 +5,8 @@ How to order the current boards: **daughterboard rev 0.14** (the castellated mod
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
 
-**The supported path is an assembled unit until a first board has been built.** No person has reviewed the
+**The supported path is an assembled unit until a board of this series has been built.** One board of the earlier,
+socketed series runs a car (a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard). No person has reviewed the
 schematics, and neither the castellated module (rev 0.13 on) nor any board of this series has been built. If you order the boards
 yourself, you are the first, and [BUILD.md](BUILD.md) is unchecked.
 

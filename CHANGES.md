@@ -7,7 +7,8 @@ checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
 Current boards: daughterboard rev 0.14; motherboards rev 0.20 (1989–95), rev 0.16 (1996–97) and rev 0.17 (1999–2000,
 2001–05).
-No board has been built or tested yet.
+One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
+It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
 **Motherboards rev 0.17, 1999–2000 and 2001–05 (2026-11-30):** footprints for a pull-up on the alternator
 control wire (1O / 3M), not fitted: D6 (1N4148W, SOD-123) and R43 (1k 1206) in series from 5 V to the alternator

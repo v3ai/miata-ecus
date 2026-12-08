@@ -144,8 +144,9 @@ means the hardware is designed for it and the firmware is set up for it; where t
 - **2004–05 Mazdaspeed is not supported.**
 
 > **Status:** every board is fully routed and passes KiCad DRC (no clearance errors, no unconnected items), and each
-> schematic's netlist has been checked pad-by-pad against its board. **None of them has been built or tested yet**, and
-> no person has reviewed the schematics. Read each board's README, especially its *Still to verify* or *Before ordering* list.
+> schematic's netlist has been checked pad-by-pad against its board. **None of the revisions listed below has been built
+> or tested yet** (the one board that runs a car is the earlier 1996–97 rev 0.7 with a rev 0.9 daughterboard, see
+> *Status* above), and no person has reviewed the schematics. Read each board's README, especially its *Still to verify* or *Before ordering* list.
 > Verification (desk and simulation): [VERIFICATION.md](VERIFICATION.md). What changed in each revision, including the
 > boards ordered in November 2026: [CHANGES.md](CHANGES.md).
 

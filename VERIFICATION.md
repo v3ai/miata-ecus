@@ -1307,7 +1307,9 @@ None of these exceed their path's rating.
   the SMC package.
 
 ## Not covered
-- **Real hardware.** No board has been built. These need a bench and a car:
+- **Real hardware.** One board has been built, a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, and it
+  starts and runs its car; none of the current revisions has been built. No measurement of these is written up here
+  yet; they need a bench and a car:
   - analog accuracy;
   - wideband heater and pump-loop behaviour (the circuit is FOME's, but the layout is new);
   - CAN signal integrity;
