@@ -60,7 +60,8 @@ if [ "$1" = daughter ]; then
   ( cd $S && python3 gen_sch2.py $TMP $P > /dev/null )
   put_sheets $D
   ( cd $D && kicad-cli sch export netlist --format kicadsexpr -o $TMP/$P.net $P.kicad_sch >/dev/null 2>&1 )
-  python3 $S/check_sch_netlist.py $TMP/$P.net | tail -1
+  python3 $S/check_sch_netlist.py $TMP/$P.net > $TMP/netcheck.txt || { cat $TMP/netcheck.txt; exit 1; }
+  head -1 $TMP/netcheck.txt
   board_checks $B $D/fab/drc_report.txt
   ( cd $ROOT && py scripts/track_current.py daughterboard/$P.kicad_pcb --all ) | grep -v leak > $D/fab/track_current.txt; tail -1 $D/fab/track_current.txt
   rm -f $D/fab/*_jlcpcb_gerbers.zip $D/fab/*_jlcpcb_bom.csv $D/fab/*_jlcpcb_cpl.csv $D/fab/*_self_order_bom.csv
@@ -77,7 +78,8 @@ else
   ( cd $S && python3 gen_sch_mb.py $MOD $TMP $P > $TMP/gen_sch.txt ) || { cat $TMP/gen_sch.txt; exit 1; }; tail -1 $TMP/gen_sch.txt
   put_sheets $D
   ( cd $D && kicad-cli sch export netlist --format kicadsexpr -o $TMP/$P.net $P.kicad_sch >/dev/null 2>&1 )
-  python3 $S/check_mb_netlist.py $MOD $TMP/$P.net | tail -1
+  python3 $S/check_mb_netlist.py $MOD $TMP/$P.net > $TMP/netcheck.txt || { cat $TMP/netcheck.txt; exit 1; }
+  head -1 $TMP/netcheck.txt
   board_checks $B $D/fab/drc_report.txt --keepout 114.5,94.75,239.5,165.25   # the soldered-down daughterboard
   py $S/mb_gnd_islands.py $B | grep -v leak | tail -1
   py $S/mb_export.py $MOD $B $D/fab

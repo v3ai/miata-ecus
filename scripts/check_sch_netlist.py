@@ -38,3 +38,5 @@ for k, v in list(mix.items())[:5]: print('  MERGED', k, v)
 
 import json
 json.dump(FULL, open(sys.argv[1] + '.names.json', 'w'), indent=0)
+# a release must stop on any difference (reexport.sh, daughter_release.sh)
+sys.exit(1 if bad or extra or mix or split else 0)
