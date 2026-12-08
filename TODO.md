@@ -21,6 +21,12 @@ item links to them.
   [quickstart/1996-97.md](quickstart/1996-97.md) asks for, and what was learned.
 - [ ] **Build a castellated board** (daughterboard rev 0.14 on a current motherboard): [BUILD.md](BUILD.md) is
   unchecked until then.
+- [ ] **Reflowing the two boards together:** figure out whether reflowing, a hot plate or hot air actually works for
+  soldering the daughterboard onto the motherboard, or whether something gets messed up. [BUILD.md](BUILD.md) step 4
+  describes it but nobody has done it. Check: the daughterboard's own parts going through a second reflow (heavy
+  parts shifting, moisture-sensitive parts), the motherboard's plastic parts if the whole board sits on a hot plate
+  (harness header, MAP sensor, USB-C, plugs, J5), the very different thermal mass of the 6-layer module and the
+  2-layer motherboard, warping, and whether hot air from the top can melt the joints under the module's edges.
 - [ ] **Case fit, 1996-2005:** the boards have the 1990-95 outline and holes ([INSTALL.md](INSTALL.md)).
 - [ ] **Run each other year in a car:** 1989-93, 1994-95, 1999-2000, 2001-05 (each quickstart says "nothing here has
   been run in a car yet").
