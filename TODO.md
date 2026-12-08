@@ -50,6 +50,10 @@ item links to them.
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
   both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
   with the same footprint if possible, else update the footprint and the placement.
+- [ ] **Are parts too close to each other, on every board?** Check the daughterboard and each motherboard. KiCad DRC
+  passes, but that covers copper clearances; check part spacing too: courtyard overlaps (and whether the DRC rule
+  for them is on), JLCPCB's assembly spacing rules, room for an iron or hot air to rework a part, tall parts
+  beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
 - [ ] **O2 sensor connector and harness:** find a solution; don't trust the current one (AEM harness on J2), its wires
   look too thin.
 - [ ] **Reroute the motherboards from scratch,** without bodging other routings: one clean route per board instead of
