@@ -93,13 +93,13 @@ import design  # noqa: E402
 import sim_report  # noqa: E402  (its EXPECTED cavity table is the independent reference)
 os.chdir(_cwd)
 
-YEARS = [  # (year, motherboard module, routed pcb, engine type, nb2Early)
+YEARS = [  # (year, motherboard module, routed pcb, engine type (miataApplyYearPreset case), 2001-02 harness)
     # rev 0.12: one 1989-95 board; mb_y8993 / mb_y9495 are that board with the jumpers set for each range (0R links)
     ('1989-93', 'mb_y8993', 'motherboards/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA6', False),
     ('1994-95', 'mb_y9495', 'motherboards/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA94', False),
     ('1996-97', 'mb_na96', 'motherboards/1996-97/miata_mb_9697.kicad_pcb', 'MAZDA_MIATA_NA96', False),
     ('1999-2000', 'mb_nb1', 'motherboards/1999-2000/miata_mb_9900.kicad_pcb', 'MAZDA_MIATA_NB1', False),
-    ('2001-02', 'mb_nb2', 'motherboards/2001-05/miata_mb_0105.kicad_pcb', 'MAZDA_MIATA_NB2', True),
+    ('2001-02', 'mb_nb2', 'motherboards/2001-05/miata_mb_0105.kicad_pcb', 'MIATA_NB2_2001_02', True),
     ('2003-05', 'mb_nb2', 'motherboards/2001-05/miata_mb_0105.kicad_pcb', 'MAZDA_MIATA_NB2', False),
 ]
 RESEARCH_YEAR = {'1996-97': '1996-1997', '1999-2000': '1999-2000', '2001-02': '2001-2005', '2003-05': '2001-2005'}
@@ -185,15 +185,18 @@ FW_OUTPUTS = {'ign1&4', 'ign3(COP)', 'ign2&3', 'ign4(COP)', 'inj1', 'inj2', 'inj
               'acRelay', 'fan', 'fan2', 'cel', 'tach', 'boost', 'mainRelay', 'alternator', 'vvt', 'o2heater'}
 
 
-def _functions(src):
-    """name -> body of every top-level C++ function in src (brace matched)."""
+def _functions(src, params=None):
+    """name -> body of every top-level C++ function in src (brace matched); params, if given, gets name -> the names
+    of its bool parameters (so a call such as setMiataNb2(true) can bind them)."""
     out = {}
-    for m in re.finditer(r'^(?:static\s+)?(?:void|float|bool)\s+(\w+)\s*\([^)]*\)\s*\{', src, re.M):
+    for m in re.finditer(r'^(?:static\s+)?(?:void|float|bool)\s+(\w+)\s*\(([^)]*)\)\s*\{', src, re.M):
         depth, i = 1, m.end()
         while depth and i < len(src):
             depth += {'{': 1, '}': -1}.get(src[i], 0)
             i += 1
         out[m.group(1)] = src[m.end():i - 1]
+        if params is not None:
+            params[m.group(1)] = re.findall(r'\bbool\s+(\w+)', m.group(2))
     return out
 
 
@@ -201,7 +204,8 @@ def firmware_configs():
     pins_h = open(os.path.join(BOARD, 'miata_pins.h')).read()
     defines = dict(re.findall(r'^#define (MIATA_\w+)\s+(\S+)', pins_h, re.M))
     src = open(os.path.join(BOARD, 'miata_board.cpp')).read()
-    funcs = _functions(src)
+    params = {}
+    funcs = _functions(src, params)
     external = set()
 
     def resolve(tok):
@@ -225,8 +229,12 @@ def firmware_configs():
                 continue
             m = re.match(r'if\s*\((.*)\)\s*\{$', line)
             if m:
-                cond = m.group(1).replace(' ', '')
-                stack.append({'!nb2Early': not ctx['early'], 'nb2Early': ctx['early']}.get(cond, True))
+                # a bool parameter bound by the call (if (early) / if (!early)); any other condition counts as true
+                cond = re.fullmatch(r'(!?)(\w+)', m.group(1).replace(' ', ''))
+                if cond and cond.group(2) in ctx:
+                    stack.append(ctx[cond.group(2)] != (cond.group(1) == '!'))
+                else:
+                    stack.append(True)
                 continue
             if line == '}' and stack:
                 stack.pop()
@@ -237,18 +245,20 @@ def firmware_configs():
             if m:
                 cfg[m.group(1)] = resolve(m.group(2))
                 continue
-            for name in re.findall(r'\b(\w+)\s*\([^;]*\)\s*;', line):
+            for name, args in re.findall(r'\b(\w+)\s*\(([^;]*)\)\s*;', line):
                 if name in funcs:
-                    execute(funcs[name], cfg, ctx)
+                    bound = [a.strip() for a in args.split(',')] if args.strip() else []
+                    sub = dict(zip(params[name], [a == 'true' for a in bound if a in ('true', 'false')]))
+                    execute(funcs[name], cfg, sub)
                 elif name not in ('strcpy', 'setTable', 'firmwareError'):
                     external.add(name)
 
     preset = funcs['miataApplyYearPreset']
-    cases = {m.group(1): m.group(2) for m in re.finditer(r'case engine_type_e::(\w+):(.*?)break;', preset, re.S)}
+    cases = {m.group(1): m.group(2) for m in re.finditer(r'case (?:engine_type_e::)?(\w+):(.*?)break;', preset, re.S)}
     out = {}
-    for year, _m, _p, etype, early in YEARS:
+    for year, _m, _p, etype, _early in YEARS:
         cfg = {}
-        ctx = {'early': early}
+        ctx = {}
         execute(funcs['miataBoardDefaultConfiguration'], cfg, ctx)
         execute(cases[etype], cfg, ctx)
         execute(funcs['miataAfterTuneDefaults'], cfg, ctx)

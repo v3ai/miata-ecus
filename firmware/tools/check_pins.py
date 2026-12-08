@@ -2,7 +2,7 @@
 """Cross-check the firmware pin map against the daughterboard design.
 
 Reads the MCU pin -> net map from scripts/design.py, then checks
-  - every MIATA_* define in firmware/board/board_configuration.cpp,
+  - every MIATA_* define in firmware/board/miata_pins.h,
   - the LED and wideband-link pins used in board_configuration.cpp / wideband_uart_flash.cpp / board.mk,
   - every pin in firmware/board/connectors/daughterboard.yaml (against the J1/J2 header nets too),
 and exits non-zero on any mismatch.
@@ -51,7 +51,7 @@ def expect(where, token, nets):
         errors.append(f'{where}: {token} is {port} = {net!r} on the board, expected one of {sorted(nets)}')
 
 
-# --- board_configuration.cpp defines ---------------------------------------------------------------------------
+# --- miata_pins.h defines -----------------------------------------------------------------------------------------
 DEFINES = {
     'IGN1': 'IGN1_CTL', 'IGN2': 'IGN2_CTL', 'IGN3': 'IGN3_CTL', 'IGN4': 'IGN4_CTL',
     'INJ1': 'INJ1_CTL', 'INJ2': 'INJ2_CTL', 'INJ3': 'INJ3_CTL', 'INJ4': 'INJ4_CTL',
@@ -122,7 +122,40 @@ for p in y['pins']:
     if port_net.get(port) != want:
         errors.append(f'yaml {p["pin"]} ({hnet}): {port} = {port_net.get(port)!r}, expected {want!r}')
 
+# TunerStudio year buttons: each sets its own engine type through TS_SET_ENGINE_TYPE, and miataApplyYearPreset has a
+# case for it. rusEFI re-applies the preset from the stored engine type alone (firmware update that changes the
+# settings layout, resetconfig), so two years sharing a type, or a year chosen by a board action, would come back as
+# the other year after such a reset.
+YEAR_TYPES = {'1989-93': 'MAZDA_MIATA_NA6', '1994-95': 'MAZDA_MIATA_NA94', '1996-97': 'MAZDA_MIATA_NA96',
+              '1999-2000': 'MAZDA_MIATA_NB1', '2001-02': 'MIATA_NB2_2001_02', '2003-05': 'MAZDA_MIATA_NB2'}
+board_h = open(os.path.join(BOARD, 'miata_board.h')).read()
+m = re.search(r'constexpr engine_type_e MIATA_NB2_2001_02 = engine_type_e::(\w+);', board_h)
+alias = {'MIATA_NB2_2001_02': m.group(1)} if m else {}
+if not m:
+    errors.append('miata_board.h: MIATA_NB2_2001_02 not found')
+commands = dict(re.findall(r'^(\w+)\s*=\s*"[^"\n]*TS_SET_ENGINE_TYPE_16_hex@@@@engine_type_e_(\w+)_16_hex@@"', open(
+    os.path.join(BOARD, 'board_commands.ini')).read(), re.M))
+buttons = re.findall(r'^commandButton\s*=\s*"([^"]+)",\s*(\w+)', open(
+    os.path.join(BOARD, 'board_popular_vehicles.ini')).read(), re.M)
+preset = open(os.path.join(BOARD, 'miata_board.cpp')).read()
+seen = {}
+for year, name in YEAR_TYPES.items():
+    hits = [(label, cmd) for label, cmd in buttons if label.startswith(year + ' ')]
+    if len(hits) != 1:
+        errors.append(f'board_popular_vehicles.ini: {len(hits)} buttons for {year}')
+        continue
+    label, cmd = hits[0]
+    sent = commands.get(cmd)
+    if sent != alias.get(name, name):
+        errors.append(f'{label}: {cmd} sets engine type {sent}, expected {alias.get(name, name)} ({name})')
+    if sent in seen:
+        errors.append(f'{label}: engine type {sent} is also {seen[sent]}\'s, so a reset cannot tell them apart')
+    seen[sent] = year
+    if not re.search(r'case (?:engine_type_e::)?%s:' % name, preset):
+        errors.append(f'miata_board.cpp: miataApplyYearPreset has no case {name} ({year})')
+
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
-print(f'pins OK: {len(found)} defines, {len(y["pins"])} connector entries, LEDs, CAN, knock and wideband link match design.py')
+print(f'pins OK: {len(found)} defines, {len(y["pins"])} connector entries, LEDs, CAN, knock and wideband link match design.py; '
+      f'{len(YEAR_TYPES)} year buttons, each its own engine type')

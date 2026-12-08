@@ -14,7 +14,23 @@ float miataGetThermistorSupplyVoltage(adc_channel_e channel);
 void miataBoardConfigOverrides();
 // Defaults for a fresh tune, before the year preset.
 void miataBoardDefaultConfiguration();
-// The five model-year presets (engine types MAZDA_MIATA_NA6/NA94/NA96/NB1/NB2).
+/**
+ * Engine type of the 2001-02 NB2 preset (no ignition sense on 4S, no main-relay control on 3H). 2003-05 is
+ * MAZDA_MIATA_NB2. The two need different stored engine types because rusEFI re-applies the year preset from the
+ * stored type alone: on boot after a firmware update that changes the settings layout ("preserving engine type") and
+ * on the console's resetconfig / rewriteconfig. A 2001-02 car stored as MAZDA_MIATA_NB2 would come back with ignition
+ * sense on its unwired 4S, read "key off" and get no fuel or spark.
+ *
+ * rusEFI has no Miata NB2 2001-02 type, so this borrows a slot it reserves as unused. Requirements:
+ *  - it reaches custom_board_applyUnknownType on this board: rusEFI handles UNUSED42 only under HW_PROTEUS;
+ *  - it fits TunerStudio's engineType field, bits [0:6] (TunerStudio shows it as "UNUSED42");
+ *  - if rusEFI renames or reuses the slot, this stops compiling: check the new meaning before picking another one.
+ */
+constexpr engine_type_e MIATA_NB2_2001_02 = engine_type_e::UNUSED42;
+static_assert(static_cast<int>(MIATA_NB2_2001_02) == 42, "board_commands.ini sends engine type UNUSED42 for 2001-02");
+static_assert(static_cast<int>(MIATA_NB2_2001_02) < 128, "TunerStudio's engineType field is 7 bits");
+
+// The six model-year presets: engine types MAZDA_MIATA_NA6 / NA94 / NA96 / NB1 / NB2 (2003-05) and MIATA_NB2_2001_02.
 void miataApplyYearPreset(engine_type_e engineType);
 // Runs after every engine preset.
 void miataAfterTuneDefaults(engine_type_e engineType);
@@ -24,5 +40,3 @@ void miataAfterTuneDefaults(engine_type_e engineType);
 void miataPeriodicSlowCallback();
 // rusEFI's NB base tables (VE, ignition, injector lag, cranking, idle; the VVT target table if vvt). miata_nb_tune.cpp
 void miataSetNbBaseTune(bool vvt);
-// Makes the next MAZDA_MIATA_NB2 preset the 2001-02 variant (no ignition sense, no main-relay control).
-void miataSelectNb2Early(bool early);

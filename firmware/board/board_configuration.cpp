@@ -148,14 +148,10 @@ static void miataBoardSlowCallback() {
 }
 
 static void miataBoardTsCommand(uint16_t /*subsystem*/, uint16_t index) {
+	// Popular Vehicles "2001-02" is not a board action: it sets engine type MIATA_NB2_2001_02 (miata_board.h) through
+	// TS_SET_ENGINE_TYPE like the other years, so the stored tune keeps it.
 	if (index == MIATA_TS_WBO_UART_FLASH) {
 		startWidebandUartFlash();
-	} else if (index == MIATA_TS_PRESET_NB2_EARLY) {
-		// Popular Vehicles "2001-02": the NB2 preset without ignition sense or main-relay control
-		miataSelectNb2Early(true);
-		setEngineType((int)engine_type_e::MAZDA_MIATA_NB2);
-		miataSelectNb2Early(false);
-		onApplyPreset();
 	}
 }
 

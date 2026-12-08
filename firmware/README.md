@@ -12,7 +12,7 @@ all four motherboards. You pick the model year in TunerStudio.
 | Path | What |
 |---|---|
 | `board/meta-info.env`, `board/board.mk` | Board name (`miata-ecu`), MCU, build flags. Also: OpenBLT bootloader, red error LED, knock ADC, the USART3 link, and where the wideband image comes from |
-| `board/miata_board.cpp`, `board/miata_pins.h` | Pin map, board facts (dividers, pull-ups, CAN2, MAP sensor), the five year presets and warning expiry |
+| `board/miata_board.cpp`, `board/miata_pins.h` | Pin map, board facts (dividers, pull-ups, CAN2, MAP sensor), the six year presets and warning expiry |
 | `board/miata_nb_tune.cpp` | The 1999-2005 base tune: rusEFI's NB fuel, ignition, injector-lag and VVT target tables, copied unchanged (this one file is GPL-3.0) |
 | `board/board_configuration.cpp` | Hooks the above into rusEFI and adds the hardware-only parts (LEDs, wideband flasher) |
 | `board/mcuconf.h` | rusEFI's STM32F4 clock settings with the 32 kHz oscillator off (PC14 is the fuel pump; there is no 32 kHz crystal) |
@@ -20,7 +20,7 @@ all four motherboards. You pick the model year in TunerStudio.
 | `board/wideband_uart_flash.cpp` | Programs the wideband MCU over its ROM serial bootloader |
 | `wideband/` | The wideband MCU's firmware: rusEFI's wideband controller sources with this board's STM32F103 port (`miata_f1/`), `build.sh`, and the built image the main firmware carries (`miata_wbo_f103.bin`) |
 | `board/connectors/daughterboard.yaml` | Pin names TunerStudio shows (J1/J2 header signals) |
-| `board/board_popular_vehicles.ini`, `board/board_commands.ini` | TunerStudio buttons: the five years and "Flash on-board wideband" |
+| `board/board_popular_vehicles.ini`, `board/board_commands.ini` | TunerStudio buttons: the six years and "Flash on-board wideband" |
 | `board/prepend.txt`, `board/knock_config.h` | TunerStudio menu switches, knock input |
 | `ext/rusefi` | rusEFI, as a git submodule pinned to the tested commit |
 | `tools/check_pins.py` | Checks every pin here against the board design (`scripts/design.py`) |
@@ -57,7 +57,7 @@ A blank board starts with the 1989–93 settings.
 | 1994-95 (NA8, 1.8) | `MAZDA_MIATA_NA94` | NA CAS | sequential | none (1C is the starter signal) | none (ALT driver = pressure regulator solenoid, not driven) |
 | 1996-97 (NA8, OBD-II) | `MAZDA_MIATA_NA96` | NA CAS | sequential | none | O2 heater on the VVT driver |
 | 1999-2000 (NB1) | `MAZDA_MIATA_NB1` | NB crank on HALL1, cam on HALL2 | sequential | none | O2 heater on VVT, alternator field on ALT (control off by default) |
-| 2001-02 (NB2, VVT) | `MAZDA_MIATA_NB2` without main relay or ignition sense | NB crank + VVT cam | sequential | none | VVT valve, alternator field (control off by default) |
+| 2001-02 (NB2, VVT) | `UNUSED42` (the board's `MIATA_NB2_2001_02`): the NB2 preset without main relay or ignition sense | NB crank + VVT cam | sequential | none | VVT valve, alternator field (control off by default) |
 | 2003-05 (NB2, VVT) | `MAZDA_MIATA_NB2` | NB crank + VVT cam | sequential | 4S | VVT valve, alternator field (control off by default), main relay (3H) |
 
 **Pick the right NB2 button.** 2001-02 and 2003-05 use the same motherboard but are wired differently. rusEFI cuts
@@ -66,6 +66,13 @@ harness carries an ignition-on wire (4S on 2003-05). Every other year uses batte
 which comes from the key-switched main relay. 1989-95 pin 1C is not ignition-on: it is the starter (START) signal, live
 only while cranking, so using it would cut fuel and spark the moment the key springs back. If an NB2
 gets no fuel or spark with the key on, check that you didn't pick 2003-05 on a 2001-02 car.
+
+The two NB2 buttons store different engine types, so the tune remembers which one you pressed. rusEFI applies the
+year's defaults again from the stored engine type after a firmware update that changes the settings layout, and on the
+console's `resetconfig`, and a 2001-02 car must not come back as a 2003-05 one. rusEFI has no type of its own for the
+2001-02 car, so the board uses one rusEFI leaves unused: TunerStudio shows it as **UNUSED42** under Engine type. That
+is the 2001-02 preset; leave it. Firmware before this change stored 2001-02 as `MAZDA_MIATA_NB2`: on a 2001-02 car set
+up with it, press 2001-02 again after updating.
 
 - **NA years** use rusEFI's own Miata presets (`setMazdaMiataNA6`, `setMazdaMiataNA94`, `setMazdaMiata96`), which
   include base fuel and ignition tables.

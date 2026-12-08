@@ -38,7 +38,6 @@ namespace {
 
 engine_type_e g_year;
 bool g_knockRequested;
-bool g_nb2Early; // build the 2001-02 variant of the NB2 preset
 
 // rusEFI's unit-test build has no software knock (the board build enables it in board.mk), and rusEFI refuses a tune
 // asking for it there. Record what the preset asked for, then switch it off for the simulation only.
@@ -58,9 +57,7 @@ std::string pinName(Gpio pin) {
 }
 
 void applyYearHook(engine_type_e) {
-	miataSelectNb2Early(g_nb2Early);
 	miataApplyYearPreset(g_year);
-	miataSelectNb2Early(false);
 }
 
 // On the real board resetConfigurationExt() calls DefaultConfiguration then ConfigOverrides (EFI_PROD_CODE only);
@@ -99,13 +96,19 @@ const char* yearName(engine_type_e t) {
 	case engine_type_e::MAZDA_MIATA_NA94: return "1994-95";
 	case engine_type_e::MAZDA_MIATA_NA96: return "1996-97";
 	case engine_type_e::MAZDA_MIATA_NB1: return "1999-2000";
-	case engine_type_e::MAZDA_MIATA_NB2: return g_nb2Early ? "2001-02" : "2003-05";
+	case MIATA_NB2_2001_02: return "2001-02";
+	case engine_type_e::MAZDA_MIATA_NB2: return "2003-05";
 	default: return "?";
 	}
 }
 
+// 2001-02 or 2003-05
+bool isNb2(engine_type_e t) {
+	return t == engine_type_e::MAZDA_MIATA_NB2 || t == MIATA_NB2_2001_02;
+}
+
 bool isNb(engine_type_e t) {
-	return t == engine_type_e::MAZDA_MIATA_NB1 || t == engine_type_e::MAZDA_MIATA_NB2;
+	return t == engine_type_e::MAZDA_MIATA_NB1 || isNb2(t);
 }
 
 class MiataEcu {
@@ -543,7 +546,7 @@ void runYear(engine_type_e year) {
 	printf("|firmwareError=%d\n", hasFirmwareError());
 	EXPECT_FALSE(hasFirmwareError()) << getCriticalErrorMessage();
 
-	if (year == engine_type_e::MAZDA_MIATA_NB2 && !g_nb2Early) {
+	if (year == engine_type_e::MAZDA_MIATA_NB2) {
 		EXPECT_TRUE(rec.get("mainRelay").last) << "2003-05 main relay held on";
 	}
 }
@@ -673,7 +676,7 @@ void checkConfiguration(engine_type_e year) {
 		EXPECT_NEAR(1.25f, engineConfiguration->injector.battLagCorrTable[0][6], 0.01) << "injector lag at 14 V";
 		EXPECT_NEAR(27.5f, config->crankingCycleBaseFuel[0][0], 0.1);
 		// VVT target table: 2001-05 only (30 kPa, 3000 rpm -> 20 degrees); the NB1 has no VVT
-		EXPECT_NEAR(year == engine_type_e::MAZDA_MIATA_NB2 ? 20 : 0, config->vvtTable1[0][3], 0.5);
+		EXPECT_NEAR(isNb2(year) ? 20 : 0, config->vvtTable1[0][3], 0.5);
 	} else {
 		// rusEFI's NA tables (setMapVeTable / miataNA_setIgnitionTable)
 		EXPECT_NEAR(650, config->veRpmBins[0], 0.5);
@@ -721,7 +724,8 @@ void checkConfiguration(engine_type_e year) {
 		EXPECT_NEAR(256, engineConfiguration->injector.flow, 0.1);
 		break;
 	case engine_type_e::MAZDA_MIATA_NB2:
-		if (g_nb2Early) {
+	case MIATA_NB2_2001_02:
+		if (year == MIATA_NB2_2001_02) {
 			EXPECT_EQ(EFI_ADC_NONE, engineConfiguration->ignKeyAdcChannel) << "2001-02: 4S not wired";
 		} else {
 			EXPECT_EQ(MIATA_IN_VIGN, engineConfiguration->ignKeyAdcChannel) << "2003-05: 4S ignition sense";
@@ -732,7 +736,7 @@ void checkConfiguration(engine_type_e year) {
 		EXPECT_EQ(MIATA_ALT, engineConfiguration->alternatorControlPin);
 		EXPECT_FALSE(engineConfiguration->isAlternatorControlEnabled) << "alternator control ships off until the field wire is checked";
 		EXPECT_EQ(250, engineConfiguration->alternatorPwmFrequency) << "stock NB ECU field PWM";
-		EXPECT_EQ(g_nb2Early ? Gpio::Unassigned : MIATA_MAINRLY, engineConfiguration->mainRelayPin);
+		EXPECT_EQ(year == MIATA_NB2_2001_02 ? Gpio::Unassigned : MIATA_MAINRLY, engineConfiguration->mainRelayPin);
 		EXPECT_NEAR(265, engineConfiguration->injector.flow, 0.1);
 		break;
 	default:
@@ -771,16 +775,25 @@ MIATA_YEAR_TESTS(NA8_1996_97, MAZDA_MIATA_NA96)
 MIATA_YEAR_TESTS(NB1_1999_2000, MAZDA_MIATA_NB1)
 MIATA_YEAR_TESTS(NB2_2003_05, MAZDA_MIATA_NB2)
 
-TEST(MiataYear, Configuration_NB2_2001_02) {
-	g_nb2Early = true;
-	checkConfiguration(engine_type_e::MAZDA_MIATA_NB2);
-	g_nb2Early = false;
-}
+TEST(MiataYear, Configuration_NB2_2001_02) { checkConfiguration(MIATA_NB2_2001_02); }
+TEST(MiataYear, Running_NB2_2001_02) { runYear(MIATA_NB2_2001_02); }
 
-TEST(MiataYear, Running_NB2_2001_02) {
-	g_nb2Early = true;
-	runYear(engine_type_e::MAZDA_MIATA_NB2);
-	g_nb2Early = false;
+// rusEFI re-applies the year preset from the stored engine type alone: after a firmware update that changes the
+// settings layout (flash_main.cpp, "preserving engine type") and on the console's resetconfig / rewriteconfig. Both NB2
+// variants must come back as themselves. Before 2001-02 had its own engine type, a 2001-02 tune was stored as
+// MAZDA_MIATA_NB2 and came back as 2003-05: ignition sense on its unwired 4S, so "key off" and no fuel or spark.
+TEST(MiataYear, Nb2VariantSurvivesResetFromStoredType) {
+	for (auto year : {MIATA_NB2_2001_02, engine_type_e::MAZDA_MIATA_NB2}) {
+		MiataEcu ecu(year);
+		engine_type_e stored = engineConfiguration->engineType;
+		EXPECT_EQ(year, stored) << yearName(year);
+		// the reset sees nothing but the stored type: the hook applies whatever g_year holds
+		g_year = stored;
+		resetConfigurationExt(boardCallback, static_cast<engine_type_e>(200));
+		bool early = year == MIATA_NB2_2001_02;
+		EXPECT_EQ(early ? EFI_ADC_NONE : MIATA_IN_VIGN, engineConfiguration->ignKeyAdcChannel) << yearName(year);
+		EXPECT_EQ(early ? Gpio::Unassigned : MIATA_MAINRLY, engineConfiguration->mainRelayPin) << yearName(year);
+	}
 }
 
 // ---- real captures ------------------------------------------------------------------------------------------------

@@ -10,6 +10,15 @@ Current boards: daughterboard rev 0.14; motherboards rev 0.20 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**Firmware (2026-12-08): the 2001–02 NB2 button keeps its year.** It used to store the same engine type as
+2003–05 (`MAZDA_MIATA_NB2`) and set the difference only while the button ran. rusEFI applies the year's defaults again
+from the stored engine type on boot after a firmware update that changes the settings layout, and on the console's
+`resetconfig`; a 2001–02 car then came back with the 2003–05 settings, ignition sense on its unwired pin 4S, and got no
+fuel or spark. 2001–02 now has its own engine type (rusEFI's unused slot 42, shown as UNUSED42 in TunerStudio), the
+unit tests reset each NB2 variant from its stored type, and `firmware/tools/check_pins.py` (CI) fails if two year
+buttons share an engine type. A 2001–02 car set up with older firmware: press 2001–02 again after updating
+([firmware/README.md](firmware/README.md#choosing-the-year)).
+
 **Motherboards rev 0.17, 1999–2000 and 2001–05 (2026-11-30):** footprints for a pull-up on the alternator
 control wire (1O / 3M), not fitted: D6 (1N4148W, SOD-123) and R43 (1k 1206) in series from 5 V to the alternator
 output, right of J5. The NB alternator's regulator takes a logic-level PWM signal on that wire; if it reads near 0 V

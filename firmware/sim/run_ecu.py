@@ -37,15 +37,32 @@ BOOT = (sorted(glob.glob(os.path.join(RUSEFI, 'bootloader/blbuild/openblt_*.elf'
 CAPTURES = os.path.join(os.path.dirname(RUSEFI), 'unit_tests/tests/trigger/resources')
 sys.path.insert(0, os.path.join(SIM, 'tools'))
 
-# engine_type_e values (rusEFI controllers/algo/engine_type_e.h)
+# engine_type_e values (rusEFI controllers/algo/engine_type_e.h); 2001-02 is the board's MIATA_NB2_2001_02 = UNUSED42
+# (firmware/board/miata_board.h)
 YEARS = {
-    '1989-93': dict(engine_type=34, family='NA', nb2_early=False, ign_sense=False, main_relay=False, vign='start'),
-    '1994-95': dict(engine_type=80, family='NA', nb2_early=False, ign_sense=False, main_relay=False, vign='start'),
-    '1996-97': dict(engine_type=10, family='NA', nb2_early=False, ign_sense=False, main_relay=False, vign=None),
-    '1999-2000': dict(engine_type=83, family='NB', nb2_early=False, ign_sense=False, main_relay=False, vign=None),
-    '2001-02': dict(engine_type=69, family='NB', nb2_early=True, ign_sense=False, main_relay=False, vign=None),
-    '2003-05': dict(engine_type=69, family='NB', nb2_early=False, ign_sense=True, main_relay=True, vign='key'),
+    '1989-93': dict(engine_type=34, family='NA', ign_sense=False, main_relay=False, vign='start'),
+    '1994-95': dict(engine_type=80, family='NA', ign_sense=False, main_relay=False, vign='start'),
+    '1996-97': dict(engine_type=10, family='NA', ign_sense=False, main_relay=False, vign=None),
+    '1999-2000': dict(engine_type=83, family='NB', ign_sense=False, main_relay=False, vign=None),
+    '2001-02': dict(engine_type=42, family='NB', ign_sense=False, main_relay=False, vign=None),
+    '2003-05': dict(engine_type=69, family='NB', ign_sense=True, main_relay=True, vign='key'),
 }
+# the rusEFI names of those numbers; check_engine_types() compares them with the rusEFI being run
+ENGINE_TYPE_NAMES = {'1989-93': 'MAZDA_MIATA_NA6', '1994-95': 'MAZDA_MIATA_NA94', '1996-97': 'MAZDA_MIATA_NA96',
+                     '1999-2000': 'MAZDA_MIATA_NB1', '2001-02': 'UNUSED42', '2003-05': 'MAZDA_MIATA_NB2'}
+
+
+def check_engine_types():
+    """Stop if a YEARS number no longer matches rusEFI's engine_type_e (a rusEFI update can renumber them)."""
+    hdr = os.path.join(RUSEFI, 'controllers/algo/engine_type_e.h')
+    if not os.path.exists(hdr):
+        print(f'note: {hdr} not found, engine type numbers not checked', flush=True)
+        return
+    vals = {k: int(v) for k, v in re.findall(r'^\s*(\w+)\s*=\s*(\d+)\s*,', open(hdr).read(), re.M)}
+    bad = [f'{y}: {ENGINE_TYPE_NAMES[y]} is {vals.get(ENGINE_TYPE_NAMES[y])} in rusEFI, {d["engine_type"]} here'
+           for y, d in YEARS.items() if vals.get(ENGINE_TYPE_NAMES[y]) != d['engine_type']]
+    if bad:
+        sys.exit('engine type numbers out of date:\n  ' + '\n  '.join(bad))
 
 # Output pins as PinRecorder inputs (port * 16 + pin), from firmware/board/miata_pins.h
 def pin_index(name):
@@ -345,7 +362,6 @@ def build_resc(year, out, probes, stim):
     reg = raw_symbol('_ZL16s_sensorRegistry')
     slow = symbol('PeriodicSlowController::PeriodicTask()')
     reset_cfg = symbol('resetConfigurationExt(engine_type_e)')
-    nb2 = symbol('nb2Early')
     # SetGlobalAdvanceImmediately: when every CPU sleeps (WFI), jump virtual time to the next event instead of waiting
     # for the host clock; the firmware sees the same timing, the run just takes less wall time
     L = ['using sysbus', 'emulation SetGlobalAdvanceImmediately true',
@@ -364,8 +380,7 @@ def build_resc(year, out, probes, stim):
          f'rec SetOutputFile @{rec}']
     # year select: the board's first boot builds a fresh tune with resetConfigurationExt(DEFAULT_ENGINE_TYPE); the
     # hook hands it this year's engine type instead (what TunerStudio's Popular Vehicles button does)
-    early = f'self.GetMachine().SystemBus.WriteByte({nb2:#x}, {1 if y["nb2_early"] else 0}); '
-    L.append(f'cpu AddHook {reset_cfg:#x} "from Antmicro.Renode.Peripherals.CPU import RegisterValue; {early}'
+    L.append(f'cpu AddHook {reset_cfg:#x} "from Antmicro.Renode.Peripherals.CPU import RegisterValue; '
              f'self.SetRegisterUnsafe(0, RegisterValue.Create({y["engine_type"]}, 32))"')
     sensors = json.dumps(SENSORS).replace('"', "'")
     L.append(f'cpu AddHook {slow:#x} "import sys, json; sys.miata_probes = sys.__dict__.get(\'miata_probes\') or '
@@ -648,6 +663,7 @@ def crc_image():
 
 
 def main():
+    check_engine_types()
     crc_image()
     ap = argparse.ArgumentParser()
     ap.add_argument('--years', default=','.join(YEARS))

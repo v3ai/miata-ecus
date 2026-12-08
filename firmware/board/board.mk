@@ -1,4 +1,5 @@
-# rusEFI board definition for the miata-ecus daughterboard (STM32F407VGT6).
+# rusEFI board definition for the miata-ecus daughterboard: STM32F405VGT6 from rev 0.12, STM32F407VGT6 before.
+# Both build as STM32F407xx (the same die; the F405 lacks only Ethernet and the camera port, neither used here).
 BOARDCPPSRC += $(BOARD_DIR)/board_configuration.cpp \
 	$(BOARD_DIR)/miata_board.cpp \
 	$(BOARD_DIR)/miata_nb_tune.cpp \

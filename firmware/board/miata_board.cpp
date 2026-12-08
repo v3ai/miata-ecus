@@ -1,8 +1,8 @@
 /**
  * @file miata_board.cpp
- * @brief Board defaults, pinned board facts and the five model-year presets of the miata-ecus board.
+ * @brief Board defaults, pinned board facts and the six model-year presets of the miata-ecus board.
  *
- * All five motherboards route the same daughterboard signals (OUT_INJ1, IN_HALL1, ...) to the right pins of their
+ * All four motherboards route the same daughterboard signals (OUT_INJ1, IN_HALL1, ...) to the right pins of their
  * year's harness connector, so one firmware serves every year. The year is picked in TunerStudio
  * (Popular Vehicles, see board_popular_vehicles.ini); that only changes engine facts and the few outputs whose job
  * differs between years (see miataApplyYearPreset()).
@@ -221,12 +221,6 @@ static void setProtections() {
 	copyArray(config->cltRevLimitRpm, { std::min(4000, hard), std::min(4500, hard), std::min(5500, hard), hard });
 }
 
-static bool nb2Early = false;
-
-void miataSelectNb2Early(bool early) {
-	nb2Early = early;
-}
-
 /**
  * Defaults for a fresh tune, before the year preset.
  */
@@ -346,7 +340,8 @@ static void setMiataNb1() {
 	// MAINRLY drives the VICS solenoid (3Q); rusEFI has no VICS strategy, so set it up as a GPPWM output if wanted.
 }
 
-static void setMiataNb2() {
+// early: the 2001-02 variant (engine type MIATA_NB2_2001_02), otherwise 2003-05 (MAZDA_MIATA_NB2).
+static void setMiataNb2(bool early) {
 	setMiataNbCommon();
 	strcpy(engineConfiguration->engineCode, "NB2");
 	engineConfiguration->injector.flow = 265;
@@ -354,7 +349,7 @@ static void setMiataNb2() {
 	engineConfiguration->injectorCompensationMode = ICM_FixedRailPressure;
 	miataSetNbBaseTune(true);
 
-	if (!nb2Early) {
+	if (!early) {
 		// 2003-05: the ECU holds the main relay (3H) and senses the key on 4S.
 		engineConfiguration->mainRelayPin = MIATA_MAINRLY;
 		setIgnitionSense();
@@ -421,7 +416,12 @@ void miataApplyYearPreset(engine_type_e engineType) {
 		setMiataNb1();
 		break;
 	case engine_type_e::MAZDA_MIATA_NB2:
-		setMiataNb2();
+		// 2003-05
+		setMiataNb2(false);
+		break;
+	case MIATA_NB2_2001_02:
+		// 2001-02: its own engine type, so the stored tune says which NB2 it is (see miata_board.h)
+		setMiataNb2(true);
 		break;
 	default:
 		firmwareError(ObdCode::CUSTOM_UNEXPECTED_ENGINE_TYPE, "Engine type %d is not set up for the miata-ecu board", (int)engineType);
