@@ -269,18 +269,33 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `.github/workflows/firmware.yaml` | CI: checks the pin map against the board design and builds the firmware |
 
 ## Rebuilding
+**The released board files are the source of truth.** Each board was built from scratch once, then changed in place
+by change orders: scripts that edit the finished board and keep its routing (`castellate_daughter.sh`,
+`daughter_rev14.sh`, `castellate_mb.sh`, `j5_mb.sh`, `mb_rev19.sh`, `mb_links.sh`, `mb_altpu.sh`, `mb_rev20.sh`; each
+names its input revision in its header, and [CHANGES.md](CHANGES.md) says which one made each revision). A
+from-scratch build is a different board: its own routing, and the daughterboard comes out in the rev 0.12 layout with
+1x40 pin headers, which `castellate_daughter.sh` turns into the castellated edges. To change a released board, write
+a change order against it and finish with `reexport.sh` ([Making a release](#making-a-release)).
+
 You need:
-- **KiCad 7.0** with its Python `pcbnew` module, and `kicad-cli`;
+- **KiCad 7.0** with its Python `pcbnew` module and `kicad-cli`, and its symbol and footprint libraries
+  (`kicad-symbols`, `kicad-footprints`). The board files are kept in KiCad 7's format;
+- **KiCad 9's `pcbnew`** for most change-order steps and for `reexport.sh`'s DRC (KiCad 7's `kicad-cli` has no
+  `pcb drc`). The scripts call it as `$K9`: a Python command whose `import pcbnew` loads KiCad 9's module, for example
+  `K9="env PYTHONPATH=/path/to/kicad9/python /usr/bin/python3"`. They read and write the KiCad 7 text themselves and
+  carry the copper back with `backport_copper.py`, so the files stay KiCad 7;
 - **Python 3** with `shapely` 2, `numpy`, `scipy`, `Pillow`, `openpyxl` and `matplotlib`;
+- **a C compiler** (`cc`): the finishing router builds `scripts/fastgrid.c` on first use;
 - **`rsvg-convert`**, for the renders.
 
-```sh
-# daughterboard: build, route, finish, then the release folder
-LAYERS=6 scripts/daughter_make.sh work/daughter
-scripts/daughter_release.sh work/daughter/finished.kicad_pcb out/daughterboard
+`scripts/placement_drift.py all` lists, per released board, every part that is not where the build scripts would
+place it (0 on every board at the time of writing: the change orders' moves have been carried back into
+`placement.py` and the year modules).
 
-# a motherboard: <year module> <short name> <rev>, e.g. 1999-2000
-scripts/mb_make.sh mb_nb1 9900 0.9      # writes mb/release_9900
+```sh
+# from scratch (not the released boards, see above)
+LAYERS=6 scripts/daughter_make.sh work/daughter        # rev 0.12 layout; then castellate_daughter.sh, daughter_rev14.sh
+scripts/mb_make.sh mb_nb1 9900 0.9                       # <year module> <short name> <rev>: writes mb/release_9900
 ```
 
 Routing takes 10–40 minutes per motherboard and about an hour for the daughterboard.

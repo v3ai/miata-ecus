@@ -28,4 +28,5 @@ python3 "$S/clean_dangling.py" routed_f.kicad_pcb routed_f.kicad_pcb >> finish_r
 python3 "$S/flip_headers.py" routed_f.kicad_pcb flipped.kicad_pcb > finish.log 2>&1
 python3 "$S/daughter_finish.py" flipped.kicad_pcb finished.kicad_pcb >> finish.log 2>&1
 python3 "$S/drc.py" finished.kicad_pcb drc.txt > drc.log 2>&1 || true
-echo "made $W/finished.kicad_pcb (then run daughter_patch.py finished.kicad_pcb patched.kicad_pcb)"
+echo "made $W/finished.kicad_pcb: the rev 0.12 layout with pin headers. Then daughter_patch.py, castellate_daughter.sh"
+echo "and the later change orders (README.md, Rebuilding): the released board is not this file"

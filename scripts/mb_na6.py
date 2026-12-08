@@ -290,19 +290,19 @@ def placement():
     # JST S08B-PUDSS-1: pin 1 at the given point, odd pins in this row, even pins 2 mm nearer the edge, the body's
     # mating face 12.1 mm from pin 1's row = on the board edge (y = 161.5)
     P['J2'] = (21.5, 149.4, 0)
-    P['F1'] = (44.0, 143.0, 90)
+    P['F1'] = (32.5, 136.5, 270)       # rev 0.20 / 0.16 (scripts/mb_rev20.py): right of J2's heater pin
     P['J4'] = (80.0, 157.6, 0)
     P['R2'] = (73.5, 151.0, 90)
     P['R3'] = (86.5, 151.0, 90)
     P['U4'] = (80.0, 149.0, 0)
-    # MAP: rotated 90 deg clockwise in rev 0.2 (port points into the board, leads on the
-    # right), lying flat between the USB-C and the H6 boss; filter caps beside its pins
-    P['U2'] = (124.0, 142.0, 90)
-    P['C1'] = (143.6, 140.6, 90)
-    P['C2'] = (143.6, 136.6, 90)
-    P['C3'] = (143.6, 148.0, 90)
-    # AUX box header, body centred on the board below the daughterboard (set in mb_build)
-    P['J5'] = ('centre', W / 2, dy + dpl.BOARD_H + 11.0, -90)     # rev 0.9: 16 mm lower, with the daughterboard
+    # MAP (rev 0.20 / 0.16, scripts/mb_rev20.py): barb pointing straight at the bottom edge between J2 and J4, its
+    # filter caps in a column right of its leads
+    P['U2'] = (51.4, 146.0, 180)
+    P['C3'] = (61.0, 127.6, 0)
+    P['C1'] = (61.0, 130.0, 0)
+    P['C2'] = (61.0, 132.4, 0)
+    # AUX header (rev 0.20 / 0.16): right-angle, pin 1 here, shroud face on the bottom edge
+    P['J5'] = (124.0, 148.1, -90)
     C.protection_place(P)
     # 1989-93 injector clamps (D3 / D4, below): above JD1 by its injector pins (under the daughterboard up to rev 0.15)
     # year / option jumpers in the margins beside the daughterboard, where they can be reached with it fitted (the

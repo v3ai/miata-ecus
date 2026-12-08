@@ -134,8 +134,8 @@ def protection_place(P, vvt=True):
     P['F4'] = (100.0, dy + dpl.BOARD_H + 11.0, 0)          # beside J5
     P['D5'] = (101.0, dy + dpl.BOARD_H + 5.0, 0)           # boost valve freewheel diode, above F4
     # flex pull-up and arming pull-down: between JD2 and the AUX header
-    P['R35'] = (70.0, dy + dpl.BOARD_H + 4.0, 0)
-    P['R36'] = (76.0, dy + dpl.BOARD_H + 4.0, 0)
+    P['R35'] = (132.0, 153.0, 0)       # rev 0.20 / 0.16 (scripts/mb_rev20.py): right of J5, in open board
+    P['R36'] = (132.0, 156.0, 0)
     return P
 
 

@@ -59,6 +59,11 @@ def build(out):
     missing = []
     for part in design.parts:
         lib, name = part['fp'].split(':')
+        if part['fp'] == design.FP['CAST40']:
+            # J1 / J2 are built as 1x40 pin headers: route.py and flip_headers.py work on those, and
+            # castellate_daughter.sh (the rev 0.13 change order) turns the finished board's headers into the
+            # castellated edges (miata_ecu:Castellated_1x40_P2.54mm, a footprint only that step makes)
+            lib, name = 'Connector_PinHeader_2.54mm', 'PinHeader_1x40_P2.54mm_Vertical'
         fp = pcbnew.FootprintLoad(FPROOT + lib + '.pretty', name)
         fp.SetReference(part['ref'])
         fp.SetValue(part['value'])
