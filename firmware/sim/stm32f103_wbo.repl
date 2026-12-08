@@ -1,4 +1,4 @@
-// STM32F103C8 as wired on the miata-ecus daughterboard (wideband controller U2), for Renode 1.15.
+// STM32F103C8 as wired on the miata-ecus daughterboard (wideband controller U102), for Renode 1.15.
 // Built from Renode's platforms/cpus/stm32f103.repl with what that file lacks for this firmware: flash at its real
 // size with the boot alias at 0 (so a reset re-reads the vector table), RCC, flash controller, ADC1, DMA1, timers
 // TIM2/3/4, bxCAN, AFIO, the unique-ID and DBGMCU registers. Load models/STM32F1ADC.cs and models/STM32F1Flash.cs

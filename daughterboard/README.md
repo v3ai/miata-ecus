@@ -322,9 +322,10 @@ new parts have new numbers.
 | `miata_ecu_daughter.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7.0.11 project: root schematic, board (opens in 8/9) |
 | `mcu / power / outputs / inputs / connectors / wideband .kicad_sch` | Schematic sub-sheets, one per functional block |
 | `miata_ecu_daughter_schematic.pdf` | All schematic pages as a PDF |
-| `fab/miata-ecu-daughterboard-rev0.13_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (6-layer, castellated holes) |
-| `fab/miata-ecu-daughterboard-rev0.13_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.13_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
-| `fab/miata-ecu-daughterboard-rev0.13_self_order_bom.csv` | What you order and fit yourself: nothing from rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
+| `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (6-layer, castellated holes) |
+| `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
+| `fab/miata-ecu-daughterboard-rev0.14_self_order_bom.csv` | What you order and fit yourself: nothing since rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
+| `fab/miata-ecu-daughterboard-rev0.14_costed_bom.csv` | Every part with its JLCPCB / LCSC price (2026-11-17 snapshot, made outside this repo: see the top-level README) |
 | `fab/drc_report.txt`, `fab/track_current.txt` | KiCad DRC; track width against current, layer by layer (`scripts/track_current.py`) |
 | `miata_ecu_daughterboard_parts.xlsx` | Parts list by function, J1/J2 pinout, MCU pin map |
 | `../scripts/` (repo top level) | The design source: `design.py` (parts + netlist), `placement.py`, `build_pcb.py`, `route.py`, `wideband.py` (the wideband circuit, mapped from the FOME module in `wideband_ref/` under its MIT licence), `wb_clean.py` (its rev 0.3 placement and heater copper; `wb_preview.py` draws a placement preview), `wb_build.py` (the rev 0.2 transplant, kept for reference), `daughter_finish.py`, `tab_copper.py` (the drivers' drain copper), `hand_route.py` / `hand_route_all.py` / `clean_dangling.py` (the rev 0.8 hand routes and cleanup) |

@@ -141,9 +141,9 @@ jobs:
           name: miata_wbo_f103
           path: /tmp/wbo/miata_wbo_f103.*
 
-  # Verification: the board's real configuration code running inside rusEFI's engine simulator (all five years,
+  # Verification: the board's real configuration code running inside rusEFI's engine simulator (all six year presets,
   # real NA/NB trigger captures), the end-to-end harness check, the wideband flasher against an AN3155 bootloader
-  # model, the main-MCU image checks, and the circuit simulations. See firmware/VERIFICATION.md.
+  # model, the main-MCU image checks, and the circuit simulations. See VERIFICATION.md.
   simulate:
     runs-on: ubuntu-latest
     steps:
