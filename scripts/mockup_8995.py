@@ -17,6 +17,7 @@ Not routed: every track and via in the bottom strip (below y 169, where the daug
 taken out, so KiCad shows the connections as ratsnest; the ground pour is filled again. The released board files are
 not touched. Run with KiCad 7's python (pcbnew).
 """
+import math
 import os
 import sys
 
@@ -31,11 +32,15 @@ SHEET = '/Wideband, MAP, USB, AUX/'   # local nets carry their sheet path
 
 # ---- 1. J5: Micro-Fit 3.0 2x10 vertical
 J5_LIB, J5_FP = 'Connector_Molex', 'Molex_Micro-Fit_3.0_43045-2012_2x10_P3.00mm_Vertical'
-J5_PIN1 = (165.5, 175.6)              # footprint at 0 degrees: pins 1-10 at y 175.6 rightwards, 11-20 at y 178.6, latch below
+J5_PIN1 = (165.5, 180.0)              # footprint at 0 degrees: pins 1-10 at y 180 rightwards, 11-20 at y 183, latch below
 # Micro-Fit pin -> IDC pin: the IDC header's pairs (1/2, 3/4 ...) become the columns (1/11, 2/12 ...)
 J5_MAP = {k: 2 * k - 1 for k in range(1, 11)} | {10 + k: 2 * k for k in range(1, 11)}
-BAND1_Y, BAND2_Y = 182.8, 189.0       # pins 1-10's names hang from y 182.8, pins 11-20's from 189.0
+# the names on either side, each in line with its pin column: pins 1-10's above the header, reading up from just above
+# its outline (local y -2.47 -> 177.53), pins 11-20's below it, hanging from just below its outline (local y 5.01 ->
+# 185.01; the latch, local x 12.8-14.2, falls between two columns)
+ABOVE_Y, BELOW_Y = 176.9, 185.7
 NUM_DX = 1.6
+J5_REF_AT = (160.0, 175.0)            # up and left of the header, clear of its outline (the library's place is among the names)
 
 # ---- 2. J2: Innovate's LSU 4.9 sensor cable (38870 8 ft, 38900 3 ft, 38890 18 ft; the old numbers 3887 / 3890 /
 # 3889). Its controller end is a Molex Micro-Fit 3.0 2x4 receptacle (43025-0800 type, 3.0 mm pitch), so the board takes
@@ -59,13 +64,15 @@ J2 = {
 
 # ---- 3. U2 and the parts that follow it
 MOVES = {
-    'U2': (224.0, 196.0, 180),        # barb tip at (220, 211.08), 0.4 mm inside the bottom edge; leads at y 179.49
-    'C3': (233.6, 177.6, 0),          # IN_MAP filter, pad 1 toward U2's pin 1 (230.35, 179.49), as on rev 0.20
-    'C1': (233.6, 180.0, 0),          # V5_SENS
-    'C2': (233.6, 182.4, 0),          # V5_SENS
-    'R35': (159.5, 175.6, 0),         # flex-fuel pull-up, left of J5 (was under U2's new place)
-    'R36': (159.5, 178.6, 0),         # nitrous pull-down
+    'R35': (159.5, 180.0, 0),         # flex-fuel pull-up, left of J5 (was under U2's new place)
+    'R36': (159.5, 183.0, 0),         # nitrous pull-down
 }
+# U2 turned 180 degrees, barb down, its tip 0.4 mm inside the bottom edge (y 196 -> tip at 211.08, leads at y 179.49).
+# Its x is set so that the gap from USB-C J4's silkscreen (right side) to the bottom-left corner of U2's barb outline
+# equals the gap from J2's silkscreen (right side) to J4's (left side): J2 and U2 stand evenly either side of USB-C.
+U2_Y = 196.0
+# C1-C3 in a column right of U2's leads, 3.25 mm right of its pin 1 as on rev 0.20 (pad 1 toward the leads)
+U2_CAPS = {'C3': (9.6, -18.4), 'C1': (9.6, -16.0), 'C2': (9.6, -13.6)}     # offsets from U2's origin
 REV_TEXT = ('rev 0.20', 'rev 0.21 MOCKUP')
 
 KEEP = []                             # pcbnew 7: an item taken off the board must outlive the board's use
@@ -123,6 +130,34 @@ def swap(board, ref, lib, name, value, nets, x, y, a):
     return new
 
 
+def silk_x(fp):
+    """left and right x (mm) of a footprint's silkscreen drawings, line widths included, texts left out"""
+    xs = []
+    for g in fp.GraphicalItems():
+        if g.GetLayer() == pcbnew.F_SilkS and not isinstance(g, pcbnew.FP_TEXT):
+            bb = g.GetBoundingBox()
+            xs += [bb.GetLeft(), bb.GetRight()]
+    return pcbnew.ToMM(min(xs)), pcbnew.ToMM(max(xs))
+
+
+def barb_corner_x(u2):
+    """x (mm) of the outer edge of the bottom-left corner of U2's barb outline (U2 turned 180 degrees, barb down):
+    the lowest points of its silkscreen polygons are the barb's tip corners; the left one, less half the line width"""
+    # KiCad 7 keeps a footprint polygon's points in the footprint's own frame: turned and moved onto the board here
+    pos, r = u2.GetPosition(), math.radians(u2.GetOrientationDegrees())
+    c, sn = math.cos(r), math.sin(r)
+    pts = []
+    for g in u2.GraphicalItems():
+        if g.GetLayer() == pcbnew.F_SilkS and not isinstance(g, pcbnew.FP_TEXT) and g.GetShape() == pcbnew.SHAPE_T_POLY:
+            o = g.GetPolyShape().Outline(0)
+            for i in range(o.PointCount()):
+                lx, ly = o.CPoint(i).x, o.CPoint(i).y
+                pts.append((pos.x + lx * c + ly * sn, pos.y - lx * sn + ly * c, g.GetWidth()))
+    low = max(p[1] for p in pts)
+    x, _y, w = min(p for p in pts if p[1] > low - 1000)
+    return pcbnew.ToMM(x - w / 2)
+
+
 def netname(board, short):
     for n in (short, SHEET + short):
         if board.FindNet(n):
@@ -146,7 +181,8 @@ def main(src, dst):
         assert old[str(idc)].split('/')[-1] == net, (idc, old[str(idc)], net)
     nets = {str(mf): old[str(idc)] for mf, idc in J5_MAP.items()}
     j5 = swap(board, 'J5', J5_LIB, J5_FP, 'Micro-Fit 2x10', nets, *J5_PIN1, 0)
-    j5  # the library footprint's reference already stands above the header
+    j5.Reference().SetPosition(pt(*J5_REF_AT))
+    j5.Value().SetVisible(False)                      # the fab layer's value text lay across the lower names
 
     # J2
     if J2:
@@ -158,6 +194,16 @@ def main(src, dst):
 
     for ref, at in MOVES.items():
         place(fp_of(board, ref), *at)
+
+    # U2: placed, then slid sideways to the matched gap
+    u2, j4 = fp_of(board, 'U2'), fp_of(board, 'J4')
+    place(u2, 224.0, U2_Y, 180)
+    gap = silk_x(j4)[0] - silk_x(fp_of(board, 'J2'))[1]
+    x = 224.0 + (silk_x(j4)[1] + gap) - barb_corner_x(u2)
+    place(u2, x, U2_Y, 180)
+    for ref, (dx, dy) in U2_CAPS.items():
+        place(fp_of(board, ref), x + dx, U2_Y + dy, 0)
+    print(f'U2 at x {x:.3f}: gaps J2-J4 {gap:.3f}, J4-U2 barb {barb_corner_x(u2) - silk_x(j4)[1]:.3f} mm')
 
     # board texts: J5's old names and numbers, J2's AEM legend; the title's revision
     names = {n for n, _ in PINS.values()} | {'1', '2', '19', '20'}
@@ -176,8 +222,10 @@ def main(src, dst):
     x0, y0 = J5_PIN1
     for mf, idc in J5_MAP.items():
         col, row2 = (mf - 1) % 10, mf > 10
-        text(board, PINS[idc][0], x0 + 3.0 * col, BAND2_Y if row2 else BAND1_Y, 90, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
-    mid1, mid2 = BAND1_Y + 2.4, BAND2_Y + 2.4
+        # at 90 degrees, justify left runs the name up from (x, y), justify right runs it down from there
+        text(board, PINS[idc][0], x0 + 3.0 * col, BELOW_Y if row2 else ABOVE_Y, 90,
+             pcbnew.GR_TEXT_H_ALIGN_RIGHT if row2 else pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    mid1, mid2 = ABOVE_Y - 2.4, BELOW_Y + 2.4
     text(board, '1', x0 - NUM_DX, mid1, 0, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
     text(board, '11', x0 - NUM_DX, mid2, 0, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
     text(board, '10', x0 + 27 + NUM_DX, mid1)
