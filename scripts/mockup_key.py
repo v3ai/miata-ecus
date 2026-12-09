@@ -5,7 +5,7 @@ pins J1.1-2 land on the motherboard's HTR_GND lands JD2.39-40 and its ground pin
 straight into ground), using a part the motherboard already has, so nothing new is bought. Not routed.
 
   - The daughterboard gets a half-moon notch (radius NOTCH_R) in the middle of its right edge, which has no
-    castellations. The radius is what fits: the microSD socket J4 and the status LEDs D1-D5 come to 3.3 / 3.7 mm from
+    castellations. The microSD socket J4 and the status LEDs D1-D5 come to 3.3 / 3.7 mm from
     the edge's middle.
   - The motherboard's D5 (SS34 in SMA, the boost valve's freewheel diode, OUT_BOOST to AUX_VBAT, about 2.1 mm tall)
     moves into the notch, across the module's edge: its AUX_VBAT pad (cathode) and the inner part of its body in the
@@ -27,7 +27,7 @@ import pcbnew
 
 DX, DY = 14.5, 42.0                  # the module's place on every motherboard: its (0, 0) at the board's (14.5, 42)
 EDGE_X, MID_Y = 225.0, 88.0          # the daughterboard's right edge, and its middle (y 52.75 to 123.25)
-NOTCH_R = 3.0
+NOTCH_R = 3.3
 KEY_REF = 'D5'
 KEY_GAP = 0.3                        # notch edge to D5's body / pads, the right way round
 # D5 (KiCad Diode_SMD:D_SMA) at 0 degrees: pad 1 (cathode, AUX_VBAT) at x -2.0, pad 2 (anode, OUT_BOOST) at +2.0, pads
@@ -86,14 +86,23 @@ def cut_notch(board):
 
 
 def drop_gnd_vias(board, x, y, r):
-    """GND stitching vias whose copper comes within r of (x, y) taken out; returns how many"""
+    """GND stitching vias whose copper comes within r of (x, y) taken out, with the short GND stubs to them that come
+    as near (the pads they joined stay on the GND pours); returns how many vias"""
     c = pt(x, y)
     gone = [t for t in board.GetTracks() if t.GetClass() == 'PCB_VIA' and t.GetNetname() == 'GND'
             and (t.GetPosition() - c).EuclideanNorm() - t.GetWidth() / 2 < mm(r)]
+    nv = len(gone)
+    for t in board.GetTracks():
+        if t.GetClass() == 'PCB_VIA' or t.GetNetname() != 'GND':
+            continue
+        s, e = t.GetStart(), t.GetEnd()
+        d = seg_dist_rect(pcbnew.ToMM(s.x), pcbnew.ToMM(s.y), pcbnew.ToMM(e.x), pcbnew.ToMM(e.y), x, y, x, y)
+        if d - pcbnew.ToMM(t.GetWidth()) / 2 < r:
+            gone.append(t)
     for t in gone:
         board.Remove(t)
     KEEP.extend(gone)
-    return len(gone)
+    return nv, len(gone) - nv
 
 
 def seg_dist_rect(ax, ay, bx, by, x0, y0, x1, y1):
@@ -178,10 +187,10 @@ def main(db_src, mb_src, out):
     inside = check_geometry()
     db = pcbnew.LoadBoard(db_src)
     cut_notch(db)
-    nv = drop_gnd_vias(db, EDGE_X, MID_Y, NOTCH_R + 0.6)
+    nv, nt = drop_gnd_vias(db, EDGE_X, MID_Y, NOTCH_R + 0.6)
     pcbnew.ZONE_FILLER(db).Fill(db.Zones())
     db.Save(os.path.join(out, 'miata_ecu_daughter_key.kicad_pcb'))
-    print(f'daughterboard: notch r {NOTCH_R} at ({EDGE_X}, {MID_Y}); {nv} GND stitching vias taken out')
+    print(f'daughterboard: notch r {NOTCH_R} at ({EDGE_X}, {MID_Y}); {nv} GND stitching vias and {nt} GND stubs taken out')
 
     mb = pcbnew.LoadBoard(mb_src)
     d5 = fp_of(mb, KEY_REF)

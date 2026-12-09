@@ -9,7 +9,7 @@ HTR_GND lands JD2.39-40, and its ground pins land on the battery lands, which pu
 
 **The key:**
 
-- **On the daughterboard:** a half-moon notch, radius 3.0 mm, in the middle of its right edge at (225, 88). That edge
+- **On the daughterboard:** a half-moon notch, radius 3.3 mm, in the middle of its right edge at (225, 88). That edge
   has no castellations.
 - **On the motherboard:** **D5**, a part every motherboard already has, moves into the notch.
   - **What it is:** the boost valve's freewheel diode, an SS34 in SMA (DO-214AC, LCSC C8678, about 2.0-2.4 mm tall),
@@ -18,12 +18,13 @@ HTR_GND lands JD2.39-40, and its ground pins land on the battery lands, which pu
   - **Where:** centre (240.22, 130), 0 degrees. It straddles the module's edge (x 239.5). Its cathode pad (AUX_VBAT)
     and the inner 1.63 mm of its body are inside the notch. Its anode pad (OUT_BOOST) is outside the module, toward
     JP6, where OUT_BOOST already runs (JD1.37 to JP6.3).
-- **Right way round:** the notch's edge clears D5's body and pads by 0.31 mm.
+- **Right way round:** the notch's edge clears D5's body and pads by 0.61 mm.
 - **Turned 180 degrees:** the right edge has no notch. The module comes down on D5's body (5 mm² of it under solid
   board) and stands about 2 mm up, off every land, so it cannot be soldered that way.
-- **Why the radius is 3.0 mm:** the daughterboard's microSD socket J4 and status LEDs come to 3.3 and 3.7 mm from the
-  middle of the edge, so 3.0 mm is about as big as it can get there. That is why D5 straddles the edge rather than
-  sitting wholly inside the notch: its footprint's body is 4.7 x 3.1 mm and its pads 6.5 mm end to end, which would
+- **Why the radius is 3.3 mm:** it was 3.0 mm, made 10% bigger for more room round D5 (D5 stayed put, so its gap
+  doubled and the turned module still lands on the same 1.63 mm of its body). The daughterboard's microSD socket J4
+  and status LEDs come to 3.3 and 3.7 mm from the middle of the edge, so 3.3 mm is about as big as it can get there.
+  That is why D5 straddles the edge rather than sitting wholly inside the notch: its footprint's body is 4.7 x 3.1 mm and its pads 6.5 mm end to end, which would
   need a radius of about 4.5 mm.
 
 Made by [scripts/mockup_key.py](../../scripts/mockup_key.py) from the released daughterboard (rev 0.14) and the 1989-95
@@ -70,8 +71,9 @@ they can't serve.
 
 ## What changed
 
-- **Daughterboard:** the right edge's Edge.Cuts line is split round a 3.0 mm arc at y 88. No GND stitching via was
-  near enough to need taking out. The planes are filled again and pull back from the new edge.
+- **Daughterboard:** the right edge's Edge.Cuts line is split round a 3.3 mm arc at y 88. One GND stitching via
+  near it is taken out, with the 0.5 mm F.Cu stub from the RUN LED's GND pad to it (the pad stays on the F.Cu GND
+  pour). The planes are filled again and pull back from the new edge.
 - **Motherboard:**
   - D5 moved from (201, 173) to (240.22, 130), its reference to (242.1, 127.4), clear of the module outline.
   - The IN_AUX3 track along y 130 (module to JP6.1) and one GND stitching via under D5 are taken out. IN_AUX3 has to be

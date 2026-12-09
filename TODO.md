@@ -52,7 +52,7 @@ item links to them.
   for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG. The mockup tries
   a Micro-Fit 3.0 2x10 (20-24 AWG).
 - [ ] **Make sure a daughterboard cannot go on backwards.** The castellated module is soldered flat onto the lands;
-  today only silkscreen orientation marks show which way round it goes. Mockup of a half-moon notch (r 3 mm) in the
+  today only silkscreen orientation marks show which way round it goes. Mockup of a half-moon notch (r 3.3 mm) in the
   middle of the module's right edge, with the motherboard's existing D5 (SS34, SMA) moved into it, so no new part:
   turned 180 degrees, the module sits on D5, about 2 mm off its lands.
   [mockups/2026-12_module-key](mockups/2026-12_module-key/README.md). Still to do: measure D5's height, check the spot
