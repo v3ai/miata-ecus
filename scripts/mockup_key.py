@@ -1,22 +1,23 @@
-"""mockup_key.py <daughterboard.kicad_pcb> <motherboard.kicad_pcb> <out dir> <variant>
+"""mockup_key.py <daughterboard.kicad_pcb> <motherboard.kicad_pcb> <out dir>
 
 A mockup of a key that stops the castellated daughterboard being soldered on turned 180 degrees (turned, its battery
 pins J1.1-2 land on the motherboard's HTR_GND lands JD2.39-40 and its ground pins on the battery lands: battery
-straight into ground). Not routed.
+straight into ground), using a part the motherboard already has, so nothing new is bought. Not routed.
 
-  - The daughterboard gets a half-moon notch (radius NOTCH_R) cut into its outline where the edge has no
-    castellations.
-  - The motherboard gets a post standing in each notch: an SMT round standoff JLCPCB places with the other SMT parts,
-    Sinhoo SMTSO3030CTJ (LCSC C2915308; PEM SMTSO-M3-3ET pattern: brass, 5.56 mm across, 3 mm above the board, shank
-    in a 4.22 mm hole, solder pad 6.2 mm or more). It is on GND.
-  Turned 180 degrees, a notch is no longer over its post: the post holds the module 3 mm up, off every land.
+  - The daughterboard gets a half-moon notch (radius NOTCH_R) in the middle of its right edge, which has no
+    castellations. The radius is what fits: the microSD socket J4 and the status LEDs D1-D5 come to 3.3 / 3.7 mm from
+    the edge's middle.
+  - The motherboard's D5 (SS34 in SMA, the boost valve's freewheel diode, OUT_BOOST to AUX_VBAT, about 2.1 mm tall)
+    moves into the notch, across the module's edge: its AUX_VBAT pad (cathode) and the inner part of its body in the
+    notch, its OUT_BOOST pad outside the module, toward JP6, where OUT_BOOST already runs (JD1.37 to JP6.3).
+    Placed the right way round, the notch's edge clears D5's body and pads by KEY_GAP. Turned 180 degrees, the right
+    edge has no notch: the module's edge comes down on D5's body (1.63 mm of it is inside the outline) and stands about
+    2 mm up on it, off its lands.
 
-Variants (VARIANTS) give the notches in the daughterboard's own coordinates; the motherboard's are the same + (DX, DY)
-(the module's place on the motherboards: 114.5, 94.75 to 239.5, 165.25). The places were chosen by scanning both
-boards for room (mockups/2026-12_module-key/README.md). On the daughterboard the planes are filled again so they pull
-back from the new edge; on the motherboard any track or via the post's pad would touch is taken out (listed).
-Run with KiCad 7's python (pcbnew). Writes <out dir>/miata_ecu_daughter_key<variant>.kicad_pcb and
-<out dir>/miata_mb_8995_key<variant>.kicad_pcb.
+Writes <out dir>/miata_ecu_daughter_key.kicad_pcb and <out dir>/miata_mb_8995_key.kicad_pcb. On the daughterboard the
+planes are filled again (they pull back from the new edge) and GND stitching vias too near it go. On the motherboard the
+tracks D5's new place cuts (IN_AUX3 along y 130) and GND stitching vias under it go, and the module-outline silkscreen
+is broken round it; the tracks to D5 are left to routing. Run with KiCad 7's python (pcbnew).
 """
 import math
 import os
@@ -24,22 +25,19 @@ import sys
 
 import pcbnew
 
-DX, DY = 14.5, 42.0
-NOTCH_R = 3.3              # post radius 2.78 + 0.52 mm all round
-POST_D, PAD_D, HOLE_D = 5.56, 6.2, 4.22
-# variant -> [(edge, along)]: edge 'left' (x 100) / 'right' (x 225) / 'top' (y 52.75) / 'bottom' (y 123.25) of the
-# daughterboard, `along` the coordinate along that edge (y for left / right, x for top / bottom) of the notch's centre
-VARIANTS = {
-    'A': [('right', 64.0)],                    # right short edge, upper part: clear on all six layers; on the
-                                               # motherboard 2.0 mm from the nearest track (HARN_2Z, B.Cu) and clear
-                                               # of JP6's BOOST label (at 62 the post's pad touched it)
-    'B': [('left', 104.0)],                    # left short edge, lower middle: 2.4 mm clear on the module, 2.6 mm on
-                                               # the motherboard
-    'C': [('left', 104.0), ('right', 64.0)],   # both: turned 180 degrees they would need notches at left 72 / right
-                                               # 92; each also locates the module on its lands
-}
-EDGES = {'left': (100.0, None, (1, 0)), 'right': (225.0, None, (-1, 0)),
-         'top': (None, 52.75, (0, 1)), 'bottom': (None, 123.25, (0, -1))}
+DX, DY = 14.5, 42.0                  # the module's place on every motherboard: its (0, 0) at the board's (14.5, 42)
+EDGE_X, MID_Y = 225.0, 88.0          # the daughterboard's right edge, and its middle (y 52.75 to 123.25)
+NOTCH_R = 3.0
+KEY_REF = 'D5'
+KEY_GAP = 0.3                        # notch edge to D5's body / pads, the right way round
+# D5 (KiCad Diode_SMD:D_SMA) at 0 degrees: pad 1 (cathode, AUX_VBAT) at x -2.0, pad 2 (anode, OUT_BOOST) at +2.0, pads
+# 2.5 x 1.8; body (fab) 4.7 x 3.1. Its centre KEY_OUT outside the module's edge: the inner pad reaches 3.25 - 0.72 =
+# 2.53 mm in (its corner, half-width 0.9, at 2.69 from the notch's centre), the body 2.35 - 0.72 = 1.63 mm (its corner,
+# half-width 1.55, at 2.25)
+KEY_OUT = 0.72
+KEY_AT = (EDGE_X + DX + KEY_OUT, MID_Y + DY, 0)
+BODY = (2.35, 1.55)                  # D_SMA body half-sizes (the KiCad footprint's fab outline)
+PADS = [(-2.0, 1.25, 0.9), (2.0, 1.25, 0.9)]    # (x, half-length, half-width)
 KEEP = []
 
 
@@ -51,82 +49,40 @@ def pt(x, y):
     return pcbnew.VECTOR2I(mm(x), mm(y))
 
 
-def centre(edge, along):
-    x, y, _n = EDGES[edge]
-    return (x, along) if x is not None else (along, y)
+def fp_of(board, ref):
+    found = [f for f in board.GetFootprints() if f.GetReference() == ref]
+    assert len(found) == 1, (ref, len(found))
+    return found[0]
 
 
-def cut_notch(board, edge, along):
-    """the straight Edge.Cuts line along `edge` split round a half-moon into the board"""
-    cx, cy = centre(edge, along)
-    nx, ny = EDGES[edge][2]
-    tx, ty = ny, nx                          # along the edge (either sign)
+def cut_notch(board):
+    """the right edge's straight Edge.Cuts line split round a half-moon into the board"""
     line = None
     for d in board.GetDrawings():
         if d.GetLayer() == pcbnew.Edge_Cuts and isinstance(d, pcbnew.PCB_SHAPE) and d.GetShape() == pcbnew.SHAPE_T_SEGMENT:
             s, e = d.GetStart(), d.GetEnd()
-            seg = ((pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)), (pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)))
-            on = all(abs((p[0] - cx) * nx + (p[1] - cy) * ny) < 1e-3 for p in seg)
-            ts = sorted(((p[0] - cx) * tx + (p[1] - cy) * ty) for p in seg)
-            if on and ts[0] < -NOTCH_R and ts[1] > NOTCH_R:
-                line = (d, seg)
-    assert line, (edge, along, 'no straight edge there')
-    d, (a, b) = line
-    w = d.GetWidth()
-    board.Remove(d)
-    KEEP.append(d)
-    ta = (a[0] - cx) * tx + (a[1] - cy) * ty
-    p1 = (cx + tx * NOTCH_R * (1 if ta > 0 else -1), cy + ty * NOTCH_R * (1 if ta > 0 else -1))   # the end toward a
-    p2 = (2 * cx - p1[0], 2 * cy - p1[1])
-    for s, e in ((a, p1), (p2, b)):
+            if abs(pcbnew.ToMM(s.x) - EDGE_X) < 1e-3 and abs(pcbnew.ToMM(e.x) - EDGE_X) < 1e-3:
+                line = d
+    assert line, 'no straight right edge'
+    ys = sorted((pcbnew.ToMM(line.GetStart().y), pcbnew.ToMM(line.GetEnd().y)))
+    assert ys[0] < MID_Y - NOTCH_R and ys[1] > MID_Y + NOTCH_R
+    w = line.GetWidth()
+    board.Remove(line)
+    KEEP.append(line)
+    for a, b in ((ys[0], MID_Y - NOTCH_R), (MID_Y + NOTCH_R, ys[1])):
         g = pcbnew.PCB_SHAPE(board)
         g.SetShape(pcbnew.SHAPE_T_SEGMENT)
-        g.SetStart(pt(*s))
-        g.SetEnd(pt(*e))
+        g.SetStart(pt(EDGE_X, a))
+        g.SetEnd(pt(EDGE_X, b))
         g.SetLayer(pcbnew.Edge_Cuts)
         g.SetWidth(w)
         board.Add(g)
     arc = pcbnew.PCB_SHAPE(board)
     arc.SetShape(pcbnew.SHAPE_T_ARC)
-    arc.SetArcGeometry(pt(*p1), pt(cx + nx * NOTCH_R, cy + ny * NOTCH_R), pt(*p2))
+    arc.SetArcGeometry(pt(EDGE_X, MID_Y - NOTCH_R), pt(EDGE_X - NOTCH_R, MID_Y), pt(EDGE_X, MID_Y + NOTCH_R))
     arc.SetLayer(pcbnew.Edge_Cuts)
     arc.SetWidth(w)
     board.Add(arc)
-
-
-def post_footprint(board, ref, x, y):
-    """the SMT standoff: one plated pad round the shank's hole, on GND; its body on the fab layer"""
-    fp = pcbnew.FOOTPRINT(board)
-    fp.SetFPID(pcbnew.LIB_ID('ecu_mb', 'SMT_Standoff_M3_D5.56_H3_Pad6.2'))
-    fp.SetReference(ref)
-    fp.SetValue('SMTSO3030CTJ')
-    fp.SetAttributes(pcbnew.FP_SMD)
-    fp.Reference().SetVisible(False)
-    fp.Value().SetLayer(pcbnew.F_Fab)
-    pad = pcbnew.PAD(fp)
-    pad.SetNumber('1')
-    pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-    pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-    pad.SetSize(pcbnew.VECTOR2I(mm(PAD_D), mm(PAD_D)))
-    pad.SetDrillSize(pcbnew.VECTOR2I(mm(HOLE_D), mm(HOLE_D)))
-    ls = pcbnew.LSET.AllCuMask()
-    ls.AddLayer(pcbnew.F_Mask)
-    ls.AddLayer(pcbnew.B_Mask)
-    ls.AddLayer(pcbnew.F_Paste)
-    pad.SetLayerSet(ls)
-    fp.Add(pad)
-    for layer, r, w in ((pcbnew.F_Fab, POST_D / 2, 0.1), (pcbnew.F_CrtYd, NOTCH_R - 0.05, 0.05)):
-        c = pcbnew.FP_SHAPE(fp)
-        c.SetShape(pcbnew.SHAPE_T_CIRCLE)
-        c.SetLayer(layer)
-        c.SetWidth(mm(w))
-        c.SetStart0(pt(0, 0))
-        c.SetEnd0(pt(r, 0))
-        fp.Add(c)
-    board.Add(fp)
-    fp.SetPosition(pt(x, y))
-    pad.SetNet(board.FindNet('GND'))
-    return fp
 
 
 def drop_gnd_vias(board, x, y, r):
@@ -140,30 +96,56 @@ def drop_gnd_vias(board, x, y, r):
     return len(gone)
 
 
-def clip_silk(board, x, y, r):
-    """board silkscreen lines crossing the circle (x, y, r) cut short at it (the module's outline over a post)"""
+def seg_dist_rect(ax, ay, bx, by, x0, y0, x1, y1):
+    """distance (mm) from segment a-b to the rectangle (x0, y0)-(x1, y1); 0 if they meet (sampled along the segment)"""
+    n = max(2, int(math.hypot(bx - ax, by - ay) / 0.05))
+    best = 1e9
+    for i in range(n + 1):
+        px, py = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+        best = min(best, math.hypot(max(x0 - px, 0, px - x1), max(y0 - py, 0, py - y1)))
+    return best
+
+
+def clear_rect(board, x0, y0, x1, y1, gap):
+    """tracks (not GND) and vias (any) coming within gap of the rectangle taken out; returns their nets"""
+    gone = []
+    for t in list(board.GetTracks()):
+        w = pcbnew.ToMM(t.GetWidth()) / 2
+        if t.GetClass() == 'PCB_VIA':
+            p = t.GetPosition()
+            d = seg_dist_rect(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), x0, y0, x1, y1)
+        elif t.GetNetname() == 'GND':
+            continue
+        else:
+            s, e = t.GetStart(), t.GetEnd()
+            d = seg_dist_rect(pcbnew.ToMM(s.x), pcbnew.ToMM(s.y), pcbnew.ToMM(e.x), pcbnew.ToMM(e.y), x0, y0, x1, y1)
+        if d - w < gap:
+            gone.append(t)
+    for t in gone:
+        board.Remove(t)
+    KEEP.extend(gone)
+    return sorted({t.GetNetname().split('/')[-1] + (' via' if t.GetClass() == 'PCB_VIA' else '') for t in gone})
+
+
+def clip_silk_rect(board, x0, y0, x1, y1):
+    """vertical board silkscreen lines through the rectangle (the module outline's right side) cut short at it"""
     n = 0
     for d in list(board.GetDrawings()):
         if not (isinstance(d, pcbnew.PCB_SHAPE) and d.GetLayer() == pcbnew.F_SilkS
                 and d.GetShape() == pcbnew.SHAPE_T_SEGMENT):
             continue
         (ax, ay), (bx, by) = [(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)) for p in (d.GetStart(), d.GetEnd())]
-        vx, vy = bx - ax, by - ay
-        A, B, C = vx * vx + vy * vy, 2 * (vx * (ax - x) + vy * (ay - y)), (ax - x) ** 2 + (ay - y) ** 2 - r * r
-        disc = B * B - 4 * A * C
-        if A == 0 or disc <= 0:
-            continue
-        t1, t2 = (-B - math.sqrt(disc)) / (2 * A), (-B + math.sqrt(disc)) / (2 * A)
-        if t2 <= 0 or t1 >= 1:
+        if not (abs(ax - bx) < 1e-6 and x0 <= ax <= x1 and min(ay, by) < y1 and max(ay, by) > y0):
             continue
         board.Remove(d)
         KEEP.append(d)
-        for u0, u1 in ((0.0, t1), (t2, 1.0)):
-            if u1 - u0 > 1e-6 and 0 <= u0 < 1 and 0 < u1 <= 1:
+        lo, hi = min(ay, by), max(ay, by)
+        for a, b in ((lo, y0), (y1, hi)):
+            if b - a > 1e-6:
                 g = pcbnew.PCB_SHAPE(board)
                 g.SetShape(pcbnew.SHAPE_T_SEGMENT)
-                g.SetStart(pt(ax + u0 * vx, ay + u0 * vy))
-                g.SetEnd(pt(ax + u1 * vx, ay + u1 * vy))
+                g.SetStart(pt(ax, a))
+                g.SetEnd(pt(ax, b))
                 g.SetLayer(pcbnew.F_SilkS)
                 g.SetWidth(d.GetWidth())
                 board.Add(g)
@@ -171,55 +153,50 @@ def clip_silk(board, x, y, r):
     return n
 
 
-def clear_round(board, x, y, r):
-    """tracks and vias (not GND) within r of (x, y) taken out; returns their nets"""
-    gone = []
-    c = pt(x, y)
-    for t in list(board.GetTracks()):
-        if t.GetNetname() == 'GND':
-            continue
-        if t.GetClass() == 'PCB_VIA':
-            dist = (t.GetPosition() - c).EuclideanNorm()
-        else:
-            s, e = t.GetStart(), t.GetEnd()
-            vx, vy, wx, wy = e.x - s.x, e.y - s.y, c.x - s.x, c.y - s.y
-            k = max(0.0, min(1.0, (wx * vx + wy * vy) / float(vx * vx + vy * vy or 1)))
-            dist = math.hypot(s.x + k * vx - c.x, s.y + k * vy - c.y)
-        if dist - t.GetWidth() / 2 < mm(r):
-            gone.append(t)
-    for t in gone:
-        board.Remove(t)
-    KEEP.extend(gone)
-    return sorted({t.GetNetname() for t in gone})
+def key_rects(frame='daughter'):
+    """D5's body and pads as rectangles (x0, y0, x1, y1), in the daughterboard's frame or the motherboard's"""
+    cx, cy = EDGE_X + KEY_OUT, MID_Y
+    if frame == 'mother':
+        cx, cy = cx + DX, cy + DY
+    return [(cx - BODY[0], cy - BODY[1], cx + BODY[0], cy + BODY[1])] + \
+           [(cx + px - hl, cy - hw, cx + px + hl, cy + hw) for px, hl, hw in PADS]
 
 
-def main(db_src, mb_src, out, variant):
-    notches = VARIANTS[variant]
+def check_geometry():
+    """right way round, every corner of D5's body and pads on the module's side of its edge is at least KEY_GAP inside
+    the notch; turned, the body reaches more than 1 mm in under solid board. Returns how far it reaches in."""
+    for x0, y0, x1, y1 in key_rects():
+        for x, y in ((x0, y0), (x0, y1)):
+            if x < EDGE_X:
+                assert math.hypot(x - EDGE_X, y - MID_Y) <= NOTCH_R - KEY_GAP + 1e-9, (x, y)
+    inside = EDGE_X - key_rects()[0][0]
+    assert inside > 1.0, inside
+    return inside
+
+
+def main(db_src, mb_src, out):
+    inside = check_geometry()
     db = pcbnew.LoadBoard(db_src)
-    for edge, along in notches:
-        cut_notch(db, edge, along)
-        n = drop_gnd_vias(db, *centre(edge, along), NOTCH_R + 0.6)     # 0.5 mm copper to the new edge, and a little
-        print(f'variant {variant}: daughterboard notch {edge} at {along}: {n} GND stitching vias taken out')
+    cut_notch(db)
+    nv = drop_gnd_vias(db, EDGE_X, MID_Y, NOTCH_R + 0.6)
     pcbnew.ZONE_FILLER(db).Fill(db.Zones())
-    db.Save(os.path.join(out, f'miata_ecu_daughter_key{variant}.kicad_pcb'))
+    db.Save(os.path.join(out, 'miata_ecu_daughter_key.kicad_pcb'))
+    print(f'daughterboard: notch r {NOTCH_R} at ({EDGE_X}, {MID_Y}); {nv} GND stitching vias taken out')
 
     mb = pcbnew.LoadBoard(mb_src)
-    for k, (edge, along) in enumerate(notches, 1):
-        cx, cy = centre(edge, along)
-        x, y = cx + DX, cy + DY
-        nets = clear_round(mb, x, y, PAD_D / 2 + 0.25)
-        nv = drop_gnd_vias(mb, x, y, PAD_D / 2 + 0.6)       # their holes too near the post's 4.22 mm hole
-        ns = clip_silk(mb, x, y, PAD_D / 2 + 0.25)
-        fp = post_footprint(mb, f'MP{k}', x, y)
-        lib = os.path.join(out, 'ecu_mb.pretty')
-        if k == 1 and os.path.isdir(lib):                   # the footprint into the mockup's own library
-            pcbnew.FootprintSave(lib, fp)
-        print(f'variant {variant}: notch {edge} at {along} -> post MP{k} at ({x:.2f}, {y:.2f}); '
-              f'motherboard tracks taken out: {", ".join(nets) or "none"}; {nv} GND stitching vias taken out; '
-              f'{ns} silkscreen lines cut round it')
+    d5 = fp_of(mb, KEY_REF)
+    x, y, a = KEY_AT
+    d5.SetPosition(pt(x, y))
+    d5.SetOrientationDegrees(a)
+    d5.Reference().SetPosition(pt(x + 1.9, y - 2.6))    # off the module outline's silkscreen line
+    x0, y0, x1, y1 = x - 3.25, y - BODY[1], x + 3.25, y + BODY[1]
+    gone = clear_rect(mb, x0, y0, x1, y1, 0.25)
+    ns = clip_silk_rect(mb, x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3)
     pcbnew.ZONE_FILLER(mb).Fill(mb.Zones())
-    mb.Save(os.path.join(out, f'miata_mb_8995_key{variant}.kicad_pcb'))
+    mb.Save(os.path.join(out, 'miata_mb_8995_key.kicad_pcb'))
+    print(f'motherboard: {KEY_REF} at ({x:.2f}, {y:.2f}), {a} degrees; its body reaches {inside:.2f} mm inside the '
+          f'module outline; taken out: {", ".join(gone) or "nothing"}; {ns} silkscreen lines cut')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:4])
