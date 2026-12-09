@@ -41,8 +41,16 @@ item links to them.
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **Connector mockup on 1989-95** ([mockups/2026-12_1989-95](mockups/2026-12_1989-95/README.md), not routed):
+  J5 as a vertical Molex Micro-Fit 3.0 2x10 above the USB-C, J2 for Innovate's LSU 4.9 cable (Micro-Fit 2x4) between
+  the left edge and the USB-C, the MAP sensor back on the right with its barb down. Review it, then make it a revision
+  (schematic, routing, INSTALL.md case openings, J5 pin map) and carry it to the other three boards.
+- [ ] **Innovate LSU 4.9 cable pinout:** nobody publishes it. Buy a 3 ft cable (38900), map its 8 Micro-Fit cavities
+  to the Bosch pins with a meter, check whether the trim resistor (RT) is carried, then set J2's nets (provisional in
+  the mockup).
 - [ ] **20-pin male / female connector pair for at least 20 AWG wire.** The add-on header J5 is a 2x10 IDC box header
-  for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG.
+  for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG. The mockup tries
+  a Micro-Fit 3.0 2x10 (20-24 AWG).
 - [ ] **Make sure a daughterboard cannot go on backwards.** The castellated module is soldered flat onto the lands;
   today only silkscreen orientation marks show which way round it goes.
 - [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see

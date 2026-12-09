@@ -1,0 +1,195 @@
+"""mockup_8995.py <released miata_mb_8995.kicad_pcb (rev 0.20, KiCad 7)> <out.kicad_pcb>
+
+A placement mockup of the next 1989-95 motherboard revision, not routed: three changes on the bottom of the board.
+
+  1. J5, the add-on header, becomes a vertical Molex Micro-Fit 3.0 2x10 (43045-2012, 3.0 mm pitch, 20-24 AWG
+     terminals): the ribbon-cable IDC header took only ribbon wire. It goes back to the centre of the board above the
+     USB-C port, where the ordered boards (2026-11) and rev 0.19 had it, latch toward the board edge.
+     Molex numbers a 2x10 Micro-Fit 1-10 along one row and 11-20 along the other, not odd / even like the IDC header,
+     so the pins are renumbered; each pair of signals stays together across the two rows (J5_MAP).
+  2. J2, the wideband sensor plug, takes Innovate Motorsports' LSU 4.9 sensor cable instead of AEM's harness
+     (J2_FP / J2_NETS), on the bottom edge between the board's left edge and the USB-C port. F1 (heater fuse) follows
+     J2's heater pin; the silkscreen legend names Innovate's cable.
+  3. U2, the MAP sensor, goes back to the right-hand side near its place up to rev 0.19 (224, 192), turned so its barb
+     still points straight down at the bottom edge; C1-C3 follow it, R35 / R36 move from under it to beside J5.
+
+Not routed: every track and via in the bottom strip (below y 169, where the daughterboard's lower land row ends) is
+taken out, so KiCad shows the connections as ratsnest; the ground pour is filled again. The released board files are
+not touched. Run with KiCad 7's python (pcbnew).
+"""
+import os
+import sys
+
+import pcbnew
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from j5_labels import PINS                                      # noqa: E402  IDC pin -> (silkscreen name, net)
+
+FPLIB = os.environ.get('KICAD7_FOOTPRINT_DIR', '/usr/share/kicad/footprints')
+STRIP_Y = 169.0                       # tracks and vias below this line go (the land row ends at 167.3)
+SHEET = '/Wideband, MAP, USB, AUX/'   # local nets carry their sheet path
+
+# ---- 1. J5: Micro-Fit 3.0 2x10 vertical
+J5_LIB, J5_FP = 'Connector_Molex', 'Molex_Micro-Fit_3.0_43045-2012_2x10_P3.00mm_Vertical'
+J5_PIN1 = (165.5, 175.6)              # footprint at 0 degrees: pins 1-10 at y 175.6 rightwards, 11-20 at y 178.6, latch below
+# Micro-Fit pin -> IDC pin: the IDC header's pairs (1/2, 3/4 ...) become the columns (1/11, 2/12 ...)
+J5_MAP = {k: 2 * k - 1 for k in range(1, 11)} | {10 + k: 2 * k for k in range(1, 11)}
+BAND1_Y, BAND2_Y = 182.8, 189.0       # pins 1-10's names hang from y 182.8, pins 11-20's from 189.0
+NUM_DX = 1.6
+
+# ---- 2. J2: Innovate's LSU 4.9 sensor cable (38870 8 ft, 38900 3 ft, 38890 18 ft; the old numbers 3887 / 3890 /
+# 3889). Its controller end is a Molex Micro-Fit 3.0 2x4 receptacle (43025-0800 type, 3.0 mm pitch), so the board takes
+# the right-angle Micro-Fit header 43045-0802 (gold; LCSC C505074), mating face on the bottom edge. Innovate publishes
+# no pinout for the 8 cavities and none was found anywhere: the nets below are PROVISIONAL, the Bosch sensor's own
+# order (1 IP, 2 VM, 3 heater -, 4 heater +, 5 trim RT, 6 UN) on Molex circuits 1-6, 7 / 8 empty, until a cable is
+# measured (mockup README).
+J2_PIN1 = (149.5, 201.8)              # turned 180 degrees: pins 1-4 run left from x 149.5 at y 201.8, 5-8 at y 198.8;
+#                                       the mating face is local y -8.92 -> y 210.72, its silkscreen inside the edge
+J2 = {
+    'lib': 'Connector_Molex', 'fp': 'Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal',
+    'value': 'Innovate LSU 4.9 cable', 'at': (*J2_PIN1, 180),
+    'nets': {'1': 'LSU_IP', '2': 'LSU_VM', '3': 'LSU_HTR_N', '4': 'HTR_PWR', '5': 'LSU_RT', '6': 'LSU_UN',
+             '7': '', '8': ''},
+    # F1 (heater fuse) above J2's heater + pin (provisionally pin 4 at x 140.5): pad 1 VBAT_IN up, pad 2 down
+    'moves': {'F1': (140.5, 191.5, 270)},
+    'ref_at': (155.8, 203.0),
+    'legend': [('INNOVATE LSU 4.9 CABLE', 115.0, 199.0), ('38870 / 38900 / 38890', 115.0, 201.0),
+               ('PINOUT NOT CHECKED', 115.0, 203.0)],
+}
+
+# ---- 3. U2 and the parts that follow it
+MOVES = {
+    'U2': (224.0, 196.0, 180),        # barb tip at (220, 211.08), 0.4 mm inside the bottom edge; leads at y 179.49
+    'C3': (233.6, 177.6, 0),          # IN_MAP filter, pad 1 toward U2's pin 1 (230.35, 179.49), as on rev 0.20
+    'C1': (233.6, 180.0, 0),          # V5_SENS
+    'C2': (233.6, 182.4, 0),          # V5_SENS
+    'R35': (159.5, 175.6, 0),         # flex-fuel pull-up, left of J5 (was under U2's new place)
+    'R36': (159.5, 178.6, 0),         # nitrous pull-down
+}
+REV_TEXT = ('rev 0.20', 'rev 0.21 MOCKUP')
+
+KEEP = []                             # pcbnew 7: an item taken off the board must outlive the board's use
+H, T = 1.0, 0.15                      # silkscreen text: 1.0 mm high, 0.15 mm lines (JLCPCB's minimum)
+
+
+def fp_of(board, ref):
+    found = [f for f in board.GetFootprints() if f.GetReference() == ref]
+    assert len(found) == 1, (ref, len(found))
+    return found[0]
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def pt(x, y):
+    return pcbnew.VECTOR2I(mm(x), mm(y))
+
+
+def place(fp, x, y, a):
+    fp.SetPosition(pt(x, y))
+    fp.SetOrientationDegrees(a)
+
+
+def text(board, s, x, y, angle=0, justify=pcbnew.GR_TEXT_H_ALIGN_LEFT):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(s)
+    t.SetLayer(pcbnew.F_SilkS)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(H), mm(H)))
+    t.SetTextThickness(mm(T))
+    t.SetHorizJustify(justify)
+    t.SetPosition(pt(x, y))
+    t.SetTextAngleDegrees(angle)
+    board.Add(t)
+
+
+def swap(board, ref, lib, name, value, nets, x, y, a):
+    """footprint `ref` replaced by library footprint lib:name, same schematic link, pads given nets (pad -> net)"""
+    old = fp_of(board, ref)
+    new = pcbnew.FootprintLoad(os.path.join(FPLIB, lib + '.pretty'), name)
+    assert new, (lib, name)
+    new.SetFPID(pcbnew.LIB_ID(lib, name))
+    new.SetReference(ref)
+    new.SetValue(value)
+    new.SetPath(old.GetPath())
+    board.Remove(old)
+    KEEP.append(old)
+    board.Add(new)
+    place(new, x, y, a)
+    for p in new.Pads():
+        n = p.GetNumber()
+        if n in nets and nets[n]:
+            p.SetNet(board.FindNet(nets[n]))
+    return new
+
+
+def netname(board, short):
+    for n in (short, SHEET + short):
+        if board.FindNet(n):
+            return n
+    raise KeyError(short)
+
+
+def main(src, dst):
+    board = pcbnew.LoadBoard(src)
+
+    # bottom strip unrouted
+    gone = [t for t in board.GetTracks()
+            if (t.GetStart().y > mm(STRIP_Y) or t.GetEnd().y > mm(STRIP_Y))]
+    for t in gone:
+        board.Remove(t)
+    KEEP.extend(gone)
+
+    # J5
+    old = {p.GetNumber(): p.GetNetname() for p in fp_of(board, 'J5').Pads()}
+    for idc, (_name, net) in PINS.items():
+        assert old[str(idc)].split('/')[-1] == net, (idc, old[str(idc)], net)
+    nets = {str(mf): old[str(idc)] for mf, idc in J5_MAP.items()}
+    j5 = swap(board, 'J5', J5_LIB, J5_FP, 'Micro-Fit 2x10', nets, *J5_PIN1, 0)
+    j5  # the library footprint's reference already stands above the header
+
+    # J2
+    if J2:
+        j2 = swap(board, 'J2', J2['lib'], J2['fp'], J2['value'],
+                  {pad: (netname(board, n) if n else '') for pad, n in J2['nets'].items()}, *J2['at'])
+        j2.Reference().SetPosition(pt(*J2['ref_at']))      # the library's place for it is beyond the board edge
+        for ref, at in J2.get('moves', {}).items():
+            place(fp_of(board, ref), *at)
+
+    for ref, at in MOVES.items():
+        place(fp_of(board, ref), *at)
+
+    # board texts: J5's old names and numbers, J2's AEM legend; the title's revision
+    names = {n for n, _ in PINS.values()} | {'1', '2', '19', '20'}
+    for d in list(board.GetDrawings()):
+        if not isinstance(d, pcbnew.PCB_TEXT):
+            continue
+        p, s = d.GetPosition(), d.GetText()
+        if s in names and p.y > mm(185) and mm(195) < p.x < mm(230):
+            board.Remove(d)
+            KEEP.append(d)
+        elif J2 and abs(p.x - mm(108.6)) < 1000 and p.y > mm(190):
+            board.Remove(d)
+            KEEP.append(d)
+        elif s.startswith('Miata ECU motherboard') and REV_TEXT[0] in s:
+            d.SetText(s.replace(*REV_TEXT))
+    x0, y0 = J5_PIN1
+    for mf, idc in J5_MAP.items():
+        col, row2 = (mf - 1) % 10, mf > 10
+        text(board, PINS[idc][0], x0 + 3.0 * col, BAND2_Y if row2 else BAND1_Y, 90, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    mid1, mid2 = BAND1_Y + 2.4, BAND2_Y + 2.4
+    text(board, '1', x0 - NUM_DX, mid1, 0, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    text(board, '11', x0 - NUM_DX, mid2, 0, pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    text(board, '10', x0 + 27 + NUM_DX, mid1)
+    text(board, '20', x0 + 27 + NUM_DX, mid2)
+    if J2:
+        for s, x, y in J2['legend']:
+            text(board, s, x, y)
+
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.Save(dst)
+    print(f'{len(gone)} tracks / vias taken out below y {STRIP_Y}; saved {dst}')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:3])

@@ -1,0 +1,130 @@
+# 1989-95 motherboard: connector mockup (2026-12-09)
+
+A placement mockup for the next 1989-95 motherboard revision, **not routed**. Three changes on the bottom of the
+board, tried on this one board before they go to the others. The released board
+([motherboards/1989-95](../../motherboards/1989-95/), rev 0.20) is unchanged; this board is made from it by
+[scripts/mockup_8995.py](../../scripts/mockup_8995.py) (KiCad 7's python):
+
+```
+python3 scripts/mockup_8995.py motherboards/1989-95/miata_mb_8995.kicad_pcb mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb
+scripts/render_strip.sh mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb mockups/2026-12_1989-95/renders/mockup_bottom.png
+```
+
+Every track and via below y 169 (the daughterboard's lower land row ends at 167.3) is taken out, so KiCad shows those
+connections as ratsnest; the ground pour is filled again. Only the PCB changed: the schematic, BOM, CPL and the
+docs (INSTALL.md's case openings, J5's pin map) still describe rev 0.20.
+
+| | |
+|---|---|
+| Mockup | ![mockup](renders/mockup_bottom.png) |
+| Rev 0.20 (released) | ![rev 0.20](renders/rev0.20_bottom.png) |
+
+## 1. J5: vertical Molex Micro-Fit 3.0 2x10
+
+- **Part:** Molex 43045-2012, the vertical through-hole header with pegs, 3.0 mm pitch. It mates with the 43025-2000
+  receptacle and 43030 crimp terminals, which take 20-24 AWG wire. A ribbon-cable plug took far thinner wire.
+  - Mini-Fit Jr (5566-20A, 4.2 mm pitch) would also take 16-18 AWG, but a 2x10 is about 46 mm long against
+    Micro-Fit's 34 mm.
+- **Place:** back in the centre above the USB-C port, where the ordered boards (2026-11) and rev 0.19 had the vertical
+  IDC header.
+  - Pins 1-10 are at y 175.6, x 165.5 to 192.5, and pins 11-20 are 3 mm below.
+  - The latch faces the board edge, so it can be pressed from the USB-C side and not from under the daughterboard.
+- **Pin names:** on the silkscreen below the header, one band per row (pins 1-10, then 11-20).
+- **R35 / R36:** the flex-fuel pull-up and the nitrous pull-down move to its left.
+- **Pin numbering:** Molex numbers a dual-row Micro-Fit 1-10 along one row and 11-20 along the other, not odd/even
+  like the IDC header. Each IDC pair keeps its column, so the pin numbers change:
+
+| Micro-Fit pin | Signal | IDC pin (rev 0.20) | | Micro-Fit pin | Signal | IDC pin (rev 0.20) |
+|---|---|---|---|---|---|---|
+| 1 | IGN3 | 1 | | 11 | IGN4 | 2 |
+| 2 | BOOST | 3 | | 12 | ALT | 4 |
+| 3 | RELAY | 5 | | 13 | KNOCK | 6 |
+| 4 | VR1+ | 7 | | 14 | VR1- | 8 |
+| 5 | VR2+ | 9 | | 15 | VR2- | 10 |
+| 6 | AFR | 11 | | 16 | FLEX | 12 |
+| 7 | N2O | 13 | | 17 | +5V | 14 |
+| 8 | +12V | 15 | | 18 | GND | 16 |
+| 9 | GND | 17 | | 19 | GND | 18 |
+| 10 | CANH | 19 | | 20 | CANL | 20 |
+
+## 2. J2: Innovate Motorsports' LSU 4.9 sensor cable
+
+**The cables.** Innovate sells three LSU 4.9 cables, which fit the LC-2, LM-2, MTX-L and others:
+
+| Length | New part number | Old part number |
+|---|---|---|
+| 3 ft | 38900 | 3890 |
+| 8 ft | 38870 | 3887 |
+| 18 ft | 38890 | 3889 |
+
+- The LSU 4.2 cables (38430 / 38100 / 38280, old 3843 / 3810 / 3828) have the same controller end but the 4.2's
+  wider sensor plug, so they don't fit an LSU 4.9.
+- 3888 / 38880 is the sensor, not a cable.
+
+**The connector at the controller end.** It is a **Molex Micro-Fit 3.0, 2x4, 3.0 mm pitch**. The cable carries the
+receptacle (43025-0800 type, female terminals), so the board takes the male header. How sure each part is:
+
+- **The series:** from product photos measured against the 25 mm sensor plug, plus two owners' posts naming 43025
+  housings on Innovate's LM-2. It is not Mini-Fit Jr: 8 ways of that would be about 19 mm wide.
+- **The gender:** inferred from those posts. Check it on a cable before ordering.
+
+**The board side.** Molex 43045-0802 (gold, LCSC C505074; KiCad footprint 43045-0800), right-angle, with its mating
+face on the bottom edge.
+
+- It sits between the board's left edge and the USB-C port, centred at x 145, so the cable plugs in through one
+  opening in the case's bottom edge.
+- F1 (the heater fuse) moves to just above it.
+
+**The pinout is not known.** Innovate publishes no pinout for the 8 cavities, and no manual, forum or teardown found
+gives one. One wiki notes that some Innovate cables leave out the trim resistor's pin (RT, Bosch pin 5).
+
+- The nets on J2 in this mockup are provisional and are printed on the board as PINOUT NOT CHECKED.
+- They use the Bosch sensor's own order on Molex circuits 1-6. 7 and 8 are left empty.
+
+| Micro-Fit pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Provisional net | LSU_IP | LSU_VM | LSU_HTR_N | HTR_PWR | LSU_RT | LSU_UN | - | - |
+
+**To settle it:**
+
+1. Buy the 3 ft cable (38900).
+2. With a meter, take each of the 8 cavities to the Bosch connector's pins 1-6. The sensor end is the standard LSU 4.9
+   plug: 1 IP (red), 2 VM (yellow), 3 heater - (white), 4 heater + (grey), 5 RT, 6 UN (black).
+3. Note which cavity is Molex circuit 1, from the latch and Molex's drawing SD-43025.
+4. Note whether RT is carried at all. If it isn't, the wideband firmware has to run without the trim resistor.
+
+Sources: Innovate's sensor / cable identification sheet and LC-2 manual (11-0137C), Summit Racing's listings of
+INN-38870 / 38900 / 38890, the DIYEFI and HPAcademy forum threads on the LM-2's Molex connectors, the rusEFI wiki
+and MoTeC's LSU 4.9 sheet for the sensor end, and the FOME wiki for the trim-resistor note.
+
+## 3. U2: the MAP sensor back on the right, barb down
+
+- **Place:** U2 goes back to the right of the USB-C, next to where it stood up to rev 0.19 (224, 192, barb pointing
+  left). It is now at (224, 196), turned so its barb still points straight down at the bottom edge.
+  - The barb's tip is at (220, 211.08), 0.4 mm inside the edge, as on rev 0.20.
+  - The leads are at y 179.49.
+- **C1-C3:** they follow it, in a column right of its leads at x 233.6.
+- **R35 / R36:** they stood where it now is, and moved to J5 (above).
+
+## Checks on the mockup
+
+- **KiCad 7 DRC:** the only new items are the expected unrouted ones: 55 unconnected, plus 25 dangling track and via
+  ends left where the strip was cut.
+  - Nothing new for courtyards (the rule is on, as an error), silkscreen or clearances.
+  - The 4 hole-clearance items on J4 and its 2 starved thermals are the same on the released board under KiCad 7.
+    KiCad 9's DRC of the release passes.
+- **scripts/jlc_spacing.py:** 0 pairs under JLCPCB's recommended SMD spacing.
+- **Not run:** `silk_clean.py --check` needs KiCad 9.
+
+## Before this becomes a revision
+
+- Measure the Innovate cable's pinout (above) and set J2's nets.
+- Change the schematic: J5 becomes a Conn_02x10 with Molex numbering, and J2 becomes the Micro-Fit 2x4. Update
+  `scripts/mb_common.py` (J2's part and note, J5's footprint) and `scripts/j5_labels.py`'s pin table for the new
+  numbering.
+- Route the bottom strip again: `mb_rev20.sh`'s steps 3-7 with the new places.
+- Update INSTALL.md's case openings: J2 at x 145, the MAP barb at x 220 and USB-C at x 180 on the bottom edge. J5 no
+  longer leaves through the edge.
+- Update the firmware/docs pin maps for J5's new numbers, and the BOMs (43045-2012 and 43045-0802, with LCSC stock
+  checked).
+- Then the same three changes on the 1996-97, 1999-2000 and 2001-05 boards.
