@@ -52,7 +52,10 @@ item links to them.
   for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG. The mockup tries
   a Micro-Fit 3.0 2x10 (20-24 AWG).
 - [ ] **Make sure a daughterboard cannot go on backwards.** The castellated module is soldered flat onto the lands;
-  today only silkscreen orientation marks show which way round it goes.
+  today only silkscreen orientation marks show which way round it goes. Mockup of a half-moon notch in the module's short edge with
+  an SMT post (Sinhoo SMTSO3030CTJ, LCSC C2915308) on the motherboard, three variants:
+  [mockups/2026-12_module-key](mockups/2026-12_module-key/README.md). Pick one, finish the footprint from Sinhoo's
+  drawing, check the post places on the other three motherboards.
 - [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see
   the case-fit item above).
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
