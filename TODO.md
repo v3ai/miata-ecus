@@ -27,6 +27,8 @@ item links to them.
   parts shifting, moisture-sensitive parts), the motherboard's plastic parts if the whole board sits on a hot plate
   (harness header, MAP sensor, USB-C, plugs, J5), the very different thermal mass of the 6-layer module and the
   2-layer motherboard, warping, and whether hot air from the top can melt the joints under the module's edges.
+- [ ] **Make a test bench with connectors for all Miata years:** the mating ECU-side harness plugs for 1989-93,
+  1994-95, 1996-97, 1999-2000 and 2001-05, so any motherboard can be plugged in and run on the bench.
 - [ ] **Case fit, 1996-2005:** the boards have the 1990-95 outline and holes ([INSTALL.md](INSTALL.md)).
 - [ ] **Run each other year in a car:** 1989-93, 1994-95, 1999-2000, 2001-05 (each quickstart says "nothing here has
   been run in a car yet").
