@@ -272,7 +272,7 @@ def cylinder(f, lx, ly, z, r, length, axis='-y', sections=24):
 
 BLACK, DARK, TIN, CERAMIC = (24, 24, 26), (12, 12, 13), (165, 163, 146), (111, 102, 81)
 NATURAL = (226, 221, 205)          # unpigmented nylon / PBT (JST housings)
-TIE = NATURAL                      # the MAP sensor's cable tie
+TIE = (44, 44, 47)                 # the MAP sensor's cable tie: black, a shade lighter than the sensor so it shows
 extra = collections.defaultdict(list)
 if True:                       # procedural models (both boards)
     for fp in board.GetFootprints():
