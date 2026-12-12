@@ -19,6 +19,10 @@ item links to them.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
+- [ ] **Publish a firmware release:** the Releases page is empty, so nobody can download the TunerStudio definition (`.ini`) for a
+  board. Until then send the `.ini` with every order: the [installation guides](https://singularityboards.com/install/) say we do.
+- [ ] **Installation guides on the website:** correct them after each year's first install, and swap in real photos
+  ([website/site/install/](website/site/install/README.md)).
 - [ ] **Air-temperature connectors in the engine bay: make sure they are right, then put them on the BOMs.** Only for cars whose
   airflow meter (1990-97) or stock airbox (1999-2005) comes out. Details: [research](research/iat_adapter_connectors.md#still-open).
   - [ ] Buy one per year range and fit it to a real harness plug; ring out which cavities carry the two sensor wires (one on the
@@ -133,6 +137,7 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-12: **installation guides in pictures** on the website, one per board on sale (`/install/`).
 - [x] 2026-12-12: **the shop sells:** Buy now opens PayPal Payment Links; terms page ([website/shop/README.md](website/shop/README.md)).
 - [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin
   numbers), and the ground spokes of U4 and R36: motherboards rev 0.22 / 0.18 / 0.19 ([CHANGES.md](CHANGES.md),

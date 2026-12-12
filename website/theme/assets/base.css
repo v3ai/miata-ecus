@@ -319,6 +319,23 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .shop-agree input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--black); }
 .shop-test { border: 1px solid var(--black); padding: 14px 16px; margin-bottom: 24px; }
 .shop-cart .form-message { margin: 0; }
+/* installation guides: a picture and a few lines per step */
+.pic { display: block; width: 100%; height: auto; font-family: var(--font-body, inherit); }
+.install-note { border: 1px solid currentColor; padding: 16px; margin: 0 0 16px; }
+.install-note ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.install-need { max-width: 90ch; }
+.install-step { display: grid; gap: 20px; padding-block: clamp(28px, 4vw, 56px); border-top: 1px solid currentColor; }
+.install-step__pic { display: grid; gap: 16px; align-content: start; max-width: 640px; }
+.install-step h2 { display: flex; gap: 14px; align-items: center; font-size: clamp(1.35rem, 2.4vw, 2rem); margin: 0 0 14px; }
+.install-step h2 span { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #000; color: #fff; font-size: .85em; }
+.install-step ul { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
+.install-step ul:empty { display: none; }
+.install-step details { margin-top: 16px; } .install-step summary { cursor: pointer; text-decoration: underline; }
+.install-step table { width: 100%; border-collapse: collapse; font-size: .9rem; } .install-step th, .install-step td { text-align: left; padding: .4em .6em .4em 0; border-bottom: 1px solid currentColor; }
+.install-parts { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; } .install-parts li::marker { font-weight: 700; color: #e0261b; }
+.install-years { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-bottom: 32px; }
+.install-years a { border: 1px solid currentColor; padding: 16px; display: grid; gap: 4px; text-decoration: none; } .install-years img { width: 100%; height: auto; } .install-years strong { font-size: 1.35rem; }
+@media (min-width: 900px) { .install-step { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; } }
 button.remove-link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 @media (max-width: 599px) { .shop-cart .cart-item { grid-template-columns: 72px minmax(0, 1fr); } .shop-cart .cart-item__end { grid-column: 2; display: flex; align-items: center; justify-content: space-between; } }
 .cart-empty { padding-block: clamp(56px, 10vw, 140px); display: grid; gap: 24px; justify-items: start; }

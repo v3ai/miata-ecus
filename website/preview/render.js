@@ -163,7 +163,7 @@ const collection = { title: 'Shop', url: PAGES.collection, products, products_co
 const menus = {
   'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`]] },
   footer: { links: SITE
-    ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
+    ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', SHOP.contact_email ? 'install/' : `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
     : [['Contact', '#'], ['Shipping', '#'], ['Returns', '#'], ['Privacy', '#']] },
 };
 // website: the texts that point at the store's email sign-up point at the project instead
@@ -188,7 +188,8 @@ const linkBox = (p) => {
   const ship = Object.entries(SHOP.shipping).map(([c, v]) => `${money(Math.round(parseFloat(v) * 100))} shipping, ${region.of(c)} only`).join('; ');
   return `<ul class="product__facts">${p.variants.map((v) => `<li><span>${v.title}</span><span>${money(v.price)}</span></li>`).join('')}</ul>
 <div class="buy-row buy-row--link">${url ? `<a class="btn btn--full" data-add-button href="${url}">Buy now</a>` : '<button class="btn btn--full" data-add-button disabled>Sold out</button>'}</div>
-<p class="muted" style="margin:0">You choose the package and pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>`;
+<p class="muted" style="margin:0">You choose the package and pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>
+<p style="margin:0"><a href="install/${p.handle.replace('plug-in-ecu-', '')}.html">How to install it</a></p>`;
 };
 const linkList = (h) => ({ links: (menus[h] || { links: [] }).links.map(([title, url]) => ({ title, url, active: false })) });
 
@@ -280,6 +281,11 @@ async function page(file, template, scopeExtra, overrides) {
     for (const p of products) await page(p.url, 'product', { product: p, page_title: p.title });
     await page(PAGES.collection, 'collection', { collection, page_title: 'Shop' });
     await page('404.html', '404', { page_title: 'Not found' });
+    const install = require('../site/install/guide.js'), mail = SHOP.contact_email;     // the installation guides, for the boards on sale
+    if (mail) {
+      await page('install/index.html', 'page', { raw_body: install.index(mail), page_title: 'Installation' });
+      for (const y of install.YEARS) await page(`install/${y.id}.html`, 'page', { raw_body: install.page(y, mail), page_title: `Install the ${y.years} board` });
+    }
     if (SELLS) await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });
     if (CART) {
       fs.copyFileSync(path.join(__dirname, '..', 'site', 'shop.js'), path.join(OUT, 'assets', 'shop.js'));

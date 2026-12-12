@@ -33,18 +33,13 @@ the review.
 Flash the current firmware: one firmware serves every daughterboard from rev 0.9 on. It now assumes the current
 motherboards, which differ from these in two places. In TunerStudio, after choosing the engine preset:
 
-- **Air temperature sensor.** The firmware loads the GM sensor's curve that ships with the current kit
-  (-20 °C 28146 Ω, 40 °C 1443 Ω, 100 °C 175.3 Ω).
-  - JP1 on **EXT** with the GM sensor wired to J3: leave it.
-  - JP1 on **STOCK**, reading the car's own Mazda sensor: enter the Mazda curve under Sensors > Intake air
-    temperature. 1989-97: -20 °C 16150 Ω, 40 °C 1150 Ω, 80 °C 330 Ω (rusEFI's NA values). 1999-2005: -20 °C
-    18000 Ω, 23.9 °C 2100 Ω, 120 °C 100 Ω (the values rusEFI's NB presets load). Left on the GM curve, an NA sensor
-    reads about 10 °C high at -20 °C, 8 °C at 20 °C and 6 °C at 40 °C, so the engine runs lean when cold.
+- **Air temperature sensor.** The year buttons load the curve of the car's own Mazda sensor (-20 °C 16000 Ω, 20 °C 2450 Ω,
+  80 °C 322 Ω), so with JP1 on **STOCK** there is nothing to enter. A GM sensor, on J3 with JP1 on **EXT** or on the stock wires,
+  needs its own curve under Sensors > Intake air temperature: -20 °C 28146 Ω, 40 °C 1443 Ω, 100 °C 175.3 Ω. (Firmware built
+  between 2026-11-17 and 2026-11-23 loaded the GM curve instead: check the values after pressing the year button.)
   - Leave the bias resistor and supply as loaded (2301.6 Ω, 4.262 V): they are the board's divider, not the pull-up.
-- **1989-93 fuel pump.** The firmware switches the pump relay on the boost output, because the current 1989-95
-  motherboard sends that output to the airflow meter's wire 2O (jumper JP6). The 1989-93 motherboard of this order has
-  no JP6: on these cars keep the airflow meter plugged in, so its contact runs the pump as from the factory, and set
-  Fuel pump pin to "none" and Boost control pin back to the boost output if a boost valve is wired to J5.
+- **1989-93 fuel pump.** Keep the airflow meter plugged in: its contact runs the pump as from the factory. The firmware's pump
+  output goes to cavity 2T, which has no wire on these cars, and the motherboard of this order has no JP6.
 - **A/C request and clutch switch:** active low (fit R21 / R22 first, item 6 above).
 - **Tach output** is already off on 1989-95 in the current firmware (the ordered motherboards wire it straight to 2I).
 - **Protections** (firmware from rev 0.12 on): a cold-engine rev limit, an overboost cut at 170 kPa, a MAP-failure
@@ -88,8 +83,8 @@ about 6-7 A at each voltage gives the dwell and its voltage correction.
 The files in this folder are kept as ordered; these statements in them are wrong:
 
 - `INSTALL.md` section 3, step 4: "six M4 holes". The 1996-97 and 1999-2000 boards have four (H3-H6).
-- `INSTALL.md` section 7: "The year buttons are set for the stock Mazda sensor." True of the firmware as ordered;
-  the current firmware loads the GM curve (see "Firmware settings" above).
+- `additional-parts/order_all_boards.csv`: the MAP sensor's screws are listed as M3 x 10. The sensor's body is about 8 mm thick, so
+  through the board they do not reach a nut: use M3 x 16 (as in [BUILD.md](../../BUILD.md)).
 - `VERIFICATION.md` N5: the heater fuse F1 (LUTE 2920L300/30GR) holds 1.99 A at 60 °C and 1.34 A at 85 °C (LUTE
   datasheet), not about 2.4 A. A cold heater draws up to 2.25 A rms for the first seconds, so in a hot cabin F1 can
   trip during warm-up: if the wideband times out on a hot day, that is the first suspect. The 2920L400/30GR

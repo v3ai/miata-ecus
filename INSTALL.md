@@ -317,8 +317,10 @@ manifold. The engine will not run properly without it.
 - **You need the tee** whenever the port you choose already has a hose on it, which is most cars with cruise
   control and every 1996–97. With a free capped nipple you don't.
 - **Hose:** silicone vacuum hose, 3–4 mm inside diameter. NXP specifies 1/8″ (3 mm) hose for the sensor's 4.9 mm
-  barb; 4 mm also grips it and matches the tee. Hold the sensor body while you push the hose on, and add a small
-  cable tie. Don't overtighten: the barb is plastic.
+  barb; 4 mm also grips it and matches the tee.
+- **Zip-tie the hose to the MAP sensor's barb.** Hold the sensor body while you push the hose all the way on, then pull a small zip
+  tie snug over the barb, not hard: the barb is plastic. A hose that slips off reads as full load, and the ECU floods the engine
+  with fuel. Zip-tie the manifold end and the tee too.
 - Keep the hose away from the exhaust, and make sure nothing pinches it when the trim goes back.
 - **Check:** key on, engine off, TunerStudio's MAP gauge reads about 100 kPa (less at altitude). Idling, it reads
   roughly 30–45 kPa. If it stays near 100 with the engine running, the hose is off or on the wrong side of the
