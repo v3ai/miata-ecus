@@ -14,7 +14,7 @@ item links to them.
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
 - [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
-  shipping addresses; an Alabama sales tax license, and whether city and county tax can be paid on top of the 4 % PayPal collects
+  shipping addresses; an Alabama sales tax license; complete kit $550 on all five links
   ([website/shop/README.md](website/shop/README.md)).
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,

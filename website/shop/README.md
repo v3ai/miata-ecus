@@ -12,8 +12,8 @@ PayPal, where the buyer picks the package and pays. The links, shipping price an
 
 - **Stock is per package at PayPal:** *Board only* and *Complete kit* each have their own number, and they share the same boards. The
   two numbers together must not be more than the boards there are.
-- **Tax:** PayPal charges 4 % on orders to Alabama (its account setting). City and county tax at the delivery address is on top of
-  that, and PayPal does not work it out.
+- **Tax:** PayPal charges 4 % on orders to Alabama (its account setting). City and county tax is due only where the business itself is
+  present (its own city and county), not at every Alabama address a carrier delivers to: Alabama rule 810-6-5-.04.02.
 - **Before shipping a board:** [the list below](#before-you-ship-a-board).
 
 The rest of this page is the website's own cart and checkout, which is **not in use**: it needs a service on the web server. It comes
