@@ -272,6 +272,7 @@ def cylinder(f, lx, ly, z, r, length, axis='-y', sections=24):
 
 BLACK, DARK, TIN, CERAMIC = (24, 24, 26), (12, 12, 13), (165, 163, 146), (111, 102, 81)
 NATURAL = (226, 221, 205)          # unpigmented nylon / PBT (JST housings)
+TIE = NATURAL                      # the MAP sensor's cable tie
 extra = collections.defaultdict(list)
 if True:                       # procedural models (both boards)
     for fp in board.GetFootprints():
@@ -394,7 +395,7 @@ if True:                       # procedural models (both boards)
             # data sheet): one solid block 7.75-8.26 mm thick, the mounting holes through all of it (no thinner flange; up
             # to 2026-11-23 this model had a 2.6 mm flange, and the BOM 10 mm screws that could not reach a nut), the barb's
             # axis 5.84-6.35 mm above the seating face, which lies on the board. One barb leaving the far edge 4 mm toward
-            # pin 6, six leads bent 90 deg down into the board, an M3 x 16 screw in each hole
+            # pin 6, six leads bent 90 deg down into the board
             from shapely.geometry import Point as SP
             from shapely.ops import unary_union as SU
             YC, HX, PX = 3.81, 23.11 / 2, 4.0
@@ -406,10 +407,21 @@ if True:                       # procedural models (both boards)
                 v = np.array([f(x, y, z + z0) for x, y, z in m.vertices])
                 m = trimesh.Trimesh(v, m.faces, process=False); m.fix_normals(); m.unmerge_vertices(); return m   # crisp edges
             extra[BLACK].append(slab(flange, 1.6, 9.6))
-            for hx in (-HX, HX):          # M3 x 16: pan head under the board, nylon-insert nut on top, the tip 2.4 mm past it
-                extra[TIN].append(cylinder(f, hx, YC, -2.4, 2.75, 2.4, axis='z'))
-                extra[TIN].append(cylinder(f, hx, YC, 9.6, 3.17, 4.0, axis='z', sections=6))
-                extra[TIN].append(cylinder(f, hx, YC, 13.6, 1.5, 2.4, axis='z'))
+            # held by a 2.5 mm cable tie: up through one hole, flat over the body, down the other, the head and the cut end
+            # under the board, so only the smooth strap shows on top (2.5 x 1.1 mm goes through the board's 3.3 mm holes)
+            from shapely.geometry import LineString as SL
+            TW, TT, LEG, R = 2.5, 1.1, HX - 0.4, 1.1
+            z0, z1 = -TT / 2, 9.6 + TT / 2                        # strap centre line under the board and over the body
+            loop = []
+            for cx, cz, a0 in ((LEG - R, z1 - R, 90), (LEG - R, z0 + R, 0), (R - LEG, z0 + R, -90), (R - LEG, z1 - R, -180)):
+                loop += [(cx + R * math.cos(math.radians(a0 - t)), cz + R * math.sin(math.radians(a0 - t))) for t in range(0, 91, 10)]
+            for w, t in ((TW, TT - 0.3), (TW - 0.4, TT)):         # two nested bands: a strap with its edges eased
+                band = SL(loop + loop[:1]).buffer(t / 2, join_style=2)
+                m = trimesh.creation.extrude_polygon(band, w)
+                v = np.array([f(x, YC - w / 2 + y, z) for x, z, y in m.vertices])
+                m = trimesh.Trimesh(v, m.faces, process=False); m.fix_normals(); m.unmerge_vertices()
+                extra[TIE].append(m)
+            extra[TIE].append(cuboid(f, -2.4, 2.4, YC - 2.3, YC + 2.3, -3.6, -0.1))
             # barb: profile (radius, distance beyond the body edge), revolved about the port axis
             edge = YC - (8.85 ** 2 - PX ** 2) ** 0.5
             prof = [(0, -1.0), (2.0, -1.0), (2.0, 1.0), (1.65, 1.0), (1.65, 4.5), (2.3, 4.5), (1.7, 11.0), (0, 11.0)]
