@@ -169,8 +169,6 @@ const menus = {
 // website: the texts that point at the store's email sign-up point at the project instead
 const SITE_TEXT = {
   announcement: SELLS ? 'Prototype run: the first boards are on sale' : 'Prototype run: not for sale yet',
-  cta: { eyebrow: 'Prototype', heading: 'Follow the build.', button_label: 'On GitHub', button_link: REPO,
-         text: `<p>${SELLS ? 'These are the first boards of a young design.' : 'The first boards are being built and tested; nothing is for sale yet.'} The designs, firmware and build notes are all open.</p>` },
   ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
 };
 // the boards for sale are the ones ordered in November 2026: their module plugs onto sockets, and their case needs four openings
@@ -211,13 +209,13 @@ function resolveSettings(schemaSettings, given) {
 }
 
 async function renderSection(type, data, id, scope) {
+  if (SITE && id === 'cta') return '';   // the email sign-up block: the website has no sign-up
   const src = read(`sections/${type}.liquid`);
   if (SITE) {
     data = JSON.parse(JSON.stringify(data || {}));
     data.settings = data.settings || {};
     if (type === 'footer') data.settings.show_newsletter = false;
     if (data.settings.announcement) data.settings.announcement = SITE_TEXT.announcement;
-    if (id === 'cta') Object.assign(data.settings, SITE_TEXT.cta);
     if (type === 'hero' && SELLS) data.settings.button_label = 'Buy now';
     if (data.settings.text) for (const [a, b] of ORDERED) data.settings.text = data.settings.text.replace(a, b);
     for (const b of Object.values(data.blocks || {}))
