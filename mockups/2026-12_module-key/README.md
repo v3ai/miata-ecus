@@ -63,7 +63,7 @@ they can't serve.
 
 | Part | Package, height | Nets | For it | Against it |
 |---|---|---|---|---|
-| **D5** (chosen) | SS34, SMA, ~2.1 mm | AUX_VBAT / OUT_BOOST | tall; OUT_BOOST already passes the spot; a freewheel diode doesn't mind a longer loop | AUX_VBAT needs a track of about 55 mm from F4 |
+| **D5** (chosen) | SS34, SMA, ~2.1 mm | AUX_VBAT / OUT_BOOST | tall; OUT_BOOST already passes the spot; a freewheel diode doesn't mind a longer loop | AUX_VBAT needs a track of 70 mm or more from J5.8 |
 | D1, D2 | SS34, SMA, ~2.1 mm | VBAT_IN / OUT_IACV, OUT_VVT | same height | they sit by their module pins at the top (y 90.6); moving them costs two longer tracks each |
 | F4 | 1812 PTC, height not checked | VBAT_IN / AUX_VBAT | — | lower, and a PTC heats |
 | F1 | 2920 PTC | VBAT_IN / HTR_PWR | — | 6 x 9 mm, too big for a notch here |
@@ -75,7 +75,7 @@ they can't serve.
   near it is taken out, with the 0.5 mm F.Cu stub from the RUN LED's GND pad to it (the pad stays on the F.Cu GND
   pour). The planes are filled again and pull back from the new edge.
 - **Motherboard:**
-  - D5 moved from (201, 173) to (240.22, 130), its reference to (242.1, 127.4), clear of the module outline.
+  - D5 moved from (145, 178.7) to (240.22, 130), its reference to (242.1, 127.4), clear of the module outline.
   - The IN_AUX3 track along y 130 (module to JP6.1) and one GND stitching via under D5 are taken out. IN_AUX3 has to be
     routed round D5 again, or under it on B.Cu.
   - The module outline's silkscreen line is broken where D5 crosses it.
@@ -109,7 +109,7 @@ they can't serve.
   module might still just touch the lands once paste is on them.
 - **Check the other motherboard years** (1996-97, 1999-2000, 2001-05) for clearance at (240.22, 130). They have D5,
   but not the same parts round that spot. Move the notch along the edge if one of them is blocked.
-- **Route AUX_VBAT** from F4 to D5, and IN_AUX3 round it. F4 is a 1.1 A PTC, so a 0.5 mm track is plenty.
+- **Route AUX_VBAT** to D5 (from J5.8, the nearest point on it), and IN_AUX3 round it. F4 is a 1.1 A PTC, so a 0.5 mm track is plenty.
 - **Silkscreen:** add a note by the notch, such as "D5 IN NOTCH", so whoever fits the module knows why it rocks when
   turned.
 - **Rework:** D5's cathode pad sits in the open notch, so it can still be reached with an iron with the module on.

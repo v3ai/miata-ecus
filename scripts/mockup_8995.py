@@ -8,10 +8,12 @@ A placement mockup of the next 1989-95 motherboard revision, not routed: three c
      Molex numbers a 2x10 Micro-Fit 1-10 along one row and 11-20 along the other, not odd / even like the IDC header,
      so the pins are renumbered; each pair of signals stays together across the two rows (J5_MAP).
   2. J2, the wideband sensor plug, takes Innovate Motorsports' LSU 4.9 sensor cable instead of AEM's harness
-     (J2_FP / J2_NETS), on the bottom edge between the board's left edge and the USB-C port. F1 (heater fuse) follows
-     J2's heater pin; the silkscreen legend names Innovate's cable.
+     (J2_FP / J2_NETS), on the bottom edge between the board's left edge and the USB-C port. F1 (heater fuse) lies
+     above it (4); the silkscreen legend names Innovate's cable.
   3. U2, the MAP sensor, goes back to the right-hand side near its place up to rev 0.19 (224, 192), turned so its barb
      still points straight down at the bottom edge; C1-C3 follow it, R35 / R36 move from under it to beside J5.
+  4. F4 (add-on supply fuse) and D5 (boost freewheel diode) leave the gap between J5 and U2 for a column with F1
+     (heater fuse): all three horizontal, centred above J2 (COLUMN).
 
 Not routed: every track and via in the bottom strip (below y 169, where the daughterboard's lower land row ends) is
 taken out, so KiCad shows the connections as ratsnest; the ground pour is filled again. The released board files are
@@ -55,8 +57,6 @@ J2 = {
     'value': 'Innovate LSU 4.9 cable', 'at': (*J2_PIN1, 180),
     'nets': {'1': 'LSU_IP', '2': 'LSU_VM', '3': 'LSU_HTR_N', '4': 'HTR_PWR', '5': 'LSU_RT', '6': 'LSU_UN',
              '7': '', '8': ''},
-    # F1 (heater fuse) above J2's heater + pin (provisionally pin 4 at x 140.5): pad 1 VBAT_IN up, pad 2 down
-    'moves': {'F1': (140.5, 191.5, 270)},
     'ref_at': (155.8, 203.0),
     'legend': [('INNOVATE LSU 4.9 CABLE', 115.0, 199.0), ('38870 / 38900 / 38890', 115.0, 201.0),
                ('PINOUT NOT CHECKED', 115.0, 203.0)],
@@ -67,10 +67,16 @@ MOVES = {
     'R35': (159.5, 180.0, 0),         # flex-fuel pull-up, left of J5 (was under U2's new place)
     'R36': (159.5, 183.0, 0),         # nitrous pull-down
 }
+# F1, F4 and D5 one above the other, lying flat, centred over J2's outline, 2 mm between their bodies: part -> (y, angle).
+# F1's HTR_PWR pad is on the left, toward J2's heater + pin (provisionally pin 4 at x 140.5); F1 and F4 have VBAT_IN on
+# the right, F4 and D5 have AUX_VBAT on the left, and D5's OUT_BOOST pad is on the right, toward J5
+COLUMN = {'F1': (191.5, 180), 'F4': (184.5, 180), 'D5': (178.7, 0)}
+COLUMN_REF_DX = 6.3                   # their references, in line to the right
 # U2 turned 180 degrees, barb down, its tip 0.4 mm inside the bottom edge (y 196 -> tip at 211.08, leads at y 179.49).
-# Its x is set so that the gap from USB-C J4's silkscreen (right side) to the bottom-left corner of U2's barb outline
-# equals the gap from J2's silkscreen (right side) to J4's (left side): J2 and U2 stand evenly either side of USB-C.
+# Its x starts where the gap from USB-C J4's silkscreen (right side) to the bottom-left corner of U2's barb outline
+# equals the gap from J2's silkscreen (right side) to J4's (left side), then goes U2_DX (a quarter inch) further right.
 U2_Y = 196.0
+U2_DX = 6.35
 # C1-C3 in a column right of U2's leads, 3.25 mm right of its pin 1 as on rev 0.20 (pad 1 toward the leads)
 U2_CAPS = {'C3': (9.6, -18.4), 'C1': (9.6, -16.0), 'C2': (9.6, -13.6)}     # offsets from U2's origin
 REV_TEXT = ('rev 0.20', 'rev 0.21 MOCKUP')
@@ -189,17 +195,23 @@ def main(src, dst):
         j2 = swap(board, 'J2', J2['lib'], J2['fp'], J2['value'],
                   {pad: (netname(board, n) if n else '') for pad, n in J2['nets'].items()}, *J2['at'])
         j2.Reference().SetPosition(pt(*J2['ref_at']))      # the library's place for it is beyond the board edge
-        for ref, at in J2.get('moves', {}).items():
-            place(fp_of(board, ref), *at)
 
     for ref, at in MOVES.items():
         place(fp_of(board, ref), *at)
 
-    # U2: placed, then slid sideways to the matched gap
+    cx = sum(silk_x(fp_of(board, 'J2'))) / 2
+    for ref, (y, a) in COLUMN.items():
+        f = fp_of(board, ref)
+        place(f, cx, y, a)
+        f.Reference().SetPosition(pt(cx + COLUMN_REF_DX, y))
+        f.Reference().SetTextAngleDegrees(0)
+    print(f'F1, F4, D5 centred at x {cx:.3f}')
+
+    # U2: placed, then slid sideways to the matched gap and U2_DX beyond it
     u2, j4 = fp_of(board, 'U2'), fp_of(board, 'J4')
     place(u2, 224.0, U2_Y, 180)
     gap = silk_x(j4)[0] - silk_x(fp_of(board, 'J2'))[1]
-    x = 224.0 + (silk_x(j4)[1] + gap) - barb_corner_x(u2)
+    x = 224.0 + (silk_x(j4)[1] + gap) - barb_corner_x(u2) + U2_DX
     place(u2, x, U2_Y, 180)
     for ref, (dx, dy) in U2_CAPS.items():
         place(fp_of(board, ref), x + dx, U2_Y + dy, 0)

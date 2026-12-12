@@ -74,7 +74,7 @@ face on the bottom edge.
 
 - It sits between the board's left edge and the USB-C port, centred at x 145, so the cable plugs in through one
   opening in the case's bottom edge.
-- F1 (the heater fuse) moves to just above it.
+- F1 (the heater fuse) lies flat just above it, centred on it (section 4).
 
 **The pinout is not known.** Innovate publishes no pinout for the 8 cavities, and no manual, forum or teardown found
 gives one. One wiki notes that some Innovate cables leave out the trim resistor's pin (RT, Bosch pin 5).
@@ -101,14 +101,27 @@ and MoTeC's LSU 4.9 sheet for the sensor end, and the FOME wiki for the trim-res
 ## 3. U2: the MAP sensor back on the right, barb down
 
 - **Place:** U2 goes back to the right of the USB-C, close to where it stood up to rev 0.19 (224, 192, barb pointing
-  left). It is now at (212.53, 196), turned so its barb still points straight down at the bottom edge.
+  left). It is now at (218.88, 196), turned so its barb still points straight down at the bottom edge.
   - The barb's tip is 0.4 mm inside the edge, as on rev 0.20, and the leads are at y 179.49.
-- **Spacing:** J2 and U2 stand evenly either side of the USB-C.
+- **Spacing:** U2 is a quarter inch (6.35 mm, `U2_DX`) further right than an even spacing about the USB-C would put it.
   - J2's silkscreen (right side) to J4's (left side): 22.01 mm.
-  - J4's silkscreen (right side) to the bottom-left corner of U2's barb outline: also 22.01 mm.
-  - The script measures both gaps and sets U2's x from them, so the two stay equal if J2 moves.
-- **C1-C3:** they follow it, in a column right of its leads at x 222.13.
-- **R35 / R36:** they stood where it now is, and moved to J5 (above).
+  - J4's silkscreen (right side) to the bottom-left corner of U2's barb outline: 28.36 mm.
+- **C1-C3:** they follow it, in a column right of its leads at x 228.48.
+- **R35 / R36:** they stood near where it now is, and moved to J5 (above).
+
+## 4. F1, F4 and D5: one column above J2
+
+F4 (the add-on supply fuse) and D5 (the boost valve's freewheel diode) stood in the gap between J5 and U2. They now
+make a column with F1, all three lying flat and centred above J2 at x 145, 2 mm apart:
+
+| Part | y | Left pad | Right pad |
+|---|---|---|---|
+| D5 | 178.7 | AUX_VBAT (cathode) | OUT_BOOST, toward J5.2 |
+| F4 | 184.5 | AUX_VBAT | VBAT_IN |
+| F1 | 191.5 | HTR_PWR, toward J2.4 (provisional) | VBAT_IN |
+
+The cost is a longer AUX_VBAT track from F4 to J5.8 (about 40 mm; F4 stood about 16 mm from it before). In the
+[daughterboard key mockup](../2026-12_module-key/README.md) D5 goes to the notch instead, and F1 and F4 stay here.
 
 ## Checks on the mockup
 
@@ -127,7 +140,7 @@ and MoTeC's LSU 4.9 sheet for the sensor end, and the FOME wiki for the trim-res
   `scripts/mb_common.py` (J2's part and note, J5's footprint) and `scripts/j5_labels.py`'s pin table for the new
   numbering.
 - Route the bottom strip again: `mb_rev20.sh`'s steps 3-7 with the new places.
-- Update INSTALL.md's case openings: J2 at x 145, USB-C at x 180 and the MAP barb at x 208.5, all on the bottom edge.
+- Update INSTALL.md's case openings: J2 at x 145, USB-C at x 180 and the MAP barb at x 214.85, all on the bottom edge.
   J5 no longer leaves through the edge.
 - Update the firmware/docs pin maps for J5's new numbers, and the BOMs (43045-2012 and 43045-0802, with LCSC stock
   checked).
