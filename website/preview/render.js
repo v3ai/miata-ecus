@@ -161,7 +161,7 @@ if (SITE && !SELLS) for (const p of products) { p.available = false; for (const 
 products.forEach((p) => { p.selected_or_first_available_variant = p.variants[0]; });
 const collection = { title: 'Shop', url: PAGES.collection, products, products_count: products.length, description: '' };
 const menus = {
-  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['Fit', `${PAGES.home}#fit`], ['FAQ', `${PAGES.home}#faq`]] },
+  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`]] },
   footer: { links: SITE
     ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
     : [['Contact', '#'], ['Shipping', '#'], ['Returns', '#'], ['Privacy', '#']] },

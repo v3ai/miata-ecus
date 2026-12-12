@@ -31,7 +31,7 @@ by itself: on 2026-12-12 the live pages changed within three minutes of a push. 
    one's photo from `product-images/` (`ecu-8993.jpg` for 1989–93 and so on; 1989–93 and 1994–95 are the same board, so their two photos are the same render), then set it to Active when you're ready to
    sell. (The theme shows "Coming soon" instead of "Sold out" on any product tagged `coming-soon`.)
 3. **Collection:** make one (e.g. "ECUs") with the products, and pick it in the homepage's *Shop* section.
-4. **Menus** (Online Store → Navigation): `main-menu` with Shop `/#shop`, How it works `/#how`, Fit `/#fit`,
+4. **Menus** (Online Store → Navigation): `main-menu` with Shop `/#shop`, How it works `/#how`,
    FAQ `/#faq`; `footer` with Contact, Shipping, Returns, Privacy. For Contact, make a page with the `page.contact`
    template; it asks for the customer's car.
 5. **Compatibility table:** in the theme editor each row can be linked to its product; the status text is yours to

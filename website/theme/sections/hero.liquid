@@ -10,11 +10,11 @@
       <h1 class="display">{{ section.settings.heading | escape | newline_to_br }}</h1>
       {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
         <div class="btn-row">
-          {%- if section.settings.button_label != blank -%}
-            <a class="btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
-          {%- endif -%}
           {%- if section.settings.button_label_2 != blank -%}
             <a class="btn btn--outline" href="{{ section.settings.button_link_2 | default: '#how' }}">{{ section.settings.button_label_2 | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a class="btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
           {%- endif -%}
         </div>
       {%- endif -%}

@@ -124,8 +124,8 @@
         "fallback_image": "lifted",
         "image_right": false,
         "invert": false,
-        "eyebrow": "How it works",
-        "heading": "Two boards.\nOne brain.",
+        "eyebrow": "",
+        "heading": "How it works",
         "text": "<p>Every unit is two boards: one processor module, soldered flat onto a motherboard for your model year.</p>"
       }
     },
@@ -189,74 +189,6 @@
         "invert": false
       }
     },
-    "fit": {
-      "type": "compatibility",
-      "blocks": {
-        "r1": {
-          "type": "row",
-          "settings": {
-            "years": "1989–93",
-            "chassis": "NA · 1.6",
-            "connector": "48-pin, 2 plugs",
-            "status": "Prototype",
-            "highlight": true
-          }
-        },
-        "r2": {
-          "type": "row",
-          "settings": {
-            "years": "1994–95",
-            "chassis": "NA · 1.8",
-            "connector": "48-pin, 2 plugs",
-            "status": "Prototype",
-            "highlight": true
-          }
-        },
-        "r3": {
-          "type": "row",
-          "settings": {
-            "years": "1996–97",
-            "chassis": "NA · 1.8 OBD-II",
-            "connector": "76-pin",
-            "status": "Prototype",
-            "highlight": true
-          }
-        },
-        "r4": {
-          "type": "row",
-          "settings": {
-            "years": "1999–00",
-            "chassis": "NB · 1.8",
-            "connector": "64-pin",
-            "status": "Prototype",
-            "highlight": true
-          }
-        },
-        "r5": {
-          "type": "row",
-          "settings": {
-            "years": "2001–05",
-            "chassis": "NB · 1.8 VVT",
-            "connector": "72-pin, 3 rows",
-            "status": "Prototype",
-            "highlight": true
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5"
-      ],
-      "settings": {
-        "anchor": "fit",
-        "heading": "Find your year",
-        "text": "One motherboard per model year. The brain is the same on all of them.",
-        "invert": false
-      }
-    },
     "shop": {
       "type": "featured-collection",
       "settings": {
@@ -273,7 +205,7 @@
           "type": "question",
           "settings": {
             "question": "Which cars does it fit?",
-            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one motherboard per model-year range (see Find your year). Cars swapped from automatic to manual are covered.</p>"
+            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one motherboard per model-year range. Cars swapped from automatic to manual are covered.</p>"
           }
         },
         "q2": {
@@ -358,7 +290,6 @@
     "how",
     "video",
     "features",
-    "fit",
     "shop",
     "faq",
     "cta"
