@@ -4,7 +4,8 @@ A placement mockup for the next motherboard revision, the same on all four board
 
   1. The resistors and diodes beside the daughterboard's solder lands (JD1 at the top, JD2 at the bottom) move at least
      CLEAR mm away from them, so a soldering iron reaches every castellation: they were 0.6 to 3.1 mm away.
-     Each goes toward the connector its signal comes from or goes to (PLACE).
+     Those at the top form one row, centred, under the harness connector (ROW); those at
+     the bottom two groups either side of J5 (PLACE).
   2. J5, the add-on header, is turned 180 degrees: its latch faces the daughterboard. Every signal stays where it was on
      the board, so the pin NUMBERS change (pin n's signal is now on pin 21 - n).
 
@@ -23,23 +24,32 @@ from mockup_8995 import KEEP, fp_of, mm, place, pt              # noqa: E402
 CLEAR = 8.0                           # mm, pad of a moved part to the nearest land
 # part -> (x, y, angle, reference dx, dy, reference angle). Parts a board does not have are skipped
 PLACE = {
-    # between the lands and the harness connector J1, on each signal's way there
-    'D1': (203.7, 82.5, 0, 0, -2.7, 0),        # idle valve freewheel diode: straight up, above its own land
-    'D2': (211.32, 82.5, 0, 0, -2.7, 0),       # VVT / purge freewheel diode: straight up
-    'D3': (173.41, 81.0, 0, 0, -4.3, 0),       # injector clamps: straight up, nearer the harness they protect against
-    'D4': (183.91, 81.0, 0, 0, -4.3, 0),
-    'R29': (192.2, 82.5, 90, 0, -2.9, 0),      # the two links of harness pin 2L: right under that pin
-    'R30': (196.4, 82.5, 90, 0, -2.9, 0),
-    # below the lands, left of J5: one block of pull-ups, the VBAT_IN ones on the side of F4's battery feed
-    'R20': (154.2, 177.0, 0, 0, -1.5, 0),
-    'R21': (154.2, 180.0, 0, 0, -1.5, 0),
-    'R22': (154.2, 183.0, 0, 0, -1.5, 0),
-    'R27': (159.5, 177.0, 0, 0, -1.5, 0),      # V5_EXT pull-up, above R35, which has the same supply
+    # below the lands, left of J5 and level with its middle (y 181.5): one block of six, the VBAT_IN pull-ups on the side
+    # of F4's battery feed, the V5_EXT ones (R27, R35) together
+    'R20': (151.2, 178.5, 0, 0, -1.5, 0),
+    'R21': (151.2, 181.5, 0, 0, -1.5, 0),
+    'R22': (151.2, 184.5, 0, 0, -1.5, 0),
+    'R27': (156.5, 178.5, 0, 0, -1.5, 0),
+    'R35': (156.5, 181.5, 0, 0, -1.5, 0),      # these two were beside J5 already
+    'R36': (156.5, 184.5, 0, 0, -1.5, 0),
     # between J5 and the MAP sensor, each level with its CAN pin
-    'R1': (199.9, 180.0, 0, 0, -1.5, 0),
-    'R6': (199.9, 183.0, 180, 0, -1.5, 0),
+    'R1': (202.9, 180.0, 0, 0, -1.5, 0),
+    'R6': (202.9, 183.0, 180, 0, -1.5, 0),
 }
-R37 = (148.0, 82.5, 0, 0, -2.1, 0)             # tachometer pull-up: only where it stands by the lands (1996-2000)
+# The upper group: one row between the lands and the harness connector J1, left to right in this order, ROW_GAP between
+# the courtyards, the whole row centred on the board. Each board has its own share of the parts, so the places differ a
+# little from board to board. part -> (y, angle, reference dy)
+ROW = {
+    'R28': (82.5, 90, -2.5),          # 1989-95: pull-up to V5_EXT (it stood alone under the connector)
+    'R37': (82.5, 0, -2.1),           # 1996-2000: tachometer pull-up (far from the lands on the other boards: it stays)
+    'D3': (81.0, 0, -4.3),            # injector clamps
+    'D4': (81.0, 0, -4.3),
+    'R29': (82.5, 90, -2.9),          # the two links of harness pin 2L
+    'R30': (82.5, 90, -2.9),
+    'D1': (82.5, 0, -2.7),            # idle valve freewheel diode
+    'D2': (82.5, 0, -2.7),            # VVT / purge freewheel diode
+}
+ROW_GAP = 1.2
 TITLE_Y = 88.9                                 # the board's name goes into the strip this clears
 
 
@@ -63,8 +73,20 @@ def main(src, dst):
     lands = [box(fp_of(board, r)) for r in ('JD1', 'JD2')]
     near = lambda f: min(gap(box(f), q) for q in lands)         # noqa: E731
     places = dict(PLACE)
-    if near(fp_of(board, 'R37')) < CLEAR:
-        places['R37'] = R37
+    row = [r for r in ROW if r in refs and (r != 'R37' or near(fp_of(board, r)) < CLEAR)]
+    wide = {}
+    for r in row:
+        f = fp_of(board, r)
+        f.SetOrientationDegrees(ROW[r][1])
+        bb = f.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        wide[r] = (bb.GetWidth() / 1e6, (bb.GetCenter().x - f.GetPosition().x) / 1e6)
+    edge = board.GetBoardEdgesBoundingBox()
+    x = edge.GetCenter().x / 1e6 - (sum(w for w, _ in wide.values()) + ROW_GAP * (len(row) - 1)) / 2
+    for r in row:
+        w, off = wide[r]
+        y, a, dy = ROW[r]
+        places[r] = (round(x + w / 2 - off, 2), y, a, 0, dy, 0)
+        x += w + ROW_GAP
     for ref, (x, y, a, dx, dy, ra) in places.items():
         if ref not in refs:
             continue
@@ -74,7 +96,9 @@ def main(src, dst):
         f.Reference().SetPosition(pt(x + dx, y + dy))
         f.Reference().SetTextAngleDegrees(ra)
         assert near(f) >= CLEAR, (ref, near(f))
-        print(f'{ref}: {was:.1f} -> {near(f):.1f} mm')
+        print(f'{ref} at {x}, {y}: {was:.1f} -> {near(f):.1f} mm')
+    f4 = fp_of(board, 'F4').GetPosition()                       # its name was where R22 now is: above the fuse
+    fp_of(board, 'F4').Reference().SetPosition(pcbnew.VECTOR2I(f4.x, f4.y - mm(2.9)))
     for f in board.GetFootprints():
         if f.GetReference()[0] in 'RD' and not f.GetReference().startswith('JD'):
             assert near(f) >= CLEAR, (f.GetReference(), near(f))
