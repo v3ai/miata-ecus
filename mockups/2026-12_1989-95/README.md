@@ -120,7 +120,7 @@ make a column with F1, all three lying flat and centred above J2 at x 145, 2 mm 
 | F4 | 184.5 | AUX_VBAT | VBAT_IN |
 | F1 | 191.5 | HTR_PWR, toward J2.4 (provisional) | VBAT_IN |
 
-The cost is a longer AUX_VBAT track from F4 to J5.8 (about 40 mm; F4 stood about 16 mm from it before). In the
+The cost is a longer AUX_VBAT track from F4 to J5.8 (about 45 mm; F4 stood about 16 mm from it before). In the
 [daughterboard key mockup](../2026-12_module-key/README.md) D5 goes to the notch instead, and F1 and F4 stay here.
 
 ## Checks on the mockup
