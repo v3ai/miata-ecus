@@ -258,7 +258,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |
 | `viewer/` | Interactive 3D viewer: the daughterboard alone, or assembled on any year's motherboard. Click a part for its details and shop links |
 | `firmware/` | The rusEFI board definition, the wideband flasher, the simulation tests and the verification tools. rusEFI itself is a submodule in `firmware/ext/rusefi` |
-| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)) |
+| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/` is the website's PayPal checkout |
 | `quickstart/` | One page per model-year range: what to add, the steps in order, the settings, the first-start checks |
 | `BUILD.md` | Building the boards yourself: soldering the module, the through-hole parts, bench check, first flash |
 | `INSTALL.md` | Fitting the ECU to a car: labelled pictures, header pin maps, the MAP hose and wideband per year, first start |

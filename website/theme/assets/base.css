@@ -138,19 +138,19 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 
 /* ---------- hero ---------- */
 .hero { border-bottom: 1px solid var(--black); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: end; padding-block: clamp(40px, 7vw, 96px) 0; }
+/* the buttons stay on the first screen: they come before the text, and the type and the space above shrink with the window's height */
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: end; padding-block: clamp(24px, min(7vw, 7vh), 96px) 0; }
 .hero__copy { display: flex; flex-direction: column; gap: 28px; padding-bottom: clamp(32px, 5vw, 64px); }
 .hero__meta { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .hero__media { margin-inline: calc(-1 * clamp(16px, 4vw, 48px)); }
-.hero .display { font-size: clamp(2.75rem, 6vw, 7.5rem); line-height: .9; }
+.hero .display { font-size: clamp(2.5rem, min(6vw, 11vh), 7.5rem); line-height: .9; }
 .hero__media img { width: 100%; }
 @media (min-width: 990px) {
-  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; padding-block: clamp(40px, 6vw, 88px); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; padding-block: clamp(24px, min(6vw, 7vh), 88px); }
   .hero__copy { padding-bottom: 0; }
   .hero__media { margin-inline: 0 calc(-1 * clamp(16px, 4vw, 48px)); }
   .hero--stacked .hero__grid { grid-template-columns: minmax(0, 1fr); }
   .hero--stacked .hero__media { margin-inline: calc(-1 * clamp(16px, 4vw, 48px)); }
-.hero .display { font-size: clamp(2.75rem, 6vw, 7.5rem); line-height: .9; }
 }
 
 /* ---------- spec band ---------- */
@@ -255,8 +255,14 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
   .product__info-inner { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 24px; }
 }
 @media (max-width: 989px) {
-  .product__media { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .product__media { grid-template-columns: 100%; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; }
   .product__media figure { scroll-snap-align: start; border-right: 1px solid var(--black); }
+  .product__media img { aspect-ratio: 3 / 2; }
+}
+/* phones: the buy button is always on the screen, in a bar at the bottom */
+@media (max-width: 989px) {
+  .template-product { padding-bottom: 89px; }
+  .product .buy-row { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 16px clamp(16px, 4vw, 48px); background: var(--white); border-top: 1px solid var(--black); }
 }
 .product__title { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: .92; }
 .product__price { font-size: 1.5rem; }
@@ -303,6 +309,16 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .remove-link { font-size: .8125rem; }
 .cart-summary { border: 1px solid var(--black); padding: 24px; display: grid; gap: 18px; align-self: start; }
 .cart-summary__row { display: flex; justify-content: space-between; align-items: baseline; }
+/* the website's own cart and checkout (website/shop/) */
+.shop-cart { padding-block: 0 clamp(56px, 9vw, 128px); }
+.shop-cart .cart-summary__row { gap: 16px; }
+.shop-cart .field { margin: 0; }
+.shop-agree { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; }
+.shop-agree input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--black); }
+.shop-test { border: 1px solid var(--black); padding: 14px 16px; margin-bottom: 24px; }
+.shop-cart .form-message { margin: 0; }
+button.remove-link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+@media (max-width: 599px) { .shop-cart .cart-item { grid-template-columns: 72px minmax(0, 1fr); } .shop-cart .cart-item__end { grid-column: 2; display: flex; align-items: center; justify-content: space-between; } }
 .cart-empty { padding-block: clamp(56px, 10vw, 140px); display: grid; gap: 24px; justify-items: start; }
 
 /* ---------- footer ---------- */

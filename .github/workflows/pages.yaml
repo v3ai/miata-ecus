@@ -1,6 +1,6 @@
 # The website, singularityboards.com: built from website/ (the Mono theme rendered without a store) and viewer/ by
 # website/site/build.sh on every push to main that touches them. The site is hosted on our own server, not GitHub
-# Pages: download the "website" artifact from the run (or run build.sh locally) and copy it to the server.
+# Pages, and the server picks up main by itself. The checkout (website/shop/) is tested here and installed by hand.
 name: Website
 
 on:
@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Test the checkout
+        run: python3 website/shop/test_shop.py
       - name: Build the site
         run: |
           npm i --prefix "$RUNNER_TEMP/liq" --no-audit --no-fund liquidjs@10.30.0

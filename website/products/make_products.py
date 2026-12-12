@@ -19,19 +19,24 @@ YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole
 KIT_ADDS = ('A Bosch LSU 4.9 sensor with a lead made up for this board, 3 m of 4 mm silicone vacuum hose and a tee, '
             'a 3 m USB cable and case washers. You add your stock ECU case')
 
+# what has been proven so far, said on each product's page: keep it true
+RUN = 'A prototype. This board has started and run a 1996–97 car'
+NOT_RUN = 'A prototype. Not run in a car yet'
+CASE = '. Its fit in the stock case is not confirmed yet'
+
 YEARS = [
     dict(key='8993', years='1989–93', title='Plug-in ECU 1989–93', chassis='NA · 1.6', connector='Stock 48-pin (2 plugs)',
-         fits='1989–93 MX-5 Miata, manual and manual-swapped', status='Prototype',
+         fits='1989–93 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN,
          extra='<p>The 1989–93 manual cars have a throttle switch rather than a throttle position sensor. For closed-loop idle '
                'and throttle-based acceleration fuel, add a 0–5 V sensor on the stock plug: two 0 Ω links on the board.</p>'),
     dict(key='9495', years='1994–95', title='Plug-in ECU 1994–95', chassis='NA · 1.8', connector='Stock 48-pin (2 plugs)',
-         fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Prototype', extra=''),
+         fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN, extra=''),
     dict(key='9697', years='1996–97', title='Plug-in ECU 1996–97', chassis='NA · 1.8 OBD-II', connector='Stock 76-pin',
-         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Prototype', extra=''),
+         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=RUN + CASE, extra=''),
     dict(key='9900', years='1999–2000', title='Plug-in ECU 1999–2000', chassis='NB · 1.8', connector='Stock 64-pin',
-         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', extra=''),
+         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=''),
     dict(key='0105', years='2001–05', title='Plug-in ECU 2001–05', chassis='NB · 1.8 VVT', connector='Stock 72-pin (3 rows)',
-         fits='2001–05 MX-5 Miata, manual and manual-swapped', status='Prototype', extra=''),
+         fits='2001–05 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=''),
 ]
 
 
@@ -44,7 +49,7 @@ def ecu_body(y):
             f'case and plugs into the stock harness connector. Two boards: the universal daughterboard that runs the '
             f'engine, and a motherboard made for your model year.</p>'
             + y['extra']
-            + table([('Fits', y['fits']), ('Connector', y['connector'])] + COMMON
+            + table([('Fits', y['fits']), ('Tested', y['tested']), ('Connector', y['connector'])] + COMMON
                     + [('Included', INCLUDED), ('Board only: you add', YOU_ADD), ('Complete kit adds', KIT_ADDS)]))
 
 
@@ -54,7 +59,9 @@ for y in YEARS:
                          tags=f'ECU, {y["chassis"].split(" · ")[0]}, {y["years"]}',
                          body=ecu_body(y), key=y['key'],
                          image=f'render-assembly-{y["key"]}', status=y['status'],
-                         variants=[dict(title=t, price=pr) for t, pr, _ in VARIANTS]))
+                         # sku and uses: for the website's own checkout (website/shop/): what one unit takes out of the stock
+                         variants=[dict(title=t, price=pr, sku=f'plug-in-ecu-{y["years"].replace("–", "-")}{s}',
+                                        uses=[y['key']] + (['kit'] if s else [])) for t, pr, s in VARIANTS]))
 
 HEAD = ['Handle', 'Title', 'Body (HTML)', 'Vendor', 'Type', 'Tags', 'Published', 'Option1 Name', 'Option1 Value',
         'Variant SKU', 'Variant Inventory Policy', 'Variant Fulfillment Service', 'Variant Price',

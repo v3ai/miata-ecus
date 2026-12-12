@@ -9,19 +9,21 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 | `products/` | `products.csv`: five draft products to import, one per model-year range, each with two options: board only at $350 or a complete kit at $500 (sensor, lead, vacuum hose, USB cable). Both ship flashed, set for the year and bench-tested; the ECU reads the car's own air-temperature sensor. Descriptions and spec tables included. `make_products.py` rebuilds it |
 | `product-images/` | The renders to upload as product photos (`scripts/render_photos.py` redraws them and the theme's own copies from the current boards) |
 | `preview/` | `render.js` (static preview with liquidjs) and `prep_images.py` (fits viewer renders into the theme's frames) |
-| `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com) |
+| `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com), and its cart page |
+| `shop/` | The website's own PayPal checkout, closed for now: [how to open it](shop/README.md) |
 
 ## The website
 [singularityboards.com](https://singularityboards.com) is this theme rendered without a store (`render.js` with
-`SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. Until the store
-opens it sells nothing: every product shows *Coming soon*, there's no cart, and the email sign-ups and the store's
+`SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. Until the
+[checkout](shop/README.md) is opened it sells nothing: every product shows *Coming soon*, there's no cart, and the email sign-ups and the store's
 Contact / Shipping / Returns / Privacy links point at this repository instead (the texts are in `SITE_TEXT` in
 `render.js`).
 
 To update it: `.github/workflows/pages.yaml` builds the site on every push to `main` that touches `website/` or
 `viewer/` and keeps it as the run's `website` artifact; or build it locally with
-`NODE_PATH=…/node_modules bash site/build.sh <out dir>`. Then copy the folder's contents to the server's web root for
-the site. Nothing pulls from GitHub automatically.
+`NODE_PATH=…/node_modules bash site/build.sh <out dir>`. The server picks up `main`
+by itself: on 2026-12-12 the live pages changed within three minutes of a push. **So a push to `main` is a release of the website.**
+The checkout service is not part of that: it is installed on the server by hand.
 
 ## Setting up the store
 1. **Theme:** Online Store → Themes → Add theme → Upload zip file → `mono-theme.zip`. Customise, then Publish.

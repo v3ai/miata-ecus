@@ -13,6 +13,12 @@ item links to them.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
+- [ ] **Open the shop.** The PayPal checkout is built and closed ([website/shop/README.md](website/shop/README.md)). To open it:
+  PayPal credentials and the service on the web server; contact address, shipping prices, days to ship and returns in
+  `website/shop/shop.json`; the stock; one sandbox purchase, then one real one.
+- [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
+  flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
+
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
   [quickstart/1996-97.md](quickstart/1996-97.md) asks for, and what was learned.

@@ -1,0 +1,31 @@
+<div class="page-width shop-cart" data-shop-cart>
+  <header class="collection-head"><h1 class="h1" data-title>Cart</h1></header>
+  <p class="shop-test" data-test hidden><strong>Test mode.</strong> This checkout uses PayPal's test system: no real money moves and nothing ships.</p>
+  <div data-view="loading"><p class="lede">One moment.</p></div>
+  <div class="cart-empty" data-view="empty" hidden>
+    <p class="lede">Your cart is empty.</p>
+    <a class="btn" href="collection.html">See the boards</a>
+  </div>
+  <div class="cart-empty" data-view="closed" hidden>
+    <p class="lede">The shop is not open at the moment. What is in your cart stays there.</p>
+    <a class="btn" href="index.html">Home</a>
+  </div>
+  <div class="cart-layout" data-view="cart" hidden>
+    <ul class="cart-items" role="list" data-items></ul>
+    <aside class="cart-summary">
+      <div class="field"><label for="ship-to">Ship to</label><select id="ship-to" data-country></select></div>
+      <div class="cart-summary__row"><span>Boards</span><span data-goods></span></div>
+      <div class="cart-summary__row"><span>Shipping</span><span data-shipping></span></div>
+      <div class="cart-summary__row"><span class="label">Total</span><span class="price h3" data-total></span></div>
+      <label class="shop-agree"><input type="checkbox" data-agree><span>I am buying a prototype for off-road or competition use only, and I have read the <a href="policies.html" target="_blank">shipping and returns terms</a>.</span></label>
+      <p class="form-message" role="alert" data-error hidden></p>
+      <div data-paypal hidden></div>
+    </aside>
+  </div>
+  <div class="cart-empty" data-view="done" hidden>
+    <p class="lede" data-done-text></p>
+    <p>Order number: <strong data-done-order></strong><br>Questions: <a data-contact></a></p>
+    <a class="btn" href="index.html">Home</a>
+  </div>
+  <noscript><p class="lede">The checkout needs JavaScript.</p></noscript>
+</div>

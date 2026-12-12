@@ -1,0 +1,21 @@
+# /etc/systemd/system/singularity-shop.service. Change the path in ExecStart to where this repository is on the server.
+[Unit]
+Description=Singularity Boards checkout (PayPal orders and stock)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -B /opt/miata-ecus/website/shop/server.py serve
+EnvironmentFile=/etc/singularity-shop.env
+Environment=SHOP_DB=/var/lib/singularity-shop/shop.sqlite3
+User=singularity-shop
+StateDirectory=singularity-shop
+Restart=always
+RestartSec=3
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

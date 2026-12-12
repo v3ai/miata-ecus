@@ -1,0 +1,11 @@
+{
+  "open": false,
+  "currency": "USD",
+  "contact_email": null,
+  "seller": "Singularity Boards",
+  "ships_within_days": null,
+  "shipping": { "US": null },
+  "returns_days": null,
+  "returns_note": "",
+  "max_per_order": 4
+}

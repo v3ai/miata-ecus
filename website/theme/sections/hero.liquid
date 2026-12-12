@@ -8,9 +8,6 @@
         <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
       <h1 class="display">{{ section.settings.heading | escape | newline_to_br }}</h1>
-      {%- if section.settings.text != blank -%}
-        <div class="lede">{{ section.settings.text }}</div>
-      {%- endif -%}
       {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
         <div class="btn-row">
           {%- if section.settings.button_label != blank -%}
@@ -20,6 +17,9 @@
             <a class="btn btn--outline" href="{{ section.settings.button_link_2 | default: '#how' }}">{{ section.settings.button_label_2 | escape }}</a>
           {%- endif -%}
         </div>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="lede">{{ section.settings.text }}</div>
       {%- endif -%}
       {%- if section.blocks.size > 0 -%}
         <ul class="hero__meta eyebrow" role="list" style="list-style:none;margin:0;padding:0">
