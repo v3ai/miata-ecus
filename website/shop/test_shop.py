@@ -123,7 +123,7 @@ class Shop(unittest.TestCase):
 
     def test_sale(self):
         o = self.order({B96: 1, K96: 1})
-        self.assertEqual(Fake.orders[o['id']]['purchase_units'][0]['amount']['value'], '862.50')
+        self.assertEqual(Fake.orders[o['id']]['purchase_units'][0]['amount']['value'], '912.50')
         self.assertEqual(S.stock(), {'9697': 3, 'kit': 1})               # nothing is set aside until the buyer approves
         self.assertEqual(self.pay(o), (200, {'order': o['order'], 'state': 'paid'}))
         self.assertEqual(S.stock(), {'9697': 1, 'kit': 0})
