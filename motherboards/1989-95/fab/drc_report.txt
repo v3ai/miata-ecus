@@ -1,5 +1,5 @@
 ** Drc report for miata_mb_8995.kicad_pcb **
-** Created on 2026-12-12 02:18:26 **
+** Created on 2026-12-12 16:41:07 **
 
 ** Found 45 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
@@ -16,19 +16,19 @@
     @(127.5000 mm, 165.2500 mm): Footprint JD2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(147.8200 mm, 169.0000 mm): Footprint R27
+    @(156.5000 mm, 178.5000 mm): Footprint R27
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(168.1400 mm, 169.0000 mm): Footprint R22
+    @(151.2000 mm, 184.5000 mm): Footprint R22
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
     Local override; warning
-    @(211.3200 mm, 90.6000 mm): Footprint D2
+    @(196.7500 mm, 82.5000 mm): Footprint D2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Molex'.
     Local override; warning
-    @(165.5000 mm, 180.0000 mm): Footprint J5
+    @(192.5000 mm, 183.0000 mm): Footprint J5
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(195.7100 mm, 169.6000 mm): Footprint R6
+    @(202.9000 mm, 183.0000 mm): Footprint R6
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
     Local override; warning
     @(221.4100 mm, 175.8900 mm): Footprint C2
@@ -46,7 +46,7 @@
     @(247.5000 mm, 121.8000 mm): Footprint R39
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
     Local override; warning
-    @(203.7000 mm, 90.6000 mm): Footprint D1
+    @(188.5500 mm, 82.5000 mm): Footprint D1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'.
     Local override; warning
     @(145.0000 mm, 191.5000 mm): Footprint F1
@@ -58,7 +58,7 @@
     @(106.5000 mm, 125.2700 mm): Footprint R42
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(165.6000 mm, 169.0000 mm): Footprint R21
+    @(151.2000 mm, 181.5000 mm): Footprint R21
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(139.7000 mm, 68.1300 mm): Footprint J1
@@ -70,10 +70,10 @@
     @(218.8700 mm, 175.8900 mm): Footprint C1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(163.0600 mm, 169.0000 mm): Footprint R20
+    @(151.2000 mm, 178.5000 mm): Footprint R20
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(166.1600 mm, 90.9300 mm): Footprint R29
+    @(179.8000 mm, 82.5000 mm): Footprint R29
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(247.5000 mm, 110.8000 mm): Footprint R38
@@ -85,7 +85,7 @@
     @(104.0000 mm, 193.0000 mm): Footprint H5
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(162.1600 mm, 90.9300 mm): Footprint R30
+    @(182.9000 mm, 82.5000 mm): Footprint R30
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'.
     Local override; warning
     @(247.5000 mm, 96.0000 mm): Footprint JP6
@@ -100,13 +100,13 @@
     @(106.5000 mm, 100.0000 mm): Footprint R40
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(159.5000 mm, 183.0000 mm): Footprint R36
+    @(156.5000 mm, 184.5000 mm): Footprint R36
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(180.0000 mm, 207.6000 mm): Footprint J4
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(193.9100 mm, 169.6000 mm): Footprint R1
+    @(202.9000 mm, 180.0000 mm): Footprint R1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Molex'.
     Local override; warning
     @(149.5000 mm, 201.8000 mm): Footprint J2
@@ -115,7 +115,7 @@
     @(250.0000 mm, 134.0000 mm): Footprint H4
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(159.5000 mm, 180.0000 mm): Footprint R35
+    @(156.5000 mm, 181.5000 mm): Footprint R35
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(127.5000 mm, 94.7500 mm): Footprint JD1
@@ -127,16 +127,16 @@
     @(218.8700 mm, 196.0000 mm): Footprint U2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
     Local override; warning
-    @(173.4100 mm, 88.3300 mm): Footprint D3
+    @(161.7500 mm, 81.0000 mm): Footprint D3
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(186.5000 mm, 201.0000 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(157.2000 mm, 72.7500 mm): Footprint R28
+    @(154.7000 mm, 82.5000 mm): Footprint R28
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
     Local override; warning
-    @(183.9100 mm, 88.3300 mm): Footprint D4
+    @(172.7500 mm, 81.0000 mm): Footprint D4
 
 ** Found 0 unconnected pads **
 

@@ -5,10 +5,21 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.15; motherboards rev 0.21 (1989–95), rev 0.17 (1996–97) and rev 0.18 (1999–2000,
+Current boards: daughterboard rev 0.15; motherboards rev 0.22 (1989–95), rev 0.18 (1996–97) and rev 0.19 (1999–2000,
 2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Motherboards rev 0.22 / 0.18 / 0.19 (2026-12-12): room for a soldering iron, and J5 turned.**
+- **Every resistor and diode is now at least 9 mm from the daughterboard's solder lands** (some were 0.6 mm away). The diodes and
+  their neighbours are one row under the harness connector, centred on the board; the pull-ups are a block left of J5; R1 and
+  R6 are right of it.
+- **J5 is turned: the latch faces the daughterboard, and every pin number changed again** ([pin map](INSTALL.md#header-pin-maps)).
+  Each signal is at the same place on the board; what was pin *n* is now pin 21 − *n*. **A plug wired for rev 0.21 / 0.17 / 0.18 plugs
+  in, but every wire lands on the wrong signal: rewire it by the new numbers.**
+- **Every motherboard track is new again** (`scripts/mb_rev22.sh`), 1–3 % more signal track than before. On 1999–2005, U4's and R36's
+  ground pads have the solid ground connections they lacked.
+- Same parts, same circuit, same daughterboard (rev 0.15).
 
 **Daughterboard rev 0.15 and motherboards rev 0.21 / 0.17 / 0.18 (2026-12-12): new connectors, a key, and all-new routing.**
 - **J5 is a Molex Micro-Fit 3.0 2x10** for 20–24 AWG wire, upright above the USB-C, instead of a ribbon-cable header.

@@ -97,9 +97,9 @@ o.append('**Air temperature:** the car\'s own sensor\'s harness wire goes straig
          '1999-2005 it is the separate sensor in the air filter box. A GM open-element sensor on the same wires is the option for a car '
          'whose airflow meter comes out ([INSTALL.md](../../INSTALL.md#7-air-temperature)). The pull-up is 2.7 kΩ.\n')
 o.append('**CAN:** R1 + R6 terminate the bus at the ECU end; remove R6 if the bus is terminated elsewhere. The bus is on the add-on header '
-         '(J5-10 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.\n')
+         '(J5-11 CAN H, J5-1 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.\n')
 AUXROLE = {'OUT_IGN3': 'ignition 3 (5 V logic), coil-on-plug', 'OUT_IGN4': 'ignition 4 (5 V logic), coil-on-plug',
-           'OUT_BOOST': 'boost valve, low side (freewheel diode D5 to pin 8 on the board)', 'OUT_ALT': 'alternator driver, low side',
+           'OUT_BOOST': 'boost valve, low side (freewheel diode D5 to pin 13 on the board)', 'OUT_ALT': 'alternator driver, low side',
            'OUT_MAINRLY': 'main relay driver, low side', 'IN_KNOCK': 'knock sensor', 'VR1_P': 'VR input 1 +', 'VR1_N': 'VR input 1 −',
            'VR2_P': 'VR input 2 +', 'VR2_N': 'VR input 2 −', 'IN_AFR': 'external 0-5 V wideband',
            'IN_FLEX': 'flex-fuel sensor signal (4.7 kΩ pull-up to 5 V on the board, R35)',
@@ -109,11 +109,11 @@ AUXROLE = {'OUT_IGN3': 'ignition 3 (5 V logic), coil-on-plug', 'OUT_IGN4': 'igni
 o.append('**Add-on header (J5, Micro-Fit 3.0 2×10):** what the stock harness has no pins for.\n')
 o.append('| Pin | Net | Use |\n|---|---|---|')
 o += [f'| {k} | `{C.AUX[k]}` | {AUXROLE.get(C.AUX[k], "")} |' for k in sorted(C.AUX)]
-o.append('\n**Flex fuel** (GM / Continental type sensor): signal to J5-16, sensor +12 V from J5-8, ground to J5-18. In TunerStudio set the '
-         'flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module\'s own pin name; on this board it is J5-16). '
-         '**Nitrous:** arming switch from +12 V to J5-7; in TunerStudio enable nitrous control, '
-         'set the trigger to "Nitrous arm (J2-25)" (J5-7 here) and pick a spare output (boost on J5-2, or the second fan output) for the solenoid relay. '
-         '**Boost valve:** between J5-8 (+12 V) and J5-2. All of these need a rev 0.10 or later daughterboard.\n')
+o.append('\n**Flex fuel** (GM / Continental type sensor): signal to J5-5, sensor +12 V from J5-13, ground to J5-3. In TunerStudio set the '
+         'flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module\'s own pin name; on this board it is J5-5). '
+         '**Nitrous:** arming switch from +12 V to J5-14; in TunerStudio enable nitrous control, '
+         'set the trigger to "Nitrous arm (J2-25)" (J5-14 here) and pick a spare output (boost on J5-19, or the second fan output) for the solenoid relay. '
+         '**Boost valve:** between J5-13 (+12 V) and J5-19. All of these need a rev 0.10 or later daughterboard.\n')
 if any(p['ref'] in ('R7', 'R10') for p in C.parts):
     o.append('**Crank / cam sensor type:** each trigger has three 0R links. Fit the hall link for a hall / open-collector sensor, '
              'or the two VR links for a 2-wire magnetic sensor. The default for this car is assembled; see the parts list.\n')
@@ -168,7 +168,7 @@ if any(p['ref'] == 'R27' for p in C.parts):
     o.append('**Throttle switch contact (R27, not fitted):** on the manual cars 2L is one of the throttle switch\'s '
              'contacts, which closes to ground. Fit the 4.7 kΩ pull-up to the protected 5 V only if you keep the stock '
              'switch and want the ECU to read it (on AUX1, through R29); never with a sensor on 2L.\n')
-o.append('**Sensor 5 V:** the harness\'s 5 V reference and the add-on header pin J5-17 come from the daughterboard\'s '
+o.append('**Sensor 5 V:** the harness\'s 5 V reference and the add-on header pin J5-4 come from the daughterboard\'s '
          'protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own '
          'supply (V5_SENS), so a damaged sensor wire doesn\'t take the MAP reading with it.\n')
 if getattr(M, 'JUMPERS', None):

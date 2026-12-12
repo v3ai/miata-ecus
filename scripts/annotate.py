@@ -62,7 +62,7 @@ MB_COMMON = [
     ('mb:JD1', 'Daughterboard lands JD1', 'Two rows of 40 lands, JD1 and JD2: the daughterboard’s castellated edges solder here.'),
     ('mb:JD2', 'Daughterboard lands JD2', None),
     ('mb:F1', 'Sensor-heater fuse (F1)', 'Resets itself when it cools. Feeds the wideband sensor’s heater.'),
-    ('mb:F4', 'Add-on 12 V fuse (F4)', 'Resets itself. Limits add-on pin 8 to 1.1 A.'),
+    ('mb:F4', 'Add-on 12 V fuse (F4)', 'Resets itself. Limits add-on pin 13 to 1.1 A.'),
     ('mb:R20', 'Switch pull-ups (R20–R22)', 'R21 / R22 (A/C, clutch) fitted. R20 (speed) only if that signal switches to ground.'),
     ('mb:U2', 'MAP sensor', 'Lies flat, held by two M3 × 16 screws: heads under the board, locknuts on top.'),
     ('mb:J5', 'Add-on header (J5)', 'Molex Micro-Fit 3.0, 2×10. Pin names are printed above and below it.'),
@@ -318,22 +318,20 @@ def boards(args):
 
 
 # ---- header pin maps, from the pad positions in the PCB file ---------------------------------------------------------
-AUX_NAMES = {1: ('IGN3', 'Coil 3 signal, 5 V logic'),
-             2: ('BOOST', 'Boost valve: switches to ground. Freewheel diode to pin 8 on the board'),
-             3: ('RELAY', 'Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay)'),
-             4: ('VR1+', 'Magnetic (VR) sensor input 1'), 5: ('VR2+', 'Magnetic (VR) sensor input 2'),
-             6: ('AFR', 'Spare 0–5 V analog in'), 7: ('N2O', 'Nitrous arming switch: 12 V = armed'),
-             8: ('+12 V', 'Switched, self-resetting 1.1 A fuse'), 9: ('GND', 'Ground: use it for loads'),
-             10: ('CAN H', 'CAN bus, 500 kbit/s'), 11: ('IGN4', 'Coil 4 signal, 5 V logic'),
-             12: ('ALT', 'Output to ground. In use on 1994–95 (pressure solenoid) and 1999–2005 (alternator)'),
-             13: ('KNOCK', 'Knock sensor in. On 1999–2005 the stock sensor is already on it'),
-             14: ('VR1−', ''), 15: ('VR2−', ''), 16: ('FLEX', 'Flex-fuel sensor signal (pull-up on the board)'),
-             17: ('+5 V', 'Protected sensor supply'), 18: ('GND', 'Ground: use it for sensors'), 19: ('GND', 'Ground'),
-             20: ('CAN L', '')}
+# (rev 0.22 / 0.18 / 0.19: the header is turned, latch toward the daughterboard)
+AUX_NAMES = {1: ('CAN L', ''), 2: ('GND', 'Ground'), 3: ('GND', 'Ground: use it for sensors'), 4: ('+5 V', 'Protected sensor supply'),
+             5: ('FLEX', 'Flex-fuel sensor signal (pull-up on the board)'), 6: ('VR2−', ''), 7: ('VR1−', ''),
+             8: ('KNOCK', 'Knock sensor in. On 1999–2005 the stock sensor is already on it'),
+             9: ('ALT', 'Output to ground. In use on 1994–95 (pressure solenoid) and 1999–2005 (alternator)'),
+             10: ('IGN4', 'Coil 4 signal, 5 V logic'), 11: ('CAN H', 'CAN bus, 500 kbit/s'), 12: ('GND', 'Ground: use it for loads'),
+             13: ('+12 V', 'Switched, self-resetting 1.1 A fuse'), 14: ('N2O', 'Nitrous arming switch: 12 V = armed'),
+             15: ('AFR', 'Spare 0–5 V analog in'), 16: ('VR2+', 'Magnetic (VR) sensor input 2'), 17: ('VR1+', 'Magnetic (VR) sensor input 1'),
+             18: ('RELAY', 'Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay)'),
+             19: ('BOOST', 'Boost valve: switches to ground. Freewheel diode to pin 13 on the board'), 20: ('IGN3', 'Coil 3 signal, 5 V logic')}
 # the nets those names stand for: checked against the PCB file, so a pin map can't outlive a board change
-AUX_NETS = {1: 'OUT_IGN3', 2: 'OUT_BOOST', 3: 'OUT_MAINRLY', 4: 'VR1_P', 5: 'VR2_P', 6: 'IN_AFR', 7: 'IN_N2O', 8: 'AUX_VBAT',
-            9: 'GND', 10: 'CAN_H', 11: 'OUT_IGN4', 12: 'OUT_ALT', 13: 'IN_KNOCK', 14: 'VR1_N', 15: 'VR2_N', 16: 'IN_FLEX',
-            17: 'V5_EXT', 18: 'GND', 19: 'GND', 20: 'CAN_L'}
+AUX_NETS = {1: 'CAN_L', 2: 'GND', 3: 'GND', 4: 'V5_EXT', 5: 'IN_FLEX', 6: 'VR2_N', 7: 'VR1_N', 8: 'IN_KNOCK', 9: 'OUT_ALT', 10: 'OUT_IGN4',
+            11: 'CAN_H', 12: 'GND', 13: 'AUX_VBAT', 14: 'IN_N2O', 15: 'IN_AFR', 16: 'VR2_P', 17: 'VR1_P', 18: 'OUT_MAINRLY', 19: 'OUT_BOOST',
+            20: 'OUT_IGN3'}
 # J2 is meant for Innovate's LSU 4.9 cable; the order is a guess, the Bosch plug's own (mb_common.py, TODO.md)
 LSU_NETS = {1: 'LSU_IP', 2: 'LSU_VM', 3: 'LSU_HTR_N', 4: 'HTR_PWR', 5: 'LSU_RT', 6: 'LSU_UN', 7: '', 8: ''}
 LSU_NAMES = {1: ('IP', 'Pump current'), 2: ('VM', 'Reference'), 3: ('H−', 'Heater −'), 4: ('H+', 'Heater +12 V, through fuse F1'),
@@ -400,7 +398,7 @@ svg text{{font-family:Inter,"DejaVu Sans",Arial,sans-serif}}
 <p class="sub">Looking down on the motherboard, the way the labelled pictures show it, with the connector edge toward you. Pin 1 is the red square. The same on all four motherboards.</p>
 <div class="grid">
 <div class="card"><h2>J5 · Add-on header (Molex Micro-Fit 3.0, 2×10)</h2><p class="what">Everything the stock harness has no wire for. Plug 43025-2000, terminals 43030 (tin), 20–24 AWG.</p>
-<div class="row">{diagram('J5', AUX_NAMES, 15, 15, 'The pads as soldered. The pin names are printed above and below the header.')}</div></div>
+<div class="row">{diagram('J5', AUX_NAMES, 15, 15, 'The pads as soldered; the latch is on the upper side. The pin names are printed above and below the header.')}</div></div>
 <div class="card"><h2>J2 · Wideband sensor (Molex Micro-Fit 3.0, 2×4)</h2><p class="what">Meant for Innovate’s LSU 4.9 cable. <b>The pin order is a guess:</b> Innovate publishes none. Meter the cable before plugging it in.</p>
 <div class="row">{diagram('J2', LSU_NAMES, 30, 15, 'The pads as soldered. This is the order of the Bosch LSU 4.9 plug itself, pin for pin.')}</div></div>
 </div>

@@ -10,7 +10,7 @@ Every line gives the component, how many, the unit price, the total price, the m
 
 ## Daughterboard rev 0.14 (one revision back)
 
-**Not priced yet for the current boards** (daughterboard rev 0.15, motherboards rev 0.21 / 0.17 / 0.18). There J2 and J5 are Molex
+**Not priced yet for the current boards** (daughterboard rev 0.15, motherboards rev 0.22 / 0.18 / 0.19). There J2 and J5 are Molex
 Micro-Fit headers instead of the JST and ribbon-cable ones, and the AEM sensor harness in these files does not fit. The
 current parts, without prices, are in [order_all_boards.csv](../additional-parts/order_all_boards.csv).
 

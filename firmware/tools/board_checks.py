@@ -1073,7 +1073,7 @@ def power_paths(sysm, year, fw, board_fw):
     row('OK' if ok and vb and gn else 'FAIL', 'power', year,
         f'key on: VBAT_IN {vb} -> D7 -> F1 -> +12V {V.get("+12V", 0):.2f} V -> buck +5V {V.get("+5V", 0):.2f} V / '
         f'LDO +3V3 {V.get("+3V3", 0):.2f} V; grounds {gn}')
-    # sensor 5 V: two TLS115 trackers. V5_SENS -> on-board MAP only; V5_EXT -> harness 5 V cavities and AUX J5-17
+    # sensor 5 V: two TLS115 trackers. V5_SENS -> on-board MAP only; V5_EXT -> harness 5 V cavities and AUX J5-4
     j5 = sysm.by_ref.get('M.J5', {}).get('pads', {})
     mapu = sysm.by_ref.get('M.U2', {}).get('pads', {})
     want = {'V5_SENS': ('MAP sensor M.U2', False), 'V5_EXT': ('harness cavities + AUX J5', True)}
@@ -1090,8 +1090,8 @@ def power_paths(sysm, year, fw, board_fw):
             bad.append('no TLS115 drives it')
         if harness and not cav:
             bad.append('reaches no harness cavity')
-        if harness and 'J5-17' not in aux:
-            bad.append('not on AUX J5-17')
+        if harness and 'J5-4' not in aux:
+            bad.append('not on AUX J5-4')
         if not harness and (cav or aux):
             bad.append(f'also on {cav + aux}: the MAP supply should stay on the board')
         if not harness and not mp:

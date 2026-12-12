@@ -1,4 +1,4 @@
-"""mockup_lands.py <motherboard.kicad_pcb (rev 0.21 / 0.17 / 0.18, KiCad 7)> <out.kicad_pcb>
+"""mockup_lands.py <motherboard.kicad_pcb (rev 0.21 / 0.17 / 0.18, KiCad 7)> <out.kicad_pcb> [new revision]
 
 A placement mockup for the next motherboard revision, the same on all four boards:
 
@@ -63,7 +63,8 @@ def gap(a, b):
     return (dx * dx + dy * dy) ** 0.5 / 1e6
 
 
-def main(src, dst):
+def main(src, dst, rev=None):
+    """rev: the new revision for the printed name (mb_rev22.py); none: the old one, marked MOCKUP"""
     board = pcbnew.LoadBoard(src)
     gone = list(board.GetTracks())
     for t in gone:
@@ -128,7 +129,7 @@ def main(src, dst):
             d.SetText(str(21 - int(s)))
             n += 1
         elif s.startswith('Miata ECU motherboard'):
-            d.SetText(re.sub(r'rev (\S+)$', r'rev \1 MOCKUP', s))
+            d.SetText(re.sub(r'rev (\S+)$', f'rev {rev}' if rev else r'rev \1 MOCKUP', s))
             d.SetPosition(pcbnew.VECTOR2I(p.x, mm(TITLE_Y)))
             n += 1
     assert n == 5, n
@@ -153,4 +154,4 @@ def main(src, dst):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

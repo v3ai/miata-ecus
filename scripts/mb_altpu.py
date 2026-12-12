@@ -5,7 +5,7 @@ alternator control wire's pull-up footprints, NOT FITTED (VERIFICATION.md, open 
 regulator takes a logic-level PWM input on 1O (1999-2000) / 3M (2001-05), which the board drives with a low side
 (OUT_ALT); whether the regulator pulls that wire up itself is not known until a car is measured. If it does not:
 5 V (V5_EXT) -> D6 (1N4148W, SOD-123, anode at 5 V) -> R43 (1k 1206) -> OUT_ALT, as the MS3 and ECUMaster set-ups.
-Both sit right of J5, above R35 / R36, where OUT_ALT climbs from J5 pin 4 and V5_EXT runs to R35 (mb_later.py,
+Both sit right of J5, above R35 / R36, where OUT_ALT climbed from J5 pin 4 (then a ribbon header) and V5_EXT runs to R35 (mb_later.py,
 ALT_PU_PLACE, board = placement + (100, 50)). A new net, ALT_PU, joins them; the board title's revision becomes 0.17.
 The tracks to them are joined by mb_altpu.sh."""
 import re

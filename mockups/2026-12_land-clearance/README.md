@@ -1,7 +1,7 @@
 # All motherboards: parts away from the daughterboard's solder lands, J5 turned (2026-12-12)
 
-A mockup for the next motherboard revision. The released boards ([motherboards/](../../motherboards/), rev 0.21 / 0.17 /
-0.18) are unchanged.
+**Built into the boards on 2026-12-12:** motherboards rev 0.22 / 0.18 / 0.19 ([motherboards/](../../motherboards/)). This page is the
+mockup they came from; "now" below means the boards before, rev 0.21 / 0.17 / 0.18.
 
 ![Before and after, 1989-95](renders/before_after_1989-95.jpg)
 

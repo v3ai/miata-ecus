@@ -79,7 +79,7 @@ From the motherboard's self-order list, in this order:
    the nuts only until the body is snug: it is plastic. The barb's position on the footprint was taken from a photo: check it against your part.
 3. **Wideband header J2** (Molex Micro-Fit 43045-0802, right-angle). Its mating face sits on the board's bottom edge. Pin map:
    [INSTALL.md](INSTALL.md#header-pin-maps). Its pin order is a guess: meter the cable before you use it.
-4. **Add-on header J5**, if you will use it (Molex Micro-Fit 43045-2012, vertical; the latch faces the bottom edge and the
+4. **Add-on header J5**, if you will use it (Molex Micro-Fit 43045-2012, vertical; the latch faces the daughterboard and the
    silkscreen names its pins). Pin map: [INSTALL.md](INSTALL.md#header-pin-maps).
 5. **1989-95 board:** the option-jumper headers JP5 and JP6, if not already fitted. Leave the shunts for
    [INSTALL.md](INSTALL.md#1-set-up-on-the-desk). The year links (R38-R42) come fitted by JLCPCB for the version you

@@ -62,31 +62,33 @@ Looking down on the board with the connector edge toward you. The same on all fo
 
 **J5, add-on header** (Molex Micro-Fit 3.0, 2×10, vertical, above the USB-C). Plug: Molex 43025-2000 with **tin** 43030
 terminals, for 20–24 AWG wire whose insulation is no more than 1.85 mm across (20 AWG M22759/16 or 0.5 mm² FLRY-B fit;
-20 AWG GXL does not, and TXL is borderline). Pins 1–10 are the row nearer the daughterboard, left to right; 11–20 the row
-below. The latch faces the board's bottom edge. The pin names are printed above and below the header.
+20 AWG GXL does not, and TXL is borderline). **The latch faces the daughterboard.**
+Pins 1–10 are the row nearer the board's bottom edge, **right to left**; 11–20 are the row above, with 11 over 1. The pin
+names are printed above and below the header.
 
 | Pin | Signal | What it is |
 |---|---|---|
-| 1 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
-| 2 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 8 is on the board |
-| 3 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
-| 4, 14 | VR1+, VR1− | Magnetic (VR) sensor input 1 |
-| 5, 15 | VR2+, VR2− | Magnetic (VR) sensor input 2 |
-| 6 | AFR | Spare 0–5 V analog input |
-| 7 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
-| 8 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
-| 9 | GND | Ground. Use this one for anything that draws power |
-| 10 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
-| 11 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
-| 12 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
-| 13 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
-| 16 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
-| 17 | +5 V | Protected sensor supply |
-| 18 | GND | Ground. Keep this one for sensors |
-| 19 | GND | Ground |
-| 20 | CAN L | |
+| 1 | CAN L | CAN bus, with pin 11 |
+| 2 | GND | Ground |
+| 3 | GND | Ground. Keep this one for sensors |
+| 4 | +5 V | Protected sensor supply |
+| 5 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
+| 6, 16 | VR2−, VR2+ | Magnetic (VR) sensor input 2 |
+| 7, 17 | VR1−, VR1+ | Magnetic (VR) sensor input 1 |
+| 8 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
+| 9 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
+| 10 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
+| 11 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
+| 12 | GND | Ground. Use this one for anything that draws power |
+| 13 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
+| 14 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
+| 15 | AFR | Spare 0–5 V analog input |
+| 18 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
+| 19 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 13 is on the board |
+| 20 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
 
-**These numbers are new** (motherboards rev 0.21 / 0.17 / 0.18). Earlier boards have a ribbon-cable header with other pin
+**These numbers are new** (motherboards rev 0.22 / 0.18 / 0.19). On rev 0.21 / 0.17 / 0.18 the same header was turned the
+other way, and the signal on pin *n* here was on pin 21 − *n*. Earlier boards have a ribbon-cable header with other pin
 numbers: use the guide that came with them. Wire choice, crimping and current limits:
 [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
 
@@ -375,7 +377,7 @@ air-temperature wires:
     terminal Fc in the factory manual) to the **signal cavity** (the wire that rings out to ECU cavity 2O). With the key
     on, the ECU primes the pump for a few seconds, runs it while the engine turns, and stops it on a stall. Speeduino's
     NA6 board switches the pump the same way. **Unchecked on this board.**
-  - **J5 pin 2 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
+  - **J5 pin 19 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
   - The other way: a wire from the **F/P** terminal of the diagnosis box to cavity **2T** of the ECU plug (the ME221
     method). Then JP6 stays on AFM and the Fuel pump pin stays on the FP output.
   - Bridging F/P to GND in the diagnosis box also runs the pump, but then it runs whenever the key is on, even with
@@ -410,12 +412,12 @@ signals and small loads: a fuel pump, fan or ignition coil needs a relay with it
 
 | Add-on | Wiring | In TunerStudio |
 |---|---|---|
-| Boost control valve (3-port) | Between pin 8 (+12 V, 1.1 A fuse) and pin 2. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
-| Flex-fuel sensor (GM / Continental) | Signal to pin 16, the sensor's +12 V from pin 8, ground to pin 18 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 16** |
-| Nitrous | Arming switch from +12 V to pin 7. The solenoid relay's coil on a spare output (boost on pin 2, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 7** |
-| CAN dash or gauges | CAN H to pin 10, CAN L to pin 20 as a twisted pair, ground to pin 19. 500 kbit/s. The board terminates its end of the bus; the dash end needs the other 120 Ω | CAN settings for your dash |
-| Knock sensor (1990–97, which have none) | Signal to pin 13, the other wire or the shield to pin 18. Use shielded wire | Knock settings |
-| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 1, cylinder 4 on pin 11. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
+| Boost control valve (3-port) | Between pin 13 (+12 V, 1.1 A fuse) and pin 19. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
+| Flex-fuel sensor (GM / Continental) | Signal to pin 5, the sensor's +12 V from pin 13, ground to pin 3 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 5** |
+| Nitrous | Arming switch from +12 V to pin 14. The solenoid relay's coil on a spare output (boost on pin 19, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 14** |
+| CAN dash or gauges | CAN H to pin 11, CAN L to pin 1 as a twisted pair, ground to pin 2. 500 kbit/s. The board terminates its end of the bus; the dash end needs the other 120 Ω | CAN settings for your dash |
+| Knock sensor (1990–97, which have none) | Signal to pin 8, the other wire or the shield to pin 3. Use shielded wire | Knock settings |
+| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 20, cylinder 4 on pin 10. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
 | Coil-on-plug, wasted spark | No ECU wiring: the conversion harness uses the two stock signals | Set the dwell for your coils first |
 
 Flex fuel and nitrous need a rev 0.10 or later daughterboard.

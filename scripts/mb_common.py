@@ -53,14 +53,14 @@ def common_parts():
     # Rev 0.10: no air-temperature connector or jumper any more: the stock sensor wire goes straight to the input
     # (year modules map their air-temperature cavity to IN_IAT).
 
-    # Rev 0.10: the CAN bus (shared with the on-board wideband, 500 kbit/s) now leaves the board on J5-19/20 for gauges;
+    # Rev 0.10: the CAN bus (shared with the on-board wideband, 500 kbit/s) now leaves the board on J5 (pins 11 and 1 from rev 0.22 / 0.18 / 0.19) for gauges;
     # R1 / R6 above are its terminator.
     # flex-fuel sensor (open-collector 50-150 Hz output) and nitrous arming switch (12 V or 5 V = armed)
     add('R35', '4.7k', 'Resistor_SMD:R_0603_1608Metric', 'C23162', {1: 'V5_EXT', 2: 'IN_FLEX'}, 'Flex-fuel sensor signal pull-up to 5 V')
     add('R36', '10k', 'Resistor_SMD:R_0603_1608Metric', 'C25804', {1: 'IN_N2O', 2: 'GND'},
         'Nitrous arming input pull-down: an open wire reads "not armed"')
     add('D5', 'SS34', 'Diode_SMD:D_SMA', 'C8678', {1: 'AUX_VBAT', 2: 'OUT_BOOST'},
-        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-8)')
+        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-13)')
 
     # MAP
     add('U2', 'MPX5700AP', MBLIB.split('/')[-1].replace('.pretty', '') + ':MPX5700AP_867B_Flat', 'C90152',
@@ -83,24 +83,26 @@ def common_parts():
 
     # AUX: everything the stock harness has no pin for
     # Rev 0.10: 20 pins. 1-11 and 14-16 as before; 12/13 were a spare UART and are now the flex-fuel and nitrous
-    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (now J5-3 on most years).
+    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (now J5-18 on most years).
     # Rev 0.21 / 0.17 / 0.18: vertical Molex Micro-Fit 3.0 above the USB-C, for 20-24 AWG wire instead of a ribbon
     # cable. Molex numbers 1-10 along one row and 11-20 along the other, so every pin number changed; the old pairs
     # (1/2, 3/4 ...) are the new columns (1/11, 2/12 ...)
+    # Rev 0.22 / 0.18 / 0.19: the header is turned 180 degrees, latch toward the daughterboard. Every signal keeps its
+    # place on the board, so pin n's signal went to pin 21 - n
     add('J5', 'Micro-Fit 2x10', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-2012_2x10_P3.00mm_Vertical', '', AUX,
         'Add-on I/O: COP 3/4, boost, alternator, main relay, knock, VR crank/cam, external AFR, flex-fuel sensor, nitrous '
         'arming switch, CAN for gauges, 5 V, +12 V (fused, F4)')
     # The AUX +12 V pin leaves the board, so it has its own resettable fuse. Rev 0.10: 1.1 A hold (0.5 A before): a
     # boost valve (about 0.45 A), a flex sensor and a nitrous relay coil together stay under it.
     add('F4', '1.1A hold', 'Fuse:Fuse_1812_4532Metric', 'C883150', {1: 'VBAT_IN', 2: 'AUX_VBAT'},
-        'Resettable fuse for the AUX +12 V pin J5-8 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
+        'Resettable fuse for the AUX +12 V pin J5-13 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
         'daughterboard\'s F1 is the same part)')
 
 
-AUX = {1: 'OUT_IGN3', 2: 'OUT_BOOST', 3: 'OUT_MAINRLY', 4: 'VR1_P', 5: 'VR2_P', 6: 'IN_AFR', 7: 'IN_N2O',
-       8: 'AUX_VBAT', 9: 'GND', 10: 'CAN_H',
-       11: 'OUT_IGN4', 12: 'OUT_ALT', 13: 'IN_KNOCK', 14: 'VR1_N', 15: 'VR2_N', 16: 'IN_FLEX', 17: 'V5_EXT',
-       18: 'GND', 19: 'GND', 20: 'CAN_L'}
+AUX = {1: 'CAN_L', 2: 'GND', 3: 'GND', 4: 'V5_EXT', 5: 'IN_FLEX', 6: 'VR2_N', 7: 'VR1_N', 8: 'IN_KNOCK', 9: 'OUT_ALT',
+       10: 'OUT_IGN4',
+       11: 'CAN_H', 12: 'GND', 13: 'AUX_VBAT', 14: 'IN_N2O', 15: 'IN_AFR', 16: 'VR2_P', 17: 'VR1_P', 18: 'OUT_MAINRLY',
+       19: 'OUT_BOOST', 20: 'OUT_IGN3'}
 
 
 def protection_parts(iac_supply, vvt_supply=None):
@@ -123,23 +125,21 @@ def protection_parts(iac_supply, vvt_supply=None):
 
 
 def protection_place(P, vvt=True):
-    """Freewheel diodes just above their JD1 lands, pull-up options just below their JD2 lands (both outside the
-    module from rev 0.13; up to then they sat under it), the AUX fuse beside J5."""
-    dx, dy = 14.5, 42.0                       # every year board puts the daughterboard here
-    pin = lambda k: dx + 13.0 + (k - 1) * 2.54
-    import placement as dpl
-    P['D1'] = (pin(31), dy + dpl.J1_Y - 4.15, 0)
-    if vvt:
-        P['D2'] = (pin(34), dy + dpl.J1_Y - 4.15, 0)
-    for ref, k in (('R20', 15), ('R21', 16), ('R22', 17)):
-        P[ref] = (pin(k), dy + dpl.J2_Y + 3.75, 90)
+    """Rev 0.22 / 0.18 / 0.19 (scripts/mockup_lands.py): nothing within 9 mm of the daughterboard's lands but C1-C3. The
+    pull-up options stand left of J5, level with its middle. The freewheel diodes D1 / D2 are in the row under the harness
+    header, which is centred on the board: its places are the year modules' (ROW_Y)."""
+    for k, ref in enumerate(('R20', 'R21', 'R22')):
+        P[ref] = (51.2, 128.5 + 3 * k, 0)
     P['F4'] = (45.0, 134.5, 180)           # rev 0.21 / 0.17 / 0.18 (scripts/mb_rev21.py): above J2, under the heater fuse F1
     # boost valve freewheel diode: in the half-moon notch of the daughterboard's right edge (daughterboard rev 0.15),
     # where it keeps the module from sitting down turned 180 degrees
     P['D5'] = (140.22, 80.0, 0)
-    P['R35'] = (59.5, 130.0, 0)            # flex pull-up and arming pull-down: left of J5
-    P['R36'] = (59.5, 133.0, 0)
+    P['R35'] = (56.5, 131.5, 0)            # flex pull-up and arming pull-down: left of J5
+    P['R36'] = (56.5, 134.5, 0)
     return P
+
+
+ROW_Y = 32.5                              # the row of diodes and resistors under the harness header
 
 
 # The castellated daughterboard (rev 0.13 on) on the motherboard: x 14.5-139.5, y 44.75-115.25 (its long edges on the

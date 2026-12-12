@@ -1,6 +1,6 @@
 # Do 20 AWG wire and Micro-Fit 3.0 suit J5 and J2?
 
-Researched 2026-12-12 for motherboards rev 0.21 / 0.17 / 0.18. J5 (add-on header) is a Molex Micro-Fit 3.0 2x10,
+Researched 2026-12-12 for motherboards rev 0.21 / 0.17 / 0.18; J5's pin numbers here are those of rev 0.22 / 0.18 / 0.19, where the header is turned. J5 (add-on header) is a Molex Micro-Fit 3.0 2x10,
 43045-2012; J2 (wideband) a Micro-Fit 3.0 2x4, 43045-0802. Their plugs are 43025-2000 and 43025-0800 with 43030
 terminals.
 
@@ -30,10 +30,10 @@ that is about **5.3 A (J2)** and **4.7 A (J5)**. The tin parts' limit is 105 °C
 |---|---|---|---|
 | J2 heater pair (pins 3, 4) | about 2.3 A warming up, 1 A steady; 3 A fuse F1 | under 60 % | Yes |
 | J2 signals (1, 2, 5, 6) | milliamps | - | Yes, 22 AWG is enough |
-| J5-8 +12 V | 1.1 A, fuse F4 | 23 % | Yes |
-| J5-2 boost valve | 0.45 A (MAC 35A, 5.4 W), 0.54 A at 14.4 V | 12 % | Yes |
-| J5-3, J5-12 relay coils | 0.12-0.17 A | 4 % | Yes |
-| J5-1, J5-11 coil triggers, flex, 0-5 V, +5 V | milliamps to 0.15 A | - | Yes, 22 AWG is enough |
+| J5-13 +12 V | 1.1 A, fuse F4 | 23 % | Yes |
+| J5-19 boost valve | 0.45 A (MAC 35A, 5.4 W), 0.54 A at 14.4 V | 12 % | Yes |
+| J5-18, J5-9 relay coils | 0.12-0.17 A | 4 % | Yes |
+| J5-20, J5-10 coil triggers, flex, 0-5 V, +5 V | milliamps to 0.15 A | - | Yes, 22 AWG is enough |
 
 Wire heating at those currents is about 5 °C at 2.2 A and 9 °C at 3 A in a bundle (calculated from the FAA's AC 43.13
 curves). Use insulation rated 105 °C or more; common 80 °C hook-up wire is not enough if a fuse sits just under its
@@ -49,13 +49,13 @@ valve on F4, or the sensor's warm-up on F1, could trip in a very hot cabin. Chec
 
 - **Heater:** 2.3 A over 3 m each way loses 0.5-0.65 V. Harmless: the controller regulates the heater's effective voltage.
 - **Shared grounds are the real risk.** 1.1 A through 4 m of a ground that sensors also use shifts them by
-  160-205 mV, 3-4 % of a 0-5 V sensor. Use **J5-18 for sensors only** and J5-9 for anything that draws power.
+  160-205 mV, 3-4 % of a 0-5 V sensor. Use **J5-3 for sensors only** and J5-12 for anything that draws power.
 
 ## Signals
 
-- **CAN (J5-10, J5-20):** must be a twisted pair, about 120 Ω. The board terminates its end, so run the pair to the dash
+- **CAN (J5-11, J5-1):** must be a twisted pair, about 120 Ω. The board terminates its end, so run the pair to the dash
   as the bus itself, with the other terminator there, not as a long stub. The two pins face each other in the header.
-- **VR (4 / 14, 5 / 15) and knock (13):** shielded pair, shield grounded at the ECU end only.
+- **VR (17 / 7, 16 / 6) and knock (8):** shielded pair, shield grounded at the ECU end only.
 - **Wideband:** Bosch's own controller (LT4) asks for no more than 1.5 m between sensor and controller, and twists UN
   with VM and the pump pair. Bosch's LT2 harness is 20 AWG throughout; MoTeC asks for at least 20 AWG and sells a
   2.5 m lead. Keep ours as short as the car allows.

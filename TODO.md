@@ -36,17 +36,15 @@ item links to them.
 - [ ] **Try the daughterboard key:** measure D5's height on a real board (data sheets say 2.0-2.44 mm) and check that a module
   turned round cannot reach its lands.
 - [ ] **J5's plug under the lid:** measure the height left above J5 in each stock case with the 43025-2000 plug and its wires
-  fitted, and settle where the wires leave the case.
+  fitted, and settle where the wires leave the case. The latch faces the daughterboard, about 11 mm from its edge: check that a
+  finger can press it.
 - [ ] **NB alternator control wire (M5):** whether it needs the pull-up (not fitted by default).
 - [ ] **1989-95 tach cavity 2I:** confirm from the wiring diagram that it is an output, not fed by the igniter.
 - [ ] **Unchecked steps in INSTALL.md:** paired-injector options for track use, the J5 add-on header, the fuel pump
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
-- [ ] **Resistors and diodes away from the daughterboard's lands, J5 turned (latch toward the daughterboard):**
-  [mockup of all four boards](mockups/2026-12_land-clearance/README.md), routed. If it is right: release it (schematics, J5's
-  pin numbers everywhere, fabrication files, release checks), and fix the ground spokes of U4 and R36 (1999-2005).
-- [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.21 / 0.17 / 0.18) use the Bosch plug's own
+- [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.22 / 0.18 / 0.19) use the Bosch plug's own
   order, because Innovate publishes none. When Innovate answers, or a real cable (38900) has been metered, change `J2` in
   `scripts/mb_common.py` and `scripts/mockup_8995.py`, the print on the board, and the pin map in INSTALL.md. Check the cable's
   terminal plating too: J2's header is gold. **Waiting on Innovate:** emailed on 2026-12-12; if nothing comes back by
@@ -82,7 +80,7 @@ item links to them.
   ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
 ## Tooling and docs
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 and AEM's harness: update
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.22 / 0.18 / 0.19) and AEM's harness: update
   them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
@@ -94,7 +92,7 @@ item links to them.
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (`bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.15 / 0.21 / 0.17 / 0.18, and after each release
+  outside the repository. Regenerate them for rev 0.15 / 0.22 / 0.18 / 0.19, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -117,6 +115,9 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin
+  numbers), and the ground spokes of U4 and R36: motherboards rev 0.22 / 0.18 / 0.19 ([CHANGES.md](CHANGES.md),
+  [mockup](mockups/2026-12_land-clearance/README.md)).
 - [x] 2026-12-12: **20 AWG wire and Micro-Fit 3.0 for J5 and J2:** they fit our loads, with thin-wall wire
   ([research](research/wire_and_connector_20awg_microfit.md)). Closes the 20-pin connector and O2 connector items.
 - [x] 2026-12-12: **connector mockup and daughterboard key on all four motherboards, each rerouted from nothing:** motherboards rev

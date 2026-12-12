@@ -12,7 +12,7 @@ placement, pinout and signal routing as rev 0.14 (`scripts/daughter_rev15.py`).
   degrees, the module comes down on D5 and stays about 2 mm off its lands.
 - **Copper:** one ground via and its stub were in the way and are gone, and the pours stop short of the notch. No signal
   track or via moved.
-- **Motherboards:** it goes with rev 0.21 (1989-95), 0.17 (1996-97) and 0.18 (1999-2005), which have D5 there. It also fits the
+- **Motherboards:** it goes with rev 0.21 or later (1989-95), 0.17 or later (1996-97) and 0.18 or later (1999-2005), which have D5 there. It also fits the
   castellated motherboards before them, without the protection. **A rev 0.14 module does not fit the new motherboards:**
   D5 is under its edge.
 - **Unchecked:** D5's height on a real board (data sheets say 2.0-2.44 mm), and nobody has tried a module the wrong way
