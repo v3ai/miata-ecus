@@ -8,7 +8,11 @@ One CSV per year range. Each has three sections:
 
 Every line gives the component, how many, the unit price, the total price, the manufacturer and part number, where to buy it, who fits it, whether it is required, stock, and where the price came from. The two board sections also carry the bare PCB and JLCPCB's assembly fees. Each section ends with a subtotal and the file ends with a total.
 
-## Current design (Daughterboard rev 0.14)
+## Daughterboard rev 0.14 (one revision back)
+
+**Not priced yet for the current boards** (daughterboard rev 0.15, motherboards rev 0.21 / 0.17 / 0.18). There J2 and J5 are Molex
+Micro-Fit headers instead of the JST and ribbon-cable ones, and the AEM sensor harness in these files does not fit. The
+current parts, without prices, are in [order_all_boards.csv](../additional-parts/order_all_boards.csv).
 
 | Years | Motherboard | Daughterboard parts | Daughterboard PCB and assembly | Motherboard parts | Motherboard PCB and assembly | Extra parts | Total |
 |---|---|---|---|---|---|---|---|

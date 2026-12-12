@@ -79,6 +79,8 @@ item links to them.
   ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
 ## Tooling and docs
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 and AEM's harness: update
+  them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
   year presets, builds, tests pass, but never run on hardware. Next: bench it (cEFI milestone M0), then the 1996-97
@@ -88,7 +90,8 @@ item links to them.
   footprint library).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
-- [ ] **Costed BOMs** come from a price snapshot outside the repository; regenerate after each release
+- [ ] **Costed BOMs** (`bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
+  outside the repository. Regenerate them for rev 0.15 / 0.21 / 0.17 / 0.18, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
