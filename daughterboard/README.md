@@ -1,9 +1,22 @@
-# Miata ECU — daughterboard rev 0.14 (routed, unverified)
+# Miata ECU — daughterboard rev 0.15 (routed, unverified)
 
 125 × 70.5 mm, **6 layers**, a **castellated module**. All parts are on top. J1 (top edge: power and outputs) and
 J2 (bottom edge: inputs, comms and the LSU 4.9 wideband sensor) are rows of 40 plated half-holes along the long edges,
 2.54 mm apart. The module lies flat on the year-specific motherboard and is soldered to its lands JD1 / JD2, by
 reflow or with an iron: no connectors, standoffs or screws.
+
+## What changed in rev 0.15
+A half-round notch in the middle of the right edge, so the module cannot be soldered on turned round. Same parts,
+placement, pinout and signal routing as rev 0.14 (`scripts/daughter_rev15.py`).
+- **How it works:** the notch has a 3.3 mm radius. The motherboard's D5 (SS34, about 2 mm tall) stands in it. Turned 180
+  degrees, the module comes down on D5 and stays about 2 mm off its lands.
+- **Copper:** one ground via and its stub were in the way and are gone, and the pours stop short of the notch. No signal
+  track or via moved.
+- **Motherboards:** it goes with rev 0.21 (1989-95), 0.17 (1996-97) and 0.18 (1999-2005), which have D5 there. It also fits the
+  castellated motherboards before them, without the protection. **A rev 0.14 module does not fit the new motherboards:**
+  D5 is under its edge.
+- **Unchecked:** D5's height on a real board (data sheets say 2.0-2.44 mm), and nobody has tried a module the wrong way
+  round ([mockup](../mockups/2026-12_module-key/README.md)).
 
 ## What changed in rev 0.14
 Silkscreen only: same copper, parts, placement and pinout as rev 0.13.

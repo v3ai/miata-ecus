@@ -44,7 +44,7 @@ o = []
 o.append(f'# {M.TITLE}, rev {os.environ.get("MBREV", "0.3")}\n')
 o.append('The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:\n')
 o.append('- the stock harness header;')
-o.append('- the year-independent I/O: the wideband sensor connector (AEM X-Series harness), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);')
+o.append('- the year-independent I/O: the wideband sensor connector (for Innovate\'s LSU 4.9 cable), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);')
 o.append('- the lands for the universal daughterboard, which does all the engine control (including the wideband controller): a castellated module soldered flat onto JD1 / JD2.\n')
 o.append('![This motherboard with the daughterboard soldered on](renders/assembly.jpg)\n')
 o.append('![The same, the daughterboard lifted off its lands](renders/assembly_lifted.jpg)\n')
@@ -88,31 +88,32 @@ for p, n in sorted(used, key=lambda t: (t[0][0], t[0][1])):
 o.append(f'\nNot connected: {", ".join(sorted(unused))}.\n')
 o.append('## Bottom edge, left to right')
 o.append('| Ref | What | Notes |\n|---|---|---|')
-o.append('| J2 | Wideband sensor (JST PUD side-entry header S08B-PUDSS-1, 2×4, 2.0 mm) | For the **AEM X-Series sensor harness 30-3427** and a Bosch LSU 4.9. Pin 1 trim (LSU RT, green wire), 2 heater − (white), 3 common (VM, orange), 5 pump current (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty. Pins 1/2 are the first column, odd pins in the row away from the board edge; the colours are printed beside the connector. The pin functions and the terminal (JST SPUD-001T-P0.5, the PUD series\' contact) are from AEM\'s instructions for the gauge; **nobody has plugged a harness into this board yet: compare the wire colours with the print before the first use.** Heater fed from the main relay through F1 (3 A hold, 30 V, 2920). The controller is on the daughterboard |')
+o.append('| J2 | Wideband sensor (Molex Micro-Fit 3.0, 2×4, right-angle, 43045-0802) | Meant for **Innovate\'s LSU 4.9 cable** (38870 / 38900 / 38890). **Its pin order is a guess:** Innovate publishes none, so the board uses the Bosch plug\'s own: 1 pump (IP), 2 reference (VM), 3 heater −, 4 heater +, 5 trim resistor (RT), 6 sense (UN), 7 and 8 empty. Meter the cable before plugging it in; it very likely has no RT wire, which the wideband needs ([INSTALL.md](../../INSTALL.md#header-pin-maps)) |')
 o.append('| J4 | USB-C | USB 2.0 device: tuning, logging, DFU |')
-o.append('| U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb toward the board centre |\n')
+o.append('| U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb pointing down at the bottom edge |')
+o.append('| J5 | Add-on header (Molex Micro-Fit 3.0, 2×10, vertical, 43045-2012) | Plug 43025-2000, terminals 43030 (tin), 20-24 AWG with insulation up to 1.85 mm. Pins below |\n')
 o.append('**Air temperature:** the car\'s own sensor\'s harness wire goes straight to the air temperature input, and the firmware '
          'is set for the stock Mazda sensor\'s curve: on 1989-97 the sensor is inside the airflow meter, so the meter stays plugged in; on '
          '1999-2005 it is the separate sensor in the air filter box. A GM open-element sensor on the same wires is the option for a car '
          'whose airflow meter comes out ([INSTALL.md](../../INSTALL.md#7-air-temperature)). The pull-up is 2.7 kΩ.\n')
 o.append('**CAN:** R1 + R6 terminate the bus at the ECU end; remove R6 if the bus is terminated elsewhere. The bus is on the add-on header '
-         '(J5-19 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.\n')
+         '(J5-10 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.\n')
 AUXROLE = {'OUT_IGN3': 'ignition 3 (5 V logic), coil-on-plug', 'OUT_IGN4': 'ignition 4 (5 V logic), coil-on-plug',
-           'OUT_BOOST': 'boost valve, low side (freewheel diode D5 to pin 15 on the board)', 'OUT_ALT': 'alternator driver, low side',
+           'OUT_BOOST': 'boost valve, low side (freewheel diode D5 to pin 8 on the board)', 'OUT_ALT': 'alternator driver, low side',
            'OUT_MAINRLY': 'main relay driver, low side', 'IN_KNOCK': 'knock sensor', 'VR1_P': 'VR input 1 +', 'VR1_N': 'VR input 1 −',
            'VR2_P': 'VR input 2 +', 'VR2_N': 'VR input 2 −', 'IN_AFR': 'external 0-5 V wideband',
            'IN_FLEX': 'flex-fuel sensor signal (4.7 kΩ pull-up to 5 V on the board, R35)',
            'IN_N2O': 'nitrous arming switch: 12 V = armed (10 kΩ pull-down on the board, R36)',
            'V5_EXT': 'sensor 5 V (protected)', 'AUX_VBAT': '+12 V from the main relay through F4 (1.1 A hold)', 'GND': 'ground',
            'CAN_H': 'CAN high', 'CAN_L': 'CAN low'}
-o.append('**Add-on header (J5, 2×10 box header, 2.54 mm; a 20-way ribbon cable fits):** what the stock harness has no pins for.\n')
+o.append('**Add-on header (J5, Micro-Fit 3.0 2×10):** what the stock harness has no pins for.\n')
 o.append('| Pin | Net | Use |\n|---|---|---|')
 o += [f'| {k} | `{C.AUX[k]}` | {AUXROLE.get(C.AUX[k], "")} |' for k in sorted(C.AUX)]
-o.append('\n**Flex fuel** (GM / Continental type sensor): signal to J5-12, sensor +12 V from J5-15, ground to J5-16. In TunerStudio set the '
-         'flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module\'s own pin name; on this board it is J5-12). '
-         '**Nitrous:** arming switch from +12 V to J5-13; in TunerStudio enable nitrous control, '
-         'set the trigger to "Nitrous arm (J2-25)" (J5-13 here) and pick a spare output (boost on J5-3, or the second fan output) for the solenoid relay. '
-         '**Boost valve:** between J5-15 (+12 V) and J5-3. All of these need a rev 0.10 or later daughterboard.\n')
+o.append('\n**Flex fuel** (GM / Continental type sensor): signal to J5-16, sensor +12 V from J5-8, ground to J5-18. In TunerStudio set the '
+         'flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module\'s own pin name; on this board it is J5-16). '
+         '**Nitrous:** arming switch from +12 V to J5-7; in TunerStudio enable nitrous control, '
+         'set the trigger to "Nitrous arm (J2-25)" (J5-7 here) and pick a spare output (boost on J5-2, or the second fan output) for the solenoid relay. '
+         '**Boost valve:** between J5-8 (+12 V) and J5-2. All of these need a rev 0.10 or later daughterboard.\n')
 if any(p['ref'] in ('R7', 'R10') for p in C.parts):
     o.append('**Crank / cam sensor type:** each trigger has three 0R links. Fit the hall link for a hall / open-collector sensor, '
              'or the two VR links for a 2-wire magnetic sensor. The default for this car is assembled; see the parts list.\n')
@@ -167,7 +168,7 @@ if any(p['ref'] == 'R27' for p in C.parts):
     o.append('**Throttle switch contact (R27, not fitted):** on the manual cars 2L is one of the throttle switch\'s '
              'contacts, which closes to ground. Fit the 4.7 kΩ pull-up to the protected 5 V only if you keep the stock '
              'switch and want the ECU to read it (on AUX1, through R29); never with a sensor on 2L.\n')
-o.append('**Sensor 5 V:** the harness\'s 5 V reference and the AUX header pin J5-14 come from the daughterboard\'s '
+o.append('**Sensor 5 V:** the harness\'s 5 V reference and the add-on header pin J5-17 come from the daughterboard\'s '
          'protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own '
          'supply (V5_SENS), so a damaged sensor wire doesn\'t take the MAP reading with it.\n')
 if getattr(M, 'JUMPERS', None):
@@ -189,7 +190,7 @@ HDR_SRC = {'mb_na96': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage
 o.append('## Assembly')
 o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')
 o.append(f'- Fitted by hand (all in `{FV}self_order_bom.csv`): the harness header ({HDR_SRC}), the wideband sensor connector{TPSJ}, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC\'s quote whether that needs Standard PCBA.')
-o.append('- The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on ribbon cable.\n')
+o.append('- The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on header\'s wires.\n')
 o.append('## Still to verify')
 o += [f'- {v}' for v in getattr(M, 'VERIFY', ['The case geometry, against a stock case with calipers.'])]
 open(sys.argv[2], 'w').write('\n'.join(o) + '\n')

@@ -569,7 +569,7 @@ while the fault lasts).
 | 1989-93 injector clamps | **Changed; CHECK** | D3/D4 **SMCJ30A** (C224048) instead of SMCJ40A, on copper islands on both layers (about 115 mm² each side) | The new drivers clamp at 40 V minimum, so a 40 V TVS could have left the energy in a driver; the 30 V part always clamps first (0 mW in the drivers, peak 38 V). D3/D4 take 1.55 W each at 7200 rpm: **137 °C at 60 °C ambient, 162 °C at 85 °C**, over the 150 °C rating in that corner (sustained 7200 rpm, 8 mH injectors assumed). Measure the injectors' inductance; at 4 mH the energy halves |
 | Unprotected relay, lamp and tach outputs | **Fixed** | Seven **ZXMS6004FF** protected low sides (Q9-Q15) instead of the ULN2003, behind a second SN74LVC4245A (U12) on the shared enable | Every output shorted to 14.4 and 24 V: current-limited, no FAIL. Hottest load (VICS solenoid, 402 mA): Tj 102 °C at 85 °C ambient |
 | Unprotected ignition outputs | **Fixed** | B5819W Schottky (D31-D34) after each 100 Ω (now 1206); ZXMS6004FF pull-downs (Q16-Q19) from a 74HCT04 (U13); R144-R147 **3.3k** 1206 | Coil wire shorted to 14.4 / 24 V: the Schottky blocks it; R144-R147 within rating at 24 V (2.2k was over: found by `board_checks.py`). Output shorted to ground with the driver on: R18 180 mW, 72 % of rating (CHECK) |
-| Sensor 5 V shorted to battery | **Fixed; CHECK** | Second TLS115 (U14): **V5_EXT** on J1 pin 13 to the harness sensors and J5-14. The first now feeds only the MAP sensor. Hall pull-ups from V5_EXT through D35 (BAT54A) | V5_EXT back-fed to 14.4 or 24 V: TLS115 protected (45 V rated), MAP sensor and the board's 5 V unaffected; the harness sensors read wrong while it lasts (CHECK) |
+| Sensor 5 V shorted to battery | **Fixed; CHECK** | Second TLS115 (U14): **V5_EXT** on J1 pin 13 to the harness sensors and J5-14 (J5-17 from motherboard rev 0.21 / 0.17 / 0.18). The first now feeds only the MAP sensor. Hall pull-ups from V5_EXT through D35 (BAT54A) | V5_EXT back-fed to 14.4 or 24 V: TLS115 protected (45 V rated), MAP sensor and the board's 5 V unaffected; the harness sensors read wrong while it lasts (CHECK) |
 | N6, 24 V with a shorted wire | **Fixed** | V5_EXT and D35 (no back-feed into the pull-ups); 22k/10k switch dividers; R61/R63 0603 | No FAIL left in the crank/cam, CLT/IAT or switch cases |
 | N3, LSU drive wires | **ICs protected; resistors sacrificial** | F2 (0.1 A PTC) in VM; Schottky clamps D40/D41 from the pump and virtual-ground drive nodes to +3V3; R108-R110 1206; R137 22k; +3V3 shunt clamp (below) | VM shorted: F2 trips in under 1 s, U101 and both MCUs protected. **Still 4 FAILs, all here:** RT or IP shorted to 14.4 / 24 V overloads R108 (2.3 W at 14.4 V; opens like a fuse) and R110 (0.57 W). U101, the F103 and the F407 survive; replace the resistors after such a fault. A PTC in those paths would change the pump loop: not done |
 | Fault current into +3V3 | **New; CHECK** | U15 TL431 at 3.56 V + Q20 BCP53 shunt, C63 + C68 (2 × 100 µF) | 1 A pushed into +3V3: peak 3.93 V for microseconds, then 3.56 V (MCU absolute maximum 4.0 V: a 70 mV margin at the peak). In the worst board case (RT shorted to 24 V) Q20 sinks 341 mA, 1.22 W, above its 1 W rating until the fault clears |
@@ -688,7 +688,7 @@ in the board BOMs (C124412) is already gold.
 - **Done in rev 0.10** (C71). **Buck input capacitors** C17/C18 are 7.5 / 4.6 mm from VIN; add 100 nF 50 V at the pins.
 - **Open.** **Analog clamp leakage when hot** (N2): change the diode type rather than leave it as a check.
 - **Wideband layout:** since rev 0.3 it is our own layout, not FOME's; consider the module layout as a block.
-- **Done in rev 0.10** (J5-19 / J5-20). **CAN on the AUX header** (it only reaches the terminator), for dashes and gauges.
+- **Done in rev 0.10** (J5-19 / J5-20; J5-10 / J5-20 from motherboard rev 0.21 / 0.17 / 0.18). **CAN on the AUX header** (it only reaches the terminator), for dashes and gauges.
 - **Modelled since rev 0.10** (`board_thermal.py`); still to measure. **Driver temperature:** the 48 °C/W estimate is per driver; eight DPAKs in one strip heat each other. Measure.
 - **MAP accuracy:** MPX5700AP ±2.5 % of span is about ±18 kPa worst case against a 30 kPa idle reading; the
   MPX4250AP (same case and pinout, 20-250 kPa) is about ±3.5 kPa. Kept for now; it's a hand-fit part, so a per-order
@@ -993,6 +993,40 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
 
+### Motherboards rev 0.21 / 0.17 / 0.18 and daughterboard rev 0.15: connectors, key, new routing (2026-12-12)
+
+Desk checks only: nothing of this revision has been built.
+
+- **What moved:** J2, J5 (new connectors), U2, C1-C3, F1, F4, D5 (into the module's notch), R35 / R36, and D6 / R43 on
+  1999-2005. `placement_drift.py`: 0 parts differ from the design scripts on all four boards.
+- **Copper:** every track and via was taken off and the board routed again by v3ai/router (`scripts/mb_rev21.sh`), 0
+  connections open. Against the boards before:
+
+| | 1989-95 | 1996-97 | 1999-2000 | 2001-05 |
+|---|---|---|---|---|
+| Signal track, mm | 5903 -> 4851 | 5221 -> 4061 | 5512 -> 4609 | 5754 -> 4855 |
+| Signal vias | 212 -> 139 | 172 -> 128 | 202 -> 131 | 189 -> 174 |
+| Most a battery-feed via carries | 4.4 -> 1.2 A | 4.4 -> 1.2 A | 5.4 -> 1.2 A | 6.4 -> 2.0 A |
+
+- **Battery feed (VBAT_IN):** the via currents are from a copper-grid solve with everything at its worst at once (heater 2.3 A,
+  add-on supply 1.1 A, module 1 A, idle and VVT valves 1 A each). Nobody had checked the vias before: KiCad's DRC does not.
+  The router also changes layer through one via, so `scripts/mb_rev21_finish.py` doubles or triples them. Nine
+  injector-output vias had no room for a twin (1996-97 2, 1999-2000 1, 2001-05 6); those carry one injector each, about 1 A.
+  On 1989-93, where one output drives two injectors (about 1.8 A), all are doubled. The feed is at least 1.2 mm
+  wide on every board (0.6-1.0 mm in places before); its drop is 0.20-0.48 V, as before or less, at that load.
+- **Other widths:** heater 1.0 mm; injectors, valves and the add-on supply 0.8 mm; every output at least what it was, except
+  IAC_12V on 1999-2000, 0.8 mm (1.0 before).
+- **Sensitive against switching tracks** (closer than 0.6 mm, same layer): 94 / 69 / 70 / 48 mm in all, 47 / 48 / 95 / 80
+  before. The longest is the sensor's trim-resistor wire beside the heater return, 29 mm. IN_MAP is longer, 93-99 mm (25), now
+  that the sensor is back on the right.
+- **Checks:** schematic against layout 0 mismatches; KiCad 9 DRC 0 errors, 0 unconnected, no starved thermals; `via_hole_gap.py`,
+  `jlc_spacing.py`, `jlc_fab_check.py`, `silk_clean.py --check` and `mb_gnd_islands.py` clean; one 0.1 mm stub on
+  1999-2000. `board_checks.py`: 1598 OK, 265 CHECK, 8 FAIL, the same as the boards before.
+- **Daughterboard rev 0.15:** the notch took one ground via and its stub; the 2639 signal tracks and vias are unchanged. KiCad 9
+  DRC 0 errors, 0 unconnected.
+- **J2's pins are a guess** (TODO.md). With the wires in another order the heater's 12 V can reach LSU_IP or LSU_RT: the
+  simulation then overheats R108 / R110 (N3).
+
 ### Motherboards rev 0.17, 1999-2000 and 2001-05: alternator control pull-up footprints (2026-11-30)
 
 - **What:** open item M5's pull-up, as footprints, not fitted: D6 (1N4148W, SOD-123) from 5 V (V5_EXT, anode) to a
@@ -1236,7 +1270,7 @@ IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 no
 | F1, 2 A PTC | every motherboard | LSU heater supply |
 | F2, 2 A PTC | NB1, NB2 | idle valve +12 V feed |
 | F3, 2 A PTC | NB2 | VVT valve +12 V feed |
-| F4, 0.5 A PTC (new) | every motherboard | AUX +12 V pin J5-15 |
+| F4, 0.5 A PTC (new) | every motherboard | AUX +12 V pin J5-15 (now J5-8) |
 
 Injector, coil and relay currents come from the car's own fused feeds (the EGI/ECU fuse and main relay, the relay and
 lamp circuits). The ECU only switches their ground side, through current-limited drivers.

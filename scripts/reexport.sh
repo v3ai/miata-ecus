@@ -80,7 +80,9 @@ else
   ( cd $D && kicad-cli sch export netlist --format kicadsexpr -o $TMP/$P.net $P.kicad_sch >/dev/null 2>&1 )
   python3 $S/check_mb_netlist.py $MOD $TMP/$P.net > $TMP/netcheck.txt || { cat $TMP/netcheck.txt; exit 1; }
   head -1 $TMP/netcheck.txt
-  board_checks $B $D/fab/drc_report.txt --keepout 114.5,94.75,239.5,165.25   # the soldered-down daughterboard
+  # the soldered-down daughterboard, less the notch that D5 stands in (daughterboard rev 0.15)
+  board_checks $B $D/fab/drc_report.txt --keepout 114.5,94.75,236.2,165.25 --keepout 236.2,94.75,239.5,126.7 \
+    --keepout 236.2,133.3,239.5,165.25
   py $S/mb_gnd_islands.py $B | grep -v leak | tail -1
   py $S/mb_export.py $MOD $B $D/fab
   rm -rf $D/fab/gerbers

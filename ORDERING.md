@@ -1,7 +1,7 @@
 # Ordering the boards
 
-How to order the current boards: **daughterboard rev 0.14** (the castellated module) and **motherboards rev 0.20
-(1989-95), 0.16 (1996-97) and 0.17 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
+How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.21
+(1989-95), 0.17 (1996-97) and 0.18 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
 
@@ -41,7 +41,7 @@ Each board's files are in its `fab/` folder.
 
 | Board | Upload to JLCPCB | Order separately and fit by hand |
 |---|---|---|
-| Daughterboard | `miata-ecu-daughterboard-rev0.14_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
+| Daughterboard | `miata-ecu-daughterboard-rev0.15_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
 | Motherboard, each year | `miata-ecu-motherboard-<years>-rev0.1x_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | `..._self_order_bom.csv`: harness header, MAP sensor and its screws, wideband and add-on headers, and the optional R20 |
 | Motherboard 1989-95 | the same gerbers, and the BOM and CPL of **your car's version**: `..._for-1989-93_jlcpcb_bom.csv` / `..._cpl.csv` or `..._for-1994-95_...` (they differ only in the year links JLCPCB fits). For both, place two orders, or one order per version | the version's `..._self_order_bom.csv`, as above, plus the JP5 / JP6 headers and shunts |
 
@@ -132,7 +132,7 @@ Harness headers: see [section 1](#1-before-you-order).
 
 ## 6. Not in this release
 
-These need the board re-routed. None stops a rev 0.14 board from working; they are in
+These need the board re-routed. None stops a rev 0.15 board from working; they are in
 [NEXT-REV.md](review/2026-11/NEXT-REV.md).
 
 | Item | What it means for a board ordered now |
@@ -146,7 +146,8 @@ These need the board re-routed. None stops a rev 0.14 board from working; they a
 
 ## 7. Cost
 
-Parts per board, as priced on 2026-11-17 in each board's `*_costed_bom.csv`; the board itself and assembly fees are
+Parts per board, as priced on 2026-11-17 for the revisions named, **one revision back**: the costed BOMs have not been run
+for rev 0.15 / 0.21 / 0.17 / 0.18. J2 and J5 are different parts there ($1.59 and $2.92 each at LCSC on 2026-12-12). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
 

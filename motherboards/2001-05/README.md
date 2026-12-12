@@ -1,9 +1,9 @@
-# Miata ECU motherboard 2001-2005 (NB2, VVT), rev 0.17
+# Miata ECU motherboard 2001-2005 (NB2, VVT), rev 0.18
 
 The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:
 
 - the stock harness header;
-- the year-independent I/O: the wideband sensor connector (AEM X-Series harness), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);
+- the year-independent I/O: the wideband sensor connector (for Innovate's LSU 4.9 cable), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);
 - the lands for the universal daughterboard, which does all the engine control (including the wideband controller): a castellated module soldered flat onto JD1 / JD2.
 
 ![This motherboard with the daughterboard soldered on](renders/assembly.jpg)
@@ -11,6 +11,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 ![The same, the daughterboard lifted off its lands](renders/assembly_lifted.jpg)
 
 ## Changes in this revision
+- Rev 0.18, for daughterboard rev 0.15 (a rev 0.14 module does not fit: D5 is in its way). **Every track is new:** the board was routed from nothing (scripts/mb_rev21.sh, with v3ai/router), where earlier revisions patched older routing; less signal track, fewer signal vias, and the battery feed 1.2 mm wide with two or three vias at every layer change. **J5's connector and pin numbers changed:** it is a vertical Molex Micro-Fit 3.0 2x10 (43045-2012) above the USB-C, for 20-24 AWG wire, where it was a 2.54 mm ribbon-cable header; its names are printed above and below it. **J2's connector and pins changed:** it is a right-angle Micro-Fit 3.0 2x4 (43045-0802) meant for Innovate's LSU 4.9 cable instead of AEM's harness. Innovate publishes no pinout, so the pin order is a guess (the Bosch plug's own), printed on the board as one: meter the cable first. The MAP sensor is back on the right with its barb at the bottom edge and C1-C3 above its leads. D5, the boost valve's diode, stands in a notch in the daughterboard's right edge, so a module turned round cannot lie on its lands. F1, F4, R35 and R36 moved to make room. Same circuit and parts otherwise. D6 / R43 (not fitted) are now to the right of J5 and work as before.
 - Rev 0.17: footprints for a pull-up on the alternator control wire (3M), NOT FITTED: D6 (1N4148W, SOD-123) and R43 (1k 1206) in series from 5 V to the alternator output, right of J5. The alternator's regulator takes a logic-level PWM signal on 3M; if, key on with the stock ECU unplugged, that wire reads near 0 V (the regulator does not pull it up itself), fit both before turning on alternator control (firmware/README.md, First start, step 7). The tracks to them were joined (scripts/mb_altpu.sh). Same pinout; nothing else moved.
 - Rev 0.16: the bottom edge carries, left to right, the wideband plug J2, the MAP sensor U2, USB-C J4 and the add-on header J5. U2 is turned so its barb points straight at the edge (47.4 mm from the board's left edge, its tip at the edge), with C1-C3 beside its leads. J5 is a right-angle 2x10 box header (On Shore 302-R201 type) whose shroud face is on the board edge, centred 112.6 mm from the left edge, so the ribbon plug goes in from outside the case; same pads and pin order (pin 1 at the right, odd pins the row nearer the daughterboard), and its pin names stand above it in two bands (the even pins' names next to it, the odd pins' above those). The heater fuse F1 moved right of J2, J2's wire-colour legend above J2, and R35 / R36 to the right of J5. Because nearly everything along the bottom edge moved, the copper below the daughterboard was cleared and routed afresh (scripts/mb_rev20.sh), with the ground stitching vias put back where they fit; the supply tracks keep their widths.
 - Rev 0.15: R37, a not-fitted 2.2 kOhm 1206 tachometer pull-up from 12 V to the tach output (the output is an open-drain driver; fit it only if the car's wiring does not pull the tach wire up, quickstart); the tracks at its pads were joined again (scripts/mb_rev19.sh). Also: no silkscreen lies on a pad, on a part or on other silkscreen any more (scripts/silk_clean.py, which now runs at every change and fails the build on any overlap): references that sat under their part or on a pad moved beside it; the daughterboard's land rows are labelled JD1 / JD2 (they read J1 / J2, the names of the harness header and the wideband plug), and the DAUGHTERBOARD text the module covers is gone; the MAP sensor's hint is one line, "MPX5700AP marking up", beside the sensor instead of under its body. Same pinout.
@@ -34,9 +35,9 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 |---|---|
 | `miata_mb_0105.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7 project. Root schematic plus three sheets: harness, daughterboard, I/O |
 | `miata_mb_0105_schematic.pdf` | Schematic PDF |
-| `fab/miata-ecu-motherboard-2001-05-rev0.17_jlcpcb_gerbers.zip`, `fab/miata-ecu-motherboard-2001-05-rev0.17_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-2001-05-rev0.17_jlcpcb_cpl.csv` | JLC fabrication and assembly files (2 layers, 1.6 mm). The JLC BOM is the SMD parts and USB-C only |
-| `fab/miata-ecu-motherboard-2001-05-rev0.17_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
-| `fab/miata-ecu-motherboard-2001-05-rev0.17_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
+| `fab/miata-ecu-motherboard-2001-05-rev0.18_jlcpcb_gerbers.zip`, `fab/miata-ecu-motherboard-2001-05-rev0.18_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-2001-05-rev0.18_jlcpcb_cpl.csv` | JLC fabrication and assembly files (2 layers, 1.6 mm). The JLC BOM is the SMD parts and USB-C only |
+| `fab/miata-ecu-motherboard-2001-05-rev0.18_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
+| `fab/miata-ecu-motherboard-2001-05-rev0.18_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
@@ -106,51 +107,52 @@ Not connected: 2E, 2F, 2H, 2I, 2N, 2O, 3C, 3D, 3E, 3J, 3K, 3L, 3N, 3P, 3Q, 3S, 3
 ## Bottom edge, left to right
 | Ref | What | Notes |
 |---|---|---|
-| J2 | Wideband sensor (JST PUD side-entry header S08B-PUDSS-1, 2×4, 2.0 mm) | For the **AEM X-Series sensor harness 30-3427** and a Bosch LSU 4.9. Pin 1 trim (LSU RT, green wire), 2 heater − (white), 3 common (VM, orange), 5 pump current (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty. Pins 1/2 are the first column, odd pins in the row away from the board edge; the colours are printed beside the connector. The pin functions and the terminal (JST SPUD-001T-P0.5, the PUD series' contact) are from AEM's instructions for the gauge; **nobody has plugged a harness into this board yet: compare the wire colours with the print before the first use.** Heater fed from the main relay through F1 (3 A hold, 30 V, 2920). The controller is on the daughterboard |
+| J2 | Wideband sensor (Molex Micro-Fit 3.0, 2×4, right-angle, 43045-0802) | Meant for **Innovate's LSU 4.9 cable** (38870 / 38900 / 38890). **Its pin order is a guess:** Innovate publishes none, so the board uses the Bosch plug's own: 1 pump (IP), 2 reference (VM), 3 heater −, 4 heater +, 5 trim resistor (RT), 6 sense (UN), 7 and 8 empty. Meter the cable before plugging it in; it very likely has no RT wire, which the wideband needs ([INSTALL.md](../../INSTALL.md#header-pin-maps)) |
 | J4 | USB-C | USB 2.0 device: tuning, logging, DFU |
-| U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb toward the board centre |
+| U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb pointing down at the bottom edge |
+| J5 | Add-on header (Molex Micro-Fit 3.0, 2×10, vertical, 43045-2012) | Plug 43025-2000, terminals 43030 (tin), 20-24 AWG with insulation up to 1.85 mm. Pins below |
 
 **Air temperature:** the car's own sensor's harness wire goes straight to the air temperature input, and the firmware is set for the stock Mazda sensor's curve: on 1989-97 the sensor is inside the airflow meter, so the meter stays plugged in; on 1999-2005 it is the separate sensor in the air filter box. A GM open-element sensor on the same wires is the option for a car whose airflow meter comes out ([INSTALL.md](../../INSTALL.md#7-air-temperature)). The pull-up is 2.7 kΩ.
 
-**CAN:** R1 + R6 terminate the bus at the ECU end; remove R6 if the bus is terminated elsewhere. The bus is on the add-on header (J5-19 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.
+**CAN:** R1 + R6 terminate the bus at the ECU end; remove R6 if the bus is terminated elsewhere. The bus is on the add-on header (J5-10 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.
 
-**Add-on header (J5, 2×10 box header, 2.54 mm; a 20-way ribbon cable fits):** what the stock harness has no pins for.
+**Add-on header (J5, Micro-Fit 3.0 2×10):** what the stock harness has no pins for.
 
 | Pin | Net | Use |
 |---|---|---|
 | 1 | `OUT_IGN3` | ignition 3 (5 V logic), coil-on-plug |
-| 2 | `OUT_IGN4` | ignition 4 (5 V logic), coil-on-plug |
-| 3 | `OUT_BOOST` | boost valve, low side (freewheel diode D5 to pin 15 on the board) |
-| 4 | `OUT_ALT` | alternator driver, low side |
-| 5 | `OUT_MAINRLY` | main relay driver, low side |
-| 6 | `IN_KNOCK` | knock sensor |
-| 7 | `VR1_P` | VR input 1 + |
-| 8 | `VR1_N` | VR input 1 − |
-| 9 | `VR2_P` | VR input 2 + |
-| 10 | `VR2_N` | VR input 2 − |
-| 11 | `IN_AFR` | external 0-5 V wideband |
-| 12 | `IN_FLEX` | flex-fuel sensor signal (4.7 kΩ pull-up to 5 V on the board, R35) |
-| 13 | `IN_N2O` | nitrous arming switch: 12 V = armed (10 kΩ pull-down on the board, R36) |
-| 14 | `V5_EXT` | sensor 5 V (protected) |
-| 15 | `AUX_VBAT` | +12 V from the main relay through F4 (1.1 A hold) |
-| 16 | `GND` | ground |
-| 17 | `GND` | ground |
+| 2 | `OUT_BOOST` | boost valve, low side (freewheel diode D5 to pin 8 on the board) |
+| 3 | `OUT_MAINRLY` | main relay driver, low side |
+| 4 | `VR1_P` | VR input 1 + |
+| 5 | `VR2_P` | VR input 2 + |
+| 6 | `IN_AFR` | external 0-5 V wideband |
+| 7 | `IN_N2O` | nitrous arming switch: 12 V = armed (10 kΩ pull-down on the board, R36) |
+| 8 | `AUX_VBAT` | +12 V from the main relay through F4 (1.1 A hold) |
+| 9 | `GND` | ground |
+| 10 | `CAN_H` | CAN high |
+| 11 | `OUT_IGN4` | ignition 4 (5 V logic), coil-on-plug |
+| 12 | `OUT_ALT` | alternator driver, low side |
+| 13 | `IN_KNOCK` | knock sensor |
+| 14 | `VR1_N` | VR input 1 − |
+| 15 | `VR2_N` | VR input 2 − |
+| 16 | `IN_FLEX` | flex-fuel sensor signal (4.7 kΩ pull-up to 5 V on the board, R35) |
+| 17 | `V5_EXT` | sensor 5 V (protected) |
 | 18 | `GND` | ground |
-| 19 | `CAN_H` | CAN high |
+| 19 | `GND` | ground |
 | 20 | `CAN_L` | CAN low |
 
-**Flex fuel** (GM / Continental type sensor): signal to J5-12, sensor +12 V from J5-15, ground to J5-16. In TunerStudio set the flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module's own pin name; on this board it is J5-12). **Nitrous:** arming switch from +12 V to J5-13; in TunerStudio enable nitrous control, set the trigger to "Nitrous arm (J2-25)" (J5-13 here) and pick a spare output (boost on J5-3, or the second fan output) for the solenoid relay. **Boost valve:** between J5-15 (+12 V) and J5-3. All of these need a rev 0.10 or later daughterboard.
+**Flex fuel** (GM / Continental type sensor): signal to J5-16, sensor +12 V from J5-8, ground to J5-18. In TunerStudio set the flex sensor input to "Flex input (J2-24)" (J2-24 is the daughterboard module's own pin name; on this board it is J5-16). **Nitrous:** arming switch from +12 V to J5-7; in TunerStudio enable nitrous control, set the trigger to "Nitrous arm (J2-25)" (J5-7 here) and pick a spare output (boost on J5-2, or the second fan output) for the solenoid relay. **Boost valve:** between J5-8 (+12 V) and J5-2. All of these need a rev 0.10 or later daughterboard.
 
 **Protection:** D1 (and D2 where the VVT driver runs a coil) freewheel the PWM valve coils into their own +12 V feed, and D5 does the same for a boost valve on the add-on header, so the drivers don't absorb the turn-off energy. F4 fuses the add-on header's +12 V pin (1.1 A hold: a boost valve draws about 0.5 A).
 
 **Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from rev 0.12; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
 
-**Sensor 5 V:** the harness's 5 V reference and the AUX header pin J5-14 come from the daughterboard's protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own supply (V5_SENS), so a damaged sensor wire doesn't take the MAP reading with it.
+**Sensor 5 V:** the harness's 5 V reference and the add-on header pin J5-17 come from the daughterboard's protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own supply (V5_SENS), so a damaged sensor wire doesn't take the MAP reading with it.
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-2001-05-rev0.17_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
-- The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on ribbon cable.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-2001-05-rev0.18_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on header's wires.
 
 ## Still to verify
 - **The case outline, mounting holes and header position (provisional here).**

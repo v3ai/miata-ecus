@@ -5,8 +5,8 @@ Every part: ref, value, footprint (lib:name), LCSC number, {pad: net}.
 Placement lives in place.py, routing in route.py.
 """
 
-REV = '0.14'                   # daughterboard revision (names the fab files)
-DATE = '2026-11-23'            # its release date (schematic title blocks)
+REV = '0.15'                   # daughterboard revision (names the fab files)
+DATE = '2026-12-12'            # its release date (schematic title blocks)
 
 FP = {
     'R0603': 'Resistor_SMD:R_0603_1608Metric',

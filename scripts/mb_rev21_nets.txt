@@ -1,0 +1,27 @@
+# per-net widths (mm) and order for the router, as R.WIDTH in mb_route.py and the supply feeds' rules in mb_rev20.sh
+VBAT_IN      width=1.2 protect priority
+*/HTR_PWR    width=1.0 protect priority
+LSU_HTR_N    width=1.0 protect priority
+IAC_12V      width=0.8
+OCV_12V      width=0.8
+HARN_2Y      width=0.8
+HARN_2Z      width=0.8
+OUT_INJ?     width=0.8
+OUT_IACV     width=0.8
+OUT_VVT      width=0.8
+OUT_BOOST    width=0.8
+*/AUX_VBAT   width=0.8
+OUT_ALT      width=0.6
+OUT_FP       width=0.5
+OUT_MAINRLY  width=0.5
+OUT_AC       width=0.5
+OUT_FAN      width=0.5
+OUT_CEL      width=0.4
+OUT_TACH     width=0.4
+OUT_LS7      width=0.4
+OUT_IGN?     width=0.4
+VIGN_IN      width=0.4
+V5_SENS      width=0.4
+V5_EXT       width=0.4
+USB_VBUS     width=0.4
+IN_MAP       width=0.4

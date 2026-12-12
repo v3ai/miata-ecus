@@ -282,7 +282,7 @@ def firmware_configs():
     for label, port in re.findall(r'efiSetPadMode\("WBO ([\w ]+)", Gpio::(\w+)', wb):
         board['wbo ' + label] = 'P' + port
     board['usbDM'], board['usbDP'], board['swdio'], board['swclk'] = 'PA11', 'PA12', 'PA13', 'PA14'
-    board['uart6Tx'], board['uart6Rx'] = 'PC6', 'PC7'   # rusEFI's TS secondary / AUX UART (J5-12/13)
+    board['uart6Tx'], board['uart6Rx'] = 'PC6', 'PC7'   # rusEFI's TS secondary / AUX UART (old J5-12/13)
     return out, board, sorted(external)
 
 
@@ -1073,7 +1073,7 @@ def power_paths(sysm, year, fw, board_fw):
     row('OK' if ok and vb and gn else 'FAIL', 'power', year,
         f'key on: VBAT_IN {vb} -> D7 -> F1 -> +12V {V.get("+12V", 0):.2f} V -> buck +5V {V.get("+5V", 0):.2f} V / '
         f'LDO +3V3 {V.get("+3V3", 0):.2f} V; grounds {gn}')
-    # sensor 5 V: two TLS115 trackers. V5_SENS -> on-board MAP only; V5_EXT -> harness 5 V cavities and AUX J5-14
+    # sensor 5 V: two TLS115 trackers. V5_SENS -> on-board MAP only; V5_EXT -> harness 5 V cavities and AUX J5-17
     j5 = sysm.by_ref.get('M.J5', {}).get('pads', {})
     mapu = sysm.by_ref.get('M.U2', {}).get('pads', {})
     want = {'V5_SENS': ('MAP sensor M.U2', False), 'V5_EXT': ('harness cavities + AUX J5', True)}
@@ -1090,8 +1090,8 @@ def power_paths(sysm, year, fw, board_fw):
             bad.append('no TLS115 drives it')
         if harness and not cav:
             bad.append('reaches no harness cavity')
-        if harness and 'J5-14' not in aux:
-            bad.append('not on AUX J5-14')
+        if harness and 'J5-17' not in aux:
+            bad.append('not on AUX J5-17')
         if not harness and (cav or aux):
             bad.append(f'also on {cav + aux}: the MAP supply should stay on the board')
         if not harness and not mp:

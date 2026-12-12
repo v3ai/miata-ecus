@@ -13,7 +13,7 @@ parts = M.build_parts()
 S.PARTS = {p['ref']: p for p in parts}
 S.PROJECT = PROJ
 S.OUT = OUTDIR
-S.REV, S.DATE = os.environ.get('MBREV', '0.3'), '2026-10-30'
+S.REV, S.DATE = os.environ.get('MBREV', '0.3'), os.environ.get('SCHDATE', '2026-12-12')
 
 # header symbol: terminals in OEM order (plug, then A..Z, AA..), first half on the left, the rest on the right
 _keys = sorted(M.HARNESS, key=lambda k: (k[0], len(k), k))
@@ -50,14 +50,14 @@ def choose(p):
         return 'Connector_Generic', 'Conn_01x40'
     if r in ('JW1', 'JW2'):
         return 'Connector_Generic', 'Conn_01x08'
-    if r == 'J2':            # 2x4 for the AEM X-Series sensor harness (JST PUD: odd/even rows)
-        return 'Connector_Generic', 'Conn_02x04_Odd_Even' if len(p['pads']) > 6 else 'Conn_02x03_Odd_Even'
+    if r == 'J2':            # Micro-Fit 2x4: pins 1-4 in one row, 5-8 in the other
+        return 'Connector_Generic', 'Conn_02x04_Top_Bottom'
     if r == 'J3':
         return 'Connector_Generic', 'Conn_01x02'
     if r == 'J4':
         return 'Connector', 'USB_C_Receptacle'
-    if r == 'J5':            # rev 0.12 / 0.8: 2x10 add-on header
-        return 'Connector_Generic', 'Conn_02x10_Odd_Even' if len(p['pads']) > 16 else 'Conn_02x08_Odd_Even'
+    if r == 'J5':            # Micro-Fit 2x10: pins 1-10 in one row, 11-20 in the other
+        return 'Connector_Generic', 'Conn_02x10_Top_Bottom'
     if r == 'J6':
         return 'Connector_Generic', 'Conn_01x04'
     if r.startswith('JP'):   # 2.54 mm pin-header jumpers
@@ -124,15 +124,15 @@ def sheet_daughter(s):
 def sheet_io(s):
     s.paper = 'A3'
     # ---- LSU 4.9 connector (controller is on the daughterboard) + CAN termination
-    s.text('Wideband sensor harness AEM 30-3427 (controller on the daughterboard)', 20.32, 22.86)
+    s.text('Wideband sensor cable, Innovate 38870 / 38900 / 38890, to a Bosch LSU 4.9 (controller on the daughterboard)', 20.32, 22.86)
     s.place('J2', 60.96, 55.88)
-    s.text('AEM pin: 1 trim (RT)  2 H-  3 common (VM)  5 pump (IP)  6 sense (UN)  8 H+.  JST PUD S08B-PUDSS-1 (plug PUDP-08V-S)', 30.48, 43.18, 1.27)
+    s.text('PIN ORDER IS A GUESS, meter the cable first: 1 IP  2 VM  3 H-  4 H+  5 RT  6 UN.  Micro-Fit 43045-0802 (cable 43025-0800)', 30.48, 43.18, 1.27)
     s.text('IP/VM/RT/UN and H- run to daughterboard J2 33-38; the heater current returns on J2 39/40', 20.32, 96.52, 1.27)
     # heater fuse from VBAT
     s.o2('F1', 40.64, 78.74, 'h')
     s.lab('VBAT_IN', (30.48, 78.74), 'left')
     s.wire((30.48, 78.74), 'F1.1')
-    s.text('Heater fuse: 2 A hold, 30 V PTC', 30.48, 86.36, 1.27)
+    s.text('Heater fuse: 3 A hold, 30 V PTC', 30.48, 86.36, 1.27)
     X, Y = 66.04, 127.0
     s.text('CAN bus termination at the ECU end', 20.32, 116.84)
     s.o2('R1', X, Y + 6.35, 'v'); s.o2('R6', X, Y + 17.78, 'v')

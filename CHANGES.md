@@ -5,10 +5,27 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.14; motherboards rev 0.20 (1989–95), rev 0.16 (1996–97) and rev 0.17 (1999–2000,
+Current boards: daughterboard rev 0.15; motherboards rev 0.21 (1989–95), rev 0.17 (1996–97) and rev 0.18 (1999–2000,
 2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Daughterboard rev 0.15 and motherboards rev 0.21 / 0.17 / 0.18 (2026-12-12): new connectors, a key, and all-new routing.**
+- **J5 is a Molex Micro-Fit 3.0 2x10** for 20–24 AWG wire, upright above the USB-C, instead of a ribbon-cable header.
+  **Every pin number changed** ([pin map](INSTALL.md#header-pin-maps)).
+- **J2 is a Micro-Fit 3.0 2x4** meant for Innovate's LSU 4.9 cable, instead of AEM's harness. **Its pin order is a guess** and
+  the board says so: Innovate publishes none. Meter the cable first; it very likely also lacks the trim-resistor wire the
+  wideband needs.
+- **The daughterboard cannot go on backwards:** a notch in its right edge takes the motherboard's D5. Turned round, the module
+  sits on D5. **A rev 0.14 module does not fit these motherboards.**
+- **The MAP sensor is back on the right,** barb at the bottom edge. The case openings moved
+  ([INSTALL.md](INSTALL.md#3-fit-the-board-in-the-case)).
+- **Every motherboard track is new,** routed from nothing in one go (`scripts/mb_rev21.sh`): 16–22 % less signal track, 8–35 % fewer
+  signal vias, and the battery feed at 1.2 mm throughout. On the boards before, single 0.3 mm vias would have carried up to
+  6.4 A of that feed in the worst case; now no via carries more than 2 A. The
+  daughterboard's signal tracks did not change.
+- **Wire and connector research:** 20 AWG and Micro-Fit fit our loads, with thin-wall insulation
+  ([research](research/wire_and_connector_20awg_microfit.md)).
 
 **Firmware (2026-12-08): the 2001–02 NB2 button keeps its year.** It used to store the same engine type as
 2003–05 (`MAZDA_MIATA_NB2`) and set the difference only while the button ran. rusEFI applies the year's defaults again

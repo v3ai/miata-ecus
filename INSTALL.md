@@ -31,9 +31,8 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
   deburr the case, a multimeter and a timing light, and a laptop with TunerStudio and a USB-C cable. Parts: the
   wideband sensor and harness, vacuum hose and a tee ([What you need](#what-you-need)).
 - **Time:** about 5–9 hours for a first install, estimated; nobody has installed one yet.
-- **Openings to cut in the stock case's bottom edge:** everything that needs one is on the board's bottom edge. Left
-  to right: the wideband plug (J2), the MAP hose, USB-C (J4) and, if you use it, the add-on header J5's ribbon plug
-  ([section 3](#3-fit-the-board-in-the-case)).
+- **Openings to cut in the stock case's bottom edge:** three, left to right: the wideband plug (J2), USB-C (J4) and the
+  MAP hose ([section 3](#3-fit-the-board-in-the-case)). If you use the add-on header J5, its wires need a way out too.
 - **The 1996–2005 case fit is unchecked:** those boards still have the 1990–95 outline and holes.
 
 ## What's what
@@ -61,58 +60,62 @@ Looking down on the board with the connector edge toward you. The same on all fo
 
 ![Pin maps of the add-on header J5 and the wideband connector J2](images/header_pinouts.png)
 
-**J5, add-on header** (2×10 right-angle box header, 2.54 mm, on the bottom edge; a 20-way ribbon cable plugs in from
-the edge). Pin 1 is at the right; odd pins are the row nearer the daughterboard, which is the upper row when you look
-into the header from outside. The pin names are printed above the header: the band next to it names the even pins,
-the band above that the odd pins.
+**J5, add-on header** (Molex Micro-Fit 3.0, 2×10, vertical, above the USB-C). Plug: Molex 43025-2000 with **tin** 43030
+terminals, for 20–24 AWG wire whose insulation is no more than 1.85 mm across (20 AWG M22759/16 or 0.5 mm² FLRY-B fit;
+20 AWG GXL does not, and TXL is borderline). Pins 1–10 are the row nearer the daughterboard, left to right; 11–20 the row
+below. The latch faces the board's bottom edge. The pin names are printed above and below the header.
 
 | Pin | Signal | What it is |
 |---|---|---|
 | 1 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
-| 2 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
-| 3 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 15 is on the board |
-| 4 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
-| 5 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
-| 6 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
-| 7, 8 | VR1+, VR1− | Magnetic (VR) sensor input 1 |
-| 9, 10 | VR2+, VR2− | Magnetic (VR) sensor input 2 |
-| 11 | AFR | Spare 0–5 V analog input |
-| 12 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
-| 13 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
-| 14 | +5 V | Protected sensor supply |
-| 15 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
-| 16, 17, 18 | GND | Ground |
-| 19 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
+| 2 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 8 is on the board |
+| 3 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
+| 4, 14 | VR1+, VR1− | Magnetic (VR) sensor input 1 |
+| 5, 15 | VR2+, VR2− | Magnetic (VR) sensor input 2 |
+| 6 | AFR | Spare 0–5 V analog input |
+| 7 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
+| 8 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
+| 9 | GND | Ground. Use this one for anything that draws power |
+| 10 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
+| 11 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
+| 12 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
+| 13 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
+| 16 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
+| 17 | +5 V | Protected sensor supply |
+| 18 | GND | Ground. Keep this one for sensors |
+| 19 | GND | Ground |
 | 20 | CAN L | |
 
-Pins 12 and 13 need a rev 0.10 or later daughterboard.
+**These numbers are new** (motherboards rev 0.21 / 0.17 / 0.18). Earlier boards have a ribbon-cable header with other pin
+numbers: use the guide that came with them. Wire choice, crimping and current limits:
+[research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
 
-**J2, wideband sensor** (JST PUD header S08B-PUDSS-1: two rows of four at 2 mm), for **AEM's X-Series sensor harness
-30-3427**, which has the Bosch LSU 4.9 plug on its other end. Pin 1 is at the left. Pins 1 and 2 are the first
-column; odd pins are the row away from the board edge.
+**J2, wideband sensor** (Molex Micro-Fit 3.0, 2×4, right-angle, on the bottom edge), meant for **Innovate Motorsports' LSU 4.9
+cable** (38900, 38870 or 38890).
 
-| Pin | AEM's name | AEM harness wire | LSU 4.9 signal |
-|---|---|---|---|
-| 1 | Trim resistor | green | RT |
-| 2 | Heater − | white | H− |
-| 3 | COM | orange | VM, reference |
-| 5 | Pump current | red | IP |
-| 6 | Sense | black | UN, sense cell |
-| 8 | Heater + | brown | H+, 12 V through the board's 3 A fuse |
-| 4, 7 | not used | | |
+> **J2's pin order is a guess. Do not plug a cable in before you have metered it.** Innovate publishes no pinout, so
+> the board uses the order of the Bosch plug itself. If the guess is wrong, the cable can
+> put the heater's 12 V on the pump-current wires, which **destroys parts of the wideband circuit** (simulated:
+> VERIFICATION.md, N3) and can destroy the sensor.
 
-The pin functions and wire colours are from AEM's instructions for the 30-0300 gauge. The same instructions name the
-harness's replacement terminal, JST SPUD-001T-P0.5, which is the contact of JST's PUD connectors: that is how the
-connector was identified, and a photograph of the plug agrees with the pin numbering. **Nobody has plugged a
-harness into this board yet.** Check yours before plugging a sensor in: hold the plug with its latch up and look at
-the end the wires enter.
+| Pin | LSU 4.9 signal | Bosch plug pin |
+|---|---|---|
+| 1 | IP, pump current | 1 |
+| 2 | VM, reference | 2 |
+| 3 | H−, heater | 3 |
+| 4 | H+, heater: 12 V through the board's 3 A fuse | 4 |
+| 5 | RT, trim resistor | 5 |
+| 6 | UN, sense cell | 6 |
+| 7, 8 | empty | |
 
-| | left | | | right |
-|---|---|---|---|---|
-| Top row (latch side) | green | orange | red | empty |
-| Bottom row | white | empty | black | brown |
+Looking into the header from outside the edge, pins 1–4 are the lower row with 1 at the **right**, and 5–8 the upper
+row with 5 above 1. **Check with a meter,
+sensor unplugged:** each J2 pin must reach the same-numbered pin of the cable's sensor plug, and no other.
 
-The same colours are printed on the board beside J2. Stop if yours differ.
+**Innovate's cable very likely has no RT wire.** If pin 5 reads open, do not use it: the wideband then reads rich
+mixtures too rich (lambda 0.80 as about 0.71), and closed loop would lean the engine out under load. Use a lead that
+carries all six wires, such as Haltech's LSU 4.9 extension HT-010719, and fit a Molex 43025-0800 plug with **gold** 43030
+terminals to it ([why](mockups/2026-12_1989-95/README.md)).
 
 **1989–95 motherboard: check the year links and the two jumpers.** From rev 0.19 the pins that differ between
 1989–93 and 1994–95 are on 0 Ω links that JLCPCB fits for the years you ordered (two assembly versions of the one
@@ -142,8 +145,8 @@ Everything is on the [parts page](additional-parts/shopping_list.html), with qua
 
 - The ECU, assembled and flashed. If you built your own, see [BUILD.md](BUILD.md).
 - **Your stock ECU's case.** The board goes in it (1990–95; the 1996–2005 fit is unchecked).
-- A **Bosch LSU 4.9** wideband sensor (0 258 017 025), genuine, and **AEM's X-Series sensor harness 30-3427** from it
-  to J2.
+- A **Bosch LSU 4.9** wideband sensor (0 258 017 025), genuine, and a **lead from it to J2 that carries all six
+  wires** ([J2 pin map](#header-pin-maps)).
 - Nothing for air temperature: the ECU reads the car's own sensor ([Air temperature](#7-air-temperature)). Only a car
   whose airflow meter comes out needs a GM open-element sensor (Delphi 25036751 type) and two terminals or splices.
 - **Vacuum hose**, 3–4 mm inside diameter, about 3 m, and a **4 mm barbed tee**.
@@ -193,10 +196,13 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 
    | Opening | Centre from the left edge | Notes |
    |---|---|---|
-   | Wideband plug (J2) | 24.5 mm | |
-   | MAP hose | 47.4 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
+   | Wideband plug (J2) | 45 mm | About 15 × 10 mm, from the board's top face up |
    | USB-C (J4) | 80 mm | |
-   | Add-on header J5, if used | 112.6 mm | Right-angle header: its shroud's face is on the board edge and the ribbon plug goes in from outside. The plug needs about 35 × 10 mm, from the board's top face up |
+   | MAP hose | 114.9 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
+
+   The add-on header J5 stands upright inside the case, centred 79 mm from the left edge and 30 mm up from the bottom
+   edge. Its wires need a way out, and its plug needs room under the lid: **nobody has checked the height yet.** Leave
+   25 mm of free wire behind the plug before you tie it down.
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.
 4. Screw the board down through its M4 holes with the stock screws: six on 1989-95 and 2001-05, four on 1996-97 and
@@ -321,10 +327,9 @@ manifold. The engine will not run properly without it.
 1. **Fit the sensor in place of the stock front oxygen sensor**, the one nearest the engine, before the catalytic
    converter. The LSU 4.9 has the same M18 × 1.5 thread. A weld-in bung is only needed to keep the stock sensor too.
 2. **Use a genuine Bosch sensor.** Copies read wrongly.
-3. **The lead is AEM's X-Series sensor harness 30-3427**: sensor plug on one end, J2 on the other
-   ([pin map](#header-pin-maps)). **Unchecked: nobody has plugged one into this board yet.** Before the first use,
-   compare the harness's wire colours with the print beside J2, and check with a meter that each J2 pin reaches the
-   sensor-plug pin the table gives.
+3. **The lead to J2 must carry all six wires, RT included** ([J2 pin map](#header-pin-maps)). J2's pin order is a guess at
+   Innovate's cable: **check every wire with a meter before the first use.** Keep the lead short: Bosch asks for no
+   more than 1.5 m between the sensor and its own controller.
 4. Route it through the firewall with the MAP hose, clear of the exhaust, and tie it up.
 5. Leave the stock oxygen sensor's plug unconnected and tie it back.
 6. **Check:** engine running and warm, TunerStudio shows a lambda reading that moves when you blip the throttle.
@@ -370,7 +375,7 @@ air-temperature wires:
     terminal Fc in the factory manual) to the **signal cavity** (the wire that rings out to ECU cavity 2O). With the key
     on, the ECU primes the pump for a few seconds, runs it while the engine turns, and stops it on a stall. Speeduino's
     NA6 board switches the pump the same way. **Unchecked on this board.**
-  - **J5 pin 3 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
+  - **J5 pin 2 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
   - The other way: a wire from the **F/P** terminal of the diagnosis box to cavity **2T** of the ECU plug (the ME221
     method). Then JP6 stays on AFM and the Fuel pump pin stays on the FP output.
   - Bridging F/P to GND in the diagnosis box also runs the pump, but then it runs whenever the key is on, even with
@@ -400,16 +405,17 @@ Reconnect the battery and plug the harness in. Then follow
 
 ## 9. Add-ons on the add-on header
 
-**Unchecked.** The add-on header J5 takes a 2×10 ribbon-cable (IDC) plug ([pin map](#header-pin-maps)).
+**Unchecked.** The add-on header J5 takes a 20-pin Micro-Fit plug ([pin map, plug and wire](#header-pin-maps)). It is for
+signals and small loads: a fuel pump, fan or ignition coil needs a relay with its own heavier wire.
 
 | Add-on | Wiring | In TunerStudio |
 |---|---|---|
-| Boost control valve (3-port) | Between pin 15 (+12 V, 1.1 A fuse) and pin 3. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
-| Flex-fuel sensor (GM / Continental) | Signal to pin 12, the sensor's +12 V from pin 15, ground to pin 16 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 12** |
-| Nitrous | Arming switch from +12 V to pin 13. The solenoid relay's coil on a spare output (boost on pin 3, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 13** |
-| CAN dash or gauges | CAN H to pin 19, CAN L to pin 20, ground to pin 17. 500 kbit/s. The board terminates its end of the bus | CAN settings for your dash |
-| Knock sensor (1990–97, which have none) | Signal to pin 6, the other wire or the shield to pin 16 | Knock settings |
-| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 1, cylinder 4 on pin 2. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
+| Boost control valve (3-port) | Between pin 8 (+12 V, 1.1 A fuse) and pin 2. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
+| Flex-fuel sensor (GM / Continental) | Signal to pin 16, the sensor's +12 V from pin 8, ground to pin 18 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 16** |
+| Nitrous | Arming switch from +12 V to pin 7. The solenoid relay's coil on a spare output (boost on pin 2, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 7** |
+| CAN dash or gauges | CAN H to pin 10, CAN L to pin 20 as a twisted pair, ground to pin 19. 500 kbit/s. The board terminates its end of the bus; the dash end needs the other 120 Ω | CAN settings for your dash |
+| Knock sensor (1990–97, which have none) | Signal to pin 13, the other wire or the shield to pin 18. Use shielded wire | Knock settings |
+| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 1, cylinder 4 on pin 11. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
 | Coil-on-plug, wasted spark | No ECU wiring: the conversion harness uses the two stock signals | Set the dwell for your coils first |
 
 Flex fuel and nitrous need a rev 0.10 or later daughterboard.
@@ -455,8 +461,7 @@ Where this guide's car-specific facts come from:
   [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md).
 - Hose size for the MAP sensor: NXP application note
   [AN1513](https://www.nxp.jp/docs/en/application-note/AN1513.pdf).
-- Wideband harness pins and wire colours: AEM's
-  [X-Series wideband gauge instructions](https://www.jegs.com/InstallationInstructions/0/017/017-30-0300-acc.pdf).
+- Wire and connector choice for J5 and J2: [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
 - Coil-on-plug: the [FOME Miata COP conversion page](https://wiki.fome.tech/Vehicle-Specific/Mazda-MX5-Miata/Miata-COP-Conversion/).
 - The stock air-temperature sensor's curve: Mazda's 1990 workshop manual (airflow meter THA-E2: 13.6–18.4 kΩ at
   −20 °C, 2.21–2.69 kΩ at 20 °C, 493–667 Ω at 60 °C) and the 2005 manual (2.21–2.69 kΩ at 20 °C, 0.29–0.354 kΩ at

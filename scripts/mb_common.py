@@ -39,18 +39,17 @@ def common_parts():
     # 3 A hold / 5 A trip, 30 V).
     add('F1', '3A hold', 'Fuse:Fuse_2920_7451Metric', 'C22446884', {1: 'VBAT_IN', 2: 'HTR_PWR'},
         'Resettable fuse for the LSU heater supply (LUTE 2920L300/30GR: 3 A hold, 5 A trip, 30 V)')
-    # The wideband connector takes AEM's X-Series sensor harness (30-3427), 8 positions. AEM's instructions for the
-    # 30-0300 gauge (documents 10-0300, 2017 and 10-0400, 2022) give the pin functions (1 trim, 2 heater -, 3 common,
-    # 5 pump, 6 sense, 8 heater +) and name the replacement terminal: JST SPUD-001T-P0.5. That is the contact of JST's
-    # PUD series (2.0 mm pitch, two rows, locking; housing PUDP-08V-S), so the board header is the PUD side-entry
-    # header S08B-PUDSS-1. (Up to 1989-95 rev 0.12 / the others' rev 0.8 this was a Molex Micro-Fit 3.0 2x4, a guess
-    # that was wrong.) JST numbers the circuits 1/2 in the first column, odd numbers in the row away from the mating
-    # face; that AEM's pin numbers are JST's is not stated by AEM: the wire colours are on the silkscreen to check.
-    add('J2', 'AEM 30-3427', 'Connector_JST:JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal', '',
-        {1: 'LSU_RT', 2: 'LSU_HTR_N', 3: 'LSU_VM', 4: '', 5: 'LSU_IP', 6: 'LSU_UN', 7: '', 8: 'HTR_PWR'},
-        'Wideband sensor harness AEM 30-3427 (to a Bosch LSU 4.9). JST PUD side-entry header S08B-PUDSS-1. AEM pin: '
-        '1 trim (RT, green), 2 heater - (white), 3 common (VM, orange), 5 pump (IP, red), 6 sense (UN, black), '
-        '8 heater + (brown); 4 and 7 empty')
+    # Rev 0.21 / 0.17 / 0.18: Molex Micro-Fit 3.0 2x4, right-angle, mating face on the bottom edge, for Innovate
+    # Motorsports' LSU 4.9 sensor cable (38870 / 38900 / 38890; its controller end is a 43025-0800 receptacle).
+    # THE PIN ORDER IS A GUESS: Innovate publishes none. It is the Bosch plug's own order (pin n = Bosch pin n: 1 IP,
+    # 2 VM, 3 heater -, 4 heater +, 5 trim resistor RT, 6 UN; 7 and 8 empty). Meter a cable before plugging one in, then
+    # put it right here and in mockup_8995.J2 (TODO.md). The cable very likely has no RT wire, which the wideband needs
+    # (mockups/2026-12_1989-95). (Before: JST PUD for AEM's 30-3427 harness.)
+    add('J2', 'Innovate LSU 4.9 cable', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal', '',
+        {1: 'LSU_IP', 2: 'LSU_VM', 3: 'LSU_HTR_N', 4: 'HTR_PWR', 5: 'LSU_RT', 6: 'LSU_UN', 7: '', 8: ''},
+        'Wideband sensor cable, Innovate 38870 / 38900 / 38890 (Bosch LSU 4.9). Molex Micro-Fit 3.0 2x4 right-angle '
+        'header 43045-0802. PINOUT IS A GUESS, meter the cable first: 1 pump (IP), 2 reference (VM), 3 heater -, '
+        '4 heater +, 5 trim resistor (RT), 6 sense (UN); 7 and 8 empty')
     # Rev 0.10: no air-temperature connector or jumper any more: the stock sensor wire goes straight to the input
     # (year modules map their air-temperature cavity to IN_IAT).
 
@@ -61,7 +60,7 @@ def common_parts():
     add('R36', '10k', 'Resistor_SMD:R_0603_1608Metric', 'C25804', {1: 'IN_N2O', 2: 'GND'},
         'Nitrous arming input pull-down: an open wire reads "not armed"')
     add('D5', 'SS34', 'Diode_SMD:D_SMA', 'C8678', {1: 'AUX_VBAT', 2: 'OUT_BOOST'},
-        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-15)')
+        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-8)')
 
     # MAP
     add('U2', 'MPX5700AP', MBLIB.split('/')[-1].replace('.pretty', '') + ':MPX5700AP_867B_Flat', 'C90152',
@@ -84,21 +83,24 @@ def common_parts():
 
     # AUX: everything the stock harness has no pin for
     # Rev 0.10: 20 pins. 1-11 and 14-16 as before; 12/13 were a spare UART and are now the flex-fuel and nitrous
-    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (J5-5 on most years).
-    # Rev 0.20 / 0.16: right-angle header on the bottom edge (the ribbon plug goes in from the edge), same pads
-    add('J5', 'AUX 2x10', 'Connector_IDC:IDC-Header_2x10_P2.54mm_Horizontal', '', AUX,
+    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (now J5-3 on most years).
+    # Rev 0.21 / 0.17 / 0.18: vertical Molex Micro-Fit 3.0 above the USB-C, for 20-24 AWG wire instead of a ribbon
+    # cable. Molex numbers 1-10 along one row and 11-20 along the other, so every pin number changed; the old pairs
+    # (1/2, 3/4 ...) are the new columns (1/11, 2/12 ...)
+    add('J5', 'Micro-Fit 2x10', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-2012_2x10_P3.00mm_Vertical', '', AUX,
         'Add-on I/O: COP 3/4, boost, alternator, main relay, knock, VR crank/cam, external AFR, flex-fuel sensor, nitrous '
         'arming switch, CAN for gauges, 5 V, +12 V (fused, F4)')
     # The AUX +12 V pin leaves the board, so it has its own resettable fuse. Rev 0.10: 1.1 A hold (0.5 A before): a
     # boost valve (about 0.45 A), a flex sensor and a nitrous relay coil together stay under it.
     add('F4', '1.1A hold', 'Fuse:Fuse_1812_4532Metric', 'C883150', {1: 'VBAT_IN', 2: 'AUX_VBAT'},
-        'Resettable fuse for the AUX +12 V pin J5-15 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
+        'Resettable fuse for the AUX +12 V pin J5-8 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
         'daughterboard\'s F1 is the same part)')
 
 
-AUX = {1: 'OUT_IGN3', 2: 'OUT_IGN4', 3: 'OUT_BOOST', 4: 'OUT_ALT', 5: 'OUT_MAINRLY', 6: 'IN_KNOCK',
-       7: 'VR1_P', 8: 'VR1_N', 9: 'VR2_P', 10: 'VR2_N', 11: 'IN_AFR', 12: 'IN_FLEX', 13: 'IN_N2O',
-       14: 'V5_EXT', 15: 'AUX_VBAT', 16: 'GND', 17: 'GND', 18: 'GND', 19: 'CAN_H', 20: 'CAN_L'}
+AUX = {1: 'OUT_IGN3', 2: 'OUT_BOOST', 3: 'OUT_MAINRLY', 4: 'VR1_P', 5: 'VR2_P', 6: 'IN_AFR', 7: 'IN_N2O',
+       8: 'AUX_VBAT', 9: 'GND', 10: 'CAN_H',
+       11: 'OUT_IGN4', 12: 'OUT_ALT', 13: 'IN_KNOCK', 14: 'VR1_N', 15: 'VR2_N', 16: 'IN_FLEX', 17: 'V5_EXT',
+       18: 'GND', 19: 'GND', 20: 'CAN_L'}
 
 
 def protection_parts(iac_supply, vvt_supply=None):
@@ -131,11 +133,12 @@ def protection_place(P, vvt=True):
         P['D2'] = (pin(34), dy + dpl.J1_Y - 4.15, 0)
     for ref, k in (('R20', 15), ('R21', 16), ('R22', 17)):
         P[ref] = (pin(k), dy + dpl.J2_Y + 3.75, 90)
-    P['F4'] = (100.0, dy + dpl.BOARD_H + 11.0, 0)          # beside J5
-    P['D5'] = (101.0, dy + dpl.BOARD_H + 5.0, 0)           # boost valve freewheel diode, above F4
-    # flex pull-up and arming pull-down: between JD2 and the AUX header
-    P['R35'] = (132.0, 153.0, 0)       # rev 0.20 / 0.16 (scripts/mb_rev20.py): right of J5, in open board
-    P['R36'] = (132.0, 156.0, 0)
+    P['F4'] = (45.0, 134.5, 180)           # rev 0.21 / 0.17 / 0.18 (scripts/mb_rev21.py): above J2, under the heater fuse F1
+    # boost valve freewheel diode: in the half-moon notch of the daughterboard's right edge (daughterboard rev 0.15),
+    # where it keeps the module from sitting down turned 180 degrees
+    P['D5'] = (140.22, 80.0, 0)
+    P['R35'] = (59.5, 130.0, 0)            # flex pull-up and arming pull-down: left of J5
+    P['R36'] = (59.5, 133.0, 0)
     return P
 
 

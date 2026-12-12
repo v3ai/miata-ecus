@@ -12,14 +12,11 @@ item links to them.
   [review/2026-12/README.md](review/2026-12/README.md)) after CI passes.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
-- [ ] **1999-2000 J5.16 ground pad:** check in KiCad 9. Under KiCad 7's zone fill, `mb_gnd_islands.py` finds J5.16
-  and two more pads cut off from ground; the released KiCad 9 DRC reports nothing unconnected, and `mb_rev20.sh`
-  already handles J5.16 with `PAD_ROOM`, so it is most likely KiCad 7's fill.
 
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
   [quickstart/1996-97.md](quickstart/1996-97.md) asks for, and what was learned.
-- [ ] **Build a castellated board** (daughterboard rev 0.14 on a current motherboard): [BUILD.md](BUILD.md) is
+- [ ] **Build a castellated board** (daughterboard rev 0.15 on a current motherboard): [BUILD.md](BUILD.md) is
   unchecked until then.
 - [ ] **Reflowing the two boards together:** figure out whether reflowing, a hot plate or hot air actually works for
   soldering the daughterboard onto the motherboard, or whether something gets messed up. [BUILD.md](BUILD.md) step 4
@@ -36,29 +33,28 @@ item links to them.
   ([VERIFICATION.md, Open items](VERIFICATION.md#open-items)).
 - [ ] **Board temperature at sustained high rpm** (Heat, N8): measure the module on a motherboard, in its case, at
   load ([VERIFICATION.md](VERIFICATION.md#open-items)).
-- [ ] **AEM harness (J2):** plug one into a board and check the wire colours against the pin numbering.
+- [ ] **Try the daughterboard key:** measure D5's height on a real board (data sheets say 2.0-2.44 mm) and check that a module
+  turned round cannot reach its lands.
+- [ ] **J5's plug under the lid:** measure the height left above J5 in each stock case with the 43025-2000 plug and its wires
+  fitted, and settle where the wires leave the case.
 - [ ] **NB alternator control wire (M5):** whether it needs the pull-up (not fitted by default).
 - [ ] **1989-95 tach cavity 2I:** confirm from the wiring diagram that it is an output, not fed by the igniter.
 - [ ] **Unchecked steps in INSTALL.md:** paired-injector options for track use, the J5 add-on header, the fuel pump
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
-- [ ] **Connector mockup on 1989-95** ([mockups/2026-12_1989-95](mockups/2026-12_1989-95/README.md), not routed):
-  J5 as a vertical Molex Micro-Fit 3.0 2x10 above the USB-C, J2 for Innovate's LSU 4.9 cable (Micro-Fit 2x4) between
-  the left edge and the USB-C, the MAP sensor back on the right with its barb down. Review it, then make it a revision
-  (schematic, routing, INSTALL.md case openings, J5 pin map) and carry it to the other three boards.
-- [ ] **Innovate LSU 4.9 cable pinout:** nobody publishes it. Buy a 3 ft cable (38900), map its 8 Micro-Fit cavities
-  to the Bosch pins with a meter, check whether the trim resistor (RT) is carried, then set J2's nets (provisional in
-  the mockup).
-- [ ] **20-pin male / female connector pair for at least 20 AWG wire.** The add-on header J5 is a 2x10 IDC box header
-  for a ribbon-cable plug today ([INSTALL.md](INSTALL.md)); ribbon wire is far thinner than 20 AWG. The mockup tries
-  a Micro-Fit 3.0 2x10 (20-24 AWG).
-- [ ] **Make sure a daughterboard cannot go on backwards.** The castellated module is soldered flat onto the lands;
-  today only silkscreen orientation marks show which way round it goes. Mockup of a half-moon notch (r 3.3 mm) in the
-  middle of the module's right edge, with the motherboard's existing D5 (SS34, SMA) moved into it, so no new part:
-  turned 180 degrees, the module sits on D5, about 2 mm off its lands.
-  [mockups/2026-12_module-key](mockups/2026-12_module-key/README.md). Still to do: measure D5's height, check the spot
-  on the other three motherboards, route AUX_VBAT to D5 and IN_AUX3 round it.
+- [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.21 / 0.17 / 0.18) use the Bosch plug's own
+  order, because Innovate publishes none. When Innovate answers, or a real cable (38900) has been metered, change `J2` in
+  `scripts/mb_common.py` and `scripts/mockup_8995.py`, the print on the board, and the pin map in INSTALL.md. Check the cable's
+  terminal plating too: J2's header is gold. **Waiting on Innovate:** emailed on 2026-12-12; if nothing comes back by
+  2026-12-19, phone them.
+- [ ] **Innovate's cable very likely has no trim-resistor (RT) wire,** and our wideband needs it: without RT, lambda 0.80 reads
+  about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: a lead with all six wires and a Micro-Fit
+  plug (recommended, e.g. Haltech HT-010719), or Innovate's cable plus free-air calibration in the firmware
+  ([evidence](mockups/2026-12_1989-95/README.md)).
+- [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C, a 3 A part
+  1.98 A). Check both data sheets against the boost valve and the sensor's warm-up
+  ([research](research/wire_and_connector_20awg_microfit.md)).
 - [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see
   the case-fit item above).
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
@@ -68,10 +64,6 @@ item links to them.
   passes, but that covers copper clearances; check part spacing too: courtyard overlaps (and whether the DRC rule
   for them is on), JLCPCB's assembly spacing rules, room for an iron or hot air to rework a part, tall parts
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
-- [ ] **O2 sensor connector and harness:** find a solution; don't trust the current one (AEM harness on J2), its wires
-  look too thin.
-- [ ] **Reroute the motherboards from scratch,** without bodging other routings: one clean route per board instead of
-  the change orders on top of earlier routing ([README, Rebuilding](README.md#rebuilding)).
 - [ ] **MAP sensor MPX5700AP is NRND:** add a connector for an external sensor on the next motherboard revision; buy
   the sensors needed now ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
 - [ ] **Harness headers going obsolete** (TE: all four "not currently available"): buy ahead, plan a replacement
@@ -92,8 +84,6 @@ item links to them.
   year presets, builds, tests pass, but never run on hardware. Next: bench it (cEFI milestone M0), then the 1996-97
   car; fix the five issues the note lists (gcc 13 test build, no CI, no tune layout version, wideband image not built
   in, heater rule).
-- [ ] **Motherboard schematic dates** still read 2026-10-30: `gen_sch_mb.py` hard-codes the date (the revisions are
-  right).
 - [ ] **`daughter_make.sh` end to end** after the pin-header change (about an hour of routing; needs the KiCad
   footprint library).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
@@ -102,7 +92,7 @@ item links to them.
   ([README](README.md#making-a-release)).
 
 ## Competitors
-- [ ] **How competitors orient the MAP sensor** (ours: barb straight at the bottom edge, motherboard rev 0.20 / 0.16).
+- [ ] **How competitors orient the MAP sensor** (ours: barb straight at the bottom edge).
 - [ ] **Compare the ones not yet written up** (Beer Money, Haltech, Adaptronic, MS Labs) the way
   [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md) does the others.
 
@@ -121,6 +111,12 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-12: **20 AWG wire and Micro-Fit 3.0 for J5 and J2:** they fit our loads, with thin-wall wire
+  ([research](research/wire_and_connector_20awg_microfit.md)). Closes the 20-pin connector and O2 connector items.
+- [x] 2026-12-12: **connector mockup and daughterboard key on all four motherboards, each rerouted from nothing:** motherboards rev
+  0.21 / 0.17 / 0.18 and daughterboard rev 0.15 ([CHANGES.md](CHANGES.md)).
+- [x] 2026-12-12: **1999-2000 J5.16 ground pad:** KiCad 9 finds nothing unconnected on any released board, so it was KiCad 7's
+  fill; the pad is gone in rev 0.18 anyway. Motherboard schematic dates are right too.
 - [x] 2026-12-08: the six review findings (docs on the first running board, 2001-02 engine type, netlist checks gate
   releases, schematic revision, from-scratch build and placement, stale bits): branch `worktree-review-fixes`,
   [review/2026-12/README.md](review/2026-12/README.md).

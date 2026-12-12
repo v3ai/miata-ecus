@@ -1,14 +1,10 @@
 ** Drc report for miata_mb_0105.kicad_pcb **
-** Created on 2026-11-30 06:02:36 **
+** Created on 2026-12-12 02:20:05 **
 
-** Found 37 DRC violations **
-[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(115.5000 mm, 50.0000 mm): Zone [GND] on B.Cu, priority 0
-    @(206.2200 mm, 200.6400 mm): PTH pad 16 [GND] of J5
+** Found 36 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(232.0000 mm, 203.0000 mm): Footprint R35
+    @(159.5000 mm, 180.0000 mm): Footprint R35
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(163.0600 mm, 169.0000 mm): Footprint R20
@@ -17,34 +13,43 @@
     @(104.0000 mm, 193.0000 mm): Footprint H5
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'.
     Local override; warning
-    @(132.5000 mm, 186.5000 mm): Footprint F1
+    @(145.0000 mm, 191.5000 mm): Footprint F1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
     Local override; warning
-    @(161.0000 mm, 182.4000 mm): Footprint C2
+    @(221.4100 mm, 175.8900 mm): Footprint C2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(168.1400 mm, 169.0000 mm): Footprint R22
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(250.0000 mm, 193.0000 mm): Footprint H6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
+    Local override; warning
+    @(238.5000 mm, 174.0000 mm): Footprint R43
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(151.4000 mm, 196.0000 mm): Footprint U2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_JST'.
-    Local override; warning
-    @(121.5000 mm, 199.4000 mm): Footprint J2
+    @(218.8700 mm, 196.0000 mm): Footprint U2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(193.9100 mm, 169.6000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Molex'.
+    Local override; warning
+    @(165.5000 mm, 180.0000 mm): Footprint J5
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(173.5000 mm, 201.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+    Local override; warning
+    @(238.5000 mm, 179.0000 mm): Footprint D6
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
-    @(232.0000 mm, 206.0000 mm): Footprint R36
+    @(159.5000 mm, 183.0000 mm): Footprint R36
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'.
     Local override; warning
-    @(200.0000 mm, 179.0000 mm): Footprint F4
+    @(145.0000 mm, 184.5000 mm): Footprint F4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Molex'.
+    Local override; warning
+    @(149.5000 mm, 201.8000 mm): Footprint J2
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(127.5000 mm, 165.2500 mm): Footprint JD2
@@ -56,19 +61,16 @@
     @(211.3200 mm, 90.6000 mm): Footprint D2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
     Local override; warning
-    @(161.0000 mm, 177.6000 mm): Footprint C3
+    @(216.3300 mm, 175.8900 mm): Footprint C3
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(140.9500 mm, 66.6000 mm): Footprint J1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(165.6000 mm, 169.0000 mm): Footprint R21
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_IDC'.
-    Local override; warning
-    @(224.0000 mm, 198.1000 mm): Footprint J5
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
     Local override; warning
-    @(201.0000 mm, 173.0000 mm): Footprint D5
+    @(240.2200 mm, 130.0000 mm): Footprint D5
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(104.0000 mm, 134.0000 mm): Footprint H3
@@ -101,19 +103,13 @@
     @(186.5000 mm, 201.0000 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'.
     Local override; warning
-    @(161.0000 mm, 180.0000 mm): Footprint C1
-[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
-    Local override; warning
-    @(250.0000 mm, 134.0000 mm): Footprint H4
+    @(218.8700 mm, 175.8900 mm): Footprint C1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
     Local override; warning
     @(158.5000 mm, 78.5000 mm): Footprint R37
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'.
+[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(232.0000 mm, 199.6000 mm): Footprint D6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'.
-    Local override; warning
-    @(232.0000 mm, 194.6000 mm): Footprint R43
+    @(250.0000 mm, 134.0000 mm): Footprint H4
 
 ** Found 0 unconnected pads **
 

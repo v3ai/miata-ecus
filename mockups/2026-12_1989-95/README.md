@@ -1,5 +1,9 @@
 # 1989-95 motherboard: connector mockup (2026-12-09)
 
+> **Built into the boards on 2026-12-12:** motherboards rev 0.21 (1989-95), 0.17 (1996-97) and 0.18 (1999-2005), all routed
+> from nothing ([CHANGES.md](../../CHANGES.md)). Two things differ from this mockup: D5 went to the daughterboard's notch, and
+> J2's print says its pin order is a guess. This page stays for the reasoning and the wideband-cable evidence.
+
 A placement mockup for the next 1989-95 motherboard revision, **not routed**. Three changes on the bottom of the
 board, tried on this one board before they go to the others. The released board
 ([motherboards/1989-95](../../motherboards/1989-95/), rev 0.20) is unchanged; this board is made from it by
@@ -65,9 +69,10 @@ docs (INSTALL.md's case openings, J5's pin map) still describe rev 0.20.
 **The connector at the controller end.** It is a **Molex Micro-Fit 3.0, 2x4, 3.0 mm pitch**. The cable carries the
 receptacle (43025-0800 type, female terminals), so the board takes the male header. How sure each part is:
 
-- **The series:** from product photos measured against the 25 mm sensor plug, plus two owners' posts naming 43025
-  housings on Innovate's LM-2. It is not Mini-Fit Jr: 8 ways of that would be about 19 mm wide.
-- **The gender:** inferred from those posts. Check it on a cable before ordering.
+- **The series and size:** two reports. People who built their own cables name the controller-end housing as Molex
+  43025-0800 with 43030 terminals, one for the LC-2 (auto-bk.ru, 2017, read), one for the
+  LM-2 (DIYEFI, seen only in search results: the site refused the page).
+- **The gender:** the cable has the receptacle. Shop photos of the 3843, 3887, 3889 and 38900 show its face.
 
 **The board side.** Molex 43045-0802 (gold, LCSC C505074; KiCad footprint 43045-0800), right-angle, with its mating
 face on the bottom edge.
@@ -76,8 +81,42 @@ face on the bottom edge.
   opening in the case's bottom edge.
 - F1 (the heater fuse) lies flat just above it, centred on it (section 4).
 
-**The pinout is not known.** Innovate publishes no pinout for the 8 cavities, and no manual, forum or teardown found
-gives one. One wiki notes that some Innovate cables leave out the trim resistor's pin (RT, Bosch pin 5).
+**Innovate's cable very likely leaves out the trim resistor (RT, Bosch pin 5), and this board needs it.**
+
+- **Evidence:** an owner who wired an LC-2 adapter: "everything worked on this scheme, pin 5 is not used" (auto-bk.ru);
+  another: that pin "is not populated in Innovate's accessory plug" (motorkontrolle.de, 2018); the FOME wiki's warning on
+  Innovate cables. Shop photos agree: the LSU 4.2 cable (3843) has contacts in five of its six sensor-end sockets, and
+  in two different photos of the LSU 4.9 cable (3887, 38900) the same corner socket looks empty. The sensor cannot work
+  without the other five wires, so the missing one has to be RT. (The photos alone don't show which pin number that
+  corner is.) Innovate's controllers calibrate in free air instead, so they don't need it. A meter on a real cable
+  would settle it.
+- **Why it matters here:** the resistor (30-300 ohm, trimmed for each sensor, in the sensor's plug) sits across our
+  pump-current resistor R110 through the RT pin. The firmware has no per-sensor correction and no free-air calibration.
+  Without RT all the pump current goes through R110 and reads (RT + 61.9) / RT times too high, so every reading except
+  lambda 1.00 is pushed outward. Calculated from Bosch's pump-current table, not measured:
+
+| True lambda | Reads, RT = 300 ohm | RT = 100 ohm | RT = 60 ohm |
+|---|---|---|---|
+| 0.80 | 0.77 | 0.71 | 0.66 |
+| 0.90 | 0.88 | 0.85 | 0.82 |
+| 1.00 | 1.00 | 1.00 | 1.00 |
+| 1.10 | 1.13 | 1.18 | 1.24 |
+
+  Rich mixtures read richer than they are, so a tune or the closed loop would **lean the engine out under load**.
+  **Do not use an Innovate cable on this board until this is solved.**
+
+Ways to solve it:
+
+1. **Use a cable that carries all six pins (recommended).** Haltech's data sheet for its LSU 4.9 extension (HT-010719,
+   1.2 m) shows all six wires, calibration resistor (green, pin 5) included. Ballenger lists a 6-way LSU 4.9 extension (CONN-85773) and an 18 AWG pigtail.
+   Crimp a 43025-0800 plug on the end: J2 stays as it is, with a pinout of our own.
+2. Keep Innovate's cable and add free-air calibration to the wideband firmware.
+3. Keep Innovate's cable, measure each sensor's resistor (plug pin 1 to pin 5) and fit that value across R110. It has to
+   be changed with every sensor.
+
+**The order of the cavities is still not known.** Innovate publishes no pinout for the 8 cavities, and a wide search
+(below) found none. The closest was a diagram on auto-bk.ru that another owner checked with a meter ("your scheme is
+correct"), but the linked file has been deleted.
 
 - The nets on J2 in this mockup are provisional and are printed on the board as PINOUT NOT CHECKED.
 - They use the Bosch sensor's own order on Molex circuits 1-6. 7 and 8 are left empty.
@@ -86,13 +125,17 @@ gives one. One wiki notes that some Innovate cables leave out the trim resistor'
 |---|---|---|---|---|---|---|---|---|
 | Provisional net | LSU_IP | LSU_VM | LSU_HTR_N | HTR_PWR | LSU_RT | LSU_UN | - | - |
 
-**To settle it:**
+**To settle the order** (only worth it for ways 2 and 3):
 
 1. Buy the 3 ft cable (38900).
 2. With a meter, take each of the 8 cavities to the Bosch connector's pins 1-6. The sensor end is the standard LSU 4.9
    plug: 1 IP (red), 2 VM (yellow), 3 heater - (white), 4 heater + (grey), 5 RT, 6 UN (black).
 3. Note which cavity is Molex circuit 1, from the latch and Molex's drawing SD-43025.
-4. Note whether RT is carried at all. If it isn't, the wideband firmware has to run without the trim resistor.
+4. Confirm that pin 5 goes nowhere.
+
+**What was searched (2026-12-09 to 12, nothing found):** Innovate's manuals and cable sheet; shop listings and photos of all the
+cables; the rusEFI, FOME, DIYEFI, HPAcademy, motorkontrolle.de and auto-bk.ru threads; and the 1,183 pages of
+Innovate's old support forum that the Internet Archive would serve.
 
 Sources: Innovate's sensor / cable identification sheet and LC-2 manual (11-0137C), Summit Racing's listings of
 INN-38870 / 38900 / 38890, the DIYEFI and HPAcademy forum threads on the LM-2's Molex connectors, the rusEFI wiki

@@ -304,7 +304,7 @@ static void setMiataNbCommon() {
 	// 250 Hz; working MS3 / ECUMaster set-ups drive it from a low side with a 1k pull-up to 5 V, about 5 mA).
 	// Alternator control ships OFF until a car has been checked (VERIFICATION.md M5): with the ECU unplugged and the
 	// key on, the wire either already sits high (the alternator pulls it up: just turn on "Alternator control") or
-	// near 0 V (then fit 1k + 1N4148 from AUX J5-14, 5 V, to J5-4, OUT_ALT first). The pin and PID are set up.
+	// near 0 V (then fit 1k + 1N4148 from the AUX header's 5 V pin to its ALT pin first). The pin and PID are set up.
 	engineConfiguration->alternatorControlPin = MIATA_ALT;
 	engineConfiguration->alternatorPwmFrequency = 250;   // as the stock ECU
 	engineConfiguration->isAlternatorControlEnabled = false;

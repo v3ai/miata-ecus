@@ -222,26 +222,26 @@ const MODELS = {
 };
 // one motherboard per harness family; all share the daughterboard and its position
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.20', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.21', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
            extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
                   ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
-  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.16', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.17', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
            extra:[['D1','Idle valve diode']]},
-  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.17', hdr:'TE 178780-1, 76 positions (the car’s four plugs)', prov:true,
+  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.18', hdr:'TE 178780-1, 76 positions (the car’s four plugs)', prov:true,
            extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
-  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.17', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
+  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.18', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
            extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode']]},
 };
 function assyModel(y){
   const Y = YEARS[y];
   return {title:`Miata ECU, <span style="white-space:nowrap">${Y.name}</span> assembly`, scale:'154.0 × 161.5 mm',
-    sub:`The ${Y.chassis} motherboard (rev ${Y.rev}) with the daughterboard (rev 0.14) soldered flat onto its two rows of 40 lands by its castellated edges. `
+    sub:`The ${Y.chassis} motherboard (rev ${Y.rev}) with the daughterboard (rev 0.15) soldered flat onto its two rows of 40 lands by its castellated edges. `
       + (Y.prov ? `The outline and mounting holes are the NA case's until a ${Y.name} case is measured. ` : 'It fits the stock NA case. ')
       + (y === '8995' ? 'Six jumpers in the side margins set it for 1989–93 or 1994–95. ' : '')
       + 'The harness header, the wideband connector, the MAP sensor and the heater fuse are simplified stand-in models; everything else is the KiCad 3D model.',
     specs:[['Motherboard', '154 × 161.5 mm, 2 layers' + (Y.prov ? ', provisional outline' : ', stock NA case outline')],
            ['Harness header', Y.hdr], ['Stack','Daughterboard (125 × 70.5 mm) soldered flat, castellated edges on 80 lands'],
-           ['Bottom edge','Wideband (AEM harness) · USB-C · MAP (left to right)'],['Parts','<span id="partcount"></span>']],
+           ['Bottom edge','Wideband · USB-C · MAP (left to right)'],['Parts','<span id="partcount"></span>']],
     jumps:[['J1','Harness header'],['JD1','Lands JD1'],['J5','Add-on header'],['J2','Wideband sensor'],['J4','USB-C'],
            ['U2','MAP sensor'],['F1','Heater fuse'], ...(Y.extra || []),['U102','Wideband MCU'],['U1','Main MCU']]};
 }

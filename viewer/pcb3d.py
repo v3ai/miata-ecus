@@ -299,7 +299,7 @@ if True:                       # procedural models (both boards)
             # mating face (local -y) with one dark cavity per contact, pins through the board
             src = open(f'{FOOTPRINTS}/Connector_Molex.pretty/{name.split(":")[1]}.kicad_mod').read()
             fab = [tuple(map(float, m)) for m in re.findall(
-                r'fp_line \(start ([-\d.]+) ([-\d.]+)\) \(end ([-\d.]+) ([-\d.]+)\) \(layer "F.Fab"', src)]
+                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
             fx = [v for a, b, c, d in fab for v in (a, c)]; fy = [v for a, b, c, d in fab for v in (b, d)]
             pins = [(pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y))
                     for p in fp.Pads() if p.GetNumber()]
@@ -312,6 +312,22 @@ if True:                       # procedural models (both boards)
                 for x in mcols:
                     extra[DARK].append(cuboid(f, x - 1.05, x + 1.05, y0 - 0.12, y0 + 0.6, zc - 1.05, zc + 1.05))
             for x, y in pins:
+                extra[TIN].append(cuboid(f, x - 0.32, x + 0.32, y - 0.32, y + 0.32, -3.0, 1.7))
+        elif 'Micro-Fit_3.0' in name and name.endswith('Vertical'):
+            # upright Molex Micro-Fit (no 3D model in KiCad's library): housing = the footprint's Fab outline, one dark
+            # cavity per contact on top, pins through the board (stand-in model; 9.9 mm tall)
+            src = open(f'{FOOTPRINTS}/Connector_Molex.pretty/{name.split(":")[1]}.kicad_mod').read()
+            fab = [tuple(map(float, m)) for m in re.findall(
+                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
+            fx = [v for a, b, c, d in fab for v in (a, c)]
+            pins = [(pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y)) for p in fp.Pads() if p.GetNumber()]
+            ys = [y for _, y in pins]
+            x0, x1, y0, y1 = min(fx), max(fx), min(ys) - 2.2, max(ys) + 2.2
+            top = 1.6 + 9.9
+            extra[BLACK].append(cuboid(f, x0, x1, y0, y1, 1.6, top))
+            extra[BLACK].append(cuboid(f, (x0 + x1) / 2 - 1.7, (x0 + x1) / 2 + 1.7, y1, y1 + 1.2, top - 5.0, top - 1.0))   # latch
+            for x, y in pins:
+                extra[DARK].append(cuboid(f, x - 1.05, x + 1.05, y - 1.05, y + 1.05, top - 0.5, top + 0.06))
                 extra[TIN].append(cuboid(f, x - 0.32, x + 0.32, y - 0.32, y + 0.32, -3.0, 1.7))
         elif 'JST_PUD_S' in name and name.endswith('Horizontal'):
             # side-entry JST PUD header (no 3D model in this KiCad install): natural-colour housing on the footprint's

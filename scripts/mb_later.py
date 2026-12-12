@@ -42,7 +42,7 @@ def alt_pullup_parts():
           'alternator control wire reads near 0 V, key on, stock ECU unplugged (quickstart)')
 
 
-ALT_PU_PLACE = {'D6': (132.0, 149.6, 270), 'R43': (132.0, 144.6, 90)}   # right of J5, above R35 / R36 (rev 0.17)
+ALT_PU_PLACE = {'D6': (138.5, 129.0, 270), 'R43': (138.5, 124.0, 90)}   # right of the MAP sensor (rev 0.18)
 
 
 def place(hdr_1a, fuses=()):

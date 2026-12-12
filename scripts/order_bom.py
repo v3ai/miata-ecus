@@ -19,14 +19,11 @@ HAND = {
 # hand-fitted parts the board's parts list names without an LCSC number: value or footprint fragment ->
 # (item, manufacturer, part number, required, LCSC number, note)
 NAMED = {
-    'AEM 30-3427': ('Wideband sensor header, JST PUD, 2x4, 2.0 mm, side entry (takes AEM harness 30-3427)',
-                    'JST', 'S08B-PUDSS-1', 'Yes', 'C412098', ''),
-    'AUX 2x10': ('Box header, 2x10, 2.54 mm, right angle (add-on header on the bottom edge; takes a 20-way ribbon '
-                 'cable plug)',
-                 'On Shore Technology', '302-R201', 'Optional', '',
-                 'Any shrouded right-angle 2x10 2.54 mm box header with the same pin layout fits (rows 2.54 mm apart, '
-                 'the nearer row 1.84 mm from the shroud\'s back); LCSC had no right-angle one we could check against a '
-                 'drawing (2026-11-29)'),
+    'Innovate LSU 4.9 cable': ('Wideband sensor header, Molex Micro-Fit 3.0, 2x4, right angle, through-hole, gold',
+                               'Molex', '43045-0802', 'Yes', 'C505074',
+                               'Its pin order on the board is a guess at Innovate\'s cable: meter the cable before plugging it in'),
+    'Micro-Fit 2x10': ('Add-on header, Molex Micro-Fit 3.0, 2x10, vertical, through-hole, tin',
+                       'Molex', '43045-2012', 'Optional', 'C485575', 'Takes plug 43025-2000 with tin 43030 terminals, 20-24 AWG'),
     'PinHeader_1x02': ('Pin header, male, 1x2, 2.54mm, through-hole, vertical', 'Sullins', 'PRPC002SAAN-RC', 'Optional', '', ''),
     'R_2512': ('Resistor 1k, 2512, 1 W', 'Yageo', 'RC2512JK-071KL', 'Optional', '', ''),
     '2.2k': ('Resistor 2.2k, 1206, 1/4 W', 'Yageo', 'RC1206FR-072K2L', 'Optional', '', ''),
@@ -75,7 +72,6 @@ YEAR_CAR = {'mb_na6': [
      'harness. Check that it comes with the lead for the stock plug. Not with an NB intake manifold'),
 ]}
 URLS = {
-    '30-3427': 'https://www.aemelectronics.com/products/dashes_and_gauges/aem_performance_gauges/gauge_accessories/parts/30-3427',
     '0K01118911': 'https://wiki.rusefi.com/Legacy-Miata-NA-48-pin-board-for-MRE',
     'Thingiverse 3414132': 'https://www.thingiverse.com/thing:3414132',
     'TPS upgrade kit 07-360XX, with TPS': 'https://flyinmiata.com/products/tps-upgrade',
@@ -176,15 +172,20 @@ def write_self_bom(kind, parts, path, module=None):
 CAR = [
     ('Wideband sensor, Bosch LSU 4.9', 1, 'Bosch', '0 258 017 025', '', 'Yes', 'The board runs it directly'),
     ('O2 sensor weld bung, M18 x 1.5', 1, '', 'M18 x 1.5 weld bung', '', 'Optional', 'Only to keep the stock oxygen sensor as well: the LSU 4.9 screws into the stock front sensor\'s hole (same M18 x 1.5 thread)'),
-    ('Wideband sensor harness, AEM X-Series', 1, 'AEM', '30-3427', '', 'Yes',
-     'From the sensor to J2 (its plug is a JST PUD, 8 positions). Compare the wire colours with the print beside J2 before the first use'),
+    ('LSU 4.9 lead with all six wires, 1.2 m', 1, 'Haltech', 'HT-010719', '', 'Yes',
+     'From the sensor towards J2: cut off its controller end and crimp on the 8-way plug below (INSTALL.md, J2 pin map). J2 is '
+     'laid out for Innovate\'s cable, but that very likely lacks the trim-resistor wire and its pin order is not published'),
+    ('Micro-Fit plug, 2x4', 1, 'Molex', '43025-0800', 'C127351', 'Yes', 'For the wideband lead, at J2'),
+    ('Micro-Fit terminal, female, gold, 20-24 AWG', 6, 'Molex', '43030-0009', '', 'Yes', 'For the 2x4 plug: gold, to match J2'),
     ('Silicone vacuum hose, 3-4 mm (1/8-5/32 in) inside diameter, 3 m', 1, '', '4 mm ID silicone vacuum hose', '', 'Yes', 'MAP sensor barb to the intake manifold. 1994-97 need most of it (ECU behind the seat). See INSTALL.md, MAP hose'),
     ('Barbed vacuum tee, 4 mm (5/32 in)', 1, '', '4 mm barbed tee', '', 'Optional', 'Needed when the manifold port already has a hose on it: cars with cruise control (1990-95) and every 1996-97. Not needed on a free capped nipple'),
     ('Air temperature sensor, open element (GM type), with an adapter for the stock sensor plug', 1, '',
      'open-element air temperature sensor', '', 'Optional',
      'Only once the airflow meter or the stock airbox is gone: it goes on the stock sensor\'s plug (INSTALL.md, Air temperature)'),
-    ('Ribbon cable with a 2x10 IDC socket, 2.54 mm', 1, '', '20-way IDC ribbon cable', '', 'Optional',
+    ('Micro-Fit plug, 2x10', 1, 'Molex', '43025-2000', 'C485324', 'Optional',
      'For the add-on header J5 (boost valve, flex fuel, nitrous, CAN, coil 3 and 4, knock)'),
+    ('Micro-Fit terminal, female, tin, 20-24 AWG', 20, 'Molex', '43030-0007', 'C293530', 'Optional',
+     'For the 2x10 plug: tin, to match J5. 20 AWG wire with insulation up to 1.85 mm (M22759/16 or FLRY-B 0.5 mm2; not GXL)'),
     ('microSD card', 1, '', 'microSD card, FAT32 formatted', '', 'Optional', 'For rusEFI\'s on-board logging (rev 0.10 or later daughterboard)'),
 ]
 

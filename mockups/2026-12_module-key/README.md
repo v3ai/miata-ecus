@@ -1,5 +1,8 @@
 # Daughterboard key: half-moon notch with D5 in it (mockup, 2026-12-09)
 
+> **Built into the boards on 2026-12-12:** daughterboard rev 0.15 has the notch, and motherboards rev 0.21 / 0.17 / 0.18 have D5 in
+> it. The spot was clear on all four years. Still to do: measure D5's height and try a module turned round.
+
 A way to make it physically impossible to solder the castellated daughterboard on turned 180 degrees, without
 buying another part.
 
