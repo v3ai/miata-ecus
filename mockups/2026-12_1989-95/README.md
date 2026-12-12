@@ -106,7 +106,8 @@ and MoTeC's LSU 4.9 sheet for the sensor end, and the FOME wiki for the trim-res
 - **Spacing:** U2 is a quarter inch (6.35 mm, `U2_DX`) further right than an even spacing about the USB-C would put it.
   - J2's silkscreen (right side) to J4's (left side): 22.01 mm.
   - J4's silkscreen (right side) to the bottom-left corner of U2's barb outline: 28.36 mm.
-- **C1-C3:** they follow it, in a column right of its leads at x 228.48.
+- **C1-C3:** they follow it, upright in a row centred above its six lead holes: C3, C1, C2 from left to right at
+  y 175.89, 2.54 mm apart like the leads, pad 1 toward the leads (rev 0.20's column turned 90 degrees counterclockwise).
 - **R35 / R36:** they stood near where it now is, and moved to J5 (above).
 
 ## 4. F1, F4 and D5: one column above J2

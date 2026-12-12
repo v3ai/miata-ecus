@@ -77,8 +77,11 @@ COLUMN_REF_DX = 6.3                   # their references, in line to the right
 # equals the gap from J2's silkscreen (right side) to J4's (left side), then goes U2_DX (a quarter inch) further right.
 U2_Y = 196.0
 U2_DX = 6.35
-# C1-C3 in a column right of U2's leads, 3.25 mm right of its pin 1 as on rev 0.20 (pad 1 toward the leads)
-U2_CAPS = {'C3': (9.6, -18.4), 'C1': (9.6, -16.0), 'C2': (9.6, -13.6)}     # offsets from U2's origin
+# C1-C3 upright in a row above U2's six lead holes, centred on them, at the leads' 2.54 mm pitch: rev 0.20's column
+# turned 90 degrees counterclockwise (left to right C3, C1, C2; pad 1 still toward the leads), names reading up above
+U2_CAPS = {'C3': -2.54, 'C1': 0.0, 'C2': 2.54}      # x from the middle of the lead holes
+CAPS_DY = -3.6                        # from the lead holes' line to the capacitors' centres
+CAPS_REF_DY = -2.6                    # from there to their names
 REV_TEXT = ('rev 0.20', 'rev 0.21 MOCKUP')
 
 KEEP = []                             # pcbnew 7: an item taken off the board must outlive the board's use
@@ -213,8 +216,16 @@ def main(src, dst):
     gap = silk_x(j4)[0] - silk_x(fp_of(board, 'J2'))[1]
     x = 224.0 + (silk_x(j4)[1] + gap) - barb_corner_x(u2) + U2_DX
     place(u2, x, U2_Y, 180)
-    for ref, (dx, dy) in U2_CAPS.items():
-        place(fp_of(board, ref), x + dx, U2_Y + dy, 0)
+    leads = [p.GetPosition() for p in u2.Pads() if p.GetNumber() in set('123456')]
+    assert len(leads) == 6 and len({q.y for q in leads}) == 1, leads
+    lx = pcbnew.ToMM(min(q.x for q in leads) + max(q.x for q in leads)) / 2
+    ly = pcbnew.ToMM(leads[0].y)
+    for ref, dx in U2_CAPS.items():
+        c = fp_of(board, ref)
+        place(c, lx + dx, ly + CAPS_DY, 90)
+        c.Reference().SetPosition(pt(lx + dx, ly + CAPS_DY + CAPS_REF_DY))
+        print(ref, f'at ({lx + dx:.2f}, {ly + CAPS_DY:.2f})', {p.GetNumber(): p.GetNetname() for p in c.Pads()})
+    print('U2 leads', {p.GetNumber(): (round(pcbnew.ToMM(p.GetPosition().x), 2), p.GetNetname()) for p in u2.Pads()}, ly)
     print(f'U2 at x {x:.3f}: gaps J2-J4 {gap:.3f}, J4-U2 barb {barb_corner_x(u2) - silk_x(j4)[1]:.3f} mm')
 
     # board texts: J5's old names and numbers, J2's AEM legend; the title's revision
