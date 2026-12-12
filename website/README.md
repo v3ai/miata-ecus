@@ -50,7 +50,7 @@ project ID and the family name (`futura-pt`). Headings switch to it; tick the bo
   other years' boards haven't been built and little has been tested. The theme's defaults say "Prototype" for every year and point people
   at the email list. The 1996–2005 motherboards' outlines and mounting holes are still unmeasured placeholders. Keep checkout closed (store password, or products as drafts) until a prototype run passes on the bench and in
   a car.
-- **"The most affordable Miata EFI":** the homepage backs it with "no other plug-in Miata ECU with a built-in
+- **"The most affordable Miata ECU":** the homepage backs it with "no other plug-in Miata ECU with a built-in
   wideband costs less", which held when checked on 2026-11-07 (MSPNP2 with internal wideband $1,199.99, VEMS plug-in
   $1,245, DIY-EFI CORE4 £465 ex VAT plus £70–120 for a wideband). Unassembled Speeduino kits without a wideband cost
   less, so keep the qualifier, and re-check before relying on the claim.

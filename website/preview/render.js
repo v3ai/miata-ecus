@@ -171,9 +171,8 @@ const SITE_TEXT = {
   announcement: SELLS ? 'Prototype run: the first boards are on sale' : 'Prototype run: not for sale yet',
   ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
 };
-// the boards for sale are the ones ordered in November 2026: their module plugs onto sockets, and their case needs four openings
-const ORDERED = [[/one processor module, soldered flat onto a motherboard/, 'one processor module, plugged onto a motherboard'],
-  [/three openings to cut/, 'four openings to cut']];
+// the boards for sale are the ones ordered in November 2026: their module plugs onto sockets
+const ORDERED = [[/one processor module, soldered flat onto a motherboard/, 'one processor module, plugged onto a motherboard']];
 const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
 const region = new Intl.DisplayNames(['en'], { type: 'region' });
 const policies = () => `<div class="page-width shop-cart"><header class="collection-head"><h1 class="h1">Shipping and returns</h1></header><div class="rte">
