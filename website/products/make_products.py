@@ -46,7 +46,7 @@ def table(rows):
 
 def ecu_body(y):
     return (f'<p>A rusEFI engine computer for the {y["years"]} Mazda MX-5 Miata ({y["chassis"]}). It fits the stock ECU '
-            f'case and plugs into the stock harness connector. Two boards: the universal daughterboard that runs the '
+            f'case, with four small openings to cut for the plugs and hose, and plugs into the stock harness connector. Two boards: the universal daughterboard that runs the '
             f'engine, and a motherboard made for your model year.</p>'
             + y['extra']
             + table([('Fits', y['fits']), ('Tested', y['tested']), ('Connector', y['connector'])] + COMMON
