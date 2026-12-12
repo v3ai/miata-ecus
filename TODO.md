@@ -43,6 +43,9 @@ item links to them.
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **Resistors and diodes away from the daughterboard's lands, J5 turned (latch toward the daughterboard):**
+  [mockup of all four boards](mockups/2026-12_land-clearance/README.md), routed. If it is right: release it (schematics, J5's
+  pin numbers everywhere, fabrication files, release checks), and fix the USB-C ground spokes on 1996-97.
 - [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.21 / 0.17 / 0.18) use the Bosch plug's own
   order, because Innovate publishes none. When Innovate answers, or a real cable (38900) has been metered, change `J2` in
   `scripts/mb_common.py` and `scripts/mockup_8995.py`, the print on the board, and the pin map in INSTALL.md. Check the cable's
