@@ -84,6 +84,8 @@ def missing(cfg):
     out = []
     if not cfg.get('open'):
         out.append('"open" is false in shop.json')
+    if cfg.get('payment_links'):
+        out.append('the shop sells through "payment_links" in shop.json')
     for k in ('contact_email', 'ships_within_days', 'returns_days'):
         if cfg.get(k) is None:
             out.append(f'"{k}" is not set in shop.json')

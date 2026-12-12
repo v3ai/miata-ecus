@@ -279,6 +279,8 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .qty input { width: 56px; border: 0; text-align: center; -moz-appearance: textfield; }
 .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .buy-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+.buy-row--link { grid-template-columns: 1fr; margin-block: 20px 16px; }
+@media (max-width: 989px) { .buy-row--link { margin: 0; } .buy-row--link + p { margin-top: 16px !important; } .product__info-inner { display: flex; flex-direction: column; gap: 16px; } }
 .product__note { border: 1px solid var(--black); padding: 16px 18px; font-size: .9375rem; }
 .product__facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--black); }
 .product__facts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--black); font-size: .9375rem; }

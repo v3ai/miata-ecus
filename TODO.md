@@ -13,9 +13,10 @@ item links to them.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
-- [ ] **Open the shop.** The PayPal checkout is built and closed ([website/shop/README.md](website/shop/README.md)). To open it:
-  PayPal credentials and the service on the web server; contact address, shipping prices, days to ship and returns in
-  `website/shop/shop.json`; the stock; one sandbox purchase, then one real one.
+- [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
+  shipping addresses; an Alabama sales tax license, and whether city and county tax can be paid on top of the 4 % PayPal collects
+  ([website/shop/README.md](website/shop/README.md)).
+- [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
 
@@ -121,6 +122,7 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-12: **the shop sells:** Buy now opens PayPal Payment Links; terms page ([website/shop/README.md](website/shop/README.md)).
 - [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin
   numbers), and the ground spokes of U4 and R36: motherboards rev 0.22 / 0.18 / 0.19 ([CHANGES.md](CHANGES.md),
   [mockup](mockups/2026-12_land-clearance/README.md)).

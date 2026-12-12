@@ -4,8 +4,8 @@
    usage: node render.js <theme dir> <out dir>      (needs liquidjs: npm i liquidjs)
    SITE=1: the static website instead (singularityboards.com, scripts in website/site/): a page per product, and the email
    sign-ups and the store's Contact / Shipping / Returns / Privacy pages replaced by links to the project on GitHub.
-   "open" in website/shop/shop.json decides whether it sells: false, no cart and every product coming soon; true, the cart,
-   the PayPal checkout (website/shop/) and the terms page. */
+   "open" in website/shop/shop.json decides whether it sells: false, no cart and every product coming soon; true, Buy now
+   buttons and the terms page: through PayPal Payment Links (payment_links), or without those the cart and website/shop/. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +17,10 @@ const PRODUCTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'products
 const SITE = process.env.SITE === '1';
 const SHOP = JSON.parse(fs.readFileSync(process.env.SHOP_CONFIG || path.join(__dirname, '..', 'shop', 'shop.json'), 'utf8'));
 const SELLS = SITE && SHOP.open === true;
+// payment_links: every Buy now button opens that board's PayPal Payment Link (null = sold out). Without them, the site's own cart.
+const LINKS = SELLS && SHOP.payment_links;
+const CART = SELLS && !LINKS;
+const SHIPS = SHOP.ships_text || `within ${SHOP.ships_within_days} days`;
 if (SELLS) for (const k of ['contact_email', 'ships_within_days', 'returns_days'])
   if (SHOP[k] == null) throw new Error(`shop.json: the shop is open but ${k} is not set`);
 if (SELLS && (!Object.keys(SHOP.shipping).length || Object.values(SHOP.shipping).some((v) => v == null)))
@@ -129,7 +133,7 @@ for (const g of settingsSchema) for (const s of g.settings || []) if (s.id && se
 settings.type_heading_font = { family: 'Jost', fallback_families: 'sans-serif', weight: 700 };
 settings.type_body_font = { family: 'Jost', fallback_families: 'sans-serif', weight: 400 };
 
-const PAGES = { home: 'index.html', product: 'product.html', cart: SITE && !SELLS ? 'index.html#shop' : 'cart.html', collection: 'collection.html' };
+const PAGES = { home: 'index.html', product: 'product.html', cart: SITE && !CART ? 'index.html#shop' : 'cart.html', collection: 'collection.html' };
 // Variants from products.json (Package: Board only / Complete kit); a product without them gets one default variant
 function variantsOf(p, i) {
   const vs = (p.variants && p.variants.length ? p.variants : [{ title: 'Default Title', price: '399.00' }])
@@ -146,7 +150,7 @@ function variantsOf(p, i) {
 const products = PRODUCTS.map((p, i) => {
   const img = { src: `assets/${p.image}-1200.jpg`, alt: p.title, media_type: 'image' };
   return {
-    id: i + 1, title: p.title, handle: p.handle, url: SITE ? `products/${p.handle}.html` : PAGES.product, type: p.type, description: p.body,
+    id: i + 1, key: p.key, title: p.title, handle: p.handle, url: SITE ? `products/${p.handle}.html` : PAGES.product, type: p.type, description: p.body,
     tags: p.tags.split(', ').concat(SITE && !SELLS ? ['coming-soon'] : []),
     featured_media: img, media: [img, { src: 'assets/render-assembly-lifted-1200.jpg', alt: 'Exploded', media_type: 'image' }],
     ...variantsOf(p, i),
@@ -167,7 +171,7 @@ const SITE_TEXT = {
   announcement: SELLS ? 'Prototype run: the first boards are on sale' : 'Prototype run: not for sale yet',
   cta: { eyebrow: 'Prototype', heading: 'Follow the build.', button_label: 'On GitHub', button_link: REPO,
          text: `<p>${SELLS ? 'These are the first boards of a young design.' : 'The first boards are being built and tested; nothing is for sale yet.'} The designs, firmware and build notes are all open.</p>` },
-  ship: SELLS ? `<p>Within ${SHOP.ships_within_days} days of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
+  ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
 };
 // the boards for sale are the ones ordered in November 2026: their module plugs onto sockets, and their case needs four openings
 const ORDERED = [[/one processor module, soldered flat onto a motherboard/, 'one processor module, plugged onto a motherboard'],
@@ -176,11 +180,19 @@ const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
 const region = new Intl.DisplayNames(['en'], { type: 'region' });
 const policies = () => `<div class="page-width shop-cart"><header class="collection-head"><h1 class="h1">Shipping and returns</h1></header><div class="rte">
 <h2>What you are buying</h2><p>A prototype, from the first run of a new design. Each product's page says what has been tested on that board and what has not. For off-road and competition use only: it replaces an emissions-certified engine computer and is not legal on public roads.</p>
-<h2>Shipping</h2><p>Your order ships within ${days(SHOP.ships_within_days)}. If we cannot manage that, we write to you, and you can cancel for a full refund.</p>
+<h2>Shipping</h2><p>Your order ships ${SHIPS}. The sensor, hose and cable of a complete kit may come in a separate package. If we cannot manage that, we write to you, and you can cancel for a full refund.</p>
 <table><tr><th>Ships to</th><th>Per order</th></tr>${Object.entries(SHOP.shipping).map(([c, v]) => `<tr><td>${region.of(c)}</td><td>${money(Math.round(parseFloat(v) * 100))}</td></tr>`).join('')}</table>
 <h2>Returns</h2><p>${SHOP.returns_days > 0 ? `You can return it within ${days(SHOP.returns_days)} of delivery. Write to us first. The refund goes back through PayPal.` : 'We do not take returns of a board that works as described. If yours arrives damaged or does not work, write to us.'} ${SHOP.returns_note || ''}</p>
-<h2>Paying, and your details</h2><p>PayPal takes the payment, by PayPal account or card. We never see your card. PayPal gives us your name, email and delivery address, and we use them only for your order. This website keeps the order number, what was bought and PayPal's reference, and your browser keeps the cart.</p>
+<h2>Paying, and your details</h2><p>PayPal takes the payment, by PayPal account or card. We never see your card. PayPal gives us your name, email and delivery address, and we use them only for your order.${CART ? " This website keeps the order number, what was bought and PayPal's reference, and your browser keeps the cart." : ' This website stores nothing about you.'}${LINKS ? ' Sales tax, where it applies, is added on PayPal\'s page.' : ''}</p>
 <h2>Contact</h2><p>${SHOP.seller}, <a href="mailto:${SHOP.contact_email}">${SHOP.contact_email}</a></p></div></div>`;
+// with payment links the package is chosen on PayPal's page, so the product page has both prices and one button
+const linkBox = (p) => {
+  const url = LINKS[p.key];
+  const ship = Object.entries(SHOP.shipping).map(([c, v]) => `${money(Math.round(parseFloat(v) * 100))} shipping, ${region.of(c)} only`).join('; ');
+  return `<ul class="product__facts">${p.variants.map((v) => `<li><span>${v.title}</span><span>${money(v.price)}</span></li>`).join('')}</ul>
+<div class="buy-row buy-row--link">${url ? `<a class="btn btn--full" data-add-button href="${url}">Buy now</a>` : '<button class="btn btn--full" data-add-button disabled>Sold out</button>'}</div>
+<p class="muted" style="margin:0">You choose the package and pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>`;
+};
 const linkList = (h) => ({ links: (menus[h] || { links: [] }).links.map(([title, url]) => ({ title, url, active: false })) });
 
 function resolveSettings(schemaSettings, given) {
@@ -246,9 +258,13 @@ async function page(file, template, scopeExtra, overrides) {
   let html = await engine.parseAndRender(read(`layout/${tpl.layout || 'theme'}.liquid`), { ...scope, content_for_layout: body }, { globals: scope });
   // the preview loads Jost from Google Fonts in place of Shopify's font CDN
   html = html.replace('</head>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,700;1,400&display=swap"></head>');
+  if (LINKS && scope.product) {
+    html = html.replace(/<form[^>]*data-product-form[\s\S]*?<\/form>/, () => linkBox(scope.product))
+      .replace(/<div class="product__price" data-price-wrap[\s\S]*?<\/div>/, '');
+  }
   if (SITE) {
-    if (!SELLS) html = html.replace(/<a href="[^"]*" id="cart-link">[\s\S]*?<\/a>/, '');   // no cart
-    else html = html.replace('</head>', '<script src="assets/shop.js" defer="defer"></script></head>');
+    if (!CART) html = html.replace(/<a href="[^"]*" id="cart-link">[\s\S]*?<\/a>/, '');   // no cart
+    if (CART) html = html.replace('</head>', '<script src="assets/shop.js" defer="defer"></script></head>');
     html = html.replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.shopifycdn\.com"[^>]*>/, '');
     // pages in products/ reach the rest with ../; the 404 page is served at any depth, so it uses root links
     const pre = file === '404.html' ? '/' : '../'.repeat(file.split('/').length - 1);
@@ -267,10 +283,10 @@ async function page(file, template, scopeExtra, overrides) {
     for (const p of products) await page(p.url, 'product', { product: p, page_title: p.title });
     await page(PAGES.collection, 'collection', { collection, page_title: 'Shop' });
     await page('404.html', '404', { page_title: 'Not found' });
-    if (SELLS) {
+    if (SELLS) await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });
+    if (CART) {
       fs.copyFileSync(path.join(__dirname, '..', 'site', 'shop.js'), path.join(OUT, 'assets', 'shop.js'));
       await page('cart.html', 'cart', { raw_body: fs.readFileSync(path.join(__dirname, '..', 'site', 'cart.html'), 'utf8'), page_title: 'Cart' });
-      await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });
     }
     return;
   }

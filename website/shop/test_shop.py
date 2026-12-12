@@ -114,7 +114,8 @@ class Shop(unittest.TestCase):
         self.assertNotIn('secret', json.dumps(b))
 
     def test_closed(self):
-        for k, v in (('open', False), ('contact_email', None), ('shipping', {'US': None}), ('returns_days', None)):
+        for k, v in (('open', False), ('contact_email', None), ('shipping', {'US': None}), ('returns_days', None),
+                     ('payment_links', {'9697': 'https://example.com'})):
             with open(T + '/shop.json', 'w') as f:
                 json.dump(dict(cfg, **{k: v}), f)
             self.assertEqual(call('/api/shop')[1], {'open': False})

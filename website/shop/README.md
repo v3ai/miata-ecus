@@ -1,7 +1,28 @@
-# The checkout: PayPal on singularityboards.com
+# Selling on singularityboards.com
 
-The website's own cart and checkout. Buyers pay with a PayPal account or a card, in PayPal's window. **It is closed** until
-`"open"` is `true` in [shop.json](shop.json); while closed the site looks as before: every product *Coming soon*, no cart.
+**The shop sells through PayPal Payment Links** (since 2026-12-12): each product page's *Buy now* button opens that board's page at
+PayPal, where the buyer picks the package and pays. The links, shipping price and terms are in [shop.json](shop.json).
+
+| To | Do |
+|---|---|
+| Change stock or a price | In PayPal: Pay & Get Paid, Payment Links and Buttons. A price is also in `../products/make_products.py`, shipping also in `shop.json`: change both |
+| Mark a board sold out on the site | Set its link to `null` in `shop.json`, push |
+| Close the shop | `"open": false` in `shop.json`, push (and switch the links off in PayPal: they work without the site) |
+| See orders | PayPal, Activity |
+
+- **Stock is per package at PayPal:** *Board only* and *Complete kit* each have their own number, and they share the same boards. The
+  two numbers together must not be more than the boards there are.
+- **Tax:** PayPal charges 4 % on orders to Alabama (its account setting). City and county tax at the delivery address is on top of
+  that, and PayPal does not work it out.
+- **Before shipping a board:** [the list below](#before-you-ship-a-board).
+
+The rest of this page is the website's own cart and checkout, which is **not in use**: it needs a service on the web server. It comes
+into play only when `payment_links` is taken out of `shop.json`.
+
+# The website's own checkout (not in use)
+
+The website's own cart and checkout. Buyers pay with a PayPal account or a card, in PayPal's window. It needs
+`"open"` true and no `payment_links` in [shop.json](shop.json). While `"open"` is false every product is *Coming soon*.
 
 | File | What it does |
 |---|---|

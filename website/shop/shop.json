@@ -1,11 +1,19 @@
 {
-  "open": false,
+  "open": true,
+  "payment_links": {
+    "8993": "https://www.paypal.com/ncp/payment/C35XTKFEEY6ZL",
+    "9495": "https://www.paypal.com/ncp/payment/CEARQWQRRDUQ4",
+    "9697": "https://www.paypal.com/ncp/payment/ZT5FV4FRNTW2E",
+    "9900": "https://www.paypal.com/ncp/payment/FZ6XVWNRQJQQA",
+    "0105": "https://www.paypal.com/ncp/payment/L2C9PAAMUE6EG"
+  },
   "currency": "USD",
-  "contact_email": null,
+  "contact_email": "rhettapples@gmail.com",
   "seller": "Singularity Boards",
-  "ships_within_days": null,
-  "shipping": { "US": null },
-  "returns_days": null,
-  "returns_note": "",
+  "ships_within_days": 14,
+  "ships_text": "within 1 to 2 weeks",
+  "shipping": { "US": "15.00" },
+  "returns_days": 30,
+  "returns_note": "You pay the return shipping, unless the board arrived damaged or does not work: then we do.",
   "max_per_order": 4
 }
