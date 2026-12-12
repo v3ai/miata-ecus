@@ -19,6 +19,19 @@ item links to them.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
+- [ ] **Air-temperature connectors in the engine bay: make sure they are right, then put them on the BOMs.** Only for cars whose
+  airflow meter (1990-97) or stock airbox (1999-2005) comes out. Details: [research](research/iat_adapter_connectors.md#still-open).
+  - [ ] Buy one per year range and fit it to a real harness plug; ring out which cavities carry the two sensor wires (one on the
+    1994-97 plug may be 5 V). Least sure: 1989, 1995-97, 1999-2005 other than the Mazdaspeed.
+  - [ ] 1990-93, 7-way: Hummelink AFMNA6M (backorder on 2026-12-12), or the Speedy EFI 89-93 delete plug. Find the maker's own
+    part number. The fuel pump needs its own wire once the meter is out.
+  - [ ] 1994-97, 5-way: Ballenger CONN-100984, terminals CONN-100069, seals CONN-00145 (kit CONN-76059, pigtail CONN-86059), or
+    the MiataSource 94-97 harness.
+  - [ ] 1999-2005, 2-way: Ballenger CONN-85972 lead, or CONN-100305, CONN-100306, CONN-100005, CONN-00119 (kit CONN-75730,
+    pigtail CONN-85730).
+  - [ ] Sensor end, every year: GM sensor SNSR-02057PK (already on the BOMs), or plug CONN-51558, CONN-56468, CONN-56559.
+  - [ ] Check price and stock at Ballenger (last read in November), then add the parts as optional, customer-fitted rows to each
+    year's file in [bom/](bom/) and bom/ordered-2026-11/, and to `additional-parts/order_all_boards.csv`.
 
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
@@ -81,8 +94,6 @@ item links to them.
   ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
 - [ ] **Minor, not changed:** knock amplifier gain (clips above about 284 mV), MAP divider loading above about 210 kPa,
   NB charge-warning lamp not driven ([VERIFICATION.md](VERIFICATION.md#open-items), Minor).
-- [ ] **IAT adapter connectors:** fit each part to a real harness plug, 1989 against 1990-93 and 1996-97 against
-  1994-95, the 1.6 connector's maker and part numbers ([research](research/iat_adapter_connectors.md#still-open)).
 - [ ] **Ordered rev 0.9 daughterboards:** no series resistor at the driver inputs (A1); rework or accept
   ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
