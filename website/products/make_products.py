@@ -1,4 +1,4 @@
-"""Writes products.csv (Shopify product import: one ECU per model-year range, each as ECU only at $350 or a complete kit
+"""Writes products.csv (Shopify product import: one ECU per model-year range, each as board only at $350 or a complete kit
 at $550, as drafts until the boards are proven)
 and products.json (the same data, for the theme preview). usage: python3 make_products.py"""
 import csv, json, os
@@ -11,7 +11,7 @@ COMMON = [
     ('Outputs', '8 low-side drivers, 7 protected relay and lamp outputs, 4 ignition'),
     ('Tuning', 'Over USB-C, with TunerStudio or the open-source <a href="https://github.com/RallyPat/LibreTune">LibreTune</a> or <a href="https://v3ai.github.io/clibretune/">clibretune</a>'),
 ]
-VARIANTS = [('ECU only', '350.00', ''), ('Complete kit', '550.00', '-kit')]   # (Package option, price, SKU suffix)
+VARIANTS = [('Board only', '350.00', ''), ('Complete kit', '550.00', '-kit')]   # (Package option, price, SKU suffix)
 INCLUDED = ('Done before it ships: rusEFI loaded with your year\'s base tune, the on-board wideband controller programmed, '
             'the board tested on the bench, the add-on header fitted, and on 1989–95 the year settings made. It reads your '
             'car\'s own sensors, so there is nothing to add for air temperature')
@@ -50,7 +50,7 @@ def ecu_body(y):
             f'engine, and a motherboard made for your model year.</p>'
             + y['extra']
             + table([('Fits', y['fits']), ('Tested', y['tested']), ('Connector', y['connector'])] + COMMON
-                    + [('Included', INCLUDED), ('ECU only: you add', YOU_ADD), ('Complete kit adds', KIT_ADDS)]))
+                    + [('Included', INCLUDED), ('Board only: you add', YOU_ADD), ('Complete kit adds', KIT_ADDS)]))
 
 
 products = []

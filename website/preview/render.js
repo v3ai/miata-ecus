@@ -136,7 +136,7 @@ settings.type_heading_font = { family: 'Jost', fallback_families: 'sans-serif', 
 settings.type_body_font = { family: 'Jost', fallback_families: 'sans-serif', weight: 400 };
 
 const PAGES = { home: 'index.html', product: 'product.html', cart: SITE && !CART ? 'index.html#shop' : 'cart.html', collection: 'collection.html' };
-// Variants from products.json (Package: ECU only / Complete kit); a product without them gets one default variant
+// Variants from products.json (Package: Board only / Complete kit); a product without them gets one default variant
 function variantsOf(p, i) {
   const vs = (p.variants && p.variants.length ? p.variants : [{ title: 'Default Title', price: '399.00' }])
     .map((v, k) => ({ id: 1000 + 10 * i + k, title: v.title, sku: v.sku, price: Math.round(parseFloat(v.price) * 100), available: true, options: [v.title] }));
@@ -188,20 +188,23 @@ const policies = () => `<div class="page-width shop-cart"><header class="collect
 <h2>Returns</h2><p>${SHOP.returns_days > 0 ? `You can return it within ${days(SHOP.returns_days)} of delivery. Write to us first. The refund goes back through PayPal.` : 'We do not take returns of a board that works as described. If yours arrives damaged or does not work, write to us.'} ${SHOP.returns_note || ''}</p>
 <h2>Paying, and your details</h2><p>PayPal takes the payment, by PayPal account or card. We never see your card. PayPal gives us your name, email and delivery address, and we use them only for your order.${CART ? " This website keeps the order number, what was bought and PayPal's reference, and your browser keeps the cart." : ' This website stores nothing about you.'}${LINKS ? ' Sales tax, where it applies, is added on PayPal\'s page.' : ''}</p>
 <h2>Contact</h2><p>${SHOP.seller}, <a href="mailto:${SHOP.contact_email}">${SHOP.contact_email}</a></p></div></div>`;
-// the package selector: one Buy now button per package, and the choice decides which of them shows (CSS only, base.css)
-const PAYPAL_OPTION = { ecu: 'Board only', kit: 'Complete kit' };      // what a shared link's page at PayPal calls them
+// one link for both packages: both prices and one button, the package is chosen on PayPal's page. A link each: a package
+// selector with one Buy now button per package, and the choice decides which of them shows (CSS only, base.css)
 const linkBox = (p) => {
   const links = LINKS[p.key], own = links && typeof links === 'object';
   const ship = Object.entries(SHOP.shipping).map(([c, v]) => `${money(Math.round(parseFloat(v) * 100)).replace('.00', '')} shipping, ${region.of(c)} only`).join('; ');
-  const pk = p.variants.map((v) => ({ id: v.sku.endsWith('-kit') ? 'kit' : 'ecu', title: v.title, price: money(v.price).replace('.00', '') })).map((v) => ({ ...v, url: own ? links[v.id] : links }));
+  const more = `${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>
+<p style="margin:0"><a href="#install">How to install it</a></p>`;
+  if (!own) return `<ul class="product__facts">${p.variants.map((v) => `<li><span>${v.title}</span><span>${money(v.price)}</span></li>`).join('')}</ul>
+<div class="buy-row buy-row--link">${links ? `<a class="btn btn--full" data-add-button href="${links}">Buy now</a>` : '<button class="btn btn--full" data-add-button disabled>Sold out</button>'}</div>
+<p class="muted" style="margin:0">You choose the package and pay on PayPal's page, by PayPal account or card. ${more}`;
+  const pk = p.variants.map((v) => ({ id: v.sku.endsWith('-kit') ? 'kit' : 'ecu', title: v.title, price: money(v.price).replace('.00', '') })).map((v) => ({ ...v, url: links[v.id] }));
   const first = pk.find((v) => v.url) || pk[0];
   return `<div class="package"><fieldset class="package__options"><legend class="label">Choose</legend>${pk.map((v) =>
     `<label><input type="radio" name="package" value="${v.id}" autocomplete="off"${v === first ? ' checked' : ''}><span>${v.title}</span><span>${v.url ? v.price : 'Sold out'}</span></label>`).join('')}</fieldset>
 <div class="buy-row buy-row--link">${pk.map((v) => (v.url ? `<a class="btn btn--full" data-add-button data-package="${v.id}" href="${v.url}">Buy now · ${v.price}</a>`
-    : `<button class="btn btn--full" data-add-button data-package="${v.id}" disabled>Sold out</button>`)).join('')}</div>
-${own ? '' : pk.map((v) => `<p class="package__note" data-package="${v.id}">On PayPal's page, pick <strong>${PAYPAL_OPTION[v.id]}</strong> under Package.</p>`).join('')}</div>
-<p class="muted" style="margin:0">You pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>
-<p style="margin:0"><a href="#install">How to install it</a></p>`;
+    : `<button class="btn btn--full" data-add-button data-package="${v.id}" disabled>Sold out</button>`)).join('')}</div></div>
+<p class="muted" style="margin:0">You pay on PayPal's page, by PayPal account or card. ${more}`;
 };
 const linkList = (h) => ({ links: (menus[h] || { links: [] }).links.map(([title, url]) => ({ title, url, active: false })) });
 

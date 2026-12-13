@@ -14,8 +14,9 @@ item links to them.
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
 - [ ] **Shop, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
-  checkout. Then put them in [shop.json](website/shop/shop.json) and switch the five shared links off.
-- [ ] **Shop, at PayPal:** stock so that *ECU only* and *Complete kit* together are no more than the boards there are; block non-US
+  checkout. Then put them in [shop.json](website/shop/shop.json) (that turns the package selector on), rename *Board only* to *ECU only*
+  in [make_products.py](website/products/make_products.py), and switch the five shared links off.
+- [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
   shipping addresses; an Alabama sales tax license
   ([website/shop/README.md](website/shop/README.md)).
 - [ ] **Figure out the case holes.** The 1996-2005 boards use the 1990-95 outline and holes as a stand-in (four M4 on 1996-97 and
@@ -144,8 +145,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
-- [x] 2026-12-13: product pages have the first-run video, the installation guide and a package selector; *Install* in the menu; a photo
-  of the built board beside the video on the homepage.
+- [x] 2026-12-13: product pages have the first-run video, the installation guide; *Install* in the menu; a photo
+  of the built board below the video on the homepage.
 - [x] 2026-12-12: **installation guides in pictures** on the website, one per board on sale (`/install/`).
 - [x] 2026-12-12: **the shop sells:** Buy now opens PayPal Payment Links; terms page ([website/shop/README.md](website/shop/README.md)).
 - [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin

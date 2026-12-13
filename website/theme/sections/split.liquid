@@ -3,6 +3,8 @@
     <div class="split__media">
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 58vw, 100vw', widths: '750, 1100, 1500, 2000' }}
+      {%- elsif section.settings.fallback_image == 'photo' -%}
+        <img class="split__photo" src="{{ 'photo-board-1996-97.jpg' | asset_url }}" width="986" height="1142" loading="lazy" decoding="async" alt="Photo of the built 1996–97 board from above, with its harness plug, daughterboard and MAP sensor">
       {%- elsif section.settings.fallback_image != 'none' -%}
         {%- render 'theme-image', name: section.settings.fallback_image, alt: section.settings.heading, sizes: '(min-width: 990px) 58vw, 100vw' -%}
       {%- endif -%}
@@ -37,12 +39,13 @@
     { "type": "text", "id": "anchor", "label": "Anchor", "info": "For links like #how. Letters and dashes.", "default": "how" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     {
-      "type": "select", "id": "fallback_image", "label": "Built-in render", "default": "lifted",
+      "type": "select", "id": "fallback_image", "label": "Built-in picture", "default": "lifted",
       "options": [
         { "value": "assembly", "label": "Assembled (1989-93)" },
         { "value": "lifted", "label": "Exploded" },
         { "value": "daughterboard", "label": "Daughterboard" },
         { "value": "daughterboard-top", "label": "Daughterboard, from above" },
+        { "value": "photo", "label": "Photo of the built board (1996-97)" },
         { "value": "none", "label": "None" }
       ]
     },
