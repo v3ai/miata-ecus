@@ -78,6 +78,15 @@ item links to them.
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **Decide whether we have the right microSD holder (daughterboard J4), and evaluate other options.** Now: Molex 47219-2001,
+  hinged with a sliding lid (LCSC C164170, $0.59, 110 in stock on 2026-11-17), chosen over a push-pull type (Molex 104031-0811) that
+  holds the card by friction only ([audit, A5](research/rev0.10_design_audit.md)).
+  - [ ] Check this one: holds the card under vibration, heat (rated -20 to +85 °C), room to open the lid and reach the card in the
+    closed case, height, stock.
+  - [ ] Compare with a push-push (spring eject) holder, other hinged ones with a wider temperature range or more stock, and no
+    holder at all (memory soldered on the board).
+  - [ ] Pick one, and write down why; a different part means a new footprint, the BOM, and its model in
+    [viewer/connectors.py](viewer/connectors.py).
 - [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.22 / 0.18 / 0.19) use the Bosch plug's own
   order, because Innovate publishes none. When Innovate answers, or a real cable (38900) has been metered, change `J2` in
   `scripts/mb_common.py` and `scripts/mockup_8995.py`, the print on the board, and the pin map in INSTALL.md. Check the cable's
