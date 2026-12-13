@@ -25,7 +25,7 @@ BOARDS = [   # (board file, asset prefix, pcb3d kind)
     ('motherboards/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_', 'mb:mb_nb2'),
 ]
 # README pictures: canvas screenshots at a 2000 x 1150 window, cropped to (x, y, w, h)
-README = {'daughterboard': (104, 246, 1354, 794), 'assembly_1989-95': (227, 187, 1221, 928), 'assembly_lifted': (227, 173, 1221, 943)}
+README = {'daughterboard': (5, 92, 1546, 814), 'assembly_1989-95': (32, 12, 1448, 1034), 'assembly_lifted': (32, 12, 1448, 1034)}
 # shop products (one per range of years) and the viewer board each one shows
 SHOP = {'8993': '8995', '9495': '8995', '9697': '9697', '9900': '9900', '0105': '0105'}
 HIDE = '.views,.status,.scale,.tip{display:none!important}'

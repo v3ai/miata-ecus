@@ -163,6 +163,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-13: **new design for the [3D viewer](https://singularityboards.com/viewer/)**: the website's look and menu, numbered parts, search,
+  details beside the board, phones, links to a part (`?board=1996-97&part=J1`).
 - [x] 2026-12-13: **connectors and microSD holder modelled like the real parts** in the 3D viewer and the README and labelled
   pictures ([viewer/connectors.py](viewer/connectors.py)); the website keeps its earlier renders.
 - [x] 2026-12-13: product pages have the first-run video, the installation guide; *Install* in the menu; a photo
