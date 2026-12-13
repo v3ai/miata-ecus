@@ -279,7 +279,10 @@
         "short": true,
         "eyebrow": "It runs",
         "heading": "First start.",
-        "text": "<p>A 1996–97 MX-5 Miata starting and running on the first board built: the 1996–97 motherboard with the universal daughterboard, running rusEFI and tuned with <a href=\"https://github.com/v3ai/clibretune\">clibretune</a>.</p>",
+        "text": "<p><strong>More than renders.</strong> We built the 1996–97 board, and it starts and runs a 1996–97 MX-5 Miata on rusEFI, tuned with <a href=\"https://github.com/v3ai/clibretune\">clibretune</a>.</p><p>This is a real photo of it. The other board pictures on this site are renders.</p>",
+        "show_photo": true,
+        "photo_caption": "Photo: the 1996–97 board we built.",
+        "video_caption": "Video: that board running the car.",
         "invert": true
       }
     }

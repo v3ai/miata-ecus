@@ -17,7 +17,8 @@ const PRODUCTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'products
 const SITE = process.env.SITE === '1';
 const SHOP = JSON.parse(fs.readFileSync(process.env.SHOP_CONFIG || path.join(__dirname, '..', 'shop', 'shop.json'), 'utf8'));
 const SELLS = SITE && SHOP.open === true;
-// payment_links: every Buy now button opens that board's PayPal Payment Link (null = sold out). Without them, the site's own cart.
+// payment_links: the Buy now button opens the PayPal Payment Link of the chosen package: {"ecu": link, "kit": link} per board,
+// or one link for both, where the buyer chooses again at PayPal (null = sold out). Without them, the site's own cart.
 const LINKS = SELLS && SHOP.payment_links;
 const CART = SELLS && !LINKS;
 const SHIPS = SHOP.ships_text || `within ${SHOP.ships_within_days} days`;
@@ -120,7 +121,8 @@ engine.registerFilter('font_modify', (f) => f);
 engine.registerFilter('handle', (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 engine.registerFilter('default_errors', () => '');
 engine.registerFilter('payment_button', () => '');
-engine.registerFilter('media_tag', () => '');
+engine.registerFilter('media_tag', (m) => (m && m.external_id ? `<div class="product__video"><a class="video-frame video-frame--short" href="https://www.youtube.com/shorts/${m.external_id}" target="_blank" rel="noopener" data-video-id="${m.external_id}" aria-label="Play the video: ${m.alt}">
+<img src="https://i.ytimg.com/vi/${m.external_id}/oardefault.jpg" alt="" loading="lazy" decoding="async"><span class="video-frame__play" aria-hidden="true"></span></a></div><figcaption>${m.caption}</figcaption>` : ''));
 engine.registerFilter('time_tag', (d) => String(d));
 engine.registerFilter('format_address', () => '');
 engine.registerFilter('format_code', (s) => s);
@@ -134,7 +136,7 @@ settings.type_heading_font = { family: 'Jost', fallback_families: 'sans-serif', 
 settings.type_body_font = { family: 'Jost', fallback_families: 'sans-serif', weight: 400 };
 
 const PAGES = { home: 'index.html', product: 'product.html', cart: SITE && !CART ? 'index.html#shop' : 'cart.html', collection: 'collection.html' };
-// Variants from products.json (Package: Board only / Complete kit); a product without them gets one default variant
+// Variants from products.json (Package: ECU only / Complete kit); a product without them gets one default variant
 function variantsOf(p, i) {
   const vs = (p.variants && p.variants.length ? p.variants : [{ title: 'Default Title', price: '399.00' }])
     .map((v, k) => ({ id: 1000 + 10 * i + k, title: v.title, sku: v.sku, price: Math.round(parseFloat(v.price) * 100), available: true, options: [v.title] }));
@@ -147,12 +149,16 @@ function variantsOf(p, i) {
     variants: vs,
   };
 }
+const VIDEO_ID = JSON.parse(read('templates/index.json')).sections.video.settings.youtube_id;      // the first run, also on the homepage
+const years = (p) => p.handle.replace('plug-in-ecu-', '').replace('-', '–');
+const firstRun = (p) => ({ media_type: 'external_video', external_id: VIDEO_ID, alt: 'the first start',
+  caption: p.key === '9697' ? 'The first start: this board running a 1996–97 car.' : `The first start: the 1996–97 board, running a 1996–97 car. The ${years(p)} board has not been run in a car yet.` });
 const products = PRODUCTS.map((p, i) => {
   const img = { src: `assets/${p.image}-1200.jpg`, alt: p.title, media_type: 'image' };
   return {
     id: i + 1, key: p.key, title: p.title, handle: p.handle, url: SITE ? `products/${p.handle}.html` : PAGES.product, type: p.type, description: p.body,
     tags: p.tags.split(', ').concat(SITE && !SELLS ? ['coming-soon'] : []),
-    featured_media: img, media: [img, { src: 'assets/render-assembly-lifted-1200.jpg', alt: 'Exploded', media_type: 'image' }],
+    featured_media: img, media: [img, SITE ? firstRun(p) : { src: 'assets/render-assembly-lifted-1200.jpg', alt: 'Exploded', media_type: 'image' }],
     ...variantsOf(p, i),
   };
 });
@@ -161,7 +167,7 @@ if (SITE && !SELLS) for (const p of products) { p.available = false; for (const 
 products.forEach((p) => { p.selected_or_first_available_variant = p.variants[0]; });
 const collection = { title: 'Shop', url: PAGES.collection, products, products_count: products.length, description: '' };
 const menus = {
-  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`]] },
+  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`], ...(SITE && SHOP.contact_email ? [['Install', 'install/']] : [])] },
   footer: { links: SITE
     ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', SHOP.contact_email ? 'install/' : `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
     : [['Contact', '#'], ['Shipping', '#'], ['Returns', '#'], ['Privacy', '#']] },
@@ -182,14 +188,20 @@ const policies = () => `<div class="page-width shop-cart"><header class="collect
 <h2>Returns</h2><p>${SHOP.returns_days > 0 ? `You can return it within ${days(SHOP.returns_days)} of delivery. Write to us first. The refund goes back through PayPal.` : 'We do not take returns of a board that works as described. If yours arrives damaged or does not work, write to us.'} ${SHOP.returns_note || ''}</p>
 <h2>Paying, and your details</h2><p>PayPal takes the payment, by PayPal account or card. We never see your card. PayPal gives us your name, email and delivery address, and we use them only for your order.${CART ? " This website keeps the order number, what was bought and PayPal's reference, and your browser keeps the cart." : ' This website stores nothing about you.'}${LINKS ? ' Sales tax, where it applies, is added on PayPal\'s page.' : ''}</p>
 <h2>Contact</h2><p>${SHOP.seller}, <a href="mailto:${SHOP.contact_email}">${SHOP.contact_email}</a></p></div></div>`;
-// with payment links the package is chosen on PayPal's page, so the product page has both prices and one button
+// the package selector: one Buy now button per package, and the choice decides which of them shows (CSS only, base.css)
+const PAYPAL_OPTION = { ecu: 'Board only', kit: 'Complete kit' };      // what a shared link's page at PayPal calls them
 const linkBox = (p) => {
-  const url = LINKS[p.key];
-  const ship = Object.entries(SHOP.shipping).map(([c, v]) => `${money(Math.round(parseFloat(v) * 100))} shipping, ${region.of(c)} only`).join('; ');
-  return `<ul class="product__facts">${p.variants.map((v) => `<li><span>${v.title}</span><span>${money(v.price)}</span></li>`).join('')}</ul>
-<div class="buy-row buy-row--link">${url ? `<a class="btn btn--full" data-add-button href="${url}">Buy now</a>` : '<button class="btn btn--full" data-add-button disabled>Sold out</button>'}</div>
-<p class="muted" style="margin:0">You choose the package and pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>
-<p style="margin:0"><a href="install/${p.handle.replace('plug-in-ecu-', '')}.html">How to install it</a></p>`;
+  const links = LINKS[p.key], own = links && typeof links === 'object';
+  const ship = Object.entries(SHOP.shipping).map(([c, v]) => `${money(Math.round(parseFloat(v) * 100)).replace('.00', '')} shipping, ${region.of(c)} only`).join('; ');
+  const pk = p.variants.map((v) => ({ id: v.sku.endsWith('-kit') ? 'kit' : 'ecu', title: v.title, price: money(v.price).replace('.00', '') })).map((v) => ({ ...v, url: own ? links[v.id] : links }));
+  const first = pk.find((v) => v.url) || pk[0];
+  return `<div class="package"><fieldset class="package__options"><legend class="label">Choose</legend>${pk.map((v) =>
+    `<label><input type="radio" name="package" value="${v.id}" autocomplete="off"${v === first ? ' checked' : ''}><span>${v.title}</span><span>${v.url ? v.price : 'Sold out'}</span></label>`).join('')}</fieldset>
+<div class="buy-row buy-row--link">${pk.map((v) => (v.url ? `<a class="btn btn--full" data-add-button data-package="${v.id}" href="${v.url}">Buy now · ${v.price}</a>`
+    : `<button class="btn btn--full" data-add-button data-package="${v.id}" disabled>Sold out</button>`)).join('')}</div>
+${own ? '' : pk.map((v) => `<p class="package__note" data-package="${v.id}">On PayPal's page, pick <strong>${PAYPAL_OPTION[v.id]}</strong> under Package.</p>`).join('')}</div>
+<p class="muted" style="margin:0">You pay on PayPal's page, by PayPal account or card. ${ship}. Ships ${SHIPS}. <a href="policies.html">Shipping and returns</a></p>
+<p style="margin:0"><a href="#install">How to install it</a></p>`;
 };
 const linkList = (h) => ({ links: (menus[h] || { links: [] }).links.map(([title, url]) => ({ title, url, active: false })) });
 
@@ -253,6 +265,7 @@ async function page(file, template, scopeExtra, overrides) {
     if (overrides && overrides[id]) Object.assign(data.settings, overrides[id]);
     body += await renderSection(data.type, data, id, scope);
   }
+  body += (scopeExtra && scopeExtra.after_body) || '';
   let html = await engine.parseAndRender(read(`layout/${tpl.layout || 'theme'}.liquid`), { ...scope, content_for_layout: body }, { globals: scope });
   // the preview loads Jost from Google Fonts in place of Shopify's font CDN
   html = html.replace('</head>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,700;1,400&display=swap"></head>');
@@ -278,10 +291,14 @@ async function page(file, template, scopeExtra, overrides) {
   for (const f of fs.readdirSync(path.join(THEME, 'assets'))) fs.copyFileSync(path.join(THEME, 'assets', f), path.join(OUT, 'assets', f));
   await page(PAGES.home, 'index', {});
   if (SITE) {
-    for (const p of products) await page(p.url, 'product', { product: p, page_title: p.title });
+    const install = require('../site/install/guide.js'), mail = SHOP.contact_email;     // the installation guides, for the boards on sale
+    const player = (read('sections/video.liquid').match(/<style>[\s\S]*<\/script>/) || [''])[0];      // click to play, as on the homepage
+    for (const p of products) {
+      const y = mail && install.YEARS.find((x) => x.board === p.key);
+      await page(p.url, 'product', { product: p, page_title: p.title, after_body: player + (y ? install.section(y, mail) : '') });
+    }
     await page(PAGES.collection, 'collection', { collection, page_title: 'Shop' });
     await page('404.html', '404', { page_title: 'Not found' });
-    const install = require('../site/install/guide.js'), mail = SHOP.contact_email;     // the installation guides, for the boards on sale
     if (mail) {
       await page('install/index.html', 'page', { raw_body: install.index(mail), page_title: 'Installation' });
       for (const y of install.YEARS) await page(`install/${y.id}.html`, 'page', { raw_body: install.page(y, mail), page_title: `Install the ${y.years} board` });

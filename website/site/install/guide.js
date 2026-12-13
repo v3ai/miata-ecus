@@ -106,4 +106,9 @@ ${[['No lights with the key on', 'The harness plugs. On the desk, USB alone shou
 <p>More detail: <a href="${GUIDE}">the full guide</a> and <a href="${FIRMWARE}#first-start">the firmware guide</a>. <a href="install/">Other years</a> · <a href="products/plug-in-ecu-${y.id}.html">The ${y.years} board</a></p></div></div>`;
 };
 
-module.exports = { YEARS, index, page };
+// the same guide under the product on its own page: headings one level down, no link to the page it is on
+const section = (y, mail) => `<section id="install" class="install-section">${page(y, mail)
+  .replace(/<(\/?)h2/g, '<$1h3').replace(/<h1 class="h1">([\s\S]*?)<\/h1>/, '<h2 class="h2">$1</h2>')
+  .replace(/ · <a href="products\/[^>]*>[^<]*<\/a>/, ` · <a href="install/${y.id}.html">This guide on its own page</a>`)}</section>`;
+
+module.exports = { YEARS, index, page, section };

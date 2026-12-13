@@ -281,6 +281,16 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .buy-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
 .buy-row--link { grid-template-columns: 1fr; margin-block: 20px 16px; }
 @media (max-width: 989px) { .buy-row--link { margin: 0; } .buy-row--link + p { margin-top: 16px !important; } .product__info-inner { display: flex; flex-direction: column; gap: 16px; } }
+.package { display: grid; gap: 14px; }
+.package__options { border: 0; margin: 0; padding: 0; } .package__options legend { margin-bottom: 10px; }
+.package__options label { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; min-height: 54px; padding: 0 16px; border: 1px solid var(--black); cursor: pointer; }
+.package__options label + label { border-top: 0; }
+.package__options label:has(input:checked) { background: var(--black); color: var(--white); }
+.package__options label:has(input:focus-visible) { outline: 2px solid var(--black); outline-offset: 3px; }
+.package__options input { margin: 0; width: 18px; height: 18px; accent-color: #e0261b; }
+.package__options span { font-family: var(--font-heading); } .package__options span:last-child { font-variant-numeric: tabular-nums; }
+.package .buy-row--link { margin: 0; } .package__note { margin: 0; }
+.package:has([value="ecu"]:checked) [data-package="kit"], .package:has([value="kit"]:checked) [data-package="ecu"] { display: none; }
 .product__note { border: 1px solid var(--black); padding: 16px 18px; font-size: .9375rem; }
 .product__facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--black); }
 .product__facts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--black); font-size: .9375rem; }
@@ -319,6 +329,17 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .shop-agree input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--black); }
 .shop-test { border: 1px solid var(--black); padding: 14px 16px; margin-bottom: 24px; }
 .shop-cart .form-message { margin: 0; }
+/* a vertical video among the product's pictures, in the same square frame */
+.product__video { aspect-ratio: 1 / 1; background: #000; display: grid; place-items: center; overflow: hidden; }
+.product__video .video-frame--short { aspect-ratio: 9 / 16; height: 100%; width: auto; max-width: none; border: 0; }
+.product__media .video-frame img { aspect-ratio: auto; object-fit: cover; }
+.product__media figcaption { padding: 12px 16px; font-size: .9375rem; border-top: 1px solid var(--black); }
+@media (max-width: 989px) {
+  .product__media:has(.product__video) { grid-template-columns: 88%; grid-auto-columns: 88%; }      /* the video peeks in */
+  .product__video { aspect-ratio: 3 / 2; }
+  .product__video:has(iframe) { aspect-ratio: auto; height: min(72vh, 150vw); }                     /* grows when it plays */
+}
+.install-section { scroll-margin-top: 72px; border-bottom: 1px solid var(--black); padding-bottom: clamp(32px, 5vw, 64px); }
 /* installation guides: a picture and a few lines per step */
 .pic { display: block; width: 100%; height: auto; font-family: var(--font-body, inherit); }
 .install-note { border: 1px solid currentColor; padding: 16px; margin: 0 0 16px; }
@@ -326,8 +347,8 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .install-need { max-width: 90ch; }
 .install-step { display: grid; gap: 20px; padding-block: clamp(28px, 4vw, 56px); border-top: 1px solid currentColor; }
 .install-step__pic { display: grid; gap: 16px; align-content: start; max-width: 640px; }
-.install-step h2 { display: flex; gap: 14px; align-items: center; font-size: clamp(1.35rem, 2.4vw, 2rem); margin: 0 0 14px; }
-.install-step h2 span { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #000; color: #fff; font-size: .85em; }
+.install-step :is(h2, h3) { display: flex; gap: 14px; align-items: center; font-size: clamp(1.35rem, 2.4vw, 2rem); margin: 0 0 14px; }
+.install-step :is(h2, h3) span { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #000; color: #fff; font-size: .85em; }
 .install-step ul { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
 .install-step ul:empty { display: none; }
 .install-step details { margin-top: 16px; } .install-step summary { cursor: pointer; text-decoration: underline; }

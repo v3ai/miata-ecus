@@ -13,9 +13,19 @@ item links to them.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
-- [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
-  shipping addresses; an Alabama sales tax license; complete kit $550 on all five links
+- [ ] **Shop, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
+  checkout. Then put them in [shop.json](website/shop/shop.json) and switch the five shared links off.
+- [ ] **Shop, at PayPal:** stock so that *ECU only* and *Complete kit* together are no more than the boards there are; block non-US
+  shipping addresses; an Alabama sales tax license
   ([website/shop/README.md](website/shop/README.md)).
+- [ ] **Figure out the case holes.** The 1996-2005 boards use the 1990-95 outline and holes as a stand-in (four M4 on 1996-97 and
+  1999-2000, six on 2001-05): nobody has measured those cases, so a sold board may not bolt in.
+  - [ ] Get a stock ECU case for 1996-97, 1999-2000 and 2001-05, and measure with calipers: hole centres, board outline, height
+    inside, harness plug window.
+  - [ ] Check the 1989-95 board in a real case too (its holes come from another open-source board).
+  - [ ] Say what to do with the boards already made if the holes do not match (drill, slot or adapter), and put it in the
+    [installation guides](website/site/install/README.md).
+  - [ ] Correct the outline and holes on the next motherboards.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
@@ -50,7 +60,6 @@ item links to them.
   2-layer motherboard, warping, and whether hot air from the top can melt the joints under the module's edges.
 - [ ] **Make a test bench with connectors for all Miata years:** the mating ECU-side harness plugs for 1989-93,
   1994-95, 1996-97, 1999-2000 and 2001-05, so any motherboard can be plugged in and run on the bench.
-- [ ] **Case fit, 1996-2005:** the boards have the 1990-95 outline and holes ([INSTALL.md](INSTALL.md)).
 - [ ] **Run each other year in a car:** 1989-93, 1994-95, 1999-2000, 2001-05 (each quickstart says "nothing here has
   been run in a car yet").
 - [ ] **Measure an injector's inductance** with an LCR meter (A3); it sets every clamp energy and board temperature
@@ -80,8 +89,6 @@ item links to them.
 - [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C, a 3 A part
   1.98 A). Check both data sheets against the boost valve and the sensor's warm-up
   ([research](research/wire_and_connector_20awg_microfit.md)).
-- [ ] **Hole spacing:** the mounting holes against each stock case (the boards have the 1990-95 outline and holes; see
-  the case-fit item above).
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
   both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
   with the same footprint if possible, else update the footprint and the placement.
@@ -137,6 +144,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-13: product pages have the first-run video, the installation guide and a package selector; *Install* in the menu; a photo
+  of the built board beside the video on the homepage.
 - [x] 2026-12-12: **installation guides in pictures** on the website, one per board on sale (`/install/`).
 - [x] 2026-12-12: **the shop sells:** Buy now opens PayPal Payment Links; terms page ([website/shop/README.md](website/shop/README.md)).
 - [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin

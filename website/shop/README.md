@@ -1,7 +1,7 @@
 # Selling on singularityboards.com
 
-**The shop sells through PayPal Payment Links** (since 2026-12-12): each product page's *Buy now* button opens that board's page at
-PayPal, where the buyer picks the package and pays. The links, shipping price and terms are in [shop.json](shop.json).
+**The shop sells through PayPal Payment Links** (since 2026-12-12): the buyer picks *ECU only* or *Complete kit* on the
+product page, and *Buy now* opens PayPal. The links, shipping price and terms are in [shop.json](shop.json).
 
 | To | Do |
 |---|---|
@@ -10,7 +10,10 @@ PayPal, where the buyer picks the package and pays. The links, shipping price an
 | Close the shop | `"open": false` in `shop.json`, push (and switch the links off in PayPal: they work without the site) |
 | See orders | PayPal, Activity |
 
-- **Stock is per package at PayPal:** *Board only* and *Complete kit* each have their own number, and they share the same boards. The
+- **One link per package** opens the exact checkout: in `payment_links`, `"9697": {"ecu": "<link>", "kit": "<link>"}`. A board with one
+  link for both (`"9697": "<link>"`) works too, but the buyer has to pick the package again at PayPal: PayPal has no way to choose
+  it in the link (tried 2026-12-13).
+- **Stock is per package at PayPal:** *ECU only* (*Board only* on the shared PayPal pages) and *Complete kit* each have their own number, and they share the same boards. The
   two numbers together must not be more than the boards there are.
 - **Tax:** PayPal charges 4 % on orders to Alabama (its account setting). City and county tax is due only where the business itself is
   present (its own city and county), not at every Alabama address a carrier delivers to: Alabama rule 810-6-5-.04.02.

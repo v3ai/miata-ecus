@@ -2,7 +2,7 @@
 
 One page per board on sale (the boards ordered in November 2026), in pictures: `guide.js` has the steps and what is special about
 each year, `pictures.js` the line drawings (schematic), `install-*.jpg` the renders of the boards, `boards.json` where the parts are
-in them. `preview/render.js` builds the pages.
+in them. `preview/render.js` builds the pages, and puts the same guide under the product on its page.
 
 The facts come from [ordered-boards/2026-11/](../../../ordered-boards/2026-11/) (INSTALL.md and BRING-UP.md) and
 [firmware/README.md](../../../firmware/README.md): change them there too. When newer boards go on sale, the case openings, the jumper
