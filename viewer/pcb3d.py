@@ -6,7 +6,8 @@ writes (prefix '' = the daughterboard's historic names):
   <prefix>board.glb.gz.b64.txt                                   merged component meshes
   <prefix>parts.json                                             parts table with 3D pick boxes
 Board-local world frame: mm, Y up, board bottom face at y = 0, centred on the outline's bbox.
-Parts with no KiCad 3D model (the TE harness header, the MAP sensor, the 2920 fuse) get simple procedural models.
+Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit plugs and microSD holder in detail (connectors.py),
+the MAP sensor, fuse, crystal and buttons below.
 """
 import sys, os, json, math, subprocess, collections, re
 import numpy as np
@@ -21,7 +22,8 @@ SCRIPTS = os.path.join(HERE, '..', 'scripts')
 OUT = os.environ.get('OUTDIR', HERE)           # where the assets go (default: next to the viewer)
 MASK = os.environ.get('MASK', 'green')         # solder mask colour: green (the viewer) or black (README renders)
 FINISH = os.environ.get('FINISH', 'hasl')      # pad finish: hasl (tin, the default) or enig (gold, README renders)
-sys.path.insert(0, SCRIPTS)
+sys.path.insert(0, SCRIPTS); sys.path.insert(0, HERE)
+import connectors
 WORK = os.path.join(HERE, 'work_' + (PRE or 'daughter'))
 os.makedirs(WORK, exist_ok=True)
 GLTFPACK = os.environ.get('GLTFPACK', 'gltfpack')        # npm i gltfpack, or set GLTFPACK to its path
@@ -270,6 +272,24 @@ def cylinder(f, lx, ly, z, r, length, axis='-y', sections=24):
     return m
 
 
+def fp_shape(fp, name):
+    """numbered pads (number, x, y), holes without copper (x, y) and the F.Fab lines, all in the footprint's own frame"""
+    pads, holes = [], []
+    for p in fp.Pads():
+        q = pos0(p); x, y = pcbnew.ToMM(q.x), pcbnew.ToMM(q.y)
+        if p.GetNumber():
+            pads.append((p.GetNumber(), x, y))
+        else:
+            holes.append((x, y))
+    fab = []
+    lib, _, item = name.partition(':')
+    path = f'{FOOTPRINTS}/{lib}.pretty/{item}.kicad_mod'
+    if os.path.exists(path):
+        fab = [tuple(map(float, m)) for m in re.findall(
+            r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', open(path).read())]
+    return pads, holes, fab
+
+
 BLACK, DARK, TIN, CERAMIC = (24, 24, 26), (12, 12, 13), (165, 163, 146), (111, 102, 81)
 NATURAL = (226, 221, 205)          # unpigmented nylon / PBT (JST housings)
 TIE = (44, 44, 47)                 # the MAP sensor's cable tie: black, a shade lighter than the sensor so it shows
@@ -279,57 +299,10 @@ if True:                       # procedural models (both boards)
         name = fp.GetFPIDAsString()
         ref = fp.GetReference()
         f = fp_frame(ref)
-        if re.search(r'TE_\d+-\d+_\d+P(_\w+)?$', name):       # _NB1: 1999-2000's variant of the 76-pin footprint
-            # right-angle Mazda ECU header (174917 / 176122 / 178780 family): housing on the board, shroud over
-            # the board edge with one opening per plug. Sizes from the footprint's own pads and outline.
-            o = fp.GetPosition()
-            pads = [(p.GetNumber(), pcbnew.ToMM(p.GetPosition().x - o.x), pcbnew.ToMM(p.GetPosition().y - o.y))
-                    for p in fp.Pads() if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH]
-            th = math.radians(fp.GetOrientationDegrees())
-            loc = [(n, x * math.cos(th) - y * math.sin(th), x * math.sin(th) + y * math.cos(th)) for n, x, y in pads]
-            xs = [x for _, x, _ in loc]
-            lx0, lx1 = min(xs) - 3.9, max(xs) + 3.9
-            extra[BLACK] += [cuboid(f, lx0 - 4.4, lx1 + 4.4, -15.5, 1.8, 1.6, 14.6), cuboid(f, lx0, lx1, -25.5, -15.5, 2.6, 14.6)]
-            for plug in sorted({n[0] for n, _, _ in loc if n}):
-                px = [x for n, x, _ in loc if n and n[0] == plug]
-                extra[DARK].append(cuboid(f, min(px) - 1.0, max(px) + 1.0, -25.62, -24.0, 4.4, 12.8))
-            for n, lx, ly in loc:
-                extra[TIN].append(cuboid(f, lx - 0.32, lx + 0.32, ly - 0.32, ly + 0.32, -3.0, 1.7))
-        elif 'Micro-Fit_3.0' in name and name.endswith('Horizontal'):
-            # right-angle Molex Micro-Fit (no 3D model in this KiCad install): housing = the footprint's Fab outline,
-            # mating face (local -y) with one dark cavity per contact, pins through the board
-            src = open(f'{FOOTPRINTS}/Connector_Molex.pretty/{name.split(":")[1]}.kicad_mod').read()
-            fab = [tuple(map(float, m)) for m in re.findall(
-                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
-            fx = [v for a, b, c, d in fab for v in (a, c)]; fy = [v for a, b, c, d in fab for v in (b, d)]
-            pins = [(pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y))
-                    for p in fp.Pads() if p.GetNumber()]
-            mrows = sorted({round(y, 2) for _, y in pins}); mcols = sorted({round(x, 2) for x, _ in pins})
-            hgt = 3.6 + 3.0 * len(mrows)
-            x0, x1, y0, y1 = min(fx), max(fx), min(fy), max(fy)
-            extra[BLACK].append(cuboid(f, x0, x1, y0, y1, 1.6, 1.6 + hgt))
-            for k in range(len(mrows)):
-                zc = 1.6 + 2.2 + 3.0 * (len(mrows) - 1 - k)
-                for x in mcols:
-                    extra[DARK].append(cuboid(f, x - 1.05, x + 1.05, y0 - 0.12, y0 + 0.6, zc - 1.05, zc + 1.05))
-            for x, y in pins:
-                extra[TIN].append(cuboid(f, x - 0.32, x + 0.32, y - 0.32, y + 0.32, -3.0, 1.7))
-        elif 'Micro-Fit_3.0' in name and name.endswith('Vertical'):
-            # upright Molex Micro-Fit (no 3D model in KiCad's library): housing = the footprint's Fab outline, one dark
-            # cavity per contact on top, pins through the board (stand-in model; 9.9 mm tall)
-            src = open(f'{FOOTPRINTS}/Connector_Molex.pretty/{name.split(":")[1]}.kicad_mod').read()
-            fab = [tuple(map(float, m)) for m in re.findall(
-                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
-            fx = [v for a, b, c, d in fab for v in (a, c)]
-            pins = [(pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y)) for p in fp.Pads() if p.GetNumber()]
-            ys = [y for _, y in pins]
-            x0, x1, y0, y1 = min(fx), max(fx), min(ys) - 2.2, max(ys) + 2.2
-            top = 1.6 + 9.9
-            extra[BLACK].append(cuboid(f, x0, x1, y0, y1, 1.6, top))
-            extra[BLACK].append(cuboid(f, (x0 + x1) / 2 - 1.7, (x0 + x1) / 2 + 1.7, y1, y1 + 1.2, top - 5.0, top - 1.0))   # latch
-            for x, y in pins:
-                extra[DARK].append(cuboid(f, x - 1.05, x + 1.05, y - 1.05, y + 1.05, top - 0.5, top + 0.06))
-                extra[TIN].append(cuboid(f, x - 0.32, x + 0.32, y - 0.32, y + 0.32, -3.0, 1.7))
+        own = connectors.model(name, *fp_shape(fp, name), f)        # detailed models: harness headers, Micro-Fit, microSD holder
+        if own:
+            for col, ms in own.items():
+                extra[col] += ms
         elif 'JST_PUD_S' in name and name.endswith('Horizontal'):
             # side-entry JST PUD header (no 3D model in this KiCad install): natural-colour housing on the footprint's
             # Fab outline, open mating face on local +y (the board edge), pins through the board. Height is not in the
@@ -347,17 +320,6 @@ if True:                       # procedural models (both boards)
                 if p.GetNumber():
                     px_, py_ = pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y)
                     extra[TIN].append(cuboid(f, px_ - 0.25, px_ + 0.25, py_ - 0.25, py_ + 0.25, -2.6, 1.7))
-        elif name.endswith('microSD_HC_Molex_47219-2001'):
-            # Molex 47219-2001 hinged microSD socket: stamped steel cover over a black base, 1.9 mm tall, on the
-            # footprint's Fab outline (stand-in model)
-            src = open(f'{FOOTPRINTS}/Connector_Card.pretty/{name.split(":")[1]}.kicad_mod').read()
-            fab = [tuple(map(float, m)) for m in re.findall(
-                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
-            fx = [v for a, b, c, d in fab for v in (a, c)]; fy = [v for a, b, c, d in fab for v in (b, d)]
-            x0, x1, y0, y1 = min(fx), max(fx), min(fy), max(fy)
-            extra[BLACK].append(cuboid(f, x0, x1, y0, y1, 1.6, 2.3))
-            extra[TIN].append(cuboid(f, x0 + 0.15, x1 - 0.15, y0 + 0.15, y1 - 0.15, 2.3, 3.5))
-            extra[DARK].append(cuboid(f, x0 + 2.2, x1 - 2.2, y0 + 2.5, y1 - 4.0, 3.5, 3.56))                 # card window in the cover
         elif name.endswith('Fuse_2920_7451Metric'):
             # 2920 (7.4 x 5.1 mm) polymer resettable fuse, the wideband heater's F1 on every motherboard: KiCad has no
             # model for this package, so without this only its two pads show. Dark body, tinned end terminals on the pads.

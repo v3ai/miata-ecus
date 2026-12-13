@@ -291,8 +291,8 @@ def boards(args):
         for y in args.only or list(YEARS):
             suffix, name, folder, _, _ = YEARS[y]
             rev = open(os.path.join(VIEWER, 'index.html'), encoding='utf-8').read().split(f"'{y}': {{")[1].split("rev:'")[1].split("'")[0]
-            foot = (f'Drawn from the design files: {name} motherboard rev {rev}, daughterboard rev {DAUGHTER_REV}. The harness plug, '
-                    'the wideband connector, the card socket and the MAP sensor are simplified models. scripts/annotate.py redraws this picture.')
+            foot = (f'Drawn from the design files: {name} motherboard rev {rev}, daughterboard rev {DAUGHTER_REV}. '
+                    'The MAP sensor and the heater fuse are simplified models. scripts/annotate.py redraws this picture.')
             for bare in (False, True):
                 geo = pg.evaluate(VIEW_JS, {'year': y, 'bare': bare})
                 time.sleep(args.settle)

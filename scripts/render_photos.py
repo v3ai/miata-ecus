@@ -13,7 +13,7 @@ Needs what viewer/pcb3d.py and scripts/annotate.py need (KiCad, trimesh, cascadi
 The pictures are the viewer's own default views, cropped; the crop boxes below are fixed so a re-render lines up
 with the picture it replaces.
 """
-import argparse, functools, http.server, os, shutil, socket, subprocess, sys, threading, time
+import argparse, functools, http.server, os, shutil, socket, subprocess, sys, threading, time, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEWER = os.path.join(ROOT, 'viewer')
@@ -25,7 +25,7 @@ BOARDS = [   # (board file, asset prefix, pcb3d kind)
     ('motherboards/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_', 'mb:mb_nb2'),
 ]
 # README pictures: canvas screenshots at a 2000 x 1150 window, cropped to (x, y, w, h)
-README = {'daughterboard': (104, 246, 1354, 794), 'assembly_1989-95': (227, 237, 1221, 878), 'assembly_lifted': (227, 173, 1221, 943)}
+README = {'daughterboard': (104, 246, 1354, 794), 'assembly_1989-95': (227, 187, 1221, 928), 'assembly_lifted': (227, 173, 1221, 943)}
 # shop products (one per range of years) and the viewer board each one shows
 SHOP = {'8993': '8995', '9495': '8995', '9697': '9697', '9900': '9900', '0105': '0105'}
 HIDE = '.views,.status,.scale,.tip{display:none!important}'
@@ -157,7 +157,11 @@ def main():
         z = os.path.join(web, 'mono-theme.zip')
         if os.path.exists(z):
             os.remove(z)
-        subprocess.run(['zip', '-qr', z, '.'], cwd=os.path.join(web, 'theme'), check=True)
+        theme = os.path.join(web, 'theme')
+        files = sorted(os.path.relpath(os.path.join(d, f), theme) for d, _, fs in os.walk(theme) for f in fs)
+        with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as out:
+            for f in files:
+                out.write(os.path.join(theme, f), f)
         print('wrote the shop photos and website/mono-theme.zip')
 
 

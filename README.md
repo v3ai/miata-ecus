@@ -33,7 +33,7 @@ The daughterboard is a castellated module: it lies flat on the motherboard, its 
 </tr>
 </table>
 
-<sub>Renders from the 3D viewer in <a href="viewer/"><code>viewer/</code></a>, with black solder mask (<code>MASK=black</code> in <code>viewer/pcb3d.py</code>). The harness header, the wideband connector, the card socket, the MAP sensor and the heater fuse F1 are simplified stand-in models.</sub>
+<sub>Renders from the 3D viewer in <a href="viewer/"><code>viewer/</code></a>, with black solder mask (<code>MASK=black</code> in <code>viewer/pcb3d.py</code>). The harness headers, the Micro-Fit plugs and the microSD holder are modelled in <a href="viewer/connectors.py"><code>viewer/connectors.py</code></a> from TE's drawings, part photos and the footprints; the MAP sensor and the heater fuse F1 are simplified stand-in models.</sub>
 
 **Who it is for:** people who want to replace the stock engine computer of a manual-gearbox Miata with a tunable,
 open-source one, and can do their own wiring and tuning. It is for off-road and competition use. Automatic cars are untested.

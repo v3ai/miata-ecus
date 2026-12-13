@@ -238,7 +238,7 @@ function assyModel(y){
     sub:`The ${Y.chassis} motherboard (rev ${Y.rev}) with the daughterboard (rev 0.15) soldered flat onto its two rows of 40 lands by its castellated edges. `
       + (Y.prov ? `The outline and mounting holes are the NA case's until a ${Y.name} case is measured. ` : 'It fits the stock NA case. ')
       + (y === '8995' ? 'Six jumpers in the side margins set it for 1989–93 or 1994–95. ' : '')
-      + 'The harness header, the wideband connector, the MAP sensor and the heater fuse are simplified stand-in models; everything else is the KiCad 3D model.',
+      + 'The harness header, the Micro-Fit plugs and the microSD holder are modelled from TE’s drawings, photos of the parts and the footprints; the MAP sensor and the heater fuse are simplified stand-in models; everything else is the KiCad 3D model.',
     specs:[['Motherboard', '154 × 161.5 mm, 2 layers' + (Y.prov ? ', provisional outline' : ', stock NA case outline')],
            ['Harness header', Y.hdr], ['Stack','Daughterboard (125 × 70.5 mm) soldered flat, castellated edges on 80 lands'],
            ['Bottom edge','Wideband · USB-C · MAP (left to right)'],['Parts','<span id="partcount"></span>']],
