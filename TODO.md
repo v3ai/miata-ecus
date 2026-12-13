@@ -163,8 +163,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
-- [x] 2026-12-13: **connectors and microSD holder modelled like the real parts** in the 3D viewer and every picture made from it
-  ([viewer/connectors.py](viewer/connectors.py)).
+- [x] 2026-12-13: **connectors and microSD holder modelled like the real parts** in the 3D viewer and the README and labelled
+  pictures ([viewer/connectors.py](viewer/connectors.py)); the website keeps its earlier renders.
 - [x] 2026-12-13: product pages have the first-run video, the installation guide; *Install* in the menu; a photo
   of the built board below the video on the homepage.
 - [x] 2026-12-12: **installation guides in pictures** on the website, one per board on sale (`/install/`).

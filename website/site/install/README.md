@@ -10,4 +10,4 @@ and the plugs are different, and so are the pictures.
 
 **The renders:** `render_boards.py` takes them from the 3D viewer, with the hose, zip tie, jumper cap and plugs added. It needs the
 viewer of the ordered state (`git archive 5e8cde8 viewer scripts mb motherboards daughterboard`), its board models built by
-today's `viewer/pcb3d.py` and `viewer/connectors.py` with `MASK=black FINISH=enig`, three.js 0.160.0 and Playwright; `crop.py` then makes the JPEGs and `boards.json`.
+`viewer/pcb3d.py` with `MASK=black FINISH=enig`, three.js 0.160.0 and Playwright; `crop.py` then makes the JPEGs and `boards.json`.
