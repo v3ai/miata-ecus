@@ -336,7 +336,7 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3 { text-wrap: balance; }
 .product__video .video-frame--short { aspect-ratio: 9 / 16; width: 100%; max-width: none; }
 .product__media .video-frame img { aspect-ratio: auto; object-fit: cover; }
 .product__media figcaption { max-width: 26ch; font-size: .9375rem; }
-@media (min-width: 990px) { .product__media > figure > img { max-height: 76vh; } .product__media:has(.product__video) { grid-template-rows: auto 1fr; } }
+@media (min-width: 990px) { .product__media > figure > img { max-height: 76vh; } .product__media:has(.product__video) { grid-template-rows: auto 1fr; } .product__media figure:has(.product__video) { align-items: start; } }
 @media (max-width: 989px) {
   .product__media:has(.product__video) { grid-template-columns: 88%; grid-auto-columns: 88%; align-items: stretch; }      /* the video peeks in */
   .product__media > figure:has(> img) { display: grid; align-items: center; }
