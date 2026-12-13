@@ -78,6 +78,15 @@ item links to them.
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **Decide whether to remove every shunt jumper (vibration problems):** a push-on shunt can work loose or go intermittent in a
+  car.
+  - [ ] Where they are: the current 1989-95 board only, JP5 (TACH COP, open on a stock car) and JP6 (2O: AFM or BOOST); the other
+    current boards have none. The boards ordered in November each have JP1 (air-temperature source, STOCK or EXT).
+  - [ ] What a lost shunt does: JP6 on BOOST runs the fuel pump relay on a 1989-93 car without its airflow meter; JP5 feeds the
+    tachometer after a coil-on-plug conversion; JP1 is the air-temperature reading.
+  - [ ] Options: 0R links or solder bridges, like the year links (R38-R42); choose by firmware; or keep the headers and lock the
+    shunt (tight-fit shunt, a dab of silicone, or a soldered wire). An owner must still be able to change JP5 and JP6 later.
+  - [ ] Say what to do about JP1 on the boards already made, and put it in the installation guides.
 - [ ] **Decide whether we have the right microSD holder (daughterboard J4), and evaluate other options.** Now: Molex 47219-2001,
   hinged with a sliding lid (LCSC C164170, $0.59, 110 in stock on 2026-11-17), chosen over a push-pull type (Molex 104031-0811) that
   holds the card by friction only ([audit, A5](research/rev0.10_design_audit.md)).
