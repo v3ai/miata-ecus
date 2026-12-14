@@ -175,7 +175,7 @@ const menus = {
 };
 // website: the texts that point at the store's email sign-up point at the project instead
 const SITE_TEXT = {
-  announcement: SELLS ? 'Prototype run: the first boards are on sale' : 'Prototype run: not for sale yet',
+  announcement: SELLS ? 'Boards are on sale' : 'Prototype run: not for sale yet',
   ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
 };
 // the boards for sale are the ones ordered in November 2026: their module plugs onto sockets

@@ -75,7 +75,7 @@ const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <p class="bd-note">All three are our own design, the main board of our Miata engine computer. It <a href="${VIDEO}">starts and runs a car</a>.</p>
 
 <div class="bd-cols"><section><h2>What ${PRICE} covers</h2>${list(['The schematic', 'The board layout', 'A parts list with part numbers', 'The files a board factory needs: Gerbers, drill files and part positions', 'The KiCad design files. The design is yours.'])}</section>
-<section><h2>What costs extra</h2>${list(['Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case', 'Approval tests, such as FCC or CE'])}</section></div>
+<section><h2>What costs extra</h2>${list(['Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case'])}</section></div>
 
 <section class="bd-section"><h2>How it works</h2><ol class="bd-steps">
 ${steps(buy)}</ol></section>
@@ -110,7 +110,7 @@ const panel = () => `<section class="section scheme-invert" id="design"><div cla
 
 module.exports = {
   design, about, panel,
-  bar: `Custom board design, ${PRICE}`,
+  bar: `Your custom board design for ${PRICE}`,
   DESIGN: `We will design your circuit board for ${PRICE}: schematic, layout, parts list and the files to have it made. Tell us what it has to do.`,
   ABOUT: 'Singularity Boards designs electronics and embedded systems: plug-in engine computers for the Miata, and circuit boards for other people.',
 };
