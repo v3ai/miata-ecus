@@ -7,10 +7,9 @@ item links to them.
 ## Next
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
-  - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before the design starts, changes after
+  - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
     the schematic and after the layout, the customer gets the KiCad files, designs stay private.
-  - [ ] **Buy it now button:** it is built, and waits for a PayPal Payment Link for $5,000 in `"design_link"` in
-    [website/shop/shop.json](website/shop/shop.json).
+  - [x] 2026-12-14: *Buy it now* button, through a PayPal Payment Link (`"design_link"` in [website/shop/shop.json](website/shop/shop.json)).
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
 - [ ] **Run the firmware unit tests** with the 2001-02 change (`firmware/board/tests/test_miata_ecu.cpp`, new

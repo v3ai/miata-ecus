@@ -54,7 +54,7 @@ const button = (mail, buy) => (buy ? `<a class="btn" href="${buy}">Buy it now</a
 const step = (title, text) => `<li><h3>${title}</h3><p>${text}</p></li>`;
 const steps = (buy) => (buy ? [
   ['You buy it', 'You pay on PayPal\'s page, by PayPal account or card. Not sure your board fits? Write to us first.'],
-  ['You tell us what it does', `Email us. A few sentences are enough, and a sketch or a photo helps. If it needs more than ${PRICE} covers, we say so before we start: you agree to a new price or get your money back.`],
+  ['You tell us what it does', `PayPal's page asks for it in a few words. Email us the rest: a sketch or a photo helps. If it needs more than ${PRICE} covers, we say so before we start: you agree to a new price or get your money back.`],
   ['We design it', 'You see the schematic first, then the layout, and tell us what to change.'],
 ] : [
   ['You write to us', 'A few sentences are enough. A sketch, a schematic or a photo helps.'],
