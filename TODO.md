@@ -103,14 +103,27 @@ item links to them.
     holder at all (memory soldered on the board).
   - [ ] Pick one, and write down why; a different part means a new footprint, the BOM, and its model in
     [viewer/connectors.py](viewer/connectors.py).
-- [ ] **J2's pin order is a best guess for Innovate's cable: fix it.** The boards (rev 0.22 / 0.18 / 0.19) use the Bosch plug's own
-  order, because Innovate publishes none. When Innovate answers, or a real cable (38900) has been metered, change `J2` in
-  `scripts/mb_common.py` and `scripts/mockup_8995.py`, the print on the board, and the pin map in INSTALL.md. Check the cable's
-  terminal plating too: J2's header is gold. **Waiting on Innovate:** emailed on 2026-12-12; if nothing comes back by
-  2026-12-19, phone them.
-- [ ] **Innovate's cable very likely has no trim-resistor (RT) wire,** and our wideband needs it: without RT, lambda 0.80 reads
-  about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: a lead with all six wires and a Micro-Fit
-  plug (recommended, e.g. Haltech HT-010719), or Innovate's cable plus free-air calibration in the firmware
+- [ ] **J2: change pins 5 to 8 for Innovate's cable.** Its wiring drawing (old part numbers 3887, 3889, 3890) turned up on 2026-12-14. Pin
+  *n* of the cable meets pin *n* of J2 (checked against Molex's drawing SD-43045-001 and a drawing of the 43025 housing). Pins 1 to 4 were
+  guessed right, 5 to 8 were not:
+
+  | J2 pin | Boards now (rev 0.22 / 0.18 / 0.19) | Innovate's cable | Change to |
+  |---|---|---|---|
+  | 1 | IP | IP (Bosch pin 1) | - |
+  | 2 | VM | VM (Bosch pin 2, two wires) | - |
+  | 3 | heater - | heater - (Bosch pin 3) | - |
+  | 4 | heater + | heater + (Bosch pin 4) | - |
+  | 5 | RT | **UN** (Bosch pin 6) | UN |
+  | 6 | UN | **shield** | 0 ohm link: GND for this cable, RT for a lead with all six wires |
+  | 7 | empty | heater -, second contact | heater - |
+  | 8 | empty | heater +, second contact | heater + |
+
+  **As the boards are, the wideband cannot work with this cable** (its sense wire lands on RT). Change `J2` in `scripts/mb_common.py` and
+  `scripts/mockup_8995.py`, reroute the four motherboards, and fix the print on the board, INSTALL.md, README.md and the parts lists. Still
+  meter a real cable (38900) before the first use. Check its terminal plating too: J2's header is gold.
+- [ ] **Innovate's cable has no trim-resistor (RT) wire** (the drawing confirms it: Bosch pin 5 goes nowhere), and our wideband needs it: without
+  RT, lambda 0.80 reads about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: add free-air calibration to
+  the wideband firmware, as Innovate's own controllers do, or sell and recommend only a lead with all six wires, e.g. Haltech HT-010719
   ([evidence](mockups/2026-12_1989-95/README.md)).
 - [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C, a 3 A part
   1.98 A). Check both data sheets against the boost valve and the sensor's warm-up
