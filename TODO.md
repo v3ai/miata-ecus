@@ -9,7 +9,8 @@ item links to them.
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before the design starts, changes after
     the schematic and after the layout, the customer gets the KiCad files, designs stay private.
-  - [ ] Decide how customers pay the $5,000 (a PayPal invoice or a payment link).
+  - [ ] **Buy it now button:** it is built, and waits for a PayPal Payment Link for $5,000 in `"design_link"` in
+    [website/shop/shop.json](website/shop/shop.json).
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
 - [ ] **Run the firmware unit tests** with the 2001-02 change (`firmware/board/tests/test_miata_ecu.cpp`, new

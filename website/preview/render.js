@@ -311,7 +311,7 @@ async function page(file, template, scopeExtra, overrides) {
       for (const y of install.YEARS) await page(`install/${y.id}.html`, 'page', { raw_body: install.page(y, mail), page_title: `Install the ${y.years} board` });
     }
     if (OURS) {
-      await page('design.html', 'page', { raw_body: OURS.design(mail), page_title: 'Custom circuit board design', page_description: OURS.DESIGN, page_image_file: 'design-layout-1200.png' });
+      await page('design.html', 'page', { raw_body: OURS.design(mail, SELLS && SHOP.design_link), page_title: 'Custom circuit board design', page_description: OURS.DESIGN, page_image_file: 'design-layout-1200.png' });
       await page('about.html', 'page', { raw_body: OURS.about(mail), page_title: 'About us', page_description: OURS.ABOUT, page_image_file: 'photo-board-1996-97.jpg' });
     }
     if (SELLS) await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });

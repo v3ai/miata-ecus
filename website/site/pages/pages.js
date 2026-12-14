@@ -49,12 +49,25 @@ const STYLE = `<style>
 
 const list = (a) => `<ul class="bd-list">${a.map((l) => `<li>${l}</li>`).join('')}</ul>`;
 
-const design = (mail) => `${STYLE}<div class="page-width bd">
+// buy: the PayPal Payment Link for one design ("design_link" in website/shop/shop.json); without it the buttons open an email
+const button = (mail, buy) => (buy ? `<a class="btn" href="${buy}">Buy it now</a>` : `<a class="btn" href="${write(mail)}">Email us your idea</a>`);
+const step = (title, text) => `<li><h3>${title}</h3><p>${text}</p></li>`;
+const steps = (buy) => (buy ? [
+  ['You buy it', 'You pay on PayPal\'s page, by PayPal account or card. Not sure your board fits? Write to us first.'],
+  ['You tell us what it does', `Email us. A few sentences are enough, and a sketch or a photo helps. If it needs more than ${PRICE} covers, we say so before we start: you agree to a new price or get your money back.`],
+  ['We design it', 'You see the schematic first, then the layout, and tell us what to change.'],
+] : [
+  ['You write to us', 'A few sentences are enough. A sketch, a schematic or a photo helps.'],
+  ['We agree on it', `We ask what we need to know, then write down what you get and by when. If it is too much for ${PRICE}, we say so before you pay.`],
+  ['You pay, we design', 'You see the schematic first, then the layout, and tell us what to change.'],
+]).concat([['You get the files', 'Send them to any board factory. Have a few made and test them before you order more.']]).map((s) => step(...s)).join('\n');
+
+const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <header class="bd-head"><h1>We will design your circuit board</h1><div class="bd-head__copy">
 <p class="bd-price">${PRICE} a board</p>
 <p class="lede">Tell us what it has to do. We draw the schematic, lay out the board and give you the files to have it made.</p>
-<div class="btn-row"><a class="btn" href="${write(mail)}">Email us your idea</a></div>
-<p class="muted">Or write to <a href="mailto:${mail}">${mail}</a></p></div></header>
+<div class="btn-row">${button(mail, buy)}</div>
+<p class="muted">Or write to <a href="${buy ? write(mail) : `mailto:${mail}`}">${mail}</a></p></div></header>
 <ul class="bd-pics">
 <li><img src="assets/design-schematic.png" width="1200" height="732" alt="Part of a schematic: a 5 volt power supply"><span><strong>Schematic</strong></span></li>
 <li><img src="assets/design-layout-1200.png" width="1200" height="730" alt="The copper tracks and pads of a circuit board layout"><span><strong>Layout</strong></span></li>
@@ -65,10 +78,7 @@ const design = (mail) => `${STYLE}<div class="page-width bd">
 <section><h2>What costs extra</h2>${list(['Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case', 'Approval tests, such as FCC or CE'])}</section></div>
 
 <section class="bd-section"><h2>How it works</h2><ol class="bd-steps">
-<li><h3>You write to us</h3><p>A few sentences are enough. A sketch, a schematic or a photo helps.</p></li>
-<li><h3>We agree on it</h3><p>We ask what we need to know, then write down what you get and by when. If it is too much for ${PRICE}, we say so before you pay.</p></li>
-<li><h3>You pay, we design</h3><p>You see the schematic first, then the layout, and tell us what to change.</p></li>
-<li><h3>You get the files</h3><p>Send them to any board factory. Have a few made and test them before you order more.</p></li></ol></section>
+${steps(buy)}</ol></section>
 
 <div class="bd-cols"><section><h2>What we work with</h2><div class="rte"><p>Microcontrollers, power supplies, sensor inputs, relay and valve drivers, USB and CAN. Our engine computer has all of them, and <a href="${REPO}">its design files are public</a> if you want to see how we work.</p></div></section>
 <section><h2>Questions</h2><div class="faq">
@@ -77,7 +87,7 @@ const design = (mail) => `${STYLE}<div class="page-width bd">
 <details><summary>Will my design stay private?</summary><div class="faq__answer"><p>Yes. We publish our own boards, not yours.</p></div></details>
 <details><summary>Can you change a board I already have?</summary><div class="faq__answer"><p>Often, if you have its design files. Write to us and we will tell you.</p></div></details></div></section></div>
 
-<section class="bd-section"><h2>What to send us</h2>${list(ASK)}<p style="margin:24px 0 0"><a class="btn" href="${write(mail)}">Email us your idea</a></p></section></div>`;
+<section class="bd-section"><h2>What to send us</h2>${list(ASK)}<p style="margin:24px 0 0">${button(mail, buy)}</p>${buy ? `<p class="muted" style="margin:16px 0 0">Or write to <a href="${write(mail)}">${mail}</a></p>` : ''}</section></div>`;
 
 const about = (mail) => `${STYLE}<div class="page-width bd">
 <header class="bd-head"><h1>About us</h1><div class="bd-head__copy"><p class="lede">${WHO} Our experience is in general-purpose embedded systems: the small computers built into machines to run them.</p></div></header>

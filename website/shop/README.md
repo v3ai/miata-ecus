@@ -8,6 +8,7 @@ PayPal, where the buyer picks the package and pays. The links, shipping price an
 | Change stock or a price | In PayPal: Pay & Get Paid, Payment Links and Buttons. A price is also in `../products/make_products.py`, shipping also in `shop.json`: change both |
 | Mark a board sold out on the site | Set its link to `null` in `shop.json`, push |
 | Close the shop | `"open": false` in `shop.json`, push (and switch the links off in PayPal: they work without the site) |
+| Sell a [board design](https://singularityboards.com/design.html) by button | Put its PayPal Payment Link in `"design_link"` in `shop.json`, push: both buttons on the page become *Buy it now* and the steps change to paying first. `null` = the buttons open an email |
 | See orders | PayPal, Activity |
 
 - **One link per package** opens the exact checkout and turns on the package selector on the product pages: in `payment_links`, `"9697": {"ecu": "<link>", "kit": "<link>"}`. A board with one
