@@ -28,6 +28,7 @@ if (SELLS && (!Object.keys(SHOP.shipping).length || Object.values(SHOP.shipping)
   throw new Error('shop.json: the shop is open but shipping has no price');
 const STORE_NAME = process.env.STORE_NAME || (SITE ? 'Singularity Boards' : 'Store Name');
 const REPO = 'https://github.com/v3ai/miata-ecus';
+const OURS = SITE && SHOP.contact_email && require('../site/pages/pages.js');      // About and board design pages
 const read = (p) => fs.readFileSync(path.join(THEME, p), 'utf8');
 const locale = JSON.parse(read('locales/en.default.json'));
 const schemaOf = (src) => { const m = src.match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/); return m ? JSON.parse(m[1]) : {}; };
@@ -167,7 +168,7 @@ if (SITE && !SELLS) for (const p of products) { p.available = false; for (const 
 products.forEach((p) => { p.selected_or_first_available_variant = p.variants[0]; });
 const collection = { title: 'Shop', url: PAGES.collection, products, products_count: products.length, description: '' };
 const menus = {
-  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`], ...(SITE && SHOP.contact_email ? [['Install', 'install/']] : [])] },
+  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`], ...(OURS ? [['Install', 'install/'], ['Board design', 'design.html'], ['About', 'about.html']] : [])] },
   footer: { links: SITE
     ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', SHOP.contact_email ? 'install/' : `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
     : [['Contact', '#'], ['Shipping', '#'], ['Returns', '#'], ['Privacy', '#']] },
@@ -267,11 +268,14 @@ async function page(file, template, scopeExtra, overrides) {
     const data = JSON.parse(JSON.stringify(tpl.sections[id]));
     if (overrides && overrides[id]) Object.assign(data.settings, overrides[id]);
     body += await renderSection(data.type, data, id, scope);
+    if (OURS && template === 'index' && id === 'shop') body += OURS.panel();
   }
   body += (scopeExtra && scopeExtra.after_body) || '';
   let html = await engine.parseAndRender(read(`layout/${tpl.layout || 'theme'}.liquid`), { ...scope, content_for_layout: body }, { globals: scope });
   // the preview loads Jost from Google Fonts in place of Shopify's font CDN
   html = html.replace('</head>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,700;1,400&display=swap"></head>');
+  if (scope.page_image_file) html = html.replace('</head>', `<meta property="og:image" content="https://singularityboards.com/assets/${scope.page_image_file}"></head>`);
+  if (OURS) html = html.replace(SITE_TEXT.announcement, () => `${SITE_TEXT.announcement} <span aria-hidden="true">·</span> <a href="design.html" style="text-decoration:underline;white-space:nowrap">${OURS.bar}</a>`);
   if (LINKS && scope.product) {
     html = html.replace(/<form[^>]*data-product-form[\s\S]*?<\/form>/, () => linkBox(scope.product))
       .replace(/<div class="product__price" data-price-wrap[\s\S]*?<\/div>/, '');
@@ -305,6 +309,10 @@ async function page(file, template, scopeExtra, overrides) {
     if (mail) {
       await page('install/index.html', 'page', { raw_body: install.index(mail), page_title: 'Installation' });
       for (const y of install.YEARS) await page(`install/${y.id}.html`, 'page', { raw_body: install.page(y, mail), page_title: `Install the ${y.years} board` });
+    }
+    if (OURS) {
+      await page('design.html', 'page', { raw_body: OURS.design(mail), page_title: 'Custom circuit board design', page_description: OURS.DESIGN, page_image_file: 'design-layout-1200.png' });
+      await page('about.html', 'page', { raw_body: OURS.about(mail), page_title: 'About us', page_description: OURS.ABOUT, page_image_file: 'photo-board-1996-97.jpg' });
     }
     if (SELLS) await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });
     if (CART) {

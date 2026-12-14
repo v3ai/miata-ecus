@@ -9,7 +9,7 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 | `products/` | `products.csv`: five draft products to import, one per model-year range, each with two options: board only at $350 or a complete kit at $550 (sensor, lead, vacuum hose, USB cable). Both ship flashed, set for the year and bench-tested; the ECU reads the car's own air-temperature sensor. Descriptions and spec tables included. `make_products.py` rebuilds it |
 | `product-images/` | The renders to upload as product photos (`scripts/render_photos.py` redraws them and the theme's own copies from the current boards) |
 | `preview/` | `render.js` (static preview with liquidjs) and `prep_images.py` (fits viewer renders into the theme's frames) |
-| `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com), and its cart page |
+| `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com), and its cart page; [`pages/`](site/pages/): the About and board design pages |
 | `shop/` | The shop's settings and PayPal links ([how it sells](shop/README.md)), and a checkout of our own, not in use |
 
 ## The website

@@ -5,6 +5,13 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
+- [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
+  [website/site/pages/pages.js](website/site/pages/pages.js)):
+  - [ ] Check what the page promises: what $1,000 covers and what costs extra, payment before the design starts, changes after
+    the schematic and after the layout, the customer gets the KiCad files, designs stay private.
+  - [ ] Decide how customers pay the $1,000 (a PayPal invoice or a payment link).
+  - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
+  - [ ] Advertise it outside the website.
 - [ ] **Run the firmware unit tests** with the 2001-02 change (`firmware/board/tests/test_miata_ecu.cpp`, new
   `Nb2VariantSurvivesResetFromStoredType`). The CI firmware workflow runs them on a pull request; a local build on a
   small machine was cut off before it finished.
@@ -163,6 +170,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-14: **[About](https://singularityboards.com/about.html) and [board design](https://singularityboards.com/design.html) pages**
+  ($1,000 a board), in the menu, with a homepage panel and a link in the black bar on every page.
 - [x] 2026-12-13: **new design for the [3D viewer](https://singularityboards.com/viewer/)**: the website's look and menu, numbered parts, search,
   details beside the board, phones, links to a part (`?board=1996-97&part=J1`).
 - [x] 2026-12-13: **connectors and microSD holder modelled like the real parts** in the 3D viewer and the README and labelled
