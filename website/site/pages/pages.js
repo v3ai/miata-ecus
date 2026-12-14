@@ -1,7 +1,7 @@
 /* The website's About page (/about.html) and board design page (/design.html), and the homepage panel that points at it. README.md */
 'use strict';
 const REPO = 'https://github.com/v3ai/miata-ecus', VIDEO = 'https://www.youtube.com/shorts/U_OP8xnMZmY';
-const PRICE = '$1,000';
+const PRICE = '$5,000';
 const WHO = 'We design electronics.';                 // the About page's opening line: who we are
 
 const ASK = ['What should the board do?', 'What does it connect to (sensors, motors, USB, a car, ...)?', 'What powers it?', 'Does it have to fit a size or a case?', 'How many do you want to make?', 'When do you need it?'];
