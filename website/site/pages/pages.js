@@ -50,7 +50,7 @@ const STYLE = `<style>
 const list = (a) => `<ul class="bd-list">${a.map((l) => `<li>${l}</li>`).join('')}</ul>`;
 
 const design = (mail) => `${STYLE}<div class="page-width bd">
-<header class="bd-head"><h1>We design your circuit board</h1><div class="bd-head__copy">
+<header class="bd-head"><h1>We will design your circuit board</h1><div class="bd-head__copy">
 <p class="bd-price">${PRICE} a board</p>
 <p class="lede">Tell us what it has to do. We draw the schematic, lay out the board and give you the files to have it made.</p>
 <div class="btn-row"><a class="btn" href="${write(mail)}">Email us your idea</a></div>
@@ -101,6 +101,6 @@ const panel = () => `<section class="section scheme-invert" id="design"><div cla
 module.exports = {
   design, about, panel,
   bar: `Custom board design, ${PRICE}`,
-  DESIGN: `We design your circuit board for ${PRICE}: schematic, layout, parts list and the files to have it made. Tell us what it has to do.`,
+  DESIGN: `We will design your circuit board for ${PRICE}: schematic, layout, parts list and the files to have it made. Tell us what it has to do.`,
   ABOUT: 'Singularity Boards designs electronics and embedded systems: plug-in engine computers for the Miata, and circuit boards for other people.',
 };
