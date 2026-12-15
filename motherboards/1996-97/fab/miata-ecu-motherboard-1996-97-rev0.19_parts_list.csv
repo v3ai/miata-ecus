@@ -8,7 +8,7 @@ JD1,Lands 1x40 (daughter J1),ecu_mb:CastellatedLand_1x40_P2.54mm_TopEdge,,hand-f
 JD2,Lands 1x40 (daughter J2),ecu_mb:CastellatedLand_1x40_P2.54mm_BottomEdge,,hand-fit / not fitted,"40 SMD lands, 2.54 mm, for the daughterboard's castellated bottom edge J2 (inputs + comms)"
 R1,120,Resistor_SMD:R_0603_1608Metric,C22787,JLC,CAN termination
 R6,0R,Resistor_SMD:R_0603_1608Metric,C21189,JLC,CAN termination link: fitted = 120R terminator active; remove if the bus is terminated elsewhere
-F1,3A hold,Fuse:Fuse_2920_7451Metric,C22446884,JLC,"Resettable fuse for the LSU heater supply (LUTE 2920L300/30GR: 3 A hold, 5 A trip, 30 V)"
+F1,5A hold,Fuse:Fuse_2920_7451Metric,C19078763,JLC,"Resettable fuse for the LSU heater supply (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V)"
 J2,Innovate LSU 4.9 cable,Connector_Molex:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal,,hand-fit / not fitted,"Wideband sensor cable, Innovate 38870 / 38900 / 38890 (Bosch LSU 4.9). Molex Micro-Fit 3.0 2x4 right-angle header 43045-0802. PINOUT IS A GUESS, meter the cable first: 1 pump (IP), 2 reference (VM), 3 heater -, 4 heater +, 5 trim resistor (RT), 6 sense (UN); 7 and 8 empty"
 R35,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,Flex-fuel sensor signal pull-up to 5 V
 R36,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,"Nitrous arming input pull-down: an open wire reads ""not armed"""

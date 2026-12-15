@@ -107,7 +107,7 @@ item links to them.
   *n* of the cable meets pin *n* of J2 (checked against Molex's drawing SD-43045-001 and a drawing of the 43025 housing). Pins 1 to 4 were
   guessed right, 5 to 8 were not:
 
-  | J2 pin | Boards now (rev 0.22 / 0.18 / 0.19) | Innovate's cable | Change to |
+  | J2 pin | Boards now (rev 0.23 / 0.19 / 0.20) | Innovate's cable | Change to |
   |---|---|---|---|
   | 1 | IP | IP (Bosch pin 1) | - |
   | 2 | VM | VM (Bosch pin 2, two wires) | - |
@@ -125,8 +125,11 @@ item links to them.
   RT, lambda 0.80 reads about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: add free-air calibration to
   the wideband firmware, as Innovate's own controllers do, or sell and recommend only a lead with all six wires, e.g. Haltech HT-010719
   ([evidence](mockups/2026-12_1989-95/README.md)).
-- [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C, a 3 A part
-  1.98 A). Check both data sheets against the boost valve and the sensor's warm-up
+- [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C). F1 is 5 A
+  hold since rev 0.23 / 0.19 / 0.20 (about 3.3 A at 60 °C, 2.2 A at 85 °C). Check both data sheets against the boost valve and
+  the sensor's warm-up; on the first build, log the heater current with the board hot
+- [ ] **Heater feed in a partial short:** F1 (5 A hold) trips only above 5 to 10 A, so a fault drawing 5 to 10 A runs on through
+  the 1 mm heater track and the 1.2 mm battery track. Decide at the next layout whether to widen them
   ([research](research/wire_and_connector_20awg_microfit.md)).
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
   both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
@@ -148,7 +151,7 @@ item links to them.
   ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
 ## Tooling and docs
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.22 / 0.18 / 0.19) and AEM's harness: update
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.23 / 0.19 / 0.20) and AEM's harness: update
   them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
@@ -160,7 +163,7 @@ item links to them.
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (`bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.15 / 0.22 / 0.18 / 0.19, and after each release
+  outside the repository. Regenerate them for rev 0.15 / 0.23 / 0.19 / 0.20, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -183,6 +186,8 @@ item links to them.
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-15: **heater fuse F1 is 5 A hold** (LUTE 2920L500/30GR, C19078763) on every current motherboard, now rev 0.23 /
+  0.19 / 0.20 ([CHANGES.md](CHANGES.md)). The November 2026 boards keep their 3 A part.
 - [x] 2026-12-14: **[About](https://singularityboards.com/about.html) and [board design](https://singularityboards.com/design.html) pages**
   ($5,000 a board; it was $1,000 until later that day), in the menu, with a homepage panel and a link in the black bar on every page.
 - [x] 2026-12-13: **new design for the [3D viewer](https://singularityboards.com/viewer/)**: the website's look and menu, numbered parts, search,

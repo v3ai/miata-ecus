@@ -37,8 +37,11 @@ def common_parts():
     # warm-up ramp, above the old 2 A hold (about 1.6 A once the board is at 60 C), so the PTC could trip and the
     # controller time out. No 1812 part holds 3 A at more than 8 V, so this is the 2920 size (LUTE 2920L300/30GR,
     # 3 A hold / 5 A trip, 30 V).
-    add('F1', '3A hold', 'Fuse:Fuse_2920_7451Metric', 'C22446884', {1: 'VBAT_IN', 2: 'HTR_PWR'},
-        'Resettable fuse for the LSU heater supply (LUTE 2920L300/30GR: 3 A hold, 5 A trip, 30 V)')
+    # 2026-12-15 (rev 0.23 / 0.19 / 0.20): 5 A hold, in line with other LSU controllers (5-10 A); the 3 A part holds
+    # only about 2 A at 60 C, below a cold heater's warm-up peak. Same series and size (LUTE 2920L500/30GR,
+    # 5 A hold / 10 A trip, 30 V); the heater switch Q101 (VND14NV04) limits its own current.
+    add('F1', '5A hold', 'Fuse:Fuse_2920_7451Metric', 'C19078763', {1: 'VBAT_IN', 2: 'HTR_PWR'},
+        'Resettable fuse for the LSU heater supply (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V)')
     # Rev 0.21 / 0.17 / 0.18: Molex Micro-Fit 3.0 2x4, right-angle, mating face on the bottom edge, for Innovate
     # Motorsports' LSU 4.9 sensor cable (38870 / 38900 / 38890; its controller end is a 43025-0800 receptacle).
     # THE PIN ORDER IS A GUESS: Innovate publishes none. It is the Bosch plug's own order (pin n = Bosch pin n: 1 IP,

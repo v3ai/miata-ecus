@@ -353,6 +353,14 @@
   "mpn": "LMR14020SDDAR",
   "note": ""
  },
+ "C19078763": {
+  "correct_lcsc": null,
+  "desc": "PTC fuse 5A hold 10A trip 30V 2920",
+  "match": true,
+  "mfr": "LUTE",
+  "mpn": "2920L500/30GR",
+  "note": "heater supply (2026-12-15)"
+ },
  "C19666": {
   "correct_lcsc": null,
   "desc": "MLCC 4.7uF 16V X5R +/-10% 0603",

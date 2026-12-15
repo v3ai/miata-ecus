@@ -87,7 +87,7 @@ names are printed above and below the header.
 | 19 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 13 is on the board |
 | 20 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
 
-**These numbers are new** (motherboards rev 0.22 / 0.18 / 0.19). On rev 0.21 / 0.17 / 0.18 the same header was turned the
+**These numbers are new** (motherboards rev 0.22 / 0.18 / 0.19 and later). On rev 0.21 / 0.17 / 0.18 the same header was turned the
 other way, and the signal on pin *n* here was on pin 21 − *n*. Earlier boards have a ribbon-cable header with other pin
 numbers: use the guide that came with them. Wire choice, crimping and current limits:
 [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).

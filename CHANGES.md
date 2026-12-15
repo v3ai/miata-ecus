@@ -5,10 +5,20 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.15; motherboards rev 0.22 (1989–95), rev 0.18 (1996–97) and rev 0.19 (1999–2000,
+Current boards: daughterboard rev 0.15; motherboards rev 0.23 (1989–95), rev 0.19 (1996–97) and rev 0.20 (1999–2000,
 2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Motherboards rev 0.23 / 0.19 / 0.20 (2026-12-15): a 5 A heater fuse.**
+- **F1, the wideband heater's resettable fuse, holds 5 A** (LUTE 2920L500/30GR, JLC C19078763: 5 A hold, 10 A trip, 30 V)
+  where it held 3 A (2920L300/30GR). The 3 A part holds only about 2 A at 60 °C, less than a cold heater draws early in its
+  warm-up, and other LSU controllers fuse the heater at 5 to 10 A. The heater switch on the daughterboard (Q101, VND14NV04)
+  limits its own current.
+- The trade: a partial short drawing 5 to 10 A on the heater feed no longer trips the fuse quickly; the 1 mm heater track
+  (9.4 mm long) and the 1.2 mm battery track carry it meanwhile. A hard short is the car's fuse's job, as before.
+- Same 2920 size and place, same tracks, same circuit: only the part, its value and the revision on the silkscreen change.
+  Same daughterboard (rev 0.15).
 
 **Motherboards rev 0.22 / 0.18 / 0.19 (2026-12-12): room for a soldering iron, and J5 turned.**
 - **Every resistor and diode is now at least 9 mm from the daughterboard's solder lands** (some were 0.6 mm away). The diodes and
