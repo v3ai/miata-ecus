@@ -6,8 +6,9 @@ this page describes.** If you were asked for that and are new to the repository,
 anything else.
 
 A verification run is an intensive desk and tool check of the current board files, firmware and documents against the
-checklist in this folder. One coordinator prepares it, five tracks work the checklist at the same time, and it ends
-with a dated record in [VERIFICATION.md](../VERIFICATION.md). A run finds and records. It fixes nothing.
+checklist in this folder. One coordinator prepares it, five tracks work the checklist at the same time (one worker
+per track, so six in all), and it ends with a dated record in [VERIFICATION.md](../VERIFICATION.md). A run finds and
+records. It fixes nothing.
 
 ## What is here
 
@@ -84,12 +85,16 @@ one that was checked.
 
 ### 1. Before the tracks start (the coordinator)
 
-1. Write down what is under test: the commit, the daughterboard revision (`REV` in `scripts/design.py`) and the four
-   motherboard revisions (the title printed on each board).
+1. Work on an up-to-date checkout of `main`: the current boards and this checklist are there. Write down what is under
+   test: the commit, the daughterboard revision (`REV` in `scripts/design.py`) and the four motherboard revisions (the
+   title printed on each board).
 2. Run the tools once: `scripts/verify_tools.sh <a folder outside the repository>`. It runs the fault simulator, the
    pin and part-number checks, and for each board the schematic check, KiCad's DRC, the board maker's rules, the
    silkscreen and the ground checks, one after another. It takes about 4 minutes and changes nothing. The tracks
    read its output; they do not run these tools again. The tools are heavy: never run two copies side by side.
+   The script needs KiCad 9 for both `kicad-cli` and `pcbnew` ([README](../README.md#rebuilding)); under KiCad 7 three
+   of its checks do not run, it says which, and the record must say so too (TOOL-20). The output folder is any scratch
+   folder; it is not kept, because the record in VERIFICATION.md carries the script's summary.
 3. Run what that script leaves out, where the machine can: `firmware/tools/circuit_sim_full.py`, `sim_inj_clamp.py`,
    `board_thermal.py`, the unit tests, the emulation bench in `firmware/sim`. Write down which could not be run. A
    tool that was not run proves nothing in this run.
@@ -97,7 +102,8 @@ one that was checked.
 
 ### 2. The five tracks, all at once
 
-Each track owns one file and edits only that file. For every item in it, without skipping the ones that look small:
+One worker per track, all five working at the same time. Each track owns one file and edits only that file. For
+every item in it, without skipping the ones that look small:
 
 1. Read the item and open what it cites. File names and line numbers move: find the text, not the line.
 2. Decide how it can be settled: from the files, from a tool's output, from the maker's datasheet, by calculation,
