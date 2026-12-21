@@ -35,7 +35,7 @@ item links to them.
     [installation guides](website/site/install/README.md).
   - [ ] Correct the outline and holes on the next motherboards.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
-- [ ] **Make the ordered boards ready to ship:** R110 to 62 ohm on each daughterboard (the wideband reads wrong without it), R21 / R22,
+- [ ] **Make the ordered boards ready to ship:** the rework under *Known faults on the boards* (R110 above all), then
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
 - [ ] **Publish a firmware release:** the Releases page is empty, so nobody can download the TunerStudio definition (`.ini`) for a
   board. Until then send the `.ini` with every order: the [installation guides](https://singularityboards.com/install/) say we do.
@@ -54,6 +54,69 @@ item links to them.
   - [ ] Sensor end, every year: GM sensor SNSR-02057PK (already on the BOMs), or plug CONN-51558, CONN-56468, CONN-56559.
   - [ ] Check price and stock at Ballenger (last read in November), then add the parts as optional, customer-fitted rows to each
     year's file in [bom/](bom/) and bom/ordered-2026-11/, and to `additional-parts/order_all_boards.csv`.
+
+## Known faults on the boards
+What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
+tested yet are under *Build and test on hardware*.
+
+### Current boards (daughterboard rev 0.15, motherboards rev 0.23 / 0.19 / 0.20)
+- [ ] **J2: change pins 5 to 8 for Innovate's cable.** Its wiring drawing (old part numbers 3887, 3889, 3890) turned up on 2026-12-14. Pin
+  *n* of the cable meets pin *n* of J2 (checked against Molex's drawing SD-43045-001 and a drawing of the 43025 housing). Pins 1 to 4 were
+  guessed right, 5 to 8 were not:
+
+  | J2 pin | Boards now (rev 0.23 / 0.19 / 0.20) | Innovate's cable | Change to |
+  |---|---|---|---|
+  | 1 | IP | IP (Bosch pin 1) | - |
+  | 2 | VM | VM (Bosch pin 2, two wires) | - |
+  | 3 | heater - | heater - (Bosch pin 3) | - |
+  | 4 | heater + | heater + (Bosch pin 4) | - |
+  | 5 | RT | **UN** (Bosch pin 6) | UN |
+  | 6 | UN | **shield** | 0 ohm link: GND for this cable, RT for a lead with all six wires |
+  | 7 | empty | heater -, second contact | heater - |
+  | 8 | empty | heater +, second contact | heater + |
+
+  **As the boards are, the wideband cannot work with this cable** (its sense wire lands on RT). Change `J2` in `scripts/mb_common.py` and
+  `scripts/mockup_8995.py`, reroute the four motherboards, and fix the print on the board, INSTALL.md, README.md and the parts lists. Still
+  meter a real cable (38900) before the first use. Check its terminal plating too: J2's header is gold.
+- [ ] **Innovate's cable has no trim-resistor (RT) wire** (the drawing confirms it: Bosch pin 5 goes nowhere), and our wideband needs it: without
+  RT, lambda 0.80 reads about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: add free-air calibration to
+  the wideband firmware, as Innovate's own controllers do, or sell and recommend only a lead with all six wires, e.g. Haltech HT-010719
+  ([evidence](mockups/2026-12_1989-95/README.md)).
+- [ ] **1996-2005 boards may not bolt into the case:** their outline and holes are the 1990-95 ones, on the November boards too
+  (*Figure out the case holes*, under Next).
+- [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
+  the other boards drill 1.3 mm). The 1.5 mm pads must grow with them. Until then test-fit the 174917-6 before soldering, and ream a hole
+  by hand if a pin binds ([ORDERING.md](ORDERING.md#6-not-in-this-release)).
+- [ ] **A wideband wire shorted to battery burns a resistor on the daughterboard** (N3). The only real failures left in
+  `board_checks.py`: the trim-resistor wire (J2 pin 5) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 1) R110
+  (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. Heater + is on the pin next
+  to the trim-resistor wire. Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
+  ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
+- [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
+  resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
+  ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
+- [ ] **Processor's analog supply filter is in the wrong place:** C12 and ferrite FB1 are 8 to 9 mm from the processor's VDDA pin (U1 pin 22). The
+  readings work; move them beside the pin at the next daughterboard layout ([NEXT-REV.md](review/2026-11/NEXT-REV.md)).
+- [ ] **Stock outputs that nothing drives:** the purge solenoid on 1989-95 (2X), the pressure-regulator solenoid on 1994-95 (2R) and the
+  VICS intake solenoid on 1999-2000 (3Q) are wired to a driver but the firmware gives them no function; the NB charge-warning lamp
+  (1999-2000 1Q, 2001-05 3U) has no driver at all.
+- [ ] **Small ones:** the knock amplifier clips above about 284 mV; the MAP sensor's divider loads it above about 210 kPa; in a 24 V jump
+  start some analog pins sit at 3.6 to 3.9 V, just over what ST allows (no resistor is over its rating, N6); 1994-95 pin 2L needs
+  checking on a car (N11) ([VERIFICATION.md](VERIFICATION.md#open-items)).
+
+### Boards ordered in November 2026 (daughterboard rev 0.9)
+The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
+- [ ] **R110 is 0.62 ohm instead of 62 ohm,** so the wideband reads about lambda 1.0 whatever the mixture is. Replace it on every board (LCSC
+  C17971), before lambda protection is used.
+- [ ] **R21 and R22 are not fitted:** without them the current firmware reads the A/C request and clutch switches as pressed all the time.
+  Fit 4.7k 0603 (C23162).
+- [ ] **No series resistor at the injector and valve drivers' inputs** (A1; ST asks for at least 150 ohm): rework Q1 to Q8 by hand with 220 ohm, or
+  accept it ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
+- [ ] **Heater fuse F1 can trip in a hot cabin:** the 3 A part holds about 2 A at 60 °C and a cold heater draws up to 2.25 A. If the wideband
+  times out on a hot day, fit the 5 A part (2920L500/30GR, C19078763, same pads).
+- [ ] **Vias in the solder pads may not have been filled** (about 470 of them): check the JLCPCB order record. If they were not, look at the Q1
+  to Q8 tabs and the processor's pins for solder that ran down a hole.
+- [ ] **Header holes are 1.1 mm on every motherboard:** test-fit the harness header before soldering it.
 
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
@@ -103,28 +166,6 @@ item links to them.
     holder at all (memory soldered on the board).
   - [ ] Pick one, and write down why; a different part means a new footprint, the BOM, and its model in
     [viewer/connectors.py](viewer/connectors.py).
-- [ ] **J2: change pins 5 to 8 for Innovate's cable.** Its wiring drawing (old part numbers 3887, 3889, 3890) turned up on 2026-12-14. Pin
-  *n* of the cable meets pin *n* of J2 (checked against Molex's drawing SD-43045-001 and a drawing of the 43025 housing). Pins 1 to 4 were
-  guessed right, 5 to 8 were not:
-
-  | J2 pin | Boards now (rev 0.23 / 0.19 / 0.20) | Innovate's cable | Change to |
-  |---|---|---|---|
-  | 1 | IP | IP (Bosch pin 1) | - |
-  | 2 | VM | VM (Bosch pin 2, two wires) | - |
-  | 3 | heater - | heater - (Bosch pin 3) | - |
-  | 4 | heater + | heater + (Bosch pin 4) | - |
-  | 5 | RT | **UN** (Bosch pin 6) | UN |
-  | 6 | UN | **shield** | 0 ohm link: GND for this cable, RT for a lead with all six wires |
-  | 7 | empty | heater -, second contact | heater - |
-  | 8 | empty | heater +, second contact | heater + |
-
-  **As the boards are, the wideband cannot work with this cable** (its sense wire lands on RT). Change `J2` in `scripts/mb_common.py` and
-  `scripts/mockup_8995.py`, reroute the four motherboards, and fix the print on the board, INSTALL.md, README.md and the parts lists. Still
-  meter a real cable (38900) before the first use. Check its terminal plating too: J2's header is gold.
-- [ ] **Innovate's cable has no trim-resistor (RT) wire** (the drawing confirms it: Bosch pin 5 goes nowhere), and our wideband needs it: without
-  RT, lambda 0.80 reads about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: add free-air calibration to
-  the wideband firmware, as Innovate's own controllers do, or sell and recommend only a lead with all six wires, e.g. Haltech HT-010719
-  ([evidence](mockups/2026-12_1989-95/README.md)).
 - [ ] **F1 and F4 in a hot cabin:** resettable fuses hold less when hot (a similar 1.1 A part holds 0.52 A at 85 °C). F1 is 5 A
   hold since rev 0.23 / 0.19 / 0.20 (about 3.3 A at 60 °C, 2.2 A at 85 °C). Check both data sheets against the boost valve and
   the sensor's warm-up; on the first build, log the heater current with the board hot
@@ -142,15 +183,13 @@ item links to them.
   the sensors needed now ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
 - [ ] **Harness headers going obsolete** (TE: all four "not currently available"): buy ahead, plan a replacement
   ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
-- [ ] **Still open from the 2026-11-02 findings:** LSU pump / virtual-ground wires shorted to battery (N3), 24 V jump
-  start with a sensor wire shorted (N6), N11 (1994-95 2L on a car), N12, N13
-  ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
-- [ ] **Minor, not changed:** knock amplifier gain (clips above about 284 mV), MAP divider loading above about 210 kPa,
-  NB charge-warning lamp not driven ([VERIFICATION.md](VERIFICATION.md#open-items), Minor).
-- [ ] **Ordered rev 0.9 daughterboards:** no series resistor at the driver inputs (A1); rework or accept
-  ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 
 ## Tooling and docs
+- [ ] **`board_checks.py` reports a misfit that is not there:** "J2 off by 0.600 mm" on all four motherboards. J2 there is the daughterboard's
+  lower edge, not the oxygen-sensor plug. The solder lands sit 0.3 mm outward on both edges on purpose (`LAND_OFF` in
+  `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
+- [ ] **ORDERING.md section 6 lists three faults that are fixed:** 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
+  (D6 / R43) and the tach (R37). Take them out.
 - [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.23 / 0.19 / 0.20) and AEM's harness: update
   them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
