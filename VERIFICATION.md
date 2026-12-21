@@ -19,6 +19,12 @@ Nothing here has been built yet, so this is a desk and simulation review. It cov
 - flashing of both MCUs;
 - a safety review.
 
+> **Checklist and verification runs.** [verification/](verification/README.md) holds the checklist of every point still to be
+> verified on the current boards, with the state of each, and describes a verification run.
+> **"Run verification on the boards" means one such run**, done exactly as that page says. Each run adds a dated record
+> to this file; the newest is
+> [the review of 2026-12-21](#review-of-everything-that-could-be-wrong-and-the-checklist-2026-12-21).
+
 ## Summary
 - **Wiring and pinouts: correct, with two cavities to check on a car.**
   - Every harness cavity on all five motherboards carries the function our references give it. Where the references
@@ -992,6 +998,127 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
   relay output to J5 pin 5 takes a new 0.5 mm way (the old one ran under the RELAY name).
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
+
+### Review of everything that could be wrong, and the checklist (2026-12-21)
+
+Desk work only, at commit 7673a5a: daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21 / 0.21. Nothing on the boards or in
+the firmware was changed.
+
+- **What was done.** The repository was reviewed three times, independently, with one brief: list everything that could be wrong
+  with the boards, electrically, in the firmware or otherwise. The three lists (about 600 points) were merged into 321. A fourth
+  pass read what the repository already records about its own checks and added 10 points the reviews had not raised; writing the
+  tool script below added 2. The 333 points are the checklist in [verification/](verification/README.md), in five tracks,
+  each point with a state. That page also says how a verification run works the list.
+- **How the points stand:** 17 are known to be wrong (below) and 316 are open. 64 were raised by all three reviews and 94 by
+  two. None has been tested on hardware. The reviews quoted ratings and pinouts from memory and no datasheet was read, so those
+  points are leads until a run has read the maker's documents. A point on the list is a question, not a verdict.
+- **Known to be wrong, each confirmed in the files:**
+  - **PWR-01** A short of the harness 5 V (V5_EXT) also removes the crank and cam pull-ups. Evidence: the design confirms it:
+    the pull-up diodes D35 are fed from V5_EXT (scripts/design.py line 505), and VERIFICATION.md's safety table (row "Sensor 5 V
+    shorted to ground") rates the short OK without naming the trigger inputs. The effect on a running engine has not been
+    bench-tested.
+  - **OUT-31** Stale comment: relay outputs described as ULN2003 inputs. Evidence: scripts/design.py lines 141-142 still
+    describe ULN2003 inputs.
+  - **WB-03** J2 pin 1 (trim resistor) sits directly beside pin 2 (heater -). Evidence: the pin order is as described (pin 1 RT
+    beside pin 2 heater -), and the shorted-wire item in TODO.md reasons only about heater +. Whether to protect the pin is a
+    decision still to make.
+  - **WB-24** Debug pads J102 are bare copper on the module's underside, 0.1 mm above the motherboard. Evidence: in the board
+    files the bare pads lie over the top-side ground pour on all four motherboards and the SWDIO pad overlaps a ground via at
+    (222.0, 132.0); README.md calls J102 "a fallback".
+  - **THM-10** VERIFICATION's thermal tables and header still name the F407 and daughterboard rev 0.10. Evidence:
+    VERIFICATION.md line 6 (the header). The thermal tables were not re-read.
+  - **TOOL-02** The release script does not stop on several checks it runs. Evidence: scripts/reexport.sh lines 37, 51 and 86
+    pipe checks through head or tail with no pipefail, and it runs neither the fault simulator nor the thermal model; README.md
+    ("Making a release") says it stops on a failure.
+  - **TOOL-20** The board checks no longer run under KiCad 7, and the piece needed for KiCad 9 is not in the repository.
+    Evidence: under kicad-cli 7.0.11 verify_tools.sh reports the KiCad DRC as NOT RUN, jlc_fab_check.py exits with "module
+    'pcbnew' has no attribute 'ERROR_INSIDE'" and silk_clean.py with a PAD::GetEffectivePolygon error, on all five boards; under
+    KiCad 9.0.9 with the shim all three run. No shim file is tracked in the repository.
+  - **DOC-01** README's table of boards gives the daughterboard as rev 0.14. Evidence: README.md, the row "Daughterboard (all
+    years)".
+  - **DOC-02** BUILD.md (lines 74-75) says the MAP sensor's barb points toward the middle of the board. Evidence: BUILD.md lines
+    74-75.
+  - **DOC-03** firmware/README.md "First start" step 5 says the switch inputs have no pull-up and R20-R22 are not fitted.
+    Evidence: firmware/README.md lines 252-254 against line 145 of the same file.
+  - **DOC-04** A firmware comment cites a VERIFICATION section that does not exist. Evidence: firmware/board/miata_board.cpp
+    line 164; VERIFICATION.md has no rev 0.12 section.
+  - **DOC-05** VERIFICATION's safety review (the section "Safety review: current, faults and fuses") is several revisions stale.
+    Evidence: the fuse table and the heater row of that section.
+  - **DOC-06** VERIFICATION's header still says daughterboard rev 0.10, and it has no record of the rev 0.11-0.14 changes.
+    Evidence: VERIFICATION.md line 6; no section records the rev 0.11-0.14 changes.
+  - **INV-01** The fault simulator's fuse table is out of date. Evidence: firmware/tools/board_checks.py lines 1302-1304 against
+    scripts/design.py line 221 and scripts/mb_common.py lines 43 and 104.
+  - **INV-02** The four motherboard READMEs are titled "rev 0.3" and name rev0.0 fab files. Evidence: line 1 and the Files table
+    of all four motherboards/*/README.md.
+  - **INV-03** The circuit simulation that CI runs is of the rev 0.5b / 0.6 circuit. Evidence: firmware/tools/circuit_sim.py
+    names the NCV8406, SMCJ40A and ULN2003; .github/workflows/firmware.yaml line 177 runs it.
+  - **INV-05** The emulation bench would fail as written. Evidence: firmware/sim/run_ecu.py lines 510-511 against
+    firmware/board/miata_board.cpp lines 85-86.
+- **The tools, run once on all five boards** by the new `scripts/verify_tools.sh` with KiCad 9.0.9. It works on scratch copies of
+  the board files, keeps going after a failure and changes nothing. One line per check: the name, the tool's exit code and its
+  last line.
+
+  ```
+  kicad-cli 9.0.9; daughterboard rev 0.15
+  motherboards: rev0.24 rev0.20 rev0.21 rev0.21
+  board_checks                       exit 1   TOTAL: 1598 OK, 265 CHECK, 8 FAIL
+  check_pins                         exit 0   pins OK: 41 defines, 39 connector entries, LEDs, CAN, knock and wideband link match design.py; 6 year butt
+  check_mcu_pins                     exit 0   OK: every pad matches
+  check_lcsc                         exit 0   409 parts with an LCSC number checked against mpn.json: 0 mismatches
+  placement_drift                    exit 0   mb_nb2: 0 of 36 parts moved since the build script placed them, 0 on one side only
+  track_current_db                   exit 0   34 nets, 41 load cases: 0 FAIL, 0 CHECK, worst rise 7.2 C (IPC-2221)
+  db_schematic_vs_design             exit 0   pads checked 1024 mismatches 0 extra 0 merged nets 0 split nets 0
+  db_via_hole_gap                    exit 0   deleted stitching vias: 0  routed vias too close (net, x, y, gap): []
+  db_drc_report                      exit 0   {'lib_footprint_mismatch': 168, 'lib_footprint_issues': 2, 'courtyards_overlap': 101}
+  db_kicad_drc                       exit 0   errors 0 (courtyard overlaps and starved thermals listed above, not counted), unconnected 0, warnings 170
+  db_jlc_spacing                     exit 0   []
+  db_jlc_fab_check                   exit 0   miata_ecu_daughter.kicad_pcb: 6 layers, copper 0.30 mm from the edge at closest: OK
+  db_silkscreen                      exit 0   silk_clean --check miata_ecu_daughter.kicad_pcb: 0 silkscreen items on a pad, a part, another item or the
+  mb8995_schematic_vs_design         exit 0   pads checked 235 mismatches 0 extra 0 merged 0
+  mb8995_via_hole_gap                exit 0   deleted stitching vias: 0  routed vias too close (net, x, y, gap): []
+  mb8995_drc_report                  exit 0   {'lib_footprint_issues': 11, 'lib_footprint_mismatch': 1}
+  mb8995_kicad_drc                   exit 0   errors 0 (courtyard overlaps and starved thermals listed above, not counted), unconnected 0, warnings 12
+  mb8995_jlc_spacing                 exit 0   []
+  mb8995_jlc_fab_check               exit 0   miata_mb_8995.kicad_pcb: 2 layers, copper 0.40 mm from the edge at closest: OK
+  mb8995_silkscreen                  exit 0   silk_clean --check miata_mb_8995.kicad_pcb: 0 silkscreen items on a pad, a part, another item or the edge
+  mb8995_gnd_islands                 exit 0   ground groups left unconnected: []
+  mb9697_schematic_vs_design         exit 0   pads checked 200 mismatches 0 extra 0 merged 0
+  mb9697_via_hole_gap                exit 0   deleted stitching vias: 0  routed vias too close (net, x, y, gap): []
+  mb9697_drc_report                  exit 0   {'lib_footprint_issues': 9, 'lib_footprint_mismatch': 1}
+  mb9697_kicad_drc                   exit 0   errors 0 (courtyard overlaps and starved thermals listed above, not counted), unconnected 0, warnings 10
+  mb9697_jlc_spacing                 exit 0   []
+  mb9697_jlc_fab_check               exit 0   miata_mb_9697.kicad_pcb: 2 layers, copper 0.40 mm from the edge at closest: OK
+  mb9697_silkscreen                  exit 0   silk_clean --check miata_mb_9697.kicad_pcb: 0 silkscreen items on a pad, a part, another item or the edge
+  mb9697_gnd_islands                 exit 0   ground groups left unconnected: []
+  mb9900_schematic_vs_design         exit 0   pads checked 209 mismatches 0 extra 0 merged 0
+  mb9900_via_hole_gap                exit 0   deleted stitching vias: 0  routed vias too close (net, x, y, gap): []
+  mb9900_drc_report                  exit 0   {'lib_footprint_mismatch': 2, 'lib_footprint_issues': 9}
+  mb9900_kicad_drc                   exit 0   errors 0 (courtyard overlaps and starved thermals listed above, not counted), unconnected 0, warnings 11
+  mb9900_jlc_spacing                 exit 0   []
+  mb9900_jlc_fab_check               exit 0   miata_mb_9900.kicad_pcb: 2 layers, copper 0.40 mm from the edge at closest: OK
+  mb9900_silkscreen                  exit 0   silk_clean --check miata_mb_9900.kicad_pcb: 0 silkscreen items on a pad, a part, another item or the edge
+  mb9900_gnd_islands                 exit 0   ground groups left unconnected: []
+  mb0105_schematic_vs_design         exit 0   pads checked 217 mismatches 0 extra 0 merged 0
+  mb0105_via_hole_gap                exit 0   deleted stitching vias: 0  routed vias too close (net, x, y, gap): []
+  mb0105_drc_report                  exit 0   {'lib_footprint_issues': 11, 'lib_footprint_mismatch': 2}
+  mb0105_kicad_drc                   exit 0   errors 0 (courtyard overlaps and starved thermals listed above, not counted), unconnected 0, warnings 13
+  mb0105_jlc_spacing                 exit 0   []
+  mb0105_jlc_fab_check               exit 0   miata_mb_0105.kicad_pcb: 2 layers, copper 0.40 mm from the edge at closest: OK
+  mb0105_silkscreen                  exit 0   silk_clean --check miata_mb_0105.kicad_pcb: 0 silkscreen items on a pad, a part, another item or the edge
+  mb0105_gnd_islands                 exit 0   ground groups left unconnected: []
+  repository unchanged: yes
+  ```
+
+  The fault simulator exits 1 as before: four of its eight FAILs are its own misfit on J2 (TOOL-03) and four are the wideband wires
+  shorted to battery (WB-09). Its fuse values are out of date (INV-01), so its rows on fused paths are not to be relied on until
+  that is corrected. Under the system's KiCad 7.0.11 the DRC count, `jlc_fab_check.py` and `silk_clean.py` do not run (TOOL-20), and
+  KiCad 7's DRC reports four hole-clearance errors at the USB-C socket on every motherboard that KiCad 9 does not (ASM-23).
+- **Which earlier checks still count for the current boards** is tabled in [verification/README.md](verification/README.md#which-checks-model-the-current-boards):
+  the fault simulator, the pin, part-number, netlist, board-maker and silkscreen checks and the DRC model the current boards; the circuit
+  simulation CI runs models the rev 0.5b / 0.6 circuit (INV-03); the full circuit simulation, the thermal model and the track currents
+  were last recorded on older revisions; the firmware emulation was last run on 2026-11-14 and would now fail as written (INV-05).
+- **Not done:** no hardware, no datasheet read, no simulation re-run (ngspice and Renode are not on the machine used). Nothing found
+  was fixed: fixes are a separate step.
 
 ### Motherboards rev 0.24 / 0.20 / 0.21: AEM's harness connector again (2026-12-21)
 

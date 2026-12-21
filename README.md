@@ -147,7 +147,8 @@ means the hardware is designed for it and the firmware is set up for it; where t
 > schematic's netlist has been checked pad-by-pad against its board. **None of the revisions listed below has been built
 > or tested yet** (the one board that runs a car is the earlier 1996–97 rev 0.7 with a rev 0.9 daughterboard, see
 > *Status* above), and no person has reviewed the schematics. Read each board's README, especially its *Still to verify* or *Before ordering* list.
-> Verification (desk and simulation): [VERIFICATION.md](VERIFICATION.md). What changed in each revision, including the
+> Verification (desk and simulation): [VERIFICATION.md](VERIFICATION.md); every point still to be verified, with its state:
+> [verification/](verification/README.md). What changed in each revision, including the
 > boards ordered in November 2026: [CHANGES.md](CHANGES.md).
 
 | Board | Folder | Rev | Harness header | Case fit |
@@ -268,6 +269,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `images/` | Renders, and the labelled pictures and pin maps (`scripts/annotate.py` redraws those from the board files) |
 | `ORDERING.md` | The ordering guide for the current boards |
 | `VERIFICATION.md` | Pinout, datasheet, simulation, flashing and safety review, with the hardware changes it calls for |
+| `verification/` | The checklist of every point still to be verified, with its state, and how a verification run works. "Run verification on the boards" means one such run |
 | `.github/workflows/firmware.yaml` | CI: checks the pin map against the board design and builds the firmware |
 
 ## Rebuilding
@@ -293,6 +295,10 @@ You need:
 `scripts/placement_drift.py all` lists, per released board, every part that is not where the build scripts would
 place it (0 on every board at the time of writing: the change orders' moves have been carried back into
 `placement.py` and the year modules).
+
+`scripts/verify_tools.sh <folder>` runs every check on the released boards, one after another, without changing a file
+and without stopping at the first failure. It is the tool stage of a [verification run](verification/README.md); it
+needs KiCad 9 as described above, with `kicad-cli` and `pcbnew` both KiCad 9's.
 
 ```sh
 # from scratch (not the released boards, see above)

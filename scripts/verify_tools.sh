@@ -1,0 +1,88 @@
+#!/bin/bash
+# verify_tools.sh <output folder>
+#
+# The tool stage of a verification run (verification/README.md): runs every check tool on the released boards, one
+# after another, and keeps going after a failure. It changes NOTHING in the repository: the per-board checks work on
+# a scratch copy of each board's KiCad files, and it ends by confirming that git sees no change. Each tool's full
+# output goes to <output folder>/<name>.txt; one line per check is printed and collected in summary.txt:
+#     <name>   exit <code>   <the tool's last line>
+# An exit code other than 0 is the tool's own verdict, not this script's: read the output. (The fault simulator has
+# exited 1 on every board since the castellated lands; see TOOL-03 in the checklist.)
+#
+# Not run here, because they need programs this script cannot count on (ngspice, Renode, the firmware build):
+# firmware/tools/circuit_sim_full.py, sim_inj_clamp.py, board_thermal.py, the unit tests and firmware/sim. Run those
+# by hand where the machine has them, and say in the run's record which were not run.
+#
+# Needs KiCad 9: kicad-cli 8 or newer for "pcb drc", and KiCad 9's pcbnew for /usr/bin/python3 with the two old call
+# forms the scripts still use (PAD.GetEffectivePolygon and PCB_VIA.GetWidth without a layer). Under KiCad 7 the DRC
+# count, jlc_fab_check.py and silk_clean.py do not run, and the script says so (TOOL-20 in the checklist).
+# The tools are heavy: run one copy of this script at a time. All five boards take about 4 minutes.
+S=$(dirname "$(realpath "$0")"); ROOT=$(realpath "$S/..")
+OUT=${1:?usage: verify_tools.sh <output folder outside the repository>}
+mkdir -p "$OUT"; OUT=$(realpath "$OUT")
+case "$OUT/" in "$ROOT"/*) echo "the output folder must be outside the repository"; exit 2;; esac
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+export PYTHONDONTWRITEBYTECODE=1
+py() { /usr/bin/python3 -B "$@"; }
+NOISE='Debug\|swig\|leak\|schema file'
+: > "$OUT/summary.txt"
+say() { echo "$*" | tee -a "$OUT/summary.txt"; }
+run() {   # <name> <command...>: run it from the repository root, keep the output, print one line
+  local name=$1; shift
+  ( cd "$ROOT" && "$@" ) > "$OUT/$name.txt" 2>&1; local rc=$?
+  say "$(printf '%-34s exit %-3s %s' "$name" "$rc" "$(grep -v "$NOISE" "$OUT/$name.txt" | grep . | tail -1 | cut -c1-150)")"
+}
+BEFORE=$(cd "$ROOT" && git status --short 2>/dev/null)
+say "verification tools, $(date +%Y-%m-%d), commit $(cd "$ROOT" && git rev-parse --short HEAD 2>/dev/null)"
+say "kicad-cli $(kicad-cli version 2>/dev/null | head -1); daughterboard rev $(cd "$S" && py -c 'import design; print(design.REV)' 2>/dev/null | tail -1)"
+say "motherboards: $(for d in 1989-95 1996-97 1999-2000 2001-05; do grep -ho '  rev [0-9.]*"' "$ROOT"/motherboards/$d/*.kicad_pcb | head -1 | tr -d '" '; done | tr '\n' ' ')"
+HAVE_DRC=yes; kicad-cli pcb drc --help > /dev/null 2>&1 || HAVE_DRC=no
+[ $HAVE_DRC = yes ] || say 'NOTE: this kicad-cli has no "pcb drc" (KiCad 8 or newer is needed): the KiCad DRC counts are NOT RUN'
+say ""
+START=$SECONDS
+# every board together
+run board_checks        py firmware/tools/board_checks.py
+run check_pins          python3 firmware/tools/check_pins.py
+run check_mcu_pins      python3 firmware/tools/check_mcu_pins.py
+run check_lcsc          python3 scripts/check_lcsc.py
+run placement_drift     py scripts/placement_drift.py all
+run track_current_db    py scripts/track_current.py daughterboard/miata_ecu_daughter.kicad_pcb --all
+# one board at a time, on a scratch copy of its KiCad files
+board() {   # <tag> <folder> <project name> <netlist check command...>
+  local tag=$1 D=$ROOT/$2 P=$3; shift 3
+  local W=$TMP/$tag; mkdir -p "$W"; cp "$D"/*.kicad_* "$W"/ 2>/dev/null; cp "$D"/*-lib-table "$W"/ 2>/dev/null
+  local B=$W/$P.kicad_pcb
+  ( cd "$W" && kicad-cli sch export netlist --format kicadsexpr -o "$W/$P.net" "$P.kicad_sch" ) > "$OUT/${tag}_netlist_export.txt" 2>&1
+  run ${tag}_schematic_vs_design "$@" "$W/$P.net"
+  cp "$B" "$W/vhg.kicad_pcb"; cp "$W/$P.kicad_pro" "$W/vhg.kicad_pro"
+  run ${tag}_via_hole_gap       py scripts/via_hole_gap.py "$W/vhg.kicad_pcb" "$W/vhg_out.kicad_pcb"
+  run ${tag}_drc_report         py scripts/drc.py "$B" "$OUT/${tag}_drc_report_full.txt"
+  [ $HAVE_DRC = yes ] && kicad-cli pcb drc --format json --severity-all -o "$W/drc.json" "$B" > "$OUT/${tag}_kicad_drc_cli.txt" 2>&1
+  if [ ! -s "$W/drc.json" ]; then say "$(printf '%-34s %s' ${tag}_kicad_drc 'NOT RUN')"; else run ${tag}_kicad_drc py -c "
+import json, sys, collections
+d = json.load(open('$W/drc.json'))
+c = collections.Counter((v['severity'], v['type']) for v in d['violations'])
+for (sev, typ), n in sorted(c.items()): print(f'{sev:8} {typ:32} {n}')
+e = sum(n for (sev, typ), n in c.items() if sev == 'error' and typ not in ('courtyards_overlap', 'starved_thermal'))
+u = len(d['unconnected_items'])
+print(f'errors {e} (courtyard overlaps and starved thermals listed above, not counted), unconnected {u}, warnings {sum(n for (s, t), n in c.items() if s == \"warning\")}')
+sys.exit(1 if e or u else 0)"; fi
+  run ${tag}_jlc_spacing        py scripts/jlc_spacing.py "$B"
+  run ${tag}_jlc_fab_check      py scripts/jlc_fab_check.py "$B"
+  if [ "$tag" = db ]; then
+    run ${tag}_silkscreen       py scripts/silk_clean.py "$B" --check
+  else   # the soldered-down daughterboard, less the notch that D5 stands in
+    run ${tag}_silkscreen       py scripts/silk_clean.py "$B" --check --keepout 114.5,94.75,236.2,165.25 \
+                                   --keepout 236.2,94.75,239.5,126.7 --keepout 236.2,133.3,239.5,165.25
+    run ${tag}_gnd_islands      py scripts/mb_gnd_islands.py "$B"
+  fi
+}
+board db     daughterboard          miata_ecu_daughter python3 scripts/check_sch_netlist.py
+board mb8995 motherboards/1989-95   miata_mb_8995      python3 scripts/check_mb_netlist.py mb_na6
+board mb9697 motherboards/1996-97   miata_mb_9697      python3 scripts/check_mb_netlist.py mb_na96
+board mb9900 motherboards/1999-2000 miata_mb_9900      python3 scripts/check_mb_netlist.py mb_nb1
+board mb0105 motherboards/2001-05   miata_mb_0105      python3 scripts/check_mb_netlist.py mb_nb2
+say ""
+AFTER=$(cd "$ROOT" && git status --short 2>/dev/null)
+if [ "$BEFORE" = "$AFTER" ]; then say "repository unchanged: yes"; else say "repository unchanged: NO"; echo "$AFTER" | tee -a "$OUT/summary.txt"; exit 1; fi
+say "full outputs in $OUT ($(( (SECONDS - START) / 60 )) min $(( (SECONDS - START) % 60 )) s)"

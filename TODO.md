@@ -5,6 +5,8 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
+- [ ] **First verification run** over the checklist ([verification/](verification/README.md): 333 points, 316 open, 17 known wrong,
+  none tested on hardware). "Run verification on the boards" means one such run.
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
@@ -60,6 +62,14 @@ What is known to be wrong, collected on 2026-12-21 from the board checks, the re
 tested yet are under *Build and test on hardware*.
 
 ### Current boards (daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21)
+- [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01 in the [checklist](verification/README.md)).
+  The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor and the add-on header's 5 V pin, so one chafed
+  5 V wire stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK". Decide: feed the
+  pull-ups from the board's own 5 V, or accept it and say so.
+- [ ] **The wideband debug pads under the module face motherboard ground copper** (WB-24). J102's bare +3V3, SWDIO, reset and SWCLK pads
+  are on the module's underside, 0.1 mm above the motherboard's ground pour and one ground via, with only the motherboard's solder
+  mask between. Keep copper out from under J102 on the motherboards, or cover the pads. README still calls J102 a fallback; it cannot
+  be reached once the module is soldered down.
 - [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST
   rates its contacts at 3 A, and F1 holds 5 A and trips at 10 A. In normal use the heater stays inside the rating (up to about 2.8 A
   for the first seconds from cold, about 1 A warm), but a fault drawing 3 to 10 A is not switched off. Decide: a 4 A fuse
@@ -73,7 +83,8 @@ tested yet are under *Build and test on hardware*.
 - [ ] **A wideband wire shorted to battery burns a resistor on the daughterboard** (N3). The only real failures left in
   `board_checks.py`: the trim-resistor wire (J2 pin 1) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 5) R110
   (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. In J2, heater + (pin 8)
-  sits beside the sense wire (pin 6) and an empty position, not beside either of those two. Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
+  sits beside the sense wire (pin 6) and an empty position, not beside either of those two. But pin 1, the trim-resistor wire, sits beside
+  pin 2, heater -, which is at battery voltage through the heater whenever the heater switch is off (WB-03 in the checklist). Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
 - [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
   resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
@@ -171,6 +182,13 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
 
 ## Tooling and docs
+- [ ] **Checklist points known to be wrong in the tools and documents** ([verification/](verification/README.md); `scripts/verification_status.py --list FAIL`
+  lists them; the evidence is in the track files): OUT-31, THM-10, TOOL-02, TOOL-20, DOC-01, DOC-02, DOC-03, DOC-04, DOC-05, DOC-06, INV-01, INV-02, INV-03, INV-05.
+  In short: the README's daughterboard revision, the MAP barb's direction in BUILD.md, the switch pull-ups in firmware/README.md, a
+  comment citing a VERIFICATION section that does not exist, VERIFICATION.md's header and its safety table's fuses, a ULN2003 comment
+  in design.py, the four motherboard READMEs titled "rev 0.3", `reexport.sh` not stopping on some failed checks and not running under
+  KiCad 7, the fault simulator's old fuse values, CI's circuit simulation of an old circuit, and the emulation bench asserting the
+  wrong air-temperature curve.
 - [ ] **`board_checks.py` reports a misfit that is not there:** "J2 off by 0.600 mm" on all four motherboards. J2 there is the daughterboard's
   lower edge, not the oxygen-sensor plug. The solder lands sit 0.3 mm outward on both edges on purpose (`LAND_OFF` in
   `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
@@ -211,6 +229,10 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-21: **verification checklist** in [verification/](verification/README.md): three independent reviews and a pass over the
+  earlier records merged into 333 points in five tracks, each with a state; how a verification run works; `scripts/verify_tools.sh`
+  (every check tool, changing nothing) and `scripts/verification_status.py` (format and counts). Record in
+  [VERIFICATION.md](VERIFICATION.md#review-of-everything-that-could-be-wrong-and-the-checklist-2026-12-21).
 - [x] 2026-12-21: **the wideband plug J2 takes AEM's sensor harness 30-3427 again** (JST PUD header, AEM's pin order, its wire
   colours printed beside it) on every current motherboard, now rev 0.24 / 0.20 / 0.21; every motherboard track routed anew
   ([CHANGES.md](CHANGES.md)). This replaces the two Innovate-cable faults listed here before (pins 5 to 8, no trim-resistor wire).
