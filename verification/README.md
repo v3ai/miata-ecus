@@ -28,12 +28,12 @@ records. It fixes nothing.
 <!-- state:begin -->
 | Track | Points | OPEN | PASS | FAIL | BENCH | CAR | ACCEPTED |
 |---|---|---|---|---|---|---|---|
-| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 75 | 73 | 0 | 2 | 0 | 0 | 0 |
-| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 63 | 61 | 0 | 2 | 0 | 0 | 0 |
-| [Track 3: processor and firmware](3_processor_firmware.md) | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
-| [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 83 | 82 | 0 | 1 | 0 | 0 | 0 |
-| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 62 | 50 | 0 | 12 | 0 | 0 | 0 |
-| **All** | **333** | **316** | **0** | **17** | **0** | **0** | **0** |
+| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 15 | 7 | 4 | 39 | 14 | 0 |
+| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 10 | 3 | 6 | 30 | 18 | 0 |
+| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 7 | 7 | 5 | 24 | 10 | 0 |
+| [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 7 | 5 | 40 | 20 | 0 |
+| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 16 | 5 | 30 | 11 | 4 | 0 |
+| **All** | **351** | **62** | **29** | **50** | **144** | **66** | **0** |
 <!-- state:end -->
 
 `scripts/verification_status.py --list FAIL` lists what is known to be wrong; `--list OPEN` what nobody has settled.
@@ -135,14 +135,19 @@ matching section, in the same form, with the next free number.
 
 ### 4. After the tracks (the coordinator)
 
-1. Check every new `FAIL`, and every new `PASS` on a "check first" item, a second time, independently of the track
-   that reported it. Correct or drop what does not hold.
+1. Every problem is checked three times before it stands: the track's own finding; a second, fresh check whose task
+   is to refute it from the files and the makers' datasheets, without trusting the track's line numbers, quotes or
+   arithmetic; and the coordinator's own check of what survives. The same goes for every new `PASS` on a "check
+   first" item. What fails a check is corrected or dropped, and the State line says why.
 2. `scripts/verification_status.py --write` (it stops on a format error and refreshes the table on this page).
 3. Add a dated record to [VERIFICATION.md](../VERIFICATION.md): what was under test, what the tools reported, the
    states before and after, every new FAIL with its evidence, and what could not be run or checked.
 4. Add each new confirmed fault to [TODO.md](../TODO.md), one line, with its ID.
 5. Commit `verification/`, `VERIFICATION.md` and `TODO.md`, and nothing else.
-6. Report: new FAILs first, then what changed state, then the `BENCH` and `CAR` lists, then what could not be checked.
+6. Report to the owner in **one review list**: every confirmed problem with its evidence, what it would cause, the
+   options and a recommendation, so that each can be decided on its own; then the findings that did not hold, with
+   the reason; then what changed state, the `BENCH` and `CAR` lists, and what could not be checked. A run fixes
+   nothing: every fix waits for the owner's decision on that list.
 
 ### 5. What a run must not do
 

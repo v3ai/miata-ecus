@@ -23,7 +23,7 @@ Nothing here has been built yet, so this is a desk and simulation review. It cov
 > verified on the current boards, with the state of each, and describes a verification run.
 > **"Run verification on the boards" means one such run**, done exactly as that page says. Each run adds a dated record
 > to this file; the newest is
-> [the review of 2026-12-21](#review-of-everything-that-could-be-wrong-and-the-checklist-2026-12-21).
+> [the verification run of 2026-12-21](#verification-run-of-2026-12-21).
 
 ## Summary
 - **Wiring and pinouts: correct, with two cavities to check on a car.**
@@ -998,6 +998,102 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
   relay output to J5 pin 5 takes a new 0.5 mm way (the old one ran under the RELAY name).
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
+
+### Verification run of 2026-12-21
+
+Desk work only, at commit 7ea0412: daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21 / 0.21. Nothing on the boards or in
+the firmware was changed, and nothing found was fixed. Two commits landed while the run was going; neither touches a file under
+test (94084ba, a note in TODO.md; fca415c, pictures and the viewer script).
+
+- **How it was done.** The run followed [verification/README.md](verification/README.md). The tools ran once, under KiCad 9.0.9
+  (`scripts/verify_tools.sh`). Five tracks then worked every point of their file, reading the makers' datasheets for the parts
+  actually fitted. Every `FAIL`, and every `PASS` on a "check first" point, was then checked two more times, independently: a
+  second, fresh check whose task was to refute it from the files and the datasheets, and the coordinator's own check of what was
+  left.
+- **The tools:** 44 checks exit 0 on all five boards: schematic against design 0 mismatches (1024 / 235 / 200 / 209 / 217 pads),
+  KiCad DRC 0 errors and nothing unconnected, hole gaps, the board maker's spacing and fabrication rules, silkscreen and ground
+  islands clean, pin checks OK, 409 part numbers 0 mismatches, daughterboard track currents 0 FAIL. The fault simulator exits 1
+  with 1598 OK / 265 CHECK / 8 FAIL, as before (TOOL-03, WB-09). The repository was unchanged by the tools. As in the review
+  above, no SPICE simulation, thermal model, unit test, emulation or firmware build was run, so nothing here is a result of those
+  for the current boards.
+- **States.** Before: 333 points, 316 OPEN, 17 FAIL. After: **351 points** (the tracks added 18): **50 FAIL, 29 PASS, 144 BENCH,
+  66 CAR, 62 OPEN,** none ACCEPTED. None has been tested on hardware; the 210 BENCH and CAR points each now say what to measure
+  and what result passes.
+
+  | Track | Points | OPEN | PASS | FAIL | BENCH | CAR |
+  |---|---|---|---|---|---|---|
+  | 1: power, outputs, ignition | 79 | 15 | 7 | 4 | 39 | 14 |
+  | 2: inputs, wideband | 67 | 10 | 3 | 6 | 30 | 18 |
+  | 3: processor, firmware | 53 | 7 | 7 | 5 | 24 | 10 |
+  | 4: motherboards, assembly, mechanical, thermal | 86 | 14 | 7 | 5 | 40 | 20 |
+  | 5: tools, documents, sourcing, built boards | 66 | 16 | 5 | 30 | 11 | 4 |
+  | **All** | 351 | 62 | 29 | 50 | 144 | 66 |
+
+- **The three checks.** The tracks rated 52 points FAIL (the 17 already known and 35 new) and four "check first" points PASS. The
+  second check upheld 32 of the 52 as written, upheld 19 with a correction (a wrong detail, number or scope, now written into each
+  State line) and refuted one. It upheld all four PASSes. The coordinator's check agreed and changed two states: **MB-04**
+  (harness headers "unavailable") is PASS: TE lists all three as Active and distributors hold stock; **PWR-18** (Q20 at 1.22 W) is
+  BENCH: the figure is above the published ratings for single-sided boards, but that the part overheats on this board, in a fault
+  that R108 ends, is not shown. **WB-27** (the AEM harness's wire gauge) is PASS: AEM answered on the day (22 AWG; 5 A inline fuse
+  recommended; typically 3 A at most, in the heat cycle).
+- **New FAILs on the current boards and firmware, each upheld three times:**
+  - **IGN-01** An ignition pin that rusEFI releases while running (pin set to none, pin or mode changed) goes to input with
+    pull-up and is not parked: against RN1 (10k) the line can sit at up to 0.86 V, above the 0.8 V both the TC4427A and the
+    74HCT04 guarantee as low. A coil output could then stay on until the next restart. The fifteen low-side lines are parked; the
+    four ignition lines are not.
+  - **INP-01** (with PWR-01, known) V5_EXT also feeds the temperature sensors' bias, the flex pull-up, J5-4 and the NB alternator
+    pull-up, so any of those wires shorted to ground stops the engine through the trigger pull-ups.
+  - **WB-04, WB-05** J2's contacts are rated 3 A; F1 holds 5 A (3.32 A at 60 C) and only trips for certain at 10 A; the heater
+    switch limits at 12 to 24 A and sits on the low side, so it protects only itself. AEM fuses the same harness with 5 A and
+    gives 3 A as the heat-up peak.
+  - **WB-09** (with WB-03, known) A trim or pump wire shorted to battery puts 2.3 W into R108 (0.25 W) and 0.57 W into R110. The
+    record calls the resistors sacrificial; nobody has decided to keep it that way.
+  - **MCU-05** The same bare pads as WB-24 (known): J102 on the module's underside lies over motherboard ground copper on all four
+    boards.
+  - **MCU-11** After a firmware update that changes the settings layout, a first Burn cut off by key-off brings any car back with
+    the 1989-93 default tune (rusEFI returns the first copy's error when the second copy is merely of the old version).
+  - **OUT-26** The purge solenoid (1989-95), the pressure-regulator solenoid (1994-95) and the VICS solenoid (1999-2000) are wired
+    to drivers that no firmware preset uses.
+  - **THM-03** The level shifters U11 / U12, the clamp reference U15 and the wideband processor U102 are rated to 85 C and are not
+    in the thermal report. By the last recorded model they reach 85 C at about 50 C case air (34 C on a 1989-93 car in batch mode
+    at sustained high load), below the limit the record gives for the main processor.
+  - **ASM-08** The order notes name no surface finish. The module can be ENIG or OSP at JLCPCB (no HASL at six layers); OSP would
+    be wrong for castellations soldered in a second heat cycle.
+  - **ASM-23** The USB-C socket's locating holes are 0.194 mm from its own ground pads: 0.056 mm under the board's rule, 0.006 mm
+    under JLCPCB's figure for tracks. KiCad's library footprint, unchanged.
+  - **FW-23, FW-02** No firmware release or tuning definition is published; the whole-firmware emulation has no recorded run since
+    2026-11-14 and would fail on its own air-temperature assertion (INV-05).
+- **New FAILs on the boards ordered in November** (rev 0.9 module; all three were already in TODO.md and the bring-up notes):
+  **NOV-01** R110 is 0.62 ohm instead of 62 ohm; **NOV-02** R21 / R22 are not fitted while the firmware reads the A/C and clutch
+  inputs active low; **NOV-03** the injector and valve drivers' inputs have no series resistor (ST asks for at least 150 ohm).
+- **New FAILs in sourcing:** **SRC-01** the MAP sensor MPX5700AP is marked "not recommended for new designs" by its maker and the
+  boards take no other; **SRC-02** the harness headers are current parts, but LCSC holds few and two self-order lists do not give
+  the LCSC number that exists.
+- **New FAILs in documents and tools:** **MB-37** the 1989-95 pin table still names the jumpers JP1 to JP4 (0 ohm links R38 to R42
+  since rev 0.19); **MCU-24, DOC-07, DOC-10** old part names and an old comment in the sources (ULN2003, SN65HVD230, TCAN1042, the
+  nitrous relay on J5-18); **DOC-09** ORDERING.md still lists three things as missing that the boards now have (the alternator and
+  tach pull-ups, pin 1B's 1.2 mm track); **DOC-12** the records say 18 unit tests and ask for a run that CI made on 2026-12-12 (19
+  passed, INV-06); **SRC-07** the costed parts lists are a revision behind; **SAFE-01** the safety table rates the sensor 5 V
+  short OK and has no row for a 3 to 10 A heater fault; **INV-08** documents disagree on what is released and tested; **TOOL-03**
+  the fault simulator always exits 1 (four of its eight FAILs are its own misreading of J2); **TOOL-08** it models the NB
+  alternator wire as a 4 ohm field; **TOOL-21** the firmware workflow has failed since 2026-11-24, most likely because the
+  wideband image carries its build date, so a rebuild cannot match byte for byte; **TOOL-22** the placement check reports three
+  turned parts on the module (J1, J2, J102) while README says none; **INV-04** no automatic check runs when a board changes;
+  **INV-09** leftovers in the tools, and the release scripts leave out the part-number and silkscreen checks.
+- **Check-first points now PASS,** each upheld three times: **PWR-15** and **PWR-16** (the +3V3 clamp's TL431AIDBZR and BCP53-16
+  are wired as their makers' sheets number the pins: TI SLVS543S Table 5-1, NXP BCP53 Rev. 9 Table 3) and **FW-01** (rusEFI's own
+  Miata presets are compiled only for Hellen boards, so nothing assigns pins after the board's own set-up). The other PASSes are
+  PWR-04, PWR-17, PWR-27, OUT-15, OUT-30, INP-14, INP-28, MCU-04, MCU-08, MCU-15, FW-09, FW-11, FW-15, MB-23, MB-27, ASM-14,
+  ASM-16, ASM-17, ASM-18, DOC-08, DOC-11, SRC-03, SRC-08 and INV-06, with their evidence in the track files.
+- **Points the tracks added** (18): PWR-34, OUT-33, OUT-34, IGN-11, INP-34, WB-31, WB-32, WB-33, MCU-24, MCU-25, FW-28, MB-37,
+  ASM-24, THM-11, TOOL-21, TOOL-22, DOC-12, SRC-10. Their text and states are in the track files.
+- **Not checked.** Nothing on hardware. No simulation, thermal model, unit test, emulation or build (see the review above for
+  why). From datasheets: the DC-bias curves of the 10 uF and 1 uF capacitors, the inductor's land pattern (the maker's sheet is a
+  scanned catalogue), the 3.3 V regulator's stability plot, the ZXMS6004FF's pin names (a drawing; its land pattern was checked),
+  Bosch's data for the LSU 4.9 heater, and the car makers' data for the harness terminals, igniters and coils. The cause given for
+  TOOL-21 was read from the source, not proved by a rebuild.
+- **What happens next.** Fixing is a separate step: every confirmed problem has gone to the owner in one review list, to be
+  decided point by point.
 
 ### Review of everything that could be wrong, and the checklist (2026-12-21)
 

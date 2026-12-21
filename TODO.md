@@ -5,8 +5,9 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
-- [ ] **First verification run** over the checklist ([verification/](verification/README.md): 333 points, 316 open, 17 known wrong,
-  none tested on hardware). "Run verification on the boards" means one such run.
+- [ ] **Decide what to do about the first verification run's findings** ([record](VERIFICATION.md#verification-run-of-2026-12-21);
+  [checklist](verification/README.md): 351 points, 50 known wrong, 144 to measure on a bench and 66 in a car, 62 open, 29 right).
+  The run fixed nothing: each fix is its own step. "Run verification on the boards" means one such run.
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
@@ -14,9 +15,6 @@ item links to them.
   - [x] 2026-12-14: *Buy it now* button, through a PayPal Payment Link (`"design_link"` in [website/shop/shop.json](website/shop/shop.json)).
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
-- [ ] **Run the firmware unit tests** with the 2001-02 change (`firmware/board/tests/test_miata_ecu.cpp`, new
-  `Nb2VariantSurvivesResetFromStoredType`). The CI firmware workflow runs them on a pull request; a local build on a
-  small machine was cut off before it finished.
 - [ ] **Merge the review fixes** (branch `worktree-review-fixes`, notes in
   [review/2026-12/README.md](review/2026-12/README.md)) after CI passes.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
@@ -62,10 +60,26 @@ What is known to be wrong, collected on 2026-12-21 from the board checks, the re
 tested yet are under *Build and test on hardware*.
 
 ### Current boards (daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21)
-- [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01 in the [checklist](verification/README.md)).
-  The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor and the add-on header's 5 V pin, so one chafed
-  5 V wire stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK". Decide: feed the
-  pull-ups from the board's own 5 V, or accept it and say so.
+- [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01, INP-01, SAFE-01 in the
+  [checklist](verification/README.md)). The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor, the
+  temperature sensors' bias, the flex pull-up, the NB alternator pull-up and the add-on header's 5 V pin, so one chafed 5 V wire or a
+  faulty add-on stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK". Decide: feed the
+  pull-ups from the board's own 5 V (D35 keeps blocking a trigger wire shorted to battery), or accept it and say so.
+- [ ] **An ignition pin released while running is not held low** (IGN-01). When a tune change takes an ignition pin away from rusEFI
+  (pin set to none, pin or mode changed), the pin becomes an input with pull-up; against the 10k pull-down RN1 the line can sit at up
+  to 0.86 V, above the 0.8 V the TC4427A and the 74HCT04 guarantee as low, and that coil output could stay on until the next restart.
+  The fifteen low-side lines are parked by the board's firmware; add the four ignition lines to the same list.
+- [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). If the update changed the settings
+  layout and the key is turned off while the first copy is being written, rusEFI falls back to the default tune instead of keeping the
+  year. Correct the fallback (a few lines in rusEFI's `readConfiguration()`), and until then say in the update notes: make the first
+  Burn with the key held on, and check the year afterwards.
+- [ ] **Parts rated to 85 °C are not in the thermal report** (THM-03): the level shifters U11 / U12, the clamp reference U15 and the
+  wideband processor U102. By the last recorded model they reach 85 °C at about 50 °C case air (34 °C on a 1989-93 car in batch mode at
+  sustained high load). Add them to `board_thermal.py`'s report, measure them in the closed case, and price 125 °C-grade parts.
+- [ ] **Name the surface finish in the order notes** (ASM-08): ENIG for the daughterboard. JLCPCB offers no HASL at six layers, which
+  leaves ENIG or OSP, and OSP does not suit castellations that are soldered in a second heat cycle.
+- [ ] **USB-C socket: locating holes 0.194 mm from its own ground pads** (ASM-23), under the board's 0.25 mm rule and 0.006 mm under
+  JLCPCB's figure for tracks. KiCad's library footprint, unchanged. Accept it with a recorded DRC exclusion, or trim the pads' corners.
 - [ ] **The wideband debug pads under the module face motherboard ground copper** (WB-24). J102's bare +3V3, SWDIO, reset and SWCLK pads
   are on the module's underside, 0.1 mm above the motherboard's ground pour and one ground via, with only the motherboard's solder
   mask between. Keep copper out from under J102 on the motherboards, or cover the pads. README still calls J102 a fallback; it cannot
@@ -77,7 +91,9 @@ tested yet are under *Build and test on hardware*.
   during the heat cycle, typically 3 A; replacement pins are the ones listed in the instruction manual. So F1's 5 A is what AEM
   fuses this harness with, and AEM's own heat-up figure, 3 A through this same plug, is at JST's rating for the contacts.
   Decide: keep 5 A as AEM does; or a 4 A fuse (LUTE 2920L400/30GR, C19078761, same pads), which holds only 2.65 A at 60 °C, below
-  AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware.
+  AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware. (WB-04, WB-05, WB-27 in the checklist.
+  The 5 A part itself holds 3.32 A at 60 °C and 2.92 A at 70 °C, close to AEM's 3 A: measure a warm-up on a hot board, WB-07. The heater
+  switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself: `mb_common.py`'s comment says otherwise.)
 - [ ] **1996-2005 boards may not bolt into the case:** their outline and holes are the 1990-95 ones, on the November boards too
   (*Figure out the case holes*, under Next).
 - [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
@@ -87,14 +103,15 @@ tested yet are under *Build and test on hardware*.
   `board_checks.py`: the trim-resistor wire (J2 pin 1) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 5) R110
   (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. In J2, heater + (pin 8)
   sits beside the sense wire (pin 6) and an empty position, not beside either of those two. But pin 1, the trim-resistor wire, sits beside
-  pin 2, heater -, which is at battery voltage through the heater whenever the heater switch is off (WB-03 in the checklist). Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
+  pin 2, heater -, which is at battery voltage through the heater whenever the heater switch is off (WB-03, WB-09 in the checklist; PWR-18
+  is the bench check of Q20 in the same fault at 24 V). Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
 - [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
   resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
   ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
 - [ ] **Processor's analog supply filter is in the wrong place:** C12 and ferrite FB1 are 8 to 9 mm from the processor's VDDA pin (U1 pin 22). The
   readings work; move them beside the pin at the next daughterboard layout ([NEXT-REV.md](review/2026-11/NEXT-REV.md)).
-- [ ] **Stock outputs that nothing drives:** the purge solenoid on 1989-95 (2X), the pressure-regulator solenoid on 1994-95 (2R) and the
+- [ ] **Stock outputs that nothing drives** (OUT-26): the purge solenoid on 1989-95 (2X), the pressure-regulator solenoid on 1994-95 (2R) and the
   VICS intake solenoid on 1999-2000 (3Q) are wired to a driver but the firmware gives them no function; the NB charge-warning lamp
   (1999-2000 1Q, 2001-05 3U) has no driver at all.
 - [ ] **Small ones:** the knock amplifier clips above about 284 mV; the MAP sensor's divider loads it above about 210 kPa; in a 24 V jump
@@ -103,11 +120,11 @@ tested yet are under *Build and test on hardware*.
 
 ### Boards ordered in November 2026 (daughterboard rev 0.9)
 The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
-- [ ] **R110 is 0.62 ohm instead of 62 ohm,** so the wideband reads about lambda 1.0 whatever the mixture is. Replace it on every board (LCSC
+- [ ] **R110 is 0.62 ohm instead of 62 ohm** (NOV-01), so the wideband reads about lambda 1.0 whatever the mixture is. Replace it on every board (LCSC
   C17971), before lambda protection is used.
-- [ ] **R21 and R22 are not fitted:** without them the current firmware reads the A/C request and clutch switches as pressed all the time.
+- [ ] **R21 and R22 are not fitted** (NOV-02): without them the current firmware reads the A/C request and clutch switches as pressed all the time.
   Fit 4.7k 0603 (C23162).
-- [ ] **No series resistor at the injector and valve drivers' inputs** (A1; ST asks for at least 150 ohm): rework Q1 to Q8 by hand with 220 ohm, or
+- [ ] **No series resistor at the injector and valve drivers' inputs** (NOV-03, A1; ST asks for at least 150 ohm): rework Q1 to Q8 by hand with 220 ohm, or
   accept it ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
 - [ ] **Heater fuse F1 can trip in a hot cabin:** the 3 A part holds about 2 A at 60 °C and a cold heater draws up to 2.25 A. If the wideband
   times out on a hot day, fit the 5 A part (2920L500/30GR, C19078763, same pads).
@@ -187,6 +204,15 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 ## Tooling and docs
 - [ ] **Checklist points known to be wrong in the tools and documents** ([verification/](verification/README.md); `scripts/verification_status.py --list FAIL`
   lists them; the evidence is in the track files): OUT-31, THM-10, TOOL-02, TOOL-20, DOC-01, DOC-02, DOC-03, DOC-04, DOC-05, DOC-06, INV-01, INV-02, INV-03, INV-05.
+  Added by the run of 2026-12-21: MCU-24, MB-37, FW-02, FW-23, TOOL-03, TOOL-08, TOOL-21, TOOL-22, DOC-07, DOC-09, DOC-10, DOC-12, SRC-02, SRC-07, SAFE-01, INV-04,
+  INV-08, INV-09. In short: the 1989-95 pin table still names jumpers JP1 to JP4 (0 ohm links R38 to R42 since rev 0.19); old part names in
+  sources and documents (ULN2003, SN65HVD230, TCAN1042, a nitrous relay on J5-18); ORDERING.md lists three things as missing that the boards
+  now have; the unit-test records say 18 (19 ran and passed in CI); two self-order lists do not give the harness header's LCSC number; the
+  costed parts lists are a revision behind; the safety table has no row for a 3 to 10 A heater fault; no firmware release or .ini is
+  published and firmware/README.md points to the empty Releases page; the fault simulator always exits 1 and models the NB alternator wire
+  as a 4 ohm field; the firmware workflow has failed since 2026-11-24 (the wideband image carries its build date, so the byte-for-byte
+  check cannot pass on another day: fix the date in `firmware/wideband/build.sh`); the placement check reports J1, J2 and J102 turned on
+  the module; no check runs automatically when a board changes; the release scripts leave out the part-number and silkscreen checks.
   In short: the README's daughterboard revision, the MAP barb's direction in BUILD.md, the switch pull-ups in firmware/README.md, a
   comment citing a VERIFICATION section that does not exist, VERIFICATION.md's header and its safety table's fuses, a ULN2003 comment
   in design.py, the four motherboard READMEs titled "rev 0.3", `reexport.sh` not stopping on some failed checks and not running under
@@ -232,6 +258,11 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-21: **first verification run** ([record](VERIFICATION.md#verification-run-of-2026-12-21)): every point worked by five
+  tracks with the makers' datasheets, every problem checked twice more. 351 points: 50 wrong, 29 right, 144 for the bench, 66 for a
+  car, 62 open. One finding did not hold (the harness headers can be bought: TE lists them as active, distributors hold stock).
+- [x] 2026-12-21: **firmware unit tests with the 2001-02 change**: ran in CI on 2026-12-12 (run 49003016947, commit 718b06d), 19
+  passed, `Nb2VariantSurvivesResetFromStoredType` among them; the firmware has not changed since (INV-06).
 - [x] 2026-12-21: **verification checklist** in [verification/](verification/README.md): three independent reviews and a pass over the
   earlier records merged into 333 points in five tracks, each with a state; how a verification run works; `scripts/verify_tools.sh`
   (every check tool, changing nothing) and `scripts/verification_status.py` (format and counts). Record in
