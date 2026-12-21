@@ -1,9 +1,9 @@
-# Miata ECU motherboard 1989-1995 (NA6 / NA8), rev 0.23
+# Miata ECU motherboard 1989-1995 (NA6 / NA8), rev 0.3
 
 The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:
 
 - the stock harness header;
-- the year-independent I/O: the wideband sensor connector (for Innovate's LSU 4.9 cable), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);
+- the year-independent I/O: the wideband sensor connector (AEM X-Series sensor harness), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);
 - the lands for the universal daughterboard, which does all the engine control (including the wideband controller): a castellated module soldered flat onto JD1 / JD2.
 
 ![This motherboard with the daughterboard soldered on](renders/assembly.jpg)
@@ -11,6 +11,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 ![The same, the daughterboard lifted off its lands](renders/assembly_lifted.jpg)
 
 ## Changes in this revision
+- Rev 0.24: **the wideband plug J2 takes AEM's X-Series sensor harness (30-3427) again:** a JST PUD side-entry header (S08B-PUDSS-1, two rows of four at 2.0 mm) in AEM's pin order, where rev 0.21 to 0.23 had a Micro-Fit 2x4 for Innovate's LSU 4.9 cable. Innovate's cable has no wire for the sensor's trim resistor, which this wideband controller reads, and its pins 5 to 8 were not as guessed; AEM's harness is sold ready-made with all six wires, and AEM publishes its pins and wire colours. They are printed beside the header: 1 green (trim resistor), 2 white (heater -), 3 orange (common), 5 red (pump), 6 black (sense), 8 brown (heater +); 4 and 7 are empty. The header stands where the Micro-Fit stood, its middle 45 mm from the board's left edge; its body is 10 mm wide. **Not checked on hardware:** AEM does not say that its pin numbers are JST's, and no harness has been plugged in, so compare the wire colours with the print before the first use. JST rates the contacts at 3 A; the heater fuse F1 is unchanged (5 A hold). **Every track is new again:** all tracks and vias were taken off and the board was routed from nothing (scripts/mb_rev24.sh), nothing placed by hand, with the injector outputs routed first after the supply and the heater; every via in an injector's path has a second one beside it. Same circuit and parts otherwise, same daughterboard (rev 0.15).
 - Rev 0.23: **the wideband heater fuse F1 holds 5 A** (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V), where it held 3 A (2920L300/30GR). The 3 A part holds only about 2 A at 60 °C, less than a cold heater draws early in its warm-up, and other LSU controllers fuse the heater at 5 to 10 A. Same 2920 size and place, same tracks and circuit, same daughterboard (rev 0.15).
 - Rev 0.22: **the resistors and diodes beside the daughterboard's solder lands moved at least 9 mm away from them** (D1-D4, R20-R22, R27, R29, R30, R1 and R6; they were 0.6 to 3.1 mm away), so a soldering iron reaches every castellation. The diodes, R28, R29 and R30 are one row, centred on the board, under the harness connector; the pull-ups are a block left of J5, level with its middle, and R1 / R6 stand right of it. **J5 is turned 180 degrees and its pin numbers changed:** the latch faces the daughterboard, every signal stays at the same place on the board, and the signal of pin n is now on pin 21 - n. Every track is new again (scripts/mb_rev22.sh). Same parts, same nets, same daughterboard (rev 0.15).
 - Rev 0.21, for daughterboard rev 0.15 (a rev 0.14 module does not fit: D5 is in its way). **Every track is new:** the board was routed from nothing (scripts/mb_rev21.sh, with v3ai/router), where earlier revisions patched older routing; less signal track, fewer signal vias, and the battery feed 1.2 mm wide with two or three vias at every layer change. **J5's connector and pin numbers changed:** it is a vertical Molex Micro-Fit 3.0 2x10 (43045-2012) above the USB-C, for 20-24 AWG wire, where it was a 2.54 mm ribbon-cable header; its names are printed above and below it. **J2's connector and pins changed:** it is a right-angle Micro-Fit 3.0 2x4 (43045-0802) meant for Innovate's LSU 4.9 cable instead of AEM's harness. Innovate publishes no pinout, so the pin order is a guess (the Bosch plug's own), printed on the board as one: meter the cable first. The MAP sensor is back on the right with its barb at the bottom edge and C1-C3 above its leads. D5, the boost valve's diode, stands in a notch in the daughterboard's right edge, so a module turned round cannot lie on its lands. F1, F4, R35 and R36 moved to make room. Same circuit and parts otherwise.
@@ -40,10 +41,10 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 |---|---|
 | `miata_mb_8995.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7 project. Root schematic plus three sheets: harness, daughterboard, I/O |
 | `miata_mb_8995_schematic.pdf` | Schematic PDF |
-| `fab/miata-ecu-motherboard-1989-95-rev0.23_jlcpcb_gerbers.zip` | The PCB (2 layers, 1.6 mm): one PCB for every year |
-| `fab/miata-ecu-motherboard-1989-95-rev0.23_for-YEARS_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1989-95-rev0.23_for-YEARS_jlcpcb_cpl.csv` | JLC assembly files, one pair per version: YEARS is `1989-93` or `1994-95`. Upload the pair for your car's years: the versions differ only in which year links JLCPCB fits (see Year links). The JLC BOM is the SMD parts and USB-C only |
-| `fab/miata-ecu-motherboard-1989-95-rev0.23_for-YEARS_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
-| `fab/miata-ecu-motherboard-1989-95-rev0.23_for-YEARS_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
+| `fab/miata-ecu-motherboard-1989-95-rev0.0_jlcpcb_gerbers.zip` | The PCB (2 layers, 1.6 mm): one PCB for every year |
+| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_jlcpcb_cpl.csv` | JLC assembly files, one pair per version: YEARS is `1989-93` or `1994-95`. Upload the pair for your car's years: the versions differ only in which year links JLCPCB fits (see Year links). The JLC BOM is the SMD parts and USB-C only |
+| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
+| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
@@ -112,7 +113,7 @@ Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 ## Bottom edge, left to right
 | Ref | What | Notes |
 |---|---|---|
-| J2 | Wideband sensor (Molex Micro-Fit 3.0, 2×4, right-angle, 43045-0802) | Meant for **Innovate's LSU 4.9 cable** (38870 / 38900 / 38890). **Its pin order is a guess:** Innovate publishes none, so the board uses the Bosch plug's own: 1 pump (IP), 2 reference (VM), 3 heater −, 4 heater +, 5 trim resistor (RT), 6 sense (UN), 7 and 8 empty. Meter the cable before plugging it in; it very likely has no RT wire, which the wideband needs ([INSTALL.md](../../INSTALL.md#header-pin-maps)) |
+| J2 | Wideband sensor (JST PUD side-entry header S08B-PUDSS-1, 2×4, 2.0 mm) | For the **AEM X-Series sensor harness 30-3427** and a Bosch LSU 4.9. Pin 1 trim (LSU RT, green wire), 2 heater − (white), 3 common (VM, orange), 5 pump current (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty. Pins 1/2 are the first column, odd pins in the row away from the board edge; the colours are printed beside the connector. The pin functions and the terminal (JST SPUD-001T-P0.5, the PUD series' contact) are from AEM's instructions for the gauge; AEM does not say that its pin numbers are JST's, and **nobody has plugged a harness into this board yet: compare the wire colours with the print before the first use** ([INSTALL.md](../../INSTALL.md#header-pin-maps)). Heater fed from the main relay through F1 (5 A hold, 30 V, 2920); JST rates the contacts at 3 A. The controller is on the daughterboard |
 | J4 | USB-C | USB 2.0 device: tuning, logging, DFU |
 | U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb pointing down at the bottom edge |
 | J5 | Add-on header (Molex Micro-Fit 3.0, 2×10, vertical, 43045-2012) | Plug 43025-2000, terminals 43030 (tin), 20-24 AWG with insulation up to 1.85 mm. Pins below |
@@ -181,7 +182,7 @@ Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.23_for-YEARS_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
 - The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on header's wires.
 
 ## Still to verify

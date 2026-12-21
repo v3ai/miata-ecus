@@ -5,10 +5,33 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.15; motherboards rev 0.23 (1989–95), rev 0.19 (1996–97) and rev 0.20 (1999–2000,
+Current boards: daughterboard rev 0.15; motherboards rev 0.24 (1989–95), rev 0.20 (1996–97) and rev 0.21 (1999–2000,
 2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Motherboards rev 0.24 / 0.20 / 0.21 (2026-12-21): the wideband plug takes AEM's harness again.**
+- **J2 is a JST PUD side-entry header (S08B-PUDSS-1) in AEM's pin order,** for AEM's X-Series sensor harness 30-3427: a
+  ready-made lead with the Bosch LSU 4.9 plug on one end, this plug on the other and all six wires. No plug to crimp.
+  It is the connector the boards had up to rev 0.20 / 0.16 / 0.17, now where the Micro-Fit stood: on the bottom edge,
+  its middle 45 mm from the board's left edge.
+- **Why back:** the Micro-Fit header was laid out for Innovate's LSU 4.9 cable, whose wiring drawing then showed two
+  things: pins 5 to 8 were not as guessed, and the cable has no wire for the sensor's trim resistor, which this
+  wideband controller reads. No ready-made cable we found fits the header as it was.
+- **Printed beside the header:** AEM's wire colours, pin by pin (1 green, 2 white, 3 orange, 5 red, 6 black, 8 brown;
+  4 and 7 empty). **Not checked on hardware:** AEM does not say that its pin numbers are JST's, and nobody has plugged
+  a harness in. Compare the colours and meter the harness before the first use
+  ([pin map](INSTALL.md#header-pin-maps)).
+- **The heater fuse is unchanged** (F1, 5 A hold). JST rates the connector's contacts at 3 A; a cold heater draws up to
+  about 2.8 A for the first seconds and about 1 A warm. AEM asks for a 5 A fuse on its own gauge, which feeds the same
+  harness.
+- **Every motherboard track is new again:** all tracks and vias were taken off and each board was routed from nothing
+  (`scripts/mb_rev24.sh`), nothing placed by hand. The injector outputs are now routed first, after the supply and the
+  heater, so there is room for a second via beside each of theirs: none is left single on 1989–2000 and one on 2001–05
+  (the boards before had one, one, two and three). Same circuit and parts otherwise, same daughterboard (rev 0.15).
+- **Two tool repairs:** the ground-spoke step picked the wrong one of the USB-C shell's four pegs (`scripts/mb_spokes.py`),
+  and the router's 0.1 mm joints onto the middle of a track, which KiCad reported as loose ends, are now cut in
+  (`scripts/mb_tjoin.py`). KiCad's check of the four boards is down to its notes about footprints that differ from the library.
 
 **Motherboards rev 0.23 / 0.19 / 0.20 (2026-12-15): a 5 A heater fuse.**
 - **F1, the wideband heater's resettable fuse, holds 5 A** (LUTE 2920L500/30GR, JLC C19078763: 5 A hold, 10 A trip, 30 V)

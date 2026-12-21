@@ -28,12 +28,16 @@ def main(src, drc, dst):
     want = set()
     for v in d['violations']:
         if v['type'] == 'starved_thermal':
-            want.update(m.groups()[::-1] for m in (re.match(r'(?:PTH p|P)ad (\S+) \[.*\] of (\S+)', i['description'])
-                                                  for i in v['items']) if m)
+            for i in v['items']:
+                m = re.match(r'(?:PTH p|P)ad (\S+) \[.*\] of (\S+)', i['description'])
+                if m:
+                    want.add((m.group(2), m.group(1), i['pos']['x'], i['pos']['y']))
     others = [(t, t.GetLayer()) for t in b.GetTracks()]
     pads = [p for f in b.GetFootprints() for p in f.Pads()]
-    for ref, num in sorted(want):
-        pad = [p for p in pads if p.GetParent().GetReference() == ref and p.GetNumber() == num][0]
+    for ref, num, x, y in sorted(want):
+        # a footprint can have several pads of one number (the four shell pegs of J4 are all S1): the one the report is about
+        pad = min((p for p in pads if p.GetParent().GetReference() == ref and p.GetNumber() == num),
+                  key=lambda p: (p.GetPosition() - pcbnew.VECTOR2I(mm(x), mm(y))).EuclideanNorm())
         c, layer = pad.GetPosition(), pcbnew.F_Cu
         pours = [z for z in b.Zones() if z.GetNetCode() == pad.GetNetCode() and z.IsOnLayer(layer)]
         at = lambda a, r: pcbnew.VECTOR2I(int(c.x + mm(r) * math.cos(math.radians(a))),     # noqa: E731

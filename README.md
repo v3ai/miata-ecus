@@ -33,7 +33,7 @@ The daughterboard is a castellated module: it lies flat on the motherboard, its 
 </tr>
 </table>
 
-<sub>Renders from the 3D viewer in <a href="viewer/"><code>viewer/</code></a>, with black solder mask (<code>MASK=black</code> in <code>viewer/pcb3d.py</code>). The harness headers, the Micro-Fit plugs and the microSD holder are modelled in <a href="viewer/connectors.py"><code>viewer/connectors.py</code></a> from TE's drawings, part photos and the footprints; the MAP sensor and the heater fuse F1 are simplified stand-in models.</sub>
+<sub>Renders from the 3D viewer in <a href="viewer/"><code>viewer/</code></a>, with black solder mask (<code>MASK=black</code> in <code>viewer/pcb3d.py</code>). The harness headers, the add-on header and the microSD holder are modelled in <a href="viewer/connectors.py"><code>viewer/connectors.py</code></a> from TE's drawings, part photos and the footprints; the oxygen sensor plug, the MAP sensor and the heater fuse F1 are simplified stand-in models.</sub>
 
 **Who it is for:** people who want to replace the stock engine computer of a manual-gearbox Miata with a tunable,
 open-source one, and can do their own wiring and tuning. It is for off-road and competition use. Automatic cars are untested.
@@ -78,8 +78,8 @@ means the hardware is designed for it and the firmware is set up for it; where t
   the meter stays plugged in; on 1999–2005 it is the sensor in the air filter box. Taking the meter out is an option
   with a GM sensor ([INSTALL.md](INSTALL.md#taking-the-airflow-meter-out-optional)).
 - **MAP sensor good for boost:** 15–700 kPa absolute, so a turbo or supercharger needs no sensor change.
-- **Wideband oxygen sensor controller on the board** for a Bosch LSU 4.9. No separate gauge or controller box. Its
-  connector is meant for Innovate's LSU 4.9 cable; the pin order is a guess until one has been metered.
+- **Wideband oxygen sensor controller on the board** for a Bosch LSU 4.9. No separate gauge or controller box. The
+  board's connector takes AEM's ready-made X-Series sensor harness (30-3427).
 - **Closed-loop fuel from the wideband**, switched on from the first start: ±10 % at idle and cruise, +10 / −5 %
   under load.
 - **A base tune for each year**, loaded by the year button in TunerStudio ([what is in it](firmware/README.md#base-tune)).
@@ -153,16 +153,16 @@ means the hardware is designed for it and the firmware is set up for it; where t
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
 | Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.14 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
-| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.23 | TE 174917-6, 48 pins | stock NA case outline |
-| 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.19 | TE 178780-1, 76 positions | **provisional** (NA outline) |
-| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.20 | TE 178780-1, as 1996–97 (the car's own is the 64-position 176122-6; its plugs are the same housings) | **provisional** (NA outline) |
-| 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.20 | TE 353830-5, 72 positions | **provisional** (NA outline) |
+| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.24 | TE 174917-6, 48 pins | stock NA case outline |
+| 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.20 | TE 178780-1, 76 positions | **provisional** (NA outline) |
+| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.21 | TE 178780-1, as 1996–97 (the car's own is the 64-position 176122-6; its plugs are the same housings) | **provisional** (NA outline) |
+| 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.21 | TE 353830-5, 72 positions | **provisional** (NA outline) |
 
 Each board folder contains:
 - the KiCad 7 project (schematic and board);
 - a schematic PDF;
 - JLCPCB gerbers, BOM and placement files in `fab/`, with the DRC report, named for the board and revision (for example
-  `miata-ecu-motherboard-1989-95-rev0.23_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
+  `miata-ecu-motherboard-1989-95-rev0.24_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
   `…_self_order_bom.csv` is everything you order and solder yourself, and
   [`additional-parts/order_all_boards.csv`](additional-parts/order_all_boards.csv) adds up every motherboard, a daughterboard for each and the in-car parts
   (the same list as a page with quantities and tick boxes: [`additional-parts/shopping_list.html`](additional-parts/shopping_list.html));
@@ -227,10 +227,12 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
   90 °C at 7200 rpm. For track use, set the injection mode to sequential (no rewiring: 78–88 °C at 7200 rpm) or
   convert the car to one wire per injector (about 100 °C). Both are untried:
   [INSTALL.md](INSTALL.md#4-year-specific-steps).
-- **The wideband connector's pin order is a guess.** J2 is a Micro-Fit plug for Innovate's LSU 4.9 cable, and Innovate
-  publishes no pinout, so the board uses the Bosch plug's own order. Meter a cable before plugging it in. Innovate's
-  cable very likely also lacks the trim-resistor wire, and without it the readings would lean the engine out under
-  load: use a lead with all six wires ([INSTALL.md](INSTALL.md#header-pin-maps)).
+- **The wideband connector has not been tried with a harness.** The motherboards carry a JST PUD header
+  (S08B-PUDSS-1) for AEM's X-Series sensor harness 30-3427. AEM's instructions name the harness's terminal, which
+  belongs to this connector series, and give each pin's function and wire colour; they do not say that AEM's pin
+  numbers are JST's. The colours are printed beside the connector: compare a harness with the print, and meter it,
+  before the first use ([INSTALL.md](INSTALL.md#header-pin-maps)). JST rates the contacts at 3 A, and the heater fuse
+  holds 5 A.
 - **Clamp TVS.** The daughterboard's injector clamp TVS is Littelfuse's 1.5SMC16A (2,709 at JLCPCB on 2026-11-15).
   Any SMCJ14A or SMDJ14A fits the same pads if it runs out; the
   [daughterboard README](daughterboard/README.md#before-ordering) names two.

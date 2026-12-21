@@ -77,8 +77,8 @@ From the motherboard's self-order list, in this order:
    and the case floor. The mounting holes go through the whole 8 mm body, so shorter screws (the 10 mm ones listed
    before 2026-11-23) do not reach the nut. Bend the leads so the body lies flat before you solder them, then tighten
    the nuts only until the body is snug: it is plastic. The barb's position on the footprint was taken from a photo: check it against your part.
-3. **Wideband header J2** (Molex Micro-Fit 43045-0802, right-angle). Its mating face sits on the board's bottom edge. Pin map:
-   [INSTALL.md](INSTALL.md#header-pin-maps). Its pin order is a guess: meter the cable before you use it.
+3. **Wideband header J2** (JST S08B-PUDSS-1, side entry). Its mating face sits on the board's bottom edge. Its pin map,
+   with the AEM harness's wire colours, is in [INSTALL.md](INSTALL.md#header-pin-maps) and printed beside the header.
 4. **Add-on header J5**, if you will use it (Molex Micro-Fit 43045-2012, vertical; the latch faces the daughterboard and the
    silkscreen names its pins). Pin map: [INSTALL.md](INSTALL.md#header-pin-maps).
 5. **1989-95 board:** the option-jumper headers JP5 and JP6, if not already fitted. Leave the shunts for

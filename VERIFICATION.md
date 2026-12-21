@@ -993,6 +993,48 @@ change: JD1 / JD2 become rows of SMD lands, the standoff holes go, and the parts
 - **1989-95:** the tab pours of the injector clamps D3 / D4 stayed under the module when the clamps moved out, with
   nothing joined to them. They are gone; the clamps are not fitted with a rev 0.10 or later daughterboard.
 
+### Motherboards rev 0.24 / 0.20 / 0.21: AEM's harness connector again (2026-12-21)
+
+Desk checks only: nothing of this revision has been built, and no harness has been plugged in.
+
+- **What changed:** J2 is a JST PUD side-entry header (S08B-PUDSS-1) for AEM's sensor harness 30-3427, where the Micro-Fit 2x4
+  stood (same place on the bottom edge, middle 45 mm from the left edge). Its nets, by AEM's table (manual 10-0300, connector B):
+  1 RT, 2 heater -, 3 VM, 5 IP, 6 UN, 8 heater +; 4 and 7 empty. No other part moved: `placement_drift.py`, 0 parts differ from the
+  design scripts on all four boards. The heater fuse F1 is the 5 A part of the boards before.
+- **Not shown:** that AEM's pin numbers are JST's circuit numbers (AEM does not say; the photo evidence is under
+  [rev 0.13 / 0.9](#motherboards-rev-013--09)), and that the plug latches in this header.
+- **Copper:** every track and via was taken off and the board routed again from nothing (`scripts/mb_rev24.sh`), 0 connections
+  open; no track was placed by hand. After the router, scripts add the second vias, cut in the router's 0.1 mm T-joints
+  (`mb_tjoin.py`: 0 / 1 / 1 / 2) and give ground pads left on one spoke a ground track (`mb_spokes.py`: 0 / 0 / 2 / 3 pads).
+  Against the boards before:
+
+| | 1989-95 | 1996-97 | 1999-2000 | 2001-05 |
+|---|---|---|---|---|
+| Signal track, mm | 4963 -> 4992 | 4125 -> 4180 | 4735 -> 4755 | 4908 -> 4987 |
+| Signal vias | 139 -> 156 | 126 -> 119 | 159 -> 179 | 169 -> 196 |
+| Battery feed, mm (1.2 mm wide) | 290.4 -> 290.4 | 199.3 -> 198.1 | 204.8 -> 206.0 | 318.1 -> 317.7 |
+| Battery-feed vias, all in threes | 6 -> 6 | 6 -> 6 | 6 -> 6 | 9 -> 9 |
+| Injector vias without a twin | 1 -> 0 | 1 -> 0 | 2 -> 0 | 3 -> 1 |
+| Sensitive track within 0.6 mm of a switching one, mm | 65 -> 60 | 71 -> 97 | 88 -> 105 | 85 -> 62 |
+
+- **Injector outputs first:** `scripts/mb_rev24_nets.txt` routes the four injector outputs straight after the supply and the
+  heater (all 0.8 mm wide, as before), which leaves room for the second via. Sixteen orders were tried on every board; this one
+  doubles every injector via on 1989-2000. The one left single on 2001-05 is on injector 4's output at (181.0, 78.2): one
+  injector, about 1 A, through a 0.35 mm hole.
+- **Heater:** heater + is 12.5 mm of track and heater - 93.0 mm (were 9.4 and 90.4), both 1.0 mm wide, on the top side with no via.
+- **Battery feed:** not computed again. The feed is the same copper to within 1.2 mm of length and its vias stand in the same
+  groups of three, so the currents and drops of rev 0.22 / 0.18 / 0.19 below are taken to stand.
+- **Close-running tracks:** the trim-resistor wire no longer runs beside heater - (27 mm on every board before). On 1996-97 the cam
+  and crank inputs now run 24 to 45 mm beside ignition outputs, which are 5 V logic signals; on 1999-2000 the sense wire runs
+  23 mm beside heater -. Not judged further: the figure is a count of length, not of coupled noise.
+- **Checks:** schematic against layout 0 mismatches (235 / 200 / 209 / 217 pads); KiCad 9 DRC 0 errors, 0 unconnected, no starved
+  thermals, no loose track ends (the only warnings are J2's widened silkscreen and footprints that differ from the library);
+  `via_hole_gap.py`, `jlc_spacing.py`, `jlc_fab_check.py` (copper 0.40 mm from the edge), `silk_clean.py --check` and
+  `mb_gnd_islands.py` clean; `check_lcsc.py` 409 parts, 0 mismatches. `board_checks.py`: 1598 OK, 265 CHECK, 8 FAIL, the same as
+  the boards before (four of the FAILs are the tool's own misfit on J2, [TODO.md](TODO.md)).
+- **Tool fault found:** `mb_spokes.py` looked a pad up by its number alone; the USB-C socket has four shell pegs numbered S1, so on
+  1996-97 it repaired the wrong one and left a starved thermal. It now takes the pad nearest the reported place.
+
 ### Motherboards rev 0.22 / 0.18 / 0.19: parts away from the lands, J5 turned (2026-12-12)
 
 Desk checks only: nothing of this revision has been built.

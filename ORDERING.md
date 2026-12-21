@@ -1,7 +1,7 @@
 # Ordering the boards
 
-How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.23
-(1989-95), 0.19 (1996-97) and 0.20 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
+How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.24
+(1989-95), 0.20 (1996-97) and 0.21 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
 
@@ -147,7 +147,7 @@ These need the board re-routed. None stops a rev 0.15 board from working; they a
 ## 7. Cost
 
 Parts per board, as priced on 2026-11-17 for the revisions named, **one or two revisions back**: the costed BOMs have not been run
-for rev 0.15 / 0.23 / 0.19 / 0.20. J2 and J5 are different parts there ($1.59 and $2.92 each at LCSC on 2026-12-12). The figures cover parts only; the board itself and assembly fees are
+for rev 0.15 / 0.24 / 0.20 / 0.21. J5 is a different part there ($2.92 at LCSC on 2026-12-12); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
 

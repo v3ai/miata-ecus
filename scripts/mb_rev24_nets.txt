@@ -1,0 +1,34 @@
+# per-net widths (mm) and order for the router, rev 0.24 / 0.20 / 0.21 (mb_rev24.sh): as mb_rev21_nets.txt, and the
+# injector outputs are routed first, after the supply and the heater. The router changes layer through one 0.35 mm
+# hole and mb_rev21_finish.py adds a second beside it where there is room; routed in this order there is room at
+# every injector via on 1989-2000 and at all but one on 2001-05 (sixteen orders were tried: which of the four outputs
+# is also kept from being moved for later nets). The router's patterns are * and ? only: one line a net.
+VBAT_IN      width=1.2 protect priority
+*/HTR_PWR    width=1.0 protect priority
+LSU_HTR_N    width=1.0 protect priority
+IAC_12V      width=0.8
+OCV_12V      width=0.8
+HARN_2Y      width=0.8
+HARN_2Z      width=0.8
+OUT_INJ1     width=0.8 priority
+OUT_INJ2     width=0.8 priority
+OUT_INJ3     width=0.8 protect priority
+OUT_INJ4     width=0.8 priority
+OUT_IACV     width=0.8
+OUT_VVT      width=0.8
+OUT_BOOST    width=0.8
+*/AUX_VBAT   width=0.8
+OUT_ALT      width=0.6
+OUT_FP       width=0.5
+OUT_MAINRLY  width=0.5
+OUT_AC       width=0.5
+OUT_FAN      width=0.5
+OUT_CEL      width=0.4
+OUT_TACH     width=0.4
+OUT_LS7      width=0.4
+OUT_IGN?     width=0.4
+VIGN_IN      width=0.4
+V5_SENS      width=0.4
+V5_EXT       width=0.4
+USB_VBUS     width=0.4
+IN_MAP       width=0.4

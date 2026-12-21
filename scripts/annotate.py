@@ -44,7 +44,7 @@ def assembled_labels(y):
         ('mb:J5', 'Add-on header (J5)', '20-pin Micro-Fit plug, 20 AWG wire: boost valve, knock sensor, coils 3 and 4, flex-fuel and nitrous inputs, '
                                         'CAN bus, 5 V and 12 V.'),
         ('mb:J4', 'USB-C (J4)', 'Tuning with TunerStudio, logging and firmware updates.'),
-        ('mb:J2', 'Wideband oxygen sensor (J2)', 'For Innovate’s LSU 4.9 cable. The pin order is a guess: check the cable with a meter first.'),
+        ('mb:J2', 'Wideband oxygen sensor (J2)', 'Takes AEM’s X-Series sensor harness (30-3427) to a Bosch LSU 4.9. No separate controller needed.'),
         ('mb:F1', 'Sensor-heater fuse (F1)', 'Resets itself when it cools. Feeds the wideband sensor’s heater.'),
         ('mbhole:0', 'Case screw holes (6)', holes),
     ]
@@ -67,7 +67,7 @@ MB_COMMON = [
     ('mb:U2', 'MAP sensor', 'Lies flat, held by two M3 × 16 screws: heads under the board, locknuts on top.'),
     ('mb:J5', 'Add-on header (J5)', 'Molex Micro-Fit 3.0, 2×10. Pin names are printed above and below it.'),
     ('mb:J4', 'USB-C (J4)', None),
-    ('mb:J2', 'Wideband oxygen sensor (J2)', 'Micro-Fit 3.0, 2×4, for Innovate’s cable. Pin order is a guess: meter the cable first.'),
+    ('mb:J2', 'Wideband oxygen sensor (J2)', 'JST PUD header for AEM’s sensor harness. The wire colours are printed beside it.'),
 ]
 MB_EXTRA = {
     '8995': [('mb:R38', 'Injector links (R38, R39)', 'Fitted on 1994–95. Empty on 1989–93, unless the car is rewired with one wire per injector. Never R39 on a 1989–93 automatic.'),
@@ -292,7 +292,7 @@ def boards(args):
             suffix, name, folder, _, _ = YEARS[y]
             rev = open(os.path.join(VIEWER, 'index.html'), encoding='utf-8').read().split(f"'{y}': {{")[1].split("rev:'")[1].split("'")[0]
             foot = (f'Drawn from the design files: {name} motherboard rev {rev}, daughterboard rev {DAUGHTER_REV}. '
-                    'The MAP sensor and the heater fuse are simplified models. scripts/annotate.py redraws this picture.')
+                    'The oxygen sensor plug, the MAP sensor and the heater fuse are simplified models. scripts/annotate.py redraws this picture.')
             for bare in (False, True):
                 geo = pg.evaluate(VIEW_JS, {'year': y, 'bare': bare})
                 time.sleep(args.settle)
@@ -332,11 +332,12 @@ AUX_NAMES = {1: ('CAN L', ''), 2: ('GND', 'Ground'), 3: ('GND', 'Ground: use it 
 AUX_NETS = {1: 'CAN_L', 2: 'GND', 3: 'GND', 4: 'V5_EXT', 5: 'IN_FLEX', 6: 'VR2_N', 7: 'VR1_N', 8: 'IN_KNOCK', 9: 'OUT_ALT', 10: 'OUT_IGN4',
             11: 'CAN_H', 12: 'GND', 13: 'AUX_VBAT', 14: 'IN_N2O', 15: 'IN_AFR', 16: 'VR2_P', 17: 'VR1_P', 18: 'OUT_MAINRLY', 19: 'OUT_BOOST',
             20: 'OUT_IGN3'}
-# J2 is meant for Innovate's LSU 4.9 cable; the order is a guess, the Bosch plug's own (mb_common.py, TODO.md)
-LSU_NETS = {1: 'LSU_IP', 2: 'LSU_VM', 3: 'LSU_HTR_N', 4: 'HTR_PWR', 5: 'LSU_RT', 6: 'LSU_UN', 7: '', 8: ''}
-LSU_NAMES = {1: ('IP', 'Pump current'), 2: ('VM', 'Reference'), 3: ('H−', 'Heater −'), 4: ('H+', 'Heater +12 V, through fuse F1'),
-             5: ('RT', 'Trim resistor: very likely missing in Innovate’s cable'), 6: ('UN', 'Sense cell'),
-             7: ('–', 'empty'), 8: ('–', 'empty')}
+# J2 takes AEM's X-Series sensor harness: pin numbers, names and wire colours from AEM's 30-0300 instructions
+LSU_NETS = {1: 'LSU_RT', 2: 'LSU_HTR_N', 3: 'LSU_VM', 4: '', 5: 'LSU_IP', 6: 'LSU_UN', 7: '', 8: 'HTR_PWR'}
+LSU_NAMES = {1: ('Trim', 'green wire · LSU trim resistor (RT)'), 2: ('H−', 'white · heater −'), 3: ('COM', 'orange · reference (VM)'),
+             4: ('–', 'empty'), 5: ('Pump', 'red · pump current (IP)'), 6: ('Sense', 'black · sense cell (UN)'),
+             7: ('–', 'empty'), 8: ('H+', 'brown · heater +12 V, through fuse F1')}
+WIRE = {1: '#2e9c4a', 2: '#f2f2f2', 3: '#f08a24', 5: '#d6402b', 6: '#111111', 8: '#7a4a21'}     # AEM harness wire colours
 
 
 def pinouts(args):
@@ -399,10 +400,10 @@ svg text{{font-family:Inter,"DejaVu Sans",Arial,sans-serif}}
 <div class="grid">
 <div class="card"><h2>J5 · Add-on header (Molex Micro-Fit 3.0, 2×10)</h2><p class="what">Everything the stock harness has no wire for. Plug 43025-2000, terminals 43030 (tin), 20–24 AWG.</p>
 <div class="row">{diagram('J5', AUX_NAMES, 15, 15, 'The pads as soldered; the latch is on the upper side. The pin names are printed above and below the header.')}</div></div>
-<div class="card"><h2>J2 · Wideband sensor (Molex Micro-Fit 3.0, 2×4)</h2><p class="what">Meant for Innovate’s LSU 4.9 cable. <b>The pin order is a guess:</b> Innovate publishes none. Meter the cable before plugging it in.</p>
-<div class="row">{diagram('J2', LSU_NAMES, 30, 15, 'The pads as soldered. This is the order of the Bosch LSU 4.9 plug itself, pin for pin.')}</div></div>
+<div class="card"><h2>J2 · Wideband sensor (JST PUD, 2×4, 2 mm)</h2><p class="what">Takes AEM’s X-Series sensor harness 30-3427, which has the Bosch LSU 4.9 plug on its other end. The ring round each pad is the harness wire’s colour.</p>
+<div class="row">{diagram('J2', LSU_NAMES, 44, 15, 'The pads as soldered, pin 1 on the left. Odd pins are the row away from the board edge. AEM does not say that its pin numbers are JST’s: the same colours are printed on the board beside the connector, so compare them with the harness before the first use.', WIRE)}</div></div>
 </div>
-<p class="foot">Pad positions are read from the motherboard PCB files, and the signal on each pin is checked against them, by scripts/annotate.py.</p></div>"""
+<p class="foot">Pad positions are read from the motherboard PCB files, and the signal on each pin is checked against them, by scripts/annotate.py. The J2 pin functions and wire colours are from AEM’s instructions for the 30-0300 gauge.</p></div>"""
     with sync_playwright() as p:
         br = p.chromium.launch()
         pg = br.new_page(viewport={'width': 1500, 'height': 900}, device_scale_factor=1.5)

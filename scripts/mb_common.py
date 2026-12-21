@@ -42,17 +42,21 @@ def common_parts():
     # 5 A hold / 10 A trip, 30 V); the heater switch Q101 (VND14NV04) limits its own current.
     add('F1', '5A hold', 'Fuse:Fuse_2920_7451Metric', 'C19078763', {1: 'VBAT_IN', 2: 'HTR_PWR'},
         'Resettable fuse for the LSU heater supply (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V)')
-    # Rev 0.21 / 0.17 / 0.18: Molex Micro-Fit 3.0 2x4, right-angle, mating face on the bottom edge, for Innovate
-    # Motorsports' LSU 4.9 sensor cable (38870 / 38900 / 38890; its controller end is a 43025-0800 receptacle).
-    # THE PIN ORDER IS A GUESS: Innovate publishes none. It is the Bosch plug's own order (pin n = Bosch pin n: 1 IP,
-    # 2 VM, 3 heater -, 4 heater +, 5 trim resistor RT, 6 UN; 7 and 8 empty). Meter a cable before plugging one in, then
-    # put it right here and in mockup_8995.J2 (TODO.md). The cable very likely has no RT wire, which the wideband needs
-    # (mockups/2026-12_1989-95). (Before: JST PUD for AEM's 30-3427 harness.)
-    add('J2', 'Innovate LSU 4.9 cable', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal', '',
-        {1: 'LSU_IP', 2: 'LSU_VM', 3: 'LSU_HTR_N', 4: 'HTR_PWR', 5: 'LSU_RT', 6: 'LSU_UN', 7: '', 8: ''},
-        'Wideband sensor cable, Innovate 38870 / 38900 / 38890 (Bosch LSU 4.9). Molex Micro-Fit 3.0 2x4 right-angle '
-        'header 43045-0802. PINOUT IS A GUESS, meter the cable first: 1 pump (IP), 2 reference (VM), 3 heater -, '
-        '4 heater +, 5 trim resistor (RT), 6 sense (UN); 7 and 8 empty')
+    # The wideband connector takes AEM's X-Series sensor harness (30-3427), 8 positions. AEM's instructions for the
+    # 30-0300 gauge (document 10-0300, 2017) give the pin functions and wire colours (1 trim, 2 heater -, 3 common,
+    # 5 pump, 6 sense, 8 heater +) and name the replacement terminal: JST SPUD-001T-P0.5. That is the contact of JST's
+    # PUD series (2.0 mm pitch, two rows, locking; housing PUDP-08V-S, 3 A a contact), so the board header is the PUD
+    # side-entry header S08B-PUDSS-1. JST numbers the circuits 1/2 in the first column, odd numbers in the row away
+    # from the mating face; that AEM's pin numbers are JST's is not stated by AEM: the wire colours are on the
+    # silkscreen to check a harness against.
+    # History: this header up to rev 0.20 (1989-95) / 0.16 (1996-97) / 0.17 (1999-2005); a Micro-Fit 3.0 2x4 for
+    # Innovate's LSU 4.9 cable on the three revisions after (that cable has no wire for the trim resistor, which the
+    # wideband reads); AEM's again from rev 0.24 / 0.20 / 0.21 (scripts/mb_rev24.py), where the Micro-Fit stood.
+    add('J2', 'AEM 30-3427', 'Connector_JST:JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal', '',
+        {1: 'LSU_RT', 2: 'LSU_HTR_N', 3: 'LSU_VM', 4: '', 5: 'LSU_IP', 6: 'LSU_UN', 7: '', 8: 'HTR_PWR'},
+        'Wideband sensor harness AEM 30-3427 (to a Bosch LSU 4.9). JST PUD side-entry header S08B-PUDSS-1. AEM pin: '
+        '1 trim (RT, green), 2 heater - (white), 3 common (VM, orange), 5 pump (IP, red), 6 sense (UN, black), '
+        '8 heater + (brown); 4 and 7 empty')
     # Rev 0.10: no air-temperature connector or jumper any more: the stock sensor wire goes straight to the input
     # (year modules map their air-temperature cavity to IN_IAT).
 

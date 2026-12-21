@@ -378,17 +378,17 @@ const DAUGHTER = {
 // one motherboard per harness family; all share the daughterboard and its position
 // slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.23', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.24', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
            slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
            extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
                   ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
-  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.19', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.20', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
            slug:'1996-97', car:'NA Miata with OBD-II', sold:[['1996–97','1996-97']],
            extra:[['D1','Idle valve diode']]},
-  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.20', hdr:'TE 178780-1, 76 positions (the car’s four plugs)', prov:true,
+  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.21', hdr:'TE 178780-1, 76 positions (the car’s four plugs)', prov:true,
            slug:'1999-2000', car:'NB Miata', sold:[['1999–2000','1999-2000']],
            extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
-  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.20', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
+  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.21', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
            slug:'2001-05', car:'NB Miata with VVT', sold:[['2001–05','2001-05']],
            extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode'],['D1','Idle valve diode']]},
 };
@@ -403,11 +403,11 @@ function assembly(y){
            ['Daughterboard', 'Rev 0.15, 125 × 70.5 mm, 6 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, USB-C, MAP sensor (left to right)'],
            ['Parts','<span id="partcount"></span>']],
-    notes:'The harness plug, the Micro-Fit plugs and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
-      + 'The MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
+    notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
+      + 'The oxygen sensor plug, the MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
     items:[{k:'mb:J1', name:'Harness plug', note:'The car’s own ECU plugs go in here.'},
       {k:'mb:U2', name:'MAP sensor', note:'Takes the vacuum hose from the intake manifold.'},
-      {k:'mb:J2', name:'Oxygen sensor plug', note:`For a ${LSU} on Innovate’s cable. The pin order is a guess: meter the cable before you plug it in.`},
+      {k:'mb:J2', name:'Oxygen sensor plug', note:`For a ${LSU} on AEM’s X-Series sensor harness (30-3427). The wire colours are printed beside it.`},
       {k:'mb:J4', name:'USB-C', note:'For the laptop: tuning and firmware updates.'},
       {k:'mb:J5', name:'Add-on header', note:'20 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
       {k:'d:D5', ...LIGHTS}, {k:'d:J4', ...CARD}, {k:'d:U1', ...CPU}, {k:'d:U102', ...WBO}],

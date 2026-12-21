@@ -59,38 +59,21 @@ item links to them.
 What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
 tested yet are under *Build and test on hardware*.
 
-### Current boards (daughterboard rev 0.15, motherboards rev 0.23 / 0.19 / 0.20)
-- [ ] **J2: change pins 5 to 8 for Innovate's cable.** Its wiring drawing (old part numbers 3887, 3889, 3890) turned up on 2026-12-14. Pin
-  *n* of the cable meets pin *n* of J2 (checked against Molex's drawing SD-43045-001 and a drawing of the 43025 housing). Pins 1 to 4 were
-  guessed right, 5 to 8 were not:
-
-  | J2 pin | Boards now (rev 0.23 / 0.19 / 0.20) | Innovate's cable | Change to |
-  |---|---|---|---|
-  | 1 | IP | IP (Bosch pin 1) | - |
-  | 2 | VM | VM (Bosch pin 2, two wires) | - |
-  | 3 | heater - | heater - (Bosch pin 3) | - |
-  | 4 | heater + | heater + (Bosch pin 4) | - |
-  | 5 | RT | **UN** (Bosch pin 6) | UN |
-  | 6 | UN | **shield** | 0 ohm link: GND for this cable, RT for a lead with all six wires |
-  | 7 | empty | heater -, second contact | heater - |
-  | 8 | empty | heater +, second contact | heater + |
-
-  **As the boards are, the wideband cannot work with this cable** (its sense wire lands on RT). Change `J2` in `scripts/mb_common.py` and
-  `scripts/mockup_8995.py`, reroute the four motherboards, and fix the print on the board, INSTALL.md, README.md and the parts lists. Still
-  meter a real cable (38900) before the first use. Check its terminal plating too: J2's header is gold.
-- [ ] **Innovate's cable has no trim-resistor (RT) wire** (the drawing confirms it: Bosch pin 5 goes nowhere), and our wideband needs it: without
-  RT, lambda 0.80 reads about 0.71 (100 ohm trim), so the engine would be leaned out under load. Decide: add free-air calibration to
-  the wideband firmware, as Innovate's own controllers do, or sell and recommend only a lead with all six wires, e.g. Haltech HT-010719
-  ([evidence](mockups/2026-12_1989-95/README.md)).
+### Current boards (daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21)
+- [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST
+  rates its contacts at 3 A, and F1 holds 5 A and trips at 10 A. In normal use the heater stays inside the rating (up to about 2.8 A
+  for the first seconds from cold, about 1 A warm), but a fault drawing 3 to 10 A is not switched off. Decide: a 4 A fuse
+  (LUTE 2920L400/30GR, C19078761, same pads; it holds 2.65 A at 60 °C), or the 3 A one with a gentler warm-up in the wideband
+  firmware. The harness's wire gauge is not published: AEM has been asked (2026-12-21).
 - [ ] **1996-2005 boards may not bolt into the case:** their outline and holes are the 1990-95 ones, on the November boards too
   (*Figure out the case holes*, under Next).
 - [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
   the other boards drill 1.3 mm). The 1.5 mm pads must grow with them. Until then test-fit the 174917-6 before soldering, and ream a hole
   by hand if a pin binds ([ORDERING.md](ORDERING.md#6-not-in-this-release)).
 - [ ] **A wideband wire shorted to battery burns a resistor on the daughterboard** (N3). The only real failures left in
-  `board_checks.py`: the trim-resistor wire (J2 pin 5) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 1) R110
-  (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. Heater + is on the pin next
-  to the trim-resistor wire. Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
+  `board_checks.py`: the trim-resistor wire (J2 pin 1) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 5) R110
+  (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. In J2, heater + (pin 8)
+  sits beside the sense wire (pin 6) and an empty position, not beside either of those two. Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
 - [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
   resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
@@ -137,6 +120,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   ([VERIFICATION.md, Open items](VERIFICATION.md#open-items)).
 - [ ] **Board temperature at sustained high rpm** (Heat, N8): measure the module on a motherboard, in its case, at
   load ([VERIFICATION.md](VERIFICATION.md#open-items)).
+- [ ] **Plug an AEM 30-3427 harness into J2** (nobody has): the plug must latch in the JST header, the wire colours must match the print
+  beside it, and each J2 pin must reach the sensor-plug pin [INSTALL.md](INSTALL.md#header-pin-maps) gives. AEM's pin numbers are taken
+  to be JST's circuit numbers; AEM does not say so. Measure the opening the plug needs in the case edge, and write it into INSTALL.md.
 - [ ] **Try the daughterboard key:** measure D5's height on a real board (data sheets say 2.0-2.44 mm) and check that a module
   turned round cannot reach its lands.
 - [ ] **J5's plug under the lid:** measure the height left above J5 in each stock case with the 43025-2000 plug and its wires
@@ -170,7 +156,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   hold since rev 0.23 / 0.19 / 0.20 (about 3.3 A at 60 °C, 2.2 A at 85 °C). Check both data sheets against the boost valve and
   the sensor's warm-up; on the first build, log the heater current with the board hot
 - [ ] **Heater feed in a partial short:** F1 (5 A hold) trips only above 5 to 10 A, so a fault drawing 5 to 10 A runs on through
-  the 1 mm heater track and the 1.2 mm battery track. Decide at the next layout whether to widen them
+  the 1 mm heater track, the 1.2 mm battery track and J2's contacts (*Known faults*). Decide at the next layout whether to widen the tracks
   ([research](research/wire_and_connector_20awg_microfit.md)).
 - [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
   both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
@@ -190,8 +176,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
 - [ ] **ORDERING.md section 6 lists three faults that are fixed:** 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
   (D6 / R43) and the tach (R37). Take them out.
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.23 / 0.19 / 0.20) and AEM's harness: update
-  them when these boards go on sale (`scripts/render_photos.py`).
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.24 / 0.20 / 0.21), where J2 stands
+  elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
   year presets, builds, tests pass, but never run on hardware. Next: bench it (cEFI milestone M0), then the 1996-97
@@ -202,7 +188,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (`bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.15 / 0.23 / 0.19 / 0.20, and after each release
+  outside the repository. Regenerate them for rev 0.15 / 0.24 / 0.20 / 0.21, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -225,6 +211,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-21: **the wideband plug J2 takes AEM's sensor harness 30-3427 again** (JST PUD header, AEM's pin order, its wire
+  colours printed beside it) on every current motherboard, now rev 0.24 / 0.20 / 0.21; every motherboard track routed anew
+  ([CHANGES.md](CHANGES.md)). This replaces the two Innovate-cable faults listed here before (pins 5 to 8, no trim-resistor wire).
 - [x] 2026-12-15: **heater fuse F1 is 5 A hold** (LUTE 2920L500/30GR, C19078763) on every current motherboard, now rev 0.23 /
   0.19 / 0.20 ([CHANGES.md](CHANGES.md)). The November 2026 boards keep their 3 A part.
 - [x] 2026-12-14: **[About](https://singularityboards.com/about.html) and [board design](https://singularityboards.com/design.html) pages**

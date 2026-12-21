@@ -92,32 +92,38 @@ other way, and the signal on pin *n* here was on pin 21 − *n*. Earlier boards 
 numbers: use the guide that came with them. Wire choice, crimping and current limits:
 [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
 
-**J2, wideband sensor** (Molex Micro-Fit 3.0, 2×4, right-angle, on the bottom edge), meant for **Innovate Motorsports' LSU 4.9
-cable** (38900, 38870 or 38890).
+**J2, wideband sensor** (JST PUD side-entry header S08B-PUDSS-1: two rows of four at 2 mm, on the bottom edge), for
+**AEM's X-Series sensor harness 30-3427**, which has the Bosch LSU 4.9 plug on its other end and carries all six
+wires. Pin 1 is at the left. Pins 1 and 2 are the first column; odd pins are the row away from the board edge.
 
-> **J2's pin order is a guess. Do not plug a cable in before you have metered it.** Innovate publishes no pinout, so
-> the board uses the order of the Bosch plug itself. If the guess is wrong, the cable can
-> put the heater's 12 V on the pump-current wires, which **destroys parts of the wideband circuit** (simulated:
-> VERIFICATION.md, N3) and can destroy the sensor.
+| Pin | AEM's name | AEM harness wire | LSU 4.9 signal |
+|---|---|---|---|
+| 1 | Trim resistor | green | RT |
+| 2 | Heater − | white | H− |
+| 3 | COM | orange | VM, reference |
+| 5 | Pump current | red | IP |
+| 6 | Sense | black | UN, sense cell |
+| 8 | Heater + | brown | H+, 12 V through the board's 5 A fuse |
+| 4, 7 | not used | | |
 
-| Pin | LSU 4.9 signal | Bosch plug pin |
-|---|---|---|
-| 1 | IP, pump current | 1 |
-| 2 | VM, reference | 2 |
-| 3 | H−, heater | 3 |
-| 4 | H+, heater: 12 V through the board's 3 A fuse | 4 |
-| 5 | RT, trim resistor | 5 |
-| 6 | UN, sense cell | 6 |
-| 7, 8 | empty | |
+The pin functions and wire colours are from AEM's instructions for the 30-0300 gauge. The same instructions name the
+harness's replacement terminal, JST SPUD-001T-P0.5, which is the contact of JST's PUD connectors: that is how the
+connector was identified. AEM does not say that its pin numbers are JST's, and **nobody has plugged a harness into
+this board yet.** Check yours before plugging a sensor in: hold the plug with its latch up and look at the end the
+wires enter.
 
-Looking into the header from outside the edge, pins 1–4 are the lower row with 1 at the **right**, and 5–8 the upper
-row with 5 above 1. **Check with a meter,
-sensor unplugged:** each J2 pin must reach the same-numbered pin of the cable's sensor plug, and no other.
+| | left | | | right |
+|---|---|---|---|---|
+| Top row (latch side) | green | orange | red | empty |
+| Bottom row | white | empty | black | brown |
 
-**Innovate's cable very likely has no RT wire.** If pin 5 reads open, do not use it: the wideband then reads rich
-mixtures too rich (lambda 0.80 as about 0.71), and closed loop would lean the engine out under load. Use a lead that
-carries all six wires, such as Haltech's LSU 4.9 extension HT-010719, and fit a Molex 43025-0800 plug with **gold** 43030
-terminals to it ([why](mockups/2026-12_1989-95/README.md)).
+The same colours are printed on the board beside J2. **Stop if yours differ:** a wrong order can put the heater's
+12 V on the pump-current wires, which destroys parts of the wideband circuit (simulated: VERIFICATION.md, N3) and can
+destroy the sensor. Then check with a meter, sensor unplugged, that each J2 pin reaches the sensor-plug pin the table
+gives (Bosch plug: 1 IP, 2 VM, 3 H−, 4 H+, 5 RT, 6 UN) and no other.
+
+**This connector is new** (motherboards rev 0.24 / 0.20 / 0.21 and later). The three revisions before had a Micro-Fit
+2×4 here, in a pin order that fits no ready-made cable we know of: use the guide that came with the board.
 
 **1989–95 motherboard: check the year links and the two jumpers.** From rev 0.19 the pins that differ between
 1989–93 and 1994–95 are on 0 Ω links that JLCPCB fits for the years you ordered (two assembly versions of the one
@@ -147,8 +153,8 @@ Everything is on the [parts page](additional-parts/shopping_list.html), with qua
 
 - The ECU, assembled and flashed. If you built your own, see [BUILD.md](BUILD.md).
 - **Your stock ECU's case.** The board goes in it (1990–95; the 1996–2005 fit is unchecked).
-- A **Bosch LSU 4.9** wideband sensor (0 258 017 025), genuine, and a **lead from it to J2 that carries all six
-  wires** ([J2 pin map](#header-pin-maps)).
+- A **Bosch LSU 4.9** wideband sensor (0 258 017 025), genuine, and **AEM's X-Series sensor harness 30-3427** from it
+  to J2 ([J2 pin map](#header-pin-maps)).
 - Nothing for air temperature: the ECU reads the car's own sensor ([Air temperature](#7-air-temperature)). Only a car
   whose airflow meter comes out needs a GM open-element sensor (Delphi 25036751 type) and two terminals or splices.
 - **Vacuum hose**, 3–4 mm inside diameter, about 3 m, and a **4 mm barbed tee**.
@@ -198,7 +204,7 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 
    | Opening | Centre from the left edge | Notes |
    |---|---|---|
-   | Wideband plug (J2) | 45 mm | About 15 × 10 mm, from the board's top face up |
+   | Wideband plug (J2) | 45 mm | The header is 10 mm wide. Mark the opening from the harness plug itself, from the board's top face up |
    | USB-C (J4) | 80 mm | |
    | MAP hose | 114.9 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
 
@@ -331,9 +337,10 @@ manifold. The engine will not run properly without it.
 1. **Fit the sensor in place of the stock front oxygen sensor**, the one nearest the engine, before the catalytic
    converter. The LSU 4.9 has the same M18 × 1.5 thread. A weld-in bung is only needed to keep the stock sensor too.
 2. **Use a genuine Bosch sensor.** Copies read wrongly.
-3. **The lead to J2 must carry all six wires, RT included** ([J2 pin map](#header-pin-maps)). J2's pin order is a guess at
-   Innovate's cable: **check every wire with a meter before the first use.** Keep the lead short: Bosch asks for no
-   more than 1.5 m between the sensor and its own controller.
+3. **The lead is AEM's X-Series sensor harness 30-3427**: sensor plug on one end, J2 on the other
+   ([pin map](#header-pin-maps)). **Unchecked: nobody has plugged one into this board yet.** Before the first use,
+   compare the harness's wire colours with the print beside J2, and check with a meter that each J2 pin reaches the
+   sensor-plug pin the table gives. The harness is 1.8 m (72 in) long.
 4. Route it through the firewall with the MAP hose, clear of the exhaust, and tie it up.
 5. Leave the stock oxygen sensor's plug unconnected and tie it back.
 6. **Check:** engine running and warm, TunerStudio shows a lambda reading that moves when you blip the throttle.
@@ -465,7 +472,10 @@ Where this guide's car-specific facts come from:
   [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md).
 - Hose size for the MAP sensor: NXP application note
   [AN1513](https://www.nxp.jp/docs/en/application-note/AN1513.pdf).
-- Wire and connector choice for J5 and J2: [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
+- Wire and connector choice for J5: [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
+- Wideband harness pins and wire colours: AEM's
+  [X-Series wideband gauge instructions](https://static.summitracing.com/global/images/instructions/avm-30-0300.pdf)
+  (10-0300, page 3).
 - Coil-on-plug: the [FOME Miata COP conversion page](https://wiki.fome.tech/Vehicle-Specific/Mazda-MX5-Miata/Miata-COP-Conversion/).
 - The stock air-temperature sensor's curve: Mazda's 1990 workshop manual (airflow meter THA-E2: 13.6–18.4 kΩ at
   −20 °C, 2.21–2.69 kΩ at 20 °C, 493–667 Ω at 60 °C) and the 2005 manual (2.21–2.69 kΩ at 20 °C, 0.29–0.354 kΩ at
