@@ -5,9 +5,63 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
-- [ ] **Decide what to do about the first verification run's findings** ([record](VERIFICATION.md#verification-run-of-2026-12-21);
+- [ ] **Decide the first verification run's findings,** D1 to D18 ([record](VERIFICATION.md#verification-run-of-2026-12-21);
   [checklist](verification/README.md): 351 points, 50 known wrong, 144 to measure on a bench and 66 in a car, 62 open, 29 right).
-  The run fixed nothing: each fix is its own step. "Run verification on the boards" means one such run.
+  The run fixed nothing: each fix is its own step. Each line gives the choices; "Suggested" is the run's recommendation. The faults
+  are described under [Known faults on the boards](#known-faults-on-the-boards), by the same checklist numbers. "Run verification on
+  the boards" means one such run.
+  - [ ] **D1: one shorted sensor 5 V wire stalls the engine** (PWR-01, INP-01, SAFE-01). (1) Feed the crank and cam pull-ups from a
+    5 V that stays on the board, still through D35: a new daughterboard revision. (2) Keep the circuit and put a small resettable
+    fuse on J5 pin 4, so that an add-on cannot do it. (3) Accept it and correct the safety table. Suggested: 1, in one daughterboard
+    revision with D2; correct the safety table in any case.
+  - [ ] **D2: bare debug pads (J102) under the module, 0.1 mm above motherboard ground** (WB-24, MCU-05). (1) Cover J102 with solder
+    mask, or remove it, on the daughterboard. (2) Keep copper and vias out from under it on the four motherboards. (3) Polyimide
+    tape over J102 before the module is soldered down, written into BUILD.md. Suggested: 3 now, 1 with D1, 2 at the next motherboard
+    revision.
+  - [ ] **D3: heater fuse F1 (5 A) against the wideband plug's 3 A contacts** (WB-04, WB-05, WB-27). (1) Keep 5 A, as AEM fuses the
+    same harness; record it as accepted and correct the comment in `scripts/mb_common.py`. (2) The 4 A part: it holds 2.65 A at 60
+    °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
+    fuse. Suggested: 1, after two bench measurements: 5 A through J2 for 30 minutes (WB-06), and a cold-sensor warm-up with the
+    board at 60 to 70 °C (WB-07), where the 5 A part itself holds only 3.3 to 2.9 A.
+  - [ ] **D4: a wideband sense wire shorted to battery burns R108 / R110** (WB-03, WB-09). (1) Accept it and write the repair into
+    the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
+    resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
+  - [ ] **D5: an ignition pin released while running is not held low** (IGN-01). (1) Add the four ignition pins to the firmware's
+    parking list. (2) Lower RN1 to 4.7k. (3) Accept it and tell users to cycle the key after changing ignition pins. Suggested: 1.
+  - [ ] **D6: a first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). (1) Correct the fallback
+    in rusEFI's `readConfiguration()`, as a board patch and offered to rusEFI. (2) Write both copies once after an update, before
+    the user can Burn. (3) Accept it, with a sentence in the update notes: first Burn with the key held on, then check the year.
+    Suggested: 3 now, 1 with the next firmware work.
+  - [ ] **D7: parts rated to 85 °C are not in the thermal report** (THM-03). (1) 125 °C-grade parts on the same footprints, where
+    JLCPCB stocks them. (2) Add U11, U12, U15 and U102 to `board_thermal.py`'s report and the stated limits, and measure them in the
+    closed case. (3) Accept 34 / 50 °C case air as the limit for sustained high load. Suggested: 2 now and price 1; if the parts
+    cost little, change them in the same daughterboard revision as D1 and D2.
+  - [ ] **D8: three stock outputs that no preset drives** (OUT-26: purge 1989-95, pressure regulator 1994-95, VICS 1999-2000). (1)
+    Add presets. (2) Describe in INSTALL.md how to set each up by hand in TunerStudio. (3) Accept, per year. Suggested: 2 now, 1
+    after a car test, which the thresholds need.
+  - [ ] **D9: name the surface finish in ORDERING.md** (ASM-08): ENIG for the daughterboard, lead-free HASL (ENIG optional) for the
+    motherboards. Suggested: yes.
+  - [ ] **D10: USB-C socket's locating holes 0.194 mm from its own ground pads** (ASM-23). (1) Accept it with a recorded DRC
+    exclusion. (2) Trim the corners of the four outer pads. Suggested: 1.
+  - [ ] **D11: no firmware release, and the Firmware workflow is red** (FW-23, TOOL-21). (1) Fix the build date in
+    `firmware/wideband/build.sh`, rebuild the wideband image once, then push a `fw-v` tag to publish. (2) Publish now and repair the
+    check later. (3) Keep sending the .ini by hand. Suggested: 1, and reword firmware/README.md until then.
+  - [ ] **D12: November boards, R110 is 0.62 ohm** (NOV-01): replace it with 62 ohm (C17971) on every module before the wideband is
+    used ([BRING-UP.md](ordered-boards/2026-11/BRING-UP.md) step 1). Suggested: yes.
+  - [ ] **D13: November boards, R21 / R22 are not fitted** (NOV-02): fit the two 4.7k resistors (C23162; BRING-UP.md step 6).
+    Suggested: yes.
+  - [ ] **D14: November boards, no series resistor at the injector and valve drivers' inputs** (NOV-03). (1) Accept it for these
+    boards, written down. (2) Rework eight driver inputs per module by hand with 220 ohm. Suggested: 1.
+  - [ ] **D15: the MAP sensor MPX5700AP is "not recommended for new designs"** (SRC-01): buy the sensors for the next batch now; a
+    connector for an external sensor at the next motherboard revision. Suggested: yes.
+  - [ ] **D16: harness headers** (SRC-02): buy them before the boards, and add LCSC C5166246 (TE 178780-1) to the 1996-97 and
+    1999-2000 self-order lists. Suggested: yes.
+  - [ ] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
+    docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
+  - [ ] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
+    Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
+  - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
+    pictures and text* under [Tooling and docs](#tooling-and-docs)).
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
@@ -147,6 +201,13 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   1994-95, 1996-97, 1999-2000 and 2001-05, so any motherboard can be plugged in and run on the bench.
 - [ ] **Run each other year in a car:** 1989-93, 1994-95, 1999-2000, 2001-05 (each quickstart says "nothing here has
   been run in a car yet").
+- [ ] **First measurements on the first built module** (picked by the verification run; each checklist point says what result
+  passes): the heater path at 5 A for 30 minutes and a warm-up on a hot board (WB-06, WB-07, for D3); lambda against a reference
+  instrument from 0.8 to 1.2 (WB-01, WB-25); a forced processor fault with loads on, outputs off within 0.6 s (MCU-01, FW-10); +3V3
+  through a cranking dip, at least 2.7 V at the processor (MCU-10), and the +3V3 clamp with 0.25 to 1 A pushed in (INV-07, and
+  PWR-18 for Q20); temperatures in the closed case at high load, the 85 °C parts included (TOOL-15, THM-03, for D7); each year's
+  ignition output at the real igniter or coil, hot, at 7000 rpm (IGN-02); current and voltage drop in the single 12 V cavity
+  (PWR-05); the output fuses' hold current when hot (OUT-22, PWR-24).
 - [ ] **Measure an injector's inductance** with an LCR meter (A3); it sets every clamp energy and board temperature
   ([VERIFICATION.md, Open items](VERIFICATION.md#open-items)).
 - [ ] **Board temperature at sustained high rpm** (Heat, N8): measure the module on a motherboard, in its case, at
@@ -196,32 +257,63 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   passes, but that covers copper clearances; check part spacing too: courtyard overlaps (and whether the DRC rule
   for them is on), JLCPCB's assembly spacing rules, room for an iron or hot air to rework a part, tall parts
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
-- [ ] **MAP sensor MPX5700AP is NRND:** add a connector for an external sensor on the next motherboard revision; buy
+- [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): add a connector for an external sensor on the next motherboard revision; buy
   the sensors needed now ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
-- [ ] **Harness headers going obsolete** (TE: all four "not currently available"): buy ahead, plan a replacement
-  ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
+- [ ] **Harness headers: buy them before the boards** (SRC-02, D16). They are current parts: TE lists 174917-6, 178780-1 and 353830-5 as
+  Active ("not currently available" on TE's pages is TE's own web shop), and distributors held stock on 2026-12-21. LCSC holds few
+  (32 of C592838 and 18 of C5166246 that day; 353830-5 has no LCSC number). Check a 174917-6 listing against the footprint:
+  [ORDERING.md](ORDERING.md) warns of two pitches.
 
 ## Tooling and docs
-- [ ] **Checklist points known to be wrong in the tools and documents** ([verification/](verification/README.md); `scripts/verification_status.py --list FAIL`
-  lists them; the evidence is in the track files): OUT-31, THM-10, TOOL-02, TOOL-20, DOC-01, DOC-02, DOC-03, DOC-04, DOC-05, DOC-06, INV-01, INV-02, INV-03, INV-05.
-  Added by the run of 2026-12-21: MCU-24, MB-37, FW-02, FW-23, TOOL-03, TOOL-08, TOOL-21, TOOL-22, DOC-07, DOC-09, DOC-10, DOC-12, SRC-02, SRC-07, SAFE-01, INV-04,
-  INV-08, INV-09. In short: the 1989-95 pin table still names jumpers JP1 to JP4 (0 ohm links R38 to R42 since rev 0.19); old part names in
-  sources and documents (ULN2003, SN65HVD230, TCAN1042, a nitrous relay on J5-18); ORDERING.md lists three things as missing that the boards
-  now have; the unit-test records say 18 (19 ran and passed in CI); two self-order lists do not give the harness header's LCSC number; the
-  costed parts lists are a revision behind; the safety table has no row for a 3 to 10 A heater fault; no firmware release or .ini is
-  published and firmware/README.md points to the empty Releases page; the fault simulator always exits 1 and models the NB alternator wire
-  as a 4 ohm field; the firmware workflow has failed since 2026-11-24 (the wideband image carries its build date, so the byte-for-byte
-  check cannot pass on another day: fix the date in `firmware/wideband/build.sh`); the placement check reports J1, J2 and J102 turned on
-  the module; no check runs automatically when a board changes; the release scripts leave out the part-number and silkscreen checks.
-  In short: the README's daughterboard revision, the MAP barb's direction in BUILD.md, the switch pull-ups in firmware/README.md, a
-  comment citing a VERIFICATION section that does not exist, VERIFICATION.md's header and its safety table's fuses, a ULN2003 comment
-  in design.py, the four motherboard READMEs titled "rev 0.3", `reexport.sh` not stopping on some failed checks and not running under
-  KiCad 7, the fault simulator's old fuse values, CI's circuit simulation of an old circuit, and the emulation bench asserting the
-  wrong air-temperature curve.
-- [ ] **`board_checks.py` reports a misfit that is not there:** "J2 off by 0.600 mm" on all four motherboards. J2 there is the daughterboard's
+- [ ] **Checklist points known to be wrong in the tools and documents** ([verification/](verification/README.md);
+  `scripts/verification_status.py --list FAIL` lists them; the evidence is in the track files). No board or firmware change in any
+  of them. Decisions D17 and D18 under [Next](#next).
+  - **Documents** (D17):
+    - [ ] **DOC-02:** BUILD.md says the MAP sensor's barb points "toward the middle of the board"; on the board it points at the
+      edge.
+    - [ ] **INV-02:** the four motherboard READMEs are titled "rev 0.3" and name `rev0.0` fab files (`scripts/mb_readme.py` run
+      without the boards' revisions).
+    - [ ] **MB-37:** the 1989-95 pin table names jumpers JP1 to JP4; they have been 0 ohm links R38 to R42 since rev 0.19. Correct
+      the comments in `scripts/mb_na6.py` and regenerate.
+    - [ ] **DOC-03:** firmware/README.md, "First start", says the switch inputs have no pull-up and R20 to R22 are not fitted; R21
+      and R22 are.
+    - [ ] **DOC-05, SAFE-01:** VERIFICATION.md's safety table lists old fuses (0.5 A, 2 A) and relays "through the ULN2003", rates
+      the sensor 5 V short OK (D1) and has no row for a 3 to 10 A heater fault (D3).
+    - [ ] **FW-23:** firmware/README.md points to the empty Releases page (until D11).
+    - [ ] **DOC-01:** README's table gives the daughterboard as rev 0.14.
+    - [ ] **DOC-09:** ORDERING.md section 6 (the item below).
+    - [ ] **DOC-04:** a firmware comment cites a VERIFICATION section that does not exist.
+    - [ ] **DOC-06, THM-10:** VERIFICATION.md's header says daughterboard rev 0.10 and names the F407; rev 0.11, 0.12 and 0.14 have
+      no record.
+    - [ ] **DOC-07, DOC-10, OUT-31, MCU-24:** old part names and comments in sources and documents (ULN2003, SN65HVD230, TCAN1042, a
+      nitrous relay on J5-18).
+    - [ ] **DOC-12:** the records say 18 unit tests; 19 ran and passed in CI.
+    - [ ] **SRC-07:** the costed BOMs (the item below); README names costed files that do not exist.
+    - [ ] **SRC-02:** two self-order lists lack the harness header's LCSC number (D16).
+    - [ ] **INV-08:** documents disagree on what is released and what has been installed.
+    - [ ] **WB-05:** the comment in `scripts/mb_common.py` gives the heater switch as a reason for the 5 A fuse (after D3).
+    - [ ] **TOOL-22:** README says the placement check finds nothing (after the tool is corrected, below).
+  - **Tools and CI** (D18):
+    - [ ] **INV-01:** the fault simulator's fuse table holds old values (0.5 / 1 A, 3 / 5 A, 0.5 / 1 A; fitted are 1.1 / 2.2 A, 5 /
+      10 A, 1.1 / 2.2 A), so its verdicts on fused paths are too kind. First.
+    - [ ] **TOOL-03:** the fault simulator always exits 1: four of its eight FAILs are its own misreading of J2 (the item below),
+      and it cuts a list at six entries. Then run it again.
+    - [ ] **TOOL-21:** the Firmware workflow has failed since 2026-11-24: the wideband image carries its build date, so the
+      byte-for-byte check cannot pass on another day (read from the source, not yet proved by a rebuild). See D11.
+    - [ ] **INV-05, FW-02:** the emulation bench asserts GM's air-temperature curve where the firmware sets Mazda's; no recorded run
+      since 2026-11-14.
+    - [ ] **INV-03:** the circuit simulation CI runs is of the rev 0.5b / 0.6 circuit, and a FAIL there blocks a release.
+    - [ ] **TOOL-20:** the board checks need KiCad 9 and a small adapter that is not in the repository.
+    - [ ] **TOOL-02:** `scripts/reexport.sh` loses the exit code of some checks it runs, so a failed check does not stop a release.
+    - [ ] **TOOL-08:** the fault simulator models the NB alternator wire as a 4 ohm field; the record says it is a logic input.
+    - [ ] **TOOL-22:** the placement check reports J1, J2 and J102 turned 180° on the module (the board is right, the placement
+      script is behind), and the summary shows only the last board.
+    - [ ] **INV-04:** no check runs automatically when a board file changes.
+    - [ ] **INV-09:** the release scripts leave out the part-number and silkscreen checks; old labels in two tools.
+- [ ] **`board_checks.py` reports a misfit that is not there** (part of TOOL-03): "J2 off by 0.600 mm" on all four motherboards. J2 there is the daughterboard's
   lower edge, not the oxygen-sensor plug. The solder lands sit 0.3 mm outward on both edges on purpose (`LAND_OFF` in
   `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
-- [ ] **ORDERING.md section 6 lists three faults that are fixed:** 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
+- [ ] **ORDERING.md section 6 lists three faults that are fixed** (DOC-09): 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
   (D6 / R43) and the tach (R37). Take them out.
 - [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.24 / 0.20 / 0.21), where J2 stands
   elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
@@ -234,7 +326,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   footprint library).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
-- [ ] **Costed BOMs** (`bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
+- [ ] **Costed BOMs** (SRC-07; `bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
   outside the repository. Regenerate them for rev 0.15 / 0.24 / 0.20 / 0.21, and after each release
   ([README](README.md#making-a-release)).
 
