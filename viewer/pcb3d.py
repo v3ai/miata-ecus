@@ -8,6 +8,8 @@ writes (prefix '' = the daughterboard's historic names):
 Board-local world frame: mm, Y up, board bottom face at y = 0, centred on the outline's bbox.
 Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit plugs and microSD holder in detail (connectors.py),
 the MAP sensor, fuse, crystal and buttons below.
+Run it with KiCad 7's kicad-cli first on the PATH: the STEP file kicad-cli 9 writes comes through the conversion with
+no part colours, and every chip turns grey. The script stops if that happens (PLAIN_OK=1 goes on anyway).
 """
 import sys, os, json, math, subprocess, collections, re
 import numpy as np
@@ -236,6 +238,13 @@ for node in src.graph.nodes_geometry:
     col = tuple(int(c) for c in (vis.material.baseColorFactor[:3] if hasattr(vis, 'material')
                                  and vis.material.baseColorFactor is not None else (128, 128, 128)))
     groups[col].append(mesh); boxes.append(mesh.bounds)
+
+# The parts' colours come from the STEP export. If most meshes arrive with none (kicad-cli 9 does that), the models
+# and every picture made from them show grey parts: stop before anything is written from them.
+plain, total = len(groups.get((128, 128, 128), [])), sum(len(v) for v in groups.values())
+if total and plain > total / 2 and not os.environ.get('PLAIN_OK'):
+    sys.exit(f'{PRE}: {plain} of {total} part meshes have no colour after the STEP export, so the parts would be grey. '
+             'Run with KiCad 7\'s kicad-cli first on the PATH (PLAIN_OK=1 to go on anyway).')
 
 
 # procedural models for footprints without a usable KiCad model
