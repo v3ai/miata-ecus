@@ -72,9 +72,12 @@ tested yet are under *Build and test on hardware*.
   be reached once the module is soldered down.
 - [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST
   rates its contacts at 3 A, and F1 holds 5 A and trips at 10 A. In normal use the heater stays inside the rating (up to about 2.8 A
-  for the first seconds from cold, about 1 A warm), but a fault drawing 3 to 10 A is not switched off. Decide: a 4 A fuse
-  (LUTE 2920L400/30GR, C19078761, same pads; it holds 2.65 A at 60 °C), or the 3 A one with a gentler warm-up in the wideband
-  firmware. The harness's wire gauge is not published: AEM has been asked (2026-12-21).
+  for the first seconds from cold by our estimate, about 1 A warm), but a fault drawing 3 to 10 A is not switched off.
+  **AEM's answer (by email, 2026-12-21):** the harness wires are 22 AWG; AEM recommends a 5 A inline fuse; the draw is highest
+  during the heat cycle, typically 3 A; replacement pins are the ones listed in the instruction manual. So F1's 5 A is what AEM
+  fuses this harness with, and AEM's own heat-up figure, 3 A through this same plug, is at JST's rating for the contacts.
+  Decide: keep 5 A as AEM does; or a 4 A fuse (LUTE 2920L400/30GR, C19078761, same pads), which holds only 2.65 A at 60 °C, below
+  AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware.
 - [ ] **1996-2005 boards may not bolt into the case:** their outline and holes are the 1990-95 ones, on the November boards too
   (*Figure out the case holes*, under Next).
 - [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
