@@ -102,14 +102,17 @@ item links to them.
 - [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
   shipping addresses; an Alabama sales tax license
   ([website/shop/README.md](website/shop/README.md)).
-- [ ] **Figure out the case holes.** The 1996-2005 boards use the 1990-95 outline and holes as a stand-in (four M4 on 1996-97 and
-  1999-2000, six on 2001-05): nobody has measured those cases, so a sold board may not bolt in.
-  - [ ] Get a stock ECU case for 1996-97, 1999-2000 and 2001-05, and measure with calipers: hole centres, board outline, height
-    inside, harness plug window.
-  - [ ] Check the 1989-95 board in a real case too (its holes come from another open-source board).
-  - [ ] Say what to do with the boards already made if the holes do not match (drill, slot or adapter), and put it in the
+- [ ] **Case holes: the 1996-2005 boards do not fit the stock case's screws** (measured from photographs on 2026-12-22,
+  [research](research/stock_ecu_hole_patterns.md)). Stock 1996-2005 boards are about 154.0 x 159.1 mm with a screw in each corner and one on
+  the side; ours have the 1990-95 outline and holes. All four corner screws fall in our cut-out corners, so drilling does not help. The
+  1989-95 pattern is right.
+  - [ ] Confirm with calipers on one stock 1996-2005 case before any board is ordered: hole centres, outline, height inside, harness plug
+    window. One pattern seems to serve 1996-97, 1999-2000 and 2001-05.
+  - [ ] Decide how the boards already made for 1996-2005 are held (adapter plate, other enclosure), what buyers are told, and put it in the
     [installation guides](website/site/install/README.md).
-  - [ ] Correct the outline and holes on the next motherboards.
+  - [ ] New outline and holes on the next 1996-2000 and 2001-05 motherboards. The harness header moves too: about 3.6 mm further in on
+    1996-2000, about 4 mm sideways and 11 mm further in on 2001-05. Compare the 1999-2000 plug openings with our 76-way header first.
+  - [ ] 1989-95: enlarge the case holes from 4.5 to 5.5 mm (H1, the recessed one, to 5.0 mm), as on the stock board.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** the rework under *Known faults on the boards* (R110 above all), then
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
@@ -171,8 +174,8 @@ tested yet are under *Build and test on hardware*.
   AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware. (WB-04, WB-05, WB-27 in the checklist.
   The 5 A part itself holds 3.32 A at 60 °C and 2.92 A at 70 °C, close to AEM's 3 A: measure a warm-up on a hot board, WB-07. The heater
   switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself: `mb_common.py`'s comment says otherwise.)
-- [ ] **1996-2005 boards may not bolt into the case:** their outline and holes are the 1990-95 ones, on the November boards too
-  (*Figure out the case holes*, under Next).
+- [ ] **1996-2005 boards do not bolt into the stock case:** their outline and holes are the 1990-95 ones, on the November boards too, and
+  photographs of stock boards show a different pattern (*Case holes*, under Next).
 - [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
   the other boards drill 1.3 mm). The 1.5 mm pads must grow with them. Until then test-fit the 174917-6 before soldering, and ream a hole
   by hand if a pin binds ([ORDERING.md](ORDERING.md#6-not-in-this-release)).
