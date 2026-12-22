@@ -6,7 +6,7 @@ writes (prefix '' = the daughterboard's historic names):
   <prefix>board.glb.gz.b64.txt                                   merged component meshes
   <prefix>parts.json                                             parts table with 3D pick boxes
 Board-local world frame: mm, Y up, board bottom face at y = 0, centred on the outline's bbox.
-Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit plugs and microSD holder in detail (connectors.py),
+Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit and JST PUD plugs and microSD holder in detail (connectors.py),
 the MAP sensor, fuse, crystal and buttons below.
 Run it with KiCad 7's kicad-cli first on the PATH: the STEP file kicad-cli 9 writes comes through the conversion with
 no part colours, and every chip turns grey. The script stops if that happens (PLAIN_OK=1 goes on anyway).
@@ -312,23 +312,6 @@ if True:                       # procedural models (both boards)
         if own:
             for col, ms in own.items():
                 extra[col] += ms
-        elif 'JST_PUD_S' in name and name.endswith('Horizontal'):
-            # side-entry JST PUD header (no 3D model in this KiCad install): natural-colour housing on the footprint's
-            # Fab outline, open mating face on local +y (the board edge), pins through the board. Height is not in the
-            # footprint: 6.6 mm, a two-row 2 mm header lying down (stand-in model).
-            src = open(f'{FOOTPRINTS}/Connector_JST.pretty/{name.split(":")[1]}.kicad_mod').read()
-            fab = [tuple(map(float, m)) for m in re.findall(
-                r'fp_line\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)[^\n]*?\(layer "?F\.Fab"?\)', src)]
-            fx = [v for a, b, c, d in fab for v in (a, c)]; fy = [v for a, b, c, d in fab for v in (b, d)]
-            x0, x1, y0, y1 = min(fx), max(fx), min(fy), max(fy)
-            top = 1.6 + 6.6
-            extra[NATURAL].append(cuboid(f, x0, x1, y0, y1, 1.6, top))
-            extra[DARK].append(cuboid(f, x0 + 0.8, x1 - 0.8, y1 - 0.5, y1 + 0.1, 1.6 + 0.9, top - 0.9))
-            extra[NATURAL].append(cuboid(f, (x0 + x1) / 2 - 1.6, (x0 + x1) / 2 + 1.6, y1 - 4.0, y1 - 1.2, top, top + 0.7))   # lock ledge
-            for p in fp.Pads():
-                if p.GetNumber():
-                    px_, py_ = pcbnew.ToMM(pos0(p).x), pcbnew.ToMM(pos0(p).y)
-                    extra[TIN].append(cuboid(f, px_ - 0.25, px_ + 0.25, py_ - 0.25, py_ + 0.25, -2.6, 1.7))
         elif name.endswith('Fuse_2920_7451Metric'):
             # 2920 (7.4 x 5.1 mm) polymer resettable fuse, the wideband heater's F1 on every motherboard: KiCad has no
             # model for this package, so without this only its two pads show. Dark body, tinned end terminals on the pads.

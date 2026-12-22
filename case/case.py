@@ -26,7 +26,7 @@ FRAME, SHELL = dict(top=24.1, bottom=-2.0), dict(top=24.5, bottom=0.0)       # i
 NOTCH = [(5.05, 2.3), (148.95, 2.3), (5.05, 156.4), (148.95, 156.4)]
 
 # rear openings: x0, x1, height above the board's underside (all open downwards, so the board can go in from below)
-NEW_REAR = [('sensor', 37.8, 52.2, 10.8), ('usb', 73.0, 87.0, 7.4)]
+NEW_REAR = [('sensor', 37.8, 52.2, 11.6), ('usb', 73.0, 87.0, 7.4)]
 OLD_REAR = [('sensor', 17.8, 34.2, 12.6), ('air', 47.0, 60.0, 9.6), ('usb', 73.0, 87.0, 7.4)]
 SPECS = {
     'new-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=(56, 70, 9, 17)),

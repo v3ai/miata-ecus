@@ -3,6 +3,7 @@
   TE 174917 / 176122 / 178780   Mazda ECU headers, two rows     TE customer drawings C-174917 (rev M9), C-178780 (rev P10)
   TE 353830-5                   2001-05 header, three rows      measured on TE's catalogue views (front, side, rear, top)
   Molex 43045 / 43650           Micro-Fit, horizontal, upright  KiCad's footprint outlines (from Molex's drawings), part photos
+  JST PUD                       2 mm, two rows, both entries  JST's drawing ePUD.pdf, pages 2, 4 and 5 (heights, outline), details by eye
   Molex 47219-2001              hinged microSD holder           measured on a part photo taken on a 1 mm grid, KiCad's footprint
 
 Everything is in the footprint's own frame, mm: x, y as in KiCad (y down the board), z up from the board's BOTTOM face (top at
@@ -17,6 +18,7 @@ from shapely.ops import unary_union
 
 T = 1.6                                             # board thickness
 BLACK, DARK, TIN, STEEL, GOLD = (24, 24, 26), (12, 12, 13), (165, 163, 146), (198, 196, 160), (181, 129, 54)
+NATURAL = (226, 221, 205)                           # unpigmented nylon (JST)
 IVORY, GREY = (238, 227, 198), (134, 137, 139)      # unfilled ("natural") and grey PBT: the headers' colours in TE's tables
 HEADER_COLOUR = {'6': GREY}                          # by the part number's last digit: 174917-6 and 176122-6; 178780-1 and 353830-5 are natural
 
@@ -214,6 +216,32 @@ def micro_fit(B, cols, rows, upright, face=None, tails=None, pegs=()):
         B.prism(BLACK, Point(x, y).buffer(0.6, 16), 'z', T - 2.7, T - 1.9)
 
 
+# ------------------------------------------------------------------------------------------------ JST PUD
+def jst_pud(B, cols, upright, holes):
+    """u along the contacts, w across the rows from the latch wall, h up from the housing's closed end (its mouth at 9.6).
+    Upright: 8.3 x 9.6 mm, latch wall on the odd row's side. Lying: 8.5 mm high, latch wall on top, mouth 12.1 mm from the odd row"""
+    U0, U1 = cols[0] - 2.0, cols[-1] + 2.0; W = 8.3 if upright else 8.5; H = 9.6; rows = (3.9, 5.9) if upright else (3.4, 5.4)
+    via = (lambda u, w, h: (u, w - 3.9, T + h)) if upright else (lambda u, w, h: (u, 2.5 + h, T + W - w))
+    ring = box(U0, 0, U1, W); cave = box(U0 + .8, .9, U1 - .8, W - .8)
+    B.prism(NATURAL, ring, 'z', 0, 2.2, via)
+    c = (cols[0] + cols[-1]) / 2; n = 6.05 if len(cols) >= 10 else 2.6                                     # the latch wall is cut away in the middle
+    B.prism(NATURAL, ring.difference(cave), 'z', 2.2, 7.0, via)
+    B.prism(NATURAL, ring.difference(cave).difference(box(c - n, -1, c + n, 1)), 'z', 7.0, H, via)
+    for u in cols:
+        for r, w in enumerate(rows):
+            B.box(TIN, u - .25, u + .25, w - .25, w + .25, 2.0, 7.6, via)
+            if upright:
+                B.box(TIN, u - .25, u + .25, w - 4.15, w - 3.65, T - 3.1, T + .1)
+            else:
+                y = 2.0 * r                                                                                # odd row: the upper contacts, bent down behind the lower
+                B.wire(TIN, u, [(3.0, T + W - w), (y, T + W - w), (y, T - 3.1)], .5, .5)
+    if not upright:
+        for a, b in ((U0, U0 + .9), (U1 - .9, U1)):                                                        # side walls beside the bent pins
+            B.box(NATURAL, a, b, -.6, 2.6, T, T + W)
+    for x, y in holes:
+        B.prism(NATURAL, Point(x, y).buffer(.6, 16), 'z', T - .8, T + .1)
+
+
 # ------------------------------------------------------------------------------------------------ Molex 47219-2001
 def micro_sd(B, pads):
     """hinged push-down microSD holder: a steel lid that slides 1 mm to lock, over a black base; open end at +y (the hinge)"""
@@ -274,6 +302,9 @@ def model(name, pads, holes, fab, to):
             micro_fit(B, cols, len(ys), False, face=min(min(a[1], a[3]) for a in fab), tails=ys, pegs=holes)
         else:
             return None
+        return B.out
+    if 'JST_PUD_' in name and num:
+        jst_pud(B, sorted({round(x, 2) for _, x, _ in num}), name.endswith('Vertical'), holes)
         return B.out
     if name.endswith('microSD_HC_Molex_47219-2001'):
         micro_sd(B, num)

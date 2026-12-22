@@ -41,6 +41,8 @@ def main(folder):
             e['row1'] = [round(min(mm(p.GetPosition().x) for p in F['JD1'].Pads()) - x0, 2), round(at('JD1')[1], 2)]
         else:
             J = F['J1']; e['row1'] = [round(min(mm(p.GetPosition().x) for p in J.Pads()) - x0, 2), round(at('J1')[1], 2)]
+        if key.startswith('new') and 'J2' in e['parts']:
+            e['parts']['J2'][5] = 10.5                                           # JST PUD: 8.5 mm and the plug's 0.4 mm lip (JST's drawing); the viewer's box was lower
         out[key] = e; print(key, e['size'], e['holes'], len(e['parts']), e.get('header'), e['row1'])
     json.dump(out, open(path, 'w'), separators=(',', ':'))
 
