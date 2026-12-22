@@ -357,7 +357,7 @@ const WBO = {name:'Wideband controller', note:`The second processor. It runs the
 const DAUGHTER = {
   title:'Daughterboard', page:'Daughterboard in 3D', size:'125 × 70.5 mm',
   sub:'The module that runs the engine. It is the same for every model year, and is soldered flat onto the motherboard for your car.',
-  sale:'This is the newest design, rev 0.15. The boards on sale are an earlier revision: <a href="../index.html#shop">see the shop</a>.',
+  sale:'This is the newest design, rev 0.16. The boards on sale are an earlier revision: <a href="../index.html#shop">see the shop</a>.',
   specs:[['Size','125 × 70.5 mm, 1.6 mm thick'],['Layers','6: signal, ground, signal, signal, 3.3 V, signal'],
          ['Processors','STM32F405VGT6 for the engine, STM32F103C8 for the wideband'],
          ['Outputs','8 low-side drivers (injectors, idle, VVT, boost, alternator), 7 protected relay, lamp and tach drivers, 4 ignition outputs'],
@@ -378,7 +378,7 @@ const DAUGHTER = {
 // one motherboard per harness family; all share the daughterboard and its position
 // slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.25', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.26', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
            slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
            extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
                   ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
@@ -400,7 +400,7 @@ function assembly(y){
       + (Y.prov ? `The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
     sale:`This is the newest design. The boards on sale are an earlier revision: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
     specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
-           ['Daughterboard', 'Rev 0.15, 125 × 70.5 mm, 6 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
+           ['Daughterboard', 'Rev 0.16, 125 × 70.5 mm, 6 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, USB-C, MAP sensor (left to right)'],
            ['Parts','<span id="partcount"></span>']],
     notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
