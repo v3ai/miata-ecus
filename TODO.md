@@ -5,7 +5,8 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
-- [ ] **Decide the first verification run's findings,** D1 to D18 ([record](VERIFICATION.md#verification-run-of-2026-12-21);
+- [ ] **Carry out the decisions on the first verification run's findings,** D1 to D18, all answered on 2026-12-22 except D8
+  and D9 ([record](VERIFICATION.md#verification-run-of-2026-12-21);
   [checklist](verification/README.md): 351 points, 50 known wrong, 144 to measure on a bench and 66 in a car, 62 open, 29 right).
   The run fixed nothing: each fix is its own step. Each line gives the choices; "Suggested" is the run's recommendation. The faults
   are described under [Known faults on the boards](#known-faults-on-the-boards), by the same checklist numbers. "Run verification on
@@ -14,54 +15,77 @@ item links to them.
     5 V that stays on the board, still through D35: a new daughterboard revision. (2) Keep the circuit and put a small resettable
     fuse on J5 pin 4, so that an add-on cannot do it. (3) Accept it and correct the safety table. Suggested: 1, in one daughterboard
     revision with D2; correct the safety table in any case.
+    **Decided 2026-12-22:** option 1, in the next daughterboard revision; correct the safety table.
   - [ ] **D2: bare debug pads (J102) under the module, 0.1 mm above motherboard ground** (WB-24, MCU-05). (1) Cover J102 with solder
     mask, or remove it, on the daughterboard. (2) Keep copper and vias out from under it on the four motherboards. (3) Polyimide
     tape over J102 before the module is soldered down, written into BUILD.md. Suggested: 3 now, 1 with D1, 2 at the next motherboard
     revision.
+    **Decided 2026-12-22:** option 1 only, in the same daughterboard revision as D1. No tape step in BUILD.md and no motherboard
+    change.
   - [ ] **D3: heater fuse F1 (5 A) against the wideband plug's 3 A contacts** (WB-04, WB-05, WB-27). (1) Keep 5 A, as AEM fuses the
     same harness; record it as accepted and correct the comment in `scripts/mb_common.py`. (2) The 4 A part: it holds 2.65 A at 60
     °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
     fuse. Suggested: 1, after two bench measurements: 5 A through J2 for 30 minutes (WB-06), and a cold-sensor warm-up with the
     board at 60 to 70 °C (WB-07), where the 5 A part itself holds only 3.3 to 2.9 A.
+    **Decided 2026-12-22:** option 1, keep 5 A. The two bench measurements (WB-06, WB-07) stay to do.
   - [ ] **D4: a wideband sense wire shorted to battery burns R108 / R110** (WB-03, WB-09). (1) Accept it and write the repair into
     the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
     resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
+    **Decided 2026-12-22:** option 1, accept it and write the repair down; the bench check of Q20 stays to do.
   - [ ] **D5: an ignition pin released while running is not held low** (IGN-01). (1) Add the four ignition pins to the firmware's
     parking list. (2) Lower RN1 to 4.7k. (3) Accept it and tell users to cycle the key after changing ignition pins. Suggested: 1.
+    **Decided 2026-12-22:** option 1, in the firmware.
   - [ ] **D6: a first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). (1) Correct the fallback
     in rusEFI's `readConfiguration()`, as a board patch and offered to rusEFI. (2) Write both copies once after an update, before
     the user can Burn. (3) Accept it, with a sentence in the update notes: first Burn with the key held on, then check the year.
     Suggested: 3 now, 1 with the next firmware work.
+    **Decided 2026-12-22:** option 3 now, option 1 with the next firmware work.
   - [ ] **D7: parts rated to 85 °C are not in the thermal report** (THM-03). (1) 125 °C-grade parts on the same footprints, where
     JLCPCB stocks them. (2) Add U11, U12, U15 and U102 to `board_thermal.py`'s report and the stated limits, and measure them in the
     closed case. (3) Accept 34 / 50 °C case air as the limit for sustained high load. Suggested: 2 now and price 1; if the parts
     cost little, change them in the same daughterboard revision as D1 and D2.
+    **Decided 2026-12-22:** option 2 now, and price option 1.
   - [ ] **D8: three stock outputs that no preset drives** (OUT-26: purge 1989-95, pressure regulator 1994-95, VICS 1999-2000). (1)
     Add presets. (2) Describe in INSTALL.md how to set each up by hand in TunerStudio. (3) Accept, per year. Suggested: 2 now, 1
     after a car test, which the thresholds need.
+    **Tabled 2026-12-22:** more research first: what each of the three solenoids does on the car, what is lost without it, and how
+    it would be set up.
   - [ ] **D9: name the surface finish in ORDERING.md** (ASM-08): ENIG for the daughterboard, lead-free HASL (ENIG optional) for the
     motherboards. Suggested: yes.
+    **Tabled 2026-12-22:** more research first: ENIG or HASL for the motherboards, whose lands carry the module, and the price
+    difference.
   - [ ] **D10: USB-C socket's locating holes 0.194 mm from its own ground pads** (ASM-23). (1) Accept it with a recorded DRC
     exclusion. (2) Trim the corners of the four outer pads. Suggested: 1.
+    **Decided 2026-12-22:** option 1, accept it and record the DRC exclusion.
   - [ ] **D11: no firmware release, and the Firmware workflow is red** (FW-23, TOOL-21). (1) Fix the build date in
     `firmware/wideband/build.sh`, rebuild the wideband image once, then push a `fw-v` tag to publish. (2) Publish now and repair the
     check later. (3) Keep sending the .ini by hand. Suggested: 1, and reword firmware/README.md until then.
+    **Decided 2026-12-22:** option 1, and wider: a repeatable firmware build and the tune files, published together on GitHub and
+    on the website.
   - [ ] **D12: November boards, R110 is 0.62 ohm** (NOV-01): replace it with 62 ohm (C17971) on every module before the wideband is
     used ([BRING-UP.md](ordered-boards/2026-11/BRING-UP.md) step 1). Suggested: yes.
+    **Decided 2026-12-22:** yes, on every module.
   - [ ] **D13: November boards, R21 / R22 are not fitted** (NOV-02): fit the two 4.7k resistors (C23162; BRING-UP.md step 6).
     Suggested: yes.
+    **Decided 2026-12-22:** yes, on every motherboard.
   - [ ] **D14: November boards, no series resistor at the injector and valve drivers' inputs** (NOV-03). (1) Accept it for these
     boards, written down. (2) Rework eight driver inputs per module by hand with 220 ohm. Suggested: 1.
+    **Decided 2026-12-22:** option 1, accepted for these boards.
   - [ ] **D15: the MAP sensor MPX5700AP is "not recommended for new designs"** (SRC-01): buy the sensors for the next batch now; a
     connector for an external sensor at the next motherboard revision. Suggested: yes.
+    **Decided 2026-12-22:** buy the sensors for the next batch now. No connector for an external sensor.
   - [ ] **D16: harness headers** (SRC-02): buy them before the boards, and add LCSC C5166246 (TE 178780-1) to the 1996-97 and
     1999-2000 self-order lists. Suggested: yes.
+    **Decided 2026-12-22:** add C5166246 to the two lists. Buying the headers first is not made a rule.
   - [ ] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
     docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
+    **Decided 2026-12-22:** yes, in two passes over the documents.
   - [ ] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
+    **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
   - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
     pictures and text* under [Tooling and docs](#tooling-and-docs)).
+    **Decided 2026-12-22:** when the current boards go on sale.
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
@@ -69,8 +93,6 @@ item links to them.
   - [x] 2026-12-14: *Buy it now* button, through a PayPal Payment Link (`"design_link"` in [website/shop/shop.json](website/shop/shop.json)).
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
-- [ ] **Merge the review fixes** (branch `worktree-review-fixes`, notes in
-  [review/2026-12/README.md](review/2026-12/README.md)) after CI passes.
 - [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
   button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
@@ -117,8 +139,8 @@ tested yet are under *Build and test on hardware*.
 - [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01, INP-01, SAFE-01 in the
   [checklist](verification/README.md)). The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor, the
   temperature sensors' bias, the flex pull-up, the NB alternator pull-up and the add-on header's 5 V pin, so one chafed 5 V wire or a
-  faulty add-on stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK". Decide: feed the
-  pull-ups from the board's own 5 V (D35 keeps blocking a trigger wire shorted to battery), or accept it and say so.
+  faulty add-on stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK".
+  Decided 2026-12-22 (D1): feed the pull-ups from the board's own 5 V (D35 keeps blocking a trigger wire shorted to battery).
 - [ ] **An ignition pin released while running is not held low** (IGN-01). When a tune change takes an ignition pin away from rusEFI
   (pin set to none, pin or mode changed), the pin becomes an input with pull-up; against the 10k pull-down RN1 the line can sit at up
   to 0.86 V, above the 0.8 V the TC4427A and the 74HCT04 guarantee as low, and that coil output could stay on until the next restart.
@@ -144,7 +166,8 @@ tested yet are under *Build and test on hardware*.
   **AEM's answer (by email, 2026-12-21):** the harness wires are 22 AWG; AEM recommends a 5 A inline fuse; the draw is highest
   during the heat cycle, typically 3 A; replacement pins are the ones listed in the instruction manual. So F1's 5 A is what AEM
   fuses this harness with, and AEM's own heat-up figure, 3 A through this same plug, is at JST's rating for the contacts.
-  Decide: keep 5 A as AEM does; or a 4 A fuse (LUTE 2920L400/30GR, C19078761, same pads), which holds only 2.65 A at 60 °C, below
+  Decided 2026-12-22 (D3): keep 5 A as AEM does. Not chosen: a 4 A fuse (LUTE 2920L400/30GR, C19078761, same pads),
+  which holds only 2.65 A at 60 °C, below
   AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware. (WB-04, WB-05, WB-27 in the checklist.
   The 5 A part itself holds 3.32 A at 60 °C and 2.92 A at 70 °C, close to AEM's 3 A: measure a warm-up on a hot board, WB-07. The heater
   switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself: `mb_common.py`'s comment says otherwise.)
@@ -158,7 +181,8 @@ tested yet are under *Build and test on hardware*.
   (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. In J2, heater + (pin 8)
   sits beside the sense wire (pin 6) and an empty position, not beside either of those two. But pin 1, the trim-resistor wire, sits beside
   pin 2, heater -, which is at battery voltage through the heater whenever the heater switch is off (WB-03, WB-09 in the checklist; PWR-18
-  is the bench check of Q20 in the same fault at 24 V). Decide: accept it and write the repair up, or protect both wires without upsetting the pump current
+  is the bench check of Q20 in the same fault at 24 V).
+  Decided 2026-12-22 (D4): accept it and write the repair up
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
 - [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
   resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
@@ -257,9 +281,10 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   passes, but that covers copper clearances; check part spacing too: courtyard overlaps (and whether the DRC rule
   for them is on), JLCPCB's assembly spacing rules, room for an iron or hot air to rework a part, tall parts
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
-- [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): add a connector for an external sensor on the next motherboard revision; buy
-  the sensors needed now ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
-- [ ] **Harness headers: buy them before the boards** (SRC-02, D16). They are current parts: TE lists 174917-6, 178780-1 and 353830-5 as
+- [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): buy the sensors for the next batch now; no connector for an external
+  sensor (decided 2026-12-22) ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
+- [ ] **Harness headers: add the missing LCSC number to the two self-order lists** (SRC-02, D16). They are
+  current parts: TE lists 174917-6, 178780-1 and 353830-5 as
   Active ("not currently available" on TE's pages is TE's own web shop), and distributors held stock on 2026-12-21. LCSC holds few
   (32 of C592838 and 18 of C5166246 that day; 353830-5 has no LCSC number). Check a 174917-6 listing against the footprint:
   [ORDERING.md](ORDERING.md) warns of two pitches.
@@ -350,6 +375,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-22: **review fixes merged:** branch `worktree-review-fixes` is contained in `main`
+  ([review/2026-12/README.md](review/2026-12/README.md)).
 - [x] 2026-12-21: **first verification run** ([record](VERIFICATION.md#verification-run-of-2026-12-21)): every point worked by five
   tracks with the makers' datasheets, every problem checked twice more. 351 points: 50 wrong, 29 right, 144 for the bench, 66 for a
   car, 62 open. One finding did not hold (the harness headers can be bought: TE lists them as active, distributors hold stock).
