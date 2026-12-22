@@ -10,6 +10,9 @@ Current boards: daughterboard rev 0.16; motherboards rev 0.26 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**Printed cases rev 0.1 (2026-12-22): first draft, nothing printed yet.** Shaped like the stock cases, one for each current motherboard and one for
+each board ordered in November 2026, which on 1996–2005 do not bolt into the stock case ([case/README.md](case/README.md)).
+
 **Daughterboard rev 0.16 and motherboard 1989–95 rev 0.26 (2026-12-22): the sensor 5 V fault, covered debug pads, bigger header holes.**
 - **A short on a sensor's 5 V wire no longer stops the engine:** the crank and cam pull-ups hang on the board's own 5 V, no longer on the 5 V
   that goes out to the sensors and the add-on header.

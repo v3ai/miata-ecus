@@ -100,6 +100,8 @@ item links to them.
     **Decided 2026-12-22:** no 64-position TE 176122-6 (hard to buy); the instructions say to cut the stock case.
 - [ ] **Boards already made for 1996-2005 (November 2026) do not bolt into the stock case:** decide how they are held (adapter plate, other
   enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
+- [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.1): the board, the harness plugs, the MAP hose (on the ordered
+  boards it turns inside the case), the stock brackets on the solid corners, the space in the car, and how warm it gets inside.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** the rework under *Known faults on the boards* (R110 above all), then
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.

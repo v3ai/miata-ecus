@@ -154,7 +154,7 @@ means the hardware is designed for it and the firmware is set up for it; where t
 
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
-| Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.14 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
+| Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.16 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
 | 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.26 | TE 174917-6, 48 pins | stock NA case outline |
 | 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.21 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
 | 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.23 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
@@ -254,6 +254,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 |---|---|
 | `daughterboard/`, `motherboards/<years>/` | The released boards (see above) |
 | [`TODO.md`](TODO.md) | The project's to-do list: what is open, on the hardware, the design and the tooling |
+| `case/` | Cases for 3D printing, shaped like the stock ones, for the current boards and the ones ordered in November 2026: first draft, not printed yet ([case/README.md](case/README.md)) |
 | `scripts/` | The design source. Every board is generated from Python: parts, netlist, placement, a grid router, schematic generation, release packaging |
 | `mb/ecu_mb.pretty/` | Project footprints (harness headers named by OEM terminal, the flat MPX5700AP, USB-C, M4 case hole) |
 | `research/` | Pinout research for 1996–2005 (sources compared per pin); the rev 0.10 design audit (every figure the board relies on, its source, and what could not be checked); ST's pin data files; the stock ECUs' outline and case screws, measured from photographs |
