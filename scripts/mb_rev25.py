@@ -7,8 +7,8 @@ the stock cases' own outline and screw holes (research/stock_ecu_hole_patterns.m
 the recessed H1), where they were 4.5 mm. Nothing else changes: the tracks stay.
 
 1996-2005: the stock 154 x 159 mm rectangle with a hole in each corner and one on the right edge, in place of the 1989-95
-outline and holes; the harness header stands where the stock board's does (on 1999-2000 it is the car's own 64-position
-176122-6 again); the bottom edge's connectors move up with the edge. Outline, holes and every part's place come
+outline and holes; the harness header stands where the stock board's does (on 1999-2000 rev 0.22
+the car's own 64-position 176122-6; since rev 0.23 the 76-position 178780-1 where the 1996-97 board has it); the bottom edge's connectors move up with the edge. Outline, holes and every part's place come
 from the year module. Every track and via is taken off, for the router. The printed names get no-via areas (NOVIA),
 which mb_rev21_finish.py takes out again. Released files are not touched. KiCad 7's python (pcbnew).
 """

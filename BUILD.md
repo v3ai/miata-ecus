@@ -69,7 +69,7 @@ the roadside.
 
 From the motherboard's self-order list, in this order:
 
-1. **Harness header** (J1): TE 174917-6 on the 1989-95 board, TE 178780-1 on 1996-97, TE 176122-6 on
+1. **Harness header** (J1): TE 174917-6 on the 1989-95 board, TE 178780-1 on 1996-97 and
    1999-2000, TE 353830-5 on 2001-05. Check the housing against the board's footprint before soldering.
 2. **MAP sensor** (U2, MPX5700AP): it lies flat, marking side up, leads bent 90 degrees down, the single barb
    pointing toward the middle of the board, held by two M3 × 16 pan-head screws put in from under the board, with

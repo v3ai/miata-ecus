@@ -52,8 +52,8 @@ Part of the verification checklist. How to read an item, what the states mean an
   because the harness uses three separate plugs"); no keying or plug drawing was read. Measure on a 1999-2000 car:
   plug the car's three ECU plugs into a 178780-1 soldered on this board, board in its case; passes if each plug enters
   only its own bay, latches fully without force, the harness reaches with the 12-way bay between plugs 1 and 2, and
-  the case closes. Since rev 0.22 (2026-12-22) the board has the car's own 64-position 176122-6: photographs show the 76-position
-  header is too wide for the case's opening. The same measurement applies, with that header.
+  the case closes. Since rev 0.23 (2026-12-22) the header stands as on 1996-97 and INSTALL.md section 3 has the
+  stock case cut by about 17 mm at the plug 1 end and 3 mm at the plug 3 end: photographs show the 76-position header is too wide for the opening. Measure with the case cut that way.
 - **MB-06 1996-2005 board outlines and holes** (the 1989-95 outline up to rev 0.20 / 0.21; from photographs since): may not fit or may short to the
   case. In the repo: recorded (README, INSTALL), open. Raised in 1 of 3 reviews.
   **State: BENCH** (2026-12-21, 7ea0412): confirmed provisional in the files: scripts/mb_later.py takes OUTLINE and

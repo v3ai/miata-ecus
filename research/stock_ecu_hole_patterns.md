@@ -44,7 +44,7 @@ the stock boards.
 
 **Where the stock header sits** (centres of its locating pegs, same origin; outline edge taken as 5 mm from the hole centres):
 
-| Years | Stock pegs, x | Stock pegs, y | Up to rev 0.20 / 0.21, x and y | Rev 0.21 / 0.22, x | Rev 0.21 / 0.22, y |
+| Years | Stock pegs, x | Stock pegs, y | Up to rev 0.20 / 0.21, x and y | Rev 0.21 / 0.22, x (1999-2000: rev 0.22 only) | Rev 0.21 / 0.22, y |
 |---|---|---|---|---|---|
 | 1996-97 | 15.6 to 138.9 | 11.5 | 15.35 to 138.65, 7.9 | 15.45 to 138.75 | 11.4 |
 | 1999-2000 (64-way) | 28.0, 93.3, 139.2 | 11.5 | 76-way: 15.35, 49.8, 97.2, 138.65, 7.9 | 27.85, 66.7, 93.4, 139.25 | 11.4 |
@@ -53,7 +53,10 @@ the stock boards.
 The stock figures are good to about 1 mm each. The open-source boards have their pegs at y 11.2 (1996-2000) and 14.45 (2001-05); ours stand between the two.
 
 **The 1999-2000 opening.** Photographs of the header end show the opening just wider than the car's 64-way header, with a solid wall and two tapped holes beside
-it. The 76-way header (130 mm wide) reaches about 13 mm into that wall, so the board has the 64-way TE 176122-6 again from rev 0.22.
+it. The 76-way 178780-1 is 129.7 mm wide, the 64-way 109.0 mm (from the pin places and TE's 3.85 mm ends), and the opening
+about 112 mm. Rev 0.22 had the 64-way TE 176122-6 for that reason; it is hard to buy, so rev 0.23 has the 76-way again, placed as on 1996-97 (housing from x 12.25 to
+141.95, 7 mm from the middle of the corner screw at each end), and the case is cut ([INSTALL.md, section 3](../INSTALL.md#3-fit-the-board-in-the-case)): about 17 mm at the plug 1
+end, where the middles of the two tapped holes are about 6 and 16 mm from the stock header's end, and 3 mm at the plug 3 end.
 
 **What the new boards use:** outline 154.0 x 159.0 mm, corners rounded 7 mm (as the open-source boards); corner holes 5.1 mm at x 5.08 / 148.92, y 5.06 / 154.04; side hole
 4.6 mm at 148.92, 71.0. Drawn over photographs of a 1999-2000 and a 2001-05 stock board, outline, holes and pegs fall on the stock ones.

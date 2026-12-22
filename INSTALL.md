@@ -37,6 +37,9 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
   outline and screw holes, measured from photographs of opened stock ECUs, not yet checked on a case
   ([how](research/stock_ecu_hole_patterns.md)). **Earlier 1996–2005 boards do not bolt in:** they have the 1990–95 outline and holes.
 
+- **1999–2000 from rev 0.23: the opening for the car's plugs must be widened too,** about 17 mm at one end and 3 mm at the other
+  ([section 3](#3-fit-the-board-in-the-case)).
+
 ## What's what
 
 ![The assembled 1989–95 ECU from above, with every connector labelled](images/annotated_1989-95.jpg)
@@ -203,6 +206,15 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 1. Open the stock case and lift the stock board out. Keep its screws. **1996–2005:** the stock board's side screw also goes
    through the foot of its heat sink, which this board does not have. Fill that gap with washers at H3, or leave that screw out:
    tightened over a gap, it bends the board.
+   **1999–2000 (rev 0.23): cut the case for the harness header.** Our header is 130 mm wide, the stock one 109 mm. Widen the opening
+   for the plugs at both ends, at its full height, until each end is 6 mm from the middle of the corner screw beside it. That leaves about
+   1 mm beside the header. It is about 17 mm at the plug 1 end (the right end, looking into the plugs with the label side up) and about
+   3 mm at the plug 3 end.
+   - These figures come from photographs. Hold the board in the case and mark the cuts from the header before you cut.
+   - Leave the posts of the corner screws standing: they hold the board. Inside, take away whatever stops the header from sitting flat.
+   - The cut at the plug 1 end takes away the two tapped holes beside the opening. A mounting bracket is screwed to them on some
+     cars: fix that bracket another way.
+   - Cut with the board out, and clean and deburr the case before the board goes back: metal chips short it.
 2. The things on the board's bottom edge need openings in the case edge they face. Mark them from the board
    itself. Their centres, measured from the board's left edge (board width 154 mm):
 

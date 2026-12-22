@@ -5,18 +5,26 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.15; motherboards rev 0.25 (1989–95), rev 0.21 (1996–97) and rev 0.22 (1999–2000,
-2001–05).
+Current boards: daughterboard rev 0.15; motherboards rev 0.25 (1989–95), rev 0.21 (1996–97), rev 0.23 (1999–2000) and rev 0.22
+(2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Motherboard 1999–2000 rev 0.23 (2026-12-22): the 76-position harness header again, and the stock case is cut for it.**
+- The car's own 64-position TE 176122-6 (rev 0.22) is an old part that is hard to buy. The 178780-1 takes the same three plugs and is the 1996–97
+  board's header too.
+- It is 130 mm wide, the stock header 109 mm. It stands where the 1996–97 board has it, clear of both corner screws, and the case's opening is
+  widened by about 17 mm at the plug 1 end and 3 mm at the plug 3 end ([how](INSTALL.md#3-fit-the-board-in-the-case)). The cut takes away two
+  bracket screw holes beside the opening.
+- Outline, screw holes and circuit as rev 0.22; every track is new.
 
 **Motherboards rev 0.25 / 0.21 / 0.22 (2026-12-22): the stock cases' own outline and screw holes.**
 - **1996–2005: a new outline, new holes, and the harness header in the stock place.** The boards had the 1989–95 outline and holes as a
   stand-in. Photographs of opened stock ECUs show one other pattern on all these years: a plain 154 × 159 mm rectangle, a screw in each
   corner, and one on the right edge. On the old outline all four corner screws fell where there was no board. The header moved in from the
   edge by 3.5 mm on 1996–2000 and by 11 mm on 2001–05 (and 4 mm sideways there).
-- **1999–2000: the car's own 64-position header, TE 176122-6, again.** Rev 0.8 to 0.21 used the 76-position 178780-1. It takes the same
-  plugs, but it is 130 mm wide and the opening in the 1999–2000 case ends about 13 mm short of that, at a solid wall. The 64-position part
+- **1999–2000: the car's own 64-position header, TE 176122-6, again** (taken back in rev 0.23)**.** Rev 0.8 to 0.21 used the 76-position 178780-1. It takes the same
+  plugs, but it is 130 mm wide and the opening in the 1999–2000 case is only about 112 mm, with a solid wall beside it. The 64-position part
   is old and mostly sold by brokers: have it in hand before ordering the board.
 - **1989–95: only the holes grew,** to the stock board's 5.5 mm (5.0 mm at the recessed H1) from 4.5 mm. The six places were right.
 - **From photographs, not calipers.** Holes should be right within about 0.5 mm and the header within about 1 mm. Measure a stock 1996–2005 board

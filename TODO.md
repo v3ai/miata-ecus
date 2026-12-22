@@ -76,7 +76,7 @@ item links to them.
     **Decided 2026-12-22:** buy the sensors for the next batch now. No connector for an external sensor.
   - [ ] **D16: harness headers** (SRC-02): buy them before the boards, and add LCSC C5166246 (TE 178780-1) to the 1996-97 and
     1999-2000 self-order lists. Suggested: yes.
-    **Decided 2026-12-22:** add C5166246 to the two lists (1996-97 only since rev 0.22: 1999-2000 has another header now). Buying the headers first is not made a rule.
+    **Decided 2026-12-22:** add C5166246 to the two lists. Buying the headers first is not made a rule.
   - [ ] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
     docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
     **Decided 2026-12-22:** yes, in two passes over the documents.
@@ -103,11 +103,12 @@ item links to them.
   shipping addresses; an Alabama sales tax license
   ([website/shop/README.md](website/shop/README.md)).
 - [ ] **Check the new case outline and holes on a real 1996-2005 case before any board is ordered.** Motherboards rev 0.21 (1996-97) and 0.22
-  (1999-2005) have the stock outline, screw holes and header place, measured from photographs
+  (1999-2005; 1999-2000 is 0.23 now) have the stock outline, screw holes and header place, measured from photographs
   ([research](research/stock_ecu_hole_patterns.md)). With calipers on a stock board or case: corner holes 143.84 x 148.98 mm apart, side
   hole 65.9 mm from the header-end corner hole, header pegs, plug opening, height inside. A 1:1 paper print laid in the case is a first check.
   - [ ] Side screw H3: measure the gap the stock heat sink's foot leaves, and name the washers.
-  - [ ] 1999-2000: buy the 64-position headers (TE 176122-6, an old part) before the boards.
+  - [ ] 1999-2000 (rev 0.23): try the cut for the 76-position header on a real case, then correct the figures in [INSTALL.md](INSTALL.md), section 3, and add a picture.
+    **Decided 2026-12-22:** no 64-position TE 176122-6 (hard to buy); the instructions say to cut the stock case.
 - [ ] **Boards already made for 1996-2005 (November 2026) do not bolt into the stock case:** decide how they are held (adapter plate, other
   enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
@@ -135,7 +136,7 @@ item links to them.
 What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
 tested yet are under *Build and test on hardware*.
 
-### Current boards (daughterboard rev 0.15, motherboards rev 0.25 / 0.21 / 0.22)
+### Current boards (daughterboard rev 0.15, motherboards rev 0.25 / 0.21 / 0.23 / 0.22)
 - [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01, INP-01, SAFE-01 in the
   [checklist](verification/README.md)). The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor, the
   temperature sensors' bias, the flex pull-up, the NB alternator pull-up and the add-on header's 5 V pin, so one chafed 5 V wire or a
@@ -172,7 +173,7 @@ tested yet are under *Build and test on hardware*.
   The 5 A part itself holds 3.32 A at 60 °C and 2.92 A at 70 °C, close to AEM's 3 A: measure a warm-up on a hot board, WB-07. The heater
   switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself: `mb_common.py`'s comment says otherwise.)
 - [ ] **The November 2026 boards for 1996-97, 1999-2000 and 2001-05 do not bolt into the stock case:** they have the 1990-95 outline and holes
-  (fixed on rev 0.21 / 0.22; see Next). On 1999-2000 boards of rev 0.8 to 0.21 the 76-position header is also too wide for the case's opening; the
+  (fixed on rev 0.21 / 0.22; see Next). On 1999-2000 boards of rev 0.8 to 0.21 the 76-position header also needs the case cut; the
   November 1999-2000 board (rev 0.7) has the 64-position one.
 - [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
   the other boards drill 1.3 mm). The 1.5 mm pads must grow with them. Until then test-fit the 174917-6 before soldering, and ream a hole
@@ -284,7 +285,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
 - [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): buy the sensors for the next batch now; no connector for an external
   sensor (decided 2026-12-22) ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
-- [ ] **Harness headers: add the missing LCSC number to the 1996-97 self-order list** (SRC-02, D16). They are
+- [ ] **Harness headers: add the missing LCSC number to the 1996-97 and 1999-2000 self-order lists** (SRC-02, D16). They are
   current parts: TE lists 174917-6, 178780-1 and 353830-5 as
   Active ("not currently available" on TE's pages is TE's own web shop), and distributors held stock on 2026-12-21. LCSC holds few
   (32 of C592838 and 18 of C5166246 that day; 353830-5 has no LCSC number). Check a 174917-6 listing against the footprint:
@@ -341,7 +342,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
 - [ ] **ORDERING.md section 6 lists three faults that are fixed** (DOC-09): 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
   (D6 / R43) and the tach (R37). Take them out.
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.25 / 0.21 / 0.22), where J2 stands
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.25 / 0.21 / 0.23 / 0.22), where J2 stands
   elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
@@ -353,7 +354,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (SRC-07; `bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.15 / 0.25 / 0.21 / 0.22, and after each release
+  outside the repository. Regenerate them for rev 0.15 / 0.25 / 0.21 / 0.23 / 0.22, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -377,7 +378,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 
 ## Done
 - [x] 2026-12-22: **the stock cases' outline and holes are on the boards** (motherboards rev 0.25 / 0.21 / 0.22, [CHANGES.md](CHANGES.md)): new outline,
-  five holes and header place on 1996-2005, the 64-position header on 1999-2000, 5.5 mm holes on 1989-95. Checked against photographs, not a case.
+  five holes and header place on 1996-2005, 5.5 mm holes on 1989-95. Checked against photographs, not a case.
 - [x] 2026-12-22: **review fixes merged:** branch `worktree-review-fixes` is contained in `main`
   ([review/2026-12/README.md](review/2026-12/README.md)).
 - [x] 2026-12-21: **first verification run** ([record](VERIFICATION.md#verification-run-of-2026-12-21)): every point worked by five

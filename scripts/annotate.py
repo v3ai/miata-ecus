@@ -20,7 +20,7 @@ VIEWER = os.path.join(ROOT, 'viewer')
 YEARS = {   # viewer key: (file suffix, title, motherboard folder, pcb file, harness header)
     '8995': ('1989-95', '1989–95 (NA)', '1989-95', 'miata_mb_8995.kicad_pcb', 'TE 174917-6, 48 pins, two plugs'),
     '9697': ('1996-97', '1996–97 (NA, 1.8, OBD-II)', '1996-97', 'miata_mb_9697.kicad_pcb', 'TE 178780-1, 76 positions'),
-    '9900': ('1999-2000', '1999–2000 (NB)', '1999-2000', 'miata_mb_9900.kicad_pcb', 'TE 176122-6, 64 positions'),
+    '9900': ('1999-2000', '1999–2000 (NB)', '1999-2000', 'miata_mb_9900.kicad_pcb', 'TE 178780-1, 76 positions; the case is cut for it'),
     '0105': ('2001-05', '2001–05 (NB, VVT)', '2001-05', 'miata_mb_0105.kicad_pcb', 'TE 353830-5, 72 positions'),
 }
 DAUGHTER_REV = '0.15'

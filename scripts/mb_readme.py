@@ -185,7 +185,7 @@ if getattr(M, 'JUMPERS', None):
 TPSJ = ''
 # where the harness header comes from: the 76-position 178780-1 is sold new (LCSC C5166246 had 18 on 2026-11-20)
 HDR_SRC = {'mb_na96': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU',
-           'mb_nb1': 'new: TE 176122-6, from brokers and a few distributors; or salvage one from a stock ECU'}.get(
+           'mb_nb1': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a 1996-97 ECU (a 1999-2000 one has another header)'}.get(
     sys.argv[1], 'salvage from a stock ECU or use a clone')
 o.append('## Assembly')
 o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')

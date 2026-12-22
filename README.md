@@ -157,7 +157,7 @@ means the hardware is designed for it and the firmware is set up for it; where t
 | Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.14 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
 | 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.25 | TE 174917-6, 48 pins | stock NA case outline |
 | 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.21 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
-| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.22 | TE 176122-6, 64 positions, the car's own | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.23 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
 | 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.22 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
 
 Each board folder contains:

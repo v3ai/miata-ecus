@@ -79,7 +79,7 @@ write('TE_178780-1_76P_NB1', 'TE 178780-1 76-pin header with 1999-2000 Miata ter
       [(_m[nm[0]] + nm[1:], x, y) for nm, x, y in pins], pegs, lines)
 
 # (The 64-position TE 176122-6, the 1999-2000 car's own header, was generated here until rev 0.12, from rusefi_lib's
-# 176122-6_2nd. The 1999-2000 board uses it again from rev 0.22: the 76-position 178780-1 is too wide for the opening in its case.
+# 176122-6_2nd. The 1999-2000 board had it again on rev 0.22 only: the part is hard to buy, so the case is cut for the 76-position one.
 # mb/ecu_mb.pretty/TE_176122-6_64P is that footprint, its holes 1.3 mm like the others'.)
 
 

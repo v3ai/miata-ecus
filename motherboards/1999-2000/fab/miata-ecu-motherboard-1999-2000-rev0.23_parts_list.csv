@@ -1,5 +1,5 @@
 Ref,Value,Footprint,LCSC,Assembly,Description
-J1,TE 176122-6,ecu_mb:TE_176122-6_64P,,hand-fit / not fitted,"Stock harness header, 64 positions. Hand-solder; from brokers (few distributors stock it) or salvaged from a stock ECU"
+J1,TE 178780-1,ecu_mb:TE_178780-1_76P_NB1,,hand-fit / not fitted,"Harness header, 76 positions (the 22-, 16- and 26-position bays take the car's three plugs; the 12-position bay stays empty). Hand-solder; new from LCSC C5166246 (few in stock) or salvaged from a 1996-97 ECU"
 H1,M4,ecu_mb:MountingHole_M4_5.1mm_Pad7.4,,mechanical,"Case mounting boss, M4 x 10"
 H2,M4,ecu_mb:MountingHole_M4_5.1mm_Pad7.4,,mechanical,"Case mounting boss, M4 x 10"
 H3,M4,ecu_mb:MountingHole_M4_4.6mm_Pad7,,mechanical,"Case mounting boss, M4 x 10"
