@@ -5,10 +5,19 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.15; motherboards rev 0.25 (1989–95), rev 0.21 (1996–97), rev 0.23 (1999–2000) and rev 0.22
+Current boards: daughterboard rev 0.16; motherboards rev 0.26 (1989–95), rev 0.21 (1996–97), rev 0.23 (1999–2000) and rev 0.22
 (2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Daughterboard rev 0.16 and motherboard 1989–95 rev 0.26 (2026-12-22): the sensor 5 V fault, covered debug pads, bigger header holes.**
+- **A short on a sensor's 5 V wire no longer stops the engine:** the crank and cam pull-ups hang on the board's own 5 V, no longer on the 5 V
+  that goes out to the sensors and the add-on header.
+- **The wideband processor's debug pads (J102)** on the module's underside are covered with solder mask. They lay bare 0.1 mm above the
+  motherboard's ground.
+- **1989–95: the harness header's holes are 1.3 mm,** as on the other boards, where they were 1.1 mm (TE asks for 1.35 mm). The bigger pads left
+  too little room for the tracks between the pins, so every track on that board is new (`scripts/mb_rev26.sh`). Same circuit, same places.
+- Every module and motherboard still fit each other as before. Nothing here has been tested on hardware.
 
 **Motherboard 1999–2000 rev 0.23 (2026-12-22): the 76-position harness header again, and the stock case is cut for it.**
 - The car's own 64-position TE 176122-6 (rev 0.22) is an old part that is hard to buy. The 178780-1 takes the same three plugs and is the 1996–97

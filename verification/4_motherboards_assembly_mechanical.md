@@ -29,7 +29,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   under 0.5 V, and no point of the feed more than 30 °C above the board (thermal camera).
 - **MB-03 1989-95 harness header holes are 1.1 mm; TE asks for 1.35 mm:** pins may bind or not seat. In the repo:
   recorded (TODO, ORDERING), open. Raised in 2 of 3 reviews.
-  **State: BENCH** (2026-12-21, 7ea0412): the holes are 1.1 mm (pcbnew on miata_mb_8995.kicad_pcb: 48 pads 1.506 mm
+  **State: BENCH** (2026-12-21, 7ea0412): since rev 0.26 (2026-12-22) they are 1.3 mm with 1.8 mm pads; the measurement stays. At that commit the holes were 1.1 mm (pcbnew on miata_mb_8995.kicad_pcb: 48 pads 1.506 mm
   round on a 1.1 mm drill); the 1996-2005 footprints are 1.3 mm. The 1.35 mm figure is from the 76-pin header's
   drawing (TODO.md line 80), not 174917-6's; that drawing was not found as text. Measure: put a TE 174917-6 into a
   bare 1989-95 board; passes if all 48 tails enter by hand without force, the housing seats flat on the board, and

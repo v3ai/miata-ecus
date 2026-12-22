@@ -8,7 +8,9 @@ Part of the verification checklist. How to read an item, what the states mean an
   temperature-sensor bias, hall pull-ups, flex pull-up and J5-4 all sit on one 150 mA tracker; NB1's halls are 12
   V-fed but still pulled up from it. Decide whether "any harness 5 V wire shorted = stall" is acceptable, and budget
   what may hang on J5-4. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): The single point is in the files. scripts/design.py: U14 (TLS115B0EJ) pin 1 =
+  **State: OPEN** (2026-12-22): changed since the check below; check again in the next run. Daughterboard rev 0.16 feeds D35 from +5V, not V5_EXT
+  (scripts/daughter_rev16.py), and the safety table names the trigger inputs.
+  Before that, FAIL (2026-12-21, 7ea0412): The single point is in the files. scripts/design.py: U14 (TLS115B0EJ) pin 1 =
   V5_EXT, out on J1-13; D35 (BAT54A, anode V5_EXT) feeds both 1k hall pull-ups; the CLT / IAT 2.7k bias resistors go
   to V5_EXT; scripts/mb_common.py: R35 flex pull-up and AUX J5-4 on V5_EXT. Infineon TLS115B0EJ datasheet Rev. 1.14
   (2024-12-27), Table 4: output current limitation 151 / 350 / 500 mA, specified to 150 mA. board_checks.txt line 928
@@ -524,7 +526,9 @@ Part of the verification checklist. How to read an item, what the states mean an
   from these pads on 2001-05 was a coordinate mistake: there is none.) README still calls J102 a fallback, but it is
   covered once the module is soldered flat. Effect: +3V3 shorted to ground under vibration, mask damage or a solder
   ball. Fix idea: a keep-out under J102, or mask the pads. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): Re-measured on copies of the board files with pcbnew. Offset checked on a pad
+  **State: OPEN** (2026-12-22): changed since the check below; check again in the next run. Daughterboard rev 0.16 has J102's six pads under solder mask
+  (scripts/daughter_rev16.py).
+  Before that, FAIL (2026-12-21, 7ea0412): Re-measured on copies of the board files with pcbnew. Offset checked on a pad
   pair: daughterboard J1 pad 1 (113.0, 52.75) + (14.5, 41.7) = 2001-05 JD1 pad 1 (127.5, 94.45). J102 is on B.Cu with
   B.Mask openings; its pads land at (221.73, 130.065) +3V3, (221.73, 131.335) WB_SWDIO, (223.0, 130.065) WB_NRST,
   (223.0, 131.335) WB_SWCLK. On all four motherboards each lies over filled F.Cu GND pour, and the GND via at (222.0,

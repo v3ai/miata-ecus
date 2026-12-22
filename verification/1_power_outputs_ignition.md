@@ -9,7 +9,9 @@ Part of the verification checklist. How to read an item, what the states mean an
   Check: netlist, then bench (short J5-4 with a trigger simulator running). In the repo: VERIFICATION's safety table
   (row "Sensor 5 V shorted to ground") rates this short "OK" and does not mention the trigger. Raised in 1 of 3
   reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): still holds at this commit. scripts/design.py line 505: D35 BAT54A {'1':
+  **State: OPEN** (2026-12-22): changed since the check below; check again in the next run. Daughterboard rev 0.16 feeds D35 from +5V, not V5_EXT
+  (scripts/daughter_rev16.py), and the safety table names the trigger inputs.
+  Before that, FAIL (2026-12-21, 7ea0412): still holds at this commit. scripts/design.py line 505: D35 BAT54A {'1':
   'V5_H1', '2': 'V5_H2', '3': 'V5_EXT'}, so both hall pull-ups (R 1k from V5_H1 / V5_H2, lines 446-448) are fed from
   U14's V5_EXT (line 500), the same rail as the harness TPS / sensor 5 V cavities (8993/9495 2K, 9697 3I, 9900 2I,
   0105 4L), J5-4, the CLT/IAT bias (line 394) and R35 (mb_common). Board copper agrees: D35 pad 3 = V5_EXT, pads 1/2 =

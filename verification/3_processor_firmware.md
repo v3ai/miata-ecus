@@ -53,7 +53,9 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **MCU-05 Twelve other pads with bottom-side mask openings on the module sit over motherboard copper,** and
   bottom-side via tenting is not confirmed in the order notes. Shorts under the module cannot be inspected. Check:
   list the openings and overlay each motherboard. In the repo: not examined. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): pcbnew on daughterboard/miata_ecu_daughter.kicad_pcb: besides the 80 J1/J2
+  **State: OPEN** (2026-12-22): changed since the check below; check again in the next run. Daughterboard rev 0.16 has J102's six pads under solder mask
+  (scripts/daughter_rev16.py).
+  Before that, FAIL (2026-12-21, 7ea0412): pcbnew on daughterboard/miata_ecu_daughter.kicad_pcb: besides the 80 J1/J2
   castellations, 12 pads open B.Mask: J3's three 0.99 mm NPTH holes, J102's three 0.99 mm NPTH holes (no copper), and
   J102's six 0.79 mm SMD pads on B.Cu (+3V3, WB_SWDIO, WB_NRST, WB_SWCLK, GND, one unconnected). The B_Mask gerber
   in fab/...rev0.15_jlcpcb_gerbers.zip has 92 flashes (80 + 12) and no via openings, so bottom vias are tented (board

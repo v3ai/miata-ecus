@@ -5,7 +5,7 @@ Every part: ref, value, footprint (lib:name), LCSC number, {pad: net}.
 Placement lives in place.py, routing in route.py.
 """
 
-REV = '0.15'                   # daughterboard revision (names the fab files)
+REV = '0.16'                   # daughterboard revision (names the fab files)
 DATE = '2026-12-12'            # its release date (schematic title blocks)
 
 FP = {
@@ -440,7 +440,8 @@ C(f'C{cn}', '100n', '+5V', 'GND'); cn += 1
 
 # Hall (open collector): 1k pull-up to sensor 5V, 4.7k series, 1n filter
 # Rev 0.7: the 1k pull-ups in 0603: a crank/cam wire shorted to 14.4 V puts 88 mW into its pull-up (0402: 62 mW).
-# Rev 0.8: each pull-up hangs off its own cathode of a common-anode Schottky pair (D35, anode V5_EXT), so a
+# Rev 0.8: each pull-up hangs off its own cathode of a common-anode Schottky pair (D35, anode +5V since
+# rev 0.16, so that a short on the harness sensor 5 V does not stop the engine; V5_EXT before), so a
 # crank/cam wire shorted to battery reverse-biases the diode: no current in the pull-up (it took 279 mW in a 24 V
 # jump start) and no back-feed into the sensor supply. The series 4.7k is 0603 (86 mW at 24 V).
 for k, n in enumerate(['HALL1', 'HALL2']):
@@ -502,7 +503,7 @@ add('U14', 'TLS115B0EJ', 'DSO8EP', 'C3743696',
     'harness sensor 5V tracker, short-to-battery protected')
 C('C61', '1u', 'V5_EXT', 'GND')
 C('C62', '1u', '+12V', 'GND')
-add('D35', 'BAT54A', 'SOT23', 'C916423', {'1': 'V5_H1', '2': 'V5_H2', '3': 'V5_EXT'},
+add('D35', 'BAT54A', 'SOT23', 'C916423', {'1': 'V5_H1', '2': 'V5_H2', '3': '+5V'},
     'hall pull-up supply diodes, common anode (block a crank/cam wire shorted to battery)')
 # AUX header UART (J2 24/25 -> motherboard J5): 10k in series and a BAT54S clamp at the MCU side, so the header pins
 # survive car wiring shorted to battery (about 55 mW in the resistor at 24 V; 4.7k took 120 mW, over the 0603's 100 mW);

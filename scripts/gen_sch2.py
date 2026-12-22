@@ -438,7 +438,7 @@ def sheet_inputs(s):
     for k, y in enumerate(rows(40.64)[:4]):
         s.o2(f'D{19 + k}', 86.36, y - 3.81, 'v')
         s.o2(f'D{23 + k}', 162.56, y - 3.81, 'v')
-    # rev 0.8: hall pull-up supply diodes (common anode on V5_EXT, one cathode per pull-up)
+    # rev 0.8: hall pull-up supply diodes (common anode on +5V since rev 0.16, one cathode per pull-up)
     s.text('Hall pull-up supply: a crank/cam wire shorted to battery reverse-biases D35', 182.88, 160.02, 1.27)
     s.place('D35', 200.66, 170.18)
     # rev 0.8: AUX header UART, 10k in series and clamped at the MCU side

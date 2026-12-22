@@ -369,7 +369,8 @@ Part of the verification checklist. How to read an item, what the states mean an
   protection cuts power at full load on a wrong reading (WB-25); alternator overcharge while finding the polarity
   (FW-16); an injector held open by a hung processor (MCU-01); a heater partial short of 3-10 A that no fuse clears
   (WB-04, WB-06). None has been examined as a safety item. Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): the one safety table is wrong on the first of these faults: VERIFICATION.md
+  **State: FAIL** (2026-12-21, 7ea0412): (since 2026-12-22, daughterboard rev 0.16, the first of these faults is changed and
+  its row in the table corrected, PWR-01; the rest stands.) The one safety table is wrong on the first of these faults: VERIFICATION.md
   line 1487 rates "Sensor 5 V shorted to ground | TLS115 is current-limited | OK", while PWR-01 (track 1, FAIL) shows
   the crank and cam pull-ups hang on the same V5_EXT, so the short stalls the engine. The others, as found by their
   tracks in this run: WB-25 CAR, FW-16 CAR, MCU-01 BENCH, WB-04 FAIL (3-10 A heater fault no fuse clears), WB-06

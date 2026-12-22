@@ -204,8 +204,8 @@ image. The mass erase also resets the wideband's own settings to their defaults 
 rusEFI's **Update wideband firmware** button (over CAN) carries the F042 module's image and does not apply to this
 board; use **Flash on-board wideband** instead.
 
-**Fallback:** if the flash fails, the J102 Tag-Connect SWD pads on the daughterboard still reach the F103: flash
-`miata_wbo_f103.bin` at 0x08000000 with any ST-Link.
+**If the flash fails,** run it again: the F103's ROM bootloader cannot be erased. On a loose module, any ST-Link on the SWD pads J102 can
+also flash `miata_wbo_f103.bin` at 0x08000000 (from daughterboard rev 0.16 the pads are under solder mask: scrape it off first).
 
 ## Pin map
 | Signal | MCU | Header | rusEFI setting |

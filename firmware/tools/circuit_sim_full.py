@@ -1333,10 +1333,10 @@ record('In supply', 'AN_VIGN in ISO 7637-2 pulse 1 (-150 V, 10 ohm, on the ignit
        f'{ip1_ * 1000:.1f} mA out of PA2 through R13 (FT negative injection limit -5 mA)', 'OK' if ip1_ < 5e-3 else 'CHECK')
 
 # crank/cam inputs per sensor type. Sensor: open collector, Vce(sat) ~0.3 V at 5 mA (ron 60 ohm, assumed);
-# 1k pull-up (R62) to V5_SENS, 4.7k (R61), 1 nF (C51), 1N4148WS to +3V3 (D13). Harness 2 nF (pessimistic).
-# rev 0.8: the pull-up hangs off one cathode of D35 (BAT54A, anode V5_EXT)
+# 1k pull-up (R62) to 5 V, 4.7k (R61), 1 nF (C51), 1N4148WS to +3V3 (D13). Harness 2 nF (pessimistic).
+# rev 0.8: the pull-up hangs off one cathode of D35 (BAT54A); its anode is on +5V since rev 0.16 (V5_EXT before)
 on('R61', 'IN_HALL1', 'HALL1'); on('R62', 'V5_H1', 'IN_HALL1'); on('C51', 'HALL1', 'GND'); on('D13', '+3V3', 'HALL1')
-on('D35', 'V5_H1', 'V5_H2', 'V5_EXT')
+on('D35', 'V5_H1', 'V5_H2', '+5V')
 
 
 def hall(width_us, period_us, v5s=5.0, vdd=3.3, charn=2e-9):
@@ -1373,7 +1373,7 @@ for sname, (wdeg, pdeg) in SIG.items():
         out.append((rpm, v5s, vdd, wdeg * us, hall(wdeg * us, pdeg * us, v5s, vdd)))
     ok = all(v[0] < 0.3 * vdd and v[1] > 0.7 * vdd and v[2] < w / 2 for rpm, v5s, vdd, w, v in out)
     record('In crank/cam', sname,
-           '; '.join(f'{rpm} rpm{" (crank dip: V5_SENS 3.9 V, VDD 2.9 V)" if v5s < 5 else ""}: {v[0]:.2f}/{v[1]:.2f} V, '
+           '; '.join(f'{rpm} rpm{" (crank dip: 5 V at 3.9 V, VDD 2.9 V)" if v5s < 5 else ""}: {v[0]:.2f}/{v[1]:.2f} V, '
                      f'delay {v[2]:.1f} us of {w:.0f} us' for rpm, v5s, vdd, w, v in out), 'OK' if ok else 'CHECK')
 
 # VSS at 200 km/h: NB 4 pulses per sensor turn, 1.12 sensor turns per wheel turn (miata_board.cpp), 1.85 m tyre

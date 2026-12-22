@@ -45,8 +45,7 @@ Do this before fitting the through-hole parts (harness header, MAP sensor, wideb
 stands in the way of the lands or the heat.
 
 1. **Before it goes down:** the wideband controller's SWD pads (J102) are on the module's underside and will be
-   covered. They are only a fallback (the controller is programmed through the main processor), so this matters only
-   if that programming route has failed you on an earlier board.
+   covered. You do not need them: the controller is programmed through the main processor, and a failed flash is run again.
 2. **Lands:** a motherboard assembled by JLCPCB usually arrives with the lands tinned, because its paste stencil
    covers them though nothing is placed there. Clean them and flux them. For reflow on bare lands, add solder paste:
    a thin, even line along each row, or a stencil.

@@ -204,7 +204,7 @@ build leaves out: boot, ChibiOS, the drivers, the ADC, CAN and the ignition-sens
 - **UART:** 115200 baud, 8 data bits + even parity, as AN3155 requires.
 - **Duration:** about 59 kB cross the wire for the 26 KB F103 image (simulation: 31 kB out, 28 kB back), so expect roughly 6-8 s on the real 115200-baud link.
 - **Failed flash:** a flash that fails after the erase leaves the F103 blank. It then stays in its bootloader, so
-  re-run the flash or use the J102 SWD pads.
+  re-run the flash (J102's SWD pads are under solder mask from daughterboard rev 0.16).
 
 ## Rev 0.5 changes and re-verification
 Each change below was made in the design scripts. The boards were regenerated and re-routed, and each fix was
@@ -1216,6 +1216,21 @@ the firmware was changed.
 - **Not done:** no hardware, no datasheet read, no simulation re-run (ngspice and Renode are not on the machine used). Nothing found
   was fixed: fixes are a separate step.
 
+### Daughterboard rev 0.16 and motherboard 1989-95 rev 0.26 (2026-12-22)
+
+Desk work only; nothing here has been tested on hardware.
+
+- **What:** D35 (crank and cam pull-ups) from V5_EXT to +5V, 13 mm of new track; J102's six pads under solder mask (`scripts/daughter_rev16.py`).
+  1989-95: 1.3 mm header holes with 1.8 mm pads, every track new (`scripts/mb_rev26.sh`).
+- **Checks:** KiCad DRC no errors, nothing unconnected; schematic against copper 0 mismatches (1024 and 235 pads). Pad by pad against the revisions before,
+  D35 pin 3 is the only one whose net changed, and none moved. The bottom mask file has 86 openings where it had 92. Track against current: 0 FAIL.
+  All five current-carrying nets' vias on the 1989-95 board have a second one beside them.
+- **Fault simulation** (`board_checks.py`): with the sensor 5 V shorted to ground the crank and cam inputs do not move, on every year (they fell by 3.4 V and
+  the engine stopped). The same 10 FAIL rows as before (4 false misfits, TOOL-03; 6 of the wideband resistors R108 / R110, N3).
+- **Side effect:** the pull-ups were part of the load on V5_EXT. A temperature sensor's wire shorted to a 14.4 V battery now lifts the sensor 5 V to 6.3 V (5.7 V before),
+  and at 24 V to 10.5 V (8.7 V). Its regulator is rated to 45 V and the inputs stay clamped; what hangs on the add-on header's 5 V pin sees that voltage.
+- **To test:** short J5-4 to ground with a trigger simulator running (PWR-01); try a TE 174917-6 in a bare board (MB-03).
+
 ### Motherboards rev 0.24 / 0.20 / 0.21: AEM's harness connector again (2026-12-21)
 
 Desk checks only: nothing of this revision has been built, and no harness has been plugged in.
@@ -1580,7 +1595,7 @@ None of these exceed their path's rating.
 **Faults:**
 | Fault | What happens | Verdict |
 |---|---|---|
-| Sensor 5 V shorted to ground | TLS115 is current-limited | OK |
+| Sensor 5 V shorted to ground | TLS115 is current-limited. The throttle and temperature sensors read wrong until it is cleared. Since daughterboard rev 0.16 the crank and cam pull-ups are on the board's own 5 V and keep working; **up to rev 0.15 they lost their supply and the engine stopped** (PWR-01) | OK from rev 0.16, by design and simulation; not bench-tested |
 | Sensor 5 V or a crank/cam wire shorted to battery | Since rev 0.8 the harness sensors have their own TLS115 (V5_EXT): it survives, the MAP sensor's supply is separate and unaffected. D13/D14 hold the MCU pins at 3.9 V (2-4 mA) | OK |
 | Injector, idle, VVT, boost or alternator output shorted to battery | VND7NV04 (rev 0.8; NCV8406A before) current limit and thermal shutdown (cycles until the short is removed), driven at 5 V | OK |
 | Relay, CEL or tach output shorted to battery | Rev 0.8: ZXMS6004FF current limit and thermal shutdown (the ULN2003 before had no limit) | OK |

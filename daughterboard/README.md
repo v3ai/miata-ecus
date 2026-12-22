@@ -1,9 +1,18 @@
-# Miata ECU — daughterboard rev 0.15 (routed, unverified)
+# Miata ECU — daughterboard rev 0.16 (routed, unverified)
 
 125 × 70.5 mm, **6 layers**, a **castellated module**. All parts are on top. J1 (top edge: power and outputs) and
 J2 (bottom edge: inputs, comms and the LSU 4.9 wideband sensor) are rows of 40 plated half-holes along the long edges,
 2.54 mm apart. The module lies flat on the year-specific motherboard and is soldered to its lands JD1 / JD2, by
 reflow or with an iron: no connectors, standoffs or screws.
+
+## What changed in rev 0.16
+Same parts, placement, pinout and motherboards as rev 0.15 (`scripts/daughter_rev16.py`).
+- **A short on a sensor's 5 V wire no longer stops the engine.** The crank and cam pull-ups (through D35) hang on the board's own +5V.
+  They hung on the protected harness 5 V (V5_EXT) with the throttle sensor, the temperature sensors and the add-on header's 5 V pin, so
+  one chafed wire took the trigger signals too. D35 still blocks a crank or cam wire shorted to battery.
+- **J102 is under solder mask.** The wideband processor's SWD pads are on the underside, 0.1 mm above the motherboard's ground copper, and were
+  bare. They stay connected. To use them on a loose module, scrape the mask off.
+- **Copper:** 13 mm of new +5V track with two vias, and D35's old feed is gone. Nothing else moved. Not tested on hardware.
 
 ## What changed in rev 0.15
 A half-round notch in the middle of the right edge, so the module cannot be soldered on turned round. Same parts,
@@ -418,8 +427,8 @@ that needs the same hand finishing.
 - **Wideband:** in TunerStudio, enable the rusEFI CAN wideband. The controller answers at index 0, the default.
   - Flashing goes through the main MCU: USART3 on PD8 (TX) / PD9 (RX) to the F103's ROM bootloader, PD10 = its BOOT0,
     PD11 = its reset (open drain); its BOOT1 is held low by R135. In normal running, keep PD10 low and PD11 released.
-  - The firmware is rusEFI's wideband controller built for this board (`firmware/wideband`). Fallback: SWD through the
-    J102 Tag-Connect pads on the bottom side, before the module is soldered to a motherboard (rev 0.13 on).
+  - The firmware is rusEFI's wideband controller built for this board (`firmware/wideband`). If a flash fails, flash again: the
+    F103's ROM bootloader cannot be erased. SWD (J102, on the bottom) needs a loose module, and the mask scraped off its pads (rev 0.16).
 
 ## Before ordering
 1. **LCSC numbers.** Every number was looked up against LCSC/JLCPCB in rev 0.2, and three wrong ones were fixed; the rev 0.10 parts were looked up on 2026-11-13 (`research/rev0.10_design_audit.md`). Still check stock for the extended parts when you order. **The clamp TVS D46-D49 is Littelfuse 1.5SMC16A (C1973780): 2,709 in JLCPCB's stock list on 2026-11-15.** If it is out, any SMCJ14A or SMDJ14A fits the same pads and passes the same simulation (15.6-17.2 V, 150 °C): Diodes Inc. SMCJ14A-13-F (C135134, 2,862) or Brightking SMDJ14A/TR13 (C310102, 7,830). Not a 13 V or 15 V type: the first conducts with the battery reversed, the second clamps too late. Vishay's TPSMC16AHE3_B/H (C1982018, 185 °C) can be fitted by hand where it can be bought; JLCPCB had none (`VERIFICATION.md`, Rev 0.10).
@@ -430,7 +439,7 @@ that needs the same hand finishing.
    1.0 mm), 0.6 mm between holes (1.54 mm here), 0.25 mm ring. Check in their preview that the 80 half-holes on the long
    edges show as castellations, and that their six-layer process offers the option on the day.
 5. **Schematic and layout review.** No person has reviewed the schematic yet. The wideband *circuit* is the proven FOME design, but since rev 0.3 its *layout* is new to this board, so it no longer inherits the module's proven layout. Bring up the wideband on the first boards before relying on it (heater control, pump current, and lambda reading against a known sensor).
-6. **Wideband first flash.** It goes through the main MCU (rev 0.4), so no extra cable is needed: the board's rusEFI firmware has the programming feature (`wbo_uart_flash`). A Tag-Connect TC2030-NL cable on J102 is the fallback.
+6. **Wideband first flash.** It goes through the main MCU (rev 0.4), so no extra cable is needed: the board's rusEFI firmware has the programming feature (`wbo_uart_flash`). If it fails, run it again.
 7. **JLCPCB guidelines.** Every board passes JLCPCB's recommended part-to-part spacing per package pair
    (`scripts/jlc_spacing.py`; no two parts' pads closer than 0.25 mm) and its published PCB capabilities
    (`scripts/jlc_fab_check.py`: track width, via and hole sizes, PTH rings, 0.45 mm from a pad hole to any other hole,

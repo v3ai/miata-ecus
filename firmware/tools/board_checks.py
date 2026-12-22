@@ -41,8 +41,8 @@ MODEL NOTES (DC, steady state; assumptions, not measurements)
   its current and Q20 dissipation (1 W assumed for SOT-223; CHECK above that, or above 1 A). The two TLS115 trackers
   only source (151 mA minimum current limit, output rated -5..45 V, short-to-battery protected), so back-feed lifts
   them: V5_SENS (U3) feeds only the on-board MAP sensor (7 mA); V5_EXT (U14) is the harness sensor 5 V (5 k per
-  harness 5 V cavity, the CLT/IAT bias network, and the hall pull-ups through the BAT54A D35, whose cathodes V5_H1 /
-  V5_H2 block a crank / cam wire shorted to battery).
+  harness 5 V cavity and the CLT/IAT bias network). The hall pull-ups hang on +5V (rev 0.16; V5_EXT before) through the
+  BAT54A D35, whose cathodes V5_H1 / V5_H2 block a crank / cam wire shorted to battery.
   Diodes: piecewise linear, Vf / Ron / breakdown from the part (TVS at minimum breakdown). MCU pins: FT = diode to
   GND only; TTa / F103 non-FT = diodes to GND and VDD(A). TC4427 = 7 ohm to +5V / GND plus body diodes, then 100 ohm
   and a B5819W series Schottky to OUT_IGNx (a wire shorted to battery reverse-biases it); the ignition pull-downs
@@ -1969,7 +1969,7 @@ def _evaluate(dc, base, sysm, focus, fault_net):
         t = e[5]
         if t and t[0] == 'SRC' and 'TLS115' in t[1] and dc.i_d(i) > 0.151:
             what = {'V5_SENS': 'MAP sensor 5 V collapses', 'V5_EXT': 'harness sensor 5 V collapses (TPS, MAF / AUX '
-                    'sensors, CLT / IAT bias, crank / cam pull-ups)'}.get(t[2], 'its output collapses')
+                    'sensors, CLT / IAT bias)'}.get(t[2], 'its output collapses')
             F.append(('CHECK', f'{t[1]} in current limit (151-500 mA, thermal cycling): {what}', 0))
     # other MCU inputs disturbed
     moved = []

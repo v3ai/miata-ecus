@@ -14,6 +14,6 @@ kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-m
 SCRIPTS=$(dirname "$0")
 export FABPREFIX=${FABPREFIX:-miata-ecu-daughterboard-rev$(cd "$SCRIPTS" && python3 -c 'import design; print(design.REV)' 2>/dev/null | tail -1)_}
 rm -f "$O"/*jlcpcb_gerbers.zip "$O"/*jlcpcb_bom.csv "$O"/*jlcpcb_cpl.csv "$O"/*self_order_bom.csv
-(cd "$O/gerbers" && zip -q ../${FABPREFIX}jlcpcb_gerbers.zip *)
+(cd "$O/gerbers" && python3 -m zipfile -c ../${FABPREFIX}jlcpcb_gerbers.zip *)
 
 (cd "$SCRIPTS" && /usr/bin/python3 bom.py "$O" "$B")

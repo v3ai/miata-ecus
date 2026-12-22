@@ -113,7 +113,7 @@ def check(path):
                 # the pad's own shape, not its bounding box: a round pad's box reaches past a rounded board corner
                 lay = pcbnew.F_Cu if p.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
                 ps = pcbnew.SHAPE_POLY_SET()
-                p.TransformShapeToPolygon(ps, lay, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+                p.TransformShapeToPolygon(ps, lay, 0, pcbnew.FromMM(0.005), getattr(pcbnew, 'ERROR_OUTSIDE', 0))
                 o = ps.Outline(0)
                 g = Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())])
                 e = border.distance(g)

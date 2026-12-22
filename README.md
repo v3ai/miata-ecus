@@ -29,7 +29,7 @@ The daughterboard is a castellated module: it lies flat on the motherboard, its 
 </tr>
 <tr>
 <td align="center"><sub>Daughterboard lifted off its lands</sub></td>
-<td align="center"><sub>The universal daughterboard (rev 0.15)</sub></td>
+<td align="center"><sub>The universal daughterboard (rev 0.16)</sub></td>
 </tr>
 </table>
 
@@ -155,7 +155,7 @@ means the hardware is designed for it and the firmware is set up for it; where t
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
 | Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.14 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
-| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.25 | TE 174917-6, 48 pins | stock NA case outline |
+| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.26 | TE 174917-6, 48 pins | stock NA case outline |
 | 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.21 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
 | 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.23 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
 | 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.22 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
@@ -164,7 +164,7 @@ Each board folder contains:
 - the KiCad 7 project (schematic and board);
 - a schematic PDF;
 - JLCPCB gerbers, BOM and placement files in `fab/`, with the DRC report, named for the board and revision (for example
-  `miata-ecu-motherboard-1989-95-rev0.25_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
+  `miata-ecu-motherboard-1989-95-rev0.26_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
   `…_self_order_bom.csv` is everything you order and solder yourself, and
   [`additional-parts/order_all_boards.csv`](additional-parts/order_all_boards.csv) adds up every motherboard, a daughterboard for each and the in-car parts
   (the same list as a page with quantities and tick boxes: [`additional-parts/shopping_list.html`](additional-parts/shopping_list.html));
@@ -186,7 +186,7 @@ See [`firmware/README.md`](firmware/README.md). It compiles, and a CI build (`3f
   - The main MCU controls the F103's BOOT0 and reset lines and writes the wideband firmware through the F103's
     built-in ST serial bootloader. The firmware is rusEFI's wideband controller with this board's port
     (`firmware/wideband`), and the main firmware carries it.
-  - The SWD Tag-Connect pads on the bottom of the daughterboard (J102) are a fallback.
+  - A failed flash is run again: the F103's ROM bootloader cannot be erased.
 
 ## Air temperature sensor
 The ECU reads the car's own Mazda sensor on its own wires: inside the airflow meter on 1990–97 (so the meter stays

@@ -11,17 +11,6 @@ item links to them.
   The run fixed nothing: each fix is its own step. Each line gives the choices; "Suggested" is the run's recommendation. The faults
   are described under [Known faults on the boards](#known-faults-on-the-boards), by the same checklist numbers. "Run verification on
   the boards" means one such run.
-  - [ ] **D1: one shorted sensor 5 V wire stalls the engine** (PWR-01, INP-01, SAFE-01). (1) Feed the crank and cam pull-ups from a
-    5 V that stays on the board, still through D35: a new daughterboard revision. (2) Keep the circuit and put a small resettable
-    fuse on J5 pin 4, so that an add-on cannot do it. (3) Accept it and correct the safety table. Suggested: 1, in one daughterboard
-    revision with D2; correct the safety table in any case.
-    **Decided 2026-12-22:** option 1, in the next daughterboard revision; correct the safety table.
-  - [ ] **D2: bare debug pads (J102) under the module, 0.1 mm above motherboard ground** (WB-24, MCU-05). (1) Cover J102 with solder
-    mask, or remove it, on the daughterboard. (2) Keep copper and vias out from under it on the four motherboards. (3) Polyimide
-    tape over J102 before the module is soldered down, written into BUILD.md. Suggested: 3 now, 1 with D1, 2 at the next motherboard
-    revision.
-    **Decided 2026-12-22:** option 1 only, in the same daughterboard revision as D1. No tape step in BUILD.md and no motherboard
-    change.
   - [ ] **D3: heater fuse F1 (5 A) against the wideband plug's 3 A contacts** (WB-04, WB-05, WB-27). (1) Keep 5 A, as AEM fuses the
     same harness; record it as accepted and correct the comment in `scripts/mb_common.py`. (2) The 4 A part: it holds 2.65 A at 60
     °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
@@ -136,12 +125,7 @@ item links to them.
 What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
 tested yet are under *Build and test on hardware*.
 
-### Current boards (daughterboard rev 0.15, motherboards rev 0.25 / 0.21 / 0.23 / 0.22)
-- [ ] **A short on the harness sensor 5 V wire also takes the crank and cam pull-ups** (PWR-01, INP-01, SAFE-01 in the
-  [checklist](verification/README.md)). The hall pull-ups (D35) are fed from V5_EXT, the same supply as the throttle sensor, the
-  temperature sensors' bias, the flex pull-up, the NB alternator pull-up and the add-on header's 5 V pin, so one chafed 5 V wire or a
-  faulty add-on stalls the engine and it will not restart. VERIFICATION.md's safety table rates that short "OK".
-  Decided 2026-12-22 (D1): feed the pull-ups from the board's own 5 V (D35 keeps blocking a trigger wire shorted to battery).
+### Current boards (daughterboard rev 0.16, motherboards rev 0.26 / 0.21 / 0.23 / 0.22)
 - [ ] **An ignition pin released while running is not held low** (IGN-01). When a tune change takes an ignition pin away from rusEFI
   (pin set to none, pin or mode changed), the pin becomes an input with pull-up; against the 10k pull-down RN1 the line can sit at up
   to 0.86 V, above the 0.8 V the TC4427A and the 74HCT04 guarantee as low, and that coil output could stay on until the next restart.
@@ -157,10 +141,6 @@ tested yet are under *Build and test on hardware*.
   leaves ENIG or OSP, and OSP does not suit castellations that are soldered in a second heat cycle.
 - [ ] **USB-C socket: locating holes 0.194 mm from its own ground pads** (ASM-23), under the board's 0.25 mm rule and 0.006 mm under
   JLCPCB's figure for tracks. KiCad's library footprint, unchanged. Accept it with a recorded DRC exclusion, or trim the pads' corners.
-- [ ] **The wideband debug pads under the module face motherboard ground copper** (WB-24). J102's bare +3V3, SWDIO, reset and SWCLK pads
-  are on the module's underside, 0.1 mm above the motherboard's ground pour and one ground via, with only the motherboard's solder
-  mask between. Keep copper out from under J102 on the motherboards, or cover the pads. README still calls J102 a fallback; it cannot
-  be reached once the module is soldered down.
 - [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST
   rates its contacts at 3 A, and F1 holds 5 A and trips at 10 A. In normal use the heater stays inside the rating (up to about 2.8 A
   for the first seconds from cold by our estimate, about 1 A warm), but a fault drawing 3 to 10 A is not switched off.
@@ -175,9 +155,6 @@ tested yet are under *Build and test on hardware*.
 - [ ] **The November 2026 boards for 1996-97, 1999-2000 and 2001-05 do not bolt into the stock case:** they have the 1990-95 outline and holes
   (fixed on rev 0.21 / 0.22; see Next). On 1999-2000 boards of rev 0.8 to 0.21 the 76-position header also needs the case cut; the
   November 1999-2000 board (rev 0.7) has the 64-position one.
-- [ ] **1989-95: the harness header's holes are too small.** 1.1 mm, where TE asks for 1.35 mm (read from the 76-pin header's drawing;
-  the other boards drill 1.3 mm). The 1.5 mm pads must grow with them. Until then test-fit the 174917-6 before soldering, and ream a hole
-  by hand if a pin binds ([ORDERING.md](ORDERING.md#6-not-in-this-release)).
 - [ ] **A wideband wire shorted to battery burns a resistor on the daughterboard** (N3). The only real failures left in
   `board_checks.py`: the trim-resistor wire (J2 pin 1) overloads R108 (47 ohm, 0.25 W: 2.3 W at 14.4 V), the pump wire (pin 5) R110
   (62 ohm: 0.57 W) and R108 (0.42 W). The chips survive; the wideband is dead until the resistors are replaced. In J2, heater + (pin 8)
@@ -215,7 +192,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
   [quickstart/1996-97.md](quickstart/1996-97.md) asks for, and what was learned.
-- [ ] **Build a castellated board** (daughterboard rev 0.15 on a current motherboard): [BUILD.md](BUILD.md) is
+- [ ] **Build a castellated board** (daughterboard rev 0.16 on a current motherboard): [BUILD.md](BUILD.md) is
   unchecked until then.
 - [ ] **Reflowing the two boards together:** figure out whether reflowing, a hot plate or hot air actually works for
   soldering the daughterboard onto the motherboard, or whether something gets messed up. [BUILD.md](BUILD.md) step 4
@@ -342,7 +319,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
 - [ ] **ORDERING.md section 6 lists three faults that are fixed** (DOC-09): 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
   (D6 / R43) and the tach (R37). Take them out.
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.25 / 0.21 / 0.23 / 0.22), where J2 stands
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.26 / 0.21 / 0.23 / 0.22), where J2 stands
   elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
@@ -354,7 +331,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (SRC-07; `bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.15 / 0.25 / 0.21 / 0.23 / 0.22, and after each release
+  outside the repository. Regenerate them for rev 0.16 / 0.26 / 0.21 / 0.23 / 0.22, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -377,6 +354,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-22: **D1, D2 and the 1989-95 header holes** (daughterboard rev 0.16, 1989-95 motherboard rev 0.26, [CHANGES.md](CHANGES.md)): crank and cam
+  pull-ups on the board's own 5 V, J102 under solder mask, 1.3 mm header holes. To test on hardware: short J5-4 to ground with a trigger simulator
+  running (PWR-01) and try a TE 174917-6 in a bare board (MB-03).
 - [x] 2026-12-22: **the stock cases' outline and holes are on the boards** (motherboards rev 0.25 / 0.21 / 0.22, [CHANGES.md](CHANGES.md)): new outline,
   five holes and header place on 1996-2005, 5.5 mm holes on 1989-95. Checked against photographs, not a case.
 - [x] 2026-12-22: **review fixes merged:** branch `worktree-review-fixes` is contained in `main`

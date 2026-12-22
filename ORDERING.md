@@ -1,6 +1,6 @@
 # Ordering the boards
 
-How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.25
+How to order the current boards: **daughterboard rev 0.16** (the castellated module) and **motherboards rev 0.26
 (1989-95), 0.21 (1996-97), 0.23 (1999-2000) and 0.22 (2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
@@ -44,7 +44,7 @@ Each board's files are in its `fab/` folder.
 
 | Board | Upload to JLCPCB | Order separately and fit by hand |
 |---|---|---|
-| Daughterboard | `miata-ecu-daughterboard-rev0.15_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
+| Daughterboard | `miata-ecu-daughterboard-rev0.16_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
 | Motherboard, each year | `miata-ecu-motherboard-<years>-rev0.1x_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | `..._self_order_bom.csv`: harness header, MAP sensor and its screws, wideband and add-on headers, and the optional R20 |
 | Motherboard 1989-95 | the same gerbers, and the BOM and CPL of **your car's version**: `..._for-1989-93_jlcpcb_bom.csv` / `..._cpl.csv` or `..._for-1994-95_...` (they differ only in the year links JLCPCB fits). For both, place two orders, or one order per version | the version's `..._self_order_bom.csv`, as above, plus the JP5 / JP6 headers and shunts |
 
@@ -135,12 +135,11 @@ Harness headers: see [section 1](#1-before-you-order).
 
 ## 6. Not in this release
 
-These need the board re-routed. None stops a rev 0.15 board from working; they are in
+These need the board re-routed. None stops a rev 0.16 board from working; they are in
 [NEXT-REV.md](review/2026-11/NEXT-REV.md).
 
 | Item | What it means for a board ordered now |
 |---|---|
-| 1989-95 header holes still 1.1 mm (pads must grow first) | Test-fit the 174917-6; ream a hole by hand if a pin binds |
 | 1989-95: pin 1B's current runs through 46 mm of 0.6 mm track | About 20 °C rise at the heater's cold peak: adequate |
 | C12 on the processor's VDDA pin side, ferrite FB1 before it | Analog supply filtering not ideal; the readings work |
 | More copper (vias around the tab) at the 3.3 V regulator U4 | 0-1 °C warmer |
@@ -150,7 +149,7 @@ These need the board re-routed. None stops a rev 0.15 board from working; they a
 ## 7. Cost
 
 Parts per board, as priced on 2026-11-17 for the revisions named, **one or two revisions back**: the costed BOMs have not been run
-for rev 0.15 / 0.25 / 0.21 / 0.23 / 0.22. J5 is a different part there ($2.92 at LCSC on 2026-12-12); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
+for rev 0.16 / 0.26 / 0.21 / 0.23 / 0.22. J5 is a different part there ($2.92 at LCSC on 2026-12-12); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
 

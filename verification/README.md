@@ -28,12 +28,12 @@ records. It fixes nothing.
 <!-- state:begin -->
 | Track | Points | OPEN | PASS | FAIL | BENCH | CAR | ACCEPTED |
 |---|---|---|---|---|---|---|---|
-| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 15 | 7 | 4 | 39 | 14 | 0 |
-| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 10 | 3 | 6 | 30 | 18 | 0 |
-| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 7 | 7 | 5 | 24 | 10 | 0 |
+| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 16 | 7 | 3 | 39 | 14 | 0 |
+| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 12 | 3 | 4 | 30 | 18 | 0 |
+| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 8 | 7 | 4 | 24 | 10 | 0 |
 | [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 7 | 5 | 40 | 20 | 0 |
 | [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 16 | 5 | 30 | 11 | 4 | 0 |
-| **All** | **351** | **62** | **29** | **50** | **144** | **66** | **0** |
+| **All** | **351** | **66** | **29** | **46** | **144** | **66** | **0** |
 <!-- state:end -->
 
 `scripts/verification_status.py --list FAIL` lists what is known to be wrong; `--list OPEN` what nobody has settled.
