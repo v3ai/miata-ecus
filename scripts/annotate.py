@@ -20,20 +20,20 @@ VIEWER = os.path.join(ROOT, 'viewer')
 YEARS = {   # viewer key: (file suffix, title, motherboard folder, pcb file, harness header)
     '8995': ('1989-95', '1989–95 (NA)', '1989-95', 'miata_mb_8995.kicad_pcb', 'TE 174917-6, 48 pins, two plugs'),
     '9697': ('1996-97', '1996–97 (NA, 1.8, OBD-II)', '1996-97', 'miata_mb_9697.kicad_pcb', 'TE 178780-1, 76 positions'),
-    '9900': ('1999-2000', '1999–2000 (NB)', '1999-2000', 'miata_mb_9900.kicad_pcb', 'TE 178780-1, 76 positions'),
+    '9900': ('1999-2000', '1999–2000 (NB)', '1999-2000', 'miata_mb_9900.kicad_pcb', 'TE 176122-6, 64 positions'),
     '0105': ('2001-05', '2001–05 (NB, VVT)', '2001-05', 'miata_mb_0105.kicad_pcb', 'TE 353830-5, 72 positions'),
 }
 DAUGHTER_REV = '0.15'
 
 # ---- what gets a label -------------------------------------------------------------------------------------------
 # target: 'mb:REF' / 'd:REF' = a part on the motherboard / daughterboard; 'mbhole:N' / 'dhole:N' = a mounting hole.
-PROVISIONAL = ('9697', '9900', '0105')      # outline and holes still follow the 1989-95 case
+PROVISIONAL = ('9697', '9900', '0105')      # outline and holes measured from photographs, not on a case
 
 
 def assembled_labels(y):
     hdr = YEARS[y][4]
     holes = ('M4, in the same places as the stock board’s.' if y not in PROVISIONAL else
-             'M4. Provisional on this board: placed as in the 1989–95 case until this year’s case is measured.')
+             'M4. In the stock board’s places, measured from photographs: not yet checked on a case.')
     L = [
         ('mb:J1', 'Harness plug (J1)', f'The car’s own ECU plugs go here. {hdr}.'),
         ('d:U1', 'Daughterboard', 'The computer itself, the same on every year. Soldered flat by its castellated edges.'),
@@ -46,7 +46,7 @@ def assembled_labels(y):
         ('mb:J4', 'USB-C (J4)', 'Tuning with TunerStudio, logging and firmware updates.'),
         ('mb:J2', 'Wideband oxygen sensor (J2)', 'Takes AEM’s X-Series sensor harness (30-3427) to a Bosch LSU 4.9. No separate controller needed.'),
         ('mb:F1', 'Sensor-heater fuse (F1)', 'Resets itself when it cools. Feeds the wideband sensor’s heater.'),
-        ('mbhole:0', 'Case screw holes (6)', holes),
+        ('mbhole:0', 'Case screw holes (%d)' % (5 if y in PROVISIONAL else 6), holes),
     ]
     if y == '8995':
         L += [('mb:R40', 'Year links, left (R40–R42)', 'Second fan and the 1994–95 solenoid: JLCPCB fits them for your years. Table in INSTALL.md.'),
@@ -345,14 +345,16 @@ def pinouts(args):
     from playwright.sync_api import sync_playwright
     first = next(iter(YEARS.values()))
     b = pcbnew.LoadBoard(os.path.join(ROOT, 'motherboards', first[2], first[3]))
-    # the year-independent connectors sit in the same place on every motherboard: check, then draw once
+    # the year-independent connectors have the same pins, laid out the same way, on every motherboard (J2 stands 2.5 mm higher on
+    # the shorter 1996-2005 boards): check, then draw once
+    def layout(fp):
+        o = fp.GetPosition()
+        return sorted((p.GetNumber(), p.GetPosition().x - o.x, p.GetPosition().y - o.y, p.GetNetname().split('/')[-1]) for p in fp.Pads())
     for _, _, folder, pcb, _ in YEARS.values():
         o = pcbnew.LoadBoard(os.path.join(ROOT, 'motherboards', folder, pcb))
         for ref in ('J2', 'J5'):
             a, c = b.FindFootprintByReference(ref), o.FindFootprintByReference(ref)
-            pa = sorted((p.GetNumber(), p.GetPosition().x, p.GetPosition().y, p.GetNetname().split('/')[-1]) for p in a.Pads())
-            pc = sorted((p.GetNumber(), p.GetPosition().x, p.GetPosition().y, p.GetNetname().split('/')[-1]) for p in c.Pads())
-            assert pa == pc, f'{ref} differs on the {folder} motherboard'
+            assert layout(a) == layout(c), f'{ref} differs on the {folder} motherboard'
 
     def pads(ref):
         return {int(p.GetNumber()): (p.GetPosition().x / 1e6, p.GetPosition().y / 1e6)

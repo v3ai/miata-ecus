@@ -1,7 +1,7 @@
 # Ordering the boards
 
-How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.24
-(1989-95), 0.20 (1996-97) and 0.21 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
+How to order the current boards: **daughterboard rev 0.15** (the castellated module) and **motherboards rev 0.25
+(1989-95), 0.21 (1996-97) and 0.22 (1999-2000, 2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
 
@@ -16,8 +16,10 @@ yourself, you are the first, and [BUILD.md](BUILD.md) is unchecked.
    fit the through-hole parts, flash it over USB and check it before the car.
 2. **Buy the harness header first.** It is the part most likely to hold you up, and it is not in the JLCPCB
    assembly:
-   - **1996-97 and 1999-2000:** TE 178780-1. **2001-05:** TE 353830-5. Both were out of stock at LCSC on 2026-11-21 and
+   - **1996-97:** TE 178780-1. **2001-05:** TE 353830-5. Both were out of stock at LCSC on 2026-11-21 and
      distributors quoted long lead times.
+   - **1999-2000:** TE 176122-6 (64 positions), the car's own header. The 178780-1 used up to rev 0.21 is too wide for the opening in
+     that case. It is an old part: brokers and a few distributors list it at about $8-20, so have it in hand before you order the board.
    - **1989-95:** TE 174917-6, LCSC C592838: 32 in stock on 2026-11-21, about $12.4 each. Distributors describe
      174917-6 with two different pitches, so check any listing against the board footprint before buying.
    - **Fallback:** salvage the header from a stock ECU.
@@ -29,9 +31,10 @@ yourself, you are the first, and [BUILD.md](BUILD.md) is unchecked.
    [`additional-parts/shopping_list.html`](additional-parts/shopping_list.html)
    ([`additional-parts/order_all_boards.csv`](additional-parts/order_all_boards.csv) is the same as a spreadsheet).
    In-car parts (wideband sensor and harness, vacuum hose and tee) are on the same page.
-4. **Which years to order now.** 1989-95 is the board whose case outline is the stock one. The 1996-2005 boards still
-   have the 1990-95 outline and mounting holes as a stand-in: the owner's own pilot of two 1996-97 sets is how the
-   1996-97 case gets measured, and other 1996-2005 buyers should wait for that result before ordering.
+4. **Which years to order now.** 1989-95 has the stock outline and holes, confirmed on photographs of stock boards. The 1996-2005
+   boards have the stock outline and holes since rev 0.21 / 0.22, but measured from photographs of opened stock ECUs, not yet checked on a case
+   ([research](research/stock_ecu_hole_patterns.md)). Before ordering, put calipers on a stock 1996-2005 board or case (hole centres,
+   outline, plug opening), or print the board's outline at 1:1 and lay it in the case. Then order one pilot board.
 5. **Rev 0.9 boards ordered in November 2026:** their files and bring-up are in
    [ordered-boards/2026-11/](ordered-boards/2026-11/) and [CHANGES.md](CHANGES.md#ordered-boards-2026-11).
 
@@ -147,7 +150,7 @@ These need the board re-routed. None stops a rev 0.15 board from working; they a
 ## 7. Cost
 
 Parts per board, as priced on 2026-11-17 for the revisions named, **one or two revisions back**: the costed BOMs have not been run
-for rev 0.15 / 0.24 / 0.20 / 0.21. J5 is a different part there ($2.92 at LCSC on 2026-12-12); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
+for rev 0.15 / 0.25 / 0.21 / 0.22. J5 is a different part there ($2.92 at LCSC on 2026-12-12); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
 

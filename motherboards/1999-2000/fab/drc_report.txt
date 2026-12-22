@@ -1,19 +1,16 @@
 ** Drc report for miata_mb_9900.kicad_pcb **
-** Created on 2026-12-21 19:57:02 **
+** Created on 2026-12-22 07:55:44 **
 
-** Found 11 DRC violations **
+** Found 12 DRC violations **
 [lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'Diode_SMD'.
     Local override; warning
     @(238.5000 mm, 179.0000 mm): Footprint D6
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(104.0000 mm, 134.0000 mm): Footprint H3
+    @(248.9200 mm, 204.0400 mm): Footprint H5
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(250.0000 mm, 134.0000 mm): Footprint H4
-[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
-    Local override; warning
-    @(104.0000 mm, 193.0000 mm): Footprint H5
+    @(105.0800 mm, 55.0600 mm): Footprint H1
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(127.5000 mm, 94.7500 mm): Footprint JD1
@@ -22,19 +19,25 @@
     @(127.5000 mm, 165.2500 mm): Footprint JD2
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(218.8700 mm, 196.0000 mm): Footprint U2
+    @(218.8800 mm, 193.5000 mm): Footprint U2
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(180.0000 mm, 207.6000 mm): Footprint J4
+    @(248.9200 mm, 55.0600 mm): Footprint H2
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
-    @(116.0000 mm, 68.1300 mm): Footprint J1
+    @(105.0800 mm, 204.0400 mm): Footprint H4
+[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
+    Local override; warning
+    @(248.9200 mm, 121.0000 mm): Footprint H3
+[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
+    Local override; warning
+    @(132.9000 mm, 71.6000 mm): Footprint J1
+[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
+    Local override; warning
+    @(180.0000 mm, 205.1000 mm): Footprint J4
 [lib_footprint_mismatch]: Footprint 'JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal' does not match copy in library 'Connector_JST'.
     Local override; warning
-    @(142.0000 mm, 199.4000 mm): Footprint J2
-[lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
-    Local override; warning
-    @(250.0000 mm, 193.0000 mm): Footprint H6
+    @(142.0000 mm, 196.9000 mm): Footprint J2
 
 ** Found 0 unconnected pads **
 

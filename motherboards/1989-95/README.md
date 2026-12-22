@@ -1,4 +1,4 @@
-# Miata ECU motherboard 1989-1995 (NA6 / NA8), rev 0.3
+# Miata ECU motherboard 1989-1995 (NA6 / NA8), rev 0.25
 
 The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:
 
@@ -11,6 +11,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 ![The same, the daughterboard lifted off its lands](renders/assembly_lifted.jpg)
 
 ## Changes in this revision
+- Rev 0.25: **the case holes are 5.5 mm (H1, the recessed one, 5.0 mm), as on the stock board,** where they were 4.5 mm. The same six places, which photographs of stock boards confirm within about 0.7 mm. No track, part or connector changed.
 - Rev 0.24: **the wideband plug J2 takes AEM's X-Series sensor harness (30-3427) again:** a JST PUD side-entry header (S08B-PUDSS-1, two rows of four at 2.0 mm) in AEM's pin order, where rev 0.21 to 0.23 had a Micro-Fit 2x4 for Innovate's LSU 4.9 cable. Innovate's cable has no wire for the sensor's trim resistor, which this wideband controller reads, and its pins 5 to 8 were not as guessed; AEM's harness is sold ready-made with all six wires, and AEM publishes its pins and wire colours. They are printed beside the header: 1 green (trim resistor), 2 white (heater -), 3 orange (common), 5 red (pump), 6 black (sense), 8 brown (heater +); 4 and 7 are empty. The header stands where the Micro-Fit stood, its middle 45 mm from the board's left edge; its body is 10 mm wide. **Not checked on hardware:** AEM does not say that its pin numbers are JST's, and no harness has been plugged in, so compare the wire colours with the print before the first use. JST rates the contacts at 3 A; the heater fuse F1 is unchanged (5 A hold). **Every track is new again:** all tracks and vias were taken off and the board was routed from nothing (scripts/mb_rev24.sh), nothing placed by hand, with the injector outputs routed first after the supply and the heater; every via in an injector's path has a second one beside it. Same circuit and parts otherwise, same daughterboard (rev 0.15).
 - Rev 0.23: **the wideband heater fuse F1 holds 5 A** (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V), where it held 3 A (2920L300/30GR). The 3 A part holds only about 2 A at 60 °C, less than a cold heater draws early in its warm-up, and other LSU controllers fuse the heater at 5 to 10 A. Same 2920 size and place, same tracks and circuit, same daughterboard (rev 0.15).
 - Rev 0.22: **the resistors and diodes beside the daughterboard's solder lands moved at least 9 mm away from them** (D1-D4, R20-R22, R27, R29, R30, R1 and R6; they were 0.6 to 3.1 mm away), so a soldering iron reaches every castellation. The diodes, R28, R29 and R30 are one row, centred on the board, under the harness connector; the pull-ups are a block left of J5, level with its middle, and R1 / R6 stand right of it. **J5 is turned 180 degrees and its pin numbers changed:** the latch faces the daughterboard, every signal stays at the same place on the board, and the signal of pin n is now on pin 21 - n. Every track is new again (scripts/mb_rev22.sh). Same parts, same nets, same daughterboard (rev 0.15).
@@ -41,10 +42,10 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 |---|---|
 | `miata_mb_8995.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7 project. Root schematic plus three sheets: harness, daughterboard, I/O |
 | `miata_mb_8995_schematic.pdf` | Schematic PDF |
-| `fab/miata-ecu-motherboard-1989-95-rev0.0_jlcpcb_gerbers.zip` | The PCB (2 layers, 1.6 mm): one PCB for every year |
-| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_jlcpcb_cpl.csv` | JLC assembly files, one pair per version: YEARS is `1989-93` or `1994-95`. Upload the pair for your car's years: the versions differ only in which year links JLCPCB fits (see Year links). The JLC BOM is the SMD parts and USB-C only |
-| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
-| `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
+| `fab/miata-ecu-motherboard-1989-95-rev0.25_jlcpcb_gerbers.zip` | The PCB (2 layers, 1.6 mm): one PCB for every year |
+| `fab/miata-ecu-motherboard-1989-95-rev0.25_for-YEARS_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1989-95-rev0.25_for-YEARS_jlcpcb_cpl.csv` | JLC assembly files, one pair per version: YEARS is `1989-93` or `1994-95`. Upload the pair for your car's years: the versions differ only in which year links JLCPCB fits (see Year links). The JLC BOM is the SMD parts and USB-C only |
+| `fab/miata-ecu-motherboard-1989-95-rev0.25_for-YEARS_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
+| `fab/miata-ecu-motherboard-1989-95-rev0.25_for-YEARS_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
@@ -57,14 +58,14 @@ Board: **154.0 × 161.5 mm**, 1.6 mm. The origin is the top-left corner and y po
 
 | Hole | x, y (mm) |
 |---|---|
-| H1 | 17.0, 7.3 |
-| H2 | 137.0, 7.3 |
-| H3 | 4.0, 84.0 |
-| H4 | 150.0, 84.0 |
-| H5 | 4.0, 143.0 |
-| H6 | 150.0, 143.0 |
+| H1 | 17.00, 7.30 |
+| H2 | 137.00, 7.30 |
+| H3 | 4.00, 84.00 |
+| H4 | 150.00, 84.00 |
+| H5 | 4.00, 143.00 |
+| H6 | 150.00, 143.00 |
 
-All holes are 4.5 mm plated with a 7 mm pad, tied to GND, for M4 screws. Harness header terminal 1A sits at (39.70, 18.13) mm (lower pin row).
+All holes are plated with a 7 mm pad and tied to GND, for M4 screws: 5.5 mm, and 5.0 mm at H1, as on the stock board. Harness header terminal 1A sits at (39.70, 18.13) mm (lower pin row).
 
 ## Harness header
 TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); rusEFI's 1990 page calls the second plug 3A-3Z. TE lists it as not currently available: desolder one from a stock ECU or use a clone. Fitted by hand.
@@ -182,7 +183,7 @@ Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.0_for-YEARS_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.25_for-YEARS_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
 - The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on header's wires.
 
 ## Still to verify

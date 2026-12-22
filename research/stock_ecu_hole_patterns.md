@@ -9,8 +9,8 @@ There are two patterns, not four.
 
 | Years | Stock pattern | Our motherboard |
 |---|---|---|
-| 1989-93, 1994-95 | Six case screws, notched corners | **Right.** Rev 0.24's six holes land on the stock ones |
-| 1996-97, 1999-2000, 2001-05 | Rectangular board, a screw in each corner and one on a side edge | **Wrong.** The boards still have the 1990-95 outline and holes |
+| 1989-93, 1994-95 | Six case screws, notched corners | **Right.** The six holes land on the stock ones; rev 0.25 drills them at the stock size |
+| 1996-97, 1999-2000, 2001-05 | Rectangular board, a screw in each corner and one on a side edge | **Was wrong** (the 1990-95 outline and holes) up to rev 0.20 / 0.21; rev 0.21 / 0.22 have this pattern |
 
 ## The 1996-2005 pattern
 
@@ -38,23 +38,33 @@ With the posted figures held fixed, the two 2001-05 boards fit within 0.7 mm at 
 ([Hellen NB1](https://github.com/rusefi/hellen-miata-NB1), [Hellen72](https://github.com/rusefi/hellen-miata-NB2)) use a 154 x 159 mm outline with
 corner holes 144 mm apart across and 148 to 148.8 mm along.
 
+**The side hole's end.** Those two boards put a side hole on both edges about 82 mm from the header-end corner hole, 67 mm from the far one. Four
+stock boards (BP5R, B6MS, BP5A, B6MW), each corrected for tilt from its own four corner holes, put it 65.4 to 67.2 mm from the **header** end. We follow
+the stock boards.
+
 **Where the stock header sits** (centres of its locating pegs, same origin; outline edge taken as 5 mm from the hole centres):
 
-| Years | Stock pegs, x | Stock pegs, y | Ours, x | Ours, y |
-|---|---|---|---|---|
-| 1996-97 | 15.6 to 138.9 | 11.5 | 15.35 to 138.65 | 7.9 |
-| 1999-2000 (64-way; ours is the 76-way) | 28.0, 93.3, 139.2 | 11.5 | 15.35, 49.8, 97.2, 138.65 | 7.9 |
-| 2001-05 | 52.4 to 109.2 | 14.1 | 48.45 to 105.25 | 3.15 |
+| Years | Stock pegs, x | Stock pegs, y | Up to rev 0.20 / 0.21, x and y | Rev 0.21 / 0.22, x | Rev 0.21 / 0.22, y |
+|---|---|---|---|---|---|
+| 1996-97 | 15.6 to 138.9 | 11.5 | 15.35 to 138.65, 7.9 | 15.45 to 138.75 | 11.4 |
+| 1999-2000 (64-way) | 28.0, 93.3, 139.2 | 11.5 | 76-way: 15.35, 49.8, 97.2, 138.65, 7.9 | 27.85, 66.7, 93.4, 139.25 | 11.4 |
+| 2001-05 | 52.4 to 109.2 | 14.1 | 48.45 to 105.25, 3.15 | 52.4 to 109.2 | 14.25 |
 
-So a corrected board must move its header with the holes: about 3.6 mm further in on 1996-2000, and about 4 mm sideways and 11 mm further in on 2001-05
-(each about ± 1 mm). The 1999-2000 middle peg does not fall where the 76-way header has one: compare the plug openings before fixing that board.
+The stock figures are good to about 1 mm each. The open-source boards have their pegs at y 11.2 (1996-2000) and 14.45 (2001-05); ours stand between the two.
 
-## What it means for the boards already made (1996-2005)
+**The 1999-2000 opening.** Photographs of the header end show the opening just wider than the car's 64-way header, with a solid wall and two tapped holes beside
+it. The 76-way header (130 mm wide) reaches about 13 mm into that wall, so the board has the 64-way TE 176122-6 again from rev 0.22.
+
+**What the new boards use:** outline 154.0 x 159.0 mm, corners rounded 7 mm (as the open-source boards); corner holes 5.1 mm at x 5.08 / 148.92, y 5.06 / 154.04; side hole
+4.6 mm at 148.92, 71.0. Drawn over photographs of a 1999-2000 and a 2001-05 stock board, outline, holes and pegs fall on the stock ones.
+**The side screw** also clamps the foot of the stock heat sink: without one, that gap needs washers.
+
+## What it means for the boards already made (1996-2005, up to rev 0.20 / 0.21)
 
 - **Drilling does not help.** All four stock corner screws fall in the notches cut out of our corners: there is no board there.
 - The side screw's place is on the board, but copper and parts were not laid out for a hole there.
 - Our outline is 161.5 mm long, 2.4 mm longer than the stock board.
-- So these boards need another way to be held (an adapter plate, or a different enclosure), or a new revision.
+- So these boards need another way to be held (an adapter plate, or a different enclosure), or the new revision.
 
 ## The 1989-95 pattern
 
@@ -62,7 +72,7 @@ So a corrected board must move its header with the holes: about 3.6 mm further i
   0.6 mm of ours across and 0.2 mm along. The difference grows evenly from the middle, which looks like scan scale.
 - **1994-95:** US BPL9B and Japan BPF3: our pattern, unchanged, fits both within 0.7 mm at the worst hole (0.31 and 0.36 mm rms). An owner also
   [put a 1994-95 type board into a 1.6 case](https://cartune.me/notes/9B9AtAV5ps) and reports that the screw holes match.
-- **Hole size:** five stock holes measure 5.5 mm and one, the recessed H1, 5.0 mm. Ours are 4.5 mm, which leaves little room for error.
+- **Hole size:** five stock holes measure 5.5 mm and one, the recessed H1, 5.0 mm. Ours were 4.5 mm up to rev 0.24; rev 0.25 has the stock sizes.
 
 ## How it was measured, and what is not covered
 

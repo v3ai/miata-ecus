@@ -70,7 +70,7 @@ td.item b a{color:var(--accent);text-underline-offset:2px}
 <main>
   <header>
     <h1>Miata ECU: parts JLCPCB won't fit</h1>
-    <p class="lede">Everything you buy and solder yourself for the daughterboard rev 0.15 and the four motherboards (1989-95 rev 0.24; 1996-97 rev 0.20; 1999-2000 and 2001-05 rev 0.21), plus the parts that go in the car. Set how many of each you're building and the quantities update. Tick items off as they arrive.</p>
+    <p class="lede">Everything you buy and solder yourself for the daughterboard rev 0.15 and the four motherboards (1989-95 rev 0.25; 1996-97 rev 0.21; 1999-2000 and 2001-05 rev 0.22), plus the parts that go in the car. Set how many of each you're building and the quantities update. Tick items off as they arrive.</p>
   </header>
 
   <div class="counts" role="group" aria-label="Build counts">
@@ -106,8 +106,8 @@ const GROUPS = [
    note:'1989-95. Desolder one from a stock NA ECU (junkyard) or buy a clone.'},
   {item:'TE 178780-1, 76 positions', pn:'TE 178780-1', per:'9697', q:1, who:'must',
    note:'1996-97. Alternates: 174915-6, 3-178780-6.'},
-  {item:'TE 178780-1, 76 positions', pn:'TE 178780-1', per:'9900', q:1, who:'must',
-   note:'1999-2000, the same header as 1996-97 (the car’s own is the 64-position 176122-6, whose three plugs are the same housings).'},
+  {item:'TE 176122-6, 64 positions', pn:'TE 176122-6', per:'9900', q:1, who:'must',
+   note:'1999-2000. The car’s own header; an old part, from brokers and a few distributors. The 178780-1 is too wide for this case.'},
   {item:'TE 353830-5, 72 positions in 3 rows', pn:'TE 353830-5', per:'0105', q:1, who:'must',
    note:'2001-05. Alternate: 1123038-2.'},
  ]},
@@ -146,7 +146,7 @@ const GROUPS = [
   {item:'microSD card', pn:'any microSD, FAT32', per:'car', q:1, who:'opt', note:'For rusEFI’s logging, in the daughterboard’s socket. Not needed to run.'},
   {item:'Silicone vacuum hose, 3-4 mm (1/8-5/32 in) inside diameter, 3 m', pn:'4 mm ID silicone vacuum hose', per:'car', q:1, who:'must', note:'From the MAP sensor’s barb to the intake manifold. 1994-97 cars need most of it: the ECU is behind the seat. Where to connect it on each year: INSTALL.md, MAP hose.'},
   {item:'Barbed vacuum tee, 4 mm (5/32 in)', pn:'4 mm barbed tee', per:'car', q:1, who:'opt', note:'Needed when the manifold port already has a hose on it: 1990-95 cars with cruise control and every 1996-97. Not needed if your manifold has a free, capped nipple.'},
-  {item:'Case', pn:'stock ECU case', per:'car', q:1, who:'must', note:'The 1989-95 board fits the stock NA case: reuse yours. The 1996-2005 outlines are provisional until those cases are measured.'},
+  {item:'Case', pn:'stock ECU case', per:'car', q:1, who:'must', note:'The 1989-95 board fits the stock NA case: reuse yours. The 1996-2005 boards have the stock outline and holes, measured from photographs: check them on your case.'},
  ]},
  {id:'tps', title:'1989-93 manual cars: throttle position sensor', sub:'These cars have only a throttle switch. A real 0-5 V sensor plugs into the stock switch plug and gives closed-loop idle, acceleration fuel and overrun cut. On the 1989-95 board, fit R28 and move R29 to R30 (0 Ω 0805, in the optional parts above). Automatics already have one: skip this group.', rows:[
   {item:'Throttle position sensor, Kia, Mazda-style 3-pin plug', pn:'Kia 0K01118911', per:'mt', q:1, who:'must', link:'https://wiki.rusefi.com/Legacy-Miata-NA-48-pin-board-for-MRE',

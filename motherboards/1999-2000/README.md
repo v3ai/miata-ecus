@@ -1,4 +1,4 @@
-# Miata ECU motherboard 1999-2000 (NB1), rev 0.3
+# Miata ECU motherboard 1999-2000 (NB1), rev 0.22
 
 The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:
 
@@ -11,6 +11,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 ![The same, the daughterboard lifted off its lands](renders/assembly_lifted.jpg)
 
 ## Changes in this revision
+- Rev 0.22: **the board has the stock case's own outline and screw holes.** 154 x 159 mm with a hole in each corner (5.1 mm) and one on the right edge (4.6 mm), worked out from photographs of opened stock ECUs, where earlier revisions had the 1989-95 outline and holes as a stand-in: on those, all four stock corner screws fall where there is no board. **Not yet checked on a case.** **The harness header is the car's own 64-position TE 176122-6 again,** in the stock place, where rev 0.8 to 0.21 had the 76-position 178780-1: that one takes the same plugs but is 130 mm wide, about 13 mm too wide for the opening in the 1999-2000 case. The wideband plug, USB-C and the MAP sensor stand 2.5 mm higher, with the bottom edge. Same circuit and parts otherwise, same daughterboard (rev 0.15); every track is new (scripts/mb_rev25.sh).
 - Rev 0.21: **the wideband plug J2 takes AEM's X-Series sensor harness (30-3427) again:** a JST PUD side-entry header (S08B-PUDSS-1, two rows of four at 2.0 mm) in AEM's pin order, where rev 0.18 to 0.20 had a Micro-Fit 2x4 for Innovate's LSU 4.9 cable. Innovate's cable has no wire for the sensor's trim resistor, which this wideband controller reads, and its pins 5 to 8 were not as guessed; AEM's harness is sold ready-made with all six wires, and AEM publishes its pins and wire colours. They are printed beside the header: 1 green (trim resistor), 2 white (heater -), 3 orange (common), 5 red (pump), 6 black (sense), 8 brown (heater +); 4 and 7 are empty. The header stands where the Micro-Fit stood, its middle 45 mm from the board's left edge; its body is 10 mm wide. **Not checked on hardware:** AEM does not say that its pin numbers are JST's, and no harness has been plugged in, so compare the wire colours with the print before the first use. JST rates the contacts at 3 A; the heater fuse F1 is unchanged (5 A hold). **Every track is new again:** all tracks and vias were taken off and the board was routed from nothing (scripts/mb_rev24.sh), nothing placed by hand, with the injector outputs routed first after the supply and the heater; every via in an injector's path has a second one beside it (two had none before). Same circuit and parts otherwise, same daughterboard (rev 0.15).
 - Rev 0.20: **the wideband heater fuse F1 holds 5 A** (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V), where it held 3 A (2920L300/30GR). The 3 A part holds only about 2 A at 60 °C, less than a cold heater draws early in its warm-up, and other LSU controllers fuse the heater at 5 to 10 A. Same 2920 size and place, same tracks and circuit, same daughterboard (rev 0.15).
 - Rev 0.19: **the resistors and diodes beside the daughterboard's solder lands moved at least 9 mm away from them** (D1, R37, R20-R22, R1 and R6; they were 0.6 to 3.1 mm away), so a soldering iron reaches every castellation. Those at the top are in a row centred on the board under the harness connector; the pull-ups are a block left of J5, level with its middle, and R1 / R6 stand right of it. **J5 is turned 180 degrees and its pin numbers changed:** the latch faces the daughterboard, every signal stays at the same place on the board, and the signal of pin n is now on pin 21 - n. Every track is new again (scripts/mb_rev22.sh). Same parts, same nets, same daughterboard (rev 0.15).
@@ -38,30 +39,31 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 |---|---|
 | `miata_mb_9900.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7 project. Root schematic plus three sheets: harness, daughterboard, I/O |
 | `miata_mb_9900_schematic.pdf` | Schematic PDF |
-| `fab/miata-ecu-motherboard-1999-2000-rev0.0_jlcpcb_gerbers.zip`, `fab/miata-ecu-motherboard-1999-2000-rev0.0_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1999-2000-rev0.0_jlcpcb_cpl.csv` | JLC fabrication and assembly files (2 layers, 1.6 mm). The JLC BOM is the SMD parts and USB-C only |
-| `fab/miata-ecu-motherboard-1999-2000-rev0.0_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
-| `fab/miata-ecu-motherboard-1999-2000-rev0.0_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
+| `fab/miata-ecu-motherboard-1999-2000-rev0.22_jlcpcb_gerbers.zip`, `fab/miata-ecu-motherboard-1999-2000-rev0.22_jlcpcb_bom.csv`, `fab/miata-ecu-motherboard-1999-2000-rev0.22_jlcpcb_cpl.csv` | JLC fabrication and assembly files (2 layers, 1.6 mm). The JLC BOM is the SMD parts and USB-C only |
+| `fab/miata-ecu-motherboard-1999-2000-rev0.22_self_order_bom.csv` | Everything you order and fit yourself: harness header, through-hole connectors, MAP sensor, shunt and screws, plus the not-fitted options. Its columns load into LCSC's BOM tool |
+| `fab/miata-ecu-motherboard-1999-2000-rev0.22_parts_list.csv` | Every part, including the hand-fitted and not-fitted ones |
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
 | `scripts/` | The design source; `mb_make.sh` rebuilds the whole board |
 
 ## Case fit
-**PROVISIONAL.** No source gives this case's board outline and mounting holes yet (the open-source boards for these years either use their own enclosure or a different Mazda case). Until a stock board or case is measured, this board uses the NA case outline and holes as a stand-in, with the header centred on the top edge. Moving to the real outline is a change of OUTLINE / CASE_HOLES / HDR_1A in the year module plus an automatic reroute. **Order one pilot board and fit it in the stock case before ordering more** (ORDERING.md, "Order in this sequence"): the owner's own pilot of two 1996-97 sets is how that case gets measured.
+**Measured from photographs, not yet checked on a case.** The outline, the five case holes and the header's place are those of the stock 1996-2005 board, worked out from photographs of opened stock ECUs; the stock pattern is the same on all these years ([how it was measured](../../research/stock_ecu_hole_patterns.md)). Expect the holes to be right within about 0.5 mm and the header within about 1 mm. **Measure a stock board or fit one pilot board in the case before ordering more** (ORDERING.md, "Order in this sequence"). On the stock board the side screw H3 also goes through the foot of the heat sink, which this board does not have: fill that gap with washers, or leave the screw out. The height inside the case has not been measured.
 
-Board: **154.0 × 161.5 mm**, 1.6 mm. The origin is the top-left corner and y points down, toward the bottom edge.
+Board: **154.0 × 159.0 mm**, 1.6 mm. The origin is the top-left corner and y points down, toward the bottom edge.
 
 | Hole | x, y (mm) |
 |---|---|
-| H3 | 4.0, 84.0 |
-| H4 | 150.0, 84.0 |
-| H5 | 4.0, 143.0 |
-| H6 | 150.0, 143.0 |
+| H1 | 5.08, 5.06 |
+| H2 | 148.92, 5.06 |
+| H3 | 148.92, 71.00 |
+| H4 | 5.08, 154.04 |
+| H5 | 148.92, 154.04 |
 
-All holes are 4.5 mm plated with a 7 mm pad, tied to GND, for M4 screws. Harness header terminal 1A sits at (16.00, 18.13) mm (lower pin row).
+The four corner holes are 5.1 mm plated with a 7.4 mm pad, the side hole H3 is 4.6 mm with a 7 mm pad. All are tied to GND. Harness header terminal 1A sits at (32.90, 21.60) mm (lower pin row).
 
 ## Harness header
-TE **178780-1**, 76 positions, the same header as the 1996-97 board (rev 0.8; the car's own header is the 64-position 176122-6, whose three plugs are the same housings): plug 1 = 1A-1V (22), plug 2 = 2A-2P (16), plug 3 = 3A-3Z (26). The 12-position bay between plugs 1 and 2 has no harness plug and is not connected. Fitted by hand.
+TE **176122-6**, 64 positions, the car's own header: plug 1 = 1A-1V (22), plug 2 = 2A-2P (16), plug 3 = 3A-3Z (26). Rev 0.8 to 0.21 had the 76-position 178780-1 of the 1996-97 board, which takes the same plugs but is about 13 mm too wide for the opening in the 1999-2000 case. Fitted by hand.
 
 | Pin | Net | Use | Stock function / note |
 |---|---|---|---|
@@ -150,11 +152,11 @@ Not connected: 1A, 1C, 1D, 1F, 1G, 1H, 1J, 1K, 1L, 1M, 1N, 1Q, 1T, 1V, 2A, 2G, 2
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-1999-2000-rev0.0_self_order_bom.csv`): the harness header (new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-1999-2000-rev0.22_self_order_bom.csv`): the harness header (new: TE 176122-6, from brokers and a few distributors; or salvage one from a stock ECU), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
 - The case needs cut-outs in its bottom edge for the wideband connector, USB-C and the MAP hose, and a way out for the add-on header's wires.
 
 ## Still to verify
-- **The case outline, mounting holes and header position (provisional here).**
+- **The case outline, mounting holes and header position: measured from photographs, not yet on a case.**
 - 2K: tach output per three sources, "unused" per one; check on the harness.
 - 3O feeds +12 V to the idle valve through F2 (2 A resettable).
 - 3Q (VICS solenoid) is driven by the spare relay-driver channel (OUT_MAINRLY net, a ZXMS6004FF since daughterboard rev 0.8): the main relay itself is key-switched on NB1.

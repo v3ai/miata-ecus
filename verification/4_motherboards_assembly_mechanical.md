@@ -52,14 +52,16 @@ Part of the verification checklist. How to read an item, what the states mean an
   because the harness uses three separate plugs"); no keying or plug drawing was read. Measure on a 1999-2000 car:
   plug the car's three ECU plugs into a 178780-1 soldered on this board, board in its case; passes if each plug enters
   only its own bay, latches fully without force, the harness reaches with the 12-way bay between plugs 1 and 2, and
-  the case closes.
-- **MB-06 1996-2005 board outlines and holes are the 1989-95 outline (provisional):** may not fit or may short to the
+  the case closes. Since rev 0.22 (2026-12-22) the board has the car's own 64-position 176122-6: photographs show the 76-position
+  header is too wide for the case's opening. The same measurement applies, with that header.
+- **MB-06 1996-2005 board outlines and holes** (the 1989-95 outline up to rev 0.20 / 0.21; from photographs since): may not fit or may short to the
   case. In the repo: recorded (README, INSTALL), open. Raised in 1 of 3 reviews.
   **State: BENCH** (2026-12-21, 7ea0412): confirmed provisional in the files: scripts/mb_later.py takes OUTLINE and
   CASE_HOLES from mb_na6 and says "**PROVISIONAL.** No source gives this case's board outline and mounting holes yet".
   Measure for each of 1996-97, 1999-2000 and 2001-05: lay the bare board in the stock case; passes if every hole lines
   up with a boss within 0.3 mm, the outline clears every wall and rib by 0.5 mm, and no copper but the mounting pads
-  touches metal.
+  touches metal. Since rev 0.21 / 0.22 (2026-12-22) the outline and holes are the stock board's, measured from photographs
+  (research/stock_ecu_hole_patterns.md): the measurement is still to be done.
 - **MB-07 1989-95: two assembly versions of one board (links R38-R42).** The wrong version on a 1994-95 car leaves
   injectors 3 and 4 unconnected (two lean cylinders); R39 on a 1989-93 automatic pulses the transmission unit (2Z).
   The firmware cannot tell. Check: a visible marking per version and a test step. In the repo: link table in INSTALL;
@@ -485,7 +487,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   through-hole parts, J5 plug and MAP hose fitted) in its stock case; passes if every mounting hole takes its screw
   without forcing the board, the lid closes, the harness plugs mate through the case window, and nothing touches the
   case but the mounting pads.
-- **MECH-02 Outlines and holes:** 1996-2005 use the 1989-95 case's outline as a stand-in; the 1989-95 holes come from
+- **MECH-02 Outlines and holes:** 1996-2005 used the 1989-95 case's outline as a stand-in up to rev 0.20 / 0.21 (from photographs of stock boards since); the 1989-95 holes come from
   another open board, unmeasured; the 76-pin header is 130 mm wide against the real case (see MB-05, MB-06). In the
   repo: recorded, open. Raised in 2 of 3 reviews.
   **State: BENCH** (2026-12-21, 7ea0412): confirmed in the files: mb_later.py takes the 1989-95 OUTLINE / CASE_HOLES

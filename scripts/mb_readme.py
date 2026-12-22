@@ -77,8 +77,8 @@ o.append('## Case fit')
 o.append(getattr(M, 'CASE_NOTE', '') + '\n')
 o.append(f'Board: **{W:.1f} × {Hh:.1f} mm**, 1.6 mm. The origin is the top-left corner and y points down, toward the bottom edge.\n')
 o.append('| Hole | x, y (mm) |\n|---|---|')
-o += [f'| {k} | {x:.1f}, {y:.1f} |' for k, (x, y) in holes.items()]
-o.append(f'\nAll holes are 4.5 mm plated with a 7 mm pad, tied to GND, for M4 screws. '
+o += [f'| {k} | {x:.2f}, {y:.2f} |' for k, (x, y) in holes.items()]
+o.append(f'\n{M.HOLES_TEXT} '
          f'Harness header terminal 1A sits at ({M.HDR_1A[0]:.2f}, {M.HDR_1A[1]:.2f}) mm (lower pin row).\n')
 o.append('## Harness header')
 o.append(getattr(M, 'HEADER_DESC', '') + '\n')
@@ -185,7 +185,7 @@ if getattr(M, 'JUMPERS', None):
 TPSJ = ''
 # where the harness header comes from: the 76-position 178780-1 is sold new (LCSC C5166246 had 18 on 2026-11-20)
 HDR_SRC = {'mb_na96': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU',
-           'mb_nb1': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU'}.get(
+           'mb_nb1': 'new: TE 176122-6, from brokers and a few distributors; or salvage one from a stock ECU'}.get(
     sys.argv[1], 'salvage from a stock ECU or use a clone')
 o.append('## Assembly')
 o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')

@@ -33,7 +33,9 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
 - **Time:** about 5–9 hours for a first install, estimated; nobody has installed one yet.
 - **Openings to cut in the stock case's bottom edge:** three, left to right: the wideband plug (J2), USB-C (J4) and the
   MAP hose ([section 3](#3-fit-the-board-in-the-case)). If you use the add-on header J5, its wires need a way out too.
-- **The 1996–2005 case fit is unchecked:** those boards still have the 1990–95 outline and holes.
+- **The case fit is unchecked on every year.** From rev 0.21 (1996–97) and 0.22 (1999–2005) those boards have the stock case's
+  outline and screw holes, measured from photographs of opened stock ECUs, not yet checked on a case
+  ([how](research/stock_ecu_hole_patterns.md)). **Earlier 1996–2005 boards do not bolt in:** they have the 1990–95 outline and holes.
 
 ## What's what
 
@@ -198,7 +200,9 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 
 **Unchecked: nobody has fitted a board to a case yet.**
 
-1. Open the stock case and lift the stock board out. Keep its screws.
+1. Open the stock case and lift the stock board out. Keep its screws. **1996–2005:** the stock board's side screw also goes
+   through the foot of its heat sink, which this board does not have. Fill that gap with washers at H3, or leave that screw out:
+   tightened over a gap, it bends the board.
 2. The things on the board's bottom edge need openings in the case edge they face. Mark them from the board
    itself. Their centres, measured from the board's left edge (board width 154 mm):
 
@@ -209,7 +213,7 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
    | MAP hose | 114.9 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
 
    The add-on header J5 stands upright inside the case, centred 79 mm from the left edge and 30 mm up from the bottom
-   edge. Its wires need a way out, and its plug needs room under the lid: **nobody has checked the height yet.** Leave
+   edge (27.5 mm on 1996–2005). Its wires need a way out, and its plug needs room under the lid: **nobody has checked the height yet.** Leave
    25 mm of free wire behind the plug before you tie it down.
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.

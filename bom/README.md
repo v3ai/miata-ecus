@@ -10,9 +10,9 @@ Every line gives the component, how many, the unit price, the total price, the m
 
 ## Daughterboard rev 0.14 (one revision back)
 
-**Not priced yet for the current boards** (daughterboard rev 0.15, motherboards rev 0.24 / 0.20 / 0.21). There J5 is a Molex
+**Not priced yet for the current boards** (daughterboard rev 0.15, motherboards rev 0.25 / 0.21 / 0.22). There J5 is a Molex
 Micro-Fit header instead of the ribbon-cable one and the heater fuse F1 is a 5 A part; J2 and the AEM sensor harness are the ones
-in these files. The
+in these files. The 1999-2000 board has another harness header now (TE 176122-6). The
 current parts, without prices, are in [order_all_boards.csv](../additional-parts/order_all_boards.csv).
 
 | Years | Motherboard | Daughterboard parts | Daughterboard PCB and assembly | Motherboard parts | Motherboard PCB and assembly | Extra parts | Total |
