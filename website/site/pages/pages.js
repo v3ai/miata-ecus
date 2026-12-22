@@ -2,6 +2,7 @@
 'use strict';
 const REPO = 'https://github.com/v3ai/miata-ecus', VIDEO = 'https://www.youtube.com/shorts/U_OP8xnMZmY';
 const PRICE = '$5,000';
+const SIZE = 'Boards up to 5 x 5 inches. Bigger boards on request.', TIME = 'Delivered in 1 to 4 weeks, with updates along the way.';
 const WHO = 'We design electronics.';                 // the About page's opening line: who we are
 
 const ASK = ['What should the board do?', 'What does it connect to (sensors, motors, USB, a car, ...)?', 'What powers it?', 'Does it have to fit a size or a case?', 'How many do you want to make?', 'When do you need it?'];
@@ -60,12 +61,13 @@ const steps = (buy) => (buy ? [
   ['You write to us', 'A few sentences are enough. A sketch, a schematic or a photo helps.'],
   ['We agree on it', `We ask what we need to know, then write down what you get and by when. If it is too much for ${PRICE}, we say so before you pay.`],
   ['You pay, we design', 'You see the schematic first, then the layout, and tell us what to change.'],
-]).concat([['You get the files', 'Send them to any board factory. Have a few made and test them before you order more.']]).map((s) => step(...s)).join('\n');
+]).concat([['You get the files', '1 to 4 weeks for the design. Send the files to any board factory. Have a few made and test them before you order more.']]).map((s) => step(...s)).join('\n');
 
 const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <header class="bd-head"><h1>We will design your circuit board</h1><div class="bd-head__copy">
 <p class="bd-price">${PRICE} a board</p>
 <p class="lede">Tell us what it has to do. We draw the schematic, lay out the board and give you the files to have it made.</p>
+<p>${SIZE} ${TIME}</p>
 <div class="btn-row">${button(mail, buy)}</div>
 <p class="muted">Or write to <a href="${buy ? write(mail) : `mailto:${mail}`}">${mail}</a></p></div></header>
 <ul class="bd-pics">
@@ -74,14 +76,16 @@ const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <li><img class="fill" src="assets/design-board.jpg" width="746" height="454" alt="Photo of the finished circuit board"><span><strong>Finished board</strong></span></li></ul>
 <p class="bd-note">All three are our own design, the main board of our Miata engine computer. It <a href="${VIDEO}">starts and runs a car</a>.</p>
 
-<div class="bd-cols"><section><h2>What ${PRICE} covers</h2>${list(['The schematic', 'The board layout', 'A parts list with part numbers', 'The files a board factory needs: Gerbers, drill files and part positions', 'The KiCad design files. The design is yours.'])}</section>
-<section><h2>What costs extra</h2>${list(['Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case'])}</section></div>
+<div class="bd-cols"><section><h2>What ${PRICE} covers</h2>${list(['A board of up to 5 x 5 inches', 'The schematic', 'The board layout', 'A parts list with part numbers', 'The files a board factory needs: Gerbers, drill files and part positions', 'The KiCad design files. The design is yours.'])}</section>
+<section><h2>What costs extra</h2>${list(['A board bigger than 5 x 5 inches: ask us for a price', 'Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case'])}</section></div>
 
 <section class="bd-section"><h2>How it works</h2><ol class="bd-steps">
 ${steps(buy)}</ol></section>
 
 <div class="bd-cols"><section><h2>What we work with</h2><div class="rte"><p>Microcontrollers, power supplies, sensor inputs, relay and valve drivers, USB and CAN. Our engine computer has all of them, and <a href="${REPO}">its design files are public</a> if you want to see how we work.</p></div></section>
 <section><h2>Questions</h2><div class="faq">
+<details><summary>How long does it take?</summary><div class="faq__answer"><p>1 to 4 weeks, depending on the board. We send you updates along the way.</p></div></details>
+<details><summary>Can you design a bigger board?</summary><div class="faq__answer"><p>Yes, on request. ${PRICE} covers boards up to 5 x 5 inches. For a bigger one, write to us first for a price.</p></div></details>
 <details><summary>Do I need to know electronics?</summary><div class="faq__answer"><p>No. Tell us what the board should do and what it connects to.</p></div></details>
 <details><summary>I already have a schematic</summary><div class="faq__answer"><p>Send it. We check it and lay out the board.</p></div></details>
 <details><summary>Will my design stay private?</summary><div class="faq__answer"><p>Yes. We publish our own boards, not yours.</p></div></details>
