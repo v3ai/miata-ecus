@@ -64,7 +64,9 @@ the lid screws. Call them good to 1 or 2 mm outside. The inside is drawn from ou
 ## What a plastic case does not do
 
 - **Heat:** the stock case is aluminium and spreads heat; plastic does not. With freely moving air our board model puts the hottest copper about
-  48 °C above the air around it (5.9 W, 7200 rpm); in a closed plastic case it will be more. That has not been measured: check it on the first one
+  48 °C above the air around it (5.9 W, 7200 rpm); with half that cooling, closer to a
+  closed plastic case, 82 °C above, and the processor's chip 77 °C above. In a hot cabin that is too much for parts rated to 125 °C. Both figures are for
+  steady full revs and are estimates, not measurements: check it on the first one
   (engine running, lid on, a thermometer on the daughterboard) before relying on it.
 - **Shielding:** the metal case also keeps radio noise in and out. Plastic does not.
 - It is not sealed. Neither is the stock one.
