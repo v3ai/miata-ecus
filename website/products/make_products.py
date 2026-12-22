@@ -15,14 +15,17 @@ VARIANTS = [('Board only', '350.00', ''), ('Complete kit', '550.00', '-kit')]   
 INCLUDED = ('Done before it ships: rusEFI loaded with your year\'s base tune, the on-board wideband controller programmed, '
             'the board tested on the bench, the add-on header fitted, and on 1989–95 the year settings made. It reads your '
             'car\'s own sensors, so there is nothing to add for air temperature')
-YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole) and its lead, a vacuum hose to the intake manifold, your stock ECU case'
+YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole) and its lead, a vacuum hose to the intake manifold, '
 KIT_ADDS = ('A Bosch LSU 4.9 sensor with a lead made up for this board, 3 m of 4 mm silicone vacuum hose and a tee, '
-            'a 3 m USB cable and case washers. You add your stock ECU case')
+            'a 3 m USB cable and case washers. You add ')
 
 # what has been proven so far, said on each product's page: keep it true
 RUN = 'A prototype. This board has started and run a 1996–97 car'
 NOT_RUN = 'A prototype. Not run in a car yet'
-CASE = '. Its fit in the stock case is not confirmed yet'
+CASE = '. It does not bolt into the stock ECU case'
+# the 1996-2005 boards on sale (ordered in November 2026) have the 1989-95 outline: no stock screw meets a hole in them
+NO_CASE = ('<p><strong>This board does not bolt into the stock ECU case.</strong> Its outline and screw holes do not match the '
+           'case of these years, and drilling the board does not help. You need another enclosure for it.</p>')
 
 YEARS = [
     dict(key='8993', years='1989–93', title='Plug-in ECU 1989–93', chassis='NA · 1.6', connector='Stock 48-pin (2 plugs)',
@@ -32,11 +35,11 @@ YEARS = [
     dict(key='9495', years='1994–95', title='Plug-in ECU 1994–95', chassis='NA · 1.8', connector='Stock 48-pin (2 plugs)',
          fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN, extra=''),
     dict(key='9697', years='1996–97', title='Plug-in ECU 1996–97', chassis='NA · 1.8 OBD-II', connector='Stock 76-pin',
-         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=RUN + CASE, extra=''),
+         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=RUN + CASE, extra=NO_CASE, case=False),
     dict(key='9900', years='1999–2000', title='Plug-in ECU 1999–2000', chassis='NB · 1.8', connector='Stock 64-pin',
-         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=''),
+         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=NO_CASE, case=False),
     dict(key='0105', years='2001–05', title='Plug-in ECU 2001–05', chassis='NB · 1.8 VVT', connector='Stock 72-pin (3 rows)',
-         fits='2001–05 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=''),
+         fits='2001–05 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=NO_CASE, case=False),
 ]
 
 
@@ -45,12 +48,15 @@ def table(rows):
 
 
 def ecu_body(y):
-    return (f'<p>A rusEFI engine computer for the {y["years"]} Mazda MX-5 Miata ({y["chassis"]}). It fits the stock ECU '
-            f'case, with four small openings to cut for the plugs and hose, and plugs into the stock harness connector. Two boards: the universal daughterboard that runs the '
+    stock = y.get('case', True)
+    it = ('It fits the stock ECU case, with four small openings to cut for the plugs and hose, and plugs' if stock else 'It plugs')
+    own = 'your stock ECU case' if stock else 'an enclosure (the board does not bolt into the stock ECU case)'
+    return (f'<p>A rusEFI engine computer for the {y["years"]} Mazda MX-5 Miata ({y["chassis"]}). {it} '
+            f'into the stock harness connector. Two boards: the universal daughterboard that runs the '
             f'engine, and a motherboard made for your model year.</p>'
             + y['extra']
             + table([('Fits', y['fits']), ('Tested', y['tested']), ('Connector', y['connector'])] + COMMON
-                    + [('Included', INCLUDED), ('Board only: you add', YOU_ADD), ('Complete kit adds', KIT_ADDS)]))
+                    + [('Included', INCLUDED), ('Board only: you add', YOU_ADD + own), ('Complete kit adds', KIT_ADDS + own)]))
 
 
 products = []
