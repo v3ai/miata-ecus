@@ -261,7 +261,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `bom/` | Complete BOMs with prices, one CSV per year range: daughterboard, motherboard and the extra parts for the car installation ([how to read them](bom/README.md)) |
 | `ordered-boards/2026-11/` | The board set ordered in November 2026 (daughterboard rev 0.9), as ordered |
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |
-| `viewer/` | Interactive 3D viewer: the daughterboard alone, or assembled on any year's motherboard. Click a part for its details and shop links |
+| `viewer/` | Interactive 3D viewer: the daughterboard alone, or assembled on any year's motherboard, with its printed case on or off. Click a part for its details and shop links |
 | `firmware/` | The rusEFI board definition, the wideband flasher, the simulation tests and the verification tools. rusEFI itself is a submodule in `firmware/ext/rusefi` |
 | `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: how the website sells |
 | `quickstart/` | One page per model-year range: what to add, the steps in order, the settings, the first-start checks |
@@ -334,7 +334,8 @@ After a change to a finished board (or only its revision), regenerate everything
    previous revision's fab files.
 3. The 3D viewer: `viewer/pcb3d.py <board> "<prefix>" <key>` per board, e.g.
    `viewer/pcb3d.py motherboards/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
-   empty prefix and the key `daughter`). Update the revisions in `viewer/index.html`.
+   empty prefix and the key `daughter`). Update the revisions in `viewer/index.html`. After a change to the printed cases:
+   `case/viewer_export.py`, and a new `CASE_V` there.
 4. The pictures: `scripts/annotate.py --three <dir>`, then
    `scripts/render_photos.py --three <dir> --assets <scratch folder> --build`.
 5. The order list: `scripts/order_all.py additional-parts/order_all_boards.csv`, and the revisions in

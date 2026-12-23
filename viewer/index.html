@@ -74,6 +74,10 @@ ul{list-style:none}
 .shows{right:calc(var(--pad) - 12px);gap:20px;padding:0 12px}
 .shows label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;white-space:nowrap}
 .shows input{width:16px;height:16px;margin:0;accent-color:var(--black)}
+/* beside the view buttons while there is room, else above them */
+.stage{container-type:inline-size}
+@container (max-width:820px){.shows .long{display:none}}
+@container (max-width:700px){.shows{bottom:62px;right:auto;left:calc(var(--pad) - 12px)}}
 .tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;padding:5px 9px 6px;background:var(--white);border:1px solid var(--black);font-size:.9375rem;line-height:1.2;white-space:nowrap}
 .status,.scale,.loading{position:absolute;top:14px;padding:3px 8px 4px;background:var(--white);pointer-events:none}
 .status,.loading{left:calc(var(--pad) - 8px);max-width:calc(100% - 2*var(--pad))}
@@ -175,6 +179,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
   .app.searching .find{border-top:0}
 }
 @media (max-width:639px){
+  .shows .long{display:none}
   :root{--pad:16px}
   .logo{font-size:1rem}
   .top{min-height:52px} .menu nav{top:51px}
@@ -216,7 +221,8 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
         <button type="button" id="v-reset" hidden>Reset</button>
       </div>
       <div class="shows" role="group" aria-label="Show">
-        <label id="lift-wrap" hidden><input type="checkbox" id="t-lift"> Lift daughterboard</label>
+        <label id="case-wrap" hidden><input type="checkbox" id="t-case"> Case</label>
+        <label id="lift-wrap" hidden><input type="checkbox" id="t-lift"> <span>Lift<span class="long"> daughterboard</span></span></label>
         <label><input type="checkbox" id="t-parts" checked> Parts</label>
         <label><input type="checkbox" id="t-spin"> Rotate</label>
       </div>
@@ -378,17 +384,17 @@ const DAUGHTER = {
 // one motherboard per harness family; all share the daughterboard and its position
 // slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm',
            slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
            extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
                   ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
-  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.22', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.22', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
            slug:'1996-97', car:'NA Miata with OBD-II', sold:[['1996–97','1996-97']],
            extra:[['D1','Idle valve diode']]},
-  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.24', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true,
+  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.24', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
            slug:'1999-2000', car:'NB Miata', sold:[['1999–2000','1999-2000']],
            extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
-  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.23', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
+  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.23', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true, box:'new-2001-05', boxSize:'160 × 169 × 34 mm',
            slug:'2001-05', car:'NB Miata with VVT', sold:[['2001–05','2001-05']],
            extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode'],['D1','Idle valve diode']]},
 };
@@ -402,6 +408,7 @@ function assembly(y){
     specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
            ['Daughterboard', 'Rev 0.16, 125 × 70.5 mm, 6 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],
+           ['Case', `Our own design for 3D printing, close to the stock case: ${Y.boxSize}. Not printed or tried yet, and not included with a board.`],
            ['Parts','<span id="partcount"></span>']],
     notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
       + 'The oxygen sensor plug, the MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
@@ -421,6 +428,11 @@ const PCBS = {d:{pre:''}};
 for (const y in YEARS) PCBS['mb' + y] = {pre:`mb${y}_`};
 let year = '8995';
 const curMB = () => PCBS['mb' + year];
+// The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
+const CASE_V = '?v=c0.1-edge';
+const CASES = {};
+const caseOn = () => mode === 'a' && document.getElementById('t-case').checked;
+const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded
 const STACK = 1.7;                       // daughterboard underside above the motherboard underside: 1.6 board + 0.1 solder (rev 0.13: castellated, soldered flat; was 12.6 on sockets)
 const DAUGHTER_AT = [14.5, 42.0];         // daughterboard top-left corner on the motherboard (mm; rev 0.9: J1 on the top edge, centred)
 let parts = [], byRef = new Map(), mode = 'd';
@@ -501,6 +513,18 @@ async function ensure(pcb){
   return pcb.loading;
 }
 
+async function loadCase(name){
+  const c = CASES[name] ||= {};
+  if (!c.loading) c.loading = (async () => {
+    const g = (await fetchModel(`case_${name}.glb.gz.b64.txt${CASE_V}`)).scene;
+    const plastic = new THREE.MeshPhysicalMaterial({color:new THREE.Color().setRGB(66/255, 70/255, 75/255, THREE.SRGBColorSpace), roughness:0.62});
+    g.traverse(o => { if (o.isMesh) { o.material = plastic; o.castShadow = o.receiveShadow = true; } });
+    g.visible = false; g.updateMatrixWorld(true); scene.add(g);
+    c.box = new THREE.Box3().setFromObject(g); c.group = g;                     // the box in board mm, before the group is moved
+  })().catch(err => { c.loading = null; throw err; });
+  return c.loading;
+}
+
 // where each board sits in the scene for the current mode, and the world-space pick boxes
 function liftHeight(){ return document.getElementById('t-lift').checked ? 30 : 0; }
 function placeAll(){
@@ -518,6 +542,9 @@ function placeAll(){
     buildHardware(dx, dz);
     assy.visible = true;
   }
+  for (const c of Object.values(CASES)) if (c.group) c.group.visible = false;
+  const box = mb.group && d.group && curCase();
+  if (box) { box.position.set(-mb.centre[0], 0, -mb.centre[1]); box.updateMatrixWorld(true); box.visible = true; }
   parts = [];
   for (const pcb of mode === 'd' ? [d] : [mb, d]) {
     if (!pcb.rows) continue;
@@ -659,6 +686,11 @@ function hidden(p, x, y, z){
   const d = sight.direction.length() - 1.5; sight.direction.normalize();
   return parts.some(o => o !== p && o.box.max.y > 4 && sight.intersectBox(o.box, v3) && v3.distanceTo(sight.origin) < d);
 }
+// the case's outside in the scene, while it is shown; where the MAP sensor's hose leaves it (board mm across, mm up)
+const HOSE = [114.9, 7.7];
+function caseBox(){
+  const g = curCase(); return g && g.visible ? CASES[YEARS[year].box].box.clone().translate(g.position) : null;
+}
 function buildPins(){
   $('pins').innerHTML = model().items.map((it, i) => `<div class="pin" data-k="${it.k}" hidden>${i + 1}</div>`).join('');
   pins = [...$('pins').children].map((el, i) => ({el, k:el.dataset.k, x:model().items[i].x ?? 0.5, p:null, at:null}));
@@ -666,9 +698,10 @@ function buildPins(){
 function overlay(){
   const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
   camera.updateMatrixWorld();
+  const boxed = caseBox();
   const sel = partOf(selKey), below = camera.position.y < 0, o = sel && outline(sel, camera, W, H);
   $('sel').innerHTML = o ? `<path class="hl case" d="${path(o.hull)}"/><path class="hl line" d="${path(o.hull)}"/>` : '';
-  $('sel').classList.toggle('behind', below);            // every part sits on top: seen from below the outline is dashed
+  $('sel').classList.toggle('behind', below || !!boxed); // every part sits on top: seen from below, or inside the case, the outline is dashed
   const ov = overPart && overPart !== sel && outline(overPart, camera, W, H);
   $('over').innerHTML = ov ? `<path class="hl over case" d="${path(ov.hull)}"/><path class="hl over" d="${path(ov.hull)}"/>` : '';
   const name = $('name');
@@ -685,7 +718,11 @@ function overlay(){
   for (const q of pins) {
     q.p ||= partOf(q.k);
     const b = q.p && q.p.box; q.at = null;
-    if (b && !below && (small || q.k !== selKey)) {
+    if (b && boxed) {                                    // only what is reached from outside is marked, at its opening
+      const ref = refIn(q.k), front = ref === 'J1', z = front ? boxed.min.z : boxed.max.z;
+      if (q.k.startsWith('mb:') && (small || q.k !== selKey) && (front ? camera.position.z < z : camera.position.z > z))
+        q.at = toScreen(ref === 'U2' ? HOSE[0] + boxed.min.x - CASES[YEARS[year].box].box.min.x : (b.min.x + b.max.x) / 2, ref === 'U2' ? HOSE[1] : (b.min.y + b.max.y) / 2, z, camera, W, H);
+    } else if (b && !below && (small || q.k !== selKey)) {
       const at = [b.min.x + (b.max.x - b.min.x) * q.x, showParts ? b.max.y : q.p.pcb.group.position.y + 1.6, (b.min.z + b.max.z) / 2];
       if (!showParts || !hidden(q.p, ...at)) q.at = toScreen(...at, camera, W, H);
     }
@@ -707,7 +744,7 @@ function renderModel(){
   $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('scale').textContent = M.size;
-  $('lift-wrap').hidden = mode !== 'a';
+  $('lift-wrap').hidden = $('case-wrap').hidden = mode !== 'a';
   buildPins(); renderList();
 }
 function rowHtml(k, {n, name, small, ref}){
@@ -846,6 +883,7 @@ document.addEventListener('click', e => { if ($('menu').open && !$('menu').conta
 function saveLink(){
   const u = new URL(location.href), p = partOf(selKey);
   if (mode === 'a') u.searchParams.set('board', YEARS[year].slug); else u.searchParams.delete('board');
+  if (caseOn()) u.searchParams.set('case', 'on'); else u.searchParams.delete('case');
   if (p) u.searchParams.set('part', byRef.get(p.ref.toLowerCase()) === p ? p.ref : keyOf(p).replace(':', '-')); else u.searchParams.delete('part');
   try { history.replaceState(null, '', u); } catch {}
 }
@@ -853,6 +891,7 @@ function readLink(){
   const s = new URLSearchParams(location.search), b = (s.get('board') || '').replace('–', '-');
   for (const y in YEARS) if (YEARS[y].slug === b || YEARS[y].sold.some(x => x[1] === b)) { mode = 'a'; year = y; }
   wanted = (s.get('part') || '').trim();
+  $('t-case').checked = mode === 'a' && s.get('case') === 'on';
 }
 
 // the boards the current choice needs; a later choice overtakes an earlier one that is still loading
@@ -868,6 +907,12 @@ async function bring(){
     finally { clearTimeout(timer); }
     if (t !== turn) return;                          // the user moved on while this one loaded
   }
+  if (caseOn() && !curCase()) {
+    say('Loading the case…');
+    try { await loadCase(YEARS[year].box); }
+    catch (err) { console.error(err); if (t === turn) { $('t-case').checked = false; saveLink(); caseFailed(); } }
+    if (t !== turn) return;
+  }
   placeAll(); arrived();
   loadingEl.hidden = true;
   if (selKey && !partOf(selKey)) { selKey = ''; saveLink(); }
@@ -875,6 +920,10 @@ async function bring(){
   renderList();
   if (wanted) { const p = lookup(wanted); wanted = ''; if (p) select(p); }
   overlay(); hint(true);
+}
+function caseFailed(){
+  hinted = true; $('status').textContent = 'The case did not load. Check your connection and try again.';
+  setTimeout(() => { $('status').textContent = ''; }, 6000);
 }
 // small once there is something to look at
 function say(text){ loadingEl.hidden = false; loadingEl.className = PCBS.d.group || curMB().group ? 'loading small' : 'loading'; loadingEl.textContent = text; }
@@ -901,7 +950,16 @@ $('m-d').addEventListener('click', () => switchMode('d'));
 $('m-a').addEventListener('click', () => switchMode('a'));
 $('years').addEventListener('click', e => {
   const b = e.target.closest('[data-y]'); if (b) switchMode('a', b.dataset.y); });
-$('t-lift').addEventListener('change', () => { const h = atHome() || homing; placeAll(); if (h) goHome(true); overlay(); });
+// the lifted daughterboard would stand through the lid, so the case and the lift take turns
+async function setCase(){
+  const h = atHome() || homing;
+  if ($('t-case').checked) $('t-lift').checked = false;
+  tip.hidden = true; overPart = null;
+  placeAll(); saveLink(); await bring();
+  if (h) goHome(true); overlay();
+}
+$('t-case').addEventListener('change', setCase);
+$('t-lift').addEventListener('change', () => { const h = atHome() || homing; if ($('t-lift').checked) $('t-case').checked = false; placeAll(); saveLink(); if (h) goHome(true); overlay(); });
 
 // ---- picking ----
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -912,10 +970,11 @@ function partAt(ev){
   ray.setFromCamera(ptr, camera);
   const showParts = document.getElementById('t-parts').checked;
   let best = null, bestD = Infinity, bestA = Infinity;
+  const box = curCase(), wall = box && box.visible ? ray.intersectObject(box, true)[0] : null;      // nothing can be picked through the case
   for (const q of parts) {
-    const box = showParts ? q.box : flat(q);
-    if (!ray.ray.intersectBox(box, hitPt)) continue;
-    const d = hitPt.distanceTo(ray.ray.origin), a = (q.x1-q.x0)*(q.y1-q.y0);
+    if (!ray.ray.intersectBox(showParts ? q.box : flat(q), hitPt)) continue;
+    const d = hitPt.distanceTo(ray.ray.origin); if (wall && d > wall.distance) continue;
+    const a = (q.x1-q.x0)*(q.y1-q.y0);
     // nearest box wins; among boxes hit at about the same depth, the smaller footprint wins
     if (d < bestD - 0.3 || (Math.abs(d - bestD) <= 0.3 && a < bestA)) { best = q; bestD = d; bestA = a; }
   }
@@ -983,6 +1042,7 @@ function silhouette(){
   const dy = PCBS.d.group ? PCBS.d.group.position : new THREE.Vector3();
   add(dy.x - 62.5, dy.y, dy.z - 35.3, dy.x + 62.5, dy.y + 1.6, dy.z + 35.3);
   for (const p of parts) add(...p.box.min.toArray(), ...p.box.max.toArray());
+  const boxed = caseBox(); if (boxed) add(...boxed.min.toArray(), ...boxed.max.toArray());
   if (mode === 'a') { const z = curMB().centre ? curMB().centre[1] : 80.9; add(-77, 0, -z, 77, 1.6, (YEARS[year].prov ? 159 : 161.5) - z); }
   return pts;
 }
@@ -990,7 +1050,7 @@ function silhouette(){
 function fit(id){
   const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, dir = VIEWS[id], stacked = sheet.matches;
   const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
-  const t = Math.tan(camera.fov * Math.PI / 360), side = W < 640 ? 14 : 28, above = stacked ? 52 : innerWidth < 900 ? 58 : 36, under = stacked && H > 340 ? 94 : 64;
+  const t = Math.tan(camera.fov * Math.PI / 360), side = W < 640 ? 14 : 28, above = stacked ? 52 : innerWidth < 900 ? 58 : 36, under = stacked && H > 340 ? 94 : !stacked && W <= 700 ? 106 : 64;
   const kx = t * camera.aspect * (1 - 2 * side / W), ka = t * (1 - 2 * above / H), kb = t * (1 - 2 * under / H);
   let A = -1e9, B = -1e9, C = -1e9, D = -1e9;
   for (const [x, y, z] of silhouette()) {

@@ -15,6 +15,7 @@ ECU cases for 3D printing, shaped like the stock ones: one for each current moth
 | Current 2001-05 (rev 0.23) | [`new-2001-05`](new-2001-05) | shell, one lid |
 
 Each folder has the pieces as STL, already turned the way they print, and `assembly.step` with all of them in place for changes in CAD.
+The 3D viewer shows the current boards' cases: tick *Case* on a complete ECU (`viewer_export.py` makes its models).
 
 <img src="pictures/ordered-1996-97.jpg" width="49%" alt="The case for the ordered 1996-97 board, apart and closed"> <img src="pictures/new-1989-95.jpg" width="49%" alt="The case for the current 1989-95 board, apart and closed">
 
