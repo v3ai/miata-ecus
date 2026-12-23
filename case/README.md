@@ -71,6 +71,10 @@ the lid screws. Call them good to 1 or 2 mm outside. The inside is drawn from ou
 - **Shielding:** the metal case also keeps radio noise in and out. Plastic does not.
 - It is not sealed. Neither is the stock one.
 
+## With the JST PUD add-on header
+
+Cases cut for the two [add-on header mockups](../mockups/2026-12_jst-pud/README.md) are kept with them; `case.py edge-1996-2000` (or `centre-...`) writes them.
+
 ## Files
 
 `case.py` draws the cases (CadQuery), `boards.py` takes outlines, holes and part heights from the board files into `boards.json`, `check.py` tests the result, `render.py` makes the pictures.
