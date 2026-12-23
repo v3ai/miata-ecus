@@ -101,7 +101,7 @@ item links to them.
 - [ ] **Boards already made for 1996-2005 (November 2026) do not bolt into the stock case:** decide how they are held (adapter plate, other
   enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
 - [ ] **Add-on header J5: choose between two JST PUD mockups or keep the Micro-Fit** ([mockups/2026-12_jst-pud](mockups/2026-12_jst-pud/README.md)):
-  on the bottom edge between the wideband plug and USB-C, or upright where the Micro-Fit is. Then route it on all four motherboards, and
+  on the bottom edge between the wideband plug and USB-C, or upright where the Micro-Fit is. Pictures of both, installed, for every year, and cases cut for them are on that page. Then route it on all four motherboards, and
   give the printed cases the opening if it goes on the edge.
 - [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.1): the board, the harness plugs, the MAP hose (on the ordered
   boards it turns inside the case), the stock brackets on the solid corners, the space in the car, and how warm it gets inside.

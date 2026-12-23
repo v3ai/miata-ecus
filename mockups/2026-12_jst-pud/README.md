@@ -57,6 +57,8 @@ The same for both mockups.
 | **1999-2000** | **2001-05** |
 | <img src="renders/installed/9900_edge_front.jpg" alt="1999-2000, three plugs"> | <img src="renders/installed/0105_edge_front.jpg" alt="2001-05, three plugs"> |
 
+On 1999-2000 one bay of the header stays empty: the car has three plugs, the header four bays.
+
 **From drawings and the board files:** boards, parts, headers, pin places, the JST plugs, USB-C, the cases and their openings. **Drawn by eye:** the car's harness plugs outside
 the header, the colours of its wires, the looms and how the cables lie. "Opened" is the case without its upper lid (1989-95), or with the roof sliced off to look in (1996-2005).
 
@@ -81,7 +83,7 @@ board's left edge, component side up and the harness away from you, and up from 
 
 - The strips between the openings of A are 2 mm wide: in a printed case they are easy to break while the lid is off.
 - In A both JST plugs end 1 to 3 mm inside the wall's outer face. Their latch is reached with a small screwdriver, not a finger.
-- In B the wires come out right above the USB-C plug, and the lid has to come off to unplug the 20 pins.
+- In B the wires come out right above the USB-C plug and cover most of it, and the lid has to come off to unplug the 20 pins.
 
 ## The boards
 
