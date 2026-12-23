@@ -3,6 +3,7 @@
   goes in    the board, the daughterboard and every part, each as its box, moved in from below: nothing may touch the frame or shell on the way
   lids       the same boxes and the board screws' heads (M4, 8 x 3 mm) against the lids; room = the smallest gap to a part, lid or body
   plugs      a straight way from outside to the header, the sensor plug, USB-C and the hose
+  brackets   the M5 inserts for the stock brackets: whole wall round each, clear of other inserts and of the board's parts
   print      one closed solid a piece, fits a 180 mm bed, walls at least 1.5 mm (0.8 mm at the thin spot and where edges run out)
 """
 import os, sys
@@ -86,6 +87,25 @@ def run(name):
             if any(vol(s, p) > .01 for p in parts.values()):
                 bad.append(f'{key}: the way of the {w} is blocked')
         near = sorted(room.items(), key=lambda kv: kv[1])[:4]; print(f'{name:18s} {key:18s} least room: ' + ', '.join(f'{r} {v:.2f}' for r, v in near))
+    # the stock brackets' M5 inserts: open to the outside, held all round, clear of the other holes and of everything on the board
+    holes = {f'lid screw {x}, {y}': C.cyl(x, y, C.INSERT / 2, z0, z0 + c.lid_deep(x, y, z0)) for x, y in c.lid_at for z0 in [C.T if not c.frame and c.lid_at is not C.NOTCH else c.bottom]}
+    if c.frame:
+        holes |= {f'upper lid screw {x}, {y}': C.cyl(x, y, C.INSERT / 2, c.top - C.DEEP, c.top) for x, y in c.lid_at}
+    holes |= {f'board screw {x}, {y}': C.cyl(x, y, C.INSERT / 2, C.T, C.T + C.DEEP) for x, y in c.board_at}; least = 99.
+    for n, (wall, hs) in c.m5.items():
+        for at, z in hs:
+            plug = c.bore(wall, at, z, C.M5, C.M5_DEEP, 0); ring = c.bore(wall, at, z, C.M5 + 1.6, C.M5_DEEP - .2, -.3).cut(c.bore(wall, at, z, C.M5 + .1, C.M5_DEEP + 1))
+            full = vol(ring, body) / ring.val().Volume(); gap = min(plug.val().distance(h.val()) for h in holes.values()); least = min(least, gap)
+            if vol(plug, body) > .01 or full < .97:
+                bad.append(f'{n}, {at:.1f}: insert hole blocked or its wall broken ({full:.0%} there)')
+            if gap < .5:
+                bad.append(f'{n}, {at:.1f}: only {gap:.2f} mm to the next insert')
+            tip = c.bore(wall, at, z, 5, 8.5, 0)                                          # a screw that sticks through by 2.5 mm
+            for key in c.s['boards']:
+                for r, q in things(key).items():
+                    if vol(tip, solid(q)) > .01:
+                        bad.append(f'{key}: the screw at {n}, {at:.1f} reaches {r}')
+    print(f'{name:18s} bracket inserts: {sum(len(h) for _, h in c.m5.values())}, least plastic to another insert {least:.2f} mm')
     names = list(parts)
     for i, a in enumerate(names):
         for b2 in names[i + 1:]:

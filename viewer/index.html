@@ -429,7 +429,7 @@ for (const y in YEARS) PCBS['mb' + y] = {pre:`mb${y}_`};
 let year = '8995';
 const curMB = () => PCBS['mb' + year];
 // The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
-const CASE_V = '?v=c0.1-edge';
+const CASE_V = '?v=c0.2';
 const CASES = {};
 const caseOn = () => mode === 'a' && document.getElementById('t-case').checked;
 const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded

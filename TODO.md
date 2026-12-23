@@ -102,8 +102,8 @@ item links to them.
   enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
 - [ ] **Try the edge add-on header on a real plug and case** (J5, JST PUD, motherboards rev 0.27 / 0.22 / 0.24 / 0.23): crimp a PUDP-20V-S plug,
   plug it in beside the wideband and USB-C plugs, reach both latches with a small screwdriver, and see whether the 2 mm strips between the case openings hold.
-- [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.1): the board, the harness plugs, the MAP hose (on the ordered
-  boards it turns inside the case), the stock brackets on the solid corners, the space in the car, and how warm it gets inside.
+- [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.2): the board, the harness plugs, the MAP hose (on the ordered
+  boards it turns inside the case), the stock brackets (print `gauge.stl` first and hold it against a stock ECU: the M5 positions are from photographs), the space in the car, and how warm it gets inside.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
 - [ ] **Make the ordered boards ready to ship:** the rework under *Known faults on the boards* (R110 above all), then
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.

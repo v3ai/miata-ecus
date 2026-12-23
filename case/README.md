@@ -2,7 +2,7 @@
 
 ECU cases for 3D printing, shaped like the stock ones: one for each current motherboard and one for each motherboard ordered in November 2026.
 
-**Rev 0.1, nothing has been printed or tried yet.** The shape comes from photographs of stock ECUs, not from a case in the hand. Print one, try it, then print more.
+**Rev 0.2, nothing has been printed or tried yet.** The shape comes from photographs of stock ECUs, not from a case in the hand. Print one, try it, then print more.
 
 | Your board | Folder | Kind |
 |---|---|---|
@@ -14,7 +14,7 @@ ECU cases for 3D printing, shaped like the stock ones: one for each current moth
 | Current 1996-97 (rev 0.22) and 1999-2000 (rev 0.24) | [`new-1996-2000`](new-1996-2000) | shell, one lid |
 | Current 2001-05 (rev 0.23) | [`new-2001-05`](new-2001-05) | shell, one lid |
 
-Each folder has the pieces as STL, already turned the way they print, and `assembly.step` with all of them in place for changes in CAD.
+Each folder has the pieces as STL, already turned the way they print, `gauge.stl` to try the bracket holes first, and `assembly.step` with all pieces in place for changes in CAD.
 The 3D viewer shows the current boards' cases: tick *Case* on a complete ECU (`viewer_export.py` makes its models).
 
 <img src="pictures/ordered-1996-97.jpg" width="49%" alt="The case for the ordered 1996-97 board, apart and closed"> <img src="pictures/new-1989-95.jpg" width="49%" alt="The case for the current 1989-95 board, apart and closed">
@@ -32,7 +32,11 @@ The 3D viewer shows the current boards' cases: tick *Case* on a complete ECU (`v
 |---|---|---|---|
 | M4 heat-set inserts, 5.6 mm hole, up to 8 mm long | 5 | 8 (2001-05: 10) | 14 |
 | Board screws, M4 x 8 pan head | 1 | 4 (2001-05: 6) | 6 |
-| Lid screws | 4 of M4 x 12 pan head | 4 of M4 x 10 pan head | 8 of M4 x 10 countersunk |
+| Lid screws | 3 of M4 x 12 and 1 of M4 x 8 pan head | 3 of M4 x 10 and 1 of M4 x 8 pan head | 7 of M4 x 10 and 1 of M4 x 8 countersunk |
+| M5 heat-set inserts for the brackets, 6.4 mm hole, 5.8 mm long | up to 8 | up to 7 (1999-2000: 5) | up to 8 |
+
+**The short screw** goes in the lower lid's corner beside the header, on the side with the notch (the heat-sink side). A bracket insert sits right next to it, so that corner's M4 insert must
+be short too: 4 mm long in the shells for current boards, at most 6 mm in the others.
 
 1. Melt the inserts in, flush.
 2. Put the board in from below, header first, and screw it down.
@@ -43,9 +47,26 @@ The 3D viewer shows the current boards' cases: tick *Case* on a complete ECU (`v
 2 mm wide and easy to break while the lid is off; the JST plugs sit 1 to 3 mm inside the wall, and their latches are pressed with a small screwdriver. On the ordered boards: the sensor plug,
 the air-temperature plug, USB-C and the hose, and beside them a thin spot, 0.8 mm, to cut out when the add-on header is used.
 
-**Brackets:** the wall is 8 mm solid near the corners where the stock brackets screw on (6.4 mm at the back of the ordered boards' shells). Hold your bracket against the case, mark the
-holes, drill 4.2 mm and use M5 screws for plastic, at most 8 mm deep from the outside. The small dimples at the back of the shells are where the stock holes are in
-photographs, give or take 2 mm. They are marks to compare with, not places to drill blindly.
+## Stock brackets
+
+The pressed-steel holders screw to the stock ECU with M5 screws, in pairs, one high and one low. The cases have holes for M5 heat-set inserts in the same places:
+
+| Pair | Stock bracket there | Case |
+|---|---|---|
+| Heat-sink side, near the header | US cars of all years | all |
+| Rear, on the heat-sink side | US 1994-97 (one plate with the pair above) | all |
+| Rear, on the other side | US 1999-2005 | current boards; ordered boards have only the high hole, the wideband plug is where the low one was |
+| Left side, near the header | 1996-97 | `new-1996-2000`, `ordered-1996-97` |
+| Header end, beside the header | 1989-95; 1999-2005 in Japan and Europe | the 1989-95 and 2001-05 cases; not 1999-2000, our wider header fills that spot |
+
+Which car has which bracket is from photographs too, so look at yours. The inserts are needed only where your brackets screw on.
+
+1. **Print `gauge.stl` first.** It is 2 mm copies of the walls with the bracket holes in them, a few grams. Hold each against your stock ECU, or screw it to the bracket, with the
+   roof edge and the corner in line. The hole positions were solved from photographs of bare stock cases and are good to about 1 mm. The two holes of a pair matter most: the car end of the brackets has slots.
+2. If they fit, melt the M5 inserts in flush with the outside, then screw the bracket on with **M5 x 8** screws. The stock screws may be longer; they must not go more than 8 mm into the case.
+3. If they do not, measure where yours are, change the numbers at the top of `case.py` and run it again.
+
+The 1989-95 case sticks out about 3 mm more than stock above and below the bracket. Tighten by hand: an insert in plastic holds much less than the aluminium did.
 
 ## How close to stock
 
@@ -76,5 +97,5 @@ the lid screws. Call them good to 1 or 2 mm outside. The inside is drawn from ou
 ## Files
 
 `case.py` draws the cases (CadQuery), `boards.py` takes outlines, holes and part heights from the board files into `boards.json`, `check.py` tests the result, `render.py` makes the pictures.
-`check.py` moves every board and every part into its case from below and measures the gaps, the way for each plug, the screw heads, the walls and the meshes. All seven cases pass; the smallest
+`check.py` moves every board and every part into its case from below and measures the gaps, the way for each plug, the screw heads, the walls, the meshes and the plastic round every bracket insert. All seven cases pass; the smallest
 gap to a part is 0.5 mm. The harness headers' sizes are from TE's drawings (two-row) and measured on TE's pictures (72-way).
