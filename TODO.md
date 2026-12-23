@@ -258,8 +258,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Heater feed in a partial short:** F1 (5 A hold) trips only above 5 to 10 A, so a fault drawing 5 to 10 A runs on through
   the 1 mm heater track, the 1.2 mm battery track and J2's contacts (*Known faults*). Decide at the next layout whether to widen the tracks
   ([research](research/wire_and_connector_20awg_microfit.md)).
-- [ ] **Taller buttons:** swap BOOT (SW1) and RESET (SW2) for buttons with a taller plunger, easier to press. Today
-  both are the low XKB TS-1187A SMD tactile switch (LCSC C318884, `BTN` in `scripts/design.py`). Pick one JLC stocks
+- [ ] **Raised plastic buttons:** swap BOOT (SW1) and RESET (SW2) for push buttons with a plastic button that stands up a bit more,
+  easier to press. Today both are the low XKB TS-1187A SMD tactile switch (1.5 mm high, LCSC C318884, `BTN` in `scripts/design.py`).
+  Asked for again on 2026-12-23. Check the height under the case lid. Pick one JLC stocks
   with the same footprint if possible, else update the footprint and the placement.
 - [ ] **Are parts too close to each other, on every board?** Check the daughterboard and each motherboard. KiCad DRC
   passes, but that covers copper clearances; check part spacing too: courtyard overlaps (and whether the DRC rule
