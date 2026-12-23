@@ -60,14 +60,14 @@ def common_parts():
     # Rev 0.10: no air-temperature connector or jumper any more: the stock sensor wire goes straight to the input
     # (year modules map their air-temperature cavity to IN_IAT).
 
-    # Rev 0.10: the CAN bus (shared with the on-board wideband, 500 kbit/s) now leaves the board on J5 (pins 11 and 1 from rev 0.22 / 0.18 / 0.19) for gauges;
+    # Rev 0.10: the CAN bus (shared with the on-board wideband, 500 kbit/s) now leaves the board on J5 (pins 19 and 20 from rev 0.27 / 0.22 / 0.24 / 0.23) for gauges;
     # R1 / R6 above are its terminator.
     # flex-fuel sensor (open-collector 50-150 Hz output) and nitrous arming switch (12 V or 5 V = armed)
     add('R35', '4.7k', 'Resistor_SMD:R_0603_1608Metric', 'C23162', {1: 'V5_EXT', 2: 'IN_FLEX'}, 'Flex-fuel sensor signal pull-up to 5 V')
     add('R36', '10k', 'Resistor_SMD:R_0603_1608Metric', 'C25804', {1: 'IN_N2O', 2: 'GND'},
         'Nitrous arming input pull-down: an open wire reads "not armed"')
     add('D5', 'SS34', 'Diode_SMD:D_SMA', 'C8678', {1: 'AUX_VBAT', 2: 'OUT_BOOST'},
-        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-13)')
+        'Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J5-15)')
 
     # MAP
     add('U2', 'MPX5700AP', MBLIB.split('/')[-1].replace('.pretty', '') + ':MPX5700AP_867B_Flat', 'C90152',
@@ -90,26 +90,37 @@ def common_parts():
 
     # AUX: everything the stock harness has no pin for
     # Rev 0.10: 20 pins. 1-11 and 14-16 as before; 12/13 were a spare UART and are now the flex-fuel and nitrous
-    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver (now J5-18 on most years).
+    # arming inputs; 17/18 ground, 19/20 CAN. The nitrous relay coil goes on any free driver.
     # Rev 0.21 / 0.17 / 0.18: vertical Molex Micro-Fit 3.0 above the USB-C, for 20-24 AWG wire instead of a ribbon
     # cable. Molex numbers 1-10 along one row and 11-20 along the other, so every pin number changed; the old pairs
     # (1/2, 3/4 ...) are the new columns (1/11, 2/12 ...)
     # Rev 0.22 / 0.18 / 0.19: the header is turned 180 degrees, latch toward the daughterboard. Every signal keeps its
     # place on the board, so pin n's signal went to pin 21 - n
-    add('J5', 'Micro-Fit 2x10', 'Connector_Molex:Molex_Micro-Fit_3.0_43045-2012_2x10_P3.00mm_Vertical', '', AUX,
+    # Rev 0.27 / 0.22 / 0.24 / 0.23 (scripts/mb_rev27.py): a 2 mm JST PUD side-entry header on the bottom edge, between the
+    # wideband plug and USB-C, so that the plug goes in from outside the case. JST numbers odd / even (1/2 the left column,
+    # the odd row toward the daughterboard), which gives every signal the number it had on the ribbon-cable header
+    add('J5', 'S20B-PUDSS-1', 'Connector_JST:JST_PUD_S20B-PUDSS-1_2x10_P2.00mm_Horizontal', '', AUX,
         'Add-on I/O: COP 3/4, boost, alternator, main relay, knock, VR crank/cam, external AFR, flex-fuel sensor, nitrous '
         'arming switch, CAN for gauges, 5 V, +12 V (fused, F4)')
     # The AUX +12 V pin leaves the board, so it has its own resettable fuse. Rev 0.10: 1.1 A hold (0.5 A before): a
     # boost valve (about 0.45 A), a flex sensor and a nitrous relay coil together stay under it.
     add('F4', '1.1A hold', 'Fuse:Fuse_1812_4532Metric', 'C883150', {1: 'VBAT_IN', 2: 'AUX_VBAT'},
-        'Resettable fuse for the AUX +12 V pin J5-13 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
+        'Resettable fuse for the AUX +12 V pin J5-15 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the '
         'daughterboard\'s F1 is the same part)')
 
 
-AUX = {1: 'CAN_L', 2: 'GND', 3: 'GND', 4: 'V5_EXT', 5: 'IN_FLEX', 6: 'VR2_N', 7: 'VR1_N', 8: 'IN_KNOCK', 9: 'OUT_ALT',
-       10: 'OUT_IGN4',
-       11: 'CAN_H', 12: 'GND', 13: 'AUX_VBAT', 14: 'IN_N2O', 15: 'IN_AFR', 16: 'VR2_P', 17: 'VR1_P', 18: 'OUT_MAINRLY',
-       19: 'OUT_BOOST', 20: 'OUT_IGN3'}
+# the change order's entry in the year modules' CHANGES
+J5_EDGE = ('Rev {rev}: **the add-on header J5 is on the bottom edge, between the wideband plug and USB-C,** so its plug goes in from '
+           'outside the case. It is a JST PUD side-entry header (S20B-PUDSS-1, two rows of ten at 2.0 mm), the same family as the '
+           'wideband plug, where it was an upright Molex Micro-Fit 3.0 inside the case. **The plug and the pin numbers changed:** '
+           'housing PUDP-20V-S with SPUD-001T-P0.5 contacts for 22 to 26 AWG wire, and odd / even numbers, those of the ribbon-cable '
+           'header of earlier revisions; the names are printed above the header. The wideband plug J2 and the fuses F1 and F4 stand 6 mm '
+           'further left. Same circuit; it goes with daughterboard rev 0.15 or 0.16. Every track is new (scripts/mb_rev27.sh, with v3ai/router). '
+           '**Not checked on hardware:** no plug has been tried in a case.')
+
+AUX = {1: 'OUT_IGN3', 2: 'OUT_IGN4', 3: 'OUT_BOOST', 4: 'OUT_ALT', 5: 'OUT_MAINRLY', 6: 'IN_KNOCK', 7: 'VR1_P', 8: 'VR1_N',
+       9: 'VR2_P', 10: 'VR2_N', 11: 'IN_AFR', 12: 'IN_FLEX', 13: 'IN_N2O', 14: 'V5_EXT', 15: 'AUX_VBAT', 16: 'GND',
+       17: 'GND', 18: 'GND', 19: 'CAN_H', 20: 'CAN_L'}
 
 
 def protection_parts(iac_supply, vvt_supply=None):
@@ -133,15 +144,15 @@ def protection_parts(iac_supply, vvt_supply=None):
 
 def protection_place(P, vvt=True):
     """Rev 0.22 / 0.18 / 0.19 (scripts/mockup_lands.py): nothing within 9 mm of the daughterboard's lands but C1-C3. The
-    pull-up options stand left of J5, level with its middle. The freewheel diodes D1 / D2 are in the row under the harness
+    pull-up options stand where they did beside the upright J5 of those revisions. The freewheel diodes D1 / D2 are in the row under the harness
     header, which is centred on the board: its places are the year modules' (ROW_Y)."""
     for k, ref in enumerate(('R20', 'R21', 'R22')):
         P[ref] = (51.2, 128.5 + 3 * k, 0)
-    P['F4'] = (45.0, 134.5, 180)           # rev 0.21 / 0.17 / 0.18 (scripts/mb_rev21.py): above J2, under the heater fuse F1
+    P['F4'] = (39.0, 134.5, 180)           # above J2 and the heater fuse F1; both 6 mm further left since scripts/mb_rev27.py
     # boost valve freewheel diode: in the half-moon notch of the daughterboard's right edge (daughterboard rev 0.15),
     # where it keeps the module from sitting down turned 180 degrees
     P['D5'] = (140.22, 80.0, 0)
-    P['R35'] = (56.5, 131.5, 0)            # flex pull-up and arming pull-down: left of J5
+    P['R35'] = (56.5, 131.5, 0)            # flex pull-up and arming pull-down, under them
     P['R36'] = (56.5, 134.5, 0)
     return P
 

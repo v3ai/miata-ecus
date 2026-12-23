@@ -63,7 +63,8 @@ CASE_NOTE = ('Stock NA case (same for 1990-95). Outline and holes come from the 
              'NA6 KiCad board (rev a/b), which uses the same Mazda case outline. H1 is a recessed boss: stack 3 M4 washers under the board.')
 HEADER_DESC = ('TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); rusEFI\'s 1990 page calls the '
                'second plug 3A-3Z. TE lists it as not currently available: desolder one from a stock ECU or use a clone. Fitted by hand.')
-CHANGES = ['Rev 0.26: **the harness header\'s holes are 1.3 mm with 1.8 mm pads, as on the other boards,** where they were 1.1 mm with 1.5 mm; TE asks for 1.35 mm. The pins stand where they did. The bigger pads left too little room for the tracks between them, so every track is new (scripts/mb_rev26.sh, with v3ai/router). Same circuit, parts and places; it goes with daughterboard rev 0.15 or 0.16.',
+CHANGES = [C.J5_EDGE.format(rev='0.27'),
+           'Rev 0.26: **the harness header\'s holes are 1.3 mm with 1.8 mm pads, as on the other boards,** where they were 1.1 mm with 1.5 mm; TE asks for 1.35 mm. The pins stand where they did. The bigger pads left too little room for the tracks between them, so every track is new (scripts/mb_rev26.sh, with v3ai/router). Same circuit, parts and places; it goes with daughterboard rev 0.15 or 0.16.',
            'Rev 0.25: **the case holes are 5.5 mm (H1, the recessed one, 5.0 mm), as on the stock board,** where they were 4.5 mm. The same six places, which photographs of stock boards confirm within about 0.7 mm. No track, part or connector changed.',
            "Rev 0.24: **the wideband plug J2 takes AEM's X-Series sensor harness (30-3427) again:** a JST PUD side-entry header (S08B-PUDSS-1, two rows of four at 2.0 mm) in AEM's pin order, where rev 0.21 to 0.23 had a Micro-Fit 2x4 for Innovate's LSU 4.9 cable. Innovate's cable has no wire for the sensor's trim resistor, which this wideband controller reads, and its pins 5 to 8 were not as guessed; AEM's harness is sold ready-made with all six wires, and AEM publishes its pins and wire colours. They are printed beside the header: 1 green (trim resistor), 2 white (heater -), 3 orange (common), 5 red (pump), 6 black (sense), 8 brown (heater +); 4 and 7 are empty. The header stands where the Micro-Fit stood, its middle 45 mm from the board's left edge; its body is 10 mm wide. **Not checked on hardware:** AEM does not say that its pin numbers are JST's, and no harness has been plugged in, so compare the wire colours with the print before the first use. JST rates the contacts at 3 A; the heater fuse F1 is unchanged (5 A hold). **Every track is new again:** all tracks and vias were taken off and the board was routed from nothing (scripts/mb_rev24.sh), nothing placed by hand, with the injector outputs routed first after the supply and the heater; every via in an injector's path has a second one beside it. Same circuit and parts otherwise, same daughterboard (rev 0.15).",
            "Rev 0.23: **the wideband heater fuse F1 holds 5 A** (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V), where it held 3 A (2920L300/30GR). The 3 A part holds only about 2 A at 60 °C, less than a cold heater draws early in its warm-up, and other LSU controllers fuse the heater at 5 to 10 A. Same 2920 size and place, same tracks and circuit, same daughterboard (rev 0.15).", "Rev 0.22: **the resistors and diodes beside the daughterboard's solder lands moved at least 9 mm away from them** (D1-D4, R20-R22, R27, R29, R30, R1 and R6; they were 0.6 to 3.1 mm away), so a soldering iron reaches every castellation. The diodes, R28, R29 and R30 are one row, centred on the board, under the harness connector; the pull-ups are a block left of J5, level with its middle, and R1 / R6 stand right of it. **J5 is turned 180 degrees and its pin numbers changed:** the latch faces the daughterboard, every signal stays at the same place on the board, and the signal of pin n is now on pin 21 - n. Every track is new again (scripts/mb_rev22.sh). Same parts, same nets, same daughterboard (rev 0.15).",
@@ -293,14 +294,17 @@ def placement():
     P['JD1'] = (dx + 13.0, dy + dpl.J1_Y, 90)
     P['JD2'] = (dx + 13.0, dy + dpl.J2_Y, 90)
     # (no standoffs from daughterboard rev 0.13: the castellated module is soldered to JD1 / JD2)
-    # CAN termination between J5 and the MAP sensor, each level with its CAN pin (rev 0.22)
+    # CAN termination, left of the MAP sensor (rev 0.22)
     P['R1'] = (102.9, 130.0, 0)
     P['R6'] = (102.9, 133.0, 180)
     # bottom edge, left to right: LSU, IAT, USB-C, MAP. Connector mouths at the edge.
     # JST PUD 2x4 (rev 0.24 / 0.20 / 0.21, scripts/mb_rev24.py): circuit 1 at the given point, 1/2 the left column,
     # the odd row away from the edge; the body's middle is 3 mm right of circuit 1, its mating face on the board edge
-    P['J2'] = (42.0, 149.4, 0)
-    P['F1'] = (45.0, 141.5, 180)       # lies flat above J2
+    # rev 0.27 (scripts/mb_rev27.py): J2, F1 and F4 6 mm further left, and the add-on header J5 between J2 and USB-C: JST PUD
+    # 2x10, the same way round and the same distance from the edge
+    P['J2'] = (36.0, 149.4, 0)
+    P['J5'] = (50.72, 149.4, 0)
+    P['F1'] = (39.0, 141.5, 180)       # lies flat above J2
     P['J4'] = (80.0, 157.6, 0)
     P['R2'] = (73.5, 151.0, 90)
     P['R3'] = (86.5, 151.0, 90)
@@ -311,8 +315,6 @@ def placement():
     P['C3'] = (CAPS_X - 2.54, 125.89, 90)
     P['C1'] = (CAPS_X, 125.89, 90)
     P['C2'] = (CAPS_X + 2.54, 125.89, 90)
-    P['J5'] = (92.5, 133.0, 180)       # add-on header, vertical Micro-Fit above the USB-C, latch toward the daughterboard
-                                       # (rev 0.22): pin 1 here, 1-10 leftwards, 11-20 the row above, 11 over 1
     C.protection_place(P)
     # 1989-93 injector clamps (D3 / D4, below): above JD1 by its injector pins (under the daughterboard up to rev 0.15)
     # year / option jumpers in the margins beside the daughterboard, where they can be reached with it fitted (the
@@ -332,7 +334,7 @@ def placement():
     P['D4'] = (72.75, 31.0, 0)
     P['D1'] = (88.55, C.ROW_Y, 0)
     P['D2'] = (96.75, C.ROW_Y, 0)
-    # 2L idle-switch pull-up option: in the block of pull-ups left of J5, above R35
+    # 2L idle-switch pull-up option: in the block of pull-ups, above R35
     P['R27'] = (56.5, 128.5, 0)
     # rev 0.11 TPS links, in the same row
     P['R28'] = (54.7, C.ROW_Y, 90)

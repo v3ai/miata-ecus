@@ -56,8 +56,8 @@ def choose(p):
         return 'Connector_Generic', 'Conn_01x02'
     if r == 'J4':
         return 'Connector', 'USB_C_Receptacle'
-    if r == 'J5':            # Micro-Fit 2x10: pins 1-10 in one row, 11-20 in the other
-        return 'Connector_Generic', 'Conn_02x10_Top_Bottom'
+    if r == 'J5':            # JST PUD 2x10: odd/even rows
+        return 'Connector_Generic', 'Conn_02x10_Odd_Even'
     if r == 'J6':
         return 'Connector_Generic', 'Conn_01x04'
     if r.startswith('JP'):   # 2.54 mm pin-header jumpers

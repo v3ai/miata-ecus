@@ -26,25 +26,17 @@ FRAME, SHELL = dict(top=24.1, bottom=-2.0), dict(top=24.5, bottom=0.0)       # i
 NOTCH = [(5.05, 2.3), (148.95, 2.3), (5.05, 156.4), (148.95, 156.4)]
 
 # rear openings: x0, x1, height above the board's underside (all open downwards, so the board can go in from below)
-NEW_REAR = [('sensor', 37.8, 52.2, 11.6), ('usb', 73.0, 87.0, 7.4)]
+NEW_REAR = [('sensor', 32.7, 45.4, 11.6), ('add-on', 47.4, 71.9, 11.6), ('usb', 73.8, 86.2, 7.4)]        # the strips between them: 2 mm
 OLD_REAR = [('sensor', 17.8, 34.2, 12.6), ('air', 47.0, 60.0, 9.6), ('usb', 73.0, 87.0, 7.4)]
 SPECS = {
-    'new-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=(56, 70, 9, 17)),
-    'new-1996-2000': dict(kind='shell', boards=['new-1996-97', 'new-1999-2000'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=(56, 70, 9, 17)),
-    'new-2001-05': dict(kind='shell', boards=['new-2001-05'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=(56, 70, 9, 17), front_pad=(12, 32)),
+    'new-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None),
+    'new-1996-2000': dict(kind='shell', boards=['new-1996-97', 'new-1999-2000'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None),
+    'new-2001-05': dict(kind='shell', boards=['new-2001-05'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None, front_pad=(12, 32)),
     'ordered-1989-95': dict(kind='frame', boards=['ordered-1989-93'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20)),
     'ordered-1996-97': dict(kind='shell', boards=['ordered-1996-97'], y=(-10.45, None), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20)),
     'ordered-1999-2000': dict(kind='shell', boards=['ordered-1999-2000'], y=(-10.45, None), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20)),
     'ordered-2001-05': dict(kind='shell', boards=['ordered-2001-05'], y=(-10.45, None), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20), front_pad=(8, 28)),
 }
-# the two add-on header mockups (mockups/2026-12_jst-pud), one case each for every shape of the current boards; written to that folder
-#   edge     the side-entry header has its own opening between the sensor plug, which sits 6 mm further left, and USB-C
-#   centre   the plug's wires leave through a slot above USB-C, big enough for the 20-way plug itself (22 x 8.3 mm)
-MOCKUPS = os.path.join(HERE, '..', 'mockups', '2026-12_jst-pud', 'cases')
-EDGE_REAR = [('sensor', 32.7, 45.4, 11.6), ('add-on', 47.4, 71.9, 11.6), ('usb', 73.8, 86.2, 7.4)]
-for _y in ('1989-95', '1996-2000', '2001-05'):
-    SPECS['edge-' + _y] = dict(SPECS['new-' + _y], rear=EDGE_REAR, blank=None, mockup='edge')
-    SPECS['centre-' + _y] = dict(SPECS['new-' + _y], blank=None, mockup='centre', wires=(79, 16.0, 27, 10))
 
 
 def box(x0, x1, y0, y1, z0, z1, r=0):
@@ -138,8 +130,6 @@ class Case:
             s = s.cut(box(a, c, y1 - WALL - 3, y1 + 1, self.bottom - 1, h))
         for x, z, w, h in self.s['hose']:
             s = s.cut(slot(x, z, w, h, y1 - WALL - 3, y1 + 1))
-        if self.s.get('wires'):
-            x, z, w, h = self.s['wires']; s = s.cut(slot(x, z, w, h, y1 - WALL - 3, y1 + 1))
         if self.s['blank']:
             a, c, z0, z1 = self.s['blank']                                                        # thin spot to cut out for the add-on header's leads
             s = s.cut(box(a, c, y1 - WALL - .1, y1 - .8, z0, z1))
@@ -184,10 +174,6 @@ class Case:
         return p
 
 
-def folder(name):
-    return os.path.join(MOCKUPS if SPECS[name].get('mockup') else HERE, name)
-
-
 def flat(part, name):
     """the way it prints: shell on its roof, frame on its top edge, lids on their outside"""
     s = part.rotate((0, 0, 0), (1, 0, 0), 180) if name in ('shell', 'frame', 'lid-top') else part
@@ -195,8 +181,8 @@ def flat(part, name):
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or [k for k, v in SPECS.items() if not v.get('mockup')]:
-        c = Case(n); d = folder(n); os.makedirs(d, exist_ok=True); a = cq.Assembly(name=n)
+    for n in sys.argv[1:] or list(SPECS):
+        c = Case(n); d = os.path.join(HERE, n); os.makedirs(d, exist_ok=True); a = cq.Assembly(name=n)
         for k, p in c.parts().items():
             v = p.val(); q = p.solids().size(); bb = v.BoundingBox()
             assert q == 1 and v.isValid(), (n, k, q, v.isValid())

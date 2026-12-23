@@ -24,7 +24,7 @@ HOLE_FP_CORNER = 'ecu_mb:MountingHole_M4_5.1mm_Pad7.4'
 HOLES_TEXT = ('The four corner holes are 5.1 mm plated with a 7.4 mm pad, the side hole H3 is 4.6 mm with a 7 mm pad. All are tied '
               'to GND.')
 UP = 2.5                            # the board is 2.5 mm shorter than the 1989-95 one: what stands on its bottom edge moves up
-BOTTOM = ('J2', 'J4', 'R2', 'R3', 'U4', 'U2', 'C1', 'C2', 'C3')
+BOTTOM = ('J2', 'J5', 'J4', 'R2', 'R3', 'U4', 'U2', 'C1', 'C2', 'C3')
 CASE_NOTE_MEASURED = (
     '**Measured from photographs, not yet checked on a case.** The outline, the five case holes and the header\'s place '
     'are those of the stock 1996-2005 board, worked out from photographs of opened stock ECUs; the stock '

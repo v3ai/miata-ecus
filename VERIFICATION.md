@@ -1216,6 +1216,22 @@ the firmware was changed.
 - **Not done:** no hardware, no datasheet read, no simulation re-run (ngspice and Renode are not on the machine used). Nothing found
   was fixed: fixes are a separate step.
 
+### Motherboards rev 0.27 / 0.22 / 0.24 / 0.23: the add-on header on the bottom edge (2026-12-23)
+
+Desk checks only: nothing of this revision has been built, and no plug has been tried in a case.
+
+- **What changed:** J5 is a JST PUD side-entry header S20B-PUDSS-1 between J2 and the USB-C socket, with odd / even pin numbers. J2, F1 and F4 stand 6 mm further
+  left. No other part moved (`placement_drift.py`: 0 parts differ from the design scripts on all four boards); same circuit, same parts otherwise.
+- **Copper:** routed again from nothing (`scripts/mb_rev27.sh`), 0 connections open, no track placed by hand. Battery, heater, injector, valve and boost tracks
+  have the same widths as before (1.2 / 1.0 / 0.8 mm); the +12 V to J5 is 16 to 36 mm longer. Every current-carrying via has a second one
+  beside it, but for one on 2001-05 (OUT_INJ3), as on the board before.
+- **Checks:** schematic against copper 0 mismatches (235 / 201 / 210 / 216 pads); KiCad DRC no errors, nothing unconnected (2001-05 keeps its three reviewed courtyard
+  overlaps at the harness header); JLCPCB's spacing and printing rules pass.
+- **Fault simulation** (`board_checks.py`): the same totals as before, 1598 OK, 265 CHECK, 8 FAIL (the known ones); only J5's pin numbers in the rows differ.
+- **Printed cases:** `case/check.py` passes for all four boards, least room 0.5 mm; the way for each plug is free.
+- **Not covered:** `track_current.py` knows only the daughterboard's currents, so the motherboards' tracks were compared with the boards before by width, not calculated.
+- **To test:** see *Try the edge add-on header* in [TODO.md](TODO.md).
+
 ### Daughterboard rev 0.16 and motherboard 1989-95 rev 0.26 (2026-12-22)
 
 Desk work only; nothing here has been tested on hardware.

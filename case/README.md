@@ -10,9 +10,9 @@ ECU cases for 3D printing, shaped like the stock ones: one for each current moth
 | Ordered 2026-11, 1996-97 | [`ordered-1996-97`](ordered-1996-97) | shell, one lid |
 | Ordered 2026-11, 1999-2000 | [`ordered-1999-2000`](ordered-1999-2000) | shell, one lid |
 | Ordered 2026-11, 2001-05 | [`ordered-2001-05`](ordered-2001-05) | shell, one lid |
-| Current 1989-95 (rev 0.26) | [`new-1989-95`](new-1989-95) | frame, two lids |
-| Current 1996-97 (rev 0.21) and 1999-2000 (rev 0.23) | [`new-1996-2000`](new-1996-2000) | shell, one lid |
-| Current 2001-05 (rev 0.22) | [`new-2001-05`](new-2001-05) | shell, one lid |
+| Current 1989-95 (rev 0.27) | [`new-1989-95`](new-1989-95) | frame, two lids |
+| Current 1996-97 (rev 0.22) and 1999-2000 (rev 0.24) | [`new-1996-2000`](new-1996-2000) | shell, one lid |
+| Current 2001-05 (rev 0.23) | [`new-2001-05`](new-2001-05) | shell, one lid |
 
 Each folder has the pieces as STL, already turned the way they print, and `assembly.step` with all of them in place for changes in CAD.
 
@@ -38,8 +38,9 @@ Each folder has the pieces as STL, already turned the way they print, and `assem
 3. Push the hose on the MAP sensor and lead it out. On the ordered boards the barb points sideways, so the hose turns inside the case: check that it is not kinked.
 4. Screw the lid on. On the current 1996-2005 boards the four lid screws hold the board's corners too, as on the stock ECU.
 
-**Openings:** the harness header, and at the other end the sensor plug, USB-C and the hose (ordered boards: also the air-temperature plug). Beside them is a thin spot, 0.8 mm,
-to cut out when the add-on header is used.
+**Openings:** the harness header, and at the other end the wideband plug, the add-on plug, USB-C and the hose. On the current boards the strips between the first three are
+2 mm wide and easy to break while the lid is off; the JST plugs sit 1 to 3 mm inside the wall, and their latches are pressed with a small screwdriver. On the ordered boards: the sensor plug,
+the air-temperature plug, USB-C and the hose, and beside them a thin spot, 0.8 mm, to cut out when the add-on header is used.
 
 **Brackets:** the wall is 8 mm solid near the corners where the stock brackets screw on (6.4 mm at the back of the ordered boards' shells). Hold your bracket against the case, mark the
 holes, drill 4.2 mm and use M5 screws for plastic, at most 8 mm deep from the outside. The small dimples at the back of the shells are where the stock holes are in
@@ -70,10 +71,6 @@ the lid screws. Call them good to 1 or 2 mm outside. The inside is drawn from ou
   (engine running, lid on, a thermometer on the daughterboard) before relying on it.
 - **Shielding:** the metal case also keeps radio noise in and out. Plastic does not.
 - It is not sealed. Neither is the stock one.
-
-## With the JST PUD add-on header
-
-Cases cut for the two [add-on header mockups](../mockups/2026-12_jst-pud/README.md) are kept with them; `case.py edge-1996-2000` (or `centre-...`) writes them.
 
 ## Files
 

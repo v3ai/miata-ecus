@@ -1,7 +1,7 @@
 ** Drc report for miata_mb_9697.kicad_pcb **
-** Created on 2026-12-22 07:55:45 **
+** Created on 2026-12-23 07:27:21 **
 
-** Found 11 DRC violations **
+** Found 12 DRC violations **
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(116.1000 mm, 71.6000 mm): Footprint J1
@@ -14,6 +14,9 @@
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(218.8800 mm, 193.5000 mm): Footprint U2
+[lib_footprint_mismatch]: Footprint 'JST_PUD_S20B-PUDSS-1_2x10_P2.00mm_Horizontal' does not match copy in library 'Connector_JST'.
+    Local override; warning
+    @(150.7200 mm, 196.9000 mm): Footprint J5
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(248.9200 mm, 55.0600 mm): Footprint H2
@@ -31,7 +34,7 @@
     @(248.9200 mm, 204.0400 mm): Footprint H5
 [lib_footprint_mismatch]: Footprint 'JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal' does not match copy in library 'Connector_JST'.
     Local override; warning
-    @(142.0000 mm, 196.9000 mm): Footprint J2
+    @(136.0000 mm, 196.9000 mm): Footprint J2
 [lib_footprint_issues]: The footprint library 'ecu_mb' was not found at '${KIPRJMOD}/ecu_mb.pretty'.
     Local override; warning
     @(105.0800 mm, 55.0600 mm): Footprint H1

@@ -41,7 +41,7 @@ def assembled_labels(y):
         ('d:SW1', 'BOOT and RESET buttons', 'Hold BOOT while powering up to start the firmware loader. RESET restarts the ECU.'),
         ('d:J4', 'microSD card socket', 'For logging to a card. The metal lid slides and hinges up.'),
         ('mb:U2', 'MAP sensor', 'Push the vacuum hose from the intake manifold onto its barb.'),
-        ('mb:J5', 'Add-on header (J5)', '20-pin Micro-Fit plug, 20 AWG wire: boost valve, knock sensor, coils 3 and 4, flex-fuel and nitrous inputs, '
+        ('mb:J5', 'Add-on header (J5)', '20-pin JST PUD plug, 22 AWG wire: boost valve, knock sensor, coils 3 and 4, flex-fuel and nitrous inputs, '
                                         'CAN bus, 5 V and 12 V.'),
         ('mb:J4', 'USB-C (J4)', 'Tuning with TunerStudio, logging and firmware updates.'),
         ('mb:J2', 'Wideband oxygen sensor (J2)', 'Takes AEM’s X-Series sensor harness (30-3427) to a Bosch LSU 4.9. No separate controller needed.'),
@@ -62,10 +62,10 @@ MB_COMMON = [
     ('mb:JD1', 'Daughterboard lands JD1', 'Two rows of 40 lands, JD1 and JD2: the daughterboard’s castellated edges solder here.'),
     ('mb:JD2', 'Daughterboard lands JD2', None),
     ('mb:F1', 'Sensor-heater fuse (F1)', 'Resets itself when it cools. Feeds the wideband sensor’s heater.'),
-    ('mb:F4', 'Add-on 12 V fuse (F4)', 'Resets itself. Limits add-on pin 13 to 1.1 A.'),
+    ('mb:F4', 'Add-on 12 V fuse (F4)', 'Resets itself. Limits add-on pin 15 to 1.1 A.'),
     ('mb:R20', 'Switch pull-ups (R20–R22)', 'R21 / R22 (A/C, clutch) fitted. R20 (speed) only if that signal switches to ground.'),
     ('mb:U2', 'MAP sensor', 'Lies flat, held by two M3 × 16 screws: heads under the board, locknuts on top.'),
-    ('mb:J5', 'Add-on header (J5)', 'Molex Micro-Fit 3.0, 2×10. Pin names are printed above and below it.'),
+    ('mb:J5', 'Add-on header (J5)', 'JST PUD, 2×10, on the bottom edge. Pin names are printed above it.'),
     ('mb:J4', 'USB-C (J4)', None),
     ('mb:J2', 'Wideband oxygen sensor (J2)', 'JST PUD header for AEM’s sensor harness. The wire colours are printed beside it.'),
 ]
@@ -318,20 +318,20 @@ def boards(args):
 
 
 # ---- header pin maps, from the pad positions in the PCB file ---------------------------------------------------------
-# (rev 0.22 / 0.18 / 0.19: the header is turned, latch toward the daughterboard)
-AUX_NAMES = {1: ('CAN L', ''), 2: ('GND', 'Ground'), 3: ('GND', 'Ground: use it for sensors'), 4: ('+5 V', 'Protected sensor supply'),
-             5: ('FLEX', 'Flex-fuel sensor signal (pull-up on the board)'), 6: ('VR2−', ''), 7: ('VR1−', ''),
-             8: ('KNOCK', 'Knock sensor in. On 1999–2005 the stock sensor is already on it'),
-             9: ('ALT', 'Output to ground. In use on 1994–95 (pressure solenoid) and 1999–2005 (alternator)'),
-             10: ('IGN4', 'Coil 4 signal, 5 V logic'), 11: ('CAN H', 'CAN bus, 500 kbit/s'), 12: ('GND', 'Ground: use it for loads'),
-             13: ('+12 V', 'Switched, self-resetting 1.1 A fuse'), 14: ('N2O', 'Nitrous arming switch: 12 V = armed'),
-             15: ('AFR', 'Spare 0–5 V analog in'), 16: ('VR2+', 'Magnetic (VR) sensor input 2'), 17: ('VR1+', 'Magnetic (VR) sensor input 1'),
-             18: ('RELAY', 'Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay)'),
-             19: ('BOOST', 'Boost valve: switches to ground. Freewheel diode to pin 13 on the board'), 20: ('IGN3', 'Coil 3 signal, 5 V logic')}
+AUX_NAMES = {1: ('IGN3', 'Coil 3 signal, 5 V logic'), 2: ('IGN4', 'Coil 4 signal, 5 V logic'),
+             3: ('BOOST', 'Boost valve: switches to ground. Freewheel diode to pin 15 on the board'),
+             4: ('ALT', 'Output to ground. In use on 1994–95 (pressure solenoid) and 1999–2005 (alternator)'),
+             5: ('RELAY', 'Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay)'),
+             6: ('KNOCK', 'Knock sensor in. On 1999–2005 the stock sensor is already on it'),
+             7: ('VR1+', 'Magnetic (VR) sensor input 1'), 8: ('VR1−', ''), 9: ('VR2+', 'Magnetic (VR) sensor input 2'), 10: ('VR2−', ''),
+             11: ('AFR', 'Spare 0–5 V analog in'), 12: ('FLEX', 'Flex-fuel sensor signal (pull-up on the board)'),
+             13: ('N2O', 'Nitrous arming switch: 12 V = armed'), 14: ('+5 V', 'Protected sensor supply'),
+             15: ('+12 V', 'Switched, self-resetting 1.1 A fuse'), 16: ('GND', 'Ground: use it for loads'), 17: ('GND', 'Ground'),
+             18: ('GND', 'Ground: use it for sensors'), 19: ('CAN H', 'CAN bus, 500 kbit/s'), 20: ('CAN L', '')}
 # the nets those names stand for: checked against the PCB file, so a pin map can't outlive a board change
-AUX_NETS = {1: 'CAN_L', 2: 'GND', 3: 'GND', 4: 'V5_EXT', 5: 'IN_FLEX', 6: 'VR2_N', 7: 'VR1_N', 8: 'IN_KNOCK', 9: 'OUT_ALT', 10: 'OUT_IGN4',
-            11: 'CAN_H', 12: 'GND', 13: 'AUX_VBAT', 14: 'IN_N2O', 15: 'IN_AFR', 16: 'VR2_P', 17: 'VR1_P', 18: 'OUT_MAINRLY', 19: 'OUT_BOOST',
-            20: 'OUT_IGN3'}
+AUX_NETS = {1: 'OUT_IGN3', 2: 'OUT_IGN4', 3: 'OUT_BOOST', 4: 'OUT_ALT', 5: 'OUT_MAINRLY', 6: 'IN_KNOCK', 7: 'VR1_P', 8: 'VR1_N', 9: 'VR2_P',
+            10: 'VR2_N', 11: 'IN_AFR', 12: 'IN_FLEX', 13: 'IN_N2O', 14: 'V5_EXT', 15: 'AUX_VBAT', 16: 'GND', 17: 'GND', 18: 'GND', 19: 'CAN_H',
+            20: 'CAN_L'}
 # J2 takes AEM's X-Series sensor harness: pin numbers, names and wire colours from AEM's 30-0300 instructions
 LSU_NETS = {1: 'LSU_RT', 2: 'LSU_HTR_N', 3: 'LSU_VM', 4: '', 5: 'LSU_IP', 6: 'LSU_UN', 7: '', 8: 'HTR_PWR'}
 LSU_NAMES = {1: ('Trim', 'green wire · LSU trim resistor (RT)'), 2: ('H−', 'white · heater −'), 3: ('COM', 'orange · reference (VM)'),
@@ -400,8 +400,8 @@ svg text{{font-family:Inter,"DejaVu Sans",Arial,sans-serif}}
 </style><div id="wrap"><h1>Miata ECU: header pin maps</h1>
 <p class="sub">Looking down on the motherboard, the way the labelled pictures show it, with the connector edge toward you. Pin 1 is the red square. The same on all four motherboards.</p>
 <div class="grid">
-<div class="card"><h2>J5 · Add-on header (Molex Micro-Fit 3.0, 2×10)</h2><p class="what">Everything the stock harness has no wire for. Plug 43025-2000, terminals 43030 (tin), 20–24 AWG.</p>
-<div class="row">{diagram('J5', AUX_NAMES, 15, 15, 'The pads as soldered; the latch is on the upper side. The pin names are printed above and below the header.')}</div></div>
+<div class="card"><h2>J5 · Add-on header (JST PUD, 2×10, 2 mm)</h2><p class="what">Everything the stock harness has no wire for. Plug PUDP-20V-S, contacts SPUD-001T-P0.5, 22–26 AWG.</p>
+<div class="row">{diagram('J5', AUX_NAMES, 19, 15, 'The pads as soldered, pin 1 on the left. Odd pins are the row away from the board edge. The pin names are printed above the header.')}</div></div>
 <div class="card"><h2>J2 · Wideband sensor (JST PUD, 2×4, 2 mm)</h2><p class="what">Takes AEM’s X-Series sensor harness 30-3427, which has the Bosch LSU 4.9 plug on its other end. The ring round each pad is the harness wire’s colour.</p>
 <div class="row">{diagram('J2', LSU_NAMES, 44, 15, 'The pads as soldered, pin 1 on the left. Odd pins are the row away from the board edge. AEM does not say that its pin numbers are JST’s: the same colours are printed on the board beside the connector, so compare them with the harness before the first use.', WIRE)}</div></div>
 </div>

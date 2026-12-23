@@ -378,17 +378,17 @@ const DAUGHTER = {
 // one motherboard per harness family; all share the daughterboard and its position
 // slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.26', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false,
            slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
            extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
                   ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
-  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.21', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.22', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true,
            slug:'1996-97', car:'NA Miata with OBD-II', sold:[['1996–97','1996-97']],
            extra:[['D1','Idle valve diode']]},
-  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.23', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true,
+  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.24', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true,
            slug:'1999-2000', car:'NB Miata', sold:[['1999–2000','1999-2000']],
            extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
-  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.22', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
+  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.23', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true,
            slug:'2001-05', car:'NB Miata with VVT', sold:[['2001–05','2001-05']],
            extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode'],['D1','Idle valve diode']]},
 };
@@ -401,7 +401,7 @@ function assembly(y){
     sale:`This is the newest design. The boards on sale are an earlier revision: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
     specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
            ['Daughterboard', 'Rev 0.16, 125 × 70.5 mm, 6 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
-           ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, USB-C, MAP sensor (left to right)'],
+           ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],
            ['Parts','<span id="partcount"></span>']],
     notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
       + 'The oxygen sensor plug, the MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
@@ -416,7 +416,7 @@ function assembly(y){
 }
 const model = () => mode === 'a' ? assembly(year) : DAUGHTER;
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=d015-mb022';
+const ASSET_V = '?v=d016-mb027';
 const PCBS = {d:{pre:''}};
 for (const y in YEARS) PCBS['mb' + y] = {pre:`mb${y}_`};
 let year = '8995';

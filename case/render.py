@@ -34,11 +34,11 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-    for name in sys.argv[3:] or [k for k, v in C.SPECS.items() if not v.get('mockup')]:
+    for name in sys.argv[3:] or list(C.SPECS):
         c = C.Case(name); key = c.s['boards'][0]; brd = C.DATA[key]; up = 0 if not c.frame else -28
         m = [mesh(q, 0x8f979d if 'lid' in k else 0x5d656b, {'shell': 45, 'lid': -40, 'lid-bottom': -58, 'lid-top': 42}.get(k, 0)) for k, q in c.parts().items()]
         m.append(mesh(cq.Workplane('XY').polyline([(x, -y) for x, y in brd['outline']]).close().extrude(1.6), 0x1f6b3a, up))
-        m += [mesh(check.solid(q), 0xd8cf5a if n == 'header' else 0x2a7a48 if n == 'daughterboard' else 0x26282b, up) for n, q in check.things(key, c.s.get('mockup')).items()]
+        m += [mesh(check.solid(q), 0xd8cf5a if n == 'header' else 0x2a7a48 if n == 'daughterboard' else 0x26282b, up) for n, q in check.things(key).items()]
         json.dump(m, open(tmp + '/m.json', 'w')); g = b.new_page(viewport=dict(width=2000, height=1440)); g.on('pageerror', lambda e: print(e))
         g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function("document.title=='ok'", timeout=90000); g.screenshot(path=os.path.join(OUT, name + '.png')); g.close(); print(name)
     b.close()

@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import case as C
 
 
-def things(key, mockup=None):
+def things(key):
     """{name: (x0, y0, z0, x1, y1, z1)} for one motherboard with its daughterboard on it"""
     b = C.DATA[key]; age = key.split('-')[0]; d = C.DATA['daughterboard-' + age]; W, H = b['size']; out = {}
     for r, p in b['parts'].items():
@@ -34,15 +34,8 @@ def things(key, mockup=None):
             x0, y0, z0, x1, y1, z1 = out.pop(r); out[r] = (x0, y0, 1.6, x1, y1, z1); out[r + ' pins'] = (x0, y0, z0, x1, y0 + 7, 1.6)
     if 'J5' in out and age == 'ordered':
         q = out['J5']; out['J5'] = (q[0], q[1], -1.6, q[3], q[4], 21.0)                  # the ribbon's socket on the 2 x 8 header, with its strain relief
-    if mockup == 'edge':                                                                 # J2 6 mm further left; J5 lying on the edge like it, 22 mm long
-        for r in ('J2', 'J2 pins'):
-            q = out[r]; out[r] = (q[0] - 6, *q[1:3], q[3] - 6, *q[4:])
-        q = out['J2']; out['J5'] = (48.7, q[1], 1.6, 70.75, q[4], 10.5); out['J5 pins'] = (50, q[1], -1.5, 69.5, q[1] + 3.5, 1.6)
-        out['F1'] = (out['F1'][0] - 6, *out['F1'][1:3], out['F1'][3] - 6, *out['F1'][4:])
-    elif mockup == 'centre':                                                             # upright, with its plug and the bend of the wires
-        out['J5'] = (68, 126.6, 1.6, 90, 135, 22.0); out['J5 pins'] = (69.5, 130, -1.5, 88.5, 133.1, 1.6)
-    elif age == 'new':
-        q = out['J5']; out['J5'] = (*q[:5], 22.0)                                        # the Micro-Fit plug and the bend of its wires
+    if age == 'new':                                                                     # J2 and J5, JST PUD: 8.5 mm and the plug's 0.4 mm lip (JST's drawing)
+        q = out['J5']; out['J5'] = (q[0], q[1], 1.6, q[3], q[4], 10.5); out['J5 pins'] = (q[0] + 1.3, q[1], -1.5, q[3] - 1.2, q[1] + 3.5, 1.6)
     dz = 1.6 if age == 'new' else 12.6; dx, dy = b['row1'][0] - d['row1'][0], b['row1'][1] - d['row1'][1]; w, h = d['size']
     out['daughterboard'] = (dx, dy, dz, dx + w, dy + h, dz + 1.6); top = max(p[5] for p in d['parts'].values())
     out['its parts'] = (dx, dy, dz + 1.6, dx + w, dy + h, dz + top)
@@ -60,7 +53,7 @@ def vol(a, b):
 def run(name):
     c = C.Case(name); parts = c.parts(); body = parts['frame' if c.frame else 'shell']; lids = [p for k, p in parts.items() if 'lid' in k]; bad = []
     for key in c.s['boards']:
-        b = C.DATA[key]; mock = c.s.get('mockup'); T = things(key, mock)
+        b = C.DATA[key]; T = things(key)
         plate = lambda z0, z1: cq.Workplane('XY').polyline([(x, -y) for x, y in b['outline']]).close().extrude(z1 - z0).translate((0, 0, z0))
         if vol(plate(-60, 1.59), body) > .01:
             bad.append(f'{key}: the board does not go in')
@@ -85,10 +78,8 @@ def run(name):
         q = T['J2']; ways['sensor plug'] = C.box(q[0] - .4, q[3] + .4, y1, y1 + 40, .1, q[5] + .3)
         for x, z, w, hh in c.s['hose']:
             ways['hose'] = C.slot(x if w == hh else x - w / 2 + 5, z, 8.4, 8.4, y1, y1 + 40)
-        if mock == 'edge':
+        if key.startswith('new'):
             q = T['J5']; ways['add-on plug'] = C.box(q[0] - .4, q[3] + .4, y1, y1 + 40, .1, q[5] + .3)
-        if mock == 'centre':
-            x, z = c.s['wires'][:2]; ways['add-on plug, pushed out through the slot'] = C.box(x - 11, x + 11, y1, y1 + 40, z - 4.2, z + 4.2)
         if 'J3' in T:
             q = T['J3']; ways['air sensor plug'] = C.box(q[0] + 1, q[3] - 1, y1, y1 + 40, .1, q[5] + .5)
         for w, s in ways.items():
@@ -101,7 +92,7 @@ def run(name):
             if vol(parts[a], parts[b2]) > .05:
                 bad.append(f'{a} and {b2} run into each other')
     for k, p in parts.items():
-        m = trimesh.load(os.path.join(C.folder(name), k + '.stl')); ext = m.extents; rng = np.random.default_rng(1)
+        m = trimesh.load(os.path.join(HERE, name, k + '.stl')); ext = m.extents; rng = np.random.default_rng(1)
         if not m.is_watertight or len(m.split()) != 1 or max(ext[:2]) > 180:
             bad.append(f'{k}: mesh closed {m.is_watertight}, pieces {len(m.split())}, size {ext}')
         P, F = trimesh.sample.sample_surface(m, 9000, seed=1); N = m.face_normals[F]
@@ -115,5 +106,5 @@ def run(name):
 
 
 if __name__ == '__main__':
-    ok = [run(n) for n in sys.argv[1:] or [k for k, v in C.SPECS.items() if not v.get('mockup')]]
+    ok = [run(n) for n in sys.argv[1:] or list(C.SPECS)]
     print('OK' if all(ok) else 'FAIL'); sys.exit(0 if all(ok) else 1)

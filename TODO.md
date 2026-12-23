@@ -100,9 +100,8 @@ item links to them.
     **Decided 2026-12-22:** no 64-position TE 176122-6 (hard to buy); the instructions say to cut the stock case.
 - [ ] **Boards already made for 1996-2005 (November 2026) do not bolt into the stock case:** decide how they are held (adapter plate, other
   enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
-- [ ] **Add-on header J5: choose between two JST PUD mockups or keep the Micro-Fit** ([mockups/2026-12_jst-pud](mockups/2026-12_jst-pud/README.md)):
-  on the bottom edge between the wideband plug and USB-C, or upright where the Micro-Fit is. Pictures of both, installed, for every year, and cases cut for them are on that page. Then route it on all four motherboards, and
-  give the printed cases the opening if it goes on the edge.
+- [ ] **Try the edge add-on header on a real plug and case** (J5, JST PUD, motherboards rev 0.27 / 0.22 / 0.24 / 0.23): crimp a PUDP-20V-S plug,
+  plug it in beside the wideband and USB-C plugs, reach both latches with a small screwdriver, and see whether the 2 mm strips between the case openings hold.
 - [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.1): the board, the harness plugs, the MAP hose (on the ordered
   boards it turns inside the case), the stock brackets on the solid corners, the space in the car, and how warm it gets inside.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
@@ -130,7 +129,7 @@ item links to them.
 What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
 tested yet are under *Build and test on hardware*.
 
-### Current boards (daughterboard rev 0.16, motherboards rev 0.26 / 0.21 / 0.23 / 0.22)
+### Current boards (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
 - [ ] **An ignition pin released while running is not held low** (IGN-01). When a tune change takes an ignition pin away from rusEFI
   (pin set to none, pin or mode changed), the pin becomes an input with pull-up; against the 10k pull-down RN1 the line can sit at up
   to 0.86 V, above the 0.8 V the TC4427A and the 74HCT04 guarantee as low, and that coil output could stay on until the next restart.
@@ -225,9 +224,6 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   to be JST's circuit numbers; AEM does not say so. Measure the opening the plug needs in the case edge, and write it into INSTALL.md.
 - [ ] **Try the daughterboard key:** measure D5's height on a real board (data sheets say 2.0-2.44 mm) and check that a module
   turned round cannot reach its lands.
-- [ ] **J5's plug under the lid:** measure the height left above J5 in each stock case with the 43025-2000 plug and its wires
-  fitted, and settle where the wires leave the case. The latch faces the daughterboard, about 11 mm from its edge: check that a
-  finger can press it.
 - [ ] **NB alternator control wire (M5):** whether it needs the pull-up (not fitted by default).
 - [ ] **1989-95 tach cavity 2I:** confirm from the wiring diagram that it is an output, not fed by the igniter.
 - [ ] **Unchecked steps in INSTALL.md:** paired-injector options for track use, the J5 add-on header, the fuel pump
@@ -360,8 +356,10 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-23: **the add-on header J5 is on the bottom edge** (JST PUD S20B-PUDSS-1 between the wideband plug and USB-C; motherboards rev 0.27 / 0.22 /
+  0.24 / 0.23, [CHANGES.md](CHANGES.md)), chosen from two mockups, routed on all four boards; the printed cases have the opening.
 - [x] 2026-12-22: **D1, D2 and the 1989-95 header holes** (daughterboard rev 0.16, 1989-95 motherboard rev 0.26, [CHANGES.md](CHANGES.md)): crank and cam
-  pull-ups on the board's own 5 V, J102 under solder mask, 1.3 mm header holes. To test on hardware: short J5-4 to ground with a trigger simulator
+  pull-ups on the board's own 5 V, J102 under solder mask, 1.3 mm header holes. To test on hardware: short J5-14 to ground with a trigger simulator
   running (PWR-01) and try a TE 174917-6 in a bare board (MB-03).
 - [x] 2026-12-22: **the stock cases' outline and holes are on the boards** (motherboards rev 0.25 / 0.21 / 0.22, [CHANGES.md](CHANGES.md)): new outline,
   five holes and header place on 1996-2005, 5.5 mm holes on 1989-95. Checked against photographs, not a case.
@@ -394,7 +392,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [x] 2026-12-12: **resistors and diodes away from the daughterboard's lands, J5 turned** (latch toward the daughterboard, new pin
   numbers), and the ground spokes of U4 and R36: motherboards rev 0.22 / 0.18 / 0.19 ([CHANGES.md](CHANGES.md),
   [mockup](mockups/2026-12_land-clearance/README.md)).
-- [x] 2026-12-12: **20 AWG wire and Micro-Fit 3.0 for J5 and J2:** they fit our loads, with thin-wall wire
+- [x] 2026-12-12: **20 AWG wire and Micro-Fit 3.0 for J5 and J2** (both have other connectors now)**:** they fit our loads, with thin-wall wire
   ([research](research/wire_and_connector_20awg_microfit.md)). Closes the 20-pin connector and O2 connector items.
 - [x] 2026-12-12: **connector mockup and daughterboard key on all four motherboards, each rerouted from nothing:** motherboards rev
   0.21 / 0.17 / 0.18 and daughterboard rev 0.15 ([CHANGES.md](CHANGES.md)).

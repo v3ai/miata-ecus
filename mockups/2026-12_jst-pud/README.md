@@ -1,7 +1,10 @@
 # A JST PUD add-on header, two mockups for every year (2026-12-23)
 
-J5, the 20-pin add-on header, as a 2 mm JST PUD instead of the 3 mm Molex Micro-Fit, in two places, on all four motherboards. **Placement only, not routed.** The released
-[boards](../../motherboards/) are unchanged.
+J5, the 20-pin add-on header, as a 2 mm JST PUD instead of the 3 mm Molex Micro-Fit, in two places, on all four motherboards. **Placement only, not routed.**
+
+**Chosen on 2026-12-23: A, on the edge.** The [released boards](../../motherboards/) have it since rev 0.27 / 0.22 / 0.24 / 0.23, routed, and the
+[printed cases](../../case/README.md) are cut for it. This page is the record of the choice; "now" on it means the Micro-Fit boards before that. Its scripts
+ran on the repository as of commit b739680.
 
 | | A: on the edge | B: where the Molex is |
 |---|---|---|

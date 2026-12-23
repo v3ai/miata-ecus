@@ -31,8 +31,8 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
   deburr the case, a multimeter and a timing light, and a laptop with TunerStudio and a USB-C cable. Parts: the
   wideband sensor and harness, vacuum hose and a tee ([What you need](#what-you-need)).
 - **Time:** about 5–9 hours for a first install, estimated; nobody has installed one yet.
-- **Openings to cut in the stock case's bottom edge:** three, left to right: the wideband plug (J2), USB-C (J4) and the
-  MAP hose ([section 3](#3-fit-the-board-in-the-case)). If you use the add-on header J5, its wires need a way out too.
+- **Openings to cut in the stock case's bottom edge:** four, left to right: the wideband plug (J2), the add-on plug (J5, if you use
+  it), USB-C (J4) and the MAP hose ([section 3](#3-fit-the-board-in-the-case)).
 - **The case fit is unchecked on every year.** From rev 0.21 (1996–97) and 0.22 (1999–2005) those boards have the stock case's
   outline and screw holes, measured from photographs of opened stock ECUs, not yet checked on a case
   ([how](research/stock_ecu_hole_patterns.md)). **Earlier 1996–2005 boards do not bolt in:** they have the 1990–95 outline and holes.
@@ -65,37 +65,35 @@ Looking down on the board with the connector edge toward you. The same on all fo
 
 ![Pin maps of the add-on header J5 and the wideband connector J2](images/header_pinouts.png)
 
-**J5, add-on header** (Molex Micro-Fit 3.0, 2×10, vertical, above the USB-C). Plug: Molex 43025-2000 with **tin** 43030
-terminals, for 20–24 AWG wire whose insulation is no more than 1.85 mm across (20 AWG M22759/16 or 0.5 mm² FLRY-B fit;
-20 AWG GXL does not, and TXL is borderline). **The latch faces the daughterboard.**
-Pins 1–10 are the row nearer the board's bottom edge, **right to left**; 11–20 are the row above, with 11 over 1. The pin
-names are printed above and below the header.
+**J5, add-on header** (JST PUD side-entry header S20B-PUDSS-1: two rows of ten at 2 mm, on the bottom edge between the
+wideband plug and USB-C). Plug: JST PUDP-20V-S with SPUD-001T-P0.5 contacts, for 22–26 AWG wire whose insulation is 0.95 to
+1.5 mm across; 20 AWG does not fit. 3 A a contact. Pin 1 is at the left. Pins 1 and 2 are the first column; odd pins are the row
+away from the board edge. The pin names are printed above the header.
 
 | Pin | Signal | What it is |
 |---|---|---|
-| 1 | CAN L | CAN bus, with pin 11 |
-| 2 | GND | Ground |
-| 3 | GND | Ground. Keep this one for sensors |
-| 4 | +5 V | Protected sensor supply |
-| 5 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
-| 6, 16 | VR2−, VR2+ | Magnetic (VR) sensor input 2 |
-| 7, 17 | VR1−, VR1+ | Magnetic (VR) sensor input 1 |
-| 8 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
-| 9 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
-| 10 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
-| 11 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
-| 12 | GND | Ground. Use this one for anything that draws power |
-| 13 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
-| 14 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
-| 15 | AFR | Spare 0–5 V analog input |
-| 18 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
-| 19 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 13 is on the board |
-| 20 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
+| 1 | IGN3 | Coil 3 signal, 5 V logic (coil-on-plug: cylinder 2) |
+| 2 | IGN4 | Coil 4 signal, 5 V logic (coil-on-plug: cylinder 4) |
+| 3 | BOOST | Boost valve output: switches to ground. A freewheel diode to pin 15 is on the board |
+| 4 | ALT | Output to ground. In use on 1994–95 (pressure-regulator solenoid wire) and 1999–2005 (alternator) |
+| 5 | RELAY | Output to ground. In use on 1999–2000 (VICS) and 2003–05 (main relay) |
+| 6 | KNOCK | Knock sensor input. On 1999–2005 the stock sensor is already on it |
+| 7, 8 | VR1+, VR1− | Magnetic (VR) sensor input 1 |
+| 9, 10 | VR2+, VR2− | Magnetic (VR) sensor input 2 |
+| 11 | AFR | Spare 0–5 V analog input |
+| 12 | FLEX | Flex-fuel sensor signal. The 4.7 kΩ pull-up to 5 V is on the board |
+| 13 | N2O | Nitrous arming switch: 12 V = armed. The pull-down is on the board |
+| 14 | +5 V | Protected sensor supply |
+| 15 | +12 V | Switched with the ECU, self-resetting 1.1 A fuse |
+| 16 | GND | Ground. Use this one for anything that draws power |
+| 17 | GND | Ground |
+| 18 | GND | Ground. Keep this one for sensors |
+| 19 | CAN H | CAN bus, 500 kbit/s: the bus the on-board wideband reports on |
+| 20 | CAN L | CAN bus, with pin 19 |
 
-**These numbers are new** (motherboards rev 0.22 / 0.18 / 0.19 and later). On rev 0.21 / 0.17 / 0.18 the same header was turned the
-other way, and the signal on pin *n* here was on pin 21 − *n*. Earlier boards have a ribbon-cable header with other pin
-numbers: use the guide that came with them. Wire choice, crimping and current limits:
-[research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
+**The plug and the numbers are new** (motherboards rev 0.27 / 0.22 / 0.24 / 0.23 and later). The revisions before had an upright 20-pin
+Micro-Fit header with other numbers: use the guide that came with your board. Which wire carries what current:
+[research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md) (written for the Micro-Fit).
 
 **J2, wideband sensor** (JST PUD side-entry header S08B-PUDSS-1: two rows of four at 2 mm, on the bottom edge), for
 **AEM's X-Series sensor harness 30-3427**, which has the Bosch LSU 4.9 plug on its other end and carries all six
@@ -220,13 +218,14 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 
    | Opening | Centre from the left edge | Notes |
    |---|---|---|
-   | Wideband plug (J2) | 45 mm | The header is 10 mm wide. Mark the opening from the harness plug itself, from the board's top face up |
-   | USB-C (J4) | 80 mm | |
+   | Wideband plug (J2) | 39 mm | From 32.7 to 45.4 mm, up to 10 mm above the board's top face |
+   | Add-on plug (J5), if you use it | 59.7 mm | From 47.4 to 71.9 mm, up to 10 mm above the board's top face |
+   | USB-C (J4) | 80 mm | From 73.8 to 86.2 mm, up to 5.8 mm above the board's top face |
    | MAP hose | 114.9 mm | The sensor's barb points straight at the edge; its tip is at the board edge. A hole for the hose, about 8 mm |
 
-   The add-on header J5 stands upright inside the case, centred 79 mm from the left edge and 30 mm up from the bottom
-   edge (27.5 mm on 1996–2005). Its wires need a way out, and its plug needs room under the lid: **nobody has checked the height yet.** Leave
-   25 mm of free wire behind the plug before you tie it down.
+   The strips left between the first three openings are only 2 mm wide: cutting one opening from 32.7 to 86.2 mm instead does no harm.
+   Both JST plugs sit 1 to 3 mm inside a 2.4 mm wall; their latches, on top, are pressed with a small screwdriver. **These
+   figures come from the board files and JST's drawings: nobody has tried a plug in a case yet.**
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.
 4. Screw the board down through its M4 holes with the stock screws: six on 1989-95 and 2001-05, four on 1996-97 and
@@ -402,7 +401,7 @@ air-temperature wires:
     terminal Fc in the factory manual) to the **signal cavity** (the wire that rings out to ECU cavity 2O). With the key
     on, the ECU primes the pump for a few seconds, runs it while the engine turns, and stops it on a stall. Speeduino's
     NA6 board switches the pump the same way. **Unchecked on this board.**
-  - **J5 pin 19 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
+  - **J5 pin 3 (BOOST) is then the fuel pump.** Don't use it for a boost valve or nitrous.
   - The other way: a wire from the **F/P** terminal of the diagnosis box to cavity **2T** of the ECU plug (the ME221
     method). Then JP6 stays on AFM and the Fuel pump pin stays on the FP output.
   - Bridging F/P to GND in the diagnosis box also runs the pump, but then it runs whenever the key is on, even with
@@ -432,17 +431,17 @@ Reconnect the battery and plug the harness in. Then follow
 
 ## 9. Add-ons on the add-on header
 
-**Unchecked.** The add-on header J5 takes a 20-pin Micro-Fit plug ([pin map, plug and wire](#header-pin-maps)). It is for
+**Unchecked.** The add-on header J5 takes a 20-pin JST PUD plug ([pin map, plug and wire](#header-pin-maps)). It is for
 signals and small loads: a fuel pump, fan or ignition coil needs a relay with its own heavier wire.
 
 | Add-on | Wiring | In TunerStudio |
 |---|---|---|
-| Boost control valve (3-port) | Between pin 13 (+12 V, 1.1 A fuse) and pin 19. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
-| Flex-fuel sensor (GM / Continental) | Signal to pin 5, the sensor's +12 V from pin 13, ground to pin 3 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 5** |
-| Nitrous | Arming switch from +12 V to pin 14. The solenoid relay's coil on a spare output (boost on pin 19, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 14** |
-| CAN dash or gauges | CAN H to pin 11, CAN L to pin 1 as a twisted pair, ground to pin 2. 500 kbit/s. The board terminates its end of the bus; the dash end needs the other 120 Ω | CAN settings for your dash |
-| Knock sensor (1990–97, which have none) | Signal to pin 8, the other wire or the shield to pin 3. Use shielded wire | Knock settings |
-| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 20, cylinder 4 on pin 10. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
+| Boost control valve (3-port) | Between pin 15 (+12 V, 1.1 A fuse) and pin 3. A common MAC valve draws about 0.45 A | Boost control, output already assigned |
+| Flex-fuel sensor (GM / Continental) | Signal to pin 12, the sensor's +12 V from pin 15, ground to pin 18 | Flex sensor input: "Flex input (J2-24)". That is the daughterboard module's own pin name; on the motherboard it is **J5 pin 12** |
+| Nitrous | Arming switch from +12 V to pin 13. The solenoid relay's coil on a spare output (boost on pin 3, or the second fan output) | Enable nitrous control, trigger "Nitrous arm (J2-25)", and pick that output. That is the module's own pin name; on the motherboard it is **J5 pin 13** |
+| CAN dash or gauges | CAN H to pin 19, CAN L to pin 20 as a twisted pair, ground to pin 17. 500 kbit/s. The board terminates its end of the bus; the dash end needs the other 120 Ω | CAN settings for your dash |
+| Knock sensor (1990–97, which have none) | Signal to pin 6, the other wire or the shield to pin 18. Use shielded wire | Knock settings |
+| Coil-on-plug, one coil per cylinder | Cylinder 1 on the stock coil 1&4 signal wire, cylinder 3 on the stock coil 2&3 wire, cylinder 2 on pin 1, cylinder 4 on pin 2. Coils with built-in igniters only (5 V logic) | Ignition mode: sequential; set the dwell for your coils first |
 | Coil-on-plug, wasted spark | No ECU wiring: the conversion harness uses the two stock signals | Set the dwell for your coils first |
 
 Flex fuel and nitrous need a rev 0.10 or later daughterboard.

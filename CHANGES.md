@@ -5,10 +5,20 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.16; motherboards rev 0.26 (1989–95), rev 0.21 (1996–97), rev 0.23 (1999–2000) and rev 0.22
+Current boards: daughterboard rev 0.16; motherboards rev 0.27 (1989–95), rev 0.22 (1996–97), rev 0.24 (1999–2000) and rev 0.23
 (2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Motherboards rev 0.27 / 0.22 / 0.24 / 0.23 (2026-12-23): the add-on header is on the bottom edge.**
+- **J5 is a 20-pin JST PUD side-entry header** (S20B-PUDSS-1) between the wideband plug and USB-C, instead of an upright Micro-Fit inside the
+  case. Its plug goes in from outside, through its own opening. Chosen from two mockups ([pictures](mockups/2026-12_jst-pud/README.md)).
+- **The plug, the wire and the pin numbers changed:** housing PUDP-20V-S, contacts SPUD-001T-P0.5, 22–26 AWG (20 AWG does not fit). A Micro-Fit
+  plug cannot go in by mistake. The pin map is in [INSTALL.md](INSTALL.md#header-pin-maps); the names are printed above the header.
+- **The wideband plug and the fuses F1 and F4 moved 6 mm to the left,** so its case opening moved too: from 45 to 39 mm from the board's left edge.
+- Every track is new (`scripts/mb_rev27.sh`); the circuit is the same, and so is the daughterboard (rev 0.15 or 0.16).
+- The [printed cases](case/README.md) for the current boards have the new openings.
+- Nothing here has been tried with a real plug or case.
 
 **Printed cases rev 0.1 (2026-12-22): first draft, nothing printed yet.** Shaped like the stock cases, one for each current motherboard and one for
 each board ordered in November 2026, which on 1996–2005 do not bolt into the stock case ([case/README.md](case/README.md)).

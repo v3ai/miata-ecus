@@ -128,10 +128,10 @@ means the hardware is designed for it and the firmware is set up for it; where t
 - **High-impedance injectors only**, and the ignition outputs need coils with built-in igniters or the stock
   igniter. They can't drive a bare coil.
 - **One wideband**, four cylinders.
-- **The stock case has to be cut:** three openings for the wideband plug, USB-C and the MAP hose, and a way out for
-  the add-on header's wires if you use it. The 1996–2005 boards' outline and screw
+- **The stock case has to be cut:** three openings for the wideband plug, USB-C and the MAP hose, and a fourth for
+  the add-on plug if you use it. The 1996–2005 boards' outline and screw
   holes are measured from photographs of opened stock ECUs, not yet checked on a case.
-- **The add-on header is a 20-pin Micro-Fit plug inside the case** for 20–24 AWG wire, not a sealed plug, and its 12 V pin is fused at
+- **The add-on header takes a 20-pin JST PUD plug at the case's edge** for 22–26 AWG wire, not a sealed plug, and its 12 V pin is fused at
   1.1 A.
 - **Sustained high rpm in a hot cabin is the thermal limit**, most of all on 1989–93 cars: see
   [Things to know before ordering](#things-to-know-before-ordering).
@@ -155,16 +155,16 @@ means the hardware is designed for it and the firmware is set up for it; where t
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
 | Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.16 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
-| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.26 | TE 174917-6, 48 pins | stock NA case outline |
-| 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.21 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
-| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.23 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
-| 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.22 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.27 | TE 174917-6, 48 pins | stock NA case outline |
+| 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.22 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.24 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.23 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
 
 Each board folder contains:
 - the KiCad 7 project (schematic and board);
 - a schematic PDF;
 - JLCPCB gerbers, BOM and placement files in `fab/`, with the DRC report, named for the board and revision (for example
-  `miata-ecu-motherboard-1989-95-rev0.26_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
+  `miata-ecu-motherboard-1989-95-rev0.27_jlcpcb_gerbers.zip`). The JLC BOM is the SMD parts (and USB-C);
   `…_self_order_bom.csv` is everything you order and solder yourself, and
   [`additional-parts/order_all_boards.csv`](additional-parts/order_all_boards.csv) adds up every motherboard, a daughterboard for each and the in-car parts
   (the same list as a page with quantities and tick boxes: [`additional-parts/shopping_list.html`](additional-parts/shopping_list.html));

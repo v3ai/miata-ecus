@@ -1,5 +1,8 @@
 # Do 20 AWG wire and Micro-Fit 3.0 suit J5 and J2?
 
+**Superseded 2026-12-23:** J2 (since rev 0.24 / 0.20 / 0.21) and J5 (since rev 0.27 / 0.22 / 0.24 / 0.23) are JST PUD headers now: 22 to 26 AWG wire,
+3 A a contact, other pin numbers ([INSTALL.md](../INSTALL.md#header-pin-maps)). The currents below still hold; every one of J5's is under 3 A.
+
 Researched 2026-12-12 for motherboards rev 0.21 / 0.17 / 0.18; J5's pin numbers here are those of rev 0.22 / 0.18 / 0.19, where the header is turned. J5 (add-on header) is a Molex Micro-Fit 3.0 2x10,
 43045-2012; J2 (wideband) a Micro-Fit 3.0 2x4, 43045-0802. Their plugs are 43025-2000 and 43025-0800 with 43030
 terminals.
