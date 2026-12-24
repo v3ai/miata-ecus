@@ -300,8 +300,8 @@ You need:
 - **`rsvg-convert`**, for the renders.
 
 `scripts/placement_drift.py all` lists, per released board, every part that is not where the build scripts would
-place it (0 on every board at the time of writing: the change orders' moves have been carried back into
-`placement.py` and the year modules).
+place it, turn it or put it on that side (0 on every board at the time of writing: the change orders' moves have been
+carried back into `placement.py` and the year modules). Its last line gives the count of every board.
 
 `scripts/verify_tools.sh <folder>` runs every check on the released boards, one after another, without changing a file
 and without stopping at the first failure. It is the tool stage of a [verification run](verification/README.md); it
