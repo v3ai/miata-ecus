@@ -699,7 +699,7 @@ SEM = [('OUT_INJ', r'injector'), ('OUT_IGN', r'igniter|ignition|IGT'), ('OUT_FP'
        ('OUT_FAN', r'fan'), ('OUT_LS7', r'fan'), ('OUT_AC', r'A/C'), ('OUT_CEL', r'MIL|check engine'),
        ('OUT_TACH', r'tach'), ('OUT_IACV', r'idle|IAC'), ('OUT_VVT', r'OCV|oil control|heater|purge'),
        ('OUT_ALT', r'generator|alternator|field'), ('OUT_MAINRLY', r'main relay|VICS'),
-       ('IN_TPS', r'throttle|TP sensor'), ('IN_CLT', r'coolant|ECT'), ('HARN_IAT', r'intake air temp|IAT'),
+       ('IN_TPS', r'throttle|TP sensor'), ('IN_CLT', r'coolant|ECT'), ('IN_IAT', r'intake air temp|IAT'),
        ('IN_AUX3', r'MAF|air flow'), ('IN_AUX2', r'HO2S|O2'), ('IN_AUX1', r'HO2S|O2'),
        ('IN_HALL1', r'crank|CKP|SGT|NE\b'), ('IN_HALL2', r'cam|CMP|SGC'), ('IN_SW1', r'speed|VSS'),
        ('IN_SW2', r'A/C'), ('IN_SW3', r'clutch'), ('IN_KNOCK', r'knock'), ('V5_SENS', r'\+5|VREF|reference'),
@@ -785,8 +785,8 @@ def connectivity(sysm, year, module, fw, board_fw, research, notes):
         if not mcu and not rails and net not in RAILS:
             if blk:
                 issues.append('reaches nothing with the default fit: ' + ', '.join(blk))
-                # JP1 on EXT and the not-fitted links are deliberate options; anything else blocked is a problem
-                status = 'OK' if all('JP1' in x or 'not fitted' in x for x in blk) else 'CHECK'
+                # the not-fitted links are deliberate options; anything else blocked is a problem
+                status = 'OK' if all('not fitted' in x for x in blk) else 'CHECK'
             else:
                 status = 'FAIL'
                 issues.append('lands nowhere')
@@ -985,8 +985,8 @@ def drivers_check(sysm, year, fw, board_fw, research, notes):
         elif cars:
             row('FAIL', 'drivers', year, f'{"/".join(sorted(nets))}: ECU low side on a cavity the car drives: {names}')
         else:
-            # open-drain pair: fine only if the firmware switches both together (1989-93 with JP1 / JP2 on PAIR, the
-            # setting up to 2026-11-15; since then they carry no shunt and no net has two drivers)
+            # open-drain pair: fine only if the firmware switches both together (1989-93 with both drivers of a pair linked
+            # to one wire, the setting up to 2026-11-15; as built since then no net has two drivers)
             pair_ok = False
             if year == '1989-93' and nets >= {'OUT_INJ1', 'OUT_INJ4'} or nets >= {'OUT_INJ2', 'OUT_INJ3'}:
                 inj = [fw.get(f'inj{i}') for i in range(1, 5)]
@@ -1374,7 +1374,7 @@ def base_net(net):
     return net[2:] if net.startswith('M:') else net
 
 
-def build_dc(sysm, year, fw, board_fw, vcar=VCAR, states=None, fault=None, jp1='EXT', open_cav=None, sweep=None,
+def build_dc(sysm, year, fw, board_fw, vcar=VCAR, states=None, fault=None, open_cav=None, sweep=None,
              tripped=(), limited=None):
     """the whole ECU (daughterboard + this year's motherboard) and the car around it, as a DC network.
     states: {'U5.16': 'on', 'U6.7': 'high', 'Q1': 'on', ...}; fault: (net, 'GND'|'BAT'); open_cav: cavity unplugged;
@@ -1391,15 +1391,10 @@ def build_dc(sysm, year, fw, board_fw, vcar=VCAR, states=None, fault=None, jp1='
         ref, val, pads, fp = p['ref'], p['value'], p['pads'], p['fp']
         base = ref.split('.')[-1]
         kind = re.match(r'[A-Z]+', base).group(0)
-        if not p['fitted'] and base != 'JP1':
+        if not p['fitted']:
             continue
         g = lambda k: pads.get(k, '')
-        if base == 'JP1':
-            if jp1 == 'EXT':
-                dc.r(g('2'), g('3'), 0.01)
-            else:
-                dc.r(g('1'), g('2'), 0.01)
-        elif kind == 'R' and len(pads) == 2:
+        if kind == 'R' and len(pads) == 2:
             v = ohms(val)
             dc.r(g('1'), g('2'), v if v > 0 else 0.01, tag=('R', ref, v, r_rating(fp)) if v > 0 else None)
         elif kind == 'RN':
@@ -1642,14 +1637,10 @@ def car_models(dc, sysm, year, open_cav, sweep):
         elif b in ('IN_AUX1', 'IN_AUX2'):
             dc.fix('_O2', 0.45)
             dc.r(net, '_O2', 10e3)
-        elif b in ('IN_CLT', 'IN_IAT', 'HARN_IAT'):
+        elif b in ('IN_CLT', 'IN_IAT'):
             dc.r(net, 'GND', 2500)
         elif b in V5_RAILS:
             dc.r(net, 'GND', 5000)
-    # on-board sensor connectors: external IAT thermistor on J3 (JP1 on EXT)
-    iat_ext = sysm.canon.get('M:IAT_EXT')
-    if iat_ext and 'J3' not in sweep:
-        dc.r(iat_ext, 'GND', 2500)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -1666,7 +1657,7 @@ def sweeps_for(base):
     """normal operating range of each harness input: list of (label, car model)"""
     if base in ('IN_TPS', 'IN_AUX1', 'IN_AUX2', 'IN_AUX3'):
         return [('0 V', ('src', 0.0, 1.0)), ('5 V', ('src', 5.0, 1.0))]
-    if base in ('IN_CLT', 'HARN_IAT'):
+    if base in ('IN_CLT', 'IN_IAT'):
         return [('thermistor 50 ohm', ('res', 50.0)), ('open / -40 C', ('open',))]
     if base.startswith('IN_HALL'):
         return [('sensor on (60 ohm)', ('res', 60.0)), ('sensor off', ('open',))]
@@ -2120,80 +2111,67 @@ def faults(sysm, year, fw, board_fw, cav_list=None, section='fault', connector='
                 f'fuse blows | open: {len(gnd_cavs) - 1} other ground cavities remain ({",".join(sorted(gnd_cavs))})'
                 if len(gnd_cavs) > 1 else f'{tag} GND: open = the only ground cavity: ECU loses ground')
             continue
-        jp1s = ['EXT', 'STOCK'] if b == 'HARN_IAT' else ['EXT']
-        for jp1 in jp1s:
-            if jp1 == 'STOCK':
-                g2 = {k: list(v) for k, v in g.items()}
-                g2.setdefault(net, []).append((sysm.canon.get('IN_IAT', 'IN_IAT'), 'JP1 1-2'))
-                ends = trace(sysm, g2, {}, net)
-            else:
-                ends = trace(sysm, g, blocked, net)
-            focus = sorted({(e[1], e[2]) for e in ends if e[0] == 'mcu'})
-            if b == 'HARN_IAT' and jp1 == 'EXT':
-                row('OK', section, year, f'{tag} {net} (JP1 on EXT, default): not connected to anything, no fault reaches '
-                    'the ECU; the STOCK position is analysed below')
-                continue
-            variants = [(sl, st, {}) for sl, st in driver_states(sysm, net)]
-            if b in V5_RAILS:
-                cold = {c: ('open',) for c, n in sysm.cavity.items() if base_net(n) in ('IN_CLT', 'IN_IAT', 'HARN_IAT')}
-                cold['J3'] = ('open',)
-                variants.append(('CLT/IAT cold or unplugged', {}, cold))
-            for case in ('GND', 'BAT14', 'BAT24', 'OPEN'):
-                for slabel, states, sweep in variants:
-                    if case == 'OPEN' and (slabel == 'on' or sweep):
-                        continue
-                    vcar = 24.0 if case == 'BAT24' else VCAR
-                    key = (vcar, tuple(sorted(states.items())), jp1, tuple(sorted(sweep)))
-                    if key not in bases:
-                        bdc, _t = solve_with_trips(lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar,
-                                                                           states=states, jp1=jp1, tripped=tr,
-                                                                           sweep=sweep, limited=lm))
-                        bases[key] = (bdc, _evaluate(bdc, bdc, sysm, [], None))
-                    base, base_f = bases[key]
-                    if case == 'OPEN':
-                        mk = lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar, states=states, jp1=jp1,
-                                                     tripped=tr, limited=lm, open_cav=cav if connector == 'M.J1' else None)
-                    else:
-                        mk = lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar, states=states, jp1=jp1,
-                                                     tripped=tr, limited=lm, fault=(net, 'GND' if case == 'GND' else 'BAT'), sweep=sweep)
-                    dc, tripped = solve_with_trips(mk)
-                    sev, F, reading = evaluate(dc, base, sysm, focus, net, base_f)
-                    for t in tripped:
-                        F.insert(0, ('OK', f'{t} PTC trips (steady state shown with it open)', 0))
-                    if net in POWER_NETS and case != 'BAT14':
-                        F = [f for f in F if not f[1].startswith('other MCU pins move')] if b != 'VIGN_IN' else F
-                    if b.startswith('OUT_') or b in ('M:IAC_12V', 'M:OCV_12V', 'IAC_12V', 'OCV_12V'):
-                        extra = {'OPEN': 'load disconnected', 'GND': 'the car\'s load is on permanently' if
-                                 b.startswith('OUT_') else 'feed shorted', 'BAT14': 'load off', 'BAT24': 'load off'}[case]
-                    elif case == 'OPEN':
-                        nread = ', '.join(f'{mcu_pin_info(r, k)[0]} {base.V.get(sysm.by_ref[r]["pads"][k], 0):.2f} V'
-                                          for r, k in focus)
-                        extra = f'reads {reading} (normal {nread})' if focus else 'load disconnected'
-                    else:
-                        extra = f'reads {reading}' if focus else ''
-                    if b == 'VBAT_IN' and case in ('OPEN', 'GND'):
-                        v12 = dc.V.get('+12V', 0)
-                        extra = (f'car fuse / ' if case == 'GND' else '') + f'+12V logic rail {v12:.1f} V' + \
-                            (' (kept up by VIGN_IN through D8)' if v12 > 8 else ' (ECU off: loses its supply, nothing damaged)')
-                    sev = max([f[0] for f in F] + ['OK'], key=SEV.get)
-                    lab = f'{tag} {net} ' + {'GND': 'to GND', 'BAT14': 'to 14.4V', 'BAT24': 'to 24V', 'OPEN': 'open'}[case] \
-                        + (f' [{slabel}]' if sweep else (f' [driver {slabel}]' if slabel else '')) \
-                        + (' [JP1 STOCK]' if jp1 == 'STOCK' else '')
-                    txt = '; '.join(f[1] for f in sorted(F, key=lambda f: -SEV[f[0]]))
-                    verdict = {'FAIL': 'DAMAGE / abs max exceeded', 'CHECK': 'affects other functions or marginal',
-                               'OK': 'only this function'}[sev]
-                    known = accepted(section, lab, F) if sev == 'FAIL' else None
-                    if known:
-                        verdict += f' (known, accepted by the owner: {known})'
-                    row('KNOWN' if known else sev, section, year, f'{lab}: {verdict}' + (f'; {extra}' if extra else '') + (f' | {txt}' if txt else ''))
-                    for f in F:
-                        if f[0] != 'OK':
-                            WORST.append((SEV[f[0]], f[2], year, lab, f[1] + (f' [KNOWN, {known}]' if known and f[0] == 'FAIL' else '')))
-            if b == 'IN_KNOCK':
-                row('CHECK', section, year, f'{tag} IN_KNOCK step to 14.4 V / 24 V (transient, not in the DC model): C44 '
-                    '100 nF couples the edge straight into U8 LMV321 pin 1 with no series resistor; only the op-amp\'s ESD '
-                    'diodes clamp it (about 1.4-2.4 uC, several times an HBM ESD pulse). A 1-10 k series resistor '
-                    'between C44 and pin 1 would limit it')
+        ends = trace(sysm, g, blocked, net)
+        focus = sorted({(e[1], e[2]) for e in ends if e[0] == 'mcu'})
+        variants = [(sl, st, {}) for sl, st in driver_states(sysm, net)]
+        if b in V5_RAILS:
+            cold = {c: ('open',) for c, n in sysm.cavity.items() if base_net(n) in ('IN_CLT', 'IN_IAT')}
+            variants.append(('CLT/IAT cold or unplugged', {}, cold))
+        for case in ('GND', 'BAT14', 'BAT24', 'OPEN'):
+            for slabel, states, sweep in variants:
+                if case == 'OPEN' and (slabel == 'on' or sweep):
+                    continue
+                vcar = 24.0 if case == 'BAT24' else VCAR
+                key = (vcar, tuple(sorted(states.items())), tuple(sorted(sweep)))
+                if key not in bases:
+                    bdc, _t = solve_with_trips(lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar,
+                                                                       states=states, tripped=tr,
+                                                                       sweep=sweep, limited=lm))
+                    bases[key] = (bdc, _evaluate(bdc, bdc, sysm, [], None))
+                base, base_f = bases[key]
+                if case == 'OPEN':
+                    mk = lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar, states=states,
+                                                 tripped=tr, limited=lm, open_cav=cav if connector == 'M.J1' else None)
+                else:
+                    mk = lambda tr, lm: build_dc(sysm, year, fw, board_fw, vcar=vcar, states=states,
+                                                 tripped=tr, limited=lm, fault=(net, 'GND' if case == 'GND' else 'BAT'), sweep=sweep)
+                dc, tripped = solve_with_trips(mk)
+                sev, F, reading = evaluate(dc, base, sysm, focus, net, base_f)
+                for t in tripped:
+                    F.insert(0, ('OK', f'{t} PTC trips (steady state shown with it open)', 0))
+                if net in POWER_NETS and case != 'BAT14':
+                    F = [f for f in F if not f[1].startswith('other MCU pins move')] if b != 'VIGN_IN' else F
+                if b.startswith('OUT_') or b in ('M:IAC_12V', 'M:OCV_12V', 'IAC_12V', 'OCV_12V'):
+                    extra = {'OPEN': 'load disconnected', 'GND': 'the car\'s load is on permanently' if
+                             b.startswith('OUT_') else 'feed shorted', 'BAT14': 'load off', 'BAT24': 'load off'}[case]
+                elif case == 'OPEN':
+                    nread = ', '.join(f'{mcu_pin_info(r, k)[0]} {base.V.get(sysm.by_ref[r]["pads"][k], 0):.2f} V'
+                                      for r, k in focus)
+                    extra = f'reads {reading} (normal {nread})' if focus else 'load disconnected'
+                else:
+                    extra = f'reads {reading}' if focus else ''
+                if b == 'VBAT_IN' and case in ('OPEN', 'GND'):
+                    v12 = dc.V.get('+12V', 0)
+                    extra = (f'car fuse / ' if case == 'GND' else '') + f'+12V logic rail {v12:.1f} V' + \
+                        (' (kept up by VIGN_IN through D8)' if v12 > 8 else ' (ECU off: loses its supply, nothing damaged)')
+                sev = max([f[0] for f in F] + ['OK'], key=SEV.get)
+                lab = f'{tag} {net} ' + {'GND': 'to GND', 'BAT14': 'to 14.4V', 'BAT24': 'to 24V', 'OPEN': 'open'}[case] \
+                    + (f' [{slabel}]' if sweep else (f' [driver {slabel}]' if slabel else ''))
+                txt = '; '.join(f[1] for f in sorted(F, key=lambda f: -SEV[f[0]]))
+                verdict = {'FAIL': 'DAMAGE / abs max exceeded', 'CHECK': 'affects other functions or marginal',
+                           'OK': 'only this function'}[sev]
+                known = accepted(section, lab, F) if sev == 'FAIL' else None
+                if known:
+                    verdict += f' (known, accepted by the owner: {known})'
+                row('KNOWN' if known else sev, section, year, f'{lab}: {verdict}' + (f'; {extra}' if extra else '') + (f' | {txt}' if txt else ''))
+                for f in F:
+                    if f[0] != 'OK':
+                        WORST.append((SEV[f[0]], f[2], year, lab, f[1] + (f' [KNOWN, {known}]' if known and f[0] == 'FAIL' else '')))
+        if b == 'IN_KNOCK':
+            row('CHECK', section, year, f'{tag} IN_KNOCK step to 14.4 V / 24 V (transient, not in the DC model): C44 '
+                '100 nF couples the edge straight into U8 LMV321 pin 1 with no series resistor; only the op-amp\'s ESD '
+                'diodes clamp it (about 1.4-2.4 uC, several times an HBM ESD pulse). A 1-10 k series resistor '
+                'between C44 and pin 1 would limit it')
 
 
 def baseline_checks(sysm, year, fw, board_fw):
