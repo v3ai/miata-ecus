@@ -21,14 +21,16 @@ item links to them.
     the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
     resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
     **Decided 2026-12-22:** option 1, accept it and write the repair down; the bench check of Q20 stays to do.
-  - [ ] **D5: an ignition pin released while running is not held low** (IGN-01). (1) Add the four ignition pins to the firmware's
+  - [x] **D5: an ignition pin released while running is not held low** (IGN-01). (1) Add the four ignition pins to the firmware's
     parking list. (2) Lower RN1 to 4.7k. (3) Accept it and tell users to cycle the key after changing ignition pins. Suggested: 1.
     **Decided 2026-12-22:** option 1, in the firmware.
-  - [ ] **D6: a first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). (1) Correct the fallback
+    **Done 2026-12-24** (1e83e99); on a board still to be measured (IGN-01).
+  - [x] **D6: a first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). (1) Correct the fallback
     in rusEFI's `readConfiguration()`, as a board patch and offered to rusEFI. (2) Write both copies once after an update, before
     the user can Burn. (3) Accept it, with a sentence in the update notes: first Burn with the key held on, then check the year.
     Suggested: 3 now, 1 with the next firmware work.
     **Decided 2026-12-22:** option 3 now, option 1 with the next firmware work.
+    **Option 1 done 2026-12-24** (1803cf3), option 3 is in the release notes. To decide: offer the patch to rusEFI.
   - [ ] **D7: parts rated to 85 °C are not in the thermal report** (THM-03). (1) 125 °C-grade parts on the same footprints, where
     JLCPCB stocks them. (2) Add U11, U12, U15 and U102 to `board_thermal.py`'s report and the stated limits, and measure them in the
     closed case. (3) Accept 34 / 50 °C case air as the limit for sustained high load. Suggested: 2 now and price 1; if the parts
@@ -51,6 +53,9 @@ item links to them.
     check later. (3) Keep sending the .ini by hand. Suggested: 1, and reword firmware/README.md until then.
     **Decided 2026-12-22:** option 1, and wider: a repeatable firmware build and the tune files, published together on GitHub and
     on the website.
+    **2026-12-24:** the build date is fixed and the release is prepared. Left: a green Firmware run on GitHub,
+    `sim.yaml` by hand, then `git tag fw-v1 && git push origin fw-v1` (no dot in the tag), a link to the .ini on the
+    website, and README.md's "none has been released yet".
   - [ ] **D12: November boards, R110 is 0.62 ohm** (NOV-01): replace it with 62 ohm (C17971) on every module before the wideband is
     used ([BRING-UP.md](ordered-boards/2026-11/BRING-UP.md) step 1). Suggested: yes.
     **Decided 2026-12-22:** yes, on every module.
@@ -69,9 +74,10 @@ item links to them.
   - [ ] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
     docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
     **Decided 2026-12-22:** yes, in two passes over the documents.
-  - [ ] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
+  - [x] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
     **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
+    **Done 2026-12-24,** but for the first run of the Boards workflow on GitHub (INV-04).
   - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
     pictures and text* under [Tooling and docs](#tooling-and-docs)).
     **Decided 2026-12-22:** when the current boards go on sale.
@@ -82,8 +88,6 @@ item links to them.
   - [x] 2026-12-14: *Buy it now* button, through a PayPal Payment Link (`"design_link"` in [website/shop/shop.json](website/shop/shop.json)).
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
-- [ ] **Release notes for the next firmware build:** a car set up as 2001-02 with older firmware must press the 2001-02
-  button again after updating ([firmware README](firmware/README.md#choosing-the-year)).
 
 - [ ] **Shop, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
   checkout. Then put them in [shop.json](website/shop/shop.json) (that turns the package selector on), rename *Board only* to *ECU only*
@@ -130,13 +134,10 @@ What is known to be wrong, collected on 2026-12-21 from the board checks, the re
 tested yet are under *Build and test on hardware*.
 
 ### Current boards (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
-- [ ] **An ignition pin released while running is not held low** (IGN-01). When a tune change takes an ignition pin away from rusEFI
-  (pin set to none, pin or mode changed), the pin becomes an input with pull-up; against the 10k pull-down RN1 the line can sit at up
-  to 0.86 V, above the 0.8 V the TC4427A and the 74HCT04 guarantee as low, and that coil output could stay on until the next restart.
-  The fifteen low-side lines are parked by the board's firmware; add the four ignition lines to the same list.
-- [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11). If the update changed the settings
-  layout and the key is turned off while the first copy is being written, rusEFI falls back to the default tune instead of keeping the
-  year. Correct the fallback (a few lines in rusEFI's `readConfiguration()`), and until then say in the update notes: make the first
+- [ ] **An ignition pin released while running is not held low** (IGN-01): fixed in the firmware on 2026-12-24
+  (1e83e99), in no released build yet. Measure it on a board.
+- [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11): fixed by a patch
+  to rusEFI on 2026-12-24 (1803cf3), in no released build yet. Try it on a board. Builds before that: make the first
   Burn with the key held on, and check the year afterwards.
 - [ ] **Parts rated to 85 °C are not in the thermal report** (THM-03): the level shifters U11 / U12, the clamp reference U15 and the
   wideband processor U102. By the last recorded model they reach 85 °C at about 50 °C case air (34 °C on a 1989-93 car in batch mode at
@@ -300,25 +301,16 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
     - [ ] **WB-05:** the comment in `scripts/mb_common.py` gives the heater switch as a reason for the 5 A fuse (after D3).
     - [ ] **TOOL-22:** README says the placement check finds nothing (after the tool is corrected, below).
   - **Tools and CI** (D18):
-    - [ ] **INV-01:** the fault simulator's fuse table holds old values (0.5 / 1 A, 3 / 5 A, 0.5 / 1 A; fitted are 1.1 / 2.2 A, 5 /
-      10 A, 1.1 / 2.2 A), so its verdicts on fused paths are too kind. First.
-    - [ ] **TOOL-03:** the fault simulator always exits 1: four of its eight FAILs are its own misreading of J2 (the item below),
-      and it cuts a list at six entries. Then run it again.
-    - [ ] **TOOL-21:** the Firmware workflow has failed since 2026-11-24: the wideband image carries its build date, so the
-      byte-for-byte check cannot pass on another day (read from the source, not yet proved by a rebuild). See D11.
-    - [ ] **INV-05, FW-02:** the emulation bench asserts GM's air-temperature curve where the firmware sets Mazda's; no recorded run
-      since 2026-11-14.
-    - [ ] **INV-03:** the circuit simulation CI runs is of the rev 0.5b / 0.6 circuit, and a FAIL there blocks a release.
-    - [ ] **TOOL-20:** the board checks need KiCad 9 and a small adapter that is not in the repository.
-    - [ ] **TOOL-02:** `scripts/reexport.sh` loses the exit code of some checks it runs, so a failed check does not stop a release.
-    - [ ] **TOOL-08:** the fault simulator models the NB alternator wire as a 4 ohm field; the record says it is a logic input.
-    - [ ] **TOOL-22:** the placement check reports J1, J2 and J102 turned 180° on the module (the board is right, the placement
-      script is behind), and the summary shows only the last board.
-    - [ ] **INV-04:** no check runs automatically when a board file changes.
-    - [ ] **INV-09:** the release scripts leave out the part-number and silkscreen checks; old labels in two tools.
-- [ ] **`board_checks.py` reports a misfit that is not there** (part of TOOL-03): "J2 off by 0.600 mm" on all four motherboards. J2 there is the daughterboard's
-  lower edge, not the oxygen-sensor plug. The solder lands sit 0.3 mm outward on both edges on purpose (`LAND_OFF` in
-  `scripts/castellate_mb.py`), and the check measures from the upper edge only. Allow for the offset, so that a real misfit shows.
+    - [ ] **TOOL-21:** the wideband image's build date is fixed (8b135d2); the Firmware workflow still has to run
+      green on GitHub.
+    - [ ] **TOOL-08:** the fault simulator assumes the 1999-2005 alternator wire is a 5 mA input; measure it on a car.
+    - [ ] **INV-04:** the Boards workflow (every check on a board change) has to run on GitHub once.
+    - [ ] **FW-02:** the ECU + wideband emulation (`firmware/sim/run_system.py`) on the current firmware; every year's
+      ECU run passes. The bench also needs the SYSCFG registers before it can run a Burn.
+    - [ ] **OUT-34:** eight high-current nets on the daughterboard run in pours only, which the track-current check
+      cannot rate; the motherboards' tracks are not covered at all.
+    - [ ] **INV-03:** the extra CHECK `circuit_sim_full.py` gives since the last record (12, was 11): look at which
+      row it is.
 - [ ] **ORDERING.md section 6 lists three faults that are fixed** (DOC-09): 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
   (D6 / R43) and the tach (R37). Take them out.
 - [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.26 / 0.21 / 0.23 / 0.22), where J2 stands
@@ -356,6 +348,10 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-24: **check tools repaired** (D18): the fault simulator counts only new faults as failures (none), the release script stops on a failed
+  check, KiCad 9's adapter is in the repository, and a Boards workflow runs every check on a board change ([checklist](verification/README.md)).
+- [x] 2026-12-24: **firmware ready to publish** (D5, D6, D11): repeatable wideband image, ignition pins held low, the year kept after a cut-off Burn,
+  [release notes](firmware/RELEASE_NOTES.md); every year passes in emulation on the current firmware.
 - [x] 2026-12-23: **the add-on header J5 is on the bottom edge** (JST PUD S20B-PUDSS-1 between the wideband plug and USB-C; motherboards rev 0.27 / 0.22 /
   0.24 / 0.23, [CHANGES.md](CHANGES.md)), chosen from two mockups, routed on all four boards; the printed cases have the opening.
 - [x] 2026-12-22: **D1, D2 and the 1989-95 header holes** (daughterboard rev 0.16, 1989-95 motherboard rev 0.26, [CHANGES.md](CHANGES.md)): crank and cam

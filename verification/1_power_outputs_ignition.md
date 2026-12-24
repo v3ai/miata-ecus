@@ -610,7 +610,13 @@ Part of the verification checklist. How to read an item, what the states mean an
   whose low threshold is 0.8 V. A coil on J5-10 / J5-20 could dwell continuously and burn, or blip during a Burn with
   the engine running. Check: pin state after a Burn; the real pull-up value. In the repo: not examined (covered for
   the low-side drivers only). Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): by the code and the data sheets. firmware/board/board_configuration.cpp lines
+  **State: BENCH** (2026-12-24, b2f3387): the four ignition pins are parked as input with pull-down when no rusEFI
+  function owns them; the owner is checked again under the lock, so a pin in use is left alone. Three unit tests, and
+  in emulation (1996-97, cranking) IGN2 taken out of the tune by a Burn gave no more pulses, no coil stayed on, and it
+  fired again when put back. Left over: during the Burn itself a released pin is pulled up until it is parked. Measure
+  on a board: IGN2 at U1 and at the coil output while it is set to none by a Burn. Passes if the coil output does not
+  switch on.
+  Before: FAIL (2026-12-21, 7ea0412): by the code and the data sheets. firmware/board/board_configuration.cpp lines
   52-56: lowSideControlPins lists the 15 low-side control pins only; MIATA_IGN1-4 (PE1, PE0, PB9, PB8, miata_pins.h
   lines 16-19) are never parked. rusEFI at 1374bd07, firmware/hw_layer/io_pins.cpp line 40: efiSetPadUnused() sets
   PAL_STM32_MODE_INPUT | PAL_STM32_PUPDR_PULLUP, so an ignition pin released on a Burn (for example set to "none")

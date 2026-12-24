@@ -115,7 +115,12 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **MCU-11 A tune write (Burn) interrupted by key-off** on 1989-2002, where power drops instantly: if settings
   corrupt, rusEFI may fall back to the build default, the 1989-93 preset, on any car. Check: rusEFI's settings
   redundancy on F4. In the repo: not examined. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): Redundancy exists but has one hole. rusEFI 1374bd07 keeps two copies on F4
+  **State: BENCH** (2026-12-24, b2f3387): firmware/patches/0001-settings-fallback-keeps-engine-type.patch corrects
+  readConfiguration(); both workflows apply it. rusEFI's own functions compiled on a PC: 14 of 14 cases right (first
+  copy damaged and second old: the year stays), 6 wrong without the patch. If a later rusEFI changes the settings'
+  size, the year could still be lost. Measure on a board: load an older build with a 1996-97 tune, update, cut the
+  power during the first Burn. Passes if it comes back as 1996-97.
+  Before: FAIL (2026-12-21, 7ea0412): Redundancy exists but has one hole. rusEFI 1374bd07 keeps two copies on F4
   with 1 MB: sector 11 at 0x080E0000 and sector 10 at 0x080C0000 (stm32f4/mpu_util.cpp lines 31-70);
   writeToFlashNowImpl() writes copy 1, then the backup, each erased, written and compared (flash_main.cpp lines
   108-128, storage_flash.cpp lines 77-147); readConfiguration() takes the second copy only if it is fully valid, and
@@ -241,7 +246,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   (board_checks.txt line 114) is wrong in wording (setOutputs() runs before the preset) but harmless at this commit.
 - **FW-02 The full-firmware emulation was last run on 2026-11-14,** before the switch polarity, the protections, the
   2001-02 engine type and the processor change. In the repo: not recorded as stale. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): The last recorded run is VERIFICATION.md line 903 "Full-firmware emulation,
+  **State: OPEN** (2026-12-24, b2f3387): run_ecu.py on the current firmware, Renode 1.15.3: all six years on the rev
+  0.10 and the rev 0.9 setting, 12 complete runs, 0 FAIL (4 CHECK each on 1989-93 and 1994-95). Missing: the ECU +
+  wideband run (run_system.py), which had not finished. The bench has no SYSCFG registers, so it cannot run a Burn.
+  Before: FAIL (2026-12-21, 7ea0412): The last recorded run is VERIFICATION.md line 903 "Full-firmware emulation,
   run again 2026-11-14" (runs 43607389480 / 43613618562); no later run is recorded. Changed since, per git log on
   firmware/board: 163744c 2026-11-19 (active-low A/C and clutch, protections), 2e6a23d 2026-11-19 (STM32F405),
   2789cd9 2026-12-08 (2001-02 engine type), 0de562d 2026-12-12. The bench still models an F407
@@ -406,7 +414,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   the outputs without a function are OUT-26, FAIL in Track 1. Measure as those items say.
 - **FW-23 No firmware release and no published tuning definition (.ini).** In the repo: recorded in TODO, open. Raised
   in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): TODO.md line 42 "Publish a firmware release: the Releases page is empty"; no
+  **State: FAIL** (2026-12-24, b2f3387): still no release. The workflow is ready to publish the bundle, .bin, .dfu,
+  .hex, .ini, checksums and firmware/RELEASE_NOTES.md on a tag fw-v1 (no dot in the tag: the console could not find
+  the .ini), once build, wideband and simulate are green.
+  Before: FAIL (2026-12-21, 7ea0412): TODO.md line 42 "Publish a firmware release: the Releases page is empty"; no
   fw-v* tag exists in this clone (git tag -l: none). The release job (firmware.yaml lines 84-103) runs only on such a
   tag. The .ini exists only as a CI artefact (firmware.yaml lines 62-66).
 - **FW-24 First flash:** dfu-util at 0x08000000 needs the merged bootloader + application image; BUILD.md names a file

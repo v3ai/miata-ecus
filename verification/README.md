@@ -28,12 +28,12 @@ records. It fixes nothing.
 <!-- state:begin -->
 | Track | Points | OPEN | PASS | FAIL | BENCH | CAR | ACCEPTED |
 |---|---|---|---|---|---|---|---|
-| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 16 | 7 | 3 | 39 | 14 | 0 |
+| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 16 | 7 | 2 | 40 | 14 | 0 |
 | [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 12 | 3 | 4 | 30 | 18 | 0 |
-| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 8 | 7 | 4 | 24 | 10 | 0 |
+| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 9 | 7 | 2 | 25 | 10 | 0 |
 | [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 7 | 5 | 40 | 20 | 0 |
-| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 16 | 5 | 30 | 11 | 4 | 0 |
-| **All** | **351** | **66** | **29** | **46** | **144** | **66** | **0** |
+| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 18 | 13 | 19 | 11 | 5 | 0 |
+| **All** | **351** | **69** | **37** | **32** | **146** | **67** | **0** |
 <!-- state:end -->
 
 `scripts/verification_status.py --list FAIL` lists what is known to be wrong; `--list OPEN` what nobody has settled.
@@ -189,15 +189,15 @@ As found on 2026-12-21. Track 5 keeps this table true.
 
 | Check | Models | Last recorded result | For the current boards |
 |---|---|---|---|
-| Fault simulator (`firmware/tools/board_checks.py`) | current boards | 1598 OK / 265 CHECK / 8 FAIL | counts, but see INV-01 and TOOL-03 |
+| Fault simulator (`firmware/tools/board_checks.py`) | current boards | 2026-12-24: 1602 OK / 268 CHECK / 4 KNOWN (accepted, D4) / 0 FAIL | counts |
 | Pin checks, part-number check, motherboard netlist, board maker's rules, silkscreen, ground islands, placement | current boards | pass | counts |
 | KiCad DRC, five stored reports | current boards | 0 errors by the release script's rules | counts; 101 courtyard overlaps are skipped (ASM-11) |
-| Circuit simulation run by CI (`circuit_sim.py`) | the rev 0.5b / 0.6 circuit | pass | does not count (INV-03) |
+| Circuit simulation run by CI (`circuit_sim.py`) | the rev 0.5b / 0.6 circuit | pass | does not count, and cannot stop a release (INV-03) |
 | Full circuit simulation (`circuit_sim_full.py`) | follows the design scripts | 93 OK / 11 CHECK on daughterboard rev 0.10 | run it again |
 | Injector clamp simulation | parts unchanged since rev 0.10 | rev 0.10 | holds, but the inductance is unknown (OUT-01) |
 | Thermal model | daughterboard rev 0.13 over motherboards rev 0.16 / 0.12 | never compared with a measurement | run it again, then measure |
-| Track current | load cases from rev 0.10 | motherboard feeds not recomputed for rev 0.24 | run it again (MB-02) |
-| Firmware emulation (`firmware/sim`) | rev 0.10 and rev 0.9 settings only | 2026-11-14 | does not count (INV-05, FW-02) |
+| Track current | daughterboard rev 0.16 | 2026-12-24: 0 FAIL, 0 CHECK; 8 nets in pours not rated | counts for the daughterboard; motherboards not covered (MB-02) |
+| Firmware emulation (`firmware/sim`) | rev 0.10 and rev 0.9 settings only | 2026-12-24: every year passes on both | counts for the ECU; ECU + wideband still to be run (FW-02) |
 | Unit tests | no board revision | 18 recorded, the file holds 19 | one test never run (INV-06) |
 | Wideband flasher simulation | a model of ST's bootloader | pass | never on a real part (TOOL-19) |
 
