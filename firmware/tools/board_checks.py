@@ -19,10 +19,11 @@ electrical compatibility at each MCU pin, and DC fault analysis of every harness
      against package rating, fuse trips, IC stress, rail back-feed, and which other functions move.
   4. Header/socket mating: re-checked from the PCBs (all 80 pads, position by pure translation, and net).
 
-Prints [OK] / [CHECK] / [FAIL] rows and a summary; exits 1 on any FAIL.
+Prints [OK] / [CHECK] / [KNOWN] / [FAIL] rows and a summary; exits 1 on any FAIL. KNOWN is a failure the owner has accepted
+(ACCEPTED below: matched to the exact row, part and power); everything else that fails is a FAIL.
 
 usage: /usr/bin/python3 firmware/tools/board_checks.py [--brief] [--year 1999-2000] [--sim-log test_output.txt]
-   --brief      print only CHECK / FAIL rows (plus the summary)
+   --brief      print only CHECK / KNOWN / FAIL rows (plus the summary)
    --sim-log    take the firmware pin assignment from the board tests' "MIATA|...|config|" dump (see sim_report.py)
                 instead of evaluating miata_board.cpp
 
@@ -110,6 +111,38 @@ DAUGHTER_PCB = os.environ.get('DB_BOARD') or 'daughterboard/miata_ecu_daughter.k
 # ------------------------------------------------------------------------------------------------------------------
 ROWS = []
 SEV = {'OK': 0, 'CHECK': 1, 'FAIL': 2}
+
+# Faults the owner has looked at and accepted. Each is matched by its row's exact label and by every damaging finding in
+# it (the part with its value and rating, and at most the power recorded here plus 5 %); such a row prints as KNOWN and does not fail the run. Any
+# other finding on the same row, more power, or the same finding on another row is a FAIL as before. An entry whose
+# fault no longer shows is reported (CHECK), so that it is taken out of here.
+# D4 (TODO.md, 2026-12-22; VERIFICATION.md WB-03, WB-09): a wideband sense wire shorted to battery burns its resistor;
+# the chips survive, and the repair goes in the build notes.
+_R108, _R110 = 'R108 (47 ohm, 250 mW)', 'R110 (62 ohm, 250 mW)'
+ACCEPTED = {  # (section, row label) -> (decision, {resistor: mW it dissipates})
+    ('fault-other', 'LSU conn-1 LSU_RT to 14.4V'): ('D4', {_R108: 2286}),
+    ('fault-other', 'LSU conn-1 LSU_RT to 24V'): ('D4', {_R108: 8454}),
+    ('fault-other', 'LSU conn-5 LSU_IP to 14.4V'): ('D4', {_R108: 422, _R110: 567}),
+    ('fault-other', 'LSU conn-5 LSU_IP to 24V'): ('D4', {_R108: 1561, _R110: 2098}),
+}
+ACCEPTED_SEEN = set()
+
+
+def accepted(section, label, findings):
+    """the decision that accepts this fault row's FAIL findings, or None"""
+    decision, parts = ACCEPTED.get((section, label), (None, {}))
+    if not decision:
+        return None
+    seen = set()
+    for text in (f[1] for f in findings if f[0] == 'FAIL'):
+        m = re.fullmatch(r'(R\d+ \([^)]*\)) dissipates (\d+) mW', text)
+        if not m or m.group(1) not in parts or int(m.group(2)) > parts[m.group(1)] * 1.05:
+            return None
+        seen.add(m.group(1))
+    if seen != set(parts):
+        return None
+    ACCEPTED_SEEN.add((section, label))
+    return decision
 
 
 def row(status, section, year, text):
@@ -412,8 +445,12 @@ def design_names(parts):
 
 def check_mating(daughter_cu_path, mb_path, year, pcbs):
     """Re-run of the header/socket check (VERIFICATION.md 'Daughter <-> motherboard', 5 x 80): J1/J2 pads of the
-    daughterboard against JD1/JD2 of the motherboard, by position (pure translation) and net."""
+    daughterboard against JD1/JD2 of the motherboard, by position (pure translation) and net. The motherboard's lands
+    sit LAND_OFF (0.3 mm) outward of the module's edge pads on purpose, JD1's up the board and JD2's down
+    (castellate_mb.py): that offset is taken out of each row first, so anything left over is a misfit."""
+    import statistics
     import pcbnew
+    from castellate_mb import LAND_OFF
     if 'D' not in pcbs:
         pcbs['D'] = pcbnew.LoadBoard(os.path.join(ROOT, daughter_cu_path))
     if mb_path not in pcbs:
@@ -423,26 +460,29 @@ def check_mating(daughter_cu_path, mb_path, year, pcbs):
     def pads(b, ref):
         fp = b.FindFootprintByReference(ref)
         return {p.GetNumber(): (p.GetPosition().x * 1e-6, p.GetPosition().y * 1e-6, p.GetNetname().split('/')[-1])
-                for p in fp.Pads()}
-    dj = {**{('1', k): v for k, v in pads(d, 'J1').items()}, **{('2', k): v for k, v in pads(d, 'J2').items()}}
-    mj = {**{('1', k): v for k, v in pads(m, 'JD1').items()}, **{('2', k): v for k, v in pads(m, 'JD2').items()}}
-    ox = mj[('1', '1')][0] - dj[('1', '1')][0]
-    oy = mj[('1', '1')][1] - dj[('1', '1')][1]
-    bad = []
-    for k, (x, y, n) in dj.items():
-        if k not in mj:
-            bad.append(f'J{k[0]}.{k[1]} has no socket pad')
-            continue
-        X, Y, N = mj[k]
+                for p in (fp.Pads() if fp else ())}
+    outward = {'1': -LAND_OFF, '2': LAND_OFF}         # y grows down the board: JD1 is the upper row
+    dj = {(r, k): v for r in '12' for k, v in pads(d, f'J{r}').items()}
+    mj = {(r, k): (x, y - outward[r], n) for r in '12' for k, (x, y, n) in pads(m, f'JD{r}').items()}
+    both = [k for k in dj if k in mj]
+    bad = [f'J{r}.{k} has no land on JD{r}' for r, k in dj if (r, k) not in mj]
+    bad += [f'JD{r}.{k} has no pad on J{r}' for r, k in mj if (r, k) not in dj]
+    if len(dj) != 80:
+        bad.append(f'{len(dj)} pads on J1 and J2, not 80')
+    # where the module lies on this motherboard: the median pad's translation, so one displaced pad shows as itself
+    ox, oy = (statistics.median_low(mj[k][i] - dj[k][i] for k in both) if both else 0.0 for i in (0, 1))
+    for k in both:
+        (x, y, n), (X, Y, N) = dj[k], mj[k]
         if abs(X - x - ox) > 0.02 or abs(Y - y - oy) > 0.02:
             bad.append(f'J{k[0]}.{k[1]} off by {X - x - ox:.3f},{Y - y - oy:.3f} mm')
         if N != n and not (n == 'HTR_GND' and N == 'GND'):
             bad.append(f'J{k[0]}.{k[1]} {n} on JD{k[0]}.{k[1]} {N}')
     if bad:
-        row('FAIL', 'mating', year, f'{mb_path}: ' + '; '.join(bad[:6]))
+        row('FAIL', 'mating', year, f'{mb_path}: {len(bad)} misfit(s): ' + '; '.join(bad))
     else:
         row('OK', 'mating', year, f'{mb_path}: all {len(dj)} J1/J2 pads land on JD1/JD2 by pure translation '
-            f'({ox:.2f}, {oy:.2f} mm), same pin and net (HTR_GND -> motherboard GND by design)')
+            f'({ox:.2f}, {oy:.2f} mm, the lands {LAND_OFF:.1f} mm outward by design), same pin and net '
+            '(HTR_GND -> motherboard GND by design)')
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -2096,10 +2136,13 @@ def faults(sysm, year, fw, board_fw, cav_list=None, section='fault', connector='
                     txt = '; '.join(f[1] for f in sorted(F, key=lambda f: -SEV[f[0]]))
                     verdict = {'FAIL': 'DAMAGE / abs max exceeded', 'CHECK': 'affects other functions or marginal',
                                'OK': 'only this function'}[sev]
-                    row(sev, section, year, f'{lab}: {verdict}' + (f'; {extra}' if extra else '') + (f' | {txt}' if txt else ''))
+                    known = accepted(section, lab, F) if sev == 'FAIL' else None
+                    if known:
+                        verdict += f' (known, accepted by the owner: {known})'
+                    row('KNOWN' if known else sev, section, year, f'{lab}: {verdict}' + (f'; {extra}' if extra else '') + (f' | {txt}' if txt else ''))
                     for f in F:
                         if f[0] != 'OK':
-                            WORST.append((SEV[f[0]], f[2], year, lab, f[1]))
+                            WORST.append((SEV[f[0]], f[2], year, lab, f[1] + (f' [KNOWN, {known}]' if known and f[0] == 'FAIL' else '')))
             if b == 'IN_KNOCK':
                 row('CHECK', section, year, f'{tag} IN_KNOCK step to 14.4 V / 24 V (transient, not in the DC model): C44 '
                     '100 nF couples the edge straight into U8 LMV321 pin 1 with no series resistor; only the op-amp\'s ESD '
@@ -2221,6 +2264,10 @@ def main():
         sysm = systems[last]
         faults(sysm, 'all', fws[last], board_fw, section='fault-other', connector='M.J2')
         faults(sysm, 'all', fws[last], board_fw, section='fault-other', connector='M.J5')
+        for section, lab in ACCEPTED:
+            if (section, lab) not in ACCEPTED_SEEN and not any(r[0] == 'FAIL' and r[3].startswith(lab + ':') for r in ROWS):
+                row('CHECK', section, 'all', f'{lab}: listed as accepted ({ACCEPTED[section, lab][0]}), but it no longer fails: '
+                    'take it out of ACCEPTED')
     finish(args.brief)
 
 
@@ -2236,7 +2283,7 @@ def finish(brief=False):
             if brief and st == 'OK':
                 continue
             print(f'[{st}] {year:9s} {text}')
-    print('\n=== summary (OK / CHECK / FAIL) ===')
+    print('\n=== summary (OK / CHECK / KNOWN / FAIL) ===')
     years = sorted({r[2] for r in ROWS})
     secs = [s for s in order if any(r[1] == s for r in ROWS)]
     print('%-12s' % 'section' + ''.join('%-14s' % y for y in years))
@@ -2244,7 +2291,7 @@ def finish(brief=False):
         line = '%-12s' % sec
         for y in years:
             c = collections.Counter(r[0] for r in ROWS if r[1] == sec and r[2] == y)
-            line += '%-14s' % (f'{c["OK"]}/{c["CHECK"]}/{c["FAIL"]}' if c else '-')
+            line += '%-14s' % (f'{c["OK"]}/{c["CHECK"]}/{c["KNOWN"]}/{c["FAIL"]}' if c else '-')
         print(line)
     if WORST:
         print('\n=== worst fault cases, grouped by finding (worst example first) ===')
@@ -2256,10 +2303,10 @@ def finish(brief=False):
             year, lab, text, mag = items[0]
             cases = sorted({f'{y} {l.split(" ")[0]}' for y, l, _t, _m in items})
             kinds = sorted({l.split(' ', 2)[2] for _y, l, _t, _m in items if len(l.split(' ', 2)) > 2})
-            print(f'[{"FAIL" if sev == 2 else "CHECK"}] {text}  <- worst: {year} {lab}; {len(items)} cases '
+            print(f'[{"CHECK" if sev < 2 else "KNOWN" if "[KNOWN, " in text else "FAIL"}] {text}  <- worst: {year} {lab}; {len(items)} cases '
                   f'({", ".join(kinds[:4])}) at: {", ".join(cases[:10])}{" ..." if len(cases) > 10 else ""}')
     total = collections.Counter(r[0] for r in ROWS)
-    print(f'\nTOTAL: {total["OK"]} OK, {total["CHECK"]} CHECK, {total["FAIL"]} FAIL')
+    print(f'\nTOTAL: {total["OK"]} OK, {total["CHECK"]} CHECK, {total["KNOWN"]} KNOWN (accepted), {total["FAIL"]} FAIL')
     sys.exit(1 if total['FAIL'] else 0)
 
 

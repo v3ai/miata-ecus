@@ -6,8 +6,8 @@
 # a scratch copy of each board's KiCad files, and it ends by confirming that git sees no change. Each tool's full
 # output goes to <output folder>/<name>.txt; one line per check is printed and collected in summary.txt:
 #     <name>   exit <code>   <the tool's last line>
-# An exit code other than 0 is the tool's own verdict, not this script's: read the output. (The fault simulator has
-# exited 1 on every board since the castellated lands; see TOOL-03 in the checklist.)
+# An exit code other than 0 is the tool's own verdict, not this script's: read the output. The fault simulator exits 0
+# with the failures the owner has accepted counted as KNOWN in its last line (ACCEPTED in board_checks.py).
 #
 # Not run here, because they need programs this script cannot count on (ngspice, Renode, the firmware build):
 # firmware/tools/circuit_sim_full.py, sim_inj_clamp.py, board_thermal.py, the unit tests and firmware/sim. Run those
