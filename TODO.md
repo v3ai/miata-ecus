@@ -305,8 +305,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
       green on GitHub.
     - [ ] **TOOL-08:** the fault simulator assumes the 1999-2005 alternator wire is a 5 mA input; measure it on a car.
     - [ ] **INV-04:** the Boards workflow (every check on a board change) has to run on GitHub once.
-    - [ ] **FW-02:** the ECU + wideband emulation (`firmware/sim/run_system.py`) on the current firmware; every year's
-      ECU run passes. The bench also needs the SYSCFG registers before it can run a Burn.
+    - [ ] **Emulation bench:** add the SYSCFG registers, without which it cannot run a Burn (every run of 2026-12-24
+      passes, FW-02).
     - [ ] **OUT-34:** eight high-current nets on the daughterboard run in pours only, which the track-current check
       cannot rate; the motherboards' tracks are not covered at all.
     - [ ] **INV-03:** the extra CHECK `circuit_sim_full.py` gives since the last record (12, was 11): look at which
@@ -351,7 +351,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [x] 2026-12-24: **check tools repaired** (D18): the fault simulator counts only new faults as failures (none), the release script stops on a failed
   check, KiCad 9's adapter is in the repository, and a Boards workflow runs every check on a board change ([checklist](verification/README.md)).
 - [x] 2026-12-24: **firmware ready to publish** (D5, D6, D11): repeatable wideband image, ignition pins held low, the year kept after a cut-off Burn,
-  [release notes](firmware/RELEASE_NOTES.md); every year passes in emulation on the current firmware.
+  [release notes](firmware/RELEASE_NOTES.md); every year, and ECU + wideband together, pass in emulation on the current firmware.
 - [x] 2026-12-23: **the add-on header J5 is on the bottom edge** (JST PUD S20B-PUDSS-1 between the wideband plug and USB-C; motherboards rev 0.27 / 0.22 /
   0.24 / 0.23, [CHANGES.md](CHANGES.md)), chosen from two mockups, routed on all four boards; the printed cases have the opening.
 - [x] 2026-12-22: **D1, D2 and the 1989-95 header holes** (daughterboard rev 0.16, 1989-95 motherboard rev 0.26, [CHANGES.md](CHANGES.md)): crank and cam

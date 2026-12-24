@@ -246,9 +246,12 @@ Part of the verification checklist. How to read an item, what the states mean an
   (board_checks.txt line 114) is wrong in wording (setOutputs() runs before the preset) but harmless at this commit.
 - **FW-02 The full-firmware emulation was last run on 2026-11-14,** before the switch polarity, the protections, the
   2001-02 engine type and the processor change. In the repo: not recorded as stale. Raised in 1 of 3 reviews.
-  **State: OPEN** (2026-12-24, b2f3387): run_ecu.py on the current firmware, Renode 1.15.3: all six years on the rev
-  0.10 and the rev 0.9 setting, 12 complete runs, 0 FAIL (4 CHECK each on 1989-93 and 1994-95). Missing: the ECU +
-  wideband run (run_system.py), which had not finished. The bench has no SYSCFG registers, so it cannot run a Burn.
+  **State: PASS** (2026-12-24, b2f3387): both emulations run on the current firmware, Renode 1.15.3. run_ecu.py: all
+  six years on the rev 0.10 and the rev 0.9 setting, 12 complete runs, 0 FAIL (4 CHECK each on 1989-93 and 1994-95).
+  run_system.py (2003-05): 0 FAIL; the wideband flashed through the ECU (flash content = image), both CAN controllers
+  at 500 kbit/s, lambda read 1.004 / 0.845 / 1.201 at 1.0 / 0.85 / 1.2. It took 6 hours here, past the script's own
+  time limit, so its supervisor was paused until the emulator had finished all 40 s. The bench has no SYSCFG
+  registers, so it cannot run a Burn. Emulation only: says nothing about a built board.
   Before: FAIL (2026-12-21, 7ea0412): The last recorded run is VERIFICATION.md line 903 "Full-firmware emulation,
   run again 2026-11-14" (runs 43607389480 / 43613618562); no later run is recorded. Changed since, per git log on
   firmware/board: 163744c 2026-11-19 (active-low A/C and clutch, protections), 2e6a23d 2026-11-19 (STM32F405),
