@@ -40,3 +40,11 @@ void miataAfterTuneDefaults(engine_type_e engineType);
 void miataPeriodicSlowCallback();
 // rusEFI's NB base tables (VE, ignition, injector lag, cranking, idle; the VVT target table if vvt). miata_nb_tune.cpp
 void miataSetNbBaseTune(bool vvt);
+
+// ---- output control pins held low while nothing uses them (parked by board_configuration.cpp) ----
+// The fifteen low-side driver inputs, then the four ignition driver inputs.
+constexpr size_t MIATA_PARKED_PIN_COUNT = 19;
+extern const Gpio miataParkedPins[MIATA_PARKED_PIN_COUNT];
+// Whether a control pin has to be (re)parked as an input with pull-down. owner: getPinFunction(), nullptr when no rusEFI
+// function has the pin; moder, pupdr: the pin's two bits in the port's MODER and PUPDR registers.
+bool miataPinNeedsParking(const char* owner, uint32_t moder, uint32_t pupdr);

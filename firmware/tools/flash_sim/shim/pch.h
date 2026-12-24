@@ -35,9 +35,12 @@ extern long g_txBytes, g_rxBytes;
 
 inline void sdStart(SerialDriver* sd, const SerialConfig* cfg) { sd->cfg = cfg; g_lastConfig = cfg; }
 inline void sdStop(SerialDriver*) {}
+// The flasher's limits are for a chip on a wire; here the reply comes from another process, which a busy or virtual PC can
+// hold up for more than the 200 ms the flasher allows a byte. So the PC waits ten times as long before it says "no answer".
+constexpr int HOST_SLACK = 10;
 inline msg_t sdGetTimeout(SerialDriver* sd, sysinterval_t ms) {
 	struct pollfd p = {sd->fd, POLLIN, 0};
-	if (poll(&p, 1, (int)ms) <= 0) {
+	if (poll(&p, 1, (int)ms * HOST_SLACK) <= 0) {
 		return -1; // MSG_TIMEOUT
 	}
 	uint8_t b;

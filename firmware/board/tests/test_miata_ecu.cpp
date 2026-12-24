@@ -28,6 +28,7 @@
 #include <cmath>
 #include <tuple>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -793,6 +794,65 @@ TEST(MiataYear, Nb2VariantSurvivesResetFromStoredType) {
 		bool early = year == MIATA_NB2_2001_02;
 		EXPECT_EQ(early ? EFI_ADC_NONE : MIATA_IN_VIGN, engineConfiguration->ignKeyAdcChannel) << yearName(year);
 		EXPECT_EQ(early ? Gpio::Unassigned : MIATA_MAINRLY, engineConfiguration->mainRelayPin) << yearName(year);
+	}
+}
+
+// ---- parking of unused output control pins -------------------------------------------------------------------------
+
+TEST(MiataParking, CoversEveryOutputControlPinOnce) {
+	std::set<int> pins;
+	for (Gpio pin : miataParkedPins) {
+		pins.insert(static_cast<int>(pin));
+	}
+	EXPECT_EQ(MIATA_PARKED_PIN_COUNT, pins.size()) << "a pin is listed twice";
+	for (Gpio pin : {MIATA_IGN1, MIATA_IGN2, MIATA_IGN3, MIATA_IGN4, MIATA_INJ1, MIATA_INJ2, MIATA_INJ3, MIATA_INJ4, MIATA_IACV,
+			MIATA_VVT, MIATA_BOOST, MIATA_ALT, MIATA_FP, MIATA_MAINRLY, MIATA_AC, MIATA_FAN, MIATA_CEL, MIATA_TACH, MIATA_LS7}) {
+		EXPECT_EQ(1u, pins.count(static_cast<int>(pin))) << pinName(pin);
+	}
+	EXPECT_EQ(0u, pins.count(static_cast<int>(MIATA_DRV_EN))) << "the driver enable is the board's own output";
+}
+
+TEST(MiataParking, OnlyUnownedPinsThatAreNotPulledDown) {
+	// moder: 0 input, 1 output, 2 alternate, 3 analog; pupdr: 0 none, 1 pull-up, 2 pull-down
+	EXPECT_TRUE(miataPinNeedsParking(nullptr, 0, 1)) << "as rusEFI leaves a pin it releases";
+	EXPECT_TRUE(miataPinNeedsParking(nullptr, 0, 0));
+	EXPECT_TRUE(miataPinNeedsParking(nullptr, 1, 0)) << "left as an output";
+	EXPECT_FALSE(miataPinNeedsParking(nullptr, 0, 2)) << "already parked: nothing to write";
+	for (uint32_t moder = 0; moder < 4; moder++) {
+		for (uint32_t pupdr = 0; pupdr < 3; pupdr++) {
+			EXPECT_FALSE(miataPinNeedsParking("Coil 1", moder, pupdr)) << "in use: never touched";
+		}
+	}
+}
+
+// rusEFI's own pin bookkeeping decides: with a year's tune loaded all four coil pins are in use and stay untouched; one
+// taken out of the tune is parked, and put back it is in use again.
+static const char* pinOwner(Gpio pin) {
+	return getBrainUsedPin(brainPin_to_index(pin));   // getPinFunction() is left out of the unit-test build
+}
+
+TEST(MiataParking, FollowsIgnitionPinOwnership) {
+	const uint32_t input = 0, output = 1, none = 0, pullUp = 1;
+	for (auto year : {engine_type_e::MAZDA_MIATA_NA6, engine_type_e::MAZDA_MIATA_NA96, engine_type_e::MAZDA_MIATA_NB2}) {
+		MiataEcu ecu(year);
+		ScopedPinOwnershipForUnitTest ownership;
+		OutputPin coils[4];
+		for (int i = 0; i < 4; i++) {
+			coils[i].initPin("coil", engineConfiguration->ignitionPins[i]);
+			EXPECT_FALSE(miataPinNeedsParking(pinOwner(engineConfiguration->ignitionPins[i]), output, none))
+				<< yearName(year) << " coil " << i + 1;
+		}
+		Gpio released = engineConfiguration->ignitionPins[1];
+		coils[1].deInit();
+		EXPECT_TRUE(miataPinNeedsParking(pinOwner(released), input, pullUp)) << pinName(released);
+		for (int i : {0, 2, 3}) {
+			EXPECT_FALSE(miataPinNeedsParking(pinOwner(engineConfiguration->ignitionPins[i]), output, none));
+		}
+		coils[1].initPin("coil", released);
+		EXPECT_FALSE(miataPinNeedsParking(pinOwner(released), output, none)) << "in use again";
+		for (auto& c : coils) {
+			c.deInit();
+		}
 	}
 }
 

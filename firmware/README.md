@@ -23,22 +23,31 @@ all four motherboards. You pick the model year in TunerStudio.
 | `board/board_popular_vehicles.ini`, `board/board_commands.ini` | TunerStudio buttons: the six years and "Flash on-board wideband" |
 | `board/prepend.txt`, `board/knock_config.h` | TunerStudio menu switches, knock input |
 | `ext/rusefi` | rusEFI, as a git submodule pinned to the tested commit |
+| `patches/` | This board's changes to rusEFI itself, put in place by `patches/apply.sh` before every build (the submodule stays on its pinned commit). `0001`: when a Burn is cut short after a firmware update, rusEFI takes the model year from the other stored copy instead of starting over as a 1989-93 |
 | `tools/check_pins.py` | Checks every pin here against the board design (`scripts/design.py`) |
 | `tools/sim_report.py` | End-to-end check: firmware function → MCU pin → harness cavity, against independent pinouts |
 | `tools/flash_sim/` | Wideband flasher run on a PC against a model of the F103's ROM bootloader |
-| `tools/check_image.py`, `tools/circuit_sim.py` | Main-MCU image checks (OpenBLT header, layout); ngspice input/output circuit simulations |
+| `tools/settings_fallback/` | rusEFI's choice between its two stored copies of the settings, run on a PC with good, damaged and older copies |
+| `tools/check_image.py` | Main-MCU image checks (OpenBLT header, layout) |
+| `tools/circuit_sim_full.py`, `tools/circuit_sim.py` | ngspice circuit simulations: of the current boards (needs KiCad 9, run by hand), and of the old rev 0.5b / 0.6 daughterboard (CI, information only) |
+| `tools/release_files.sh`, `RELEASE_NOTES.md` | The files and the text of a release |
 | `tools/offline_compile_check.sh` | Compile check without rusEFI's Java code generation (see [Building](#building)) |
 
 ## Getting the firmware
-**Released firmware** is on the repository's *Releases* page: each `fw-v*` tag publishes the build there (the bundle,
-the `.bin` / `.hex` / `.dfu` images and the TunerStudio `.ini`). That is the one to use.
+**Released firmware** goes on the repository's [Releases page](https://github.com/v3ai/miata-ecus/releases): pushing a `fw-v*` tag
+publishes the build there. If a release is listed, that is the one to use; read its notes before you update a board that
+already has a tune. If the page is empty, nothing has been released yet: use a build from the workflow, below.
 
 The **Firmware** GitHub Actions workflow also builds it on every push that touches `firmware/`. It uses rusEFI's own
-custom-board build. To try an unreleased build, open the run on the repository's *Actions* tab and download its
-artifacts (they expire after 90 days):
+custom-board build. To try an unreleased build, open the run on the repository's *Actions* tab and download the artifact
+**miata-ecu-firmware** (you have to be signed in to GitHub; it expires after 90 days). A release has the same files:
 - `rusefi_bundle_miata-ecu.zip`: the rusEFI console, the firmware and the TunerStudio project file (`.ini`);
 - `rusefi_miata-ecu.bin` / `.dfu` / `.hex`: OpenBLT bootloader + rusEFI in one image, starting at 0x08000000;
-- `rusefi_miata-ecu.ini`: the TunerStudio `.ini` on its own.
+- `rusefi_miata-ecu.ini`: the TunerStudio `.ini` on its own. It fits only the build it came with.
+
+**To publish a release:** bring [RELEASE_NOTES.md](RELEASE_NOTES.md) up to date, check that the workflow is green on `main`,
+then push a tag: `git tag fw-v1 && git push origin fw-v1`. No dot in the name: it becomes part of the version the ECU
+reports, and rusEFI's console can't read one with an extra dot.
 
 ## Flashing the main MCU (USB-C)
 1. **First time:** put the STM32 in ST's DFU mode. Hold **BOOT** (SW1 on the daughterboard), tap **RESET** (SW2),
@@ -166,9 +175,10 @@ on this board, and the tables were made on other people's cars, so treat it as a
   for a crystal this board doesn't have), so `board/mcuconf.h` turns it off for the firmware and the bootloader, and
   the board start-up clears it again in case an older image left it on. The real-time clock runs from the internal
   32 kHz RC oscillator instead.
-- **Unused low-side control pins** (for example ALT on the NA years) are parked as inputs with pull-down by the board
-  code: at start-up, after every configuration change and on every slow tick. rusEFI's own "unused" state is a
-  pull-up, which would switch that driver on.
+- **Unused output control pins** (for example ALT on the NA years, or an ignition output taken out of the tune) are parked
+  as inputs with pull-down by the board code: at start-up, after every configuration change and on every slow tick. This
+  covers the fifteen low sides and the four ignition outputs. rusEFI's own "unused" state is a pull-up, which would
+  switch a low side on and could leave a coil charged. A pin rusEFI is using is never touched.
 - **Analog dividers:** analog inputs ×1.56 (5.6k/10k). Battery and ignition sense ×5.85 (33k/6.8k). The ignition
   sense channel itself is part of the year defaults (table above).
 - **CLT/IAT pull-up:** 2.7 kΩ to 5 V, and the ADC divider loads the same node. Together they behave like a
@@ -284,6 +294,7 @@ Read this before the engine runs for the first time.
 **Normal build (needs Java and an ARM GCC; it's what CI runs):**
 ```sh
 git submodule update --init firmware/ext/rusefi
+bash firmware/patches/apply.sh
 cd firmware/ext/rusefi && misc/git_scripts/common_submodule_init.sh && cd firmware
 bash bin/compile.sh ../../../board/meta-info.env
 ```
@@ -303,11 +314,13 @@ BOARD_DIR=../../../board make -j8 -o .tooljars-sentinel -o .config-sentinel -o .
 build/rusefi_test --gtest_filter='Miata*' | tee /tmp/miata_sim.txt
 python3 ../../../tools/sim_report.py /tmp/miata_sim.txt
 bash ../../../tools/flash_sim/run_flash_sim.sh .. /tmp/flash_sim
+bash ../../../patches/apply.sh && bash ../../../tools/settings_fallback/run.sh .. /tmp/settings_fallback
 ```
 CI runs all of these. What they cover and found is in [VERIFICATION.md](../VERIFICATION.md).
 
-**Updating rusEFI:** move the submodule to a newer commit (`cd firmware/ext/rusefi && git checkout <commit>`), run
-the build, commit the new submodule pointer.
+**Updating rusEFI:** take the patches out (`git -C firmware/ext/rusefi checkout -- firmware`), move the submodule to a newer
+commit (`cd firmware/ext/rusefi && git checkout <commit>`), run `patches/apply.sh` (it says so if a patch no longer
+fits) and the build, commit the new submodule pointer.
 
 ## Verification
 See [VERIFICATION.md](../VERIFICATION.md): pinout audit, datasheet review, engine and circuit simulations, flashing
