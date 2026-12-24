@@ -1,5 +1,6 @@
 """jlc_spacing.py board.kicad_pcb: pad-to-pad gaps between different top-side SMD parts against JLCPCB's recommended minimum
-spacing per package pair (https://jlcpcb.com/help/article/minimum-spacing-for-smd-components)."""
+spacing per package pair (https://jlcpcb.com/help/article/minimum-spacing-for-smd-components).
+Exits 1 if a pair is under it, or if a footprint is of a kind the table does not know (its pairs were not checked)."""
 import sys, re, pcbnew, collections
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
@@ -46,6 +47,9 @@ for i, g in enumerate(G):
         need = T[(a, c)]; d = g.distance(G[j])
         if d < need - 1e-3: bad.append((round(need - d, 3), round(d, 3), need, R[i], a, R[j], c))
 bad.sort(reverse=True)
-print(len(bad), 'pairs under JLC recommended spacing; unknown footprints:', sorted(others))
-cnt = collections.Counter((x[4], x[6]) if x[4] <= x[6] else (x[6], x[4]) for x in bad); print(cnt.most_common())
+cnt = collections.Counter((x[4], x[6]) if x[4] <= x[6] else (x[6], x[4]) for x in bad)
+if bad: print(cnt.most_common())
 for x in bad[:60]: print(f'  short by {x[0]:.2f}: {x[3]} ({x[4]}) - {x[5]} ({x[6]}) gap {x[1]:.2f} want {x[2]}')
+if len(bad) > 60: print(f'... and {len(bad) - 60} more')
+print(len(bad), 'pairs under JLC recommended spacing; unknown footprints:', sorted(others))
+sys.exit(1 if bad or others else 0)

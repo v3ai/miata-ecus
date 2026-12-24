@@ -1,7 +1,8 @@
 """via_hole_gap.py in out [gap]: keep every via hole at least `gap` mm (default 0.47; JLCPCB asks 0.45 mm between a
 pad hole and another hole) from the plated and non-plated pad holes. A GND or +3V3 via with no track on it (a
 stitching via: the planes connect it) is deleted; a routed via that is too close is reported (exit status 1) for
-re-routing, since moving it could break other clearances. Zones refilled."""
+re-routing, since moving it could break other clearances. Zones refilled.
+via_hole_gap.py in --check [gap]: change nothing; exit 1 if there is any such via, to delete or to re-route."""
 import sys, math, pcbnew
 mm, IU = pcbnew.ToMM, pcbnew.FromMM
 src, out = sys.argv[1], sys.argv[2]
@@ -26,6 +27,8 @@ for v in [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]:
 for v in dele:
     b.Remove(v)
 print('deleted stitching vias:', len(dele), ' routed vias too close (net, x, y, gap):', moved)
+if out == '--check':
+    sys.exit(1 if dele or moved else 0)
 b.Save(out)
 b = pcbnew.LoadBoard(out); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(out)
 sys.exit(1 if moved else 0)

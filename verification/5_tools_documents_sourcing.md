@@ -20,7 +20,12 @@ Part of the verification checklist. How to read an item, what the states mean an
   overlaps and starved thermals are excluded; the fault simulator and the thermal model are not run at all. README
   ("Making a release") says it "stops on a failure". Evidence: reexport.sh lines 37, 51, 66, 86. Raised in 1 of 3
   reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): scripts/reexport.sh (unchanged since 7673a5a) has "set -e" (line 15) and no
+  **State: PASS** (2026-12-24, b2f3387): reexport.sh stops at the first failed check and shows its output; drc.py and
+  jlc_spacing.py exit 1 on a fault. Good runs on scratch copies of the daughterboard and 1996-97; four broken boards
+  stopped it with the fab files untouched. Courtyard overlaps stay allowed and are printed (101 on the daughterboard,
+  3 on 2001-05: ASM-11). The fault simulator and thermal model are not part of the re-export; the Boards workflow runs
+  the simulator.
+  Before: FAIL (2026-12-21, 7ea0412): scripts/reexport.sh (unchanged since 7673a5a) has "set -e" (line 15) and no
   pipefail. Line 37 "drc.py $B $2 | tail -1", line 51 "jlc_spacing.py $B 2>/dev/null | head -1", line 66
   "track_current.py ... | grep -v leak > ...", line 86 "mb_gnd_islands.py $B | grep -v leak | tail -1": the tools'
   exit codes are lost (mb_gnd_islands.py line 118 and track_current.py line 322 do exit non-zero on a fault). Worse,
@@ -33,7 +38,11 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **TOOL-03 The fault simulator always reports 8 FAILs** (4 real wideband ones, 4 false "J2 off by 0.600 mm") and
   exits 1, so it cannot gate a release and a new FAIL is easy to miss. In the repo: the false misfit is in TODO;
   gating not examined. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): tools/summary.txt "board_checks exit 1 TOTAL: 1598 OK, 265 CHECK, 8 FAIL".
+  **State: PASS** (2026-12-24, b2f3387): board_checks.py exits 0 with 1602 OK, 268 CHECK, 4 KNOWN, 0 FAIL. The mating
+  check allows for LAND_OFF per row and lists every bad pad. The four LSU_RT / LSU_IP rows are KNOWN (accepted, D4)
+  only if row, resistor and power within 5 % match. Broken scratch copies (swapped nets, a land 0.5 mm off, a row off,
+  R110 at 61.9 ohm, a 22k input at 1k) exit 1.
+  Before: FAIL (2026-12-21, 7ea0412): tools/summary.txt "board_checks exit 1 TOTAL: 1598 OK, 265 CHECK, 8 FAIL".
   board_checks.txt lines 124-127 are the four mating rows "J2.1 off by 0.000,0.600 mm ..." and lines 1890, 1891, 1905,
   1906 the four LSU_RT / LSU_IP shorts to 14.4 / 24 V (R108, R110 overloaded). The mating rows are false:
   check_mating() (board_checks.py lines 413-445) takes the offset from JD1.1 only, while scripts/castellate_mb.py line
@@ -73,7 +82,11 @@ Part of the verification checklist. How to read an item, what the states mean an
   run. Missing: the J5 run per year.
 - **TOOL-08 The simulator still models the NB alternator as a 4 Ohm field.** The firmware README says it is a 5 mA
   logic input. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): the tool and the repository's own record disagree. board_checks.py line 1539
+  **State: CAR** (2026-12-24, b2f3387): the 1999-2005 wire is now modelled as a regulator input, 1 k to 5 V (5 mA), an
+  assumption written in the code and shown as one CHECK row per year; the wire without a pull-up is modelled too.
+  Measure on a 1999-2005 car, key on, plug off: voltage and short-circuit current of 1O (1999-2000) / 3M (2001-05).
+  Passes if it draws no more than 5 mA.
+  Before: FAIL (2026-12-21, 7ea0412): the tool and the repository's own record disagree. board_checks.py line 1539
   "dc.r('CAR', net, 30 if year == '1994-95' else 4)" (described "NB field 4 ohm", line 61) against VERIFICATION.md
   line 1438 (M5, "Corrected 2026-11-12: 1O (NB1) / 3M (NB2) is a logic-level PWM input to the regulator ..., not the
   field") and firmware/README.md lines 260-261 ("about 5 mA"). The 4 ohm load is a 3.6 A pull-up to 14.4 V in every
@@ -171,7 +184,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   without a layer); the scripts name it, README's example does not mention it, and it is not in the repository, so the
   checks cannot be repeated from the repository alone. Check: scripts/verify_tools.sh under each KiCad version. Found
   while writing verify_tools.sh.
-  **State: FAIL** (2026-12-21, 7ea0412): re-checked without running the tools: KiCad 7.0.11's "kicad-cli pcb --help"
+  **State: PASS** (2026-12-24, b2f3387): the adapter is scripts/kicad9/pcbnew.py; verify_tools.sh, reexport.sh, the
+  release scripts and the README's $K9 use it. verify_tools.sh ran from the repository alone with KiCad 9.0.9: 45
+  checks, all exit 0. A re-export still needs KiCad 7's symbol library (KICAD_SYMBOLS, README).
+  Before: FAIL (2026-12-21, 7ea0412): re-checked without running the tools: KiCad 7.0.11's "kicad-cli pcb --help"
   offers only {export} (no drc), and its pcbnew has no ERROR_INSIDE (python3 -c "import pcbnew;
   hasattr(pcbnew,'ERROR_INSIDE')" -> False), which jlc_fab_check.py line 31 uses; the silk_clean.py error is the
   7673a5a run's (no script changed since but verify_tools.sh). This run's tools/summary.txt (kicad-cli 9.0.9) ran all
@@ -183,7 +199,11 @@ Part of the verification checklist. How to read an item, what the states mean an
   committed firmware/wideband/miata_wbo_f103.bin (the image the main firmware flashes into the F103) is not the one
   its source and compiler give, and a red CI hides any new failure. Found by reading the workflow runs during this
   run.
-  **State: FAIL** (2026-12-21, 7ea0412): "gh run list --workflow firmware.yaml": the last eight runs, 3f1ff59
+  **State: OPEN** (2026-12-24, b2f3387): cause proved: two builds with different dates differ in 2 bytes, the month
+  and the day. build.sh now fixes the date to 2026-11-20, and builds with the clock in 2025 and in 2027, in two
+  folders, with Ubuntu 26.04's tools gave the committed image byte for byte. The image itself did not change. Missing:
+  a green run on GitHub.
+  Before: FAIL (2026-12-21, 7ea0412): "gh run list --workflow firmware.yaml": the last eight runs, 3f1ff59
   (2026-11-20) success, then ad1a851, a062edd, 8f3cf6d, 0de562d, f597e61 and 718b06d (twice) failure; in each failed
   run the jobs are build = success, simulate = success, wideband = failure. Run 49003016947 (718b06d), job wideband,
   step "Build and check": "##[error]differs from the committed image with the same compiler: rebuild and commit it"
@@ -197,7 +217,10 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **TOOL-22 The placement check's result is not what README says, and its summary line hides it.** README.md
   ("Rebuilding") says placement_drift.py finds "0 on every board at the time of writing"; the tool never exits
   non-zero, and verify_tools.sh keeps only its last line (the last motherboard's). Found in this run's tool output.
-  **State: FAIL** (2026-12-21, 7ea0412): tools/placement_drift.txt: "daughter: 3 of 338 parts moved since the build
+  **State: PASS** (2026-12-24, b2f3387): placement_drift.py converted the angles of bottom-side parts wrongly; the
+  placement script and the board were both right. All five boards now read 0 moved and 0 turned, turned and flipped
+  parts are reported, and the summary names every board. The tool still exits 0 whatever it finds, by design.
+  Before: FAIL (2026-12-21, 7ea0412): tools/placement_drift.txt: "daughter: 3 of 338 parts moved since the build
   script placed them (largest 0.0 mm)", the four motherboards 0; tools/summary.txt shows only "mb_nb2: 0 of 36 parts
   moved". scripts/placement_drift.py has no sys.exit. The three parts are not named in the output; with a largest move
   of 0.0 mm they are likely rotation or rounding only, which was not checked.
@@ -460,7 +483,10 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   / 1.0 A (fitted: 1.1 / 2.2 A). Every fault row on a fused path was solved with the old hold and trip values; the
   effect on the totals is unknown. The heater fuse entry should have been changed with the 5 A fuse on 2026-12-15.
   Check: correct the table, re-run, compare. From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/tools/board_checks.py line 1302 "'F1': (0.5, 0.5, 1.0)", line 1303
+  **State: PASS** (2026-12-24, b2f3387): the fuse table in board_checks.py is keyed by LCSC number: F1 / M.F4 C883150
+  1.1 / 2.2 A, the heater fuse 5 / 10 A, F2 / F3 2.0 / 4.0 A, with the makers' resistances. A fitted fuse that is
+  missing from the table stops the run. Run again: no verdict changed, 17 rows read up to 0.1 V higher on +12V.
+  Before: FAIL (2026-12-21, 7ea0412): firmware/tools/board_checks.py line 1302 "'F1': (0.5, 0.5, 1.0)", line 1303
   "'M.F1': (0.04, 3.0, 5.0)", line 1304 "'M.F4': (0.5, 0.5, 1.0)" (ohm, hold, trip) against scripts/design.py line 221
   (F1 "PTC 1.1 A hold / 2.2 A trip"), scripts/mb_common.py line 43 (F1 "5 A hold, 10 A trip") and line 104 (F4 "1.1 A
   hold, 2.2 A trip"). All three hold / trip pairs differ from the fitted parts; the resistances were not checked.
@@ -473,7 +499,11 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
 - **INV-03 The circuit simulation that CI runs is of the rev 0.5b / 0.6 circuit** (NCV8406A drivers, SMCJ40A, ULN2003,
   hard-coded). It is labelled informational but would fail the job, and with it a firmware release, if a row failed. A
   green CI says nothing about the current circuit. From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/tools/circuit_sim.py models the NCV8406A (line 226 "turn-off energy
+  **State: PASS** (2026-12-24, b2f3387): circuit_sim.py is labelled as the old rev 0.5b / 0.6 circuit in the script
+  and in the workflow, and can no longer fail the job or hold up a release. CI still simulates nothing of the current
+  circuit: circuit_sim_full.py is run by hand (this day: 93 OK, 12 CHECK, 1 REF, 0 FAIL; one CHECK more than the last
+  record, not looked into).
+  Before: FAIL (2026-12-21, 7ea0412): firmware/tools/circuit_sim.py models the NCV8406A (line 226 "turn-off energy
   into the NCV8406A's active clamp"), SMCJ40A (line 270) and the ULN2003 COM (line 335), and ends "if any(r[3] ==
   'FAIL' ...): sys.exit(1)". .github/workflows/firmware.yaml line 176-177 "Circuit simulations (informational)" runs
   it with no continue-on-error, and the release job has "needs: [build, simulate]" (line 85).
@@ -481,7 +511,10 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   fault simulator, DRC, the netlist checks and every board-file check except the LCSC one are in no workflow; whether
   the pin and LCSC checks ever ran in CI against the 2026-12-21 motherboards cannot be told (run by hand today, they
   pass). From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): .github/workflows/firmware.yaml lines 9-17 run only on firmware/**, the
+  **State: OPEN** (2026-12-24, b2f3387): .github/workflows/boards.yaml runs verify_tools.sh when a board, its scripts
+  or the tools change, and fails on any check that fails or does not run. Its verdict step was tried by hand on good,
+  failed, missing and empty summaries. Missing: a run on GitHub.
+  Before: FAIL (2026-12-21, 7ea0412): .github/workflows/firmware.yaml lines 9-17 run only on firmware/**, the
   workflow file and .gitmodules; pages.yaml on website/ and viewer/; sim.yaml by hand. The last Firmware run is
   718b06d (2026-12-12, gh run list), before the rev 0.24 / 0.20 / 0.21 boards (7673a5a, 2026-12-21), so check_pins.py
   and check_lcsc.py have not run in CI on them (by hand in this run they pass: tools/check_pins.txt,
@@ -490,7 +523,9 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
 - **INV-05 The emulation bench would fail as written.** run_ecu.py lines 510-511 assert GM's air-temperature curve,
   and the firmware now sets Mazda's. The bench knows only board settings 0.10 and 0.9 (they differ only in where
   battery voltage is sensed). From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/sim/run_ecu.py lines 510-511 assert "air temperature curve is the GM
+  **State: PASS** (2026-12-24, b2f3387): run_ecu.py expects the stock Mazda sensor, by the resistances in Mazda's
+  workshop manuals; a GM curve fails the check. All six years pass on both board settings (FW-02).
+  Before: FAIL (2026-12-21, 7ea0412): firmware/sim/run_ecu.py lines 510-511 assert "air temperature curve is the GM
   sensor's" (resistance_1 = 28146); firmware/board/miata_board.cpp lines 85-86 setMazdaIat() sets "-20, 16000".
   run_ecu.py line 138: BOARDS = {'0.10': 0.0, '0.9': 0.35}, the only board choices.
 - **INV-06 The unit test written for the 2001-02 no-fuel fix has never been run.** The records say 18 tests; the file
@@ -535,7 +570,11 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   board-fixing scripts were last used on copper since replaced; the from-scratch release scripts omit the LCSC and
   silkscreen checks and still build "the rev 0.12 layout with pin headers"; the simulator still has cases for a
   connector and a jumper removed at rev 0.10. From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): scripts/track_current.py line 2 "(daughterboard rev 0.10)";
+  **State: PASS** (2026-12-24, b2f3387): daughter_release.sh and mb_release.sh run check_lcsc.py and silk_clean.py and
+  stop on a failed check; track_current.py covers the 1989-93 injector pairs (2.4 A), D35 and OUT_ALT and says which
+  nets run in pours only and are not rated; the JP1 branch is out of board_checks.py, which now sweeps the
+  air-temperature input (it swept a net that no longer exists). mb_make.sh was changed but not run from start to end.
+  Before: FAIL (2026-12-21, 7ea0412): scripts/track_current.py line 2 "(daughterboard rev 0.10)";
   firmware/tools/board_thermal.py line 15 / 53 models "daughterboard rev 0.13 on"; scripts/daughter_make.sh line 31
   "the rev 0.12 layout with pin headers"; grep finds no check_lcsc or silk_clean in daughter_make.sh,
   daughter_release.sh, mb_make.sh or mb_release.sh; board_checks.py still solves a JP1 STOCK variant (lines 1340,

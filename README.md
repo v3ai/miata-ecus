@@ -273,6 +273,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `VERIFICATION.md` | Pinout, datasheet, simulation, flashing and safety review, with the hardware changes it calls for |
 | `verification/` | The checklist of every point still to be verified, with its state, and how a verification run works. "Run verification on the boards" means one such run |
 | `.github/workflows/firmware.yaml` | CI: checks the pin map against the board design and builds the firmware |
+| `.github/workflows/boards.yaml` | CI: runs every check tool on the released boards (`scripts/verify_tools.sh`) when a board, its scripts or the tools change |
 
 ## Rebuilding
 **The released board files are the source of truth.** Each board was built from scratch once, then changed in place
@@ -285,18 +286,23 @@ a change order against it and finish with `reexport.sh` ([Making a release](#mak
 
 You need:
 - **KiCad 7.0** with its Python `pcbnew` module and `kicad-cli`, and its symbol and footprint libraries
-  (`kicad-symbols`, `kicad-footprints`). The board files are kept in KiCad 7's format;
-- **KiCad 9's `pcbnew`** for most change-order steps and for `reexport.sh`'s DRC (KiCad 7's `kicad-cli` has no
-  `pcb drc`). The scripts call it as `$K9`: a Python command whose `import pcbnew` loads KiCad 9's module, for example
-  `K9="env PYTHONPATH=/path/to/kicad9/python /usr/bin/python3"`. They read and write the KiCad 7 text themselves and
-  carry the copper back with `backport_copper.py`, so the files stay KiCad 7;
+  (`kicad-symbols`, `kicad-footprints`; `KICAD_SYMBOLS=<folder>` names a symbol library that is not in
+  `/usr/share/kicad/symbols`). The board files are kept in KiCad 7's format;
+- **KiCad 9**: its `pcbnew` for most change-order steps, and both `pcbnew` and `kicad-cli` for `reexport.sh` and
+  `verify_tools.sh` (KiCad 7's `kicad-cli` has no `pcb drc`). The change orders call it as `$K9`: a Python command whose
+  `import pcbnew` loads KiCad 9's module with [`scripts/kicad9`](scripts/kicad9/pcbnew.py) in front of it. That small
+  file adds back two KiCad 7 calls the scripts use. With KiCad 9 installed as the system's own:
+  `export K9="env PYTHONPATH=$PWD/scripts/kicad9 /usr/bin/python3"`; unpacked elsewhere:
+  `export K9="env PYTHONPATH=$PWD/scripts/kicad9:/path/to/kicad9/python /usr/bin/python3"`. `reexport.sh` and
+  `verify_tools.sh` put `scripts/kicad9` in place themselves and run `/usr/bin/python3`. The scripts read and write the
+  KiCad 7 text themselves and carry the copper back with `backport_copper.py`, so the files stay KiCad 7;
 - **Python 3** with `shapely` 2, `numpy`, `scipy`, `Pillow`, `openpyxl` and `matplotlib`;
 - **a C compiler** (`cc`): the finishing router builds `scripts/fastgrid.c` on first use;
 - **`rsvg-convert`**, for the renders.
 
 `scripts/placement_drift.py all` lists, per released board, every part that is not where the build scripts would
-place it (0 on every board at the time of writing: the change orders' moves have been carried back into
-`placement.py` and the year modules).
+place it, turn it or put it on that side (0 on every board at the time of writing: the change orders' moves have been
+carried back into `placement.py` and the year modules). Its last line gives the count of every board.
 
 `scripts/verify_tools.sh <folder>` runs every check on the released boards, one after another, without changing a file
 and without stopping at the first failure. It is the tool stage of a [verification run](verification/README.md); it
@@ -329,9 +335,9 @@ After a change to a finished board (or only its revision), regenerate everything
    revision text on a motherboard's silkscreen, and a `CHANGES` entry in its year module (`scripts/mb_*.py`).
 2. `scripts/reexport.sh daughter`, and for each motherboard
    `scripts/reexport.sh <year module> <short> <rev> <board folder>`, e.g.
-   `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops on a
-   failure, then rewrites the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the
-   previous revision's fab files.
+   `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops at the first
+   that fails, showing what it said (courtyard overlaps and starved thermals are counted but allowed), then rewrites
+   the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the previous revision's fab files.
 3. The 3D viewer: `viewer/pcb3d.py <board> "<prefix>" <key>` per board, e.g.
    `viewer/pcb3d.py motherboards/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
    empty prefix and the key `daughter`). Update the revisions in `viewer/index.html`. After a change to the printed cases:
@@ -341,7 +347,8 @@ After a change to a finished board (or only its revision), regenerate everything
 5. The order list: `scripts/order_all.py additional-parts/order_all_boards.csv`, and the revisions in
    `additional-parts/shopping_list.html`.
 6. Check: `firmware/tools/check_pins.py`, `firmware/tools/check_mcu_pins.py`, `scripts/check_lcsc.py` and
-   `firmware/tools/board_checks.py --brief`.
+   `firmware/tools/board_checks.py --brief`. Each must exit 0. The last one counts the faults the owner has accepted as
+   KNOWN; a new one is a FAIL and exits 1.
 
 The costed BOMs (`*_costed_bom.csv`) and the per-year BOMs in `bom/` are generated from a price snapshot outside this
 repository; regenerate them after a release so their file names and lines follow the boards.

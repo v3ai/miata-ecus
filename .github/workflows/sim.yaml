@@ -18,6 +18,9 @@ jobs:
         with:
           submodules: true
 
+      - name: This board's changes to rusEFI (firmware/patches)
+        run: bash firmware/patches/apply.sh
+
       # the same build as the Firmware workflow (rusEFI's custom-board action: Java code generation, OpenBLT, the
       # application and its CRC image), so the simulation runs exactly the firmware that would be flashed
       - name: Build firmware

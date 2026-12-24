@@ -1,0 +1,66 @@
+# Runs every check tool on the five released boards (scripts/verify_tools.sh) when a board, its design scripts or the
+# tools change: copper against the design and the fault simulator, the pin maps, the part numbers, the placement, the
+# track widths, and for each board its schematic against the design, KiCad's DRC, JLCPCB's limits and the silkscreen.
+# It writes nothing back and does not export fab files. The full outputs are the run's "board-checks" artifact.
+name: Boards
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'daughterboard/**'
+      - 'motherboards/**'
+      - 'mb/**'
+      - 'scripts/**'
+      - 'research/**'
+      - 'firmware/board/**'
+      - 'firmware/tools/**'
+      - '.github/workflows/boards.yaml'
+  pull_request:
+    paths:
+      - 'daughterboard/**'
+      - 'motherboards/**'
+      - 'mb/**'
+      - 'scripts/**'
+      - 'research/**'
+      - 'firmware/board/**'
+      - 'firmware/tools/**'
+      - '.github/workflows/boards.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4      # without the rusEFI submodule: no check here reads it
+
+      # KiCad 9 from the KiCad project's own archive: Ubuntu 24.04 itself has 7.0, which has no "pcb drc". The checks use the
+      # system's Python, the one KiCad's pcbnew module is built for.
+      - name: Install KiCad 9
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get install -y -q --no-install-recommends kicad python3-numpy python3-shapely python3-yaml
+          kicad-cli version
+
+      - name: Run the checks
+        run: |
+          export PATH=/usr/bin:$PATH
+          bash scripts/verify_tools.sh "$RUNNER_TEMP/checks"
+
+      # verify_tools.sh runs everything and leaves the verdict to its reader; here every check has to exit 0 and none may
+      # be left out. Accepted faults are counted as KNOWN by the fault simulator and do not fail it.
+      - name: Every check passed
+        run: |
+          awk '$2 == "exit" { n++ }
+               ($2 == "exit" && $3 != 0) || /NOT RUN/ { bad++; print "::error title=Board check::" $0 }
+               END { print n + 0 " checks run, " bad + 0 " failed or not run"; exit !n || bad > 0 }' "$RUNNER_TEMP/checks/summary.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: board-checks
+          path: ${{ runner.temp }}/checks

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Track width against the current each piece of track really carries, layer by layer (daughterboard rev 0.10).
+"""Track width against the current each piece of track really carries, layer by layer (the daughterboard as in
+design.py, rev 0.16; the load cases below are for the parts of that revision and are changed by hand with the design).
 
 JLCPCB's standard six-layer board has 1 oz copper outside (35 um finished) and 0.5 oz inside (15.2 um in its stack-up
 table), so the same width carries less on an inner layer. For each net that carries real current this
@@ -14,20 +15,26 @@ table), so the same width carries less on an inner layer. For each net that carr
 
 IPC-2221 is the older, conservative rule: it ignores the planes next to a track and the heat that runs along a short
 segment into its vias and pads. Up to 10 C is OK, up to 20 C a CHECK, more a FAIL. A load whose pad the tracks do not
-reach in this model (joined only through something not modelled) is reported as a CHECK, never passed silently.
+reach in this model (joined only through something not modelled) is reported as a CHECK, never passed silently. Pours
+count as perfect conductors; a net whose current runs in pours alone is listed as POUR: it has no width to rate here.
 
-Load cases (sustained worst cases; the sources are in research/rev0.10_design_audit.md and the circuit simulation):
+Load cases (sustained worst cases, the largest over the model years; the sources are in research/rev0.10_design_audit.md,
+VERIFICATION.md and the circuit simulation):
   injector outputs   14.4 V / 12 ohm at 100 % duty: 1.2 A from the header pin to the driver; and the turn-off decay,
                      0.2 A rms at 7200 rpm in batch mode with 20 mH, from the header pin into the clamp diode
+  paired injectors   1989-93, one driver for the two injectors on a wire (since 2026-11-15): twice both of those, on
+                     OUT_INJ1 and OUT_INJ2 and their clamps, instead of the single-injector cases
   clamp return       0.2 A rms from each clamp TVS back to the battery pins, the two injectors of a pair together
   idle valve 1.3 A (11 ohm), VVT valve 2.0 A (7 ohm, 100 % duty), boost valve 0.6 A
   logic supply       F1's 1.1 A hold current from the battery pins through D7, F1 and L1 into the buck converter (the
                      board draws 0.15-0.6 A), with 0.15 A to each tracking regulator
-  +5 V               0.35 A to the 3.3 V regulator, 70 mA per CAN transceiver, 20-30 mA per driver or level shifter
+  +5 V               0.35 A to the 3.3 V regulator, 70 mA per CAN transceiver, 20-30 mA per driver or level shifter,
+                     10 mA to the crank and cam pull-ups (D35, on this net since rev 0.16)
   USB                0.5 A from the USB pin through D10 to the 3.3 V regulator (bench power, instead of the buck)
   sensor supplies    the TLS115's 150 mA each
   wideband heater    2 A rms through the heater switch (1 A once hot; the warm-up ramp is higher for seconds)
-  relay, lamp and spare low-side outputs: 0.5 A; tach and ignition drive 0.05 A
+  relay, lamp and spare low-side outputs: 0.5 A, and the ALT output too (on 1994-95 it drives the 30 ohm pressure-
+  regulator solenoid; the 1999-2005 alternator wire takes about 5 mA); tach and ignition drive 0.05 A
 
 usage: /usr/bin/python3 scripts/track_current.py board.kicad_pcb [--all]
 Exits 1 on a FAIL.
@@ -64,11 +71,17 @@ def cases():
         out.append((n, 'injector on', {hdr: 1.2, (f'Q{i + 1}', '2'): -1.2}))
         out.append((n, 'turn-off decay', {hdr: 0.2, (f'D{42 + i}', '2'): -0.2}))
         out.append((f'INJ{i + 1}_CL', 'turn-off decay', {(f'D{42 + i}', '1'): 0.2, (f'D{46 + i}', '1'): -0.2}))
+        if i < 2:       # 1989-93: OUT_INJ1 and OUT_INJ2 each carry two injectors (mb_na6.py)
+            out.append((n, 'ALT 1989-93 pair on', {hdr: 2.4, (f'Q{i + 1}', '2'): -2.4}))
+            out.append((n, 'ALT 1989-93 pair decay', {hdr: 0.4, (f'D{42 + i}', '2'): -0.4}))
+            out.append((f'INJ{i + 1}_CL', 'ALT 1989-93 pair decay', {(f'D{42 + i}', '1'): 0.4, (f'D{46 + i}', '1'): -0.4}))
     out.append(('VBAT_IN', 'logic supply', {('J1', '1'): 0.55, ('J1', '2'): 0.55, ('D7', '2'): -1.1}))
     # batch mode is the worst case: the two injectors of a pair (1+4, 2+3) decay together, the pairs take turns
     for pair in ((46, 49), (47, 48)):
         out.append(('VBAT_IN', f'clamp return D{pair[0]}+D{pair[1]}',
                     {(f'D{pair[0]}', '2'): 0.2, (f'D{pair[1]}', '2'): 0.2, ('J1', '1'): -0.2, ('J1', '2'): -0.2}))
+    for d in (46, 47):  # 1989-93: both injectors of a pair decay into one clamp
+        out.append(('VBAT_IN', f'ALT 1989-93 clamp return D{d}', {(f'D{d}', '2'): 0.4, ('J1', '1'): -0.2, ('J1', '2'): -0.2}))
     for n, q, a in (('OUT_IACV', 'Q5', 1.3), ('OUT_VVT', 'Q6', 2.0), ('OUT_BOOST', 'Q7', 0.6)):
         hdr = [pp for pp in pads_on(n) if pp[0].startswith('J')][0]
         out.append((n, 'valve on', {hdr: a, (q, '2'): -a}))
@@ -77,7 +90,7 @@ def cases():
     out.append(('+12V_F', 'logic supply', {('L1', '2'): 1.1, ('U2', '2'): -0.55, ('U2', '3'): -0.55}))
     out.append(('BUCK_SW', 'buck', {('U2', '8'): 1.0, ('L2', '1'): -1.0}))
     five = {('U4', '3'): -0.35, ('U11', '1'): -0.02, ('U12', '1'): -0.02, ('U6', '6'): -0.03, ('U7', '6'): -0.03,
-            ('U13', '14'): -0.01, ('U9', '8'): -0.01, ('U10', '3'): -0.07, ('U106', '3'): -0.07, ('U103', '1'): -0.03}
+            ('U13', '14'): -0.01, ('U9', '8'): -0.01, ('D35', '3'): -0.01, ('U10', '3'): -0.07, ('U106', '3'): -0.07, ('U103', '1'): -0.03}
     out.append(('+5V', 'from the buck', {**five, ('L2', '2'): -sum(five.values())}))
     out.append(('+5V', 'ALT from USB', {('D10', '1'): 0.5, ('U4', '3'): -0.5}))       # instead of the buck, not with it
     out.append(('USB_VBUS', 'from USB', {[pp for pp in pads_on('USB_VBUS') if pp[0].startswith('J')][0]: 0.5,
@@ -95,7 +108,7 @@ def cases():
         hdr = [x for x in pp if x[0].startswith('J')]
         drv = [x for x in pp if x[0].startswith('Q')]
         if hdr and drv:
-            a = 0.05 if net.startswith(('OUT_IGN', 'OUT_TACH', 'OUT_ALT')) else 0.5
+            a = 0.05 if net.startswith(('OUT_IGN', 'OUT_TACH')) else 0.5
             out.append((net, 'output on', {hdr[0]: a, drv[0]: -a}))
     return out
 
@@ -266,6 +279,7 @@ def main(path, show_all=False):
     by_net = collections.defaultdict(list)
     for net, case, inj in cases():
         by_net[net].append((case, inj))
+    pours = 0
     fails = checks = 0
     worst_all = 0.0
     # the released board carries the schematic's net names (link_board.py): find each net by one of its pads
@@ -304,17 +318,18 @@ def main(path, show_all=False):
             v = 'CHECK'
         fails += v == 'FAIL'; checks += v == 'CHECK'
         worst_all = max(worst_all, dt)
+        pours += not rows
         inner_amp = max([r[1] for r in rows if r[2].startswith('In')], default=0.0)
         inner_mm = sum(r[4] for r in rows if r[2].startswith('In') and r[1] > 0.01)
         if show_all or v != 'OK' or inner_mm:
-            print(f'[{v:5s}] {net:12s} worst {dt:5.1f} C: {amps:.2f} A in {w} mm on {layer} near '
-                  f'({at[0] - 100:.1f}, {at[1] - 50:.1f})'
+            print(f'[{v if rows or notes else "POUR":5s}] {net:12s} ' + (f'worst {dt:5.1f} C: {amps:.2f} A in {w} mm on {layer} near '
+                  f'({at[0] - 100:.1f}, {at[1] - 50:.1f})' if rows else 'carried by pours only, which this check does not rate')
                   + (f'; inner layers carry up to {inner_amp:.2f} A over {inner_mm:.1f} mm' if inner_mm else '')
                   + (f'; {nw.n_zones} pour(s)' if nw.n_zones else ''))
             for s in notes:
                 print('          ' + s)
     print(f'{len(by_net)} nets, {sum(len(v) for v in by_net.values())} load cases: {fails} FAIL, {checks} CHECK, '
-          f'worst rise {worst_all:.1f} C (IPC-2221)')
+          f'worst rise {worst_all:.1f} C (IPC-2221); {pours} nets carried by pours only, not rated')
     return 1 if fails else 0
 
 

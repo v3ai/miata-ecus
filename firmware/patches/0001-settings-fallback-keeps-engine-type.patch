@@ -1,0 +1,25 @@
+diff --git a/firmware/controllers/flash_main.cpp b/firmware/controllers/flash_main.cpp
+index c7c4fbc..539a6d7 100644
+--- a/firmware/controllers/flash_main.cpp
++++ b/firmware/controllers/flash_main.cpp
+@@ -183,6 +183,20 @@ static StorageStatus readConfiguration() {
+ 		}
+ 	}
+ 
++	// Neither copy is usable as it is. A copy from an older firmware still tells the engine type, which readFromFlash()
++	// takes from persistentState, so persistentState has to hold the copy that the returned status is about.
++	if (firstCopy == StorageStatus::IncompatibleVersion) {
++		// the first copy is written first, so it is the newer one; the second copy was read over it
++		if (storageRead(EFI_SETTINGS_RECORD_ID, (uint8_t *)&persistentState, sizeof(persistentState)) == StorageStatus::Ok) {
++			return validatePersistentState();
++		}
++		return StorageStatus::Failed;
++	}
++	if (secondCopy == StorageStatus::IncompatibleVersion) {
++		// first write after a firmware update cut short: the first copy is damaged, the second is still the old version's
++		return secondCopy;
++	}
++
+ 	return firstCopy;
+ }
+ 

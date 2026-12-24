@@ -13,7 +13,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 shutil.copy(src.replace('.kicad_pcb', '.kicad_pro'), out.replace('.kicad_pcb', '.kicad_pro'))
 import re, tempfile
 rep = os.path.join(tempfile.mkdtemp(), 'drc.txt')
-subprocess.run([sys.executable, os.path.join(here, 'drc.py'), src, rep], check=True, capture_output=True)
+if subprocess.run([sys.executable, os.path.join(here, 'drc.py'), src, rep], capture_output=True).returncode > 1:
+    sys.exit('drc.py wrote no report')          # exit 1 only says that the report has errors in it
 open_nets = set(re.findall(r'\[unconnected_items\].*?\n.*?\n.*?\[(\S+)\]', open(rep).read()))
 if open_nets - {'HALL1'}:
     sys.exit(f'open nets the patch does not handle: {sorted(open_nets)}')
