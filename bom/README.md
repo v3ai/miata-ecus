@@ -8,7 +8,7 @@ One CSV per year range. Each has three sections:
 
 Every line gives the component, how many, the unit price, the total price, the manufacturer and part number, where to buy it, who fits it, whether it is required, stock, and where the price came from. The two board sections also carry the bare PCB and JLCPCB's assembly fees. Each section ends with a subtotal and the file ends with a total.
 
-## Daughterboard rev 0.14 (one revision back)
+## Daughterboard rev 0.14 (two revisions back)
 
 **Not priced yet for the current boards** (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23). There J5 is a JST
 PUD header instead of the ribbon-cable one and the heater fuse F1 is a 5 A part; J2 and the AEM sensor harness are the ones

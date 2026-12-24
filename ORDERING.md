@@ -145,7 +145,7 @@ These need the board re-routed. None stops a rev 0.16 board from working; they a
 
 ## 7. Cost
 
-Parts per board, as priced on 2026-11-17 for the revisions named, **one or two revisions back**: the costed BOMs have not been run
+Parts per board, as priced on 2026-11-17 for the revisions named, **all older than the current ones**: the costed BOMs have not been run
 for rev 0.16 / 0.27 / 0.22 / 0.24 / 0.23. J5 is a different part there ($0.89 at LCSC on 2026-12-23); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
