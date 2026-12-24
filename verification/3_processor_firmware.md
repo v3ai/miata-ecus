@@ -213,7 +213,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   inputs and the relays sit on ZXMS6004FF drivers (lines 276-294), so the design script's own check of DS8626's 3 mA
   limit for PC13-PC15 is of the wrong load (firmware/board/miata_pins.h line 34 has it right). In the repo: not
   examined. Raised by the verification run of 2026-12-21.
-  **State: FAIL** (2026-12-21, 7ea0412): scripts/design.py lines 141-144 as quoted; lines 281-294 put FP_CTL /
+  **State: PASS** (2026-12-24, 7e181b4): scripts/design.py's comment gives U12's CMOS inputs as the load on PC13 /
+  PC14, no load to speak of against the 3 mA limit; it agrees with the U12 section of the same file and with
+  miata_pins.h.
+  Before: FAIL (2026-12-21, 7ea0412): scripts/design.py lines 141-144 as quoted; lines 281-294 put FP_CTL /
   MAINRLY_CTL (PC14 / PC13) on U12 B inputs. The real load (CMOS inputs) is within DS8626 Rev 12 Table 7 note 3, so
   only the record is wrong.
 - **MCU-25 After a watchdog reset rusEFI keeps the engine off until the ECU loses power.** rusEFI 1374bd07

@@ -232,49 +232,71 @@ Part of the verification checklist. How to read an item, what the states mean an
 
 - **DOC-01 README's table of boards gives the daughterboard as rev 0.14.** Everything else says 0.15, and a rev 0.14
   module does not fit the current motherboards. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): README.md line 156, row "Daughterboard (all years)", column Rev reads "0.14";
+  **State: PASS** (2026-12-24, 7e181b4): README.md's table of boards reads 0.16 for the daughterboard;
+  scripts/design.py REV is 0.16 and the released board carries the same.
+  Before: FAIL (2026-12-21, 7ea0412): README.md line 156, row "Daughterboard (all years)", column Rev reads "0.14";
   scripts/design.py REV is 0.15 (tools/summary.txt "daughterboard rev 0.15") and README.md line 32 says "(rev 0.15)".
 - **DOC-02 BUILD.md (lines 74-75) says the MAP sensor's barb points toward the middle of the board.** The board
   READMEs, INSTALL and the placement say straight at the bottom edge. A sensor fitted turned round cannot take its
   hose. Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): BUILD.md lines 74-75 "the single barb pointing toward the middle of the
-  board"; INSTALL.md line 209 "The sensor's barb points straight at the edge" and the 1989-95 README rev 0.20 entry
-  "U2 is turned so its barb points straight at the edge".
+  **State: PASS** (2026-12-24, 7e181b4): BUILD.md section 2 says the barb points "straight at the board's bottom
+  edge", its tip at the edge. Measured in the four released board files: U2's barb lies at x 112.6-117.3 mm, centre
+  114.9, and ends at the bottom edge on every one. additional-parts/shopping_list.html had the same mistake and is
+  corrected too. Not tried with a real sensor.
+  Before: FAIL (2026-12-21, 7ea0412): BUILD.md lines 74-75 "the single barb pointing toward the middle of the board";
+  INSTALL.md line 209 "The sensor's barb points straight at the edge" and the 1989-95 README rev 0.20 entry "U2 is
+  turned so its barb points straight at the edge".
 - **DOC-03 firmware/README.md "First start" step 5 says the switch inputs have no pull-up and R20-R22 are not
   fitted.** R21 / R22 are fitted on every current board and the firmware reads A/C and clutch active low. An installer
   may remove them or misjudge the inputs. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/README.md lines 252-254 "with no pull-up ... (R20-R22, 4.7k 0603,
-  not fitted by default)" against line 145 "active low against the motherboard's 12 V pull-ups R21 / R22" and
+  **State: PASS** (2026-12-24, 7e181b4): firmware/README.md, First start step 5: R21 (A/C) and R22 (clutch) pull up to
+  12 V, are fitted, and the firmware reads both active low; only R20 (vehicle speed) is not fitted. Checked against
+  scripts/mb_common.py and the four JLC BOMs (R21, R22 in, R20 not). VERIFICATION.md's M4 row says since when.
+  Before: FAIL (2026-12-21, 7ea0412): firmware/README.md lines 252-254 "with no pull-up ... (R20-R22, 4.7k 0603, not
+  fitted by default)" against line 145 "active low against the motherboard's 12 V pull-ups R21 / R22" and
   scripts/mb_common.py line 128 (R21 / R22 fitted). VERIFICATION.md line 222 (M4) carries the same stale text.
 - **DOC-04 A firmware comment cites a VERIFICATION section that does not exist.** miata_board.cpp lines 161-165
   justify the switch polarity with "(VERIFICATION.md, rev 0.12)"; the terminal tables it rests on are not on record.
   Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/board/miata_board.cpp line 164 "(VERIFICATION.md, rev 0.12)";
+  **State: PASS** (2026-12-24, 7e181b4): miata_board.cpp cites "VERIFICATION.md, Daughterboard rev 0.11, 0.12 and
+  0.14", a section that exists now and names the cavities the terminal tables covered. The tables themselves are not
+  in the repository, and 1996-97 1L and 1999-2000 1P have none: the section says so, and the polarity stays to be
+  checked on a car.
+  Before: FAIL (2026-12-21, 7ea0412): firmware/board/miata_board.cpp line 164 "(VERIFICATION.md, rev 0.12)";
   VERIFICATION.md's "##"/"###" headings have no rev 0.12 section, "terminal table" occurs nowhere in it, and its one
   line on the A/C and clutch inputs (line 222, M4) says the pull-ups are "not fitted by default".
 - **DOC-05 VERIFICATION's safety review (the section "Safety review: current, faults and fuses") is several revisions
   stale.** It gives the module fuse as 0.5 A (now 1.1 A), the heater fuse as 2 A (now 5 A), F4 as 0.5 A (now 1.1 A),
   relays through a ULN2003 (replaced since rev 0.8) and a heater at "about 4 A". The one safety table a reader trusts
   is wrong about every fuse. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): VERIFICATION.md lines 1461-1468: "F1, 0.5 A PTC (new) | daughterboard", "F1,
-  2 A PTC | every motherboard | LSU heater", "F4, 0.5 A PTC (new)"; line 1477 heater "up to about 4 A briefly"; line
-  1480 "Relays | ... through the ULN2003"; line 1496 "F1 trips at 1 A". Fitted: daughterboard F1 BSMD1812-110-33V 1.1
-  A / 2.2 A (scripts/design.py line 221), motherboard F1 LUTE 2920L500/30GR 5 A / 10 A (mb_common.py line 43), F4
+  **State: PASS** (2026-12-24, 7e181b4): VERIFICATION.md's safety section now gives the fuses as fitted (daughterboard
+  F1 1.1 / 2.2 A; motherboards F1 5 / 10 A, F2 and F3 2 A hold, F4 1.1 / 2.2 A), relays through ZXMS6004FF, and AEM's
+  3 A for the heater's warm-up; read against scripts/design.py, scripts/mb_common.py and the BOMs.
+  Before: FAIL (2026-12-21, 7ea0412): VERIFICATION.md lines 1461-1468: "F1, 0.5 A PTC (new) | daughterboard", "F1, 2 A
+  PTC | every motherboard | LSU heater", "F4, 0.5 A PTC (new)"; line 1477 heater "up to about 4 A briefly"; line 1480
+  "Relays | ... through the ULN2003"; line 1496 "F1 trips at 1 A". Fitted: daughterboard F1 BSMD1812-110-33V 1.1 A /
+  2.2 A (scripts/design.py line 221), motherboard F1 LUTE 2920L500/30GR 5 A / 10 A (mb_common.py line 43), F4
   BSMD1812-110-33V (mb_common.py line 104).
   Checked twice more (2026-12-21); one correction: nothing in the repository shows the heater's "4 A" cold peak to be
   wrong (see WB-07; AEM gives 3 A as typical). The fuse values and the ULN2003 text are wrong as stated.
 - **DOC-06 VERIFICATION's header still says daughterboard rev 0.10, and it has no record of the rev 0.11-0.14
   changes.** (F405 for F407, new CAN transceivers, castellated edges, D5 notch; thermal tables still name the F407,
   THM-10.) Results quoted there are read as covering the current boards. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): VERIFICATION.md line 6 "**Boards:** daughterboard rev 0.10; motherboards
-  1989-95 rev 0.13 ...". No heading covers daughterboard rev 0.11-0.14; "F405" occurs nowhere in the file; rev 0.11
-  and 0.13 appear only as thermal-model figures (lines 807, 818, 839).
+  **State: PASS** (2026-12-24, 7e181b4): VERIFICATION.md's header names daughterboard rev 0.16 and motherboards rev
+  0.27 / 0.22 / 0.24 / 0.23 and says each section holds for the revision it names; a section covers rev 0.11, 0.12 and
+  0.14. Their checks (vias at pads, ST pin data for the F405, silkscreen) were run on the released rev 0.16 board.
+  Before: FAIL (2026-12-21, 7ea0412): VERIFICATION.md line 6 "**Boards:** daughterboard rev 0.10; motherboards 1989-95
+  rev 0.13 ...". No heading covers daughterboard rev 0.11-0.14; "F405" occurs nowhere in the file; rev 0.11 and 0.13
+  appear only as thermal-model figures (lines 807, 818, 839).
   Checked twice more (2026-12-21); narrowed: the castellated module (rev 0.13) and rev 0.15 have their own sections;
   what is missing is the header and a record of rev 0.11, 0.12 and 0.14 (the F405, the TJA1042 transceiver).
 - **DOC-07 Stale part names in sources and docs:** "ULN2003" in design.py (OUT-31), "SN65HVD230" in miata_board.cpp
   line 41, "TCAN1042V-Q1" in the daughterboard README. Reviewers check against the wrong datasheet. Raised in 2 of 3
   reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): firmware/board/miata_board.cpp line 41 "CAN2 peripheral on PB12/PB13
+  **State: PASS** (2026-12-24, 7e181b4): miata_board.cpp and daughterboard/README.md's summary table name the
+  TJA1042T/3, scripts/design.py the level shifter U12 on PC13 / PC14. ULN2003, SN65HVD230 and TCAN1042 are left only
+  where a revision's history is told.
+  Before: FAIL (2026-12-21, 7ea0412): firmware/board/miata_board.cpp line 41 "CAN2 peripheral on PB12/PB13
   (SN65HVD230)"; daughterboard/README.md line 404 (the current summary table) "Comms | TCAN1042V-Q1 CAN";
   scripts/design.py lines 141-142 "(ULN2003 sits up-left)", "the two ULN2003 inputs" (OUT-31). Fitted: U10 / U106
   TJA1042T/3/1J, C132227 (design.py line 466); the relay outputs are ZXMS6004FF.
@@ -287,15 +309,20 @@ Part of the verification checklist. How to read an item, what the states mean an
   shipping, not a result.
 - **DOC-09 Known stale items already in TODO:** ORDERING section 6 lists three fixed faults; shop pictures show older
   boards; costed BOMs are for rev 0.14; motherboard schematic dates. Raised in 3 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): ORDERING.md section 6 (lines 133-145) still lists "No pull-up footprint on
-  the alternator control wire (1999-2000 1O, 2001-05 3M)" (D6 / R43 since 1999-2000 / 2001-05 rev 0.17,
+  **State: FAIL** (2026-12-24, 7e181b4): narrowed. ORDERING.md section 6 no longer lists the three fixed faults (D6 /
+  R43 and R37 are on the boards, 1B's track is 1.2 mm in the board files). Still true, on purpose: the shop pictures
+  show older boards (to be redrawn when the current ones go on sale) and the costed BOMs are for rev 0.14 (SRC-07).
+  Before: FAIL (2026-12-21, 7ea0412): ORDERING.md section 6 (lines 133-145) still lists "No pull-up footprint on the
+  alternator control wire (1999-2000 1O, 2001-05 3M)" (D6 / R43 since 1999-2000 / 2001-05 rev 0.17,
   scripts/mb_later.py alt_pullup_parts), "No tach pull-up footprint on 1996-2005" (R37, mb_later.py line 23) and 1B's
   "46 mm of 0.6 mm track" (TODO.md line 195: 1.2 mm now). bom/README.md lines 11-13: "Daughterboard rev 0.14 (one
   revision back)", "Not priced yet for the current boards". Schematic dates are right: every motherboard sheet has
   (date "2026-12-21") and its revision. Shop pictures not checked.
 - **DOC-10 A design.py comment says the nitrous relay goes on "J5-18 on most years",** which is the main-relay output
   (MB-23). Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): the comment is in scripts/mb_common.py line 93, not design.py: "17/18 ground,
+  **State: PASS** (2026-12-24, 7e181b4): scripts/mb_common.py reads "17/18 ground, 19/20 CAN. The nitrous relay coil
+  goes on any free driver", which agrees with AUX in the same file and with J5 in the four board files.
+  Before: FAIL (2026-12-21, 7ea0412): the comment is in scripts/mb_common.py line 93, not design.py: "17/18 ground,
   19/20 CAN. The nitrous relay coil goes on any free driver (now J5-18 on most years)". AUX in the same file (lines
   109-112): 17 VR1_P, 18 OUT_MAINRLY, 19 OUT_BOOST, 20 OUT_IGN3; ground is 2, 3, 12 and CAN 1 / 11. The whole comment
   is from before the rev 0.21 renumbering.
@@ -307,8 +334,10 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **DOC-12 The records of the unit tests are out of date.** VERIFICATION.md gives 18 tests passed (lines 431 and 720);
   the file holds 19; TODO.md "Next" still asks for the run of the 2001-02 test, which CI ran on 2026-12-12. Found
   while settling INV-06.
-  **State: FAIL** (2026-12-21, 7ea0412): VERIFICATION.md line 431 "18/18" and line 720 "18 passed"; TODO.md lines
-  17-19 "Run the firmware unit tests with the 2001-02 change ... a local build ... was cut off". GitHub Actions run
+  **State: PASS** (2026-12-24, 7e181b4): VERIFICATION.md's method table gives 19 tests, all passed in CI on 2026-12-12
+  (run 49003016947), and says that the 18 in later sections are of earlier runs; TODO.md has the run under Done.
+  Before: FAIL (2026-12-21, 7ea0412): VERIFICATION.md line 431 "18/18" and line 720 "18 passed"; TODO.md lines 17-19
+  "Run the firmware unit tests with the 2001-02 change ... a local build ... was cut off". GitHub Actions run
   49003016947 (718b06d), job simulate: "19 tests from 3 test suites ran", "[ PASSED ] 19 tests"; firmware/ unchanged
   since (INV-06).
 
@@ -322,7 +351,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   motherboard still has only the MPX5700AP footprint (U2, scripts/mb_common.py); TODO.md line 179 "add a connector for
   an external sensor on the next motherboard revision" is still open.
 - **SRC-02 Harness headers are obsolete or not available** (see MB-04). Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): see MB-04 (track 4: TE's pages show the three headers "not currently
+  **State: PASS** (2026-12-24, 7e181b4): the 1996-97 rev 0.22 and 1999-2000 rev 0.24 self-order lists, the combined
+  order list and the parts page give LCSC C5166246 for the TE 178780-1 (D16). The 2001-05 header still has no LCSC
+  number: from distributors. Stock is small and has to be looked up again on the day.
+  Before: FAIL (2026-12-21, 7ea0412): see MB-04 (track 4: TE's pages show the three headers "not currently
   available"). LCSC read 2026-12-21: C592838 (TE 174917-6, the 1989-95 header) 32 in stock, C5166246 (TE 178780-1,
   1996-97 and 1999-2000) 18 in stock; 353830-5 (2001-05) has no LCSC number in its self-order BOM. One board each
   needs one header: 32 and 18 are the whole supply at LCSC, and the self-order BOMs list Digi-Key search links only.
@@ -360,10 +392,13 @@ Part of the verification checklist. How to read an item, what the states mean an
   Quantities for kits were not asked. Missing: a quote for 10-50 pieces.
 - **SRC-07 Costed parts lists are for rev 0.14 and older motherboards.** In the repo: recorded in TODO, open. Raised
   in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): bom/README.md lines 11-13 "Daughterboard rev 0.14 (one revision back)" and
-  "Not priced yet for the current boards"; its table rows are 1989-95 rev 0.20, 1996-97 rev 0.16, 1999-2000 / 2001-05
-  rev 0.17. README.md ("Making a release", last paragraph) names "The costed BOMs (*_costed_bom.csv)", and no fab/
-  folder of a current board holds one (ls daughterboard/fab motherboards/*/fab).
+  **State: FAIL** (2026-12-24, 7e181b4): narrowed. README.md no longer names costed files that do not exist. The
+  prices themselves are still for daughterboard rev 0.14 and older motherboards; bom/README.md and ORDERING.md section
+  7 say so.
+  Before: FAIL (2026-12-21, 7ea0412): bom/README.md lines 11-13 "Daughterboard rev 0.14 (one revision back)" and "Not
+  priced yet for the current boards"; its table rows are 1989-95 rev 0.20, 1996-97 rev 0.16, 1999-2000 / 2001-05 rev
+  0.17. README.md ("Making a release", last paragraph) names "The costed BOMs (*_costed_bom.csv)", and no fab/ folder
+  of a current board holds one (ls daughterboard/fab motherboards/*/fab).
 - **SRC-08 LCSC numbers were audited at rev 0.2 / 0.10;** no record of a re-check for the parts added since (CAN
   transceivers, F405, module fuses, JST header). In the repo: not found. Raised in 1 of 3 reviews.
   **State: PASS** (2026-12-21, 7ea0412): re-checked live: every LCSC number in scripts/mpn.json (154) read from LCSC's
@@ -392,14 +427,18 @@ Part of the verification checklist. How to read an item, what the states mean an
   protection cuts power at full load on a wrong reading (WB-25); alternator overcharge while finding the polarity
   (FW-16); an injector held open by a hung processor (MCU-01); a heater partial short of 3-10 A that no fuse clears
   (WB-04, WB-06). None has been examined as a safety item. Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): (since 2026-12-22, daughterboard rev 0.16, the first of these faults is changed and
-  its row in the table corrected, PWR-01; the rest stands.) The one safety table is wrong on the first of these faults: VERIFICATION.md
-  line 1487 rates "Sensor 5 V shorted to ground | TLS115 is current-limited | OK", while PWR-01 (track 1, FAIL) shows
-  the crank and cam pull-ups hang on the same V5_EXT, so the short stalls the engine. The others, as found by their
-  tracks in this run: WB-25 CAR, FW-16 CAR, MCU-01 BENCH, WB-04 FAIL (3-10 A heater fault no fuse clears), WB-06
-  BENCH. The safety review (VERIFICATION.md lines 1460-1536) has no row for lambda protection cutting power, the
-  alternator's polarity, a hung processor holding an injector on (it covers reset and fatal error only) or a heater
-  fault between 3 and 10 A.
+  **State: PASS** (2026-12-24, 7e181b4): VERIFICATION.md's fault table has a row for each: the sensor 5 V short
+  (changed in rev 0.16), the 3 to 10 A heater fault (not covered, accepted as D3), a burnt sensor resistor (D4),
+  lambda protection on a wrong reading, the alternator's polarity, and a hung processor apart from a reset. This
+  settles the record only: the faults stay open under their own points (WB-04, WB-06, WB-25, FW-16, MCU-01).
+  Before: FAIL (2026-12-21, 7ea0412): (since 2026-12-22, daughterboard rev 0.16, the first of these faults is changed
+  and its row in the table corrected, PWR-01; the rest stands.) The one safety table is wrong on the first of these
+  faults: VERIFICATION.md line 1487 rates "Sensor 5 V shorted to ground | TLS115 is current-limited | OK", while
+  PWR-01 (track 1, FAIL) shows the crank and cam pull-ups hang on the same V5_EXT, so the short stalls the engine. The
+  others, as found by their tracks in this run: WB-25 CAR, FW-16 CAR, MCU-01 BENCH, WB-04 FAIL (3-10 A heater fault no
+  fuse clears), WB-06 BENCH. The safety review (VERIFICATION.md lines 1460-1536) has no row for lambda protection
+  cutting power, the alternator's polarity, a hung processor holding an injector on (it covers reset and fatal error
+  only) or a heater fault between 3 and 10 A.
   Checked twice more (2026-12-21); two corrections. A hung processor is in the table (in the reset row, rated OK), so
   it is accepted there, not left out. The table's own fuse list is stale as well (DOC-05).
 - **SAFE-02 Fuel pump after a stall or crash.** Does the pump stop a second or two after the last trigger tooth in
@@ -493,7 +532,9 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
 - **INV-02 The four motherboard READMEs are titled "rev 0.3" and name rev0.0 fab files.** Introduced by the rev 0.24
   commit of 2026-12-21 (the README generator was run without its revision set); before it they read correctly. The
   boards, schematics and fab files themselves carry the right revision. From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): line 1 of all four motherboards/*/README.md ends ", rev 0.3", and each Files
+  **State: PASS** (2026-12-24, 7e181b4): the four READMEs are titled rev 0.27 / 0.22 / 0.24 / 0.23 and every fab file
+  they name exists. scripts/mb_readme.py now stops when no revision is given.
+  Before: FAIL (2026-12-21, 7ea0412): line 1 of all four motherboards/*/README.md ends ", rev 0.3", and each Files
   table and hand-fitted list names "...-rev0.0_..." files (1989-95 lines 44-47 and 185) while fab/ holds rev0.24 /
   rev0.20 / rev0.21 / rev0.21 files. Cause: scripts/mb_readme.py line 44 defaults MBREV to "0.3", line 56 to "0.0".
 - **INV-03 The circuit simulation that CI runs is of the rev 0.5b / 0.6 circuit** (NCV8406A drivers, SMCJ40A, ULN2003,
@@ -556,7 +597,13 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   R21 / R22 "fitted from rev 0.12" is a daughterboard revision, the motherboards say rev 0.15 / 0.11; the 1989-95
   README's pin table still names jumpers JP1-JP4; CHANGES line 195 says "two wires still need checking on a car"
   without naming them; ORDERING still lists items since fixed. From the earlier records.
-  **State: FAIL** (2026-12-21, 7ea0412): several still hold: README.md line 176 "none has been released yet" against
+  **State: FAIL** (2026-12-24, 7e181b4): narrowed to the website, which still says "This board has started and run a
+  1996-97 car" (website/products/make_products.py) of revisions never built; it waits for the current boards' sale.
+  The other cases are settled: releases, the module's keying, one car against "nobody", R21 / R22's revisions, the pin
+  table (MB-37), the two wires in CHANGES.md and ORDERING.md section 6 agree now, and README, INSTALL.md,
+  daughterboard/README.md and VERIFICATION.md give the same temperatures (31 / 59 / 85 / 76 / 96 C for the clamp),
+  from the model run again on the current boards.
+  Before: FAIL (2026-12-21, 7ea0412): several still hold: README.md line 176 "none has been released yet" against
   firmware/README.md line 33 "Released firmware is on the repository's Releases page"; INSTALL.md line 5 "One car runs
   on this ECU so far" against line 33 "nobody has installed one yet"; CHANGES.md line 63 "The daughterboard cannot go
   on backwards" against daughterboard/README.md line 18 "nobody has tried a module the wrong way";
