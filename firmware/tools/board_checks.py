@@ -59,7 +59,7 @@ MODEL NOTES (DC, steady state; assumptions, not measurements)
   are opened and the network solved again.
   Car side (typical, assumed): relay coils 80 ohm, CEL 50 ohm, tach 1 k, VICS 30 ohm to battery; injectors 13 ohm
   (6.5 on 1989-93 paired wires); idle valve 11 ohm to its feed; purge / PRC 30 ohm; O2 heater 6 ohm; OCV 8 ohm; NB
-  field 4 ohm; igniter input 2 k to ground; TPS 2.5 V / 1.25 k; MAF 2.5 V / 1 k; O2 0.45 V / 10 k; thermistors
+  alternator control wire 1 k to 5 V in the regulator (ALT_REG); igniter input 2 k to ground; TPS 2.5 V / 1.25 k; MAF 2.5 V / 1 k; O2 0.45 V / 10 k; thermistors
   2.5 k (and open, for the cold / unplugged case on sensor-5 V faults); hall and switch inputs open. The battery is
   14.4 V; the 24 V cases put the whole car at 24 V (jump start) and report only what the short adds to that.
   Resistor ratings: 0402 62.5 mW, 0603 100 mW, 0805 125 mW, 1206 250 mW (generic thick film, 70 C).
@@ -1333,7 +1333,7 @@ DIODES = {  # value -> (vf, ron, vbr, steady-state rating text, max continuous A
     'SMCJ30A': (0.8, 0.05, 33.3, 'SMC TVS 1500 W peak', 3.0), 'SMAJ33A': (0.8, 0.05, 36.7, 'SMA TVS 400 W peak', 1.0),
     'SMCJ40A': (0.8, 0.05, 44.4, 'SMC TVS 1500 W peak', 3.0), 'SS34': (0.45, 0.05, 40, 'SS34 3 A', 3.0),
     'B5819W': (0.45, 0.1, 40, 'B5819W 1 A', 1.0), 'B360A': (0.5, 0.05, 60, 'B360A 3 A', 3.0),
-    '1N4148WS': (0.7, 1.0, 75, '1N4148WS 150 mA', 0.15),
+    '1N4148WS': (0.7, 1.0, 75, '1N4148WS 150 mA', 0.15), '1N4148W': (0.7, 1.0, 75, '1N4148W 150 mA', 0.15),
     'BAT54WS': (0.3, 10.0, 30, 'BAT54WS 200 mA', 0.2),        # rev 0.7 analog-input / VDDA clamps
     'RED': (1.9, 10, None, 'LED', 0.02), 'YELLOW': (1.9, 10, None, 'LED', 0.02), 'GREEN': (2.6, 10, None, 'LED', 0.02),
     'BLUE': (2.8, 10, None, 'LED', 0.02),
@@ -1362,6 +1362,12 @@ OPAMP = {'MCP6004': (['2', '3', '5', '6', '9', '10', '12', '13'], ['1', '7', '8'
          'AD8628': (['3', '4'], ['1'], 5e-3, 30e-3, '+3V3'),        # input limit assumed (not in our notes)
          'LMV321IDBVR': (['1', '3'], ['4'], 10e-3, 40e-3, '+3V3')}
 VCAR = 14.4
+# NB alternator control wire (1O / 3M): a logic-level PWM input of the regulator inside the alternator, not the field
+# coil (VERIFICATION.md, open item M5; the 4 ohm field this tool had before was wrong). ASSUMED, not measured: that the
+# regulator pulls the wire up itself, to 5 V through 1 k. That gives the 5 mA of the MS3 and ECUMaster set-ups, whose
+# 1 k pull-up to 5 V is on their own side. What the regulator really draws, and whether it pulls up at all, is not
+# known until a car is measured; alternator_wire() reports the wire for the other case too.
+ALT_REG = (5.0, 1000.0)      # volts, ohms
 
 
 def base_net(net):
@@ -1534,6 +1540,42 @@ def build_dc(sysm, year, fw, board_fw, vcar=VCAR, states=None, fault=None, jp1='
     return dc
 
 
+def alternator_wire(sysm, year, fw, board_fw):
+    """NB: the level on the alternator control wire with the driver off and on, if the regulator pulls it up itself, if
+    it does not, and if it does not but the board's own pull-up (D6 + R43, not fitted by default) is fitted"""
+    cavs = [c for c, n in sysm.cavity.items() if base_net(n) == 'OUT_ALT' and c not in year_unwired(year)]
+    if year == '1994-95' or not cavs:
+        return
+    cav, net = cavs[0], sysm.cavity[cavs[0]]
+    states = dict(driver_states(sysm, net))
+    pull = [p for p in sysm.parts if p['ref'] in ('M.D6', 'M.R43')]
+
+    def levels(sweep):
+        out = []
+        for st in ('off', 'on'):
+            dc = build_dc(sysm, year, fw, board_fw, states=states[st], sweep=sweep)
+            out.append(dc.solve().get(net, 0.0))
+        return out
+    own, none = levels({}), levels({cav: ('open',)})
+    was = [p['fitted'] for p in pull]
+    for p in pull:
+        p['fitted'] = True
+    try:
+        fit = levels({cav: ('open',)})
+    finally:
+        for p, w in zip(pull, was):
+            p['fitted'] = w
+    good = lambda hi_lo: hi_lo[0] > 3.5 and hi_lo[1] < 0.8
+    txt = (f'alternator control wire {cav}, driver off / on: {own[0]:.1f} / {own[1]:.1f} V if the regulator pulls it up itself '
+           f'(assumed in the fault rows), {none[0]:.1f} / {none[1]:.1f} V if it does not, {fit[0]:.1f} / {fit[1]:.1f} V with '
+           'the pull-up D6 + R43 fitted then')
+    if len(pull) != 2 or not good(own) or not good(fit):
+        row('FAIL', 'power', year, txt + '  !! the output or the pull-up option does not switch the wire')
+    else:
+        row('OK' if good(none) else 'CHECK', 'power', year, txt + ('' if good(none) else '  !! measure the wire on the car before '
+            'switching alternator control on (VERIFICATION.md M5)'))
+
+
 def year_unwired(year):
     return {'3H', '4S'} if year == '2001-02' else set()
 
@@ -1586,7 +1628,11 @@ def car_models(dc, sysm, year, open_cav, sweep):
             else:
                 dc.r(ocv_feed, net, 8)
         elif b == 'OUT_ALT':
-            dc.r('CAR', net, 30 if year == '1994-95' else 4)
+            if year == '1994-95':
+                dc.r('CAR', net, 30)        # pressure-regulator solenoid (PRC)
+            else:
+                dc.fix('_ALTREG', ALT_REG[0])
+                dc.r('_ALTREG', net, ALT_REG[1])
         elif b == 'IN_TPS':
             dc.fix('_TPS', 2.5)
             dc.r(net, '_TPS', 1250)
@@ -2252,6 +2298,7 @@ def main():
     floating_inputs(systems[years[0][0]], 'all')
     for year, module, pcb, etype, early in years:
         power_paths(systems[year], year, fws[year], board_fw)
+        alternator_wire(systems[year], year, fws[year], board_fw)
 
     electrical(systems, fws, board_fw)
 
