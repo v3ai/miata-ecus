@@ -45,37 +45,32 @@ static OutputPin driverEnable;
 static int slowTicks = 0;
 static volatile bool reconfiguring = false;
 
-// The fifteen control lines into the shifters have no pull-downs on the MCU side (only on the driver side, which
-// matters while the shifter is disabled). rusEFI's default board.h starts every pin as input with pull-down, but a
-// pin rusEFI releases goes to input-with-pull-UP, which would switch that driver on. So every control pin no rusEFI
-// function owns is parked as an input with pull-down: at start-up (before the drivers are enabled), after every
-// configuration change (before they are enabled again), and on every slow tick as a backstop.
-static const Gpio lowSideControlPins[] = {
-	MIATA_INJ1, MIATA_INJ2, MIATA_INJ3, MIATA_INJ4, MIATA_IACV, MIATA_VVT, MIATA_BOOST, MIATA_ALT,
-	// rev 0.8: the relay / lamp / tach outputs moved from a ULN2003 to ZXMS6004 drivers behind U12
-	MIATA_FP, MIATA_MAINRLY, MIATA_AC, MIATA_FAN, MIATA_CEL, MIATA_TACH, MIATA_LS7,
-};
-
-// Only pins not already parked are touched, so the slow-tick backstop writes nothing in normal running. The mode
-// registers are shared read-modify-write with the port's other pins (the ignition outputs sit on port E with five of
-// these lines), so a change is made with interrupts locked.
-static void parkUnusedLowSideInputs() {
-	for (Gpio pin : lowSideControlPins) {
-		if (getPinFunction(pin) != nullptr) {
-			continue;
-		}
+// Every control pin no rusEFI function owns (miataParkedPins: the fifteen low sides and the four ignition lines) is parked
+// as an input with pull-down: at start-up (before the drivers are enabled), after every configuration change (before they
+// are enabled again), and on every slow tick as a backstop. Only pins not already parked are touched, so the slow tick
+// writes nothing in normal running.
+//
+// The ignition drivers are not behind the shared enable, so taking a pin away from a running coil would stop that
+// cylinder until the next Burn. rusEFI claims a pin and sets its mode in one critical section (OutputPin::initPin), so the
+// owner is checked again inside the lock: a slow tick that a Burn interrupted between the check and the write then
+// leaves the pin alone. The lock also covers the mode registers' read-modify-write, shared with the port's other pins.
+static void parkUnusedOutputs() {
+	for (Gpio pin : miataParkedPins) {
 		if (pin == MIATA_CEL && hasFirmwareError()) {
 			continue;                              // held on by lightCelOnFatalError()
 		}
-		ioportid_t port = getHwPort("low side", pin);
-		int bit = getHwPin("low side", pin);
-		uint32_t mode = (port->MODER >> (bit * 2)) & 3U;
-		uint32_t pull = (port->PUPDR >> (bit * 2)) & 3U;
-		if (mode == 0U && pull == 2U) {          // input, pull-down: already parked
+		ioportid_t port = getHwPort("parked", pin);
+		int bit = getHwPin("parked", pin);
+		auto needsParking = [&] {
+			return miataPinNeedsParking(getPinFunction(pin), (port->MODER >> (bit * 2)) & 3U, (port->PUPDR >> (bit * 2)) & 3U);
+		};
+		if (!needsParking()) {
 			continue;
 		}
 		chSysLock();
-		palSetPadMode(port, bit, PAL_MODE_INPUT_PULLDOWN);
+		if (needsParking()) {
+			palSetPadMode(port, bit, PAL_MODE_INPUT_PULLDOWN);
+		}
 		chSysUnlock();
 	}
 }
@@ -106,7 +101,7 @@ static void releaseLsePins() {
 
 static void miataBoardInitHardware() {
 	releaseLsePins();
-	parkUnusedLowSideInputs();
+	parkUnusedOutputs();
 	driverEnable.initPin("Low-side enable", MIATA_DRV_EN, OM_OPENDRAIN_INVERTED);   // starts released: disabled
 	setDriversEnabled(false);
 	initWidebandUartFlash();
@@ -124,7 +119,7 @@ static void miataBoardStopHardware() {
 // to wait for the next slow tick, up to 50 ms without injectors, pump or the 2003-05 main relay). Not before the
 // start-up delay has run, and never during a fatal error.
 static void miataBoardOnConfigurationChange(const engine_configuration_s* /*previousConfiguration*/) {
-	parkUnusedLowSideInputs();
+	parkUnusedOutputs();
 	reconfiguring = false;
 	if (slowTicks >= 4) {
 		setDriversEnabled(!hasFirmwareError());
@@ -136,7 +131,7 @@ static void miataBoardSlowCallback() {
 	if (reconfiguring) {
 		return;
 	}
-	parkUnusedLowSideInputs();
+	parkUnusedOutputs();
 	if (slowTicks < 4) {
 		slowTicks++;
 		return;

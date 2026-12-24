@@ -175,9 +175,10 @@ on this board, and the tables were made on other people's cars, so treat it as a
   for a crystal this board doesn't have), so `board/mcuconf.h` turns it off for the firmware and the bootloader, and
   the board start-up clears it again in case an older image left it on. The real-time clock runs from the internal
   32 kHz RC oscillator instead.
-- **Unused low-side control pins** (for example ALT on the NA years) are parked as inputs with pull-down by the board
-  code: at start-up, after every configuration change and on every slow tick. rusEFI's own "unused" state is a
-  pull-up, which would switch that driver on.
+- **Unused output control pins** (for example ALT on the NA years, or an ignition output taken out of the tune) are parked
+  as inputs with pull-down by the board code: at start-up, after every configuration change and on every slow tick. This
+  covers the fifteen low sides and the four ignition outputs. rusEFI's own "unused" state is a pull-up, which would
+  switch a low side on and could leave a coil charged. A pin rusEFI is using is never touched.
 - **Analog dividers:** analog inputs ×1.56 (5.6k/10k). Battery and ignition sense ×5.85 (33k/6.8k). The ignition
   sense channel itself is part of the year defaults (table above).
 - **CLT/IAT pull-up:** 2.7 kΩ to 5 V, and the ADC divider loads the same node. Together they behave like a

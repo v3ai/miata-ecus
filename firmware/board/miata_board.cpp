@@ -444,4 +444,22 @@ void miataPeriodicSlowCallback() {
 	engine->engineState.warnings.refreshTs();
 }
 
+// The low-side control lines have no pull-downs on the MCU side of the level shifters, and the ignition lines only RN1's
+// 10k. rusEFI's default board.h starts every pin as input with pull-down, but a pin rusEFI releases goes to
+// input-with-pull-UP: that would switch a low side on, and it holds an ignition line at 0.66 V (0.86 V at worst), where
+// the TC4427A and the 74HCT04 only guarantee "low" up to 0.8 V, so the coil could stay charged. Low is off for all of them.
+const Gpio miataParkedPins[MIATA_PARKED_PIN_COUNT] = {
+	MIATA_INJ1, MIATA_INJ2, MIATA_INJ3, MIATA_INJ4, MIATA_IACV, MIATA_VVT, MIATA_BOOST, MIATA_ALT,
+	// rev 0.8: the relay / lamp / tach outputs moved from a ULN2003 to ZXMS6004 drivers behind U12
+	MIATA_FP, MIATA_MAINRLY, MIATA_AC, MIATA_FAN, MIATA_CEL, MIATA_TACH, MIATA_LS7,
+	MIATA_IGN1, MIATA_IGN2, MIATA_IGN3, MIATA_IGN4,
+};
+
+bool miataPinNeedsParking(const char* owner, uint32_t moder, uint32_t pupdr) {
+	if (owner != nullptr) {
+		return false;                    // a rusEFI function has the pin, whatever state it is in
+	}
+	return moder != 0U || pupdr != 2U;   // anything but input with pull-down
+}
+
 #endif // EFI_BOOTLOADER
