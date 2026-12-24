@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Circuit simulations of the daughterboard's input conditioning and output stages with realistic harness signals,
-run in ngspice. Component values come from scripts/design.py; sensor and load models are stated where used.
+"""Circuit simulations of an OLD daughterboard, rev 0.5b / 0.6: its input conditioning and its output stages (NCV8406A low
+sides, SMCJ40A clamps, ULN2003 relay outputs) with realistic harness signals, run in ngspice. The component values are
+written into this file, not read from the design, so a pass or a FAIL here says nothing about the boards made since.
+The current circuit is simulated by circuit_sim_full.py, which reads scripts/design.py but needs KiCad 9, so it is run
+by hand. The Firmware workflow runs this one for information only.
 
 usage: circuit_sim.py [outdir]     (needs ngspice on the PATH)
 
@@ -564,6 +567,7 @@ for label, rpm, amp, se, nz in [
            'both legs to the ECU')
 
 # ---- report -----------------------------------------------------------------------------------------------------
+print('Circuit of daughterboard rev 0.5b / 0.6, not the current one (that is circuit_sim_full.py).')
 w = max(len(r[1]) for r in results)
 for area, check, value, verdict, note in results:
     print(f'[{verdict:5s}] {area:16s} {check:<{w}s}  {value}')

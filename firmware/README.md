@@ -26,7 +26,8 @@ all four motherboards. You pick the model year in TunerStudio.
 | `tools/check_pins.py` | Checks every pin here against the board design (`scripts/design.py`) |
 | `tools/sim_report.py` | End-to-end check: firmware function → MCU pin → harness cavity, against independent pinouts |
 | `tools/flash_sim/` | Wideband flasher run on a PC against a model of the F103's ROM bootloader |
-| `tools/check_image.py`, `tools/circuit_sim.py` | Main-MCU image checks (OpenBLT header, layout); ngspice input/output circuit simulations |
+| `tools/check_image.py` | Main-MCU image checks (OpenBLT header, layout) |
+| `tools/circuit_sim_full.py`, `tools/circuit_sim.py` | ngspice circuit simulations: of the current boards (needs KiCad 9, run by hand), and of the old rev 0.5b / 0.6 daughterboard (CI, information only) |
 | `tools/offline_compile_check.sh` | Compile check without rusEFI's Java code generation (see [Building](#building)) |
 
 ## Getting the firmware
