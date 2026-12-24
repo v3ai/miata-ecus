@@ -106,7 +106,8 @@ jobs:
 
   # The on-board wideband's firmware: rusEFI's wideband sources with this board's STM32F103 port (firmware/wideband).
   # Builds it, checks it fits the F103C8 (flash, RAM, vector table) and compares it with the committed image that the
-  # main firmware embeds; a difference (usually a different compiler) is reported, and the build is uploaded.
+  # main firmware embeds. build.sh fixes the build date, so the same tools must give the same bytes; with other tools a
+  # difference is only reported. The build is uploaded.
   wideband:
     runs-on: ubuntu-latest
     steps:
@@ -126,14 +127,15 @@ jobs:
         run: |
           arm-none-eabi-gcc --version | head -1
           bash firmware/wideband/build.sh firmware/ext/rusefi /tmp/wbo
-          # the committed image records the compiler it was built with: same compiler -> must be identical
+          # the committed image records the tools it was built with: same tools -> must be identical
+          tools() { grep -E '^(compiler|binutils|newlib):' "$1"; }
           if cmp -s /tmp/wbo/miata_wbo_f103.bin firmware/wideband/miata_wbo_f103.bin; then
             echo "::notice title=Wideband image::identical to the committed firmware/wideband/miata_wbo_f103.bin"
-          elif [ "$(grep '^compiler' /tmp/wbo/miata_wbo_f103.txt)" == "$(grep '^compiler' firmware/wideband/miata_wbo_f103.txt)" ]; then
-            echo "::error title=Wideband image::differs from the committed image with the same compiler: rebuild and commit it"
+          elif [ "$(tools /tmp/wbo/miata_wbo_f103.txt)" == "$(tools firmware/wideband/miata_wbo_f103.txt)" ]; then
+            echo "::error title=Wideband image::differs from the committed image with the same tools: rebuild and commit it (move WBO_DATE in build.sh)"
             exit 1
           else
-            echo "::notice title=Wideband image::built with $(grep '^compiler' /tmp/wbo/miata_wbo_f103.txt | cut -d' ' -f2-); the committed image is from $(grep '^compiler' firmware/wideband/miata_wbo_f103.txt | cut -d' ' -f2-), so the bytes differ"
+            echo "::notice title=Wideband image::built with $(tools /tmp/wbo/miata_wbo_f103.txt | paste -sd' '); the committed image is from $(tools firmware/wideband/miata_wbo_f103.txt | paste -sd' '), so the bytes differ"
           fi
 
       - uses: actions/upload-artifact@v4

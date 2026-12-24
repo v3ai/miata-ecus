@@ -10,10 +10,14 @@ board's port.
 | `patches/` | This board's changes to the controller sources themselves, applied for the build and taken out after. `0001-heater-loop-watchdog.patch`: the heater loop calls the port's `PortHeaterLoopAlive()` |
 | `build.sh` | Builds it: copies `miata_f1/` into rusEFI's wideband tree, applies `patches/`, runs its Makefile, checks the result |
 | `check_wbo_image.py` | Fits the F103C8 (56 KB app area, 20 KB RAM), sane vector table |
-| `miata_wbo_f103.bin`, `.txt` | The built image (raw, for 0x08000000) and the compiler / source commit / SHA-256 it was built from. The main firmware carries it (`board/board.mk`, `WBO_IMAGE`) and writes it with "Flash on-board wideband" |
+| `miata_wbo_f103.bin`, `.txt` | The built image (raw, for 0x08000000) and the compiler, linker and C library versions, build date, source commit and SHA-256 it was built from. The main firmware carries it (`board/board.mk`, `WBO_IMAGE`) and writes it with "Flash on-board wideband" |
 
 Rebuild after changing the port or the rusEFI pin: `bash build.sh` (needs `arm-none-eabi-gcc` and rusEFI's
-submodules), then copy `out/miata_wbo_f103.bin` and `.txt` here. CI builds it on every push: with the same compiler the bytes must match this copy; with another compiler it only reports the difference.
+submodules), then copy `out/miata_wbo_f103.bin` and `.txt` here. CI builds it on every push: with the same tools the bytes must match this copy; with others it only reports the difference.
+
+**The build date is fixed** (`WBO_DATE` in `build.sh`), because the controller sends its build date in its answer to a CAN
+ping (two bytes of the image) and a build with the clock's date differed on every other day. Move it when the sources
+change. The committed image is an Ubuntu 26.04 build; Ubuntu 24.04 has an older compiler and gives other bytes.
 
 ## Watchdog (2026-11-19)
 The independent watchdog runs from the moment sampling starts: 4 s nominal (2.7-5.3 s over the LSI clock's range).
