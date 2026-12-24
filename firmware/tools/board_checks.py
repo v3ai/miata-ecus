@@ -54,8 +54,8 @@ MODEL NOTES (DC, steady state; assumptions, not measurements)
   drain rises. ULN2003 (rev 0.7 only) = 0.9 V + 1 ohm, no current limit. Op-amp outputs = 72 ohm from mid-rail
   (23 mA short-circuit, self-limited and rated continuous, not counted) plus rail diodes (counted against the limit);
   op-amp inputs = rail diodes (MCP6004 2 mA abs max, AD8628 5 mA assumed, LMV321 10 mA). TJA1042 bus pins: +-58 V, not loaded; RXD = 100 ohm to VIO. PTCs that
-  carry more than their trip current (F1 nSMD050, F2 nSMD010 on the LSU VM wire, motherboard F1-F4) are opened and the
-  network solved again.
+  carry more than their trip current (daughterboard F1 and F2, motherboard F1-F4; figures of the fitted parts in FUSES)
+  are opened and the network solved again.
   Car side (typical, assumed): relay coils 80 ohm, CEL 50 ohm, tach 1 k, VICS 30 ohm to battery; injectors 13 ohm
   (6.5 on 1989-93 paired wires); idle valve 11 ohm to its feed; purge / PRC 30 ohm; O2 heater 6 ohm; OCV 8 ohm; NB
   field 4 ohm; igniter input 2 k to ground; TPS 2.5 V / 1.25 k; MAF 2.5 V / 1 k; O2 0.45 V / 10 k; thermistors
@@ -1299,9 +1299,17 @@ DIODES = {  # value -> (vf, ron, vbr, steady-state rating text, max continuous A
     'BLUE': (2.8, 10, None, 'LED', 0.02),
 }
 INDUCT = {'L1': 0.3, 'L2': 0.067, 'FB1': 0.15}
-FUSES = {'F1': (0.5, 0.5, 1.0), 'F2': (1.6, 0.1, 0.25),   # F2 nSMD010 (LSU VM wire): 0.1 A hold, 0.25 A trip
-         'M.F1': (0.04, 3.0, 5.0), 'M.F2': (0.07, 2.0, 3.5), 'M.F3': (0.07, 2.0, 3.5),
-         'M.F4': (0.5, 0.5, 1.0)}    # ref -> (ohm, hold A, trip A)
+# resettable fuses by LCSC part number, so that a changed fuse cannot keep the old one's figures (a fitted fuse that is
+# not here stops the run): (ohm, hold A, trip A), at 25 C, from the makers' sheets as LCSC hosts them. Hold and trip are
+# those named in scripts/design.py, mb_common.py, mb_later.py and wideband.py. The resistance is the sheet's minimum
+# (Rmin, before soldering): it lets the most fault current through. After reflow or a trip it can be up to R1max, given
+# behind each; the hold and trip currents fall in a hot case.
+FUSES = {
+    'C883150': (0.045, 1.1, 2.2),     # F1, M.F4: BHFUSE BSMD1812-110-33V (series sheet, revision 2025); R1max 0.25 ohm
+    'C960026': (0.020, 2.0, 4.0),     # M.F2, M.F3: BHFUSE BSMD1812-200-30V (same sheet); R1max 0.10 ohm
+    'C19078763': (0.005, 5.0, 10.0),  # M.F1: LUTE 2920L500/30GR (2920L series sheet, revision 2020); R1max 0.031 ohm
+    'C70065': (1.6, 0.1, 0.25),       # F2 (LSU VM wire): nSMD010 (Sea & Land / Alpha-Top sheet, 2022); R1max 15 ohm
+}
 # low-side switches: value -> (pad in, drain, source, Ron, clamp V, current limit A, severity above it, text)
 LOWSIDE = {
     'NCV8406ASTT3G': ('1', '2', '3', 0.21, 60.0, 2.5, 'OK', 'NCV8406A body diode / 60 V clamp'),
@@ -1353,10 +1361,12 @@ def build_dc(sysm, year, fw, board_fw, vcar=VCAR, states=None, fault=None, jp1='
                 dc.r(g(str(i)), g(str(9 - i)), 10e3, tag=('R', f'{ref}.{i}', 10e3, 0.0625))
         elif kind in ('L', 'FB') and ref in INDUCT:
             dc.r(g('1'), g('2'), INDUCT[ref])
-        elif ref in FUSES:
+        elif kind == 'F':
             if ref in tripped:
                 continue
-            o, hold, trip = FUSES[ref]
+            if p['lcsc'] not in FUSES:
+                sys.exit(f'board_checks.py: fuse {ref} ({val}, {p["lcsc"]}) is not in the FUSES table: add it from its datasheet')
+            o, hold, trip = FUSES[p['lcsc']]
             dc.r(g('1'), g('2'), o, tag=('F', ref, hold, trip))
         elif kind == 'D' and val in DIODES:
             vf, ron, vbr, txt, imax = DIODES[val]
