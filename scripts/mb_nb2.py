@@ -65,7 +65,7 @@ HARNESS = {
     '3H': 'OUT_MAINRLY', # main relay control (2003-05; unused on 2001-02)
     '3I': 'OUT_IGN2',    # igniter cylinders 2 & 3
     '3J': '', '3K': '', '3L': '',
-    '3M': 'OUT_ALT',     # generator field coil control
+    '3M': 'OUT_ALT',     # alternator control: a logic-level PWM signal to the regulator in the alternator, not the field coil
     '3N': '',
     '3O': 'OUT_TACH',    # tachometer (shared with the A/T TCM)
     '3P': '', '3Q': '', '3S': '',   # 3Q: K-line, 3S: immobilizer - never drive

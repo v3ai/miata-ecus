@@ -16,11 +16,12 @@ item links to them.
     °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
     fuse. Suggested: 1, after two bench measurements: 5 A through J2 for 30 minutes (WB-06), and a cold-sensor warm-up with the
     board at 60 to 70 °C (WB-07), where the 5 A part itself holds only 3.3 to 2.9 A.
-    **Decided 2026-12-22:** option 1, keep 5 A. The two bench measurements (WB-06, WB-07) stay to do.
+    **Decided 2026-12-22:** option 1, keep 5 A. The comment is corrected (2026-12-24); the two bench measurements (WB-06, WB-07) stay to do.
   - [ ] **D4: a wideband sense wire shorted to battery burns R108 / R110** (WB-03, WB-09). (1) Accept it and write the repair into
     the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
     resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
-    **Decided 2026-12-22:** option 1, accept it and write the repair down; the bench check of Q20 stays to do.
+    **Decided 2026-12-22:** option 1, accept it and write the repair down (done 2026-12-24, end of section 6 of [BUILD.md](BUILD.md#6-flash-the-on-board-wideband)); the bench check of
+    Q20 stays to do.
   - [x] **D5: an ignition pin released while running is not held low** (IGN-01). (1) Add the four ignition pins to the firmware's
     parking list. (2) Lower RN1 to 4.7k. (3) Accept it and tell users to cycle the key after changing ignition pins. Suggested: 1.
     **Decided 2026-12-22:** option 1, in the firmware.
@@ -53,8 +54,8 @@ item links to them.
     check later. (3) Keep sending the .ini by hand. Suggested: 1, and reword firmware/README.md until then.
     **Decided 2026-12-22:** option 1, and wider: a repeatable firmware build and the tune files, published together on GitHub and
     on the website.
-    **2026-12-24:** the build date is fixed and the release is prepared. Left: a green Firmware run on GitHub,
-    `sim.yaml` by hand, then `git tag fw-v1 && git push origin fw-v1` (no dot in the tag), a link to the .ini on the
+    **2026-12-24:** the build date is fixed and the release is prepared. The Firmware workflow is green again. Left:
+    `sim.yaml` by hand and a try on the 1996-97 car, then `git tag fw-v1 && git push origin fw-v1` (no dot in the tag), a link to the .ini on the
     website, and README.md's "none has been released yet".
   - [ ] **D12: November boards, R110 is 0.62 ohm** (NOV-01): replace it with 62 ohm (C17971) on every module before the wideband is
     used ([BRING-UP.md](ordered-boards/2026-11/BRING-UP.md) step 1). Suggested: yes.
@@ -68,16 +69,18 @@ item links to them.
   - [ ] **D15: the MAP sensor MPX5700AP is "not recommended for new designs"** (SRC-01): buy the sensors for the next batch now; a
     connector for an external sensor at the next motherboard revision. Suggested: yes.
     **Decided 2026-12-22:** buy the sensors for the next batch now. No connector for an external sensor.
-  - [ ] **D16: harness headers** (SRC-02): buy them before the boards, and add LCSC C5166246 (TE 178780-1) to the 1996-97 and
+  - [x] **D16: harness headers** (SRC-02): buy them before the boards, and add LCSC C5166246 (TE 178780-1) to the 1996-97 and
     1999-2000 self-order lists. Suggested: yes.
     **Decided 2026-12-22:** add C5166246 to the two lists. Buying the headers first is not made a rule.
-  - [ ] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
+    **Done 2026-12-24.**
+  - [x] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
     docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
     **Decided 2026-12-22:** yes, in two passes over the documents.
+    **Done 2026-12-24.** Left: the website when the current boards go on sale, and the costed BOMs (SRC-07), both below.
   - [x] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
     **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
-    **Done 2026-12-24,** but for the first run of the Boards workflow on GitHub (INV-04).
+    **Done 2026-12-24;** the Boards workflow has run green on GitHub.
   - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
     pictures and text* under [Tooling and docs](#tooling-and-docs)).
     **Decided 2026-12-22:** when the current boards go on sale.
@@ -156,7 +159,7 @@ tested yet are under *Build and test on hardware*.
   which holds only 2.65 A at 60 °C, below
   AEM's 3 A heat-up figure; or the 3 A one with a gentler warm-up in the wideband firmware. (WB-04, WB-05, WB-27 in the checklist.
   The 5 A part itself holds 3.32 A at 60 °C and 2.92 A at 70 °C, close to AEM's 3 A: measure a warm-up on a hot board, WB-07. The heater
-  switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself: `mb_common.py`'s comment says otherwise.)
+  switch Q101 limits at 12 to 24 A and sits on the low side, so it protects only itself.)
 - [ ] **The November 2026 boards for 1996-97, 1999-2000 and 2001-05 do not bolt into the stock case:** they have the 1990-95 outline and holes
   (fixed on rev 0.21 / 0.22; see Next). On 1999-2000 boards of rev 0.8 to 0.21 the 76-position header also needs the case cut; the
   November 1999-2000 board (rev 0.7) has the 64-position one.
@@ -166,7 +169,7 @@ tested yet are under *Build and test on hardware*.
   sits beside the sense wire (pin 6) and an empty position, not beside either of those two. But pin 1, the trim-resistor wire, sits beside
   pin 2, heater -, which is at battery voltage through the heater whenever the heater switch is off (WB-03, WB-09 in the checklist; PWR-18
   is the bench check of Q20 in the same fault at 24 V).
-  Decided 2026-12-22 (D4): accept it and write the repair up
+  Decided 2026-12-22 (D4): accept it. The repair is in [BUILD.md](BUILD.md#6-flash-the-on-board-wideband), end of section 6
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
 - [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
   resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
@@ -265,8 +268,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
 - [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): buy the sensors for the next batch now; no connector for an external
   sensor (decided 2026-12-22) ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
-- [ ] **Harness headers: add the missing LCSC number to the 1996-97 and 1999-2000 self-order lists** (SRC-02, D16). They are
-  current parts: TE lists 174917-6, 178780-1 and 353830-5 as
+- [ ] **Harness headers: look the stock up again before an order** (SRC-02). They are current parts: TE lists 174917-6, 178780-1 and 353830-5 as
   Active ("not currently available" on TE's pages is TE's own web shop), and distributors held stock on 2026-12-21. LCSC holds few
   (32 of C592838 and 18 of C5166246 that day; 353830-5 has no LCSC number). Check a 174917-6 listing against the footprint:
   [ORDERING.md](ORDERING.md) warns of two pitches.
@@ -275,45 +277,20 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Checklist points known to be wrong in the tools and documents** ([verification/](verification/README.md);
   `scripts/verification_status.py --list FAIL` lists them; the evidence is in the track files). No board or firmware change in any
   of them. Decisions D17 and D18 under [Next](#next).
-  - **Documents** (D17):
-    - [ ] **DOC-02:** BUILD.md says the MAP sensor's barb points "toward the middle of the board"; on the board it points at the
-      edge.
-    - [ ] **INV-02:** the four motherboard READMEs are titled "rev 0.3" and name `rev0.0` fab files (`scripts/mb_readme.py` run
-      without the boards' revisions).
-    - [ ] **MB-37:** the 1989-95 pin table names jumpers JP1 to JP4; they have been 0 ohm links R38 to R42 since rev 0.19. Correct
-      the comments in `scripts/mb_na6.py` and regenerate.
-    - [ ] **DOC-03:** firmware/README.md, "First start", says the switch inputs have no pull-up and R20 to R22 are not fitted; R21
-      and R22 are.
-    - [ ] **DOC-05, SAFE-01:** VERIFICATION.md's safety table lists old fuses (0.5 A, 2 A) and relays "through the ULN2003", rates
-      the sensor 5 V short OK (D1) and has no row for a 3 to 10 A heater fault (D3).
+  - **Documents** (D17, done 2026-12-24 but for these):
     - [ ] **FW-23:** firmware/README.md points to the empty Releases page (until D11).
-    - [ ] **DOC-01:** README's table gives the daughterboard as rev 0.14.
-    - [ ] **DOC-09:** ORDERING.md section 6 (the item below).
-    - [ ] **DOC-04:** a firmware comment cites a VERIFICATION section that does not exist.
-    - [ ] **DOC-06, THM-10:** VERIFICATION.md's header says daughterboard rev 0.10 and names the F407; rev 0.11, 0.12 and 0.14 have
-      no record.
-    - [ ] **DOC-07, DOC-10, OUT-31, MCU-24:** old part names and comments in sources and documents (ULN2003, SN65HVD230, TCAN1042, a
-      nitrous relay on J5-18).
-    - [ ] **DOC-12:** the records say 18 unit tests; 19 ran and passed in CI.
-    - [ ] **SRC-07:** the costed BOMs (the item below); README names costed files that do not exist.
-    - [ ] **SRC-02:** two self-order lists lack the harness header's LCSC number (D16).
-    - [ ] **INV-08:** documents disagree on what is released and what has been installed.
-    - [ ] **WB-05:** the comment in `scripts/mb_common.py` gives the heater switch as a reason for the 5 A fuse (after D3).
-    - [ ] **TOOL-22:** README says the placement check finds nothing (after the tool is corrected, below).
+    - [ ] **When the 1996-97 rev 0.22 goes on sale:** its product page may no longer say "this board has started and run a
+      1996-97 car" (`RUN` in `website/products/make_products.py`); that is the November 2026 board.
+    - [ ] **SRC-07, DOC-09:** the costed BOMs (the item below).
   - **Tools and CI** (D18):
-    - [ ] **TOOL-21:** the wideband image's build date is fixed (8b135d2); the Firmware workflow still has to run
-      green on GitHub.
     - [ ] **TOOL-08:** the fault simulator assumes the 1999-2005 alternator wire is a 5 mA input; measure it on a car.
-    - [ ] **INV-04:** the Boards workflow (every check on a board change) has to run on GitHub once.
     - [ ] **Emulation bench:** add the SYSCFG registers, without which it cannot run a Burn (every run of 2026-12-24
       passes, FW-02).
     - [ ] **OUT-34:** eight high-current nets on the daughterboard run in pours only, which the track-current check
       cannot rate; the motherboards' tracks are not covered at all.
     - [ ] **INV-03:** the extra CHECK `circuit_sim_full.py` gives since the last record (12, was 11): look at which
       row it is.
-- [ ] **ORDERING.md section 6 lists three faults that are fixed** (DOC-09): 1B's narrow track (1.2 mm now), and the missing pull-up footprints for the alternator
-  (D6 / R43) and the tach (R37). Take them out.
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.26 / 0.21 / 0.23 / 0.22), where J2 stands
+- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.27 / 0.22 / 0.24 / 0.23), where J2 stands
   elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
@@ -325,7 +302,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Renode bench in CI:** `sim.yaml` runs only by hand (`workflow_dispatch`); decide whether it should run on
   pushes.
 - [ ] **Costed BOMs** (SRC-07; `bom/`, `*_costed_bom.csv`) are still for daughterboard rev 0.14: they come from a price snapshot
-  outside the repository. Regenerate them for rev 0.16 / 0.26 / 0.21 / 0.23 / 0.22, and after each release
+  outside the repository. Regenerate them for rev 0.16 / 0.27 / 0.22 / 0.24 / 0.23, and after each release
   ([README](README.md#making-a-release)).
 
 ## Competitors
@@ -348,6 +325,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 | rusEFI Hellen (open source) | Hellen NA6 / Hellen64 / Hellen72 | [research](research/other_miata_pnp_boards.md) |
 
 ## Done
+- [x] 2026-12-24: **the documents agree with the boards** (D16, D17): the MAP barb points at the bottom edge in every guide, the board READMEs carry their own
+  revision and the year links, the safety and temperature tables are for the current boards, and the 1996-2000 header's LCSC number is in the order lists
+  ([checklist](verification/README.md)).
 - [x] 2026-12-24: **check tools repaired** (D18): the fault simulator counts only new faults as failures (none), the release script stops on a failed
   check, KiCad 9's adapter is in the repository, and a Boards workflow runs every check on a board change ([checklist](verification/README.md)).
 - [x] 2026-12-24: **firmware ready to publish** (D5, D6, D11): repeatable wideband image, ignition pins held low, the year kept after a cut-off Burn,

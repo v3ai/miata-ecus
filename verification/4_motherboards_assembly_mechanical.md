@@ -279,9 +279,12 @@ Part of the verification checklist. How to read an item, what the states mean an
   links R38-R42, fitted by JLCPCB per version. An installer reading the table looks for headers that are not there.
   Check: the table against mb_na6.py LINKS. In the repo: the HARNESS comments in scripts/mb_na6.py lines 110-140 carry
   the same old names. Found in the 2026-12-21 run.
-  **State: FAIL** (2026-12-21, 7ea0412): motherboards/1989-95/README.md lines 84, 101, 102, 108, 109 read "jumper
-  JP3", "jumper JP4", "jumper JP3", "jumper JP1", "jumper JP2"; the same file, line 152, says "Up to rev 0.18 these
-  were the jumper headers JP1-JP4", and mb_na6.py LINKS puts 2Y / 2Z / 1R / 2S / 2R on R38 / R39 / R40 / R41 / R42.
+  **State: PASS** (2026-12-24, 7e181b4): motherboards/1989-95/README.md's pin table names the year links R40 (1R), R41
+  (2S), R42 (2R), R38 (2Y) and R39 (2Z), as mb_na6.py LINKS and the board file have them. The comments in
+  scripts/mb_na6.py, which the table is made from, are corrected.
+  Before: FAIL (2026-12-21, 7ea0412): motherboards/1989-95/README.md lines 84, 101, 102, 108, 109 read "jumper JP3",
+  "jumper JP4", "jumper JP3", "jumper JP1", "jumper JP2"; the same file, line 152, says "Up to rev 0.18 these were the
+  jumper headers JP1-JP4", and mb_na6.py LINKS puts 2Y / 2Z / 1R / 2S / 2R on R38 / R39 / R40 / R41 / R42.
 
 ## Module-to-motherboard joint, assembly and manufacturing
 
@@ -650,12 +653,16 @@ Part of the verification checklist. How to read an item, what the states mean an
   CAN, and after 10 cycles -30 / +85 °C no capacitor near the module edges is cracked.
 - **THM-10 VERIFICATION's thermal tables and header still name the F407 and daughterboard rev 0.10.** Stale record
   (see documentation section). Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): VERIFICATION.md line 6 still reads "Boards: daughterboard rev 0.10;
-  motherboards 1989-95 rev 0.13, 1996-97 / 1999-2000 / 2001-05 rev 0.9". The "Board temperature" section (lines
-  797-861) gives tables for rev 0.11 and "Rev 0.13, soldered flat" over motherboards 1996-97 / 1989-95 only, and its
-  "What that means" says "the STM32F407VGT6 is the 85 °C grade" (line 841); scripts/design.py line 177 fits
-  "STM32F405VGT6" (C56621). No thermal result exists for daughterboard rev 0.15 on rev 0.24 / 0.20 / 0.21:
-  board_thermal.py did not run in this run (tools/NOT_RUN.txt: rsvg-convert missing).
+  **State: PASS** (2026-12-24, 7e181b4): VERIFICATION.md's header and thermal section name the current boards and the
+  STM32F405VGT6. board_thermal.py --flat was run on daughterboard rev 0.16 with motherboards 1989-95 rev 0.27 and
+  1996-97 rev 0.22: the rev 0.13 table again, within 1 C. Not run on the 1999-2000 and 2001-05 boards, and the table
+  says so.
+  Before: FAIL (2026-12-21, 7ea0412): VERIFICATION.md line 6 still reads "Boards: daughterboard rev 0.10; motherboards
+  1989-95 rev 0.13, 1996-97 / 1999-2000 / 2001-05 rev 0.9". The "Board temperature" section (lines 797-861) gives
+  tables for rev 0.11 and "Rev 0.13, soldered flat" over motherboards 1996-97 / 1989-95 only, and its "What that
+  means" says "the STM32F407VGT6 is the 85 °C grade" (line 841); scripts/design.py line 177 fits "STM32F405VGT6"
+  (C56621). No thermal result exists for daughterboard rev 0.15 on rev 0.24 / 0.20 / 0.21: board_thermal.py did not
+  run in this run (tools/NOT_RUN.txt: rsvg-convert missing).
   Checked twice more (2026-12-21); one correction: the record names the wrong processor (F407 for the fitted F405),
   not a wrong grade; both are suffix 6, 85 C ambient. The stale parts are the header and the "Board temperature"
   section; later sections of the file carry their own dates.

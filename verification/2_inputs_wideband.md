@@ -352,13 +352,15 @@ Part of the verification checklist. How to read an item, what the states mean an
   Q101 limits its own current; it is a 12 A-class part whose limit is far above 5 A, and a heater + short to ground
   bypasses it. The only protection for J2 and the heater track is F1. The comment was added with the 5 A fuse change
   on 2026-12-15. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): scripts/mb_common.py lines 40-42 still say "the heater switch Q101
-  (VND14NV04) limits its own current". ST VND14NV04 datasheet (Doc ID 7393 Rev 9, Table 4, page 8): drain current
-  limit 12 / 18 / 24 A (min / typ / max) at V_IN 5 V, V_DS 13 V; on this board the gate is driven from the 3.3 V
-  wideband MCU through R125 (1k), so even that figure is for a stronger drive. The limit is over twice F1's 5 A hold.
-  Q101 is the heater's low side (scripts/ wideband.py: pads 2 LSU_HTR_N, 3 HTR_GND), so a heater + wire or J2 pin 8
-  shorted to ground never passes through it. The recorded reason for the 5 A fuse does not hold; F1 alone protects J2
-  and the heater feed.
+  **State: PASS** (2026-12-24, 7e181b4): scripts/mb_common.py now says that F1 is all that protects J2 and the heater
+  wiring, that Q101 is on the low side and limits at 12-24 A, which protects only itself, and that 5 A is the fuse AEM
+  recommends (D3).
+  Before: FAIL (2026-12-21, 7ea0412): scripts/mb_common.py lines 40-42 still say "the heater switch Q101 (VND14NV04)
+  limits its own current". ST VND14NV04 datasheet (Doc ID 7393 Rev 9, Table 4, page 8): drain current limit 12 / 18 /
+  24 A (min / typ / max) at V_IN 5 V, V_DS 13 V; on this board the gate is driven from the 3.3 V wideband MCU through
+  R125 (1k), so even that figure is for a stronger drive. The limit is over twice F1's 5 A hold. Q101 is the heater's
+  low side (scripts/ wideband.py: pads 2 LSU_HTR_N, 3 HTR_GND), so a heater + wire or J2 pin 8 shorted to ground never
+  passes through it. The recorded reason for the 5 A fuse does not hold; F1 alone protects J2 and the heater feed.
   Checked twice more (2026-12-21); one correction. The clause is true of Q101 itself (ST Doc ID 7393 Rev 9: current
   limit 12 / 18 / 24 A at V IN 5 V, with thermal shutdown), so it protects Q101; it does not protect J2 or the heater
   wiring, which is what the fuse is for. The remark about the 3.3 V drive is not supported by the sheet and is
@@ -394,8 +396,12 @@ Part of the verification checklist. How to read an item, what the states mean an
   PWM-synchronous change is under 2 LSB on each.
 - **WB-09 A sensor wire shorted to battery burns R108 / R110 (N3).** In the repo: recorded, open (protect or document
   the repair). Raised in 2 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): board_checks.txt lines 1890 and 1905-1906 (all four boards): LSU_RT shorted
-  to 14.4 V puts 2286 mW in R108, LSU_IP to 14.4 V 567 mW in R110 and 422 mW in R108, at 24 V up to 8454 mW. Both are
+  **State: ACCEPTED** (2026-12-24, 7e181b4): the owner decided on 2026-12-22 (D4) to accept it: the resistors burn and
+  spare the chips, and a fuse in the wire would change the pump loop. The repair is in BUILD.md, end of section 6
+  (R108 47 ohm C17969, R110 62 ohm C17971, both 1206, as the BOM has them). PWR-18 keeps the bench check of Q20 at 24
+  V.
+  Before: FAIL (2026-12-21, 7ea0412): board_checks.txt lines 1890 and 1905-1906 (all four boards): LSU_RT shorted to
+  14.4 V puts 2286 mW in R108, LSU_IP to 14.4 V 567 mW in R110 and 422 mW in R108, at 24 V up to 8454 mW. Both are
   1206 thick film parts (scripts/ wideband.py 'R8': 'C17969', 'R10': 'C17971'), 1/4 W at 70 C (UNI-ROYAL data sheet
   V.3, page 4). Unchanged at 7ea0412; TODO.md lists it under known faults with protect-or-document still to decide.
   Checked twice more (2026-12-21); one correction. "No documented acceptance" is wrong as worded: VERIFICATION.md's

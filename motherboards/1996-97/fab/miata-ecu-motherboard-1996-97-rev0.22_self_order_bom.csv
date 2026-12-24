@@ -1,5 +1,5 @@
 Line,Item,Quantity,Designator,Manufacturer,Manufacture Part Number,LCSC Part Number,Required,Find it,Notes
-1,Harness header TE 178780-1,1,J1,TE Connectivity,178780-1,,Yes,https://www.digikey.com/en/products/result?keywords=178780-1,"Alternates 174915-6, 3-178780-6"
+1,Harness header TE 178780-1,1,J1,TE Connectivity,178780-1,C5166246,Yes,https://www.lcsc.com/product-detail/C5166246.html,"Few at LCSC (18 on 2026-12-21). Alternates 174915-6, 3-178780-6"
 2,"Pressure sensor 15-700kPa absolute, 5V, ratiometric analog out, unibody single port (867B)",1,U2,NXP,MPX5700AP,C90152,Yes,https://www.lcsc.com/product-detail/C90152.html,"Lies flat, marking side up, leads bent 90 deg down, held by 2 x M3 screws"
 3,"Wideband sensor header, JST PUD, 2x4, 2.0 mm, side entry (takes AEM harness 30-3427)",1,J2,JST,S08B-PUDSS-1,C412098,Yes,https://www.lcsc.com/product-detail/C412098.html,"Compare the harness wire colours with the print beside it before the first use; J2: Wideband sensor harness AEM 30-3427 (to a Bosch LSU 4.9). JST PUD side-entry header S08B-PUDSS-1. AEM pin: 1 trim (RT, green), 2 heater - (white), 3 common (VM, orange), 5 pump (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty"
 4,"Nut, M3, nylon-insert lock",2,,,M3 nylon-insert lock nut (DIN 985),,Yes,,"MAP sensor (U2) hold-down, on top of the sensor"

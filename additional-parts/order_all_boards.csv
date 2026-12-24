@@ -1,6 +1,6 @@
 Line,Item,Quantity,For,Manufacturer,Manufacture Part Number,LCSC Part Number,Required,Find it,Notes
 1,Harness header TE 174917-6,1,1989-95,TE Connectivity,174917-6,C592838,Yes,https://www.lcsc.com/product-detail/C592838.html,"Few in stock anywhere (LCSC had 32 on 2026-11-21): buy it first, before the boards; or salvage from a stock NA ECU or buy a clone"
-2,Harness header TE 178780-1,2,"1996-97, 1999-2000",TE Connectivity,178780-1,,Yes,https://www.digikey.com/en/products/result?keywords=178780-1,"Alternates 174915-6, 3-178780-6"
+2,Harness header TE 178780-1,2,"1996-97, 1999-2000",TE Connectivity,178780-1,C5166246,Yes,https://www.lcsc.com/product-detail/C5166246.html,"Few at LCSC (18 on 2026-12-21). Alternates 174915-6, 3-178780-6"
 3,Harness header TE 353830-5,1,2001-05,TE Connectivity,353830-5,,Yes,https://www.digikey.com/en/products/result?keywords=353830-5,Alternate 1123038-2
 4,"Jumper shunt, 2.54 mm",2,1989-95,BOOMELE(Boom Precision Elec),2.54 Short Circuit Cap,C5305,Yes,https://www.lcsc.com/product-detail/C5305.html,One per jumper header; which position each goes on is in the README's jumper table
 5,"Pin header, male, 1x3, 2.54mm, through-hole, vertical",1,1989-95,BOOMELE(Boom Precision Elec),2.54-1*3PPin,C49257,Yes,https://www.lcsc.com/product-detail/C49257.html,

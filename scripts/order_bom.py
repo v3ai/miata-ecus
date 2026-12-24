@@ -49,7 +49,7 @@ MB_EXTRA = [
 HARNESS = {
     'TE 174917-6': ('TE Connectivity', '174917-6', 'Few in stock anywhere (LCSC had 32 on 2026-11-21): buy it first, '
                     'before the boards; or salvage from a stock NA ECU or buy a clone', 'C592838'),
-    'TE 178780-1': ('TE Connectivity', '178780-1', 'Alternates 174915-6, 3-178780-6', ''),
+    'TE 178780-1': ('TE Connectivity', '178780-1', 'Few at LCSC (18 on 2026-12-21). Alternates 174915-6, 3-178780-6', 'C5166246'),
     'TE 176122-6': ('TE Connectivity', '176122-6', 'Alternate 4-174518-7', ''),
     'TE 353830-5': ('TE Connectivity', '353830-5', 'Alternate 1123038-2', ''),
 }

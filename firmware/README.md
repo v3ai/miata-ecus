@@ -63,11 +63,11 @@ A blank board starts with the 1989–93 settings.
 | Button | rusEFI engine type | Trigger | Injection | Ignition sense | Year-specific outputs |
 |---|---|---|---|---|---|
 | 1989-93 (NA6, 1.6) | `MAZDA_MIATA_NA6` | NA CAS: SGC on HALL2, SGT on HALL1 | batch, one driver per wire | none (1C is the starter signal) | none (VVT driver = purge, not driven) |
-| 1994-95 (NA8, 1.8) | `MAZDA_MIATA_NA94` | NA CAS | sequential | none (1C is the starter signal) | none (ALT driver = pressure regulator solenoid, not driven) |
+| 1994-95 (NA8, 1.8) | `MAZDA_MIATA_NA94` | NA CAS | sequential | none (1C is the starter signal) | none (VVT driver = purge, ALT driver = pressure regulator solenoid, neither driven) |
 | 1996-97 (NA8, OBD-II) | `MAZDA_MIATA_NA96` | NA CAS | sequential | none | O2 heater on the VVT driver |
-| 1999-2000 (NB1) | `MAZDA_MIATA_NB1` | NB crank on HALL1, cam on HALL2 | sequential | none | O2 heater on VVT, alternator field on ALT (control off by default) |
-| 2001-02 (NB2, VVT) | `UNUSED42` (the board's `MIATA_NB2_2001_02`): the NB2 preset without main relay or ignition sense | NB crank + VVT cam | sequential | none | VVT valve, alternator field (control off by default) |
-| 2003-05 (NB2, VVT) | `MAZDA_MIATA_NB2` | NB crank + VVT cam | sequential | 4S | VVT valve, alternator field (control off by default), main relay (3H) |
+| 1999-2000 (NB1) | `MAZDA_MIATA_NB1` | NB crank on HALL1, cam on HALL2 | sequential | none | O2 heater on VVT, alternator control on ALT (off by default) |
+| 2001-02 (NB2, VVT) | `UNUSED42` (the board's `MIATA_NB2_2001_02`): the NB2 preset without main relay or ignition sense | NB crank + VVT cam | sequential | none | VVT valve, alternator control (off by default) |
+| 2003-05 (NB2, VVT) | `MAZDA_MIATA_NB2` | NB crank + VVT cam | sequential | 4S | VVT valve, alternator control (off by default), main relay (3H) |
 
 **Pick the right NB2 button.** 2001-02 and 2003-05 use the same motherboard but are wired differently. rusEFI cuts
 fuel and spark while the ignition-sense input reads "off", so that input is only switched on for the years whose
@@ -95,7 +95,7 @@ up with it, press 2001-02 again after updating.
   - **Injector clamps.** A rev 0.10 or later daughterboard clamps each injector itself (a diode and a 16 V TVS back to the
     battery input). The injector current takes about 0.16 ms longer to fall than with the drivers' own clamp: check
     the injector dead time on the car. On a stock-wired 1989-93 car one clamp takes both injectors of its wire, twice
-    per cycle; what that means for temperature is in `VERIFICATION.md`, Rev 0.10.
+    per cycle; what that means for temperature is in [VERIFICATION.md](../VERIFICATION.md#board-temperature).
   - **Sequential mode on the stock wiring** (R38 / R39 not fitted) opens each wire once per cycle with a
     full-length pulse. The fuel is the same and the clamp heat is half. Not tried.
   - **JP1 / JP2 on PAIR (motherboards rev 0.12 to 0.18), and the earlier 1989-93 motherboards** (rev 0.6 to 0.11, which pair the injectors with 0 Ω
@@ -151,8 +151,8 @@ on this board, and the tables were made on other people's cars, so treat it as a
   IGN1 (coil 1&4) and IGN2 (coil 2&3) in wasted spark.
 - **COP conversion:** IGN3/IGN4 are assigned too (cylinder 2 on IGN3, cylinder 4 on IGN4), ready for coil-on-plug.
 - **Inputs:** SW1 = vehicle speed, SW2 = A/C switch, SW3 = clutch. The A/C and clutch switches close to ground, so
-  both inputs read active low against the motherboard's 12 V pull-ups R21 / R22 (fitted from rev 0.12; fit them by
-  hand on an earlier motherboard, or the firmware sees "A/C on" and "clutch pressed" all the time).
+  both inputs read active low against the motherboard's 12 V pull-ups R21 / R22 (fitted from motherboard rev 0.15 on
+  1989-95 and rev 0.11 on 1996-2005; fit them by hand on an earlier one, or the firmware sees "A/C on" and "clutch pressed" all the time).
 - **Sensors:** TPS, MAP (on-board MPX5700AP), CLT and IAT (stock Mazda sensors; a GM air-temperature sensor's curve is entered in TunerStudio), AUX3 spare (the old airflow meter input; unused). External 0-5 V wideband on AFR, used
   only if the CAN wideband is switched off.
   - **1989-93 manual cars have no TPS**, only a throttle switch: the TPS input reads 0 V and rusEFI reports the sensor
@@ -163,7 +163,8 @@ on this board, and the tables were made on other people's cars, so treat it as a
 
 ### Board facts the firmware pins (TunerStudio can't change them)
 - **Low-side enable (PA8):** the injector, idle, VVT, boost and alternator drivers sit behind a 5 V level shifter
-  whose enable is pulled up on the board, so they stay off through reset, boot, the bootloader and DFU. The firmware
+  whose enable is pulled up on the board, so they stay off through reset, boot, the bootloader and DFU (from rev 0.8 the
+  relay and tach drivers too, behind a second one on the same enable). The firmware
   releases them a few slow ticks (about 200 ms) after start, once every output is configured, and never while a
   fatal error is active. It also takes them off while rusEFI re-applies its pins after a configuration change (every
   Burn) and enables them again as soon as that's done, so a Burn with the engine running drops the outputs only for
@@ -192,7 +193,7 @@ on this board, and the tables were made on other people's cars, so treat it as a
   firmware had it as rusEFI's second bus, which made rusEFI's default CAN broadcast raise a critical error.
 
 ## Flashing the on-board wideband
-The wideband MCU (STM32F103C8, daughterboard rev 0.6) is programmed by the main MCU. Do it once on a new board, and
+The wideband MCU (STM32F103C8, from daughterboard rev 0.6) is programmed by the main MCU. Do it once on a new board, and
 again whenever the wideband firmware changes, with the engine off:
 - **In TunerStudio:** Popular Vehicles → **Flash on-board wideband**;
 - **or in the rusEFI console:** `wbo_uart_flash`. `wbo_uart_status` reports progress and the result.
@@ -223,7 +224,7 @@ also flash `miata_wbo_f103.bin` at 0x08000000 (from daughterboard rev 0.16 the p
 | IGN1 / IGN2 / IGN3 / IGN4 | PE1 / PE0 / PB9 / PB8 | J1-14..17 | ignition pins 1 / 3 / 2 / 4 |
 | INJ1 / INJ2 / INJ3 / INJ4 | PB7 / PB6 / PB5 / PB4 | J1-19, 22, 25, 28 | injection pins 1-4 |
 | IACV / VVT / BOOST / ALT | PB3 / PD7 / PD6 / PD5 | J1-31, 34, 37, 40 | idle solenoid / VVT or O2 heater / boost / alternator |
-| Low-side enable | PA8 | on board | fixed: open drain, low = the eight low sides above are enabled |
+| Low-side enable | PA8 | on board | fixed: open drain, low = the low sides are enabled (all but CEL) |
 | FP / MAINRLY / AC / FAN | PC14 / PC13 / PE6 / PE5 | J1-6..9 | fuel pump / main relay (2003-05) / A/C relay / fan |
 | CEL / TACH / LS7 | PE4 / PE3 / PE2 | J1-10..12 | check engine / tach / fan 2 |
 | HALL1 / HALL2 | PE7 / PE8 | J2-13, 14 | crank / cam (see the year table) |
@@ -232,7 +233,7 @@ also flash `miata_wbo_f103.bin` at 0x08000000 (from daughterboard rev 0.16 the p
 | TPS / MAP / CLT / IAT | PA4 / PA5 / PA6 / PA7 | J2-4..7 | ADC 4 / 5 / 6 / 7 |
 | AFR / AUX1 / AUX2 / AUX3 | PC4 / PC5 / PB0 / PB1 | J2-8..11 | AFR / spare / spare / MAF |
 | KNOCK | PA3 (ADC3) | J2-3 | software knock (on for NB) |
-| VBATT / VIGN | PA1 / PA2 | on board (VIGN from J1-3) | battery / ignition key sense (1989-95, 2003-05) |
+| VBATT / VIGN | PA1 / PA2 | on board (VIGN from J1-3) | battery / ignition key sense (2003-05 only; on 1989-95 it carries the starter signal, unused) |
 | CAN2 RX / TX | PB12 / PB13 | J2-27, 28 (bus) | CAN2 |
 | FLEX / N2O arm (rev 0.10) | PC6 / PC7 | J2-24, 25 | "Flex input (J2-24)" / "Nitrous arm (J2-25)": defined, not assigned until you set them up |
 | microSD (rev 0.10) | PB10 SCK / PB14 MISO / PB15 MOSI / PD13 CS | on board | SPI2, SD logging on in a fresh tune |
@@ -259,14 +260,17 @@ Read this before the engine runs for the first time.
    TunerStudio shows the wideband on CAN before you fit the sensor in the exhaust.
 4. **Trigger.** Crank with the injectors unplugged and look at the trigger log. If rusEFI won't sync, the hall
    input may need the opposite polarity: try the trigger "invert" settings.
-5. **Switch inputs** are 12 V inputs through a 22k/10k divider, with no pull-up. Check that your car's VSS, A/C
-   and clutch signals actually drive the line high. A signal that only pulls to ground needs the motherboard's
-   pull-up for that input fitted (R20-R22, 4.7k 0603, not fitted by default). Don't fit one on a line the car
-   drives to 12 V.
+5. **Switch inputs** are 12 V inputs through a 22k/10k divider.
+   - **A/C request and clutch:** the motherboard pulls them up to 12 V (R21 and R22, 4.7k 0603, fitted from rev 0.15 on
+     1989-95 and rev 0.11 on 1996-2005) and the firmware reads them active low, for switches that close to ground. In
+     TunerStudio each should read active only with the A/C on or the pedal down. If your car drives one of the wires to
+     12 V instead, take that resistor off and set the input to active high.
+   - **Vehicle speed** has no pull-up. Fit R20 (4.7k 0603, not fitted by default) only if the car's signal only pulls to
+     ground; never on a line the car drives to 12 V.
 6. **Battery voltage.** A rev 0.10 or later daughterboard measures VBATT at the battery input and should agree with a
    voltmeter on the ECU's supply pin. A rev 0.9 board measures after its reverse diode and fuse and reads about
    0.3-0.4 V low. Compare it with a voltmeter on the first start; on a rev 0.9 board the NB charging voltage sits
-   that much above the target, on a rev 0.10 board at the target.
+   that much above the target, on a rev 0.10 or later board at the target.
 7. **NB alternator: control ships off.** On NB cars the engine computer sets the charging voltage. Harness pin 1O
    (1999-2000) or 3M (2001-05) is a logic-level PWM input to the regulator inside the alternator (about 5 mA), not
    the field coil, so the ALT driver can run it. Check the wire once per car type before switching it on
@@ -274,7 +278,7 @@ Read this before the engine runs for the first time.
    1. ECU unplugged, key on: measure 1O / 3M to ground at the harness plug.
    2. **About 5 V or 12 V:** the alternator pulls it up. Turn on "Alternator control" in TunerStudio.
    3. **Near 0 V:** the board has to pull it up. On a rev 0.17 or later 1999-2000 / 2001-05 motherboard, fit D6
-      (1N4148W, SOD-123, cathode band toward R43) and R43 (1k 1206), right of J5; on an earlier board, a 1k resistor
+      (1N4148W, SOD-123, cathode band toward R43) and R43 (1k 1206), right of the MAP sensor on the current boards; on an earlier board, a 1k resistor
       in series with a 1N4148 from the add-on header's 5 V pin (anode) to its ALT pin. Then turn it on.
    4. First run: watch battery voltage. If it climbs past about 15 V, switch it off and invert the output.
    The pin, the PID, 250 Hz (as the stock ECU) and the 14.0 V target are already set up. Until it's on the car may
@@ -284,7 +288,7 @@ Read this before the engine runs for the first time.
 9. **Hard acceleration and the check engine light:** rusEFI logs a trigger timing warning when a tooth lands >10°
    from where it predicted it. In simulation that happened at 1526 rpm/s and not at 763 rpm/s (free revving). The engine keeps running; the light
    blinks the code for a few seconds, then the board's warning expiry clears it.
-10. **Outputs left alone:** the NA purge solenoid (1989-93), the pressure-regulator solenoid (1994-95) and the NB1
+10. **Outputs left alone:** the NA purge solenoid (1989-95), the pressure-regulator solenoid (1994-95) and the NB1
    VICS solenoid have no rusEFI function. They stay off unless you set them up as general-purpose PWM outputs.
 11. **Base timing.** Before the first drive, lock the timing (Ignition hardware: Timing Mode = fixed, Fixed Timing
    = 10), check it with a timing light on cylinder 1, and correct "Trigger Angle Advance" in the Trigger settings

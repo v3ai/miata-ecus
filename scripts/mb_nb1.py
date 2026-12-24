@@ -59,7 +59,7 @@ HARNESS = {
     '1H': '',
     '1I': 'OUT_LS7',     # A/C (condenser) fan relay
     '1J': '', '1K': '', '1L': '', '1M': '', '1N': '',   # 1K/1N: A/T, 1L: DLC - never drive
-    '1O': 'OUT_ALT',     # alternator field coil control (PWM)
+    '1O': 'OUT_ALT',     # alternator control: a logic-level PWM signal to the regulator in the alternator, not the field coil
     '1P': 'IN_SW2',      # A/C switch
     '1Q': '',            # charge warning lamp (not driven)
     '1R': 'OUT_FAN',     # radiator cooling fan relay

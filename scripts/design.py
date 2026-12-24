@@ -138,9 +138,9 @@ mcu = {
     '21': '+3V3A', '22': '+3V3A',
     '49': 'VCAP1', '73': 'VCAP2',
     '12': 'HSE_IN', '13': 'HSE_OUT', '14': 'NRST', '94': 'BOOT0',
-    # relay/lamp outputs from the top of the left edge (ULN2003 sits up-left). PC13/PC14 run through the backup
-    # power switch, which can supply 3 mA in total; the two ULN2003 inputs draw at most ~0.72 mA each at 3.3 V
-    # ((3.3 - 2 Vbe) / 2.7k), so 1.45 mA together, and relays need no speed (ST's limit there is 2 MHz).
+    # relay/lamp outputs from the top of the left edge. PC13/PC14 run through the backup power switch, which can supply
+    # 3 mA in total. Since rev 0.8 they drive two CMOS inputs of the level shifter U12 (SN74LVC4245A), no load to speak of
+    # (up to rev 0.7 a ULN2003), and relays need no speed (ST's limit there is 2 MHz).
     '1': 'LS7_CTL', '2': 'TACH_CTL', '3': 'CEL_CTL', '4': 'FAN_CTL', '5': 'AC_CTL',
     '7': 'MAINRLY_CTL', '8': 'FP_CTL',
     # rev 0.5: PB2 is BOOT1; pulled low so ST's DFU bootloader starts reliably (BOOT0 = 1, BOOT1 = 0)

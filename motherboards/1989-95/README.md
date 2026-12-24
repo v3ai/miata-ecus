@@ -51,7 +51,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
-| `scripts/` | The design source; `mb_make.sh` rebuilds the whole board |
+| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../README.md#rebuilding) |
 
 ## Case fit
 Stock NA case (same for 1990-95). Outline and holes come from the rusEFI microRusEFI NA plug-and-play board, which fits this case, measured against its known 48-pin header footprint, and from the early Hellen NA6 KiCad board (rev a/b), which uses the same Mazda case outline. H1 is a recessed boss: stack 3 M4 washers under the board.
@@ -70,7 +70,7 @@ Board: **154.0 × 161.5 mm**, 1.6 mm. The origin is the top-left corner and y po
 All holes are plated with a 7 mm pad and tied to GND, for M4 screws: 5.5 mm, and 5.0 mm at H1, as on the stock board. Harness header terminal 1A sits at (39.70, 18.13) mm (lower pin row).
 
 ## Harness header
-TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); rusEFI's 1990 page calls the second plug 3A-3Z. TE lists it as not currently available: desolder one from a stock ECU or use a clone. Fitted by hand.
+TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); rusEFI's 1990 page calls the second plug 3A-3Z. New from distributors or LCSC (C592838, few in stock), or desolder one from a stock ECU. Distributors describe it with two different pitches: check a listing against the footprint. Fitted by hand.
 
 | Pin | Net | Use | Stock function / note |
 |---|---|---|---|
@@ -82,9 +82,9 @@ TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); ru
 | 1J | `OUT_AC` | A/C relay | A/C relay |
 | 1L | `OUT_FAN` | fan relay | radiator fan relay |
 | 1M | `IN_SW1` | 12 V switch input 1 | vehicle speed sensor |
-| 1N | `HARN_1N` | option links R28 | manual cars: the stock throttle switch's idle contact (closes to ground at idle). 5 V only through R28 (not fitted), for a 0-5 V sensor on the stock plug |
+| 1N | `HARN_1N` | option link R28 | manual cars: the stock throttle switch's idle contact (closes to ground at idle). 5 V only through R28 (not fitted), for a 0-5 V sensor on the stock plug |
 | 1Q | `IN_SW2` | 12 V switch input 2 | A/C switch |
-| 1R | `HARN_1R` | jumper JP3 | A/C extra cooling fan relay (BLK/GRN) on 1990-91: second fan output through JP3 (position 90-93) |
+| 1R | `HARN_1R` | year link R40 | A/C extra cooling fan relay (BLK/GRN) on 1990-91: second fan output through link R40 (fitted on the 1989-93 version) |
 | 1V | `IN_SW3` | 12 V switch input 3 | clutch switch |
 | 2A | `GND` | ground |  |
 | 2B | `GND` | ground | power ground |
@@ -96,20 +96,20 @@ TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); ru
 | 2I | `HARN_2I` | jumper JP5 | stock: the igniter's signal INTO the ECU (the igniter drives the tachometer itself). JP5 open. |
 | 2K | `V5_EXT` | sensor 5 V reference (out; protected, short-to-battery proof) | 5 V sensor reference (protected harness 5 V) |
 | 2L | `HARN_2L` | option links R29 / R30 | manual cars: the throttle switch's other contact. R29 (fitted) to the spare analog AUX1, or R30 (not fitted) to the TPS input after a sensor conversion |
-| 2M | `IN_TPS` | TPS | automatics' TPS signal (a manual car's converted sensor comes in on 2L through R30) |
+| 2M | `IN_TPS` | TPS | throttle position sensor: 1994-95, and 1989-93 automatics (a 1989-93 manual car's converted sensor comes in on 2L through R30) |
 | 2N | `IN_AUX2` | spare analog 2 | stock narrowband O2 |
 | 2O | `HARN_2O` | jumper JP6 | airflow meter signal. JP6: AFM = the spare analog input (every year; the meter stays plugged in for its air-temperature sensor), BOOST = the fuel pump relay on a 1989-93 car whose meter comes out (linked to the pump contact in the meter plug) |
 | 2P | `IN_IAT` | air temperature (the stock sensor) | air temperature sensor in the airflow meter |
 | 2Q | `IN_CLT` | coolant temp |  |
-| 2R | `HARN_2R` | jumper JP4 | 1994-95: pressure regulator control solenoid, through JP4. Not connected on 1989-93 |
-| 2S | `HARN_2S` | jumper JP3 | 1994-95: condenser fan relay, second fan output through JP3 (position 94-95) |
+| 2R | `HARN_2R` | year link R42 | 1994-95: pressure regulator control solenoid, through link R42 (fitted on the 1994-95 version). Not connected on 1989-93 |
+| 2S | `HARN_2S` | year link R41 | 1994-95: condenser fan relay, second fan output through link R41 (fitted on the 1994-95 version) |
 | 2T | `OUT_FP` | fuel pump relay | fuel pump relay |
 | 2U | `OUT_INJ1` | injector 1 | 1989-93: two injectors on this wire, one driver. 1994-95: injector 1 |
 | 2V | `OUT_INJ2` | injector 2 | 1989-93: the other two injectors, one driver. 1994-95: injector 2 |
 | 2W | `OUT_IACV` | idle air valve |  |
 | 2X | `OUT_VVT` | PWM low side (VVT driver) | purge solenoid (VVT driver reused, set as purge / generic PWM) |
-| 2Y | `HARN_2Y` | jumper JP1 | 1994-95: injector 3 (JP1 on SEQ). 1989-93: empty until the car has one wire per injector |
-| 2Z | `HARN_2Z` | jumper JP2 | 1994-95: injector 4 (JP2 on SEQ). 1989-93: A/T control unit on automatics, never JP2 on SEQ there |
+| 2Y | `HARN_2Y` | year link R38 | 1994-95: injector 3, through link R38 (fitted on the 1994-95 version). 1989-93: empty until the car has one wire per injector |
+| 2Z | `HARN_2Z` | year link R39 | 1994-95: injector 4, through link R39 (fitted on the 1994-95 version). 1989-93: A/T control unit on automatics, never fit R39 there |
 
 Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 
@@ -171,7 +171,7 @@ Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 
 **Protection:** D1 (and D2 where the VVT driver runs a coil) freewheel the PWM valve coils into their own +12 V feed, and D5 does the same for a boost valve on the add-on header, so the drivers don't absorb the turn-off energy. F4 fuses the add-on header's +12 V pin (1.1 A hold: a boost valve draws about 0.5 A).
 
-**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from rev 0.12; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
+**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from motherboard rev 0.15 for 1989-95 and rev 0.11 for 1996-2005; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
 
 **Throttle position sensor (manual cars):** the 1989-93 manual cars have no throttle position sensor, only a two-contact switch. The ECU calculates fuel from the MAP sensor, so the car runs without one, but rusEFI then flags the throttle sensor as failed and drops closed-loop idle, throttle-based acceleration fuel and overrun fuel cut. A 0-5 V sensor fits on the stock wiring, as on rusEFI's Hellen NA6 and MRE boards: the switch plug has three wires, the idle contact (1N), ground (2D) and the full-throttle contact (2L), and a sensor needs 5 V, ground and a signal. **Board links:** fit R28 (0R 0805) to put the protected 5 V on 1N, and move the 0R from R29 to R30 so that 2L goes to the TPS input instead of AUX1. Until R28 is fitted, 1N is open: with the stock switch fitted, 5 V on 1N would be shorted to ground at every idle. **Sensor:** a Kia sensor with the same 3-pin Mazda plug (0K01118911 and the others in the self-order BOM) plugs into the stock plug, on a printed mount (Thingiverse 3414132, print in ASA); or Flyin' Miata's TPS upgrade kit. **Before fitting R28,** unplug the switch and check on your car which plug wire reaches 1N, 2L and 2D, and on the sensor which pins are the ends of its track (constant resistance between them at any throttle): those must meet 1N and 2D, and the third (the wiper) 2L. In TunerStudio, calibrate the throttle closed and wide open (a reversed sensor calibrates the same way). **Automatics** already have a sensor on 2M (with its 5 V on 2K): leave R28 and R30 off. Every part is in the self-order BOM.
 
@@ -185,12 +185,12 @@ Not connected: 1A, 1D, 1F, 1I, 1K, 1O, 1P, 1S, 1T, 1U, 2H, 2J.
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.27_for-YEARS_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-1989-95-rev0.27_for-YEARS_self_order_bom.csv`): the harness header (new: TE 174917-6, LCSC C592838, few in stock; or salvage one from a stock ECU), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
 - The case needs cut-outs in its bottom edge for the wideband plug, the add-on header's plug, USB-C and the MAP hose.
 
 ## Still to verify
 - The case geometry: hole centres and header 1A position, with calipers on a stock case.
 - Your car's fan wiring: early cars switch the fan relay on 1R, later ones on 1L; both are driven (fan and spare outputs).
-- LCSC stock for the extended parts (C127367, C277684, C587650, C3020560, C410772, C960026, C3406).
+- LCSC stock for the harness header (C592838), the MAP sensor (C90152), J2 (C412098), J5 (C495200), the USB-C socket (C3020560) and the fuses F1 (C19078763) and F4 (C883150).
 - Harness pins 1N and 2L on a 1989-93 car: with the throttle switch unplugged, which plug wire reaches each (the rusEFI sources give 1N = idle contact, 2D = ground, 2L = full-throttle contact). Do this before fitting R28.
 - The TPS conversion on a manual car: the sensor and mount against your throttle body, and the sensor's output across the throttle travel (calibrate closed and wide open in TunerStudio).

@@ -2,16 +2,20 @@
 
 **Date:** 2026-10-30; full-firmware emulation, expanded circuit and board checks 2026-11-02; rev 0.7 and 0.8 fixes 2026-11-03; rev 0.9 layout 2026-11-03; rev 0.10 2026-11-13; wideband connector, emulation re-run and pictures 2026-11-14; plug photograph and other
 boards 2026-11-15; clamp TVS stock, the open choices decided, and one driver per 1989-93 injector wire, 2026-11-15; the castellated
-module and its motherboards, 2026-11-20.
-**Boards:** daughterboard rev 0.10; motherboards 1989-95 rev 0.13, 1996-97 / 1999-2000 / 2001-05 rev 0.9. The boards ordered in November 2026 are the earlier set (daughterboard rev 0.9), kept in `ordered-boards/2026-11/`; what this review means for them is under [Rev 0.10](#the-ordered-rev-09-boards).
-These revisions carry the fixes this review called for (see [Rev 0.5 changes](#rev-05-changes-and-re-verification),
+module and its motherboards, 2026-11-20. Later work is in dated sections of its own, up to 2026-12-24.
+**Boards:** the current ones are daughterboard rev 0.16 and motherboards rev 0.27 (1989-95), 0.22 (1996-97), 0.24 (1999-2000) and 0.23
+(2001-05). This file grew with the design. Each section holds for the revision it names, not for later ones by itself; the Summary, the
+method table and the pinout and firmware findings below go up to daughterboard rev 0.10 and motherboards rev 0.13 (1989-95) / 0.9
+(1996-2005). What is still to be verified on the current boards is in the [checklist](verification/README.md). The boards ordered in November 2026 are the earlier set (daughterboard rev 0.9), kept in `ordered-boards/2026-11/`; what this review means for them is under [Rev 0.10](#the-ordered-rev-09-boards).
+They carry the fixes this review called for (see [Rev 0.5 changes](#rev-05-changes-and-re-verification),
 [Rev 0.6](#rev-06-stm32f103-wideband-controller), [Rev 0.7](#rev-07-fixes-for-the-2026-11-02-findings),
 [Rev 0.8](#rev-08-driver-temperature-and-protected-outputs) and
 [Rev 0.10](#rev-010-six-layers-injector-clamps-card-socket-two-more-inputs-2026-11-13)).
 The review itself was first run on daughterboard rev 0.4 and the previous motherboards.
 **Firmware:** `firmware/` on rusEFI `1374bd07`.
 
-Nothing here has been built yet, so this is a desk and simulation review. It covers:
+None of the current boards has been built (one pair of an earlier set, a 1996-97 motherboard rev 0.7 with a rev 0.9 daughterboard, runs a
+car), so this is a desk and simulation review. It covers:
 - every pin and connection, checked against independent references;
 - every chip checked against its datasheet;
 - all five motherboard + daughterboard combinations, simulated with real engine signals running the board's own
@@ -82,7 +86,8 @@ Nothing here has been built yet, so this is a desk and simulation review. It cov
   Speeduino's boards run it: one driver for the two injectors on each wire (no shunts on JP1 and JP2), batch firing.
   No board changes. It is the hottest arrangement for this board: with 20 mH injectors the clamp TVS is inside its
   rating at a sustained 7200 rpm only below 34-47 °C around the board (61-72 °C at 5000 rpm; 88-97 °C with 8 mH
-  injectors). Sequential mode on the same wiring, or one wire per injector, lowers it. See
+  injectors). Those are the socketed module's figures; soldered to its motherboard (rev 0.13 on) they are 31, 59 and 85 °C
+  ([Board temperature](#board-temperature)). Sequential mode on the same wiring, or one wire per injector, lowers it. See
   [1989-93: one driver per injector wire](#1989-93-one-driver-per-injector-wire-2026-11-15).
 - **External review (2026-11-12).** Found two faults the simulations couldn't see, both now fixed in firmware: 1989-95
   pin 1C is the starter signal, not ignition-on (the engine would have died when the key left START), and the fuel pump
@@ -98,7 +103,7 @@ Nothing here has been built yet, so this is a desk and simulation review. It cov
 | MCU pins | Power, VCAP, VDDA, BOOT0, crystal; alternate functions (USART3 PD8/PD9, CAN2 PB12/13, USB PA11/12, USART6 PC6/7, ADC channels, ADC3 on PA3) | OK (PB2 and PC13/14 fixed in rev 0.5) |
 | Wideband MCU | Rev 0.6: STM32F103C8 pins (`scripts/wideband.py` U2_PADS) against our port of rusEFI's wideband firmware (`firmware/wideband/miata_f1`: ADC channels, heater/pump PWM timers and remap, LEDs, the three ESR drives, CAN, UART, ID straps, crystal, BOOT1) | Matches; floating ID straps give CAN index 0, as rusEFI expects |
 | Datasheets | Every active part and sensor: supply, logic levels, current, thermal, pin functions (full notes: datasheet review, summarised below) | See findings |
-| Engine simulation | `firmware/board/tests/test_miata_ecu.cpp`: the board's real configuration code inside rusEFI's unit-test engine, all five years (2001-02 and 2003-05 separately). Real NA CAS and NB2 crank+cam logic-analyser captures, plus running from cranking to 6500 rpm with realistic acceleration, then the rev limiter. Every output edge recorded and checked against crank angle | 18/18 tests pass (rev 0.5 pins) |
+| Engine simulation | `firmware/board/tests/test_miata_ecu.cpp`: the board's real configuration code inside rusEFI's unit-test engine, all five years (2001-02 and 2003-05 separately). Real NA CAS and NB2 crank+cam logic-analyser captures, plus running from cranking to 6500 rpm with realistic acceleration, then the rev limiter. Every output edge recorded and checked against crank angle | 18/18 tests pass (rev 0.5 pins). With the later test of the 2001-02 button there are 19; all 19 passed in CI on 2026-12-12 (Firmware run 49003016947, 718b06d). The sections below that say 18 are of earlier runs |
 | End to end | `firmware/tools/sim_report.py`: for each year, the tune the firmware builds → STM32 pin → driver → J1/J2 → motherboard → harness cavity, compared with the cavity the references say carries that function. The expected cavities are a hand-written table of the functions the firmware drives or reads (not purge, pressure regulator, VICS or power pins). It follows the motherboards' fitted 0R links | 119/119 OK (6 configurations) |
 | Circuits | `firmware/tools/circuit_sim.py` (ngspice), as built: hall inputs at 7200 rpm and shorted to battery, 12 V switch inputs with and without the pull-up option, CLT/IAT network −20…120 °C through the firmware's conversion, injector / idle / VVT turn-off, 1989-93 paired injectors with the TVS, relay-driver key-off back-feed, kick-back and a load dump on the relay feeds (each TVS at the bad end of its tolerance), logic supply under load dump, ISO pulse 2a, jump start and a sustained overvoltage, knock amplifier | 20 OK, 3 CHECK (switch inputs at 9 V cranking, knock clipping), 6 REF (rev 0.4 or no-fix references), 0 FAIL. Details in [Rev 0.5 changes](#rev-05-changes-and-re-verification) |
 | Board layout | Every board regenerated from the design scripts, autorouted, schematic netlist compared pad by pad with the design, KiCad DRC | See [Rev 0.5 changes](#rev-05-changes-and-re-verification) |
@@ -218,8 +223,8 @@ re-checked as listed. Refs are the new board's.
 | H4 | 2003-05 key-off back-feed through the ULN2003 clamp diodes | **Daughterboard:** ULN2003 COM now goes to an SMAJ33A TVS (D11, 400 W, breakdown 36.7-40.6 V) instead of +12V. (A first draft used a 33 V zener; review found that a 35 V load dump on the battery-fed relay feeds would push current through it, and a failed-short zener would switch every relay on) | Key off: **0 mA** into the ECU (was 81 mA). Relay kick-back peaks at 42.6 V with the TVS at maximum breakdown (ULN limit 50 V). 35 V load dump on the relay feeds, TVS at minimum breakdown: **0 mA** into it |
 | M1 | 1989-93: one driver carried two injectors (about 2 A, plus about 1 W of clamp energy at 7000 rpm) | **1989-93 motherboard:** two drivers per harness wire (R23: INJ1 + INJ4 on 2U; R24: INJ2 + INJ3 on 2V), plus an SMCJ40A clamp per wire (D3/D4, about 48 V, below the drivers' 63 V). **Firmware:** all four outputs in batch mode. rusEFI fires cylinder 1's output with cylinder 4's and 3's with 2's, so each pair switches together. 2Y/2Z (2Z = the A/T unit) only through not-fitted links R25/R26, for a sequential conversion | **0.99 A per driver** (was 1.96 A); **0 mW** in the drivers' clamps, 1.0 W in the SMC TVS at 7000 rpm, even with a 2 µs turn-off skew. Engine sim: the paired outputs switch edge for edge at 900-6500 rpm. **2026-11-15:** with a rev 0.10 daughterboard a 1989-93 car is back to one driver per wire, by the owner's decision ([what it means](#1989-93-one-driver-per-injector-wire-2026-11-15)) |
 | M2 | Ignition-wake path unclamped; TVS clamp above the buck's 44 V maximum; C16 a 16 V part | **Daughterboard:** D7 and D8 now feed a 0.5 A PTC (F1; Hellen's power-module part), then an SMAJ33A (D12) on +12V. Its breakdown (36.7 V minimum) sits above the 35 V load-dump clamp, so the input TVS D6 takes that energy and D12 only catches fast spikes and the ignition-wake path. (A first draft used an SMAJ26A, which review found would conduct for the whole 400 ms load dump.) C16 is 10 µF / 50 V. D9 catch diode is a 60 V SS36 | +12V peaks with D12 at maximum breakdown: **34.2 V** (ISO 16750 suppressed load dump), **36.4 V** (ISO 7637 pulse 2a), 23.5 V (24 V jump start): all under the buck's 44 V. Energy into D12 at its minimum breakdown: **0 mJ** in all three. A sustained 39 V regulator failure puts 9 A through F1, which trips; below about 37 V nothing on +12V conducts |
-| M3 | Fuel pump and main relay on the backup-domain pins PC14/PC13 | **No change, after checking the numbers.** ST limits these pins because their power switch can supply only 3 mA in total, and says not to drive LEDs from them. The two ULN2003 inputs draw at most about 0.72 mA each at 3.3 V ((3.3 V − 2 Vbe) / 2.7 kΩ), 1.45 mA together, and relays are DC, so the 2 MHz limit doesn't matter. (Moving them to PC0/PC1 was tried: the lines had to cross the crystal and the board would not route cleanly) | Calculation; end-to-end check (2T, 3H) |
-| M4 | Switch inputs can't read ground-switching signals | **Motherboards:** R20-R22, 4.7 kΩ 0603 12 V pull-ups on VSS / A/C / clutch, **not fitted** by default (a switch that drives 12 V must not have one). Fit per car. (A first draft used 2.2 kΩ, 94 mW at 14.4 V against the 0603's 100 mW) | With a pull-up fitted, a ground-switching signal reads 3.02 V high / 0.04 V low at 14 V, 44 mW in the resistor. At 9 V (cranking) it reads 1.89 V, the same marginal case as a 12 V switch at 9 V |
+| M3 | Fuel pump and main relay on the backup-domain pins PC14/PC13 | **No change, after checking the numbers.** ST limits these pins because their power switch can supply only 3 mA in total, and says not to drive LEDs from them. The two ULN2003 inputs draw at most about 0.72 mA each at 3.3 V ((3.3 V − 2 Vbe) / 2.7 kΩ), 1.45 mA together, and relays are DC, so the 2 MHz limit doesn't matter. (Moving them to PC0/PC1 was tried: the lines had to cross the crystal and the board would not route cleanly.) **Since rev 0.8** the two pins drive CMOS inputs of the level shifter U12 (SN74LVC4245A), no load to speak of, and the relays sit on ZXMS6004FF drivers | Calculation; end-to-end check (2T, 3H) |
+| M4 | Switch inputs can't read ground-switching signals | **Motherboards:** R20-R22, 4.7 kΩ 0603 12 V pull-ups on VSS / A/C / clutch, **not fitted** by default (a switch that drives 12 V must not have one). Fit per car. (A first draft used 2.2 kΩ, 94 mW at 14.4 V against the 0603's 100 mW.) **Since motherboard rev 0.15 (1989-95) / 0.11 (1996-2005)** R21 (A/C) and R22 (clutch) are fitted and the firmware reads both active low; only R20 (vehicle speed) is not | With a pull-up fitted, a ground-switching signal reads 3.02 V high / 0.04 V low at 14 V, 44 mW in the resistor. At 9 V (cranking) it reads 1.89 V, the same marginal case as a 12 V switch at 9 V |
 | — | Crank/cam wire shorted to battery would destroy PE7/PE8 (no clamp on 5 V-tolerant pins) | **Daughterboard:** 1N4148WS from each hall input to +3V3 (D13/D14), after the 4.7 kΩ | Shorted to 14 V: pin at 3.9 V, 2.2 mA (was 14.4 V). At 24 V: 3.95 V, 4.3 mA. Normal signal still 0.28 / 3.81 V with 7.8 µs delay at 7200 rpm |
 | — | AUX header J5-15 carried VBAT_IN off the board unfused | **Motherboards:** F4, 0.5 A PTC (Hellen's output-module part) | Netlist |
 | — | Buck output capacitance about 20 µF (TI example 47 µF) | **Daughterboard:** third 10 µF (C59) | — |
@@ -836,11 +841,21 @@ clamp TVSs (150 °C) to 96 °C air in sequential years and **31 °C** on a stock
 sustained high load.
 **Unchecked:** measure the module on a motherboard in its case at load before relying on these figures.
 
-What that means (rev 0.11 figures; rev 0.13 above):
+**The current boards (2026-12-24).** The same model on daughterboard rev 0.16 soldered to motherboard 1989-95 rev 0.27 and to 1996-97
+rev 0.22 gives the rev 0.13 table again, within 1 °C, on both. The 1999-2000 and 2001-05 boards were not run. Air around the board at
+which a part reaches its rating:
+
+| | Clamp TVS, 150 °C: 20 mH, 7200 rpm | 20 mH, 5000 rpm | 8 mH, 7200 rpm | Processor, 105 °C: 20 mH, 7200 rpm | 8 mH, 7200 rpm |
+|---|---|---|---|---|---|
+| Sequential (1994-2005, or one wire per injector) | 96 °C | 106 °C | 115 °C | 62 °C | 70 °C |
+| 1989-93, one driver per wire, batch (as the year button sets it) | **31 °C** | 59 °C | 85 °C | 44 °C | 61 °C |
+| 1989-93, one driver per wire, sequential mode | 76 °C | 90 °C | 103 °C | 58 °C | 67 °C |
+
+What that means (rev 0.11 figures, of the socketed module; for the current one use the table above):
 - **The board as a whole warms by 23-46 °C at sustained high rpm.** The earlier, per-part estimates missed this. It
-  matters most for the processor: the STM32F407VGT6 is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C
+  matters most for the processor: the STM32F405VGT6 (the STM32F407VGT6 up to rev 0.11) is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C
   junction; suffix 7: −40 to 105 °C ambient, 125 °C junction, per ST's ordering information and ST's own forum). It is inside that up to about 65-73 °C air in sequential years and 49-60 °C on a stock-wired 1989-93 car. The
-  VGT7 grade (125 °C junction) fits the same pads and was in stock at LCSC on 2026-11-13 at about five times the price.
+  STM32F407VGT7 (125 °C junction) fits the same pads and was in stock at LCSC on 2026-11-13 at about five times the price.
   Decided 2026-11-15: the standard grade stays, as on every other board read
   ([research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md)).
 - **Clamp TVSs** (150 °C since 2026-11-15): inside their rating to 98-107 °C air on sequential cars. On a
@@ -1247,6 +1262,23 @@ Desk work only; nothing here has been tested on hardware.
   and at 24 V to 10.5 V (8.7 V). Its regulator is rated to 45 V and the inputs stay clamped; what hangs on the add-on header's 5 V pin sees that voltage.
 - **To test:** short J5-4 to ground with a trigger simulator running (PWR-01); try a TE 174917-6 in a bare board (MB-03).
 
+### Daughterboard rev 0.11, 0.12 and 0.14 (2026-11-18 to 2026-11-23, written up 2026-12-24)
+
+These three revisions had no record of their own here. Rev 0.13 is under [Board temperature](#board-temperature) and the
+[lands for the castellated module](#motherboards-rev-016--012-lands-for-the-castellated-module-2026-11-20), rev 0.15 and 0.16 have their own sections. What each
+changed is in the [daughterboard README](daughterboard/README.md); the checks below were run on 2026-12-24 on the released
+rev 0.16 board, which carries all three.
+
+- **Rev 0.11: no via in or within 0.1 mm of an SMD pad; R110 is 62 ohm.** `jlc_fab_check.py` finds no via at a pad; the BOM lists C17971 for R110.
+- **Rev 0.12: processor STM32F405VGT6** (C56621, before STM32F407VGT6) **and CAN transceivers TJA1042T/3** (C132227, before TCAN1042V-Q1).
+  `check_mcu_pins.py` compares the pin map with ST's pin data for the F405, F407 and F427: no difference on any pin used. The firmware build is the
+  F407 one. Results above that name the F407 or the TCAN1042 are of the boards before.
+- **With rev 0.12 the firmware reads the A/C request and the clutch switch active low,** and motherboards rev 0.15 (1989-95) / 0.11 (1996-2005) fit their
+  pull-ups R21 and R22. The reason is the stock ECU's terminal tables: battery voltage with the switch open, under 2.5 V with it closed, for
+  1989-95 1Q / 1V, 1996-97 1K and 2001-05 4F / 4I, and the 1999-2000 wiring diagram for 3I. **Those pages are not kept in this repository**, and
+  1996-97 1L and 1999-2000 1P have no table and are taken to be the same. To check on each car: the wire goes to ground with the switch operated.
+- **Rev 0.14: silkscreen only.** `silk_clean.py --check` finds nothing on a pad, a part, other print or the edge.
+
 ### Motherboards rev 0.24 / 0.20 / 0.21: AEM's harness connector again (2026-12-21)
 
 Desk checks only: nothing of this revision has been built, and no harness has been plugged in.
@@ -1494,7 +1526,8 @@ the board, without / with the header pins as a heat path):
   "2 injectors, 1 driver"): 2.28 A through the driver, peak 32.1 V; in the worst case 36.0 V, where the driver's
   own clamp is just reached and takes nothing.
 - The driver beside that clamp carries both injectors: 0.55 W instead of 0.14 W.
-- Air around the board at which a part reaches its rating, by sustained engine speed (20 mH):
+- Air around the board at which a part reaches its rating, by sustained engine speed (20 mH; the socketed module of the time, for the
+  soldered one see [Board temperature](#board-temperature)):
 
 | Sustained rpm | Clamp TVS reaches 150 °C at | Processor reaches 105 °C at |
 |---|---|---|
@@ -1559,15 +1592,15 @@ IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 no
 | # | Issue | What to do |
 |---|---|---|
 | A3 | **Injector inductance is not known** (rev 0.10 audit). Every clamp energy and board temperature scales with it; 8 mH and 20 mH are both plausible | Measure one injector with an LCR meter, unplugged, before sustained high rpm. Near 8 mH: nothing to do. Near 20 mH on a 1989-93 car: see the next row |
-| Heat | **Board temperature at sustained high rpm** (rev 0.10 model, 20 mH injectors): the processor's 105 °C junction is reached at 65-73 °C air around the board (sequential years) or 49-60 °C (stock-wired 1989-93). On a stock-wired 1989-93 car the clamp TVS reaches its 150 °C first: at 34-47 °C at a sustained 7200 rpm, 61-72 °C at 5000 rpm | Decided 2026-11-15: the standard processor stays, the motherboard gets no clamps, and a stock-wired 1989-93 car has one driver per injector wire as on the open designs. For sustained high rpm on such a car: injection mode Sequential, or one wire per injector ([1989-93: one driver per injector wire](#1989-93-one-driver-per-injector-wire-2026-11-15)). Measure an injector's inductance, and a board's temperature at full load on the first car |
+| Heat | **Board temperature at sustained high rpm** (model of the soldered module, 20 mH injectors): the processor's 105 °C junction is reached at 62 °C air around the board (sequential years) or 44 °C (stock-wired 1989-93). On a stock-wired 1989-93 car the clamp TVS reaches its 150 °C first: at 31 °C at a sustained 7200 rpm, 59 °C at 5000 rpm | Decided 2026-11-15: the standard processor stays, the motherboard gets no clamps, and a stock-wired 1989-93 car has one driver per injector wire as on the open designs. For sustained high rpm on such a car: injection mode Sequential, or one wire per injector ([1989-93: one driver per injector wire](#1989-93-one-driver-per-injector-wire-2026-11-15)). Measure an injector's inductance, and a board's temperature at full load on the first car |
 | A1 | **Ordered rev 0.9 daughterboards have no series resistor at the driver inputs** (ST asks for 150 Ω minimum) | Rework by hand, or accept it knowingly: [The ordered rev 0.9 boards](#the-ordered-rev-09-boards) |
 | J2 | **No AEM harness has been plugged into a board.** The connector series (JST PUD) is from AEM's instructions, and a photograph of the plug agrees with the board's pin numbering | With a harness in hand, check the wire colours from the wire side (lock up: green, orange, red, empty over white, empty, black, brown) and against the print beside J2 |
-| M5 | **NB alternator control wire: may need a pull-up.** Corrected 2026-11-12: 1O (NB1) / 3M (NB2) is a logic-level PWM input to the regulator inside the alternator, not the field coil (stock 1999 ECU scoped at 250 Hz; working MS3 and ECUMaster set-ups use a low side with a 1k pull-up to 5 V, about 5 mA). The old worry, 3-5 A of field current, doesn't apply: the VND7NV04 drives it easily. What isn't known is whether the alternator pulls the wire up itself. Firmware ships control off, at 250 Hz | Key on, ECU unplugged: measure 1O / 3M to ground. About 5 or 12 V: turn on "Alternator control". Near 0 V: fit D6 (1N4148W) and R43 (1k) right of J5 (rev 0.17 and later; on an earlier board 1k + 1N4148 from AUX J5-14, 5 V, anode, to J5-4, OUT_ALT), then turn it on. First run: if the battery goes past about 15 V, switch it off and invert the output. The footprints are on the NB boards from rev 0.17 |
+| M5 | **NB alternator control wire: may need a pull-up.** Corrected 2026-11-12: 1O (NB1) / 3M (NB2) is a logic-level PWM input to the regulator inside the alternator, not the field coil (stock 1999 ECU scoped at 250 Hz; working MS3 and ECUMaster set-ups use a low side with a 1k pull-up to 5 V, about 5 mA). The old worry, 3-5 A of field current, doesn't apply: the VND7NV04 drives it easily. What isn't known is whether the alternator pulls the wire up itself. Firmware ships control off, at 250 Hz | Key on, ECU unplugged: measure 1O / 3M to ground. About 5 or 12 V: turn on "Alternator control". Near 0 V: fit D6 (1N4148W) and R43 (1k), right of the MAP sensor on the current boards (rev 0.17 and later; on an earlier board 1k + 1N4148 from AUX J5-14, 5 V, anode, to J5-4, OUT_ALT), then turn it on. First run: if the battery goes past about 15 V, switch it off and invert the output. The footprints are on the NB boards from rev 0.17 |
 | M6 | ~~ULN2003 at full load~~ **Resolved in rev 0.8:** the relay, lamp and tach outputs are seven ZXMS6004FF protected low sides (hottest, the NB1 VICS solenoid: Tj 102 °C at 85 °C ambient) | — |
-| Tach | 1989-95 tach cavity 2I: our board drives it as an output (as Hellen does); the wiki tables call it an input | Kept as an output. Check the wiring diagram; if the igniter feeds 2I, set the tach output to none |
+| Tach | 1989-95 tach cavity 2I: Hellen drives it as an output; the wiki tables call it an input | Treated as an input: the firmware sets no tach output on these years, and since rev 0.12 the board joins its tach driver to 2I only through jumper JP5, left open. Confirm on the wiring diagram |
 | Switch inputs at cranking | ~~2.09 V at the MCU at 9 V~~ **Resolved in rev 0.8:** 22k/10k dividers give 2.81 V, above ST's tested 2.31 V | — |
 | Supply | **MPX5700AP (MAP sensor, every motherboard) is NRND at ST**, which took over NXP's sensor line in 2026 (LCSC 191, Mouser 74 on 2026-10-31) | Kept for this revision: buy the sensors you need now. Next motherboard revision: add a connector for an external MAP sensor, fed from the protected 5 V sensor supply |
-| Supply | **Harness headers:** TE lists all four as "not currently available"; 176122-6 (1999-2000) and 178780-1 (1996-97) are obsolete at Mouser. 174915-6 (76-pin, Mouser 263) and 353830-5 (72-pin, Mouser 252) are still stocked | Buy the headers ahead. Next revision: fit the 1996-97 board with 174915-6, and consider moving the 1989-95 and 1999-2000 boards to it as rusEFI's Hellen boards do (fit-check a real plug first) |
+| Supply | **Harness headers.** Corrected 2026-12-21: 174917-6 (1989-95), 178780-1 (1996-2000) and 353830-5 (2001-05) are Active at TE; "not currently available" on TE's pages is its own web shop. Distributors held stock of all three that day; LCSC had 32 of C592838 and 18 of C5166246. The 64-position 176122-6 is no longer used | Stock is finite: buy the headers ahead ([ORDERING.md](ORDERING.md#1-before-you-order)) |
 
 ### Minor (not changed)
 - **AMS1117:** rated 0 °C minimum (resolved in rev 0.7: U4 is now an LDL1117S33R, rated −40 °C).
@@ -1577,22 +1610,23 @@ IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 no
 - **MPX5700AP:** the 15.6 kΩ divider loads it beyond its 0.1 mA typical source current above about 210 kPa. Only
   relevant with boost.
 - **NB charge-warning lamp** (NB1 1Q, NB2 3U) is not driven.
-- **CAN transceivers** (resolved in rev 0.8): TCAN1042V-Q1, −40 to 125 °C, bus pins ±58 V.
-- **PTC voltage ratings:** F1-F4 on the motherboards are 24-30 V parts; the daughterboard's F1 is now a 33 V part
-  (rev 0.5b). A PTC only sees the full voltage once tripped; the TVSs keep transients near 33-35 V.
+- **CAN transceivers** (resolved in rev 0.8): TCAN1042V-Q1, −40 to 125 °C, bus pins ±58 V; since rev 0.12 NXP TJA1042T/3, ±58 V too.
+- **PTC voltage ratings:** on the motherboards F1-F3 are 30 V parts and F4 a 33 V part, as is the daughterboard's F1. A PTC only sees the full voltage once tripped; the TVSs keep transients near 33-35 V.
 - **O2 heater on OUT_VVT (1996-97, NB1)** is continuous DC. Its cold inrush (unverified) is likely within the
   driver's current limit (simulated: 4.6 A against the VND7NV04's 6 A minimum); if not, the driver limits it and the heater warms more slowly.
 - **Floating MCU-side inputs:** while the MCU is in reset or a bootloader, the shifter's MCU-side inputs float. Its outputs are disabled then, so this only costs a little supply current. When a configuration change releases a control pin, rusEFI briefly sets it to pull-up before the board's hook parks it low again (well under a millisecond, far shorter than an injector's opening time).
 
 ## Safety review: current, faults and fuses
-**Fuses on the boards:**
+Brought up to the current boards on 2026-12-24 (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23).
+
+**Fuses on the boards** (all resettable; hold / trip at 25 °C, less when hot):
 | Fuse | Board | Protects |
 |---|---|---|
-| F1, 0.5 A PTC (new) | daughterboard | logic supply: buck, sensor 5 V, relay-driver clamp |
-| F1, 2 A PTC | every motherboard | LSU heater supply |
-| F2, 2 A PTC | NB1, NB2 | idle valve +12 V feed |
-| F3, 2 A PTC | NB2 | VVT valve +12 V feed |
-| F4, 0.5 A PTC (new) | every motherboard | AUX +12 V pin J5-15 (now J5-13) |
+| F1, 1.1 / 2.2 A, 33 V | daughterboard | logic supply: buck and the two sensor 5 V regulators |
+| F1, 5 / 10 A, 30 V | every motherboard | LSU heater supply, J2-8 |
+| F2, 2 A hold, 30 V | NB1, NB2 | idle valve +12 V feed |
+| F3, 2 A hold, 30 V | NB2 | VVT valve +12 V feed |
+| F4, 1.1 / 2.2 A, 33 V | every motherboard | add-on header +12 V pin, J5-15 |
 
 Injector, coil and relay currents come from the car's own fused feeds (the EGI/ECU fuse and main relay, the relay and
 lamp circuits). The ECU only switches their ground side, through current-limited drivers.
@@ -1600,13 +1634,13 @@ lamp circuits). The ECU only switches their ground side, through current-limited
 **Normal current:**
 | Load | Current |
 |---|---|
-| ECU logic | about 0.25 A at 13.8 V (F1 holds 0.5 A) |
-| LSU heater | about 0.6 A average once warm, ramped by the wideband firmware; up to about 4 A briefly when cold |
+| ECU logic | about 0.25 A at 13.8 V, 0.45 A at 8 V while cranking (F1 holds 1.1 A; 0.71 A at 60 °C, 0.52 A at 85 °C) |
+| LSU heater | about 0.6 A average once warm, ramped by the wideband firmware; highest while it warms up, typically 3 A by AEM (email, 2026-12-21), not measured (WB-07). F1 holds 5 A, 3.3 A at 60 °C |
 | Injectors (through the ECU's grounds) | about 1 A each at peak, one per driver (stock-wired 1989-93: two per driver, about 2.3 A) |
 | Idle valve, VVT valve | about 1 A each; turn-off energy goes into D1/D2 |
-| Relays | about 0.18 A each through the ULN2003 |
+| Relays | about 0.18 A each through a ZXMS6004FF |
 
-None of these exceed their path's rating.
+None of these exceed their path's rating, but the heater's warm-up is at the 3 A JST gives for J2's contacts.
 
 **Faults:**
 | Fault | What happens | Verdict |
@@ -1619,11 +1653,17 @@ None of these exceed their path's rating.
 | Reverse battery | See below | Low risk; no change |
 | Load dump, ISO pulse 2a, jump start | D6 on the input, then F1 and D12 after the series diodes: +12V peaks at 36.4 V (simulated, buck limit 44 V) | OK |
 | Sustained overvoltage (failed regulator) | Up to about 37 V nothing on +12V conducts. Above that D12 conducts and F1 trips. While tripped F1 sees most of the overvoltage, within its 33 V rating up to the 36.7 V D12 clamp; it is the same part Hellen uses on its 12 V input, and a sustained 39 V on a car with a battery connected is unlikely | OK |
-| Key-off drain on 2003-05 | COM TVS: no path | OK |
-| Internal short on the daughterboard 12 V rail | F1 trips at 1 A | OK |
+| Key-off drain on 2003-05 | No path into the ECU: the relay drivers have no common clamp pin since rev 0.8 (the ULN2003 had one) | OK |
+| Internal short on the daughterboard 12 V rail | F1 trips (2.2 A) | OK |
+| Wideband heater wire shorted to ground | F1 trips above 10 A | OK |
+| Wideband heater fault drawing 3 to 10 A (a chafed wire, a failing heater) | F1 holds 5 A and is only sure to trip at 10 A; the heater switch limits at 12-24 A and protects only itself. So nothing clears the fault for certain, and J2's contacts are rated 3 A (WB-04, WB-06) | **Not covered. Accepted 2026-12-22 (D3):** 5 A is the fuse AEM recommends for this harness |
+| Wideband trim-resistor or pump wire shorted to battery (J2 pin 1 or 5) | R108 or R110 burns, the chips survive; no lambda reading until it is replaced ([BUILD.md](BUILD.md#6-flash-the-on-board-wideband)) | **Accepted 2026-12-22 (D4)** |
+| Wideband reads lean by mistake while its reading counts as valid | Lambda protection, on by default, cuts fuel when the reading is more than 0.15 lean of the target for 0.5 s above 2500 rpm, 60 % load and 50 % throttle: the engine loses power at full load. A sensor that does not read never cuts | Open: compare with a reference wideband on a car (WB-25). It can be turned off in TunerStudio |
+| 1999-2005 alternator control with the wrong polarity | The alternator overcharges until it is switched off: the first run is what finds the polarity | Ships off. Watch the battery at the first run, off above 15 V ([firmware/README.md](firmware/README.md#first-start), step 7; FW-16) |
 | Short on the AUX +12 V pin | F4 trips | OK |
 | USB-only bench power | USB 5 V → D10 → +5V. The buck's high-side body diode may lift +12V to about 4 V. Harmless | OK |
-| MCU reset, or a fatal error | On any reset the enable pin floats, the pull-up disables the shifter and the pull-downs switch all eight low sides off, with no firmware involved. After a fatal error the firmware releases the enable itself. (A hang that neither resets nor raises an error freezes the outputs, as on any ECU) | OK |
+| MCU reset, or a fatal error | On any reset the enable pin floats, the pull-up disables the shifter and the pull-downs switch all eight low sides off, with no firmware involved. After a fatal error the firmware releases the enable itself. | OK |
+| Processor hangs without a reset or an error | The outputs freeze as they are: an injector can stay open, a coil on, or the 2003-05 main relay on. rusEFI's independent watchdog resets the processor within about 0.5 s if its slow thread stops; a hang that leaves that thread running is not caught | By the code only; force one on the bench (MCU-01) |
 
 **Reverse battery (for example, jump leads crossed).** Risk: **low**; the consequence is a blown EGI/ECU fuse.
 - The ECU's logic is blocked by D7/D8.
@@ -1645,7 +1685,9 @@ None of these exceed their path's rating.
   injectors and relays would stay energised for as long as the battery was reversed. The TVS crowbar is the right
   protection here; keep the original fuse rating in the car.
 
-**1989-93 paired injectors.** Before rev 0.6 the risk was **moderate, at sustained high load**.
+**1989-93 paired injectors** (written for rev 0.6; since 2026-11-15 one driver works each wire again, with the turn-off energy in the
+daughterboard's clamp TVS: [1989-93: one driver per injector wire](#1989-93-one-driver-per-injector-wire-2026-11-15), limits under
+[Board temperature](#board-temperature)). Before rev 0.6 the risk was **moderate, at sustained high load**.
 - Each driver carried about 2 A while open, against its 1.4 A continuous rating. On top of that went about 1 W of
   turn-off energy at 7000 rpm.
 - At idle and cruise the duty cycle is low and the driver stays cool. At wide-open throttle and high rpm (80-90 % duty,

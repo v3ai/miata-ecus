@@ -1,6 +1,6 @@
 /**
  * @file miata_pins.h
- * @brief Pin map of the miata-ecus daughterboard (rev 0.10; rev 0.9 boards run the same firmware: the pins added in
+ * @brief Pin map of the miata-ecus daughterboard (rev 0.10 to 0.16; rev 0.9 boards run the same firmware: the pins added in
  * rev 0.10 are not connected there). Must match scripts/design.py ("mcu" dict);
  * firmware/tools/check_pins.py cross-checks the two.
  */
@@ -8,7 +8,7 @@
 #pragma once
 
 // ---------------------------------------------------------------------------------------------------------------
-// Pin map (daughterboard rev 0.8; the MCU pins are unchanged since rev 0.5)
+// Pin map (the pins that rev 0.5 had are unchanged since)
 // ---------------------------------------------------------------------------------------------------------------
 // Ignition: TC4427 5 V push-pull drivers, active high. The stock harness only has IGN1 (coil pack 1&4) and IGN2 (2&3).
 // Rev 0.8: each output sources through 100 R + a Schottky and has a protected low-side pull-down (ZXMS6004, gate from
@@ -25,9 +25,9 @@
 #define MIATA_INJ3 Gpio::B5
 #define MIATA_INJ4 Gpio::B4
 #define MIATA_IACV Gpio::B3
-#define MIATA_VVT Gpio::D7    // NB2 OCV; 1996-97 and NB1 front O2 heater; 1989-93 purge
-#define MIATA_BOOST Gpio::D6  // AUX header only
-#define MIATA_ALT Gpio::D5    // NB alternator field; 1994-95 pressure regulator solenoid
+#define MIATA_VVT Gpio::D7    // NB2 OCV; 1996-97 and NB1 front O2 heater; 1989-95 purge
+#define MIATA_BOOST Gpio::D6  // add-on header; 1989-95 also harness 2O with JP6 on BOOST
+#define MIATA_ALT Gpio::D5    // NB alternator control; 1994-95 pressure regulator solenoid
 // Relay / lamp / tach outputs, active high: ZXMS6004 protected low sides (rev 0.8; a ULN2003 before), driven at 5 V
 // through a second SN74LVC4245A (U12) on the same MIATA_DRV_EN enable, so they too stay off until the firmware
 // enables the drivers.
@@ -41,7 +41,7 @@
 // Low-side driver enable (PA8): drive low to enable the eight low-side driver inputs.
 #define MIATA_DRV_EN Gpio::A8
 // Digital inputs.
-#define MIATA_HALL1 Gpio::E7    // crank (NA: CAS SGT, NB: CKP), 1k pull-up to the harness 5 V through a Schottky, clamped to 3.3 V
+#define MIATA_HALL1 Gpio::E7    // crank (NA: CAS SGT, NB: CKP), 1k pull-up to the board's +5 V (rev 0.16; the harness 5 V before) through a Schottky, clamped to 3.3 V
 #define MIATA_HALL2 Gpio::E8    // cam (NA: CAS SGC, NB: CMP)
 #define MIATA_SW1 Gpio::E9      // 12 V input through 22k/10k (rev 0.8; 33k/10k before): vehicle speed on every motherboard
 #define MIATA_SW2 Gpio::E10     // A/C switch

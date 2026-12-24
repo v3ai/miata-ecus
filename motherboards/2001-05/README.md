@@ -46,7 +46,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
-| `scripts/` | The design source; `mb_make.sh` rebuilds the whole board |
+| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../README.md#rebuilding) |
 
 ## Case fit
 **Measured from photographs, not yet checked on a case.** The outline, the five case holes and the header's place are those of the stock 1996-2005 board, worked out from photographs of opened stock ECUs; the stock pattern is the same on all these years ([how it was measured](../../research/stock_ecu_hole_patterns.md)). Expect the holes to be right within about 0.5 mm and the header within about 1 mm. **Measure a stock board or fit one pilot board in the case before ordering more** (ORDERING.md, "Order in this sequence"). On the stock board the side screw H3 also goes through the foot of the heat sink, which this board does not have: fill that gap with washers, or leave the screw out. The height inside the case has not been measured.
@@ -61,7 +61,7 @@ Board: **154.0 × 159.0 mm**, 1.6 mm. The origin is the top-left corner and y po
 | H4 | 5.08, 154.04 |
 | H5 | 148.92, 154.04 |
 
-The four corner holes are 5.1 mm plated with a 7.4 mm pad, the side hole H3 is 4.6 mm with a 7 mm pad. All are tied to GND. Harness header terminal 1A sits at (44.90, 27.70) mm (lower pin row).
+The four corner holes are 5.1 mm plated with a 7.4 mm pad, the side hole H3 is 4.6 mm with a 7 mm pad. All are tied to GND. Harness header terminal 2A sits at (44.90, 27.70) mm (lower pin row).
 
 ## Harness header
 TE **353830-5** (alt. 1123038-2), 72 positions in three rows: OEM plug 2 = 2A-2R without 2L (17), plug 3 = 3A-3Z without 3G/3R (24), plug 4 = 4A-4AH without 4G/4Q/4Y (31). There is no plug 1. Fitted by hand.
@@ -84,7 +84,7 @@ TE **353830-5** (alt. 1123038-2), 72 positions in three rows: OEM plug 2 = 2A-2R
 | 3F | `OUT_IGN1` | ignition 1 (5 V logic) | igniter cylinders 1 & 4 |
 | 3H | `OUT_MAINRLY` | main relay control | main relay control (2003-05; unused on 2001-02) |
 | 3I | `OUT_IGN2` | ignition 2 (5 V logic) | igniter cylinders 2 & 3 |
-| 3M | `OUT_ALT` | PWM low side (alternator driver) | generator field coil control |
+| 3M | `OUT_ALT` | PWM low side (alternator driver) | alternator control: a logic-level PWM signal to the regulator in the alternator, not the field coil |
 | 3O | `OUT_TACH` | tach out | tachometer (shared with the A/T TCM) |
 | 3T | `IN_SW1` | 12 V switch input 1 | vehicle speed |
 | 3V | `IN_HALL2` | hall input 2 (cam) | cam position sensor (hall) |
@@ -149,13 +149,13 @@ Not connected: 2E, 2F, 2H, 2I, 2N, 2O, 3C, 3D, 3E, 3J, 3K, 3L, 3N, 3P, 3Q, 3S, 3
 
 **Protection:** D1 (and D2 where the VVT driver runs a coil) freewheel the PWM valve coils into their own +12 V feed, and D5 does the same for a boost valve on the add-on header, so the drivers don't absorb the turn-off energy. F4 fuses the add-on header's +12 V pin (1.1 A hold: a boost valve draws about 0.5 A).
 
-**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from rev 0.12; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
+**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from motherboard rev 0.15 for 1989-95 and rev 0.11 for 1996-2005; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
 
 **Sensor 5 V:** the harness's 5 V reference and the add-on header pin J5-14 come from the daughterboard's protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own supply (V5_SENS), so a damaged sensor wire doesn't take the MAP reading with it.
 
 ## Assembly
 - The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.
-- Fitted by hand (all in `fab/miata-ecu-motherboard-2001-05-rev0.23_self_order_bom.csv`): the harness header (salvage from a stock ECU or use a clone), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
+- Fitted by hand (all in `fab/miata-ecu-motherboard-2001-05-rev0.23_self_order_bom.csv`): the harness header (new: TE 353830-5, from distributors, LCSC has none; or salvage one from a stock ECU), the wideband sensor connector, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC's quote whether that needs Standard PCBA.
 - The case needs cut-outs in its bottom edge for the wideband plug, the add-on header's plug, USB-C and the MAP hose.
 
 ## Still to verify

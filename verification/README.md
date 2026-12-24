@@ -28,12 +28,12 @@ records. It fixes nothing.
 <!-- state:begin -->
 | Track | Points | OPEN | PASS | FAIL | BENCH | CAR | ACCEPTED |
 |---|---|---|---|---|---|---|---|
-| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 16 | 7 | 2 | 40 | 14 | 0 |
-| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 12 | 3 | 4 | 30 | 18 | 0 |
-| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 8 | 8 | 2 | 25 | 10 | 0 |
-| [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 7 | 5 | 40 | 20 | 0 |
-| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 18 | 13 | 19 | 11 | 5 | 0 |
-| **All** | **351** | **68** | **38** | **32** | **146** | **67** | **0** |
+| [Track 1: power, outputs and ignition](1_power_outputs_ignition.md) | 79 | 16 | 8 | 1 | 40 | 14 | 0 |
+| [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 12 | 4 | 2 | 30 | 18 | 1 |
+| [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 8 | 9 | 1 | 25 | 10 | 0 |
+| [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 9 | 3 | 40 | 20 | 0 |
+| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 16 | 28 | 6 | 11 | 5 | 0 |
+| **All** | **351** | **66** | **58** | **13** | **146** | **67** | **1** |
 <!-- state:end -->
 
 `scripts/verification_status.py --list FAIL` lists what is known to be wrong; `--list OPEN` what nobody has settled.

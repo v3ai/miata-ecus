@@ -30,7 +30,7 @@ built your own unit,** do [BUILD.md](BUILD.md) first: soldering the module, the 
 - **Tools:** a 10 mm socket for the ECU nuts, a drill (for the hose hole in the firewall plug), something to cut and
   deburr the case, a multimeter and a timing light, and a laptop with TunerStudio and a USB-C cable. Parts: the
   wideband sensor and harness, vacuum hose and a tee ([What you need](#what-you-need)).
-- **Time:** about 5–9 hours for a first install, estimated; nobody has installed one yet.
+- **Time:** about 5–9 hours for a first install, an estimate, not a timed install.
 - **Openings to cut in the stock case's bottom edge:** four, left to right: the wideband plug (J2), the add-on plug (J5, if you use
   it), USB-C (J4) and the MAP hose ([section 3](#3-fit-the-board-in-the-case)).
 - **The case fit is unchecked on every year.** From rev 0.21 (1996–97) and 0.22 (1999–2005) those boards have the stock case's
@@ -204,7 +204,7 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 1. Open the stock case and lift the stock board out. Keep its screws. **1996–2005:** the stock board's side screw also goes
    through the foot of its heat sink, which this board does not have. Fill that gap with washers at H3, or leave that screw out:
    tightened over a gap, it bends the board.
-   **1999–2000 (rev 0.23): cut the case for the harness header.** Our header is 130 mm wide, the stock one 109 mm. Widen the opening
+   **1999–2000 (from rev 0.23): cut the case for the harness header.** Our header is 130 mm wide, the stock one 109 mm. Widen the opening
    for the plugs at both ends, at its full height, until each end is 6 mm from the middle of the corner screw beside it. That leaves about
    1 mm beside the header. It is about 17 mm at the plug 1 end (the right end, looking into the plugs with the label side up) and about
    3 mm at the plug 3 end.
@@ -228,10 +228,11 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
    figures come from the board files and JST's drawings: nobody has tried a plug in a case yet.**
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.
-4. Screw the board down through its M4 holes with the stock screws: six on 1989-95 and 2001-05, four on 1996-97 and
-   1999-2000.
-5. **1996–2005:** these boards still have the 1990–95 outline and holes. Check the fit against your case before
-   cutting anything.
+4. Screw the board down through its M4 holes with the stock screws: six on 1989–95, five on 1996–2005 (the four corners and the side
+   hole H3, see step 1). **1989–95:** H1, left of the harness header seen from above, sits over a recessed boss: stack three M4 washers
+   under the board there.
+5. **1996–2005:** the outline and holes are the stock ones from photographs. Check the fit against your case before cutting
+   anything. A board from before rev 0.21 (1996–97) or 0.22 (1999–2005) has the 1990–95 outline and holes and does not bolt in.
 
 Leave a USB-C cable plugged in and run it to the glovebox or centre console, so you can tune without pulling the
 carpet up again.
@@ -251,8 +252,8 @@ carpet up again.
 - **Sustained high rpm:** on the stock wiring one driver and one clamp in the ECU work each pair of injectors, and
   each wire opens once per revolution. That is how rusEFI's and Speeduino's boards run these cars, and it is the
   hottest arrangement for this board: with high-inductance injectors (20 mH) held at 7200 rpm the model keeps the
-  clamp inside its rating only while the air around the board is below about 33–46 °C (at 5000 rpm, 61–72 °C).
-  With 8 mH injectors there is ample margin. So measure one injector's inductance
+  clamp inside its rating only while the air around the board is below about 31 °C, less than a warm cabin (at 5000 rpm,
+  59 °C). With 8 mH injectors it is 85 °C at 7200 rpm. So measure one injector's inductance
   ([why](README.md#things-to-know-before-ordering)), and for track use do one of these, both **unchecked**:
   - set the injection **Mode** to **Sequential** in TunerStudio. With R38 and R39 empty each wire then opens
     once per engine cycle with a full-length pulse: the same fuel, half the clamp heat. Check the idle afterwards;
@@ -318,7 +319,7 @@ PAIR: every injector would then open twice per cycle with full-length pulses, wh
   a separate two-wire sensor in the air filter box, and the ECU reads it as it is.
 - **Charging:** alternator control ships switched off. Check the wire and switch it on:
   [firmware/README.md, First start, step 7](firmware/README.md#first-start). Until then, watch battery voltage.
-- **2001–05 Mazdaspeed:** not supported. Its pin 4R is a second air-temperature sensor, not the VVT valve.
+- **2004–05 Mazdaspeed:** not supported. Its pin 4R is a second air-temperature sensor, not the VVT valve.
 - A car with an immobiliser may flash its security light: the ECU does not talk to it.
 
 ## 5. MAP hose

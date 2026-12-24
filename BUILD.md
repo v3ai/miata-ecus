@@ -71,7 +71,7 @@ From the motherboard's self-order list, in this order:
 1. **Harness header** (J1): TE 174917-6 on the 1989-95 board, TE 178780-1 on 1996-97 and
    1999-2000, TE 353830-5 on 2001-05. Check the housing against the board's footprint before soldering.
 2. **MAP sensor** (U2, MPX5700AP): it lies flat, marking side up, leads bent 90 degrees down, the single barb
-   pointing toward the middle of the board, held by two M3 × 16 pan-head screws put in from under the board, with
+   pointing straight at the board's bottom edge (its tip is at the edge), held by two M3 × 16 pan-head screws put in from under the board, with
    nylon-insert nuts on top of the sensor. The heads go underneath because there is little room between the board
    and the case floor. The mounting holes go through the whole 8 mm body, so shorter screws (the 10 mm ones listed
    before 2026-11-23) do not reach the nut. Bend the leads so the body lies flat before you solder them, then tighten
@@ -125,6 +125,12 @@ Vehicles. It takes about 15 seconds. In the rusEFI console, `wbo_uart_flash` doe
 reports the result. Details: [firmware/README.md](firmware/README.md#flashing-the-on-board-wideband).
 
 Check that TunerStudio shows the wideband on CAN before you fit the sensor in an exhaust.
+
+**If the wideband is dead after a wiring fault:** a sensor wire shorted to battery burns a resistor on the daughterboard and
+spares the chips. The trim-resistor wire (J2 pin 1, green) burns R108; the pump wire (pin 5, red) burns R110 and overloads
+R108. On J2, pin 1 sits beside pin 2 (heater -), which is at battery voltage whenever the heater is off, so a stray strand there can do it. Find the short
+first. Then, with the power off, measure R108 (47 ohm) and R110 (62 ohm), both 1206 size on the top side, and replace the one
+that is off: LCSC C17969 for R108, C17971 for R110. **Unchecked:** from the fault simulation, not from a board.
 
 ## 7. Pick your year
 

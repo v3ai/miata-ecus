@@ -571,9 +571,11 @@ Part of the verification checklist. How to read an item, what the states mean an
   Fitting R39 on an automatic remains a user error that the BOM and the part description warn against.
 - **OUT-31 Stale comment: relay outputs described as ULN2003 inputs.** scripts/design.py lines 141-142 and
   VERIFICATION M3. No electrical effect. Raised in 1 of 3 reviews.
-  **State: FAIL** (2026-12-21, 7ea0412): still holds. scripts/design.py lines 141-143 still read "(ULN2003 sits
-  up-left) ... the two ULN2003 inputs draw at most ~0.72 mA each at 3.3 V"; VERIFICATION.md line 221 (M3) still argues
-  from "The two ULN2003 inputs draw at most about 0.72 mA". Since rev 0.8 PC13 / PC14 drive SN74LVC4245A U12 B inputs
+  **State: PASS** (2026-12-24, 7e181b4): scripts/design.py's comment and VERIFICATION.md's M3 row name the CMOS inputs
+  of U12 (SN74LVC4245A) as the load on PC13 / PC14 since rev 0.8. Comment only: the parts and netlist are unchanged.
+  Before: FAIL (2026-12-21, 7ea0412): still holds. scripts/design.py lines 141-143 still read "(ULN2003 sits up-left)
+  ... the two ULN2003 inputs draw at most ~0.72 mA each at 3.3 V"; VERIFICATION.md line 221 (M3) still argues from
+  "The two ULN2003 inputs draw at most about 0.72 mA". Since rev 0.8 PC13 / PC14 drive SN74LVC4245A U12 B inputs
   (design.py lines 285-294), CMOS inputs with no such load. No electrical effect; the text is wrong.
 - **OUT-32 2003-05: any MCU reset releases the main relay,** so a reset while driving becomes a full power-off and a
   longer stall. Check: what powers the module with the relay open; bench test. In the repo: not examined. Raised in 1

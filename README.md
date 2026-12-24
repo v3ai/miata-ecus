@@ -84,7 +84,7 @@ means the hardware is designed for it and the firmware is set up for it; where t
   under load.
 - **A base tune for each year**, loaded by the year button in TunerStudio ([what is in it](firmware/README.md#base-tune)).
 - **Four injector outputs** for high-impedance injectors. Sequential on 1994–2005; in pairs on 1989–93, as the
-  stock harness is wired (two jumpers on that board are for a car with one wire per injector).
+  stock harness is wired (two 0 Ω links on that board, R38 and R39, are for a car with one wire per injector).
 - **Four ignition outputs** (5 V logic): two on the harness for the stock coils, two more on the AUX header for one
   coil per cylinder.
 - **Closed-loop idle** (on cars with a throttle position sensor), radiator fan, second fan, A/C clutch, fuel pump,
@@ -218,16 +218,16 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
   JLCPCB, the placement preview, stock and order sequence.
 - **Measure one injector's inductance first** (LCR meter, injector unplugged). The heat the injector clamps put into
   the board scales with it, and it is not known for Miata injectors: the design is sized for 20 mH, earlier revisions
-  assumed 8 mH. At sustained 7200 rpm with 20 mH injectors the board model puts the processor 32–40 °C above the air
-  around the board on 1994–2005 cars and 45–56 °C on stock-wired 1989–93 cars, against a 105 °C junction rating.
+  assumed 8 mH. At sustained 7200 rpm with 20 mH injectors the board model puts the processor 43 °C above the air
+  around the board on 1994–2005 cars and 61 °C on stock-wired 1989–93 cars, against a 105 °C junction rating.
   That is the standard grade every other Miata plug-in ECU read uses, and it stays. Numbers:
   [VERIFICATION.md](VERIFICATION.md#board-temperature).
 - **1990–93 cars at sustained high rpm.** On the stock paired wiring one driver and one clamp TVS work each pair
   of injectors, as on rusEFI's and Speeduino's boards, and each wire opens once per revolution. For this board that
   is the hottest arrangement: with 20 mH injectors held at 7200 rpm the model keeps that clamp (a 150 °C part) inside
-  its rating only up to 33–46 °C around the board, and up to 61–72 °C at 5000 rpm. With 8 mH injectors it is about
-  90 °C at 7200 rpm. For track use, set the injection mode to sequential (no rewiring: 78–88 °C at 7200 rpm) or
-  convert the car to one wire per injector (about 100 °C). Both are untried:
+  its rating only up to 31 °C around the board, and up to 59 °C at 5000 rpm. With 8 mH injectors it is 85 °C at
+  7200 rpm. For track use, set the injection mode to sequential (no rewiring: 76 °C at 7200 rpm) or
+  convert the car to one wire per injector (96 °C). Both are untried:
   [INSTALL.md](INSTALL.md#4-year-specific-steps).
 - **The wideband connector has not been tried with a harness.** The motherboards carry a JST PUD header
   (S08B-PUDSS-1) for AEM's X-Series sensor harness 30-3427. AEM's instructions name the harness's terminal, which
@@ -238,11 +238,13 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 - **Clamp TVS.** The daughterboard's injector clamp TVS is Littelfuse's 1.5SMC16A (2,709 at JLCPCB on 2026-11-15).
   Any SMCJ14A or SMDJ14A fits the same pads if it runs out; the
   [daughterboard README](daughterboard/README.md#before-ordering) names two.
-- **1996–2005 case geometry is a placeholder.** These motherboards use the NA board outline and mounting holes until a
-  stock 96–97 / NB case is measured. The 76-pin 96–97 header is 130 mm wide and must clear the real case. The
-  owner's own pilot of two 1996–97 sets is how that case gets measured ([ORDERING.md](ORDERING.md#5-order-in-this-sequence));
-  other 1996–2005 buyers should wait for the result.
-- **2001–05 Mazdaspeed:** pin 4R is the second intake-air-temperature sensor on the turbo cars, not the VVT valve.
+- **1996–2005 case geometry is measured from photographs, not from a case.** Since rev 0.21 (1996–97) and 0.22 (1999–2005)
+  these motherboards have the stock boards' outline and screw holes, measured from photographs of opened stock ECUs
+  ([how](research/stock_ecu_hole_patterns.md)); earlier ones have the 1990–95 outline and do not bolt in. Nobody has tried
+  one in a case yet. On 1999–2000 the stock case must be cut for the 130 mm wide header
+  ([INSTALL.md](INSTALL.md#3-fit-the-board-in-the-case)). The owner's own pilot of two 1996–97 sets is how that case gets
+  checked ([ORDERING.md](ORDERING.md#5-order-in-this-sequence)); other 1996–2005 buyers should wait for the result.
+- **2004–05 Mazdaspeed:** pin 4R is the second intake-air-temperature sensor on the turbo cars, not the VVT valve.
   Don't fit the 01–05 board to a Mazdaspeed unmodified.
 - **Wideband layout is new.** The wideband *circuit* is FOME's proven design. Since daughterboard rev 0.3 its *layout*
   is this board's own, so bring it up and check it against a known sensor before relying on it.
@@ -277,9 +279,9 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 
 ## Rebuilding
 **The released board files are the source of truth.** Each board was built from scratch once, then changed in place
-by change orders: scripts that edit the finished board and keep its routing (`castellate_daughter.sh`,
-`daughter_rev14.sh`, `castellate_mb.sh`, `j5_mb.sh`, `mb_rev19.sh`, `mb_links.sh`, `mb_altpu.sh`, `mb_rev20.sh`, `mb_rev21.sh`; each
-names its input revision in its header, and [CHANGES.md](CHANGES.md) says which one made each revision). A
+by change orders: scripts that edit the finished board and keep its routing, or route it again (`castellate_daughter.sh`,
+`daughter_rev14.sh`, `daughter_rev15.py`, `daughter_rev16.py`, `castellate_mb.sh`, `j5_mb.sh`, `mb_rev19.sh`, `mb_links.sh`, `mb_altpu.sh`,
+`mb_rev20.sh`, `mb_rev21.sh`, `mb_rev22.sh`, `mb_rev24.sh` to `mb_rev27.sh`; each names its input revision in its header, and [CHANGES.md](CHANGES.md) says which one made each revision). A
 from-scratch build is a different board: its own routing, and the daughterboard comes out in the rev 0.12 layout with
 1x40 pin headers, which `castellate_daughter.sh` turns into the castellated edges. To change a released board, write
 a change order against it and finish with `reexport.sh` ([Making a release](#making-a-release)).
@@ -350,8 +352,8 @@ After a change to a finished board (or only its revision), regenerate everything
    `firmware/tools/board_checks.py --brief`. Each must exit 0. The last one counts the faults the owner has accepted as
    KNOWN; a new one is a FAIL and exits 1.
 
-The costed BOMs (`*_costed_bom.csv`) and the per-year BOMs in `bom/` are generated from a price snapshot outside this
-repository; regenerate them after a release so their file names and lines follow the boards.
+The per-year BOMs with prices in `bom/` are generated from a price snapshot outside this repository; regenerate them after
+a release so their lines follow the boards. They are still those of daughterboard rev 0.14 ([bom/README.md](bom/README.md)).
 
 ## Credits and licences
 - This project (the board designs, scripts and viewer) is released under the [MIT licence](LICENSE).

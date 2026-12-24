@@ -39,7 +39,9 @@ def common_parts():
     # 3 A hold / 5 A trip, 30 V).
     # 2026-12-15 (rev 0.23 / 0.19 / 0.20): 5 A hold, in line with other LSU controllers (5-10 A); the 3 A part holds
     # only about 2 A at 60 C, below a cold heater's warm-up peak. Same series and size (LUTE 2920L500/30GR,
-    # 5 A hold / 10 A trip, 30 V); the heater switch Q101 (VND14NV04) limits its own current.
+    # 5 A hold / 10 A trip, 30 V). F1 is all that protects J2 and the heater wiring: the heater switch Q101 (VND14NV04)
+    # is on the low side and limits at 12-24 A, which protects only itself. 5 A is the inline fuse AEM recommends for this
+    # harness; kept by decision on 2026-12-22, with J2's contacts rated 3 A (TODO.md, D3).
     add('F1', '5A hold', 'Fuse:Fuse_2920_7451Metric', 'C19078763', {1: 'VBAT_IN', 2: 'HTR_PWR'},
         'Resettable fuse for the LSU heater supply (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V)')
     # The wideband connector takes AEM's X-Series sensor harness (30-3427), 8 positions. AEM's instructions for the
@@ -134,7 +136,7 @@ def protection_parts(iac_supply, vvt_supply=None):
     add('R20', '4.7k', 'Resistor_SMD:R_0603_1608Metric', '', {1: 'VBAT_IN', 2: 'IN_SW1'},
         'NOT FITTED: 12 V pull-up for the vehicle speed input. Fit (4.7k 0603, LCSC C23162: 48 mW at 15 V with the '
         'signal low) only if your car\'s speed signal switches to ground or is open collector')
-    # rev 0.12: fitted. The stock ECU's tables give B+ with the A/C or clutch switch open and under 2.5 V closed
+    # fitted from rev 0.15 (1989-95) / 0.11 (1996-2005). The stock ECU's tables give B+ with the A/C or clutch switch open and under 2.5 V closed
     # (the switch pulls the wire to ground against the ECU's pull-up); without these the inputs never change
     for ref, net, what in (('R21', 'IN_SW2', 'A/C request'), ('R22', 'IN_SW3', 'clutch switch')):
         add(ref, '4.7k', 'Resistor_SMD:R_0603_1608Metric', 'C23162', {1: 'VBAT_IN', 2: net},

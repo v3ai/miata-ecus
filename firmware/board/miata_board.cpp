@@ -38,7 +38,7 @@ void miataBoardConfigOverrides() {
 	engineConfiguration->clt.config.bias_resistor = MIATA_TEMP_BIAS;
 	engineConfiguration->iat.config.bias_resistor = MIATA_TEMP_BIAS;
 
-	// The only CAN bus: the STM32's CAN2 peripheral on PB12/PB13 (SN65HVD230), set up as rusEFI's FIRST bus.
+	// The only CAN bus: the STM32's CAN2 peripheral on PB12/PB13 (U10, TJA1042T/3), set up as rusEFI's FIRST bus.
 	// rusEFI picks the CAN peripheral from the pins, so PB12/PB13 on bus 1 runs on CAN2. Everything rusEFI sends on
 	// its first bus by default (the extended CAN broadcast it enables in every fresh tune, dashboard broadcasts, the
 	// wideband) then goes out on the one bus that is wired. With the pins on rusEFI's second bus instead, the first
@@ -153,7 +153,7 @@ static void setIgnitionSense() {
 // 1989-95: harness cavity 2I is the igniter's signal INTO the ECU; the igniter drives the tachometer itself (the 1990-93
 // coil-on-plug conversion notes and rusEFI's 1994 pinout both show 2I as an input). An ECU tach output on that wire
 // would fight the igniter, so the output is left unassigned. After a coil-on-plug conversion with the igniter removed,
-// fit JP5 on the rev 0.12 motherboard and set the tach output to "Tach (J1-11)" in TunerStudio.
+// fit JP5 on the 1989-95 motherboard and set the tach output to "Tach (J1-11)" in TunerStudio.
 static void miataNoTachOutput() {
 	engineConfiguration->tachOutputPin = Gpio::Unassigned;
 }
@@ -161,12 +161,12 @@ static void miataNoTachOutput() {
 // A/C request and clutch switch: the stock ECU's terminal tables give B+ with the switch open and under 2.5 V with it
 // closed (1989-95 1Q / 1V, 1996-97 1K, 2001-05 4F / 4I; the 1999-2000 wiring diagram shows 3I switched to ground), so
 // the switch pulls the wire to ground and the ECU supplies the pull-up. 1996-97's clutch wire 1L and 1999-2000's A/C
-// wire 1P have no table and are taken to be the same (VERIFICATION.md, rev 0.12): if one of them is driven to 12 V
+// wire 1P have no table and are taken to be the same (VERIFICATION.md, "Daughterboard rev 0.11, 0.12 and 0.14"): if one of them is driven to 12 V
 // instead, the pull-up holds it high and the input never reads active, which is safe. On the motherboard that pull-up is R21 (A/C) and R22 (clutch), 4.7k to
-// VBAT_IN, fitted from rev 0.12 on; the input then reads high with the switch open, so both inputs are active low.
+// VBAT_IN, fitted from motherboard rev 0.15 (1989-95) / 0.11 (1996-2005); the input then reads high with the switch open, so both inputs are active low.
 // rusEFI inverts the A/C input only for PI_PULLUP (hw_layer/debounce.cpp), and the clutch input for the PI_INVERTED_*
 // modes (hw_layer/io_pins.cpp); the processor's own pull-up is weak against the board's 10k divider and does nothing.
-// A motherboard without R21 / R22 (every board ordered before rev 0.12) reads both inputs low all the time, which
+// A motherboard without R21 / R22 (the boards ordered in November 2026) reads both inputs low all the time, which
 // with this polarity means "A/C requested" and "clutch pressed": fit the two resistors, or set the A/C switch and
 // clutch pins to none in TunerStudio (ordered-boards/2026-11/BRING-UP.md).
 static void setSwitchInputPolarity() {
@@ -376,11 +376,11 @@ void miataApplyYearPreset(engine_type_e engineType) {
 		// 1989-93: batch fire, VAF, wasted spark. The stock harness has two injectors on each of 2U and 2V. rusEFI's
 		// batch mode fires each cylinder's output together with the cylinder 360 degrees away (1 with 4, 3 with 2 in
 		// the 1-3-4-2 order), so each output opens once per revolution.
-		// 1989-95 motherboard, jumpers JP1 / JP2 without shunts (the 1989-93 setting since 2026-11-15): INJ1 works
+		// 1989-95 motherboard, links R38 / R39 not fitted (its 1989-93 version; up to rev 0.18 JP1 / JP2 without shunts): INJ1 works
 		// 2U and INJ2 works 2V, one driver for the two injectors on each wire, as on rusEFI's Hellen NA6 and
-		// Speeduino's NA6 boards; INJ3 / INJ4 switch with nothing connected. With the shunts on SEQ they reach
+		// Speeduino's NA6 boards; INJ3 / INJ4 switch with nothing connected. With R38 / R39 fitted (JP1 / JP2 on SEQ) they reach
 		// 2Y / 2Z (a car with one wire per injector; 2Z is the A/T unit on automatics).
-		// Jumpers on PAIR, and the 1989-93 motherboards rev 0.6 to 0.11 with their fixed links: INJ4 is in parallel
+		// JP1 / JP2 on PAIR (rev 0.12 to 0.18), and the 1989-93 motherboards rev 0.6 to 0.11 with their fixed links: INJ4 is in parallel
 		// with INJ1 on 2U and INJ3 with INJ2 on 2V. Batch mode switches the two drivers of a wire together, so this
 		// preset is right for those boards too; sequential mode would not be (twice the fuel).
 		// The "cylinder" numbers below are rusEFI's output slots, not the injectors on each wire: in the car 2U feeds
@@ -391,8 +391,8 @@ void miataApplyYearPreset(engine_type_e engineType) {
 		engineConfiguration->injectionMode = IM_BATCH;
 		engineConfiguration->injectionPins[0] = MIATA_INJ1;   // slot 1 -> 2U
 		engineConfiguration->injectionPins[1] = MIATA_INJ2;   // slot 2 -> 2V
-		engineConfiguration->injectionPins[2] = MIATA_INJ3;   // slot 3 -> nothing (2V with JP1 on PAIR, 2Y on SEQ)
-		engineConfiguration->injectionPins[3] = MIATA_INJ4;   // slot 4 -> nothing (2U with JP2 on PAIR, 2Z on SEQ)
+		engineConfiguration->injectionPins[2] = MIATA_INJ3;   // slot 3 -> nothing (2Y with R38 fitted)
+		engineConfiguration->injectionPins[3] = MIATA_INJ4;   // slot 4 -> nothing (2Z with R39 fitted)
 		// Fuel pump: on these cars a contact in the vane airflow meter switches the circuit opening relay, and the
 		// harness has no wire in the ECU's pump cavity 2T. The meter stays plugged in (its air-temperature sensor is
 		// the one the ECU reads), so the stock pump circuit works as it always has and the FP output (2T) switches
