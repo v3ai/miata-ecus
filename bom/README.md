@@ -45,7 +45,7 @@ These boards are already bought, so the JLCPCB invoice has their real PCB and as
 - Still left out: the 35 % US duty JLCPCB collects (about $19 per set on the cost model, if it also applies to the parts JLCPCB buys), freight from JLCPCB (a guess of about $2.50 per set), and the labour to hand-fit the through-hole parts. The cost model is in [`review/2026-11/REPORT.md`](../review/2026-11/REPORT.md), section S3.
 - **Price type** says how far to trust a price: `live` was read from the seller; `computed` comes from a published fee table; `snapshot` is distributor data from an aggregator, not checked live; `estimate` is a guess; `not priced` means no price was found.
 - A supplier part marked `(candidate)` is a hand-fitted part the design lists without a part number; the part named is a matching one found at LCSC, not a tested choice.
-- The **Notes** column carries review remarks. R110 on the daughterboard is listed with the wrong part (0.62 ohm; it needs 62 ohm, C17971).
+- The **Notes** column carries review remarks. In the November 2026 files R110 is listed with the wrong part, as ordered (0.62 ohm; it needs 62 ohm, C17971).
 
 ## Caveats
 

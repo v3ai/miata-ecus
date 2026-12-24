@@ -16,11 +16,11 @@ yourself, you are the first, and [BUILD.md](BUILD.md) is unchecked.
    fit the through-hole parts, flash it over USB and check it before the car.
 2. **Buy the harness header first.** It is the part most likely to hold you up, and it is not in the JLCPCB
    assembly:
-   - **1996-97 and 1999-2000:** TE 178780-1. **2001-05:** TE 353830-5. Both were out of stock at LCSC on 2026-11-21 and
-     distributors quoted long lead times.
+   - **1996-97 and 1999-2000:** TE 178780-1, LCSC C5166246: 18 in stock on 2026-12-21. **2001-05:** TE 353830-5, which has no LCSC
+     number. TE lists both as current parts, and distributors held stock of both that day.
      On 1999-2000 this header is longer than the car's own, so the stock case has to be cut
      ([INSTALL.md, section 3](INSTALL.md#3-fit-the-board-in-the-case)).
-   - **1989-95:** TE 174917-6, LCSC C592838: 32 in stock on 2026-11-21, about $12.4 each. Distributors describe
+   - **1989-95:** TE 174917-6, LCSC C592838: 32 in stock on 2026-12-21, about $12.4 each. A current part at TE too. Distributors describe
      174917-6 with two different pitches, so check any listing against the board footprint before buying.
    - **Fallback:** salvage the header from a stock ECU.
    - Buy 12-15 per year at a time, if you are buying for several boards.
@@ -45,7 +45,7 @@ Each board's files are in its `fab/` folder.
 | Board | Upload to JLCPCB | Order separately and fit by hand |
 |---|---|---|
 | Daughterboard | `miata-ecu-daughterboard-rev0.16_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
-| Motherboard, each year | `miata-ecu-motherboard-<years>-rev0.1x_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | `..._self_order_bom.csv`: harness header, MAP sensor and its screws, wideband and add-on headers, and the optional R20 |
+| Motherboard, each year | `miata-ecu-motherboard-<years>-rev0.2x_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | `..._self_order_bom.csv`: harness header, MAP sensor and its screws, wideband and add-on headers, and the parts not fitted by default (marked Optional) |
 | Motherboard 1989-95 | the same gerbers, and the BOM and CPL of **your car's version**: `..._for-1989-93_jlcpcb_bom.csv` / `..._cpl.csv` or `..._for-1994-95_...` (they differ only in the year links JLCPCB fits). For both, place two orders, or one order per version | the version's `..._self_order_bom.csv`, as above, plus the JP5 / JP6 headers and shunts |
 
 **Daughterboard:** 6 layers, 1.6 mm, JLCPCB's standard six-layer stack (1 oz outer, 0.5 oz inner copper; the
@@ -140,11 +140,8 @@ These need the board re-routed. None stops a rev 0.16 board from working; they a
 
 | Item | What it means for a board ordered now |
 |---|---|
-| 1989-95: pin 1B's current runs through 46 mm of 0.6 mm track | About 20 °C rise at the heater's cold peak: adequate |
-| C12 on the processor's VDDA pin side, ferrite FB1 before it | Analog supply filtering not ideal; the readings work |
+| C12 beside the processor's VDDA pin, ferrite FB1 before it (now 8 to 9 mm away) | Analog supply filtering not ideal; the readings work |
 | More copper (vias around the tab) at the 3.3 V regulator U4 | 0-1 °C warmer |
-| No pull-up footprint on the alternator control wire (1999-2000 1O, 2001-05 3M) | Wire one by hand if the car needs it |
-| No tach pull-up footprint on 1996-2005 | Wire one by hand if the car measures about 0 V on the tach wire ([how to measure it](quickstart/1996-97.md#measure-before-you-remove-the-stock-ecu)) |
 
 ## 7. Cost
 

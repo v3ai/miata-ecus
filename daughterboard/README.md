@@ -344,10 +344,9 @@ new parts have new numbers.
 | `miata_ecu_daughter.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7.0.11 project: root schematic, board (opens in 8/9) |
 | `mcu / power / outputs / inputs / connectors / wideband .kicad_sch` | Schematic sub-sheets, one per functional block |
 | `miata_ecu_daughter_schematic.pdf` | All schematic pages as a PDF |
-| `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (6-layer, castellated holes) |
-| `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.14_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
-| `fab/miata-ecu-daughterboard-rev0.14_self_order_bom.csv` | What you order and fit yourself: nothing since rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
-| `fab/miata-ecu-daughterboard-rev0.14_costed_bom.csv` | Every part with its JLCPCB / LCSC price (2026-11-17 snapshot, made outside this repo: see the top-level README) |
+| `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (6-layer, castellated holes) |
+| `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
+| `fab/miata-ecu-daughterboard-rev0.16_self_order_bom.csv` | What you order and fit yourself: nothing since rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
 | `fab/drc_report.txt`, `fab/track_current.txt` | KiCad DRC; track width against current, layer by layer (`scripts/track_current.py`) |
 | `miata_ecu_daughterboard_parts.xlsx` | Parts list by function, J1/J2 pinout, MCU pin map |
 | `../scripts/` (repo top level) | The design source: `design.py` (parts + netlist), `placement.py`, `build_pcb.py`, `route.py`, `wideband.py` (the wideband circuit, mapped from the FOME module in `wideband_ref/` under its MIT licence), `wb_clean.py` (its rev 0.3 placement and heater copper; `wb_preview.py` draws a placement preview), `wb_build.py` (the rev 0.2 transplant, kept for reference), `daughter_finish.py`, `tab_copper.py` (the drivers' drain copper), `hand_route.py` / `hand_route_all.py` / `clean_dangling.py` (the rev 0.8 hand routes and cleanup) |
@@ -392,11 +391,10 @@ that needs the same hand finishing.
   beside the pad, on a short stub).
   - The MCU supply pins go inward to vias under the package.
   - About 360 GND stitching vias sit on a 3 mm grid.
-- **DRC (KiCad 7):** 0 clearance errors, 0 unconnected items. Warnings remaining:
-  - Silkscreen overlaps (125) and silkscreen clipped by a pad opening (70): cosmetic.
+- **DRC:** 0 clearance errors, 0 unconnected items. Warnings remaining:
   - Courtyard overlaps (101) on tightly packed parts. The copper clearances pass and no pair of parts is under
     JLCPCB's recommended spacing (`scripts/jlc_spacing.py`).
-  - "Library not in configuration" notes from running headless.
+  - Notes that a footprint differs from the library's copy, or that the library is not installed.
 
 ## Circuit summary (topologies follow rusEFI hellen-one modules)
 | Block | Parts |
@@ -409,10 +407,10 @@ that needs the same hand finishing.
 | Crank / cam | LM2903 dual comparator for VR sensors (two 5.1k resistors per leg, 1 nF differential, BAT54S clamps, 1.65 V bias, 1M hysteresis). Spare: Miatas use hall/optical sensors on the hall inputs |
 | Sensors | 8× 0–5 V inputs with a 5.6k/10k divider, 10 nF and a Schottky clamp to 3.3 V. CLT and IAT have 2.7k pull-ups to sensor 5 V. |
 | Knock | 2.2k series, then an LMV321 AC-coupled gain stage (≈5.7×), biased at 1.65 V |
-| Digital inputs | 2 hall (1k pull-up from V5_EXT through a Schottky, 4.7k series, clamped to 3.3 V), 3 switch inputs (12 V → 22k/10k, clamped to 3.3 V), flex-fuel frequency and nitrous arm (10k series, 1 nF / 10 nF, clamped to 3.3 V) |
-| Comms | TCAN1042V-Q1 CAN, USB FS |
+| Digital inputs | 2 hall (1k pull-up from the board's +5V through a Schottky, rev 0.16; from V5_EXT before, 4.7k series, clamped to 3.3 V), 3 switch inputs (12 V → 22k/10k, clamped to 3.3 V), flex-fuel frequency and nitrous arm (10k series, 1 nF / 10 nF, clamped to 3.3 V) |
+| Comms | TJA1042T/3 CAN (TCAN1042V-Q1 in rev 0.8 to 0.11), USB FS |
 | Logging | microSD socket (Molex 47219-2001) on SPI2, 47k pull-ups, 10 µF + 100 nF at the socket |
-| Wideband (LSU 4.9) | FOME/rusEFI controller circuit with an STM32F103C8 (8 MHz crystal) running rusEFI's wideband firmware (board port in `firmware/wideband`), MCP6004 (virtual ground, pump driver, Nernst sense and buffer), AD8628 pump-current sense, REF3033 reference, VND14NV04 protected heater low side, TCAN1042V-Q1 on the shared CAN bus. Rev 0.8: PTC in the VM wire, Schottky clamps on the pump and virtual-ground drive |
+| Wideband (LSU 4.9) | FOME/rusEFI controller circuit with an STM32F103C8 (8 MHz crystal) running rusEFI's wideband firmware (board port in `firmware/wideband`), MCP6004 (virtual ground, pump driver, Nernst sense and buffer), AD8628 pump-current sense, REF3033 reference, VND14NV04 protected heater low side, TJA1042T/3 on the shared CAN bus. Rev 0.8: PTC in the VM wire, Schottky clamps on the pump and virtual-ground drive |
 
 ## rusEFI board-config notes
 - **Analog inputs:** divider ratio 1.56 on the eight sensor inputs. The battery and ignition dividers are (33k + 6.8k)/6.8k = 5.85.
@@ -447,7 +445,7 @@ that needs the same hand finishing.
    in the release scripts. KiCad still reports courtyard overlaps (101) where small parts sit closer than their
    courtyards allow; the bodies clear and the pad spacing meets JLC's table. When ordering assembly, let JLC add the
    edge rails and fiducials (the boards have none of their own), and look at their DFM report and 3D preview.
-8. **Temperature at full load.** A model of the whole board puts the injector drivers 30-41 °C, the clamp TVSs 43-52 °C and the processor 32-40 °C above the air around the board at sustained 7200 rpm with 20 mH injectors (sequential; more on 1989-93 cars: `VERIFICATION.md`, Rev 0.10). The clamp TVSs are 150 °C parts: on 1994-2005 cars, and on 1989-93 cars converted to one wire per injector (`INSTALL.md`), they stay inside that to about 100 °C around the board. On a stock-wired 1989-93 car one driver and one clamp work each pair of injectors (as on rusEFI's and Speeduino's boards), and that clamp takes both injectors' energy twice per cycle: the model gives 34-47 °C at a sustained 7200 rpm and 61-72 °C at 5000 rpm with 20 mH injectors, 88-97 °C with 8 mH. Sequential mode on that wiring gives 79-89 °C (`VERIFICATION.md`, "1989-93: one driver per injector wire"). It is a model: measure a board at full load before track use. **Measure one injector's inductance** (LCR meter, injector unplugged): the clamp heat scales with it, and it is not known for Miata injectors.
+8. **Temperature at full load.** A model of the module soldered to its motherboard puts the injector drivers 43 °C, the clamp TVSs 54 °C and the processor 43 °C above the air around the board at sustained 7200 rpm with 20 mH injectors (sequential; more on 1989-93 cars: [`VERIFICATION.md`](../VERIFICATION.md#board-temperature)). The clamp TVSs are 150 °C parts: on 1994-2005 cars, and on 1989-93 cars converted to one wire per injector (`INSTALL.md`), they stay inside that to 96 °C around the board. On a stock-wired 1989-93 car one driver and one clamp work each pair of injectors (as on rusEFI's and Speeduino's boards), and that clamp takes both injectors' energy twice per cycle: the model gives 31 °C at a sustained 7200 rpm and 59 °C at 5000 rpm with 20 mH injectors, 85 °C at 7200 rpm with 8 mH. Sequential mode on that wiring gives 76 °C. It is a model: measure a board at full load before track use. **Measure one injector's inductance** (LCR meter, injector unplugged): the clamp heat scales with it, and it is not known for Miata injectors.
 9. **Filled vias (rev 0.10 only; rev 0.11 has no via in a pad).** The board has vias in the DPAK tab pads and in the clamp TVS pads. JLCPCB fills and caps the vias of a six-layer board by default; check that the order says so (epoxy filled and capped). Open vias in those pads would wick solder away.
-10. **After an LSU wire short to battery,** check R108-R110 (1206): they take the fault so U101 doesn't, and R108 can open.
+10. **After an LSU wire short to battery,** check R108 (47 Ω, C17969) and R110 (62 Ω, C17971), both 1206: they burn so that U101 doesn't, and the wideband is dead until they are replaced ([BUILD.md](../BUILD.md#6-flash-the-on-board-wideband)).
 11. **Six-layer order:** 1.6 mm, JLCPCB's standard six-layer stack, 1 oz outer and 0.5 oz inner copper.

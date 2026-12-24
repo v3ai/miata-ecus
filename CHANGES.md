@@ -106,7 +106,7 @@ each board ordered in November 2026, which on 1996–2005 do not bolt into the s
 - **J2 is a Micro-Fit 3.0 2x4** meant for Innovate's LSU 4.9 cable, instead of AEM's harness. **Its pin order is a guess** and
   the board says so: Innovate publishes none. Meter the cable first; it very likely also lacks the trim-resistor wire the
   wideband needs.
-- **The daughterboard cannot go on backwards:** a notch in its right edge takes the motherboard's D5. Turned round, the module
+- **The daughterboard is keyed against going on backwards** (nobody has tried it yet): a notch in its right edge takes the motherboard's D5. Turned round, the module
   sits on D5. **A rev 0.14 module does not fit these motherboards.**
 - **The MAP sensor is back on the right,** barb at the bottom edge. The case openings moved
   ([INSTALL.md](INSTALL.md#3-fit-the-board-in-the-case)).
@@ -238,7 +238,7 @@ changes it called for are in daughterboard rev 0.5 and motherboards rev 0.6 (198
 - clamped crank/cam inputs;
 - two drivers per injector wire on 1989-93.
 
-Every fix was re-simulated. Two wires still need checking on a car.
+Every fix was re-simulated. Two wires still need checking on a car: the 1989-95 tach cavity 2I and the NB alternator control wire (1999-2000 1O, 2001-05 3M).
 
 ## Ordered boards, 2026-11
 
@@ -255,9 +255,9 @@ them can change a current board or how you fit it. The measurements are describe
 | Check | What the answer changes |
 |---|---|
 | **A/C request and clutch** (1996-97 cavities 1K, 1L): switched to ground or to 12 V? | The boards fit R21 / R22 (4.7 kΩ to 12 V) because the stock ECU's voltage tables show switches to ground. If a car drives either wire to 12 V, leave that resistor off (delete its line from the JLC BOM and placement file) and set the input back to active high. |
-| **Tachometer** (1996-97 4L; 1999-2000 2K; 2001-05 3O): about 0 V or 12 V with the stock ECU out? | At about 0 V the cluster needs a pull-up of about 1 kΩ to switched 12 V. The 1996-2005 motherboards have no footprint for it yet, so it would be wired by hand. |
-| **Harness header fit.** The rev 0.9 motherboards have 1.1 mm holes; TE asks for 1.35 mm. | The motherboards drill 1.3 mm on 1996-97, 1999-2000 and 2001-05. If the pins went into 1.1 mm without force, 1.3 mm is comfortable. The 1989-95 board is still 1.1 mm, so test-fit a 174917-6 there before ordering 1989-95 boards. |
-| **Case fit, 1996-2005.** These motherboards use the NA outline and mounting holes as a placeholder. | Measure a stock 1996-97 / NB case and fit a rev 0.9 motherboard in it. The 76-position header is 130 mm wide. Do not order 1996-2005 motherboards in quantity until a board has fitted a real case. |
+| **Tachometer** (1996-97 4L; 1999-2000 2K; 2001-05 3O): about 0 V or 12 V with the stock ECU out? | At about 0 V the cluster needs a pull-up of about 1 kΩ to switched 12 V. The 1996-2005 motherboards have a footprint for it since rev 0.15: R37 (2.2 kΩ, 1206), not fitted. On an earlier board it is wired by hand. |
+| **Harness header fit.** The rev 0.9 motherboards have 1.1 mm holes; TE asks for 1.35 mm. | The motherboards drill 1.3 mm on 1996-97, 1999-2000 and 2001-05. If the pins went into 1.1 mm without force, 1.3 mm is comfortable. The 1989-95 board has 1.3 mm too since rev 0.26. |
+| **Case fit, 1996-2005.** The November motherboards use the NA outline and mounting holes and do not bolt in; from rev 0.21 (1996-97) / 0.22 (1999-2005) the boards have the stock outline, measured from photographs. | Measure a stock 1996-97 / NB case against the current board's holes and outline. The 76-position header is 130 mm wide. Do not order 1996-2005 motherboards in quantity until a board has fitted a real case. |
 | **Injector inductance** (LCR meter, injector unplugged) | Every clamp and temperature figure assumes 20 mH. Near 8 mH there is margin to spare; near 20 mH on a 1989-93 car read the high-rpm note in the README. No board change either way. |
-| **Wideband heater current in a hot cabin** | Fuse F1 (2920L300, 3 A hold at 25 °C) holds 1.99 A at 60 °C, against a cold-heater peak of about 2.25 A. If it trips, fit the 2920L400/30GR (C19078761, same pads) instead; it can be swapped in the JLC BOM. |
+| **Wideband heater current in a hot cabin** | Fuse F1 (2920L300, 3 A hold at 25 °C) holds 1.99 A at 60 °C, against a cold-heater peak of about 2.25 A. If it trips, fit the 5 A part, 2920L500/30GR (C19078763, same pads), which the current motherboards have. |
 | **Part orientation** on the received boards (BRING-UP item 3) | The rev 0.9 placement file was made with the same rotation rules (`JLC_ROT`, 2026-10-31) as the current one. A part that came out wrong there will come out wrong again: fix its rule ([ORDERING.md, check the placement preview](ORDERING.md#3-check-the-placement-preview)) before ordering. |
