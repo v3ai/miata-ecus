@@ -30,18 +30,24 @@ all four motherboards. You pick the model year in TunerStudio.
 | `tools/settings_fallback/` | rusEFI's choice between its two stored copies of the settings, run on a PC with good, damaged and older copies |
 | `tools/check_image.py` | Main-MCU image checks (OpenBLT header, layout) |
 | `tools/circuit_sim_full.py`, `tools/circuit_sim.py` | ngspice circuit simulations: of the current boards (needs KiCad 9, run by hand), and of the old rev 0.5b / 0.6 daughterboard (CI, information only) |
+| `tools/release_files.sh`, `RELEASE_NOTES.md` | The files and the text of a release |
 | `tools/offline_compile_check.sh` | Compile check without rusEFI's Java code generation (see [Building](#building)) |
 
 ## Getting the firmware
-**Released firmware** is on the repository's *Releases* page: each `fw-v*` tag publishes the build there (the bundle,
-the `.bin` / `.hex` / `.dfu` images and the TunerStudio `.ini`). That is the one to use.
+**Released firmware** goes on the repository's [Releases page](https://github.com/v3ai/miata-ecus/releases): pushing a `fw-v*` tag
+publishes the build there. If a release is listed, that is the one to use; read its notes before you update a board that
+already has a tune. If the page is empty, nothing has been released yet: use a build from the workflow, below.
 
 The **Firmware** GitHub Actions workflow also builds it on every push that touches `firmware/`. It uses rusEFI's own
-custom-board build. To try an unreleased build, open the run on the repository's *Actions* tab and download its
-artifacts (they expire after 90 days):
+custom-board build. To try an unreleased build, open the run on the repository's *Actions* tab and download the artifact
+**miata-ecu-firmware** (you have to be signed in to GitHub; it expires after 90 days). A release has the same files:
 - `rusefi_bundle_miata-ecu.zip`: the rusEFI console, the firmware and the TunerStudio project file (`.ini`);
 - `rusefi_miata-ecu.bin` / `.dfu` / `.hex`: OpenBLT bootloader + rusEFI in one image, starting at 0x08000000;
-- `rusefi_miata-ecu.ini`: the TunerStudio `.ini` on its own.
+- `rusefi_miata-ecu.ini`: the TunerStudio `.ini` on its own. It fits only the build it came with.
+
+**To publish a release:** bring [RELEASE_NOTES.md](RELEASE_NOTES.md) up to date, check that the workflow is green on `main`,
+then push a tag: `git tag fw-v1 && git push origin fw-v1`. No dot in the name: it becomes part of the version the ECU
+reports, and rusEFI's console can't read one with an extra dot.
 
 ## Flashing the main MCU (USB-C)
 1. **First time:** put the STM32 in ST's DFU mode. Hold **BOOT** (SW1 on the daughterboard), tap **RESET** (SW2),
