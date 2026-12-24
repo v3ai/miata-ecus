@@ -97,23 +97,23 @@ td.item b a{color:var(--accent);text-underline-offset:2px}
 const DK = m => `https://www.digikey.com/en/products/result?keywords=${encodeURIComponent(m)}`;
 const MC = m => `https://www.mcmaster.com/${encodeURIComponent(m)}/`;
 const GROUPS = [
- {id:'daughter', title:'Daughterboard', sub:'Nothing to fit on the daughterboard itself from rev 0.13: it is soldered flat to its motherboard. Every daughterboard fits every motherboard of rev 0.16 (1989-95) / 0.12 (1996-2005).', rows:[
+ {id:'daughter', title:'Daughterboard', sub:'Nothing to fit on the daughterboard itself from rev 0.13: it is soldered flat to its motherboard. The current one (rev 0.16) fits every motherboard from rev 0.16 (1989-95) / 0.12 (1996-2005) on; one of rev 0.14 or earlier does not fit the current motherboards.', rows:[
   {item:'Solder paste, no-clean, Sn63/Pb37, 10 cc syringe', pn:'Chip Quik SMD291AX10', dk:'SMD291AX10', per:'once', q:1, who:'must',
    note:'Solders the daughterboard’s castellated edges (J1, J2) to the motherboard’s lands JD1 / JD2 (INSTALL.md, “Soldering the daughterboard”). One syringe does many boards. With an iron on lands JLCPCB has already tinned, no-clean flux is enough.'},
  ]},
- {id:'harness', title:'Harness connectors', sub:'Not in any parts list. The one part you have to source yourself for each motherboard.', rows:[
-  {item:'TE 174917-6, 48 pins', pn:'TE 174917-6', per:'8995', q:1, who:'must', warn:'Not available from TE',
-   note:'1989-95. Desolder one from a stock NA ECU (junkyard) or buy a clone.'},
+ {id:'harness', title:'Harness connectors', sub:'The part most likely to hold you up. TE makes all three; few are in stock at any one shop.', rows:[
+  {item:'TE 174917-6, 48 pins', pn:'TE 174917-6', per:'8995', q:1, who:'must', warn:'Check the pitch',
+   note:'1989-95. LCSC C592838 (32 in stock on 2026-12-21) or a distributor, or desolder one from a stock NA ECU. Distributors describe it with two different pitches: check a listing against the board footprint.'},
   {item:'TE 178780-1, 76 positions', pn:'TE 178780-1', per:'9697', q:1, who:'must',
-   note:'1996-97. Alternates: 174915-6, 3-178780-6.'},
+   note:'1996-97. LCSC C5166246 (18 in stock on 2026-12-21) or a distributor. Alternates: 174915-6, 3-178780-6.'},
   {item:'TE 178780-1, 76 positions', pn:'TE 178780-1', per:'9900', q:1, who:'must',
-   note:'1999-2000. The car’s three plugs fit it. It is 130 mm wide, the car’s own header 109 mm, so the stock case has to be cut. Alternates: 174915-6, 3-178780-6.'},
+   note:'1999-2000. LCSC C5166246 (18 in stock on 2026-12-21) or a distributor. The car’s three plugs fit it. It is 130 mm wide, the car’s own header 109 mm, so the stock case has to be cut. Alternates: 174915-6, 3-178780-6.'},
   {item:'TE 353830-5, 72 positions in 3 rows', pn:'TE 353830-5', per:'0105', q:1, who:'must',
-   note:'2001-05. Alternate: 1123038-2.'},
+   note:'2001-05. From distributors; it has no LCSC number. Alternate: 1123038-2.'},
  ]},
  {id:'mb', title:'Every motherboard', sub:'One set per motherboard, any year.', rows:[
   {item:'MAP sensor MPX5700AP (absolute, case 867B)', pn:'NXP MPX5700AP', dk:'MPX5700AP', per:'mb', q:1, who:'must',
-   note:'Lies flat, marking side up, leads bent 90° down, barb toward the board centre. JLCPCB won’t bend and bolt it.'},
+   note:'Lies flat, marking side up, leads bent 90° down, barb straight at the board’s bottom edge. JLCPCB won’t bend and bolt it.'},
   {item:'M3 × 16 mm pan head screw (MAP sensor)', pn:'M3 × 16 pan head, 18-8 stainless (ISO 7045)', per:'mb', q:2, who:'must',
    note:'Holds the MAP sensor down: up from under the board, through the board and the sensor’s two holes. The holes go through the whole 8.3 mm sensor body, so 10 mm screws are too short: 16 mm reaches through the board, the sensor and the locknut with 2 mm to spare.'},
   {item:'M3 nylon-insert locknut (MAP sensor)', pn:'McMaster 93625A100', mc:'93625A100', per:'mb', q:2, who:'must',
