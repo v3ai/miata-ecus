@@ -23,9 +23,11 @@ all four motherboards. You pick the model year in TunerStudio.
 | `board/board_popular_vehicles.ini`, `board/board_commands.ini` | TunerStudio buttons: the six years and "Flash on-board wideband" |
 | `board/prepend.txt`, `board/knock_config.h` | TunerStudio menu switches, knock input |
 | `ext/rusefi` | rusEFI, as a git submodule pinned to the tested commit |
+| `patches/` | This board's changes to rusEFI itself, put in place by `patches/apply.sh` before every build (the submodule stays on its pinned commit). `0001`: when a Burn is cut short after a firmware update, rusEFI takes the model year from the other stored copy instead of starting over as a 1989-93 |
 | `tools/check_pins.py` | Checks every pin here against the board design (`scripts/design.py`) |
 | `tools/sim_report.py` | End-to-end check: firmware function → MCU pin → harness cavity, against independent pinouts |
 | `tools/flash_sim/` | Wideband flasher run on a PC against a model of the F103's ROM bootloader |
+| `tools/settings_fallback/` | rusEFI's choice between its two stored copies of the settings, run on a PC with good, damaged and older copies |
 | `tools/check_image.py` | Main-MCU image checks (OpenBLT header, layout) |
 | `tools/circuit_sim_full.py`, `tools/circuit_sim.py` | ngspice circuit simulations: of the current boards (needs KiCad 9, run by hand), and of the old rev 0.5b / 0.6 daughterboard (CI, information only) |
 | `tools/offline_compile_check.sh` | Compile check without rusEFI's Java code generation (see [Building](#building)) |
@@ -285,6 +287,7 @@ Read this before the engine runs for the first time.
 **Normal build (needs Java and an ARM GCC; it's what CI runs):**
 ```sh
 git submodule update --init firmware/ext/rusefi
+bash firmware/patches/apply.sh
 cd firmware/ext/rusefi && misc/git_scripts/common_submodule_init.sh && cd firmware
 bash bin/compile.sh ../../../board/meta-info.env
 ```
@@ -304,11 +307,13 @@ BOARD_DIR=../../../board make -j8 -o .tooljars-sentinel -o .config-sentinel -o .
 build/rusefi_test --gtest_filter='Miata*' | tee /tmp/miata_sim.txt
 python3 ../../../tools/sim_report.py /tmp/miata_sim.txt
 bash ../../../tools/flash_sim/run_flash_sim.sh .. /tmp/flash_sim
+bash ../../../patches/apply.sh && bash ../../../tools/settings_fallback/run.sh .. /tmp/settings_fallback
 ```
 CI runs all of these. What they cover and found is in [VERIFICATION.md](../VERIFICATION.md).
 
-**Updating rusEFI:** move the submodule to a newer commit (`cd firmware/ext/rusefi && git checkout <commit>`), run
-the build, commit the new submodule pointer.
+**Updating rusEFI:** take the patches out (`git -C firmware/ext/rusefi checkout -- firmware`), move the submodule to a newer
+commit (`cd firmware/ext/rusefi && git checkout <commit>`), run `patches/apply.sh` (it says so if a patch no longer
+fits) and the build, commit the new submodule pointer.
 
 ## Verification
 See [VERIFICATION.md](../VERIFICATION.md): pinout audit, datasheet review, engine and circuit simulations, flashing

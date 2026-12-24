@@ -35,6 +35,9 @@ jobs:
           python3 firmware/tools/check_mcu_pins.py      # the processor's pin map against ST's own pin data (research/st)
           python3 scripts/check_lcsc.py                 # every LCSC number on every board is the part and value the schematic says
 
+      - name: This board's changes to rusEFI (firmware/patches)
+        run: bash firmware/patches/apply.sh
+
       - name: Build firmware
         uses: ./firmware/ext/rusefi/.github/workflows/custom-board-build
         with:
@@ -159,6 +162,9 @@ jobs:
           python3 -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml
           cd firmware/ext/rusefi && misc/git_scripts/common_submodule_init.sh
 
+      - name: This board's changes to rusEFI (firmware/patches)
+        run: bash firmware/patches/apply.sh
+
       - name: Engine simulation (rusEFI unit tests + this board's tests)
         working-directory: firmware/ext/rusefi/unit_tests
         env:
@@ -174,6 +180,9 @@ jobs:
 
       - name: Wideband flasher against the AN3155 bootloader model
         run: bash firmware/tools/flash_sim/run_flash_sim.sh firmware/ext/rusefi /tmp/flash_sim
+
+      - name: Stored settings at boot, with good, damaged and older copies
+        run: bash firmware/tools/settings_fallback/run.sh firmware/ext/rusefi /tmp/settings_fallback
 
       # an old circuit (see the script's header), so it never fails the job, which a release waits for
       - name: Circuit simulation of the old rev 0.5b / 0.6 daughterboard (information only)
