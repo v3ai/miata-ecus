@@ -37,6 +37,10 @@ BOOT = (sorted(glob.glob(os.path.join(RUSEFI, 'bootloader/blbuild/openblt_*.elf'
 CAPTURES = os.path.join(os.path.dirname(RUSEFI), 'unit_tests/tests/trigger/resources')
 sys.path.insert(0, os.path.join(SIM, 'tools'))
 
+# seconds of host time one year may take; a hung run is stopped much sooner (run_renode's `stall`). On a slow machine with
+# six years side by side, 1999-2005 takes over an hour.
+TIME_LIMIT = 3 * 3600
+
 # engine_type_e values (rusEFI controllers/algo/engine_type_e.h); 2001-02 is the board's MIATA_NB2_2001_02 = UNUSED42
 # (firmware/board/miata_board.h)
 YEARS = {
@@ -699,7 +703,7 @@ def main():
         stim = write_stimulus(YEARS[year]['family'], out)
         resc = build_resc(year, out, probes, stim)
         t0 = time.time()
-        log = run_renode(resc, 3600, os.path.join(out, 'renode.log'))
+        log = run_renode(resc, TIME_LIMIT, os.path.join(out, 'renode.log'))
         samples = parse_log(log)
         phases = [(st[1], st[2]) for st in timeline(year, stim) if st[0] == 'run']
         json.dump(samples, open(os.path.join(out, 'samples.json'), 'w'))
