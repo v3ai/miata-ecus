@@ -16,7 +16,8 @@
 # Needs KiCad 9: kicad-cli 8 or newer for "pcb drc", and KiCad 9's pcbnew for /usr/bin/python3 (if it is not the system's
 # own, put its folder on PYTHONPATH). scripts/kicad9 goes in front of it here: that adds the two KiCad 7 call forms the
 # scripts still use. Under KiCad 7 the DRC count, jlc_fab_check.py and silk_clean.py do not run, and the script says so.
-# The tools are heavy: run one copy of this script at a time. All five boards take about 4 minutes.
+# The tools are heavy: run one copy of this script at a time. All five boards take 4 to 12 minutes.
+# .github/workflows/boards.yaml runs this script too, and fails on any exit code other than 0 and on anything NOT RUN.
 S=$(dirname "$(realpath "$0")"); ROOT=$(realpath "$S/..")
 OUT=${1:?usage: verify_tools.sh <output folder outside the repository>}
 mkdir -p "$OUT"; OUT=$(realpath "$OUT")

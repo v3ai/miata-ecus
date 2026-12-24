@@ -273,6 +273,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `VERIFICATION.md` | Pinout, datasheet, simulation, flashing and safety review, with the hardware changes it calls for |
 | `verification/` | The checklist of every point still to be verified, with its state, and how a verification run works. "Run verification on the boards" means one such run |
 | `.github/workflows/firmware.yaml` | CI: checks the pin map against the board design and builds the firmware |
+| `.github/workflows/boards.yaml` | CI: runs every check tool on the released boards (`scripts/verify_tools.sh`) when a board, its scripts or the tools change |
 
 ## Rebuilding
 **The released board files are the source of truth.** Each board was built from scratch once, then changed in place
@@ -335,8 +336,8 @@ After a change to a finished board (or only its revision), regenerate everything
 2. `scripts/reexport.sh daughter`, and for each motherboard
    `scripts/reexport.sh <year module> <short> <rev> <board folder>`, e.g.
    `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops at the first
-   that fails, showing what it said (courtyard overlaps and starved thermals are counted but allowed), then rewrites the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the
-   previous revision's fab files.
+   that fails, showing what it said (courtyard overlaps and starved thermals are counted but allowed), then rewrites
+   the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the previous revision's fab files.
 3. The 3D viewer: `viewer/pcb3d.py <board> "<prefix>" <key>` per board, e.g.
    `viewer/pcb3d.py motherboards/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
    empty prefix and the key `daughter`). Update the revisions in `viewer/index.html`. After a change to the printed cases:
