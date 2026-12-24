@@ -596,8 +596,9 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   R21 / R22 "fitted from rev 0.12" is a daughterboard revision, the motherboards say rev 0.15 / 0.11; the 1989-95
   README's pin table still names jumpers JP1-JP4; CHANGES line 195 says "two wires still need checking on a car"
   without naming them; ORDERING still lists items since fixed. From the earlier records.
-  **State: FAIL** (2026-12-24, 7e181b4): narrowed to the website, which still says "This board has started and run a
-  1996-97 car" (website/products/make_products.py) of revisions never built; it waits for the current boards' sale.
+  **State: PASS** (2026-12-24, 8c67305): the documents agree. The website's "This board has started and run a 1996-97 car"
+  (RUN in website/products/make_products.py) stands on the 1996-97 product only, and the boards on sale are the November 2026
+  order, the motherboard rev 0.7 and daughterboard rev 0.9 that ran the car. Change it when rev 0.22 goes on sale.
   The other cases are settled: releases, the module's keying, one car against "nobody", R21 / R22's revisions, the pin
   table (MB-37), the two wires in CHANGES.md and ORDERING.md section 6 agree now, and README, INSTALL.md,
   daughterboard/README.md and VERIFICATION.md give the same temperatures (31 / 59 / 85 / 76 / 96 C for the clamp),

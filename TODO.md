@@ -76,7 +76,7 @@ item links to them.
   - [x] **D17: one pass over the documents** that disagree with the boards (the *Documents* list under [Tooling and
     docs](#tooling-and-docs)). Suggested: yes; DOC-02, INV-02, MB-37, DOC-03 and the safety table first.
     **Decided 2026-12-22:** yes, in two passes over the documents.
-    **Done 2026-12-24.** Left: the website (INV-08) and the costed BOMs (SRC-07), both below.
+    **Done 2026-12-24.** Left: the website when the current boards go on sale, and the costed BOMs (SRC-07), both below.
   - [x] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
     **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
@@ -279,8 +279,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   of them. Decisions D17 and D18 under [Next](#next).
   - **Documents** (D17, done 2026-12-24 but for these):
     - [ ] **FW-23:** firmware/README.md points to the empty Releases page (until D11).
-    - [ ] **INV-08:** the website says "this board has started and run a 1996-97 car" of revisions never built (`website/products/make_products.py`): correct
-      it with the shop pictures and text, below.
+    - [ ] **When the 1996-97 rev 0.22 goes on sale:** its product page may no longer say "this board has started and run a
+      1996-97 car" (`RUN` in `website/products/make_products.py`); that is the November 2026 board.
     - [ ] **SRC-07, DOC-09:** the costed BOMs (the item below).
   - **Tools and CI** (D18):
     - [ ] **TOOL-08:** the fault simulator assumes the 1999-2005 alternator wire is a 5 mA input; measure it on a car.
