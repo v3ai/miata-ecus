@@ -54,8 +54,8 @@ item links to them.
     check later. (3) Keep sending the .ini by hand. Suggested: 1, and reword firmware/README.md until then.
     **Decided 2026-12-22:** option 1, and wider: a repeatable firmware build and the tune files, published together on GitHub and
     on the website.
-    **2026-12-24:** the build date is fixed and the release is prepared. Left: a green Firmware run on GitHub,
-    `sim.yaml` by hand, then `git tag fw-v1 && git push origin fw-v1` (no dot in the tag), a link to the .ini on the
+    **2026-12-24:** the build date is fixed and the release is prepared. The Firmware workflow is green again. Left:
+    `sim.yaml` by hand and a try on the 1996-97 car, then `git tag fw-v1 && git push origin fw-v1` (no dot in the tag), a link to the .ini on the
     website, and README.md's "none has been released yet".
   - [ ] **D12: November boards, R110 is 0.62 ohm** (NOV-01): replace it with 62 ohm (C17971) on every module before the wideband is
     used ([BRING-UP.md](ordered-boards/2026-11/BRING-UP.md) step 1). Suggested: yes.
@@ -80,7 +80,7 @@ item links to them.
   - [x] **D18: one pass over the check tools and CI** (the *Tools and CI* list under [Tooling and docs](#tooling-and-docs)).
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
     **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
-    **Done 2026-12-24,** but for the first run of the Boards workflow on GitHub (INV-04).
+    **Done 2026-12-24;** the Boards workflow has run green on GitHub.
   - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
     pictures and text* under [Tooling and docs](#tooling-and-docs)).
     **Decided 2026-12-22:** when the current boards go on sale.
@@ -283,10 +283,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
       it with the shop pictures and text, below.
     - [ ] **SRC-07, DOC-09:** the costed BOMs (the item below).
   - **Tools and CI** (D18):
-    - [ ] **TOOL-21:** the wideband image's build date is fixed (8b135d2); the Firmware workflow still has to run
-      green on GitHub.
     - [ ] **TOOL-08:** the fault simulator assumes the 1999-2005 alternator wire is a 5 mA input; measure it on a car.
-    - [ ] **INV-04:** the Boards workflow (every check on a board change) has to run on GitHub once.
     - [ ] **Emulation bench:** add the SYSCFG registers, without which it cannot run a Burn (every run of 2026-12-24
       passes, FW-02).
     - [ ] **OUT-34:** eight high-current nets on the daughterboard run in pours only, which the track-current check

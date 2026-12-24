@@ -199,10 +199,9 @@ Part of the verification checklist. How to read an item, what the states mean an
   committed firmware/wideband/miata_wbo_f103.bin (the image the main firmware flashes into the F103) is not the one
   its source and compiler give, and a red CI hides any new failure. Found by reading the workflow runs during this
   run.
-  **State: OPEN** (2026-12-24, b2f3387): cause proved: two builds with different dates differ in 2 bytes, the month
-  and the day. build.sh now fixes the date to 2026-11-20, and builds with the clock in 2025 and in 2027, in two
-  folders, with Ubuntu 26.04's tools gave the committed image byte for byte. The image itself did not change. Missing:
-  a green run on GitHub.
+  **State: PASS** (2026-12-24, 7cc835e): Firmware runs 51647483552 and 51647474056: build, wideband and simulate
+  green, the first since 2026-11-20; the wideband job reports its image identical to the committed one. The cause was
+  the build date in the image (2 bytes, month and day); build.sh fixes it to 2026-11-20.
   Before: FAIL (2026-12-21, 7ea0412): "gh run list --workflow firmware.yaml": the last eight runs, 3f1ff59
   (2026-11-20) success, then ad1a851, a062edd, 8f3cf6d, 0de562d, f597e61 and 718b06d (twice) failure; in each failed
   run the jobs are build = success, simulate = success, wideband = failure. Run 49003016947 (718b06d), job wideband,
@@ -552,9 +551,9 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   fault simulator, DRC, the netlist checks and every board-file check except the LCSC one are in no workflow; whether
   the pin and LCSC checks ever ran in CI against the 2026-12-21 motherboards cannot be told (run by hand today, they
   pass). From the earlier records.
-  **State: OPEN** (2026-12-24, b2f3387): .github/workflows/boards.yaml runs verify_tools.sh when a board, its scripts
-  or the tools change, and fails on any check that fails or does not run. Its verdict step was tried by hand on good,
-  failed, missing and empty summaries. Missing: a run on GitHub.
+  **State: PASS** (2026-12-24, 7cc835e): .github/workflows/boards.yaml runs verify_tools.sh when a board, its scripts
+  or the tools change, and fails on any check that fails or does not run. Boards runs 51647483494 and 51647474330:
+  green, about 4 minutes.
   Before: FAIL (2026-12-21, 7ea0412): .github/workflows/firmware.yaml lines 9-17 run only on firmware/**, the
   workflow file and .gitmodules; pages.yaml on website/ and viewer/; sim.yaml by hand. The last Firmware run is
   718b06d (2026-12-12, gh run list), before the rev 0.24 / 0.20 / 0.21 boards (7673a5a, 2026-12-21), so check_pins.py

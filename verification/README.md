@@ -32,8 +32,8 @@ records. It fixes nothing.
 | [Track 2: inputs and the wideband controller](2_inputs_wideband.md) | 67 | 12 | 4 | 2 | 30 | 18 | 1 |
 | [Track 3: processor and firmware](3_processor_firmware.md) | 53 | 8 | 9 | 1 | 25 | 10 | 0 |
 | [Track 4: motherboards, assembly, mechanical and thermal](4_motherboards_assembly_mechanical.md) | 86 | 14 | 9 | 3 | 40 | 20 | 0 |
-| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 18 | 25 | 7 | 11 | 5 | 0 |
-| **All** | **351** | **68** | **55** | **14** | **146** | **67** | **1** |
+| [Track 5: check tools, documents, sourcing and the built boards](5_tools_documents_sourcing.md) | 66 | 16 | 27 | 7 | 11 | 5 | 0 |
+| **All** | **351** | **66** | **57** | **14** | **146** | **67** | **1** |
 <!-- state:end -->
 
 `scripts/verification_status.py --list FAIL` lists what is known to be wrong; `--list OPEN` what nobody has settled.
