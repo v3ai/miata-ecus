@@ -45,7 +45,7 @@ The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**
 | `fab/drc_report.txt` | KiCad DRC |
 | `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |
 | `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |
-| `scripts/` | The design source; `mb_make.sh` rebuilds the whole board |
+| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../README.md#rebuilding) |
 
 ## Case fit
 **Measured from photographs, not yet checked on a case.** The outline, the five case holes and the header's place are those of the stock 1996-2005 board, worked out from photographs of opened stock ECUs; the stock pattern is the same on all these years ([how it was measured](../../research/stock_ecu_hole_patterns.md)). Expect the holes to be right within about 0.5 mm and the header within about 1 mm. **Measure a stock board or fit one pilot board in the case before ordering more** (ORDERING.md, "Order in this sequence"). On the stock board the side screw H3 also goes through the foot of the heat sink, which this board does not have: fill that gap with washers, or leave the screw out. The height inside the case has not been measured.
@@ -143,7 +143,7 @@ Not connected: 1C, 1D, 1F, 1H, 1I, 1J, 1N, 1P, 1Q, 1R, 1S, 1T, 1V, 2A, 2B, 2C, 2
 
 **Protection:** D1 (and D2 where the VVT driver runs a coil) freewheel the PWM valve coils into their own +12 V feed, and D5 does the same for a boost valve on the add-on header, so the drivers don't absorb the turn-off energy. F4 fuses the add-on header's +12 V pin (1.1 A hold: a boost valve draws about 0.5 A).
 
-**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from rev 0.12; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
+**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU's tables: B+ open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from motherboard rev 0.15 for 1989-95 and rev 0.11 for 1996-2005; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit it only if your car's speed signal switches to ground or is open collector.
 
 **Sensor 5 V:** the harness's 5 V reference and the add-on header pin J5-14 come from the daughterboard's protected 5 V regulator (V5_EXT; it survives a short to the battery or to ground). The MAP sensor has its own supply (V5_SENS), so a damaged sensor wire doesn't take the MAP reading with it.
 

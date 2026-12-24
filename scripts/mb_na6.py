@@ -62,7 +62,8 @@ CASE_NOTE = ('Stock NA case (same for 1990-95). Outline and holes come from the 
              'board, which fits this case, measured against its known 48-pin header footprint, and from the early Hellen '
              'NA6 KiCad board (rev a/b), which uses the same Mazda case outline. H1 is a recessed boss: stack 3 M4 washers under the board.')
 HEADER_DESC = ('TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); rusEFI\'s 1990 page calls the '
-               'second plug 3A-3Z. TE lists it as not currently available: desolder one from a stock ECU or use a clone. Fitted by hand.')
+               'second plug 3A-3Z. New from distributors or LCSC (C592838, few in stock), or desolder one from a stock ECU. Distributors '
+               'describe it with two different pitches: check a listing against the footprint. Fitted by hand.')
 CHANGES = [C.J5_EDGE.format(rev='0.27'),
            'Rev 0.26: **the harness header\'s holes are 1.3 mm with 1.8 mm pads, as on the other boards,** where they were 1.1 mm with 1.5 mm; TE asks for 1.35 mm. The pins stand where they did. The bigger pads left too little room for the tracks between them, so every track is new (scripts/mb_rev26.sh, with v3ai/router). Same circuit, parts and places; it goes with daughterboard rev 0.15 or 0.16.',
            'Rev 0.25: **the case holes are 5.5 mm (H1, the recessed one, 5.0 mm), as on the stock board,** where they were 4.5 mm. The same six places, which photographs of stock boards confirm within about 0.7 mm. No track, part or connector changed.',
@@ -87,7 +88,8 @@ CHANGES = [C.J5_EDGE.format(rev='0.27'),
            'connector 6 mm right; SWD header removed; heater fuse now 30 V rated.']
 VERIFY = ['The case geometry: hole centres and header 1A position, with calipers on a stock case.',
           'Your car\'s fan wiring: early cars switch the fan relay on 1R, later ones on 1L; both are driven (fan and spare outputs).',
-          'LCSC stock for the extended parts (C127367, C277684, C587650, C3020560, C410772, C960026, C3406).',
+          'LCSC stock for the harness header (C592838), the MAP sensor (C90152), J2 (C412098), J5 (C495200), the USB-C socket '
+          '(C3020560) and the fuses F1 (C19078763) and F4 (C883150).',
           'Harness pins 1N and 2L on a 1989-93 car: with the throttle switch unplugged, which plug wire reaches each (the '
           'rusEFI sources give 1N = idle contact, 2D = ground, 2L = full-throttle contact). Do this before fitting R28.',
           'The TPS conversion on a manual car: the sensor and mount against your throttle body, and the sensor\'s output '
@@ -115,7 +117,7 @@ HARNESS = {
     '1O': '',            # brake light switch
     '1P': '',            # power steering switch
     '1Q': 'IN_SW2',      # A/C switch
-    '1R': 'HARN_1R',     # A/C extra cooling fan relay (BLK/GRN) on 1990-91: second fan output through JP3 (position 90-93)
+    '1R': 'HARN_1R',     # A/C extra cooling fan relay (BLK/GRN) on 1990-91: second fan output through link R40 (fitted on the 1989-93 version)
     '1S': '',
     '1T': '',
     '1U': '',
@@ -137,15 +139,15 @@ HARNESS = {
     '2O': 'HARN_2O',     # airflow meter signal. JP6: AFM = the spare analog input (every year; the meter stays plugged in for its air-temperature sensor), BOOST = the fuel pump relay on a 1989-93 car whose meter comes out (linked to the pump contact in the meter plug)
     '2P': 'IN_IAT',      # air temperature sensor in the airflow meter
     '2Q': 'IN_CLT',
-    '2R': 'HARN_2R',     # 1994-95: pressure regulator control solenoid, through JP4. Not connected on 1989-93
-    '2S': 'HARN_2S',     # 1994-95: condenser fan relay, second fan output through JP3 (position 94-95)
+    '2R': 'HARN_2R',     # 1994-95: pressure regulator control solenoid, through link R42 (fitted on the 1994-95 version). Not connected on 1989-93
+    '2S': 'HARN_2S',     # 1994-95: condenser fan relay, second fan output through link R41 (fitted on the 1994-95 version)
     '2T': 'OUT_FP',      # fuel pump relay
     '2U': 'OUT_INJ1',    # 1989-93: two injectors on this wire, one driver. 1994-95: injector 1
     '2V': 'OUT_INJ2',    # 1989-93: the other two injectors, one driver. 1994-95: injector 2
     '2W': 'OUT_IACV',
     '2X': 'OUT_VVT',     # purge solenoid (VVT driver reused, set as purge / generic PWM)
-    '2Y': 'HARN_2Y',     # 1994-95: injector 3 (JP1 on SEQ). 1989-93: empty until the car has one wire per injector
-    '2Z': 'HARN_2Z',     # 1994-95: injector 4 (JP2 on SEQ). 1989-93: A/T control unit on automatics, never JP2 on SEQ there
+    '2Y': 'HARN_2Y',     # 1994-95: injector 3, through link R38 (fitted on the 1994-95 version). 1989-93: empty until the car has one wire per injector
+    '2Z': 'HARN_2Z',     # 1994-95: injector 4, through link R39 (fitted on the 1994-95 version). 1989-93: A/T control unit on automatics, never fit R39 there
 }
 
 

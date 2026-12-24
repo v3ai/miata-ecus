@@ -1,10 +1,11 @@
 """README for one year's motherboard release, generated from its year module so the pin table
-always matches the board.  usage: mb_readme.py <year module> <out README.md>
+always matches the board.  usage: MBREV=<rev> mb_readme.py <year module> <out README.md>
 
 Year modules may define: HEADER_DESC, CASE_NOTE (provisional outline / where the numbers come
 from), CHANGES (list of str), VERIFY (list of str), and comments on their HARNESS lines."""
 import sys, re, importlib, inspect, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+REV = os.environ.get('MBREV') or sys.exit('mb_readme.py: set MBREV to the board\'s revision')
 M = importlib.import_module(sys.argv[1])
 import mb_common as C
 M.build_parts()
@@ -23,8 +24,8 @@ unused = [p for p, n in H.items() if not n]
 
 ROLE = {'VBAT_IN': 'ECU power (main relay)', 'VIGN_IN': 'switched 12 V sense (wakes the logic supply)', 'GND': 'ground',
         'V5_SENS': 'sensor 5 V reference (out)', 'V5_EXT': 'sensor 5 V reference (out; protected, short-to-battery proof)', 'IN_IAT': 'air temperature (the stock sensor)'}
-ROLE.update({'HARN_1N': 'option links R28', 'HARN_2L': 'option links R29 / R30', 'HARN_1R': 'jumper JP3', 'HARN_2S': 'jumper JP3',
-             'HARN_2I': 'jumper JP5', 'HARN_2O': 'jumper JP6', 'HARN_2R': 'jumper JP4', 'HARN_2Y': 'jumper JP1', 'HARN_2Z': 'jumper JP2'})
+ROLE.update({'HARN_1N': 'option link R28', 'HARN_2L': 'option links R29 / R30', 'HARN_1R': 'year link R40', 'HARN_2S': 'year link R41',
+             'HARN_2I': 'jumper JP5', 'HARN_2O': 'jumper JP6', 'HARN_2R': 'year link R42', 'HARN_2Y': 'year link R38', 'HARN_2Z': 'year link R39'})
 for n in ('INJ1', 'INJ2', 'INJ3', 'INJ4'):
     ROLE['OUT_' + n] = f'injector {n[-1]}'
 ROLE.update({'OUT_IGN1': 'ignition 1 (5 V logic)', 'OUT_IGN2': 'ignition 2 (5 V logic)', 'OUT_IACV': 'idle air valve',
@@ -41,7 +42,7 @@ ROLE.update({'OUT_IGN1': 'ignition 1 (5 V logic)', 'OUT_IGN2': 'ignition 2 (5 V 
 W, Hh = M.W, M.H
 holes = M.CASE_HOLES
 o = []
-o.append(f'# {M.TITLE}, rev {os.environ.get("MBREV", "0.3")}\n')
+o.append(f'# {M.TITLE}, rev {REV}\n')
 o.append('The motherboard replaces the stock Mazda ECU board inside the **stock ECU case**. It carries:\n')
 o.append('- the stock harness header;')
 o.append('- the year-independent I/O: the wideband sensor connector (AEM X-Series sensor harness), USB-C, the MAP sensor and the add-on header (flex fuel, nitrous, CAN, boost);')
@@ -53,7 +54,7 @@ if getattr(M, 'CHANGES', None):
     o += [f'- {c}' for c in M.CHANGES]
     o.append('')
 P = M.NAME
-F = 'fab/' + C.fab_prefix(sys.argv[1], os.environ.get('MBREV', '0.0'))     # fab file names carry year and rev
+F = 'fab/' + C.fab_prefix(sys.argv[1], REV)     # fab file names carry year and rev
 o.append('## Files')
 o.append('| Path | What |\n|---|---|')
 o.append(f'| `{P}.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7 project. Root schematic plus three sheets: harness, daughterboard, I/O |')
@@ -72,14 +73,14 @@ o.append(f'| `{FV}parts_list.csv` | Every part, including the hand-fitted and no
 o.append('| `fab/drc_report.txt` | KiCad DRC |')
 o.append('| `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |')
 o.append('| `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |')
-o.append('| `scripts/` | The design source; `mb_make.sh` rebuilds the whole board |\n')
+o.append('| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../README.md#rebuilding) |\n')
 o.append('## Case fit')
 o.append(getattr(M, 'CASE_NOTE', '') + '\n')
 o.append(f'Board: **{W:.1f} × {Hh:.1f} mm**, 1.6 mm. The origin is the top-left corner and y points down, toward the bottom edge.\n')
 o.append('| Hole | x, y (mm) |\n|---|---|')
 o += [f'| {k} | {x:.2f}, {y:.2f} |' for k, (x, y) in holes.items()]
 o.append(f'\n{M.HOLES_TEXT} '
-         f'Harness header terminal 1A sits at ({M.HDR_1A[0]:.2f}, {M.HDR_1A[1]:.2f}) mm (lower pin row).\n')
+         f'Harness header terminal {"1A" if "1A" in M.HARNESS else "2A"} sits at ({M.HDR_1A[0]:.2f}, {M.HDR_1A[1]:.2f}) mm (lower pin row).\n')
 o.append('## Harness header')
 o.append(getattr(M, 'HEADER_DESC', '') + '\n')
 o.append('| Pin | Net | Use | Stock function / note |\n|---|---|---|---|')
@@ -146,7 +147,7 @@ o.append('**Protection:** D1 (and D2 where the VVT driver runs a coil) freewheel
          'add-on header\'s +12 V pin (1.1 A hold: a boost valve draws about 0.5 A).\n')
 o.append('**Switch inputs (R20-R22):** the A/C request and clutch switches close to ground (the stock ECU\'s tables: B+ '
          'open, under 2.5 V closed), so R21 and R22 pull them up to 12 V and the firmware reads both active low (fitted from '
-         'rev 0.12; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit '
+         'motherboard rev 0.15 for 1989-95 and rev 0.11 for 1996-2005; on an earlier board fit them by hand, 4.7 kΩ 0603). R20, the vehicle speed pull-up, is not fitted: fit '
          'it only if your car\'s speed signal switches to ground or is open collector.\n')
 if any(p['ref'] == 'R28' for p in C.parts):
     o.append('**Throttle position sensor (manual cars):** the 1989-93 manual cars have no throttle position sensor, only '
@@ -183,10 +184,11 @@ if getattr(M, 'JUMPERS', None):
              'removed: fit JP5, set the tach output in TunerStudio, and join the two tach wires at the old igniter plug (R37 is the 12 V '
              'pull-up the tachometer then needs).\n')
 TPSJ = ''
-# where the harness header comes from: the 76-position 178780-1 is sold new (LCSC C5166246 had 18 on 2026-11-20)
-HDR_SRC = {'mb_na96': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU',
+# where the harness header comes from: all three are current TE parts (stock seen 2026-12-21: LCSC had 32 of C592838, 18 of C5166246)
+HDR_SRC = {'mb_nb2': 'new: TE 353830-5, from distributors, LCSC has none; or salvage one from a stock ECU',
+           'mb_na96': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a stock ECU',
            'mb_nb1': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a 1996-97 ECU (a 1999-2000 one has another header)'}.get(
-    sys.argv[1], 'salvage from a stock ECU or use a clone')
+    sys.argv[1], 'new: TE 174917-6, LCSC C592838, few in stock; or salvage one from a stock ECU')
 o.append('## Assembly')
 o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')
 o.append(f'- Fitted by hand (all in `{FV}self_order_bom.csv`): the harness header ({HDR_SRC}), the wideband sensor connector{TPSJ}, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC\'s quote whether that needs Standard PCBA.')
