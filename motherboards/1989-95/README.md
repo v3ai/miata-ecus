@@ -96,7 +96,7 @@ TE **174917-6**, 48 pins: plug 1 = 1A-1V (22 pins), plug 2 = 2A-2Z (26 pins); ru
 | 2I | `HARN_2I` | jumper JP5 | stock: the igniter's signal INTO the ECU (the igniter drives the tachometer itself). JP5 open. |
 | 2K | `V5_EXT` | sensor 5 V reference (out; protected, short-to-battery proof) | 5 V sensor reference (protected harness 5 V) |
 | 2L | `HARN_2L` | option links R29 / R30 | manual cars: the throttle switch's other contact. R29 (fitted) to the spare analog AUX1, or R30 (not fitted) to the TPS input after a sensor conversion |
-| 2M | `IN_TPS` | TPS | automatics' TPS signal (a manual car's converted sensor comes in on 2L through R30) |
+| 2M | `IN_TPS` | TPS | throttle position sensor: 1994-95, and 1989-93 automatics (a 1989-93 manual car's converted sensor comes in on 2L through R30) |
 | 2N | `IN_AUX2` | spare analog 2 | stock narrowband O2 |
 | 2O | `HARN_2O` | jumper JP6 | airflow meter signal. JP6: AFM = the spare analog input (every year; the meter stays plugged in for its air-temperature sensor), BOOST = the fuel pump relay on a 1989-93 car whose meter comes out (linked to the pump contact in the meter plug) |
 | 2P | `IN_IAT` | air temperature (the stock sensor) | air temperature sensor in the airflow meter |

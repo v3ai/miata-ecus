@@ -84,7 +84,7 @@ TE **353830-5** (alt. 1123038-2), 72 positions in three rows: OEM plug 2 = 2A-2R
 | 3F | `OUT_IGN1` | ignition 1 (5 V logic) | igniter cylinders 1 & 4 |
 | 3H | `OUT_MAINRLY` | main relay control | main relay control (2003-05; unused on 2001-02) |
 | 3I | `OUT_IGN2` | ignition 2 (5 V logic) | igniter cylinders 2 & 3 |
-| 3M | `OUT_ALT` | PWM low side (alternator driver) | generator field coil control |
+| 3M | `OUT_ALT` | PWM low side (alternator driver) | alternator control: a logic-level PWM signal to the regulator in the alternator, not the field coil |
 | 3O | `OUT_TACH` | tach out | tachometer (shared with the A/T TCM) |
 | 3T | `IN_SW1` | 12 V switch input 1 | vehicle speed |
 | 3V | `IN_HALL2` | hall input 2 (cam) | cam position sensor (hall) |

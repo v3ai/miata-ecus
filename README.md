@@ -244,7 +244,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
   one in a case yet. On 1999–2000 the stock case must be cut for the 130 mm wide header
   ([INSTALL.md](INSTALL.md#3-fit-the-board-in-the-case)). The owner's own pilot of two 1996–97 sets is how that case gets
   checked ([ORDERING.md](ORDERING.md#5-order-in-this-sequence)); other 1996–2005 buyers should wait for the result.
-- **2001–05 Mazdaspeed:** pin 4R is the second intake-air-temperature sensor on the turbo cars, not the VVT valve.
+- **2004–05 Mazdaspeed:** pin 4R is the second intake-air-temperature sensor on the turbo cars, not the VVT valve.
   Don't fit the 01–05 board to a Mazdaspeed unmodified.
 - **Wideband layout is new.** The wideband *circuit* is FOME's proven design. Since daughterboard rev 0.3 its *layout*
   is this board's own, so bring it up and check it against a known sensor before relying on it.

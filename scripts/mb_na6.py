@@ -134,7 +134,7 @@ HARNESS = {
     '2J': '',
     '2K': 'V5_EXT',      # 5 V sensor reference (protected harness 5 V)
     '2L': 'HARN_2L',     # manual cars: the throttle switch's other contact. R29 (fitted) to the spare analog AUX1, or R30 (not fitted) to the TPS input after a sensor conversion
-    '2M': 'IN_TPS',      # automatics' TPS signal (a manual car's converted sensor comes in on 2L through R30)
+    '2M': 'IN_TPS',      # throttle position sensor: 1994-95, and 1989-93 automatics (a 1989-93 manual car's converted sensor comes in on 2L through R30)
     '2N': 'IN_AUX2',     # stock narrowband O2
     '2O': 'HARN_2O',     # airflow meter signal. JP6: AFM = the spare analog input (every year; the meter stays plugged in for its air-temperature sensor), BOOST = the fuel pump relay on a 1989-93 car whose meter comes out (linked to the pump contact in the meter plug)
     '2P': 'IN_IAT',      # air temperature sensor in the airflow meter

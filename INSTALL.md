@@ -319,7 +319,7 @@ PAIR: every injector would then open twice per cycle with full-length pulses, wh
   a separate two-wire sensor in the air filter box, and the ECU reads it as it is.
 - **Charging:** alternator control ships switched off. Check the wire and switch it on:
   [firmware/README.md, First start, step 7](firmware/README.md#first-start). Until then, watch battery voltage.
-- **2001–05 Mazdaspeed:** not supported. Its pin 4R is a second air-temperature sensor, not the VVT valve.
+- **2004–05 Mazdaspeed:** not supported. Its pin 4R is a second air-temperature sensor, not the VVT valve.
 - A car with an immobiliser may flash its security light: the ECU does not talk to it.
 
 ## 5. MAP hose

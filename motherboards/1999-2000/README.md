@@ -72,7 +72,7 @@ TE **178780-1**, 76 positions, the same header as the 1996-97 board; the car's o
 | 1B | `VBAT_IN` | ECU power (main relay) | ECU +12 V from the main relay |
 | 1E | `OUT_CEL` | check engine lamp | MIL |
 | 1I | `OUT_LS7` | spare low side | A/C (condenser) fan relay |
-| 1O | `OUT_ALT` | PWM low side (alternator driver) | alternator field coil control (PWM) |
+| 1O | `OUT_ALT` | PWM low side (alternator driver) | alternator control: a logic-level PWM signal to the regulator in the alternator, not the field coil |
 | 1P | `IN_SW2` | 12 V switch input 2 | A/C switch |
 | 1R | `OUT_FAN` | fan relay | radiator cooling fan relay |
 | 1S | `OUT_AC` | A/C relay | A/C compressor relay |
