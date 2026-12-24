@@ -285,7 +285,8 @@ a change order against it and finish with `reexport.sh` ([Making a release](#mak
 
 You need:
 - **KiCad 7.0** with its Python `pcbnew` module and `kicad-cli`, and its symbol and footprint libraries
-  (`kicad-symbols`, `kicad-footprints`). The board files are kept in KiCad 7's format;
+  (`kicad-symbols`, `kicad-footprints`; `KICAD_SYMBOLS=<folder>` names a symbol library that is not in
+  `/usr/share/kicad/symbols`). The board files are kept in KiCad 7's format;
 - **KiCad 9**: its `pcbnew` for most change-order steps, and both `pcbnew` and `kicad-cli` for `reexport.sh` and
   `verify_tools.sh` (KiCad 7's `kicad-cli` has no `pcb drc`). The change orders call it as `$K9`: a Python command whose
   `import pcbnew` loads KiCad 9's module with [`scripts/kicad9`](scripts/kicad9/pcbnew.py) in front of it. That small
@@ -333,8 +334,8 @@ After a change to a finished board (or only its revision), regenerate everything
    revision text on a motherboard's silkscreen, and a `CHANGES` entry in its year module (`scripts/mb_*.py`).
 2. `scripts/reexport.sh daughter`, and for each motherboard
    `scripts/reexport.sh <year module> <short> <rev> <board folder>`, e.g.
-   `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops on a
-   failure, then rewrites the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the
+   `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops at the first
+   that fails, showing what it said (courtyard overlaps and starved thermals are counted but allowed), then rewrites the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the
    previous revision's fab files.
 3. The 3D viewer: `viewer/pcb3d.py <board> "<prefix>" <key>` per board, e.g.
    `viewer/pcb3d.py motherboards/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
@@ -345,7 +346,8 @@ After a change to a finished board (or only its revision), regenerate everything
 5. The order list: `scripts/order_all.py additional-parts/order_all_boards.csv`, and the revisions in
    `additional-parts/shopping_list.html`.
 6. Check: `firmware/tools/check_pins.py`, `firmware/tools/check_mcu_pins.py`, `scripts/check_lcsc.py` and
-   `firmware/tools/board_checks.py --brief`.
+   `firmware/tools/board_checks.py --brief`. Each must exit 0. The last one counts the faults the owner has accepted as
+   KNOWN; a new one is a FAIL and exits 1.
 
 The costed BOMs (`*_costed_bom.csv`) and the per-year BOMs in `bom/` are generated from a price snapshot outside this
 repository; regenerate them after a release so their file names and lines follow the boards.

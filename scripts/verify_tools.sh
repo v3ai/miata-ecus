@@ -54,8 +54,7 @@ board() {   # <tag> <folder> <project name> <netlist check command...>
   local B=$W/$P.kicad_pcb
   ( cd "$W" && kicad-cli sch export netlist --format kicadsexpr -o "$W/$P.net" "$P.kicad_sch" ) > "$OUT/${tag}_netlist_export.txt" 2>&1
   run ${tag}_schematic_vs_design "$@" "$W/$P.net"
-  cp "$B" "$W/vhg.kicad_pcb"; cp "$W/$P.kicad_pro" "$W/vhg.kicad_pro"
-  run ${tag}_via_hole_gap       py scripts/via_hole_gap.py "$W/vhg.kicad_pcb" "$W/vhg_out.kicad_pcb"
+  run ${tag}_via_hole_gap       py scripts/via_hole_gap.py "$B" --check
   run ${tag}_drc_report         py scripts/drc.py "$B" "$OUT/${tag}_drc_report_full.txt"
   [ $HAVE_DRC = yes ] && kicad-cli pcb drc --format json --severity-all -o "$W/drc.json" "$B" > "$OUT/${tag}_kicad_drc_cli.txt" 2>&1
   if [ ! -s "$W/drc.json" ]; then say "$(printf '%-34s %s' ${tag}_kicad_drc 'NOT RUN')"; else run ${tag}_kicad_drc py -c "
@@ -74,7 +73,7 @@ sys.exit(1 if e or u else 0)"; fi
   else   # the soldered-down daughterboard, less the notch that D5 stands in
     run ${tag}_silkscreen       py scripts/silk_clean.py "$B" --check --keepout 114.5,94.75,236.2,165.25 \
                                    --keepout 236.2,94.75,239.5,126.7 --keepout 236.2,133.3,239.5,165.25
-    run ${tag}_gnd_islands      py scripts/mb_gnd_islands.py "$B"
+    run ${tag}_gnd_islands      py scripts/mb_gnd_islands.py "$B" --check
   fi
 }
 board db     daughterboard          miata_ecu_daughter python3 scripts/check_sch_netlist.py

@@ -7,7 +7,8 @@ one "unconnected" item and nothing else. This finds every such group and routes 
 the main group with hand_route.py (two-layer A* over the real copper), 0.8 mm wide for through-hole pads (harness and
 socket ground pins carry load current), 0.3 mm for a small part's pad, narrower only if the wide one finds no way.
 
-usage: mb_gnd_islands.py board.kicad_pcb        (edits the board in place; exits 1 if a group stays unconnected)
+usage: mb_gnd_islands.py board.kicad_pcb           (edits the board in place; exits 1 if a group stays unconnected)
+       mb_gnd_islands.py board.kicad_pcb --check   (changes nothing; exits 1 if there is any such group)
 """
 import os, subprocess, sys
 import pcbnew
@@ -77,9 +78,9 @@ def groups(path):
     return name, cs[0], [c for c in cs[1:] if any(it[2] == 'pad' for it in c)]
 
 
-def main(path):
+def main(path, check=False):
     ok = True
-    for attempt in range(8):
+    for attempt in range(0 if check else 8):
         name, main_g, isl = groups(path)
         if not isl:
             break
@@ -119,4 +120,4 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], '--check' in sys.argv[2:])

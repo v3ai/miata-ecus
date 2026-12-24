@@ -11,7 +11,8 @@ def one_round(path):
     """Delete what one DRC run reports; print the number removed."""
     import pcbnew
     rep = os.path.join(tempfile.mkdtemp(), 'drc.txt')
-    subprocess.run([sys.executable, os.path.join(here, 'drc.py'), path, rep], check=True, capture_output=True)
+    if subprocess.run([sys.executable, os.path.join(here, 'drc.py'), path, rep], capture_output=True).returncode > 1:
+        sys.exit('drc.py wrote no report')          # exit 1 only says that the report has errors in it
     kill = []          # (kind, net, x, y)
     for blk in re.split(r'\n(?=\[)', open(rep).read()):
         head = blk.split(':')[0]
