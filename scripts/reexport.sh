@@ -11,9 +11,11 @@
 # The board's own checks run first and stop the export on a failure: schematic against design, every LCSC number
 # against its real part and value (check_lcsc.py), KiCad DRC (no errors,
 # nothing unconnected), jlc_fab_check (no via in a pad, edge clearance), and via_hole_gap.py on a scratch copy (it
-# must find nothing to remove). Works with KiCad 7 or, with the KiCad 9 shim on PYTHONPATH, KiCad 9.
+# must find nothing to remove). Needs KiCad 9, both kicad-cli (KiCad 7's has no "pcb drc") and pcbnew for /usr/bin/python3
+# (if it is not the system's own, put its folder on PYTHONPATH); the scripts' two KiCad 7 call forms come from scripts/kicad9.
 set -e
 S=$(dirname $(realpath $0)); ROOT=$S/..
+export PYTHONPATH=$S/kicad9${PYTHONPATH:+:$PYTHONPATH}
 TMP=$(mktemp -d); trap 'rm -rf $TMP' EXIT
 py() { /usr/bin/python3 "$@"; }
 U='s/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}//g'

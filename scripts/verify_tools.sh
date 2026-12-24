@@ -13,16 +13,16 @@
 # firmware/tools/circuit_sim_full.py, sim_inj_clamp.py, board_thermal.py, the unit tests and firmware/sim. Run those
 # by hand where the machine has them, and say in the run's record which were not run.
 #
-# Needs KiCad 9: kicad-cli 8 or newer for "pcb drc", and KiCad 9's pcbnew for /usr/bin/python3 with the two old call
-# forms the scripts still use (PAD.GetEffectivePolygon and PCB_VIA.GetWidth without a layer). Under KiCad 7 the DRC
-# count, jlc_fab_check.py and silk_clean.py do not run, and the script says so (TOOL-20 in the checklist).
+# Needs KiCad 9: kicad-cli 8 or newer for "pcb drc", and KiCad 9's pcbnew for /usr/bin/python3 (if it is not the system's
+# own, put its folder on PYTHONPATH). scripts/kicad9 goes in front of it here: that adds the two KiCad 7 call forms the
+# scripts still use. Under KiCad 7 the DRC count, jlc_fab_check.py and silk_clean.py do not run, and the script says so.
 # The tools are heavy: run one copy of this script at a time. All five boards take about 4 minutes.
 S=$(dirname "$(realpath "$0")"); ROOT=$(realpath "$S/..")
 OUT=${1:?usage: verify_tools.sh <output folder outside the repository>}
 mkdir -p "$OUT"; OUT=$(realpath "$OUT")
 case "$OUT/" in "$ROOT"/*) echo "the output folder must be outside the repository"; exit 2;; esac
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-export PYTHONDONTWRITEBYTECODE=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S/kicad9${PYTHONPATH:+:$PYTHONPATH}
 py() { /usr/bin/python3 -B "$@"; }
 NOISE='Debug\|swig\|leak\|schema file'
 : > "$OUT/summary.txt"
@@ -34,7 +34,7 @@ run() {   # <name> <command...>: run it from the repository root, keep the outpu
 }
 BEFORE=$(cd "$ROOT" && git status --short 2>/dev/null)
 say "verification tools, $(date +%Y-%m-%d), commit $(cd "$ROOT" && git rev-parse --short HEAD 2>/dev/null)"
-say "kicad-cli $(kicad-cli version 2>/dev/null | head -1); daughterboard rev $(cd "$S" && py -c 'import design; print(design.REV)' 2>/dev/null | tail -1)"
+say "kicad-cli $(kicad-cli version 2>/dev/null | head -1), pcbnew $(py -c 'import pcbnew; print(pcbnew.GetBuildVersion())' 2>/dev/null | tail -1); daughterboard rev $(cd "$S" && py -c 'import design; print(design.REV)' 2>/dev/null | tail -1)"
 say "motherboards: $(for d in 1989-95 1996-97 1999-2000 2001-05; do grep -ho '  rev [0-9.]*"' "$ROOT"/motherboards/$d/*.kicad_pcb | head -1 | tr -d '" '; done | tr '\n' ' ')"
 HAVE_DRC=yes; kicad-cli pcb drc --help > /dev/null 2>&1 || HAVE_DRC=no
 [ $HAVE_DRC = yes ] || say 'NOTE: this kicad-cli has no "pcb drc" (KiCad 8 or newer is needed): the KiCad DRC counts are NOT RUN'

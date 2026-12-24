@@ -286,10 +286,14 @@ a change order against it and finish with `reexport.sh` ([Making a release](#mak
 You need:
 - **KiCad 7.0** with its Python `pcbnew` module and `kicad-cli`, and its symbol and footprint libraries
   (`kicad-symbols`, `kicad-footprints`). The board files are kept in KiCad 7's format;
-- **KiCad 9's `pcbnew`** for most change-order steps and for `reexport.sh`'s DRC (KiCad 7's `kicad-cli` has no
-  `pcb drc`). The scripts call it as `$K9`: a Python command whose `import pcbnew` loads KiCad 9's module, for example
-  `K9="env PYTHONPATH=/path/to/kicad9/python /usr/bin/python3"`. They read and write the KiCad 7 text themselves and
-  carry the copper back with `backport_copper.py`, so the files stay KiCad 7;
+- **KiCad 9**: its `pcbnew` for most change-order steps, and both `pcbnew` and `kicad-cli` for `reexport.sh` and
+  `verify_tools.sh` (KiCad 7's `kicad-cli` has no `pcb drc`). The change orders call it as `$K9`: a Python command whose
+  `import pcbnew` loads KiCad 9's module with [`scripts/kicad9`](scripts/kicad9/pcbnew.py) in front of it. That small
+  file adds back two KiCad 7 calls the scripts use. With KiCad 9 installed as the system's own:
+  `export K9="env PYTHONPATH=$PWD/scripts/kicad9 /usr/bin/python3"`; unpacked elsewhere:
+  `export K9="env PYTHONPATH=$PWD/scripts/kicad9:/path/to/kicad9/python /usr/bin/python3"`. `reexport.sh` and
+  `verify_tools.sh` put `scripts/kicad9` in place themselves and run `/usr/bin/python3`. The scripts read and write the
+  KiCad 7 text themselves and carry the copper back with `backport_copper.py`, so the files stay KiCad 7;
 - **Python 3** with `shapely` 2, `numpy`, `scipy`, `Pillow`, `openpyxl` and `matplotlib`;
 - **a C compiler** (`cc`): the finishing router builds `scripts/fastgrid.c` on first use;
 - **`rsvg-convert`**, for the renders.
