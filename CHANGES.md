@@ -10,6 +10,10 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**Processor: STM32F407VGT6 (2026-12-28).** U1 on the daughterboard and all four merged boards is the STM32F407VGT6 (C12345) again, in place of the STM32F405VGT6: JLCPCB
+has 7,790 of it against 2,113, at $3.57 against $5.05 each for 100. Approved alternates, in order: STM32F405VGT6, STM32F407VGT6TR, STM32F407VGT7
+([ORDERING.md](ORDERING.md#4-check-stock-on-the-day)). The STM32F427VGT6 is no longer one. Same pads, copper, revisions and firmware; only the parts lists and drawings changed.
+
 **The boards moved into one folder (2026-12-28).** `daughterboard/`, `motherboards/` and `merged/` are now [`boards/daughter/`, `boards/mother/` and
 `boards/merged/`](boards/README.md). `ordered-boards/2026-11/` and `review/2026-11/` keep the old names inside: they describe the repository as it was. The website's
 3D viewer shows the merged boards, and daughterboard rev 0.17.

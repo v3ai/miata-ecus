@@ -1,7 +1,7 @@
 Ref,Value,Footprint,LCSC,Assembly,Half,Description
 J1,Mezz_Power_Out,miata_ecu:Castellated_1x40_P2.54mm,,copper only,daughterboard,"Castellated edge, 40 half-holes, 2.54 mm, reflowed onto the motherboard (top edge)"
 J2,Mezz_Signal_In,miata_ecu:Castellated_1x40_P2.54mm,,copper only,daughterboard,"Castellated edge, 40 half-holes, 2.54 mm, reflowed onto the motherboard (bottom edge)"
-U1,STM32F405VGT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,C56621,JLC,daughterboard,"MCU, 168MHz Cortex-M4F, 1MB flash"
+U1,STM32F407VGT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,C12345,JLC,daughterboard,"MCU, 168MHz Cortex-M4F, 1MB flash"
 C1,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
 C2,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
 C3,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,

@@ -65,7 +65,7 @@ Verdicts: **KEEP**, **REMOVE**, **SWAP** (different part or value), **SIMPLIFY**
 
 | Part | Value | Each | Verdict | Why |
 |---|---|---|---|---|
-| U1 | STM32F405VGT6 | $5.049 | KEEP | The firmware is built for this chip. Earlier review rejected clone chips; no cheaper one has the pins and memory |
+| U1 | STM32F405VGT6 | $5.049 | SWAP (done 2026-12-28) | Now the STM32F407VGT6, $3.571: the same chip with two unused extras, and more in stock. The firmware is built for it. Earlier review rejected clone chips; no cheaper one has the pins and memory |
 | C1 | 100n | $0.004 | KEEP | ST asks for one 100n at each supply pin; these are the ones at pins 100, 6, 11/19, 50 and 75 |
 | C2 | 100n | $0.004 | KEEP | ST asks for one 100n at each supply pin; these are the ones at pins 100, 6, 11/19, 50 and 75 |
 | C3 | 100n | $0.004 | KEEP | ST asks for one 100n at each supply pin; these are the ones at pins 100, 6, 11/19, 50 and 75 |

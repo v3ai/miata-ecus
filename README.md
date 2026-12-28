@@ -2,7 +2,7 @@
 
 A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda Miata (NA and NB). It has two parts:
 
-- **One universal daughterboard.** It does all the engine control: an STM32F405 (an STM32F407 up to rev 0.11) running rusEFI, plus an on-board
+- **One universal daughterboard.** It does all the engine control: an STM32F407 running rusEFI, plus an on-board
   LSU 4.9 wideband controller (the open-source FOME/rusEFI design).
 - **A motherboard for each model year.** Each one takes the stock harness connector and carries the year-specific
   wiring, the MAP sensor, the wideband sensor plug, the add-on header and USB-C. It goes in the stock ECU's case
@@ -180,7 +180,7 @@ The rusEFI board definition is in [`firmware/`](firmware/): pin map, year preset
 GitHub Actions builds it on every push: the firmware, the rusEFI console bundle and the TunerStudio `.ini`. Released
 builds go on the *Releases* page (a `fw-v*` tag publishes one); none has been released yet.
 See [`firmware/README.md`](firmware/README.md). It compiles, and a CI build (`3f1ff59`) has started and run a 1996–97 car.
-- **One USB-C port for everything.** The USB-C on the motherboard's bottom edge goes to the main MCU (STM32F405).
+- **One USB-C port for everything.** The USB-C on the motherboard's bottom edge goes to the main MCU (STM32F407).
   - **First flash:** ST's DFU mode (hold BOOT, tap RESET).
   - **Later updates:** from the rusEFI console through the OpenBLT bootloader, with no buttons to press.
   - **Tuning:** TunerStudio over the same port. Popular Vehicles picks the model year; the tune is stored in the

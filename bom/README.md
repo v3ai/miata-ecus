@@ -13,7 +13,7 @@ Every line gives the component, how many, the unit price, the total price, the m
 **Not priced yet for the current boards** (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23). There J5 is a JST
 PUD header instead of the ribbon-cable one and the heater fuse F1 is a 5 A part; J2 and the AEM sensor harness are the ones
 in these files. The 1999-2000 boards ordered in November have the 64-position header TE 176122-6; the current one has the 178780-1. The
-current parts, without prices, are in [order_all_boards.csv](../additional-parts/order_all_boards.csv).
+processor is now the STM32F407VGT6 ($4.05 at 30 boards on 2026-12-28; these files have the STM32F405VGT6 at $5.92). The current parts, without prices, are in [order_all_boards.csv](../additional-parts/order_all_boards.csv).
 
 | Years | Motherboard | Daughterboard parts | Daughterboard PCB and assembly | Motherboard parts | Motherboard PCB and assembly | Extra parts | Total |
 |---|---|---|---|---|---|---|---|

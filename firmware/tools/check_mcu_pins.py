@@ -3,8 +3,9 @@
 
 Source of truth: research/st/*.xml, ST's machine-readable pin descriptions in LQFP100
 (github.com/STMicroelectronics/STM32_open_pin_data, BSD-3-Clause; the data STM32CubeMX uses), for the fitted
-STM32F405VGT6 and the two parts that may stand in for it on the same pads, the STM32F407VGT6 (fitted up to rev 0.11)
-and the STM32F427VGT6. Each is checked in its own run. For every processor pad in scripts/design.py this checks
+STM32F407VGT6 (the same data covers its approved alternates STM32F407VGT6TR and STM32F407VGT7) and the approved alternate
+STM32F405VGT6. The STM32F427VGT6 is checked too, for its pads only: it is not approved (scripts/design.py says why).
+Each is checked in its own run. For every processor pad in scripts/design.py this checks
   - the pin number carries the pin we think it does (and scripts/stm32f407v_lqfp100_pins.txt, the hand-made table the
     other tools use, agrees with ST on all 100 pins);
   - supply, ground, VCAP, reset and boot nets sit on pins of that kind, and no supply pin of the package is left open;
@@ -30,9 +31,9 @@ os.chdir(SCRIPTS)
 import design  # noqa: E402
 os.chdir(cwd)
 
-PARTS = [('STM32F405VGTx.xml', 'STM32F405VGTx', 'STM32F405VGT6, fitted'),
-         ('STM32F407V(E-G)Tx.xml', 'STM32F407V(E-G)Tx', 'STM32F407VGT6, second source'),
-         ('STM32F427V(G-I)Tx.xml', 'STM32F427V(G-I)Tx', 'STM32F427VGT6, second source')]
+PARTS = [('STM32F407V(E-G)Tx.xml', 'STM32F407V(E-G)Tx', 'STM32F407VGT6, fitted (and STM32F407VGT6TR / VGT7, approved alternates)'),
+         ('STM32F405VGTx.xml', 'STM32F405VGTx', 'STM32F405VGT6, approved alternate'),
+         ('STM32F427V(G-I)Tx.xml', 'STM32F427V(G-I)Tx', 'STM32F427VGT6, same pads but not approved')]
 if len(sys.argv) < 3:
     import subprocess
     bad = 0

@@ -862,7 +862,7 @@ which a part reaches its rating:
 
 What that means (rev 0.11 figures, of the socketed module; for the current one use the table above):
 - **The board as a whole warms by 23-46 °C at sustained high rpm.** The earlier, per-part estimates missed this. It
-  matters most for the processor: the STM32F405VGT6 (the STM32F407VGT6 up to rev 0.11) is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C
+  matters most for the processor: the STM32F407VGT6 (like its alternate, the STM32F405VGT6) is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C
   junction; suffix 7: −40 to 105 °C ambient, 125 °C junction, per ST's ordering information and ST's own forum). It is inside that up to about 65-73 °C air in sequential years and 49-60 °C on a stock-wired 1989-93 car. The
   STM32F407VGT7 (125 °C junction) fits the same pads and was in stock at LCSC on 2026-11-13 at about five times the price.
   Decided 2026-11-15: the standard grade stays, as on every other board read
@@ -1282,6 +1282,9 @@ rev 0.16 board, which carries all three.
 - **Rev 0.12: processor STM32F405VGT6** (C56621, before STM32F407VGT6) **and CAN transceivers TJA1042T/3** (C132227, before TCAN1042V-Q1).
   `check_mcu_pins.py` compares the pin map with ST's pin data for the F405, F407 and F427: no difference on any pin used. The firmware build is the
   F407 one. Results above that name the F407 or the TCAN1042 are of the boards before.
+- **Processor STM32F407VGT6 again (2026-12-28,** C12345**), on the same rev 0.17 copper.** Only U1's name and order code changed.
+  The Gerber and drill files come out the same apart from their dates. `check_mcu_pins.py` passes for it and for the alternate STM32F405VGT6; `board_checks.py`
+  gives the same rows as before (0 FAIL); the export checks pass on the daughterboard and the four merged boards. Nothing has been tested on a rev 0.17 board.
 - **With rev 0.12 the firmware reads the A/C request and the clutch switch active low,** and motherboards rev 0.15 (1989-95) / 0.11 (1996-2005) fit their
   pull-ups R21 and R22. The reason is the stock ECU's terminal tables: battery voltage with the switch open, under 2.5 V with it closed, for
   1989-95 1Q / 1V, 1996-97 1K and 2001-05 4F / 4I, and the 1999-2000 wiring diagram for 3I. **Those pages are not kept in this repository**, and

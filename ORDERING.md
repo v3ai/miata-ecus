@@ -88,7 +88,7 @@ received rev 0.9 boards were placed with the same rule, so a look at them answer
 | Daughterboard | D46-D49 (1.5SMC16A injector clamps), D6 | SMC | no offset | D6 yes; D46-D49 no, new in rev 0.10 |
 | Daughterboard | D8, D10, D31-D34, D40, D41 (B5819W) | SOD-123 | no offset | Yes |
 | Daughterboard | D13, D14, D19-D30, D38, D39 (1N4148WS, BAT54WS) | SOD-323 | no offset | Yes |
-| Daughterboard | U1 (STM32F405), U102 (STM32F103) | LQFP-100, LQFP-48 | 270° (seen on LQFP-32 only) | Yes: same footprints as rev 0.9's U1 and U102 |
+| Daughterboard | U1 (STM32F407), U102 (STM32F103) | LQFP-100, LQFP-48 | 270° (seen on LQFP-32 only) | Yes: same footprints as rev 0.9's U1 and U102 |
 | Each motherboard | U4 (USBLC6-2SC6) | SOT-23-6 | 180° (seen on SOT-23 and SOT-23-5) | Yes |
 | Each motherboard | J4 (USB-C) | GCT USB4105 | moved 1.14 mm to the pad centre | Yes, before the move |
 
@@ -108,9 +108,21 @@ The parts with the least stock, against one board set each:
 | microSD socket J4 (daughterboard) | C164170 | 1 | 110 (2026-11-17) | 110 |
 | MPX5700AP MAP sensor (motherboard, by hand) | C90152 | 1 | 155 (2026-11-17) | 155 |
 | TLS115B0EJ, U3 / U14 | C3743696 | 2 | 554 (2026-11-17) | 277 |
-| STM32F405VGT6, U1 | C56621 | 1 | 1,035 (2026-11-17) | 1,035 |
+| STM32F407VGT6, U1 | C12345 | 1 | 7,790 (2026-12-28) | 7,790 |
 | 1.5SMC16A injector clamps | C1973780 | 4 | 1,699 (2026-11-17) | 424 |
 | VND7NV04TR-E injector and coil drivers, Q1-Q8 | C155605 | 8 | 2,386 (2026-11-23; 0 on 2026-11-21) | 298 |
+
+**Processor U1:** if C12345 is out of stock, use the first of these that is not. All are the same chip inside, on the same pads, and take the same firmware:
+
+| | Part | LCSC | Difference | Stock (2026-12-28) | Each, at 100 |
+|---|---|---|---|---|---|
+| Fitted | STM32F407VGT6 | C12345 | | 7,790 | $3.57 |
+| Alternate 1 | STM32F405VGT6 | C56621 | No Ethernet or camera port (not used here) | 2,113 | $5.05 |
+| Alternate 2 | STM32F407VGT6TR | C919362 | The same part on a reel | 946 | $5.24 |
+| Alternate 3 | STM32F407VGT7 | C720656 | Rated for 105 °C air instead of 85 °C | 502 | $10.76 |
+
+To use one, change the part name and LCSC number on U1's line of the JLCPCB BOM file. Do not use the STM32F427VGT6: it fits the pads, but it is a different
+chip whose analog pins tolerate less, and the firmware would read its temperature sensor wrongly.
 
 **Drivers Q1-Q8:** C155605's stock dipped to 0 on 2026-11-21 and was back to 2,386 on 2026-11-23. If it is out of
 stock when you order, use **VND14NV04TR-E (C2649436)** for Q1-Q8. It is a drop-in alternate: the same DPAK footprint

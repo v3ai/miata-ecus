@@ -45,7 +45,7 @@
   "match": true,
   "mfr": "STMicroelectronics",
   "mpn": "STM32F427VGT6",
-  "note": "Second source for U1 (JLCPCB stock 2,183 on 2026-11-19). ST's pin data has every F407 function on the same pad (check_mcu_pins.py). A different die (device ID 0x419): rusEFI's F4 build detects it at run time (flash option bytes, VBAT/4). Bench one before shipping it."
+  "note": "Not approved for U1, though it fits the pads (check_mcu_pins.py). A different die (device ID 0x419): no negative injected current allowed on most analog pins, and its temperature sensor is on ADC channel 18 where rusEFI's F4 code reads 16."
  },
  "C12084": {
   "correct_lcsc": null,
@@ -61,7 +61,7 @@
   "match": true,
   "mfr": "STMicroelectronics",
   "mpn": "STM32F407VGT6",
-  "note": "U1 up to rev 0.11; second source for rev 0.12 (same pads, same firmware). Verified on both LCSC and JLCPCB: C12345 really is STM32F407VGT6."
+  "note": "U1 (up to rev 0.11, and again from 2026-12-28). JLCPCB stock 7,790 on 2026-12-28. Approved alternates, in order: C56621, C919362, C720656 (ORDERING.md, section 4)."
  },
  "C124205": {
   "correct_lcsc": null,
@@ -1020,7 +1020,7 @@
   "match": true,
   "mfr": "STMicroelectronics",
   "mpn": "STM32F405VGT6",
-  "note": "U1 from rev 0.12. JLCPCB stock 1,013 on 2026-11-19 (F407VGT6 C12345: 210). Same die and datasheet (DS8626) as the F407 without Ethernet and DCMI; ST's pin data matches the F407 pad for pad (firmware/tools/check_mcu_pins.py)."
+  "note": "First approved alternate for U1 (fitted from rev 0.12 to 2026-12-28). JLCPCB stock 2,113 on 2026-12-28. Same die and datasheet (DS8626) as the F407 without Ethernet and DCMI; ST's pin data matches the F407 pad for pad (firmware/tools/check_mcu_pins.py)."
  },
  "C57112": {
   "correct_lcsc": null,
@@ -1101,6 +1101,14 @@
   "mfr": "EVERLIGHT",
   "mpn": "19-217/GHC-YR1S2/3T",
   "note": ""
+ },
+ "C720656": {
+  "correct_lcsc": null,
+  "desc": "MCU ARM Cortex-M4F 168MHz, 1MB Flash, 192KB SRAM, LQFP-100 (14x14)",
+  "match": true,
+  "mfr": "STMicroelectronics",
+  "mpn": "STM32F407VGT7",
+  "note": "Third approved alternate for U1: the STM32F407VGT6 in the 105 C ambient grade. JLCPCB stock 502 on 2026-12-28, about three times the price."
  },
  "C7428237": {
   "correct_lcsc": null,
@@ -1213,6 +1221,14 @@
   "mfr": "JSMSEMI",
   "mpn": "BAT54A",
   "note": "Looked up on LCSC 2026-11-19 (scripts/check_lcsc.py)."
+ },
+ "C919362": {
+  "correct_lcsc": null,
+  "desc": "MCU ARM Cortex-M4F 168MHz, 1MB Flash, 192KB SRAM, LQFP-100 (14x14)",
+  "match": true,
+  "mfr": "STMicroelectronics",
+  "mpn": "STM32F407VGT6TR",
+  "note": "Second approved alternate for U1: the STM32F407VGT6 on tape and reel. JLCPCB stock 946 on 2026-12-28."
  },
  "C94193": {
   "correct_lcsc": null,
