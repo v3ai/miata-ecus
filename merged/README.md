@@ -31,6 +31,14 @@ Both need KiCad 9, and `merged_build.sh` needs KiCad 7's symbols (`KICAD_SYMBOLS
 KiCad may add its own notes about the merged project to the daughterboard's sheets if you save them from there; open the
 daughterboard's own project to edit them.
 
+## 3D view
+
+Every part shows in KiCad 9's 3D viewer. KiCad's library has no model for the harness header, the JST plugs, the MAP sensor,
+the microSD socket, the buttons and the fuses; those are drawn for this project in `3dmodels/`
+(`scripts/models3d_make.py`, needs CadQuery). They are for looking at: sizes come from makers' drawings, listings and
+photographs, small details are by eye. Do not cut a case to them without checking a real part. `scripts/models3d.py <board>`
+points a board's parts at the models; `merged_build.sh` does it by itself.
+
 ## What differs from the two boards
 
 | | Two boards | Merged |

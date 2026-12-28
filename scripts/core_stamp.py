@@ -123,6 +123,7 @@ def core():
             t = re.sub(r'^\(footprint ("[^"]*")', r'(footprint \1 locked', t)
             if '(zone_connect' not in t.split('(fp_text')[0]:
                 t = t.replace('(fp_text ', '(zone_connect 2)\n    (fp_text ', 1)
+            t = t.replace('${KIPRJMOD}/../', '${KIPRJMOD}/../../')     # our 3D models, seen from merged/<year>/
             if ref_of(t) in ('J1', 'J2'):
                 t, n = re.subn(PAD, r'thru_hole circle \1 (size 1.6 1.6) (drill 0.9) \2', t)
                 assert n == 40, n

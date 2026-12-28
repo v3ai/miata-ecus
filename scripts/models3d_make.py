@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""3D models (STEP) of the parts KiCad's own library has none for, for KiCad's 3D viewer: 3dmodels/*.step
+
+  python scripts/models3d_make.py [name ...]      needs CadQuery (pip install cadquery)
+
+Drawn for this project; no maker's CAD file is used. Sizes:
+  TE 178780-1            TE customer drawing C-178780, as in viewer/connectors.py; pins and pegs from the footprint
+  JST PUD, lying         JST's drawing ePUD.pdf, as in viewer/connectors.py; latch details by eye
+  MPX5700AP, case 867B   NXP's case drawing 867B-04, as in viewer/pcb3d.py and scripts/mk_map_fp.py
+  Molex 47219-2001       a part photo on a 1 mm grid and KiCad's footprint, as in viewer/connectors.py; 1.9 mm high
+  XKB TS-1187A           5.1 x 5.1 x 1.5 mm (distributor's listing); plunger and terminals from KiCad's footprint
+  fuses 1812, 2920       4.5 x 3.2 x 1.3 and 7.4 x 5.4 x 1.6 mm (listings of BSMD1812-110-33V, 2920L500/30GR); terminals by eye
+
+Frame of a KiCad model: mm, x right, y UP the board (a footprint's y turned round), z up from the board's top face.
+"""
+import math, os, re, sys
+import cadquery as cq
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '3dmodels')
+BLACK, DARK, TIN, STEEL, GOLD = (30, 30, 32), (16, 16, 17), (190, 188, 180), (200, 200, 196), (205, 160, 70)
+NATURAL, IVORY, WHITE, GREEN = (206, 203, 194), (208, 200, 178), (225, 225, 225), (28, 62, 44)
+PLANES = {'x': 'YZ', 'y': 'XZ', 'z': 'XY'}
+
+
+class Part:
+    def __init__(self):
+        self.items = []
+
+    def add(self, name, col, *shapes):
+        for s in shapes:
+            for v in s.vals():
+                self.items += [(name, col, o) for o in (v.Solids() if hasattr(v, 'Solids') and v.Solids() else [v])]
+
+    def save(self, name):
+        a = cq.Assembly(name=name)
+        groups = {}
+        for n, c, s in self.items:
+            groups.setdefault((n, c), []).append(s)
+        for (n, c), ss in groups.items():
+            assert all(s.isValid() for s in ss), (name, n)
+            a.add(cq.Compound.makeCompound(ss) if len(ss) > 1 else ss[0], name=n, color=cq.Color(*[linear(v) for v in c]))
+        os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, name + '.step'); cq.exporters.assembly.exportAssembly(a, p, write_pcurves=False)
+        s = open(p).read()                              # the same file every time it is made
+        s = re.sub(r"(FILE_NAME\('[^']*',')[^']*'", r"\g<1>2026-12-28T00:00:00'", s); open(p, 'w').write(s)
+        b = a.toCompound().BoundingBox()
+        print(f'{name}: {len(self.items)} solids, x {b.xmin:.2f}..{b.xmax:.2f}, y {b.ymin:.2f}..{b.ymax:.2f}, z {b.zmin:.2f}..{b.zmax:.2f}, {len(s) // 1024} kB')
+
+
+def linear(v):                                          # STEP holds linear colours; the tables above are what the screen shows
+    v /= 255
+    return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+
+
+def box(x0, x1, y0, y1, z0, z1, r=0, along=None):
+    (x0, x1), (y0, y1), (z0, z1) = sorted((x0, x1)), sorted((y0, y1)), sorted((z0, z1))
+    b = cq.Workplane('XY').box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+    return b.edges('|' + along.upper()).fillet(r) if r else b
+
+
+def poly(axis, pts, a, b):
+    """a polygon pushed from a to b along an axis; its points are (x, y), (x, z) or (y, z)"""
+    a, b = sorted((a, b)); w = cq.Workplane(PLANES[axis]).polyline(pts).close()
+    return w.extrude(b - a).translate((0, 0, a)) if axis == 'z' else \
+        w.extrude(b - a).translate((a, 0, 0)) if axis == 'x' else w.extrude(-(b - a)).translate((0, a, 0))
+
+
+def cyl(x, y, z0, z1, r):
+    return cq.Workplane('XY').circle(r).extrude(z1 - z0).translate((x, y, z0))
+
+
+def cut(s, holes):
+    tools = [v for h in holes for w in h.vals() for v in w.Solids()]
+    out = cq.Workplane(obj=s.val().cut(*tools))         # one by one: they overlap, and a compound of them would cancel out
+    for t in tools:                                     # nothing may be left where a hole was asked for
+        assert out.val().intersect(t).Volume() < 1e-3, 'a hole stayed closed'
+    return out
+
+
+def bent(x, y0, y, z, zt, w, t, r=0.9):
+    """a square pin lying at height z from y0 to y, then bent down to zt; w wide, t thick"""
+    s = 1 if y > y0 else -1; h = t / 2
+    p = (cq.Workplane('YZ').moveTo(y0, z + h).lineTo(y - s * r, z + h)
+         .radiusArc((y + s * h, z - r), s * (r + h)).lineTo(y + s * h, zt + .3).lineTo(y + s * h * .4, zt).lineTo(y - s * h * .4, zt)
+         .lineTo(y - s * h, zt + .3).lineTo(y - s * h, z - r).radiusArc((y - s * r, z - h), -s * (r - h)).lineTo(y0, z - h).close())
+    return p.extrude(w).translate((x - w / 2, 0, 0))
+
+
+# ------------------------------------------------------------------------------------------------ the harness header
+def te_178780():
+    P = Part(); fp = open(os.path.join(HERE, '..', 'mb', 'ecu_mb.pretty', 'TE_178780-1_76P.kicad_mod')).read()
+    pads = [(n, float(x), -float(y)) for n, x, y in re.findall(r'\(pad "([^"]*)" \S+ \S+ \(at (\S+) ([^\s)]+)', fp)]
+    pins = [p for p in pads if p[0]]; pegs = [p[1:] for p in pads if not p[0]]; assert (len(pins), len(pegs)) == (76, 4)
+    xs = [x for _, x, _ in pins]; X0, X1 = min(xs) - 3.85, max(xs) + 3.85
+    FRONT, FLOOR, REAR, LO, HI = 25.5, 11.0, 7.0, 3.9, 21.9
+    plugs = {}
+    for n, x, _ in pins:
+        plugs.setdefault(n[0], set()).add(round(x, 2))
+    plugs = sorted((sorted(v) for v in plugs.values()), key=lambda v: v[0])
+    body = box(X0, X1, REAR, FRONT, LO, HI, .5, 'y'); holes, ribs, spans = [], [], []
+    for c in plugs:
+        wide = {c[i] for i in range(len(c)) for g in [b - a for a, b in zip(c, c[1:])][max(0, i - 1):i + 1] if g > 3.2}
+        wide |= {c[0], c[-1]} if wide else set()
+        m = 2.35 if wide else 2.1; a, b = c[0] - m, c[-1] + m; mid = (a + b) / 2; spans.append((a, b, c, wide))
+        holes.append(box(a, b, FLOOR, FRONT + 1, LO + 1.5, HI - 4.8, .35, 'y'))
+        holes.append(box(mid - 2.6, mid + 2.6, FLOOR, FRONT + 1, HI - 5, HI - 1.5))                 # the plug's latch
+        holes.append(box(mid - 1.7, mid + 1.7, FRONT - 6.5, FRONT - 3.5, HI - 2, HI + 1))           # and the window it snaps into
+        x = a + .3
+        while x + 2.7 < b:                                                                          # its keys
+            if x + 2.7 < mid - 3.4 or x > mid + 3.4:
+                holes.append(box(x, x + 2.7, FLOOR, FRONT + 1, HI - 5.2, HI - 1.5, .5, 'y'))
+            x += 4.3
+        x = a + 2.6
+        while x < b - 1.5:
+            ribs.append(box(x - .4, x + .4, FLOOR - .1, FRONT - 1.2, LO + 1.3, LO + 2.1)); x += 4.6
+        n = max(1, round((b - a) / 14)); w = (b - a - 1.2) / n                                      # the back, cored out
+        for k in range(n):
+            u0, u1 = a + 1.1 + k * w, a + .1 + (k + 1) * w
+            holes += [box(u0, u1, REAR - 1, REAR + 1.5, LO + p, LO + q, .6, 'y') for p, q in ((14.6, 16.4), (11.1, 13.0), (5.5, 7.2))]
+    for p, q in zip(spans, spans[1:]):
+        s = (p[1] + q[0]) / 2; holes.append(poly('y', [(s - .45, HI + .1), (s, HI - .55), (s + .45, HI + .1)], REAR - 1, FRONT + 1))
+    body = cut(body, holes)
+    for x, y in pegs:                                                                               # feet, with a locating peg in the board
+        a, b = (x - 3.4, x + 6.0) if x < X0 + 8 else (x - 6.0, x + 3.4) if x > X1 - 8 else (x - 5.7, x + 5.7)
+        ribs.append(box(a, b, REAR, REAR + 8.3, 0, LO + .1, .4, 'z'))
+        ribs.append(cyl(x, y, -2.2, .1, 1.7).faces('<Z').chamfer(.4))
+    P.add('housing', IVORY, body, *ribs)
+    for a, b, c, wide in spans:
+        for n, x, y in pins:
+            if round(x, 2) in c:
+                h = .9 if round(x, 2) in wide else .32; z = 12.9 if abs(y) < 1 else 7.7; tip = FLOOR + (8.0 if h > .5 else 7.1)
+                P.add('pins', TIN, poly('z', [(x - h, FLOOR - .2), (x + h, FLOOR - .2), (x + h, tip - .7), (x + h / 2, tip), (x - h / 2, tip), (x - h, tip - .7)], z - .32, z + .32),
+                      bent(x, REAR + 1.6, y, z, -4.0, .64, .64))
+    return P
+
+
+# ------------------------------------------------------------------------------------------------ JST PUD
+def jst_pud(n):
+    P = Part(); cols = [2.0 * i for i in range(n)]; U0, U1 = -2.0, cols[-1] + 2.0; W = 8.5; Y0, Y1 = -2.5, -12.1
+    c = cols[-1] / 2; g = 6.05 if n >= 10 else 2.6
+    body = box(U0, U1, Y1, Y0, 0, W, .3, 'y').cut(box(U0 + .8, U1 - .8, Y1 - 1, Y0 - 2.2, .8, W - .9, .25, 'y'))
+    body = body.cut(box(c - g, c + g, Y1 - 1, Y1 + 2.6, W - 1.2, W + 1))                             # the latch wall is open in the middle
+    walls = [box(a, b, Y0 - .1, .6, 0, W, .25, 'z') for a, b in ((U0, U0 + .9), (U1 - .9, U1))]
+    keys = [box(x - .35, x + .35, Y0 - 2.3, Y1 + 1.0, .7, 1.3) for x in (U0 + 2.0, U1 - 2.0)]
+    pegs = [cyl(x, -9.7, -1.3, .1, .75).faces('<Z').chamfer(.2) for x in (-.9, cols[-1] + .9)]
+    P.add('housing', NATURAL, body, *walls, *keys, *pegs)
+    for x in cols:
+        for r, z in enumerate((W - 3.4, W - 5.4)):                                                  # the odd row is the upper one
+            y = -2.0 * r
+            P.add('contacts', TIN, box(x - .25, x + .25, Y0 - 7.6, Y0 - 2.1, z - .25, z + .25).faces('<Y').chamfer(.12),
+                  bent(x, Y0 - .1, y, z, -3.1, .5, .5, .6) if r == 0 else bent(x, Y0 + .0, y, z, -3.1, .5, .5, .25 + .01))
+    return P
+
+
+# ------------------------------------------------------------------------------------------------ MPX5700AP
+def mpx5700():
+    P = Part(); YC, HX, PX, H = -3.81, 23.11 / 2, 4.0, 8.0; R, r = 8.85, 3.3
+    k = math.acos((R - r) / HX); q = [(s * (HX + r * math.cos(k)), YC + t * r * math.sin(k)) for s in (1, -1) for t in (1, -1)]
+    p = [(s * R * math.cos(k), YC + t * R * math.sin(k)) for s in (1, -1) for t in (1, -1)]
+    body = (cq.Workplane('XY').moveTo(*p[0]).lineTo(*q[0]).threePointArc((HX + r, YC), q[1]).lineTo(*p[1])
+            .threePointArc((0, YC - R), p[3]).lineTo(*q[3]).threePointArc((-HX - r, YC), q[2]).lineTo(*p[2]).threePointArc((0, YC + R), p[0]).close().extrude(H))
+    body = body.faces('>Z or <Z').edges().fillet(.4)
+    body = cut(body, [cyl(x, YC, -1, H + 1, 2.0) for x in (-HX, HX)])
+    edge = YC + math.sqrt(R * R - PX * PX); zc = 6.1
+    prof = [(0, -1.5), (2.0, -1.5), (2.0, 1.0), (1.65, 1.3), (1.65, 4.5), (2.3, 4.7), (2.3, 5.1), (1.65, 11.0), (.75, 11.0), (.75, 1.0), (0, 1.0)]
+    barb = cq.Workplane('XY').polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((PX, edge, zc))
+    P.add('body', BLACK, body.union(barb))
+    for i in range(6):                                                                              # flat leads, narrowed below the bend; pin 1 notched
+        x = -6.35 + 2.54 * i
+        P.add('leads', TIN, box(x - .6, x + .6, -14.6, -12.2, 1.4, 1.7).cut(cyl(x, -12.9, 1, 2, .25) if i == 0 else box(90, 91, 0, 1, 0, 1)),
+              bent(x, -14.5, -16.51, 1.55, -3.6, .6, .3, .8))
+    P.add('marking', WHITE, cq.Workplane('XY').text('MPX5700AP', 2.4, .03).translate((0, YC + 1.0, H)), cq.Workplane('XY').text('1', 1.3, .03).translate((-6.35, YC - 6.4, H)))
+    return P
+
+
+# ------------------------------------------------------------------------------------------------ Molex 47219-2001
+def micro_sd():
+    """a steel lid that slides 1 mm to lock, over a black base; the hinge is on the footprint's +y side"""
+    P = Part(); px = [-3.205 + 1.1 * i for i in range(8)]; H = 1.9
+    flip = lambda pts: [(x, -y) for x, y in pts]
+    base = box(-6.75, 6.75, -3.7, 6.1, .05, .95).cut(box(-4.1, 5.4, 2.7, 7, 0, 2)).cut(box(-3.7, 5.0, -3.5, -.6, 0, 2))
+    strip = poly('z', flip([(-6.8, 3.6), (6.8, 3.6), (6.8, 7.25), (5.95, 7.25), (4.9, 6.65), (-4.6, 6.65), (-4.2, 6.95), (-6.8, 6.95)]), .05, 1.3)
+    strip = cut(strip, [box(x - .62, x + .32, -4.72, -3.95, .7, 2) for x in px] + [box(-5.85, -5.2, -5.25, -3.9, .7, 2)])
+    P.add('base', BLACK, base.union(strip), *[box(a, b, -7.2, -4.2, 1.29, 1.62, .2, 'z') for a, b in ((-6.8, -5.95), (5.95, 6.8))])
+    for x in px:
+        P.add('contacts', TIN, poly('x', [(3.3, .75), (1.8, 1.25), (1.8, 1.4), (3.3, .9)], x - .2, x + .2), box(x - .2, x + .2, 1.6, 2.75, 0, .16))
+        P.add('tips', GOLD, poly('x', [(-3.5, .95), (-4.45, 1.12), (-4.5, 1.28), (-3.5, 1.15)], x - .1, x + .24))
+    lid = (cq.Workplane('XY').moveTo(-6.95, -3.85).lineTo(-6.95, 7.15).lineTo(-6.4, 7.15).lineTo(-5.75, 6.2).threePointArc((0, 5.72), (5.75, 6.2))
+           .lineTo(6.4, 7.2).lineTo(6.95, 7.2).lineTo(6.95, -3.85).close().extrude(.2).translate((0, 0, H - .2)))
+    lid = lid.cut(box(-4.15, 5.5, 1.9, 3.35, 0, 3, .28, 'z')).cut(box(-5.98, -4.98, .7, 3.35, 0, 3, .25, 'z'))
+    beads = [box(a, b, c, d, H - .02, H + .12, .3, 'z').faces('>Z').chamfer(.08) for a, b, c, d in ((-4.0, 4.3, 3.75, 4.65), (-2.8, 4.5, -3.6, -2.8))]
+    arrow = [(-.28, .85), (.28, .85), (.28, -.15), (.52, -.15), (0, -.9), (-.52, -.15), (-.28, -.15)]
+    marks = [poly('z', [(x + cx, s * y + cy) for x, y in arrow], H - .02, H + .05) for cx, cy, s in ((-5.65, -1.05, 1), (6.1, -1.45, -1))]
+    P.add('lid', STEEL, lid, *beads, *marks)
+    for s in (-1, 1):
+        P.add('lid', STEEL, poly('x', [(7.0, H - .15), (-3.8, H - .15), (-3.8, .55), (-2.6, .3), (6.4, .3), (7.0, .9)], s * 6.8, s * 7.0))
+        for y in (4.7, -3.6):
+            P.add('tabs', TIN, *[box(*sorted((s * 6.75, s * 7.45)), y + d - .25, y + d + .25, 0, .16) for d in (-.5, .5)], box(*sorted((s * 6.8, s * 7.0)), y - .75, y + .75, .16, .7))
+    return P
+
+
+# ------------------------------------------------------------------------------------------------ XKB TS-1187A
+def ts1187():
+    P = Part(); a, c = 2.55, .55
+    o = [(-a, -a + c), (-a + c, -a), (a - c, -a), (a, -a + c), (a, a - c), (a - c, a), (-a + c, a), (-a, a - c)]
+    P.add('base', BLACK, poly('z', o, .03, .85))
+    k = .97; cover = poly('z', [(x * k, y * k) for x, y in o], .85, 1.05).faces('>Z').edges().fillet(.12)
+    P.add('cover', STEEL, cover.cut(cyl(0, 0, 0, 3, 1.3)), *[cyl(x, y, 1.04, 1.12, .3) for x in (-1.75, 1.75) for y in (-1.75, 1.75)])
+    P.add('plunger', GOLD, cyl(0, 0, .84, 1.5, 1.0).faces('>Z').edges().fillet(.15))
+    for sx in (-1, 1):
+        for y in (-1.875, 1.875):
+            P.add('terminals', TIN, box(*sorted((sx * 2.3, sx * 3.35)), y - .35, y + .35, 0, .15), box(*sorted((sx * 2.55, sx * 2.7)), y - .35, y + .35, .1, .55))
+    return P
+
+
+# ------------------------------------------------------------------------------------------------ polymer fuses
+def fuse(L, W, H, band):
+    """a laminate with copper ends, a half-round plated notch in each, and solder mask over the middle"""
+    P = Part(); t = .08; notch = [cyl(s * (L / 2 + .1), 0, -1, H + 1, W * .13) for s in (-1, 1)]
+    P.add('laminate', DARK, cut(box(-L / 2 + t, L / 2 - t, -W / 2, W / 2, t, H - t), [cyl(s * (L / 2 + .1), 0, -1, H + 1, W * .13 + t) for s in (-1, 1)]))
+    P.add('mask', GREEN, *[box(-L / 2 + band, L / 2 - band, -W / 2, W / 2, a, b) for a, b in ((H - t, H - .02), (.02, t))])
+    for s in (-1, 1):
+        x0, x1 = sorted((s * L / 2, s * (L / 2 - band)))
+        end = box(x0, x1, -W / 2, W / 2, 0, H).cut(box(*sorted((s * (L / 2 - t), s * (L / 2 - band - 1))), -W, W, t, H - t))
+        ring = cyl(s * (L / 2 + .1), 0, 0, H, W * .13 + t).intersect(box(x0, x1, -W, W, 0, H))
+        P.add('terminals', TIN, cut(end.union(ring), notch))
+    return P
+
+
+ALL = {'TE_178780-1_76P': te_178780, 'JST_PUD_S08B-PUDSS-1': lambda: jst_pud(4), 'JST_PUD_S20B-PUDSS-1': lambda: jst_pud(10),
+       'MPX5700AP_867B_Flat': mpx5700, 'Molex_47219-2001': micro_sd, 'XKB_TS-1187A': ts1187,
+       'Fuse_1812': lambda: fuse(4.55, 3.2, 1.3, .75), 'Fuse_2920': lambda: fuse(7.4, 5.4, 1.6, 1.0)}
+if __name__ == '__main__':
+    for n in sys.argv[1:] or ALL:
+        ALL[n]().save(n)

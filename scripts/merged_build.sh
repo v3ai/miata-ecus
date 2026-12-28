@@ -48,4 +48,5 @@ q $S/silk_clean.py $T/k7.kicad_pcb $T/s.kicad_pcb
 q $S/core_stamp.py stamp $T/s.kicad_pcb $D/$P.kicad_sch $T/out.kicad_pcb
 q $S/core_stamp.py check $T/out.kicad_pcb
 cp $T/out.kicad_pcb $D/$P.kicad_pcb
+python3 $S/models3d.py $D/$P.kicad_pcb
 echo "built merged/$YEAR/$P.kicad_pcb"
