@@ -1,15 +1,28 @@
 """Wired KiCad schematic for a year-specific motherboard (reuses the daughterboard
-schematic engine in gen_sch2.py). usage: gen_sch_mb.py <year module> <outdir> <project>"""
+schematic engine in gen_sch2.py). usage: gen_sch_mb.py <year module> <outdir> <project> [--merged <path to daughterboard/>]
+--merged: the schematic of a merged board (merged_common.py): the daughterboard is a box on the root sheet, with a pin for every
+signal of its J1 / J2. The box opens the daughterboard's own root sheet in daughterboard/: nothing is copied."""
 import sys, os, importlib
 sys.path.insert(0, os.path.dirname(__file__))
 YEAR, OUTDIR, PROJ = sys.argv[1], sys.argv[2], sys.argv[3]
+MERGED = sys.argv[sys.argv.index('--merged') + 1] if '--merged' in sys.argv else None
 sys.argv = [sys.argv[0], OUTDIR, PROJ]
 import gen_sch
 import gen_sch2 as S
 import mb_common as C
 
 M = importlib.import_module(YEAR)
-parts = M.build_parts()
+if MERGED:
+    import merged_common as MC
+    parts = MC.mb_parts(YEAR)
+    _refs = [p['ref'] for p in parts]
+    for p in parts:
+        p['desc'] = MC.rename_text(p['desc'], _refs)
+    S.REFOUT[0] = MC.renumber
+    _text = S.Sheet.text
+    S.Sheet.text = lambda self, t, *a, **k: _text(self, MC.rename_text(t, _refs), *a, **k)
+else:
+    parts = M.build_parts()
 S.PARTS = {p['ref']: p for p in parts}
 S.PROJECT = PROJ
 S.OUT = OUTDIR
@@ -64,6 +77,8 @@ def choose(p):
         return 'Jumper', 'Jumper_3_Open' if len(p['pads']) == 3 else 'Jumper_2_Open'
     if r.startswith('F'):
         return 'Device', 'Polyfuse'
+    if r == 'NT1':
+        return 'Device', 'NetTie_2'
     if r == 'U3':
         return 'Interface_CAN_LIN', 'SN65HVD230'
     if r == 'U4':
@@ -89,6 +104,9 @@ def sheet_of(ref):
 
 S.sheet_of = sheet_of
 S.NET_SHEETS.clear()
+if MERGED:                                                 # the box's pins are labelled on the root sheet
+    for n in [n for side in S.port_nets() for n in side]:
+        S.NET_SHEETS[n] = {'root', 'box'}
 for p in parts:
     for n in p['pads'].values():
         if n:
@@ -180,6 +198,9 @@ def sheet_io(s):
     s.text('AUX: add-on I/O the stock harness has no pins for (+12 V through F4)', 193.04, 147.32)
     s.place('J5', 220.98, 177.8)
 
+    if 'NT1' in S.PARTS:
+        s.text('Heater return meets ground here only', 279.4, 116.84, 1.27)
+        s.o2('NT1', 297.18, 124.46, 'h')
     # ---- protection and fit options
     s.text('Valve freewheel diodes (to each valve\'s +12 V feed) and fit options', 279.4, 142.24)
     for k, r in enumerate(x for x in ('D1', 'D2') if x in S.PARTS):
@@ -218,6 +239,29 @@ def sheet_io(s):
 
 BUILD = [('harness', 'Harness', sheet_harness), ('daughter', 'Daughterboard', sheet_daughter),
          ('io', 'Wideband, MAP, USB, AUX', sheet_io)]
+if MERGED:
+    BUILD = [x for x in BUILD if x[0] != 'daughter']
+
+
+def daughter_box(root_uuid, page):
+    """the daughterboard as one symbol: J1's signals on the left, J2's on the right, each with its global label"""
+    Q, U, r2 = gen_sch.Q, gen_sch.U, S.r2
+    left, right = S.port_nets()
+    x, y, w, h = 203.2, 40.64, 63.5, 5.08 * (max(len(left), len(right)) + 1)
+    pins, items = [], []
+    for nets, px, ang, d in ((left, x, 180, -1), (right, x + w, 0, 1)):
+        for i, n in enumerate(nets):
+            py, lx, ju = r2(y + 5.08 * (i + 1)), r2(px + d * 7.62), 'left' if d < 0 else 'right'
+            pins.append(f'(pin {Q(n)} {S.port_shape(n)} (at {r2(px)} {py} {ang}) (effects (font (size 1.27 1.27)) (justify {ju})) (uuid {U()}))')
+            items.append(f'(wire (pts (xy {r2(px)} {py}) (xy {lx} {py})) (stroke (width 0) (type default)) (uuid {U()}))')
+            items.append(f'(global_label {Q(n)} (shape bidirectional) (at {lx} {py} {ang}) (fields_autoplaced) '
+                         f'(effects (font (size 1.27 1.27)) (justify {"right" if d < 0 else "left"})) (uuid {U()}) '
+                         f'(property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {lx} {py} 0) (effects (font (size 1.27 1.27)) hide)))')
+    return [f'(sheet (at {x} {y}) (size {w} {h}) (fields_autoplaced) (stroke (width 0.3) (type solid)) '
+            f'(fill (color 255 255 194 1.0000)) (uuid {U()}) '
+            f'(property "Sheetname" {Q(MC.BOX)} (at {x} {r2(y - 0.71)} 0) (effects (font (size 1.524 1.524)) (justify left bottom))) '
+            f'(property "Sheetfile" {Q(MERGED.rstrip("/") + "/miata_ecu_daughter.kicad_sch")} (at {x} {r2(y + h + 0.59)} 0) (effects (font (size 1.27 1.27)) (justify left top))) '
+            + ' '.join(pins) + f' (instances (project {Q(PROJ)} (path {Q("/" + root_uuid)} (page {Q(str(page))})))))'] + items
 
 
 def main():
@@ -233,7 +277,7 @@ def main():
     Q, r2 = gen_sch.Q, S.r2
     items = []
     for i, s in enumerate(sheets):
-        x, y = 30.48 + i * 81.28, 50.8
+        x, y = (30.48, 50.8 + i * 50.8) if MERGED else (30.48 + i * 81.28, 50.8)
         items.append(f'(sheet (at {x} {y}) (size 66.04 30.48) (fields_autoplaced) (stroke (width 0.1524) (type solid)) '
                      f'(fill (color 0 0 0 0.0000)) (uuid {s.sheet_uuid}) '
                      f'(property "Sheetname" {Q(s.title)} (at {x} {r2(y - 0.71)} 0) (effects (font (size 1.524 1.524)) (justify left bottom))) '
@@ -241,14 +285,20 @@ def main():
                      f'(instances (project {Q(PROJ)} (path {Q("/" + root_uuid)} (page {Q(str(s.page))})))))')
     note = (f'{M.TITLE}. Carries the year-specific harness header and the year-independent I/O '
             '(wideband, MAP, IAT, USB-C). All engine control is on the daughterboard.')
-    items.append(f'(text {Q(note)} (at 30.48 100.0 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {gen_sch.U()}))')
-    root = (f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root_uuid}) (paper "A4") '
-            f'(title_block (title {Q(M.TITLE)}) (date "2026-10-30") (rev "' + os.environ.get('MBREV', '0.3') + '")) (lib_symbols) '
+    title, paper, ty = M.TITLE, 'A4', '100.0'
+    if MERGED:
+        items += daughter_box(root_uuid, len(BUILD) + 2)
+        title, paper, ty = 'Miata ECU ' + M.TITLE.split('motherboard ')[1] + ', merged board', 'A3', '223.52'
+        note = ('Year-specific harness header and I/O on the left; the box is the daughterboard, the same sheet for every year. '
+                'Its part numbers are its own; the motherboard half\'s are 201 and up.')
+    items.append(f'(text {Q(note)} (at 30.48 {ty} 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {gen_sch.U()}))')
+    root = (f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root_uuid}) (paper "{paper}") '
+            f'(title_block (title {Q(title)}) (date "2026-10-30") (rev "' + os.environ.get('MBREV', '0.3') + '")) (lib_symbols) '
             + '\n'.join(items) + ' (sheet_instances (path "/" (page "1"))))')
     open(os.path.join(OUTDIR, PROJ + '.kicad_sch'), 'w').write(root)
     with open(os.path.join(OUTDIR, 'fp_paths.txt'), 'w') as f:
         for ref, (path, title, fname) in fp_paths.items():
-            f.write(f'{ref} {path} {title} {fname}\n')
+            f.write(f'{S.REFOUT[0](ref)} {path} {title} {fname}\n')
     print('schematic sheets', [s.fname for s in sheets], 'symbols', len(fp_paths))
 
 

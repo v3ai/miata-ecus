@@ -269,7 +269,7 @@ class Sheet:
                 rp, vp, jr = fpos('Reference'), fpos('Value'), None
             jj = f' (justify {jr})' if jr else ''
             fa = {0: 0, 90: 270, 180: 0, 270: 90}[rot]
-            props = [f'(property "Reference" {Q(ref)} (at {r2(rp[0])} {r2(rp[1])} {fa}) (effects (font (size 1.27 1.27)){jj}))',
+            props = [f'(property "Reference" {Q(REFOUT[0](ref))} (at {r2(rp[0])} {r2(rp[1])} {fa}) (effects (font (size 1.27 1.27)){jj}))',
                      f'(property "Value" {Q(p["value"])} (at {r2(vp[0])} {r2(vp[1])} {fa}) (effects (font (size 1.27 1.27)){jj}))',
                      f'(property "Footprint" {Q(p["fp"])} (at {x} {y} 0) (effects (font (size 1.27 1.27)) hide))',
                      f'(property "Datasheet" "" (at {x} {y} 0) (effects (font (size 1.27 1.27)) hide))']
@@ -281,7 +281,7 @@ class Sheet:
             self.items.append(
                 f'(symbol (lib_id {Q(d["lib_id"])}) (at {x} {y} {rot}) (unit {d["unit"]}) (in_bom yes) (on_board yes) (dnp no) '
                 f'(uuid {su}) ' + ' '.join(props) + ' ' + pin_s +
-                f' (instances (project {Q(PROJECT)} (path {Q(self.path)} (reference {Q(ref)}) (unit {d["unit"]})))))')
+                f' (instances (project {Q(PROJECT)} (path {Q(self.path)} (reference {Q(REFOUT[0](ref))}) (unit {d["unit"]})))))')
             if ref not in fp_paths or d['unit'] == 1:
                 fp_paths[ref] = f'/{self.sheet_uuid}/{su}'
         # wires (merge duplicates) and junctions
@@ -370,6 +370,7 @@ class Sheet:
 
 
 CNT = [0]
+REFOUT = [lambda ref: ref]               # what a part is called on the sheet (gen_sch_mb.py renumbers a merged board's)
 REV, DATE = design.REV, design.DATE      # title blocks follow the board revision
 TITLE_PREFIX = 'Miata ECU daughterboard - '
 COMMENT = 'Generated from scripts/design.py; netlist identical to the routed board'
@@ -1028,6 +1029,36 @@ BUILD = {'mcu': sheet_mcu, 'power': sheet_power, 'outputs': sheet_outputs, 'inpu
          'connectors': sheet_connectors, 'wideband': sheet_wideband}
 
 
+def port_nets():
+    """the signals on J1 and J2 that leave the daughterboard, each once, in pin order: [J1's], [J2's]. They are the pins of
+    the daughterboard's box in a merged board's schematic (gen_sch_mb.py). Grounds are the GND symbol's."""
+    seen, out = {'GND'}, ([], [])
+    for k, j in enumerate((design.J1, design.J2)):
+        for n in sorted(j):
+            if j[n] and j[n] not in seen:
+                seen.add(j[n]); out[k].append(j[n])
+    return out
+
+
+def port_labels():
+    """root sheet: every connection point as a hierarchical label tied to the global label the block sheets use"""
+    items = [f'(text "Connection points: the pins of this sheet when it is placed as a box in a merged board (merged/README.md)" '
+             f'(at 30.48 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid {U()}))']
+    for i, n in enumerate(port_nets()[0] + port_nets()[1]):
+        x, y = r2(50.8 + (i // 16) * 63.5), r2(185.42 + (i % 16) * 5.08)
+        items.append(f'(hierarchical_label {Q(n)} (shape {port_shape(n)}) (at {x} {y} 180) (fields_autoplaced) '
+                     f'(effects (font (size 1.27 1.27)) (justify right)) (uuid {U()}))')
+        items.append(f'(wire (pts (xy {x} {y}) (xy {r2(x + 7.62)} {y})) (stroke (width 0) (type default)) (uuid {U()}))')
+        items.append(f'(global_label {Q(n)} (shape bidirectional) (at {r2(x + 7.62)} {y} 0) (fields_autoplaced) '
+                     f'(effects (font (size 1.27 1.27)) (justify left)) (uuid {U()}) '
+                     f'(property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {r2(x + 7.62)} {y} 0) (effects (font (size 1.27 1.27)) hide)))')
+    return items
+
+
+def port_shape(n):
+    return 'input' if n.startswith('IN_') else 'output' if n.startswith('OUT_') else 'passive'
+
+
 def main():
     root_uuid = U()
     sheets, fp_paths = [], {}
@@ -1052,7 +1083,8 @@ def main():
             'are power symbols. J1 = power in and outputs (top edge), J2 = inputs and comms (bottom edge). '
             '6-layer board: F.Cu signal, In1 GND plane, In2 / In3 signal, In4 +3V3 plane, B.Cu signal.')
     items.append(f'(text {Q(note)} (at 30.48 165.1 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {U()}))')
-    root = (f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root_uuid}) (paper "A4") '
+    items += port_labels()
+    root = (f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root_uuid}) (paper "A3") '
             f'(title_block (title "Miata ECU daughterboard") (date {Q(DATE)}) (rev {Q(REV)})) (lib_symbols) '
             + '\n'.join(items) + ' (sheet_instances (path "/" (page "1"))))')
     open(os.path.join(OUT, PROJECT + '.kicad_sch'), 'w').write(root)
