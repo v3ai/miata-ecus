@@ -268,6 +268,10 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   beside connectors and the buttons, and hot parts (drivers, regulators) side by side.
 - [ ] **MAP sensor MPX5700AP is NRND** (SRC-01, D15): buy the sensors for the next batch now; no connector for an external
   sensor (decided 2026-12-22) ([VERIFICATION.md](VERIFICATION.md#open-items), Supply).
+- [ ] **Relay and ignition pull-down switch ZXMS6004FFTA (Q9-Q19) was out of stock on 2026-12-28**, all versions. Replacement
+  NCV8402A (C77755) needs a new footprint ([component audit](research/component_audit_2026-12.md)).
+- [ ] **Component audit, December 2026**: a verdict for every part, no board changed yet. Pick what goes into the next layout
+  ([component audit](research/component_audit_2026-12.md)).
 - [ ] **Harness headers: look the stock up again before an order** (SRC-02). They are current parts: TE lists 174917-6, 178780-1 and 353830-5 as
   Active ("not currently available" on TE's pages is TE's own web shop), and distributors held stock on 2026-12-21. LCSC holds few
   (32 of C592838 and 18 of C5166246 that day; 353830-5 has no LCSC number). Check a 174917-6 listing against the footprint:
