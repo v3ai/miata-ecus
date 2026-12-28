@@ -1,6 +1,7 @@
 """Viewer assets for any board: photoreal surface maps, component model, parts table.
 
-usage: pcb3d.py <board.kicad_pcb> <prefix> <daughter | mb:<year module> | merged:<year module>> [px on the long side]
+usage: pcb3d.py <board.kicad_pcb> <prefix> <daughter | mb:<year module> | merged:<year module> | draft:<year module>> [px on the long side]
+(draft: a board whose parts differ from the design sources: values and part numbers are read from the board itself)
 writes (prefix '' = the daughterboard's historic names):
   <prefix>top_albedo/orm/normal.webp, <prefix>bottom_*.webp   board surfaces
   <prefix>board.glb.gz.b64.txt                                   merged component meshes
@@ -10,7 +11,7 @@ Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit 
 the MAP sensor, fuse, crystal and buttons below.
 Each part's STEP model is read from KiCad's library by itself and set in its place here, so the parts keep their colours whatever
 KiCad's version (the whole-board export of KiCad 9 loses them). Needs trimesh, cascadio, scipy, shapely, mapbox_earcut, rsvg-convert, gltfpack.
-All nine boards of the viewer: viewer/build_all.sh.
+All the boards of the viewer: viewer/build_all.sh.
 """
 import sys, os, json, math, subprocess, collections, re
 import numpy as np
@@ -167,7 +168,7 @@ print('surface maps done')
 if KIND == 'daughter':
     import design
     meta = {p['ref']: p for p in design.parts}
-elif KIND.startswith('merged:'):
+elif KIND.startswith(('merged:', 'draft:')):
     import merged_common
     core, mother = merged_common.parts(KIND.split(':')[1])
     meta = {p['ref']: p for p in core + mother}
@@ -178,6 +179,7 @@ else:
     meta = {p['ref']: p for p in mb_common.parts}
 MPN = json.load(open(os.path.join(SCRIPTS, 'mpn.json')))
 EXTRA_MPN = {'TE 174917-6': ('TE Connectivity', '174917-6')}
+DESC = {p['lcsc']: p.get('desc', '') for p in meta.values() if p.get('lcsc')} if KIND.startswith('draft:') else {}
 rows = []
 for fp in board.GetFootprints():
     ref = fp.GetReference()
@@ -185,11 +187,14 @@ for fp in board.GetFootprints():
         continue
     b = fp.GetBoundingBox(False, False)
     md = meta.get(ref, {})
+    if KIND.startswith('draft:'):
+        code = fp.GetFieldText('LCSC') if fp.HasField('LCSC') else ''
+        md = dict(value=fp.GetValue(), lcsc=code, desc=DESC.get(code, ''))
     r = dict(ref=ref, value=md.get('value', fp.GetValue()), lcsc=md.get('lcsc', ''), desc=md.get('desc', ''),
              fp=fp.GetFPIDAsString().split(':')[-1],
              x0=round(pcbnew.ToMM(b.GetLeft()) - ox, 3), y0=round(pcbnew.ToMM(b.GetTop()) - oy, 3),
              x1=round(pcbnew.ToMM(b.GetRight()) - ox, 3), y1=round(pcbnew.ToMM(b.GetBottom()) - oy, 3))
-    if KIND.startswith('merged:'):
+    if KIND.startswith('merged:'):      # a draft is laid out as one, so it has no halves
         r['half'] = 'd' if ref in CORE else 'mb'
     m = MPN.get(r['lcsc'])
     if m and m.get('mpn'):
