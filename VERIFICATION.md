@@ -851,6 +851,15 @@ which a part reaches its rating:
 | 1989-93, one driver per wire, batch (as the year button sets it) | **31 °C** | 59 °C | 85 °C | 44 °C | 61 °C |
 | 1989-93, one driver per wire, sequential mode | 76 °C | 90 °C | 103 °C | 58 °C | 67 °C |
 
+**Rev 0.17, four layers (2026-12-28).** The drain and clamp copper is on two layers instead of four. Same model, soldered to motherboard 1989-95 rev
+0.27; air around the board at which a part reaches its rating (this table replaces the one above for rev 0.17):
+
+| | Clamp TVS, 150 °C: 20 mH, 7200 rpm | 20 mH, 5000 rpm | 8 mH, 7200 rpm | Processor, 105 °C: 20 mH, 7200 rpm | 8 mH, 7200 rpm |
+|---|---|---|---|---|---|
+| Sequential (1994-2005, or one wire per injector) | 93 °C | 104 °C | 114 °C | 62 °C | 70 °C |
+| 1989-93, one driver per wire, batch (as the year button sets it) | **25 °C** | 54 °C | 82 °C | 43 °C | 61 °C |
+| 1989-93, one driver per wire, sequential mode | 73 °C | 87 °C | 102 °C | 58 °C | 66 °C |
+
 What that means (rev 0.11 figures, of the socketed module; for the current one use the table above):
 - **The board as a whole warms by 23-46 °C at sustained high rpm.** The earlier, per-part estimates missed this. It
   matters most for the processor: the STM32F405VGT6 (the STM32F407VGT6 up to rev 0.11) is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C

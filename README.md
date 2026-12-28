@@ -154,7 +154,7 @@ means the hardware is designed for it and the firmware is set up for it; where t
 
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
-| Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.16 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 6 layers |
+| Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.17 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 4 layers |
 | 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.27 | TE 174917-6, 48 pins | stock NA case outline |
 | 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.22 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
 | 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.24 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
@@ -225,9 +225,9 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 - **1990–93 cars at sustained high rpm.** On the stock paired wiring one driver and one clamp TVS work each pair
   of injectors, as on rusEFI's and Speeduino's boards, and each wire opens once per revolution. For this board that
   is the hottest arrangement: with 20 mH injectors held at 7200 rpm the model keeps that clamp (a 150 °C part) inside
-  its rating only up to 31 °C around the board, and up to 59 °C at 5000 rpm. With 8 mH injectors it is 85 °C at
-  7200 rpm. For track use, set the injection mode to sequential (no rewiring: 76 °C at 7200 rpm) or
-  convert the car to one wire per injector (96 °C). Both are untried:
+  its rating only up to 25 °C around the board, and up to 54 °C at 5000 rpm. With 8 mH injectors it is 82 °C at
+  7200 rpm. For track use, set the injection mode to sequential (no rewiring: 73 °C at 7200 rpm) or
+  convert the car to one wire per injector (93 °C). Both are untried:
   [INSTALL.md](INSTALL.md#4-year-specific-steps).
 - **The wideband connector has not been tried with a harness.** The motherboards carry a JST PUD header
   (S08B-PUDSS-1) for AEM's X-Series sensor harness 30-3427. AEM's instructions name the harness's terminal, which

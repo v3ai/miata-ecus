@@ -136,7 +136,7 @@ item links to them.
 What is known to be wrong, collected on 2026-12-21 from the board checks, the reviews and the ordering guide. Things nobody has
 tested yet are under *Build and test on hardware*.
 
-### Current boards (daughterboard rev 0.16, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
+### Current boards (daughterboard rev 0.17, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
 - [ ] **An ignition pin released while running is not held low** (IGN-01): fixed in the firmware on 2026-12-24
   (1e83e99), in no released build yet. Measure it on a board.
 - [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11): fixed by a patch
@@ -145,8 +145,8 @@ tested yet are under *Build and test on hardware*.
 - [ ] **Parts rated to 85 °C are not in the thermal report** (THM-03): the level shifters U11 / U12, the clamp reference U15 and the
   wideband processor U102. By the last recorded model they reach 85 °C at about 50 °C case air (34 °C on a 1989-93 car in batch mode at
   sustained high load). Add them to `board_thermal.py`'s report, measure them in the closed case, and price 125 °C-grade parts.
-- [ ] **Name the surface finish in the order notes** (ASM-08): ENIG for the daughterboard. JLCPCB offers no HASL at six layers, which
-  leaves ENIG or OSP, and OSP does not suit castellations that are soldered in a second heat cycle.
+- [x] 2026-12-28: **the surface finish is in the order notes** (ASM-08): lead-free HASL, possible since the daughterboard has four layers (rev 0.17).
+- [ ] **Pictures and 3D viewer still show daughterboard rev 0.16** (six layers; the parts are in the same places).
 - [ ] **USB-C socket: locating holes 0.194 mm from its own ground pads** (ASM-23), under the board's 0.25 mm rule and 0.006 mm under
   JLCPCB's figure for tracks. KiCad's library footprint, unchanged. Accept it with a recorded DRC exclusion, or trim the pads' corners.
 - [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST
@@ -200,13 +200,13 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 ## Build and test on hardware
 - [ ] **Write up the first install** (1996-97, motherboard rev 0.7 + daughterboard rev 0.9): the readings
   [quickstart/1996-97.md](quickstart/1996-97.md) asks for, and what was learned.
-- [ ] **Build a castellated board** (daughterboard rev 0.16 on a current motherboard): [BUILD.md](BUILD.md) is
+- [ ] **Build a castellated board** (daughterboard rev 0.17 on a current motherboard): [BUILD.md](BUILD.md) is
   unchecked until then.
 - [ ] **Reflowing the two boards together:** figure out whether reflowing, a hot plate or hot air actually works for
   soldering the daughterboard onto the motherboard, or whether something gets messed up. [BUILD.md](BUILD.md) step 4
   describes it but nobody has done it. Check: the daughterboard's own parts going through a second reflow (heavy
   parts shifting, moisture-sensitive parts), the motherboard's plastic parts if the whole board sits on a hot plate
-  (harness header, MAP sensor, USB-C, plugs, J5), the very different thermal mass of the 6-layer module and the
+  (harness header, MAP sensor, USB-C, plugs, J5), the very different thermal mass of the 4-layer module and the
   2-layer motherboard, warping, and whether hot air from the top can melt the joints under the module's edges.
 - [ ] **Make a test bench with connectors for all Miata years:** the mating ECU-side harness plugs for 1989-93,
   1994-95, 1996-97, 1999-2000 and 2001-05, so any motherboard can be plugged in and run on the bench.

@@ -44,18 +44,18 @@ Each board's files are in its `fab/` folder.
 
 | Board | Upload to JLCPCB | Order separately and fit by hand |
 |---|---|---|
-| Daughterboard | `miata-ecu-daughterboard-rev0.16_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
+| Daughterboard | `miata-ecu-daughterboard-rev0.17_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | Nothing: J1 / J2 are castellated edges |
 | Motherboard, each year | `miata-ecu-motherboard-<years>-rev0.2x_jlcpcb_gerbers.zip`, `..._jlcpcb_bom.csv`, `..._jlcpcb_cpl.csv` | `..._self_order_bom.csv`: harness header, MAP sensor and its screws, wideband and add-on headers, and the parts not fitted by default (marked Optional) |
 | Motherboard 1989-95 | the same gerbers, and the BOM and CPL of **your car's version**: `..._for-1989-93_jlcpcb_bom.csv` / `..._cpl.csv` or `..._for-1994-95_...` (they differ only in the year links JLCPCB fits). For both, place two orders, or one order per version | the version's `..._self_order_bom.csv`, as above, plus the JP5 / JP6 headers and shunts |
 
-**Daughterboard:** 6 layers, 1.6 mm, JLCPCB's standard six-layer stack (1 oz outer, 0.5 oz inner copper; the
-track-current check assumes that). No via sits in or against an SMD pad, so plain tented vias are fine: no via
-filling or capping is needed. Assembly on the top side only.
-- **Surface finish:** the repo files do not name one. Take JLCPCB's default for the stack, and check in the preview that it is offered with castellated holes.
+**Daughterboard:** 4 layers, 1.6 mm, JLCPCB's standard four-layer stack (1 oz outer, 0.5 oz inner copper; the
+track-current check assumes that). No via sits in or against an SMD pad, so no via filling or
+capping is needed: take **Via Covering: Plugged** (their form has Tented switched off at four layers, 2026-12-28). Assembly on the top side only.
+- **Surface finish: LeadFree HASL.** The form took it together with castellated holes on 2026-12-28; check the preview.
 - **Castellated holes: Yes** (an extra charge). The 80 half-holes on the long edges are the module's pins; without the
   option the edges may be routed plain. The design meets JLCPCB's castellation rules (1.0 mm holes, 1.54 mm apart, the
   pads reach 0.85-1.3 mm in from the edge). Check in the preview that the half-holes show plated, and that the option
-  is offered for six layers on the day.
+  is offered for four layers on the day.
 - **Assembly type: Standard, not Economic.** JLCPCB's capabilities page (read 2026-11-21) lists "Gold Fingers /
   Castellated Holes / Edge Plating" as **not supported** by Economic PCBA and **supported** by Standard PCBA. Standard
   also needs edge rails and fiducials ("Necessary" on that page); check on the order page what it adds to the board.

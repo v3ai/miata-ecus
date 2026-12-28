@@ -1,9 +1,22 @@
-# Miata ECU — daughterboard rev 0.16 (routed, unverified)
+# Miata ECU — daughterboard rev 0.17 (routed, unverified)
 
-125 × 70.5 mm, **6 layers**, a **castellated module**. All parts are on top. J1 (top edge: power and outputs) and
+125 × 70.5 mm, **4 layers**, a **castellated module**. All parts are on top. J1 (top edge: power and outputs) and
 J2 (bottom edge: inputs, comms and the LSU 4.9 wideband sensor) are rows of 40 plated half-holes along the long edges,
 2.54 mm apart. The module lies flat on the year-specific motherboard and is soldered to its lands JD1 / JD2, by
 reflow or with an iron: no connectors, standoffs or screws.
+
+## What changed in rev 0.17
+Four layers instead of six. Same circuit, parts, places, outline and pinout as rev 0.16, so it goes on the same motherboards
+(`scripts/daughter_rev17.sh`).
+- **Layers:** the two inner signal layers are gone. F.Cu signals, In1 ground, In2 +3V3, B.Cu signals; both planes are unbroken.
+- **Routed again:** 141 of 230 nets, on the outer layers. Every ground and +3V3 pad kept its own via, and the drivers, the clamps, the buck
+  converter's switch node and the wideband heater kept their outer copper. The ground stitching is new.
+- **Ordering:** no filled or capped vias are needed (no via sits in or against a solder pad), and lead-free HASL is possible.
+- **Heat:** the drain and clamp copper is on two layers instead of four.
+  By the heat model at sustained 7200 rpm, soldered to a motherboard, the injector drivers reach 45 °C and the clamp TVSs 57 °C above the air (43 and 54 before).
+  On a stock-wired 1989–93 car in batch mode at that load the clamps stay inside their rating up to 25 °C air (31 before), so the advice to
+  run those cars sequentially matters more ([VERIFICATION.md](../VERIFICATION.md#board-temperature)).
+- Not built or tested.
 
 ## What changed in rev 0.16
 Same parts, placement, pinout and motherboards as rev 0.15 (`scripts/daughter_rev16.py`).
@@ -344,9 +357,9 @@ new parts have new numbers.
 | `miata_ecu_daughter.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 7.0.11 project: root schematic, board (opens in 8/9) |
 | `mcu / power / outputs / inputs / connectors / wideband .kicad_sch` | Schematic sub-sheets, one per functional block |
 | `miata_ecu_daughter_schematic.pdf` | All schematic pages as a PDF |
-| `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (6-layer, castellated holes) |
-| `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.16_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
-| `fab/miata-ecu-daughterboard-rev0.16_self_order_bom.csv` | What you order and fit yourself: nothing since rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
+| `fab/miata-ecu-daughterboard-rev0.17_jlcpcb_gerbers.zip` | Gerbers + drill files for JLCPCB (4-layer, castellated holes) |
+| `fab/miata-ecu-daughterboard-rev0.17_jlcpcb_bom.csv`, `fab/miata-ecu-daughterboard-rev0.17_jlcpcb_cpl.csv` | JLC assembly BOM and placement file: every part |
+| `fab/miata-ecu-daughterboard-rev0.17_self_order_bom.csv` | What you order and fit yourself: nothing since rev 0.13 (J1 / J2 are castellated edges), so it has only its header row |
 | `fab/drc_report.txt`, `fab/track_current.txt` | KiCad DRC; track width against current, layer by layer (`scripts/track_current.py`) |
 | `miata_ecu_daughterboard_parts.xlsx` | Parts list by function, J1/J2 pinout, MCU pin map |
 | `../scripts/` (repo top level) | The design source: `design.py` (parts + netlist), `placement.py`, `build_pcb.py`, `route.py`, `wideband.py` (the wideband circuit, mapped from the FOME module in `wideband_ref/` under its MIT licence), `wb_clean.py` (its rev 0.3 placement and heater copper; `wb_preview.py` draws a placement preview), `wb_build.py` (the rev 0.2 transplant, kept for reference), `daughter_finish.py`, `tab_copper.py` (the drivers' drain copper), `hand_route.py` / `hand_route_all.py` / `clean_dangling.py` (the rev 0.8 hand routes and cleanup) |
@@ -377,9 +390,8 @@ lists), `clean_dangling.py` and `daughter_patch.py`. A from-scratch `daughter_ma
 that needs the same hand finishing.
 
 ## Stack-up and rules
-- **Layers:** F.Cu signal / In1.Cu solid GND / In2.Cu signal / In3.Cu signal / In4.Cu solid +3V3 / B.Cu signal, 1.6 mm,
-  JLCPCB's standard six-layer stack. GND pours fill the free area of the four signal layers. The two inner signal
-  layers prefer crossing directions (In2 along the board, In3 across).
+- **Layers:** F.Cu signal / In1.Cu solid GND / In2.Cu solid +3V3 / B.Cu signal, 1.6 mm, JLCPCB's standard four-layer
+  stack. GND pours fill the free area of the two signal layers.
 - **Copper:** 1 oz outside, 0.5 oz inside (JLCPCB's default, 15 µm finished). The track-current check assumes that:
   don't order thinner, and thicker inner copper only helps.
 - **Tracks:** 0.2 mm signal track with 0.15 mm clearance. Power tracks are 0.4–1.0 mm (injector and solenoid outputs
@@ -390,7 +402,7 @@ that needs the same hand finishing.
 - **Ground and 3.3 V connections:** every GND and +3V3 SMD pad drops to its plane through its own via (from rev 0.11
   beside the pad, on a short stub).
   - The MCU supply pins go inward to vias under the package.
-  - About 360 GND stitching vias sit on a 3 mm grid.
+  - About 240 GND stitching vias sit on a 3 mm grid.
 - **DRC:** 0 clearance errors, 0 unconnected items. Warnings remaining:
   - Courtyard overlaps (101) on tightly packed parts. The copper clearances pass and no pair of parts is under
     JLCPCB's recommended spacing (`scripts/jlc_spacing.py`).
@@ -435,7 +447,7 @@ that needs the same hand finishing.
 4. **Castellated holes.** Choose castellated holes on the order page (an extra charge); without it the fab may route the
    edges plain and leave no plating in the half-holes. JLCPCB's castellation rules: 0.6 mm minimum drill (these are
    1.0 mm), 0.6 mm between holes (1.54 mm here), 0.25 mm ring. Check in their preview that the 80 half-holes on the long
-   edges show as castellations, and that their six-layer process offers the option on the day.
+   edges show as castellations, and that their four-layer process offers the option on the day.
 5. **Schematic and layout review.** No person has reviewed the schematic yet. The wideband *circuit* is the proven FOME design, but since rev 0.3 its *layout* is new to this board, so it no longer inherits the module's proven layout. Bring up the wideband on the first boards before relying on it (heater control, pump current, and lambda reading against a known sensor).
 6. **Wideband first flash.** It goes through the main MCU (rev 0.4), so no extra cable is needed: the board's rusEFI firmware has the programming feature (`wbo_uart_flash`). If it fails, run it again.
 7. **JLCPCB guidelines.** Every board passes JLCPCB's recommended part-to-part spacing per package pair
@@ -445,7 +457,7 @@ that needs the same hand finishing.
    in the release scripts. KiCad still reports courtyard overlaps (101) where small parts sit closer than their
    courtyards allow; the bodies clear and the pad spacing meets JLC's table. When ordering assembly, let JLC add the
    edge rails and fiducials (the boards have none of their own), and look at their DFM report and 3D preview.
-8. **Temperature at full load.** A model of the module soldered to its motherboard puts the injector drivers 43 °C, the clamp TVSs 54 °C and the processor 43 °C above the air around the board at sustained 7200 rpm with 20 mH injectors (sequential; more on 1989-93 cars: [`VERIFICATION.md`](../VERIFICATION.md#board-temperature)). The clamp TVSs are 150 °C parts: on 1994-2005 cars, and on 1989-93 cars converted to one wire per injector (`INSTALL.md`), they stay inside that to 96 °C around the board. On a stock-wired 1989-93 car one driver and one clamp work each pair of injectors (as on rusEFI's and Speeduino's boards), and that clamp takes both injectors' energy twice per cycle: the model gives 31 °C at a sustained 7200 rpm and 59 °C at 5000 rpm with 20 mH injectors, 85 °C at 7200 rpm with 8 mH. Sequential mode on that wiring gives 76 °C. It is a model: measure a board at full load before track use. **Measure one injector's inductance** (LCR meter, injector unplugged): the clamp heat scales with it, and it is not known for Miata injectors.
+8. **Temperature at full load.** A model of the module soldered to its motherboard puts the injector drivers 45 °C, the clamp TVSs 57 °C and the processor 43 °C above the air around the board at sustained 7200 rpm with 20 mH injectors (sequential; more on 1989-93 cars: [`VERIFICATION.md`](../VERIFICATION.md#board-temperature)). The clamp TVSs are 150 °C parts: on 1994-2005 cars, and on 1989-93 cars converted to one wire per injector (`INSTALL.md`), they stay inside that to 96 °C around the board. On a stock-wired 1989-93 car one driver and one clamp work each pair of injectors (as on rusEFI's and Speeduino's boards), and that clamp takes both injectors' energy twice per cycle: the model gives 31 °C at a sustained 7200 rpm and 59 °C at 5000 rpm with 20 mH injectors, 85 °C at 7200 rpm with 8 mH. Sequential mode on that wiring gives 76 °C. It is a model: measure a board at full load before track use. **Measure one injector's inductance** (LCR meter, injector unplugged): the clamp heat scales with it, and it is not known for Miata injectors.
 9. **Filled vias (rev 0.10 only; rev 0.11 has no via in a pad).** The board has vias in the DPAK tab pads and in the clamp TVS pads. JLCPCB fills and caps the vias of a six-layer board by default; check that the order says so (epoxy filled and capped). Open vias in those pads would wick solder away.
 10. **After an LSU wire short to battery,** check R108 (47 Ω, C17969) and R110 (62 Ω, C17971), both 1206: they burn so that U101 doesn't, and the wideband is dead until they are replaced ([BUILD.md](../BUILD.md#6-flash-the-on-board-wideband)).
-11. **Six-layer order:** 1.6 mm, JLCPCB's standard six-layer stack, 1 oz outer and 0.5 oz inner copper.
+11. **Four-layer order:** 1.6 mm, JLCPCB's standard four-layer stack, 1 oz outer and 0.5 oz inner copper, lead-free HASL, vias **Plugged**.

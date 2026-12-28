@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Track width against the current each piece of track really carries, layer by layer (the daughterboard as in
-design.py, rev 0.16; the load cases below are for the parts of that revision and are changed by hand with the design).
+design.py, rev 0.17; the load cases below are for the parts of that revision and are changed by hand with the design).
 
-JLCPCB's standard six-layer board has 1 oz copper outside (35 um finished) and 0.5 oz inside (15.2 um in its stack-up
+JLCPCB's standard boards of four and six layers have 1 oz copper outside (35 um finished) and 0.5 oz inside (15.2 um in its stack-up
 table), so the same width carries less on an inner layer. For each net that carries real current this
 
   1. builds a resistor network from the board file: every track segment (split where another track, a via or a pad
@@ -158,6 +158,10 @@ class Net:
             for (x, y) in cand:
                 t = ((x - a[0]) * dx + (y - a[1]) * dy) / (ln * ln)
                 if 0.0 < t < 1.0 and math.hypot(a[0] + t * dx - x, a[1] + t * dy - y) < 0.02:
+                    ts.add(round(t, 6))
+            for p in (p for pl in self.pads.values() for p in pl if p.IsOnLayer(L)):      # crosses a pad beside its centre
+                t = ((ToMM(p.GetPosition().x) - a[0]) * dx + (ToMM(p.GetPosition().y) - a[1]) * dy) / (ln * ln)
+                if 0.0 < t < 1.0 and p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(a[0] + t * dx), pcbnew.FromMM(a[1] + t * dy))):
                     ts.add(round(t, 6))
             ts = sorted(ts)
             for t0, t1 in zip(ts, ts[1:]):

@@ -5,10 +5,18 @@ Newest first. The boards' own change lists are in each board's README ([daughter
 [1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
-Current boards: daughterboard rev 0.16; motherboards rev 0.27 (1989–95), rev 0.22 (1996–97), rev 0.24 (1999–2000) and rev 0.23
+Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0.22 (1996–97), rev 0.24 (1999–2000) and rev 0.23
 (2001–05).
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
+
+**Daughterboard rev 0.17 (2026-12-28): four layers instead of six.**
+- Same circuit, parts, places and pinout; it goes on the same motherboards. 141 nets are routed again, on the outer layers (`scripts/daughter_rev17.sh`).
+- It needs no filled or capped vias and can be ordered with lead-free HASL.
+- By the heat model at sustained 7200 rpm, soldered to a motherboard, the injector drivers reach 45 °C and the clamp TVSs 57 °C above the air (43 and 54 before).
+  On a stock-wired 1989–93 car in batch mode at that load the clamps stay inside their rating up to 25 °C air (31 before), so the advice to
+  run those cars sequentially matters more ([VERIFICATION.md](VERIFICATION.md#board-temperature)).
+- The merged 1996–97 board ([merged/README.md](merged/README.md)) is rev 0.2, four layers too.
 
 **Motherboards rev 0.27 / 0.22 / 0.24 / 0.23 (2026-12-23): the add-on header is on the bottom edge.**
 - **J5 is a 20-pin JST PUD side-entry header** (S20B-PUDSS-1) between the wideband plug and USB-C, instead of an upright Micro-Fit inside the
@@ -16,7 +24,7 @@ It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY))
 - **The plug, the wire and the pin numbers changed:** housing PUDP-20V-S, contacts SPUD-001T-P0.5, 22–26 AWG (20 AWG does not fit). A Micro-Fit
   plug cannot go in by mistake. The pin map is in [INSTALL.md](INSTALL.md#header-pin-maps); the names are printed above the header.
 - **The wideband plug and the fuses F1 and F4 moved 6 mm to the left,** so its case opening moved too: from 45 to 39 mm from the board's left edge.
-- Every track is new (`scripts/mb_rev27.sh`); the circuit is the same, and so is the daughterboard (rev 0.15 or 0.16).
+- Every track is new (`scripts/mb_rev27.sh`); the circuit is the same, and so is the daughterboard (rev 0.15 or later).
 - The [printed cases](case/README.md) for the current boards have the new openings.
 - Nothing here has been tried with a real plug or case.
 

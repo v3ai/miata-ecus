@@ -252,8 +252,8 @@ carpet up again.
 - **Sustained high rpm:** on the stock wiring one driver and one clamp in the ECU work each pair of injectors, and
   each wire opens once per revolution. That is how rusEFI's and Speeduino's boards run these cars, and it is the
   hottest arrangement for this board: with high-inductance injectors (20 mH) held at 7200 rpm the model keeps the
-  clamp inside its rating only while the air around the board is below about 31 °C, less than a warm cabin (at 5000 rpm,
-  59 °C). With 8 mH injectors it is 85 °C at 7200 rpm. So measure one injector's inductance
+  clamp inside its rating only while the air around the board is below about 25 °C, less than a warm cabin (at 5000 rpm,
+  54 °C). With 8 mH injectors it is 82 °C at 7200 rpm. So measure one injector's inductance
   ([why](README.md#things-to-know-before-ordering)), and for track use do one of these, both **unchecked**:
   - set the injection **Mode** to **Sequential** in TunerStudio. With R38 and R39 empty each wire then opens
     once per engine cycle with a full-length pulse: the same fuel, half the clamp heat. Check the idle afterwards;

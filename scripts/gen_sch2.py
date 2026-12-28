@@ -1081,7 +1081,7 @@ def main():
     note = (f'Miata ECU daughterboard rev {REV} (castellated module; on-board wideband controller, flashed through the main MCU). '
             'Block sheets connect through global labels; GND, +3V3, +5V and +12V '
             'are power symbols. J1 = power in and outputs (top edge), J2 = inputs and comms (bottom edge). '
-            '6-layer board: F.Cu signal, In1 GND plane, In2 / In3 signal, In4 +3V3 plane, B.Cu signal.')
+            '4-layer board: F.Cu signal, In1 GND plane, In2 +3V3 plane, B.Cu signal.')
     items.append(f'(text {Q(note)} (at 30.48 165.1 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid {U()}))')
     items += port_labels()
     root = (f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root_uuid}) (paper "A3") '

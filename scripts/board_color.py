@@ -8,7 +8,8 @@ import re, sys
 
 
 def stackup(copper, colour):
-    die = {2: [('core', 1.51)], 6: [('prepreg', .1), ('core', .55), ('prepreg', .149), ('core', .55), ('prepreg', .1)]}[len(copper)]
+    die = {2: [('core', 1.51)], 4: [('prepreg', .21), ('core', 1.0595), ('prepreg', .21)],
+           6: [('prepreg', .1), ('core', .55), ('prepreg', .149), ('core', .55), ('prepreg', .1)]}[len(copper)]
     cu = [.035 if c in ('F.Cu', 'B.Cu') else .01525 for c in copper]
     assert abs(sum(cu) + sum(t for _, t in die) + .02 - 1.6) < .001
     o = ['(stackup', '  (layer "F.SilkS" (type "Top Silk Screen") (color "White"))', '  (layer "F.Paste" (type "Top Solder Paste"))',
@@ -22,12 +23,13 @@ def stackup(copper, colour):
     return ''.join(f'    {x}\n' for x in o)
 
 
-colour = sys.argv[1]
-for f in sys.argv[2:]:
-    s = open(f).read(); assert '(thickness 1.6)' in s, f
-    if '    (stackup\n' in s:
-        s, n = re.subn(r'(\(layer "[FB]\.Mask" \(type "[^"]*"\) \(color )"[^"]*"', rf'\1"{colour}"', s); assert n == 2, f
-    else:
-        copper = re.findall(r'^    \(\d+ "([^"]*\.Cu)" ', s, re.M)
-        assert s.count('  (setup\n') == 1; s = s.replace('  (setup\n', '  (setup\n' + stackup(copper, colour))
-    open(f, 'w').write(s); print(f, colour)
+if __name__ == '__main__':
+    colour = sys.argv[1]
+    for f in sys.argv[2:]:
+        s = open(f).read(); assert '(thickness 1.6)' in s, f
+        if '    (stackup\n' in s:
+            s, n = re.subn(r'(\(layer "[FB]\.Mask" \(type "[^"]*"\) \(color )"[^"]*"', rf'\1"{colour}"', s); assert n == 2, f
+        else:
+            copper = re.findall(r'^    \(\d+ "([^"]*\.Cu)" ', s, re.M)
+            assert s.count('  (setup\n') == 1; s = s.replace('  (setup\n', '  (setup\n' + stackup(copper, colour))
+        open(f, 'w').write(s); print(f, colour)
