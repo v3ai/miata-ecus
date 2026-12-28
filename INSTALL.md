@@ -56,8 +56,8 @@ The pictures show green solder mask; yours is whatever colour you ordered.
 | 2001–05 | [picture](images/annotated_2001-05.jpg) | [picture](images/annotated_motherboard_2001-05.jpg) |
 
 Which harness pin carries which signal is in each motherboard's README
-([1989–95](motherboards/1989-95/README.md), [1996–97](motherboards/1996-97/README.md),
-[1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)).
+([1989–95](boards/mother/1989-95/README.md), [1996–97](boards/mother/1996-97/README.md),
+[1999–2000](boards/mother/1999-2000/README.md), [2001–05](boards/mother/2001-05/README.md)).
 
 ### Header pin maps
 
@@ -147,7 +147,7 @@ The two headers along the side edges are choices you may change later. Both ship
 | JP6 (2O) | AFM | AFM: the airflow meter's signal to a spare input (the meter stays plugged in for its air-temperature sensor). BOOST: only on a 1989–93 car whose meter comes out, where it runs the fuel pump ([how](#taking-the-airflow-meter-out-optional)) |
 
 A board ordered for the wrong years can be changed by hand: a link is a 0805 0 Ω resistor (or a short wire) across
-its two pads. The full table is in the [1989–95 README](motherboards/1989-95/README.md). A motherboard before rev
+its two pads. The full table is in the [1989–95 README](boards/mother/1989-95/README.md). A motherboard before rev
 0.19 has jumper headers JP1–JP4 instead: see its own README.
 
 ## What you need

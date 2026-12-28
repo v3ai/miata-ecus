@@ -96,15 +96,15 @@ os.chdir(_cwd)
 
 YEARS = [  # (year, motherboard module, routed pcb, engine type (miataApplyYearPreset case), 2001-02 harness)
     # rev 0.12: one 1989-95 board; mb_y8993 / mb_y9495 are that board with the jumpers set for each range (0R links)
-    ('1989-93', 'mb_y8993', 'motherboards/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA6', False),
-    ('1994-95', 'mb_y9495', 'motherboards/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA94', False),
-    ('1996-97', 'mb_na96', 'motherboards/1996-97/miata_mb_9697.kicad_pcb', 'MAZDA_MIATA_NA96', False),
-    ('1999-2000', 'mb_nb1', 'motherboards/1999-2000/miata_mb_9900.kicad_pcb', 'MAZDA_MIATA_NB1', False),
-    ('2001-02', 'mb_nb2', 'motherboards/2001-05/miata_mb_0105.kicad_pcb', 'MIATA_NB2_2001_02', True),
-    ('2003-05', 'mb_nb2', 'motherboards/2001-05/miata_mb_0105.kicad_pcb', 'MAZDA_MIATA_NB2', False),
+    ('1989-93', 'mb_y8993', 'boards/mother/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA6', False),
+    ('1994-95', 'mb_y9495', 'boards/mother/1989-95/miata_mb_8995.kicad_pcb', 'MAZDA_MIATA_NA94', False),
+    ('1996-97', 'mb_na96', 'boards/mother/1996-97/miata_mb_9697.kicad_pcb', 'MAZDA_MIATA_NA96', False),
+    ('1999-2000', 'mb_nb1', 'boards/mother/1999-2000/miata_mb_9900.kicad_pcb', 'MAZDA_MIATA_NB1', False),
+    ('2001-02', 'mb_nb2', 'boards/mother/2001-05/miata_mb_0105.kicad_pcb', 'MIATA_NB2_2001_02', True),
+    ('2003-05', 'mb_nb2', 'boards/mother/2001-05/miata_mb_0105.kicad_pcb', 'MAZDA_MIATA_NB2', False),
 ]
 RESEARCH_YEAR = {'1996-97': '1996-1997', '1999-2000': '1999-2000', '2001-02': '2001-2005', '2003-05': '2001-2005'}
-DAUGHTER_PCB = os.environ.get('DB_BOARD') or 'daughterboard/miata_ecu_daughter.kicad_pcb'      # DB_BOARD: a board not yet released
+DAUGHTER_PCB = os.environ.get('DB_BOARD') or 'boards/daughter/miata_ecu_daughter.kicad_pcb'      # DB_BOARD: a board not yet released
 
 # ------------------------------------------------------------------------------------------------------------------
 # report

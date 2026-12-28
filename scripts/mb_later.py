@@ -28,7 +28,7 @@ BOTTOM = ('J2', 'J5', 'J4', 'R2', 'R3', 'U4', 'U2', 'C1', 'C2', 'C3')
 CASE_NOTE_MEASURED = (
     '**Measured from photographs, not yet checked on a case.** The outline, the five case holes and the header\'s place '
     'are those of the stock 1996-2005 board, worked out from photographs of opened stock ECUs; the stock '
-    'pattern is the same on all these years ([how it was measured](../../research/stock_ecu_hole_patterns.md)). Expect '
+    'pattern is the same on all these years ([how it was measured](../../../research/stock_ecu_hole_patterns.md)). Expect '
     'the holes to be right within about 0.5 mm and the header within about 1 mm. **Measure a stock board or fit one '
     'pilot board in the case before ordering more** (ORDERING.md, "Order in this sequence"). On the stock board the '
     'side screw H3 also goes through the foot of the heat sink, which this board does not have: fill that '

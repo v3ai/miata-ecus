@@ -23,7 +23,7 @@ def u():
 
 def sod123(ref, value, x, y, ang, n1, net1, n2, net2):
     """KiCad's Diode_SMD:D_SOD-123 as the daughterboard carries it, with this board's reference, nets and place"""
-    t = open(f'{ROOT}/daughterboard/miata_ecu_daughter.kicad_pcb').read()
+    t = open(f'{ROOT}/boards/daughter/miata_ecu_daughter.kicad_pcb').read()
     i = t.index('(footprint "Diode_SMD:D_SOD-123"')
     j, d = i, 0
     while True:

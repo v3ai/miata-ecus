@@ -3,12 +3,12 @@
 
   - KiCad 9 ships its 3D library as STEP only; the boards ask for the .wrl files older versions had, and those parts then show nothing.
     Every library model becomes the .step of the same name (KiCad 7 and 8 have those too).
-  - Parts the library has no model of get this project's own, 3dmodels/*.step (made by models3d_make.py).
+  - Parts the library has no model of get this project's own, boards/3dmodels/*.step (made by models3d_make.py).
 Changes only the (model ...) entries, no copper; running it twice changes nothing.
 """
 import os, re, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OWN = os.path.join(HERE, '..', '3dmodels')
+HERE = os.path.dirname(os.path.abspath(__file__)); OWN = os.path.join(HERE, '..', 'boards', '3dmodels')
 LIB = os.environ.get('KICAD_3DMODELS', '/usr/share/kicad/3dmodels')
 # footprint (without its library): our model, or one of KiCad's for the same package
 MODELS = {

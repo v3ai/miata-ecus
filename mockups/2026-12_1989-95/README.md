@@ -6,11 +6,11 @@
 
 A placement mockup for the next 1989-95 motherboard revision, **not routed**. Three changes on the bottom of the
 board, tried on this one board before they go to the others. The released board
-([motherboards/1989-95](../../motherboards/1989-95/), rev 0.20) is unchanged; this board is made from it by
+([boards/mother/1989-95](../../boards/mother/1989-95/), rev 0.20) is unchanged; this board is made from it by
 [scripts/mockup_8995.py](../../scripts/mockup_8995.py) (KiCad 7's python):
 
 ```
-python3 scripts/mockup_8995.py motherboards/1989-95/miata_mb_8995.kicad_pcb mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb
+python3 scripts/mockup_8995.py boards/mother/1989-95/miata_mb_8995.kicad_pcb mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb
 scripts/render_strip.sh mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb mockups/2026-12_1989-95/renders/mockup_bottom.png
 ```
 

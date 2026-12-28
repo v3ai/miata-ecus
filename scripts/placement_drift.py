@@ -20,11 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OX, OY = 100.0, 50.0
 TOL = 0.05     # mm
 BOARDS = {
-    'daughter': 'daughterboard/miata_ecu_daughter.kicad_pcb',
-    'mb_na6': 'motherboards/1989-95/miata_mb_8995.kicad_pcb',
-    'mb_na96': 'motherboards/1996-97/miata_mb_9697.kicad_pcb',
-    'mb_nb1': 'motherboards/1999-2000/miata_mb_9900.kicad_pcb',
-    'mb_nb2': 'motherboards/2001-05/miata_mb_0105.kicad_pcb',
+    'daughter': 'boards/daughter/miata_ecu_daughter.kicad_pcb',
+    'mb_na6': 'boards/mother/1989-95/miata_mb_8995.kicad_pcb',
+    'mb_na96': 'boards/mother/1996-97/miata_mb_9697.kicad_pcb',
+    'mb_nb1': 'boards/mother/1999-2000/miata_mb_9900.kicad_pcb',
+    'mb_nb2': 'boards/mother/2001-05/miata_mb_0105.kicad_pcb',
 }
 
 

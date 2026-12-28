@@ -8,7 +8,7 @@ set -eo pipefail
 MOD=$1; S=$(dirname "$(realpath "$0")"); ROOT=$(realpath $S/..)
 export PYTHONPATH=$S/kicad9${PYTHONPATH:+:$PYTHONPATH}
 read -r P YEAR REV < <(cd $S && python3 -c "import merged_common as M; p, y = M.PROJECTS['$MOD']; print(p, y, M.REVS['$MOD'])")
-D=$ROOT/merged/$YEAR; B=$D/$P.kicad_pcb; TMP=$(mktemp -d); trap 'rm -rf $TMP' EXIT
+D=$ROOT/boards/merged/$YEAR; B=$D/$P.kicad_pcb; TMP=$(mktemp -d); trap 'rm -rf $TMP' EXIT
 echo "merged board $YEAR rev $REV"
 py() { /usr/bin/python3 "$@"; }
 kicad_drc() {
@@ -63,4 +63,4 @@ kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-m
 bash $S/render.sh $B $D/renders/top_copper_silk.png F.Cu,F.SilkS,Edge.Cuts 2400
 bash $S/render.sh $B $D/renders/bottom_copper.png B.Cu,B.SilkS,Edge.Cuts 2400
 rm -f $D/*.kicad_prl $D/fp-info-cache
-echo "exported merged/$YEAR"
+echo "exported boards/merged/$YEAR"

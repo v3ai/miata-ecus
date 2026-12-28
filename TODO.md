@@ -146,7 +146,7 @@ tested yet are under *Build and test on hardware*.
   wideband processor U102. By the last recorded model they reach 85 °C at about 50 °C case air (34 °C on a 1989-93 car in batch mode at
   sustained high load). Add them to `board_thermal.py`'s report, measure them in the closed case, and price 125 °C-grade parts.
 - [x] 2026-12-28: **the surface finish is in the order notes** (ASM-08): lead-free HASL, possible since the daughterboard has four layers (rev 0.17).
-- [ ] **Pictures and 3D viewer still show daughterboard rev 0.16** (six layers; the parts are in the same places).
+- [ ] **The README's and the shop theme's pictures still show daughterboard rev 0.16** (the 3D viewer is up to date) (six layers; the parts are in the same places).
 - [ ] **USB-C socket: locating holes 0.194 mm from its own ground pads** (ASM-23), under the board's 0.25 mm rule and 0.006 mm under
   JLCPCB's figure for tracks. KiCad's library footprint, unchanged. Accept it with a recorded DRC exclusion, or trim the pads' corners.
 - [ ] **The wideband plug's contacts are rated below the heater fuse.** J2 is a JST PUD header again (for AEM's harness 30-3427): JST

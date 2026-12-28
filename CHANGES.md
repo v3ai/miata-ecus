@@ -1,8 +1,8 @@
 # What changed in each revision
 
-Newest first. The boards' own change lists are in each board's README ([daughterboard](daughterboard/README.md),
-[1989–95](motherboards/1989-95/README.md), [1996–97](motherboards/1996-97/README.md),
-[1999–2000](motherboards/1999-2000/README.md), [2001–05](motherboards/2001-05/README.md)). The desk and simulation
+Newest first. The boards' own change lists are in each board's README ([daughterboard](boards/daughter/README.md),
+[1989–95](boards/mother/1989-95/README.md), [1996–97](boards/mother/1996-97/README.md),
+[1999–2000](boards/mother/1999-2000/README.md), [2001–05](boards/mother/2001-05/README.md)). The desk and simulation
 checks behind each step are in [VERIFICATION.md](VERIFICATION.md).
 
 Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0.22 (1996–97), rev 0.24 (1999–2000) and rev 0.23
@@ -10,7 +10,11 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
-**Merged boards for every year (2026-12-28).** 1989-95, 1999-2000 and 2001-05 rev 0.1 join 1996-97 (rev 0.4) in [merged/](merged/README.md): motherboard and
+**The boards moved into one folder (2026-12-28).** `daughterboard/`, `motherboards/` and `merged/` are now [`boards/daughter/`, `boards/mother/` and
+`boards/merged/`](boards/README.md). `ordered-boards/2026-11/` and `review/2026-11/` keep the old names inside: they describe the repository as it was. The website's
+3D viewer shows the merged boards, and daughterboard rev 0.17.
+
+**Merged boards for every year (2026-12-28).** 1989-95, 1999-2000 and 2001-05 rev 0.1 join 1996-97 (rev 0.4) in [boards/merged/](boards/merged/README.md): motherboard and
 daughterboard on one 4-layer PCB, all four from the same daughterboard file. The boost valve's diode D205 now sits beside the AUX connector it
 serves, no longer alone in the right margin. The 1989-95 and 2001-05 headers have 3D models. None has been built.
 
@@ -20,7 +24,7 @@ serves, no longer alone in the right margin. The 1989-95 and 2001-05 headers hav
 - By the heat model at sustained 7200 rpm, soldered to a motherboard, the injector drivers reach 45 °C and the clamp TVSs 57 °C above the air (43 and 54 before).
   On a stock-wired 1989–93 car in batch mode at that load the clamps stay inside their rating up to 25 °C air (31 before), so the advice to
   run those cars sequentially matters more ([VERIFICATION.md](VERIFICATION.md#board-temperature)).
-- The merged 1996–97 board ([merged/README.md](merged/README.md)) has four layers too since its rev 0.2. Rev 0.3: its J1 / J2 are single open plated
+- The merged 1996–97 board ([boards/merged/README.md](boards/merged/README.md)) has four layers too since its rev 0.2. Rev 0.3: its J1 / J2 are single open plated
   holes again, and a silkscreen line shows the daughterboard's area.
 
 **Motherboards rev 0.27 / 0.22 / 0.24 / 0.23 (2026-12-23): the add-on header is on the bottom edge.**

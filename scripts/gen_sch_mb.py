@@ -1,7 +1,7 @@
 """Wired KiCad schematic for a year-specific motherboard (reuses the daughterboard
-schematic engine in gen_sch2.py). usage: gen_sch_mb.py <year module> <outdir> <project> [--merged <path to daughterboard/>]
+schematic engine in gen_sch2.py). usage: gen_sch_mb.py <year module> <outdir> <project> [--merged <path to boards/daughter>]
 --merged: the schematic of a merged board (merged_common.py): the daughterboard is a box on the root sheet, with a pin for every
-signal of its J1 / J2. The box opens the daughterboard's own root sheet in daughterboard/: nothing is copied."""
+signal of its J1 / J2. The box opens the daughterboard's own root sheet in boards/daughter/: nothing is copied."""
 import sys, os, importlib
 sys.path.insert(0, os.path.dirname(__file__))
 YEAR, OUTDIR, PROJ = sys.argv[1], sys.argv[2], sys.argv[3]

@@ -544,7 +544,7 @@ R_MB, R_HARN = 0.03, 0.05
 # two-injector wire, opening once per revolution), "pair1" the same with the wire opening once per cycle.
 # Temperatures are quoted for 60 and 85 C air around the board.
 import board_thermal as BT
-DB_BOARD = os.environ.get('DB_BOARD') or os.path.join(os.path.dirname(__file__), '../../daughterboard/miata_ecu_daughter.kicad_pcb')
+DB_BOARD = os.environ.get('DB_BOARD') or os.path.join(os.path.dirname(__file__), '../../boards/daughter/miata_ecu_daughter.kicad_pcb')
 TM = BT.Model(DB_BOARD, h=10.0, pins=False)
 _therm = {}
 
@@ -589,7 +589,7 @@ def tvs_copper_area():
     """1989-93 D3/D4 cathode islands (scripts/mb_tvs_copper.py) on the released motherboard: effective mm^2 of the
     smaller one (F.Cu + half of B.Cu), or 0 if the board has none"""
     root = os.path.join(os.path.dirname(__file__), '../..')
-    for brd in ('motherboards/1989-95/miata_mb_8995.kicad_pcb', 'motherboards/1989-93/miata_mb_8993.kicad_pcb',
+    for brd in ('boards/mother/1989-95/miata_mb_8995.kicad_pcb', 'boards/mother/1989-93/miata_mb_8993.kicad_pcb',
                 'mb/release_8993/miata_mb_8993.kicad_pcb'):      # the 1989-93 board is part of the 1989-95 one since rev 0.12
         try:
             import pcbnew

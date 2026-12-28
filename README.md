@@ -10,6 +10,9 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
 
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
 
+**Next design, not built yet:** [merged boards](boards/merged/README.md), the daughterboard's circuit and a year's motherboard on one 4-layer PCB. Everything is
+in [`boards/`](boards/README.md): `mother/`, `daughter/` and `merged/`.
+
 <p align="center">
 <img src="images/ecu.png" width="540" alt="A built ECU: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard"><br>
 <sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard. The renders below show the current revisions.</sub>
@@ -154,11 +157,12 @@ means the hardware is designed for it and the firmware is set up for it; where t
 
 | Board | Folder | Rev | Harness header | Case fit |
 |---|---|---|---|---|
-| Daughterboard (all years) | [`daughterboard/`](daughterboard/) | 0.17 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 4 layers |
-| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`motherboards/1989-95/`](motherboards/1989-95/) | 0.27 | TE 174917-6, 48 pins | stock NA case outline |
-| 1996–97 (NA8, OBD-II) | [`motherboards/1996-97/`](motherboards/1996-97/) | 0.22 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
-| 1999–2000 (NB1) | [`motherboards/1999-2000/`](motherboards/1999-2000/) | 0.24 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
-| 2001–05 (NB2, VVT) | [`motherboards/2001-05/`](motherboards/2001-05/) | 0.23 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
+| Daughterboard (all years) | [`boards/daughter/`](boards/daughter/) | 0.17 | 2 × 40 castellated edge pins, soldered to the motherboard | 125 × 70.5 mm, 4 layers |
+| 1989–95 (NA6 and NA8; assembled as a 1989–93 or a 1994–95 version) | [`boards/mother/1989-95/`](boards/mother/1989-95/) | 0.27 | TE 174917-6, 48 pins | stock NA case outline |
+| 1996–97 (NA8, OBD-II) | [`boards/mother/1996-97/`](boards/mother/1996-97/) | 0.22 | TE 178780-1, 76 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 1999–2000 (NB1) | [`boards/mother/1999-2000/`](boards/mother/1999-2000/) | 0.24 | TE 178780-1, 76 positions: **the stock case must be cut for it** | stock 1996–2005 outline, **from photographs**: check it on a case |
+| 2001–05 (NB2, VVT) | [`boards/mother/2001-05/`](boards/mother/2001-05/) | 0.23 | TE 353830-5, 72 positions | stock 1996–2005 outline, **from photographs**: check it on a case |
+| Merged, one per year range: motherboard and daughterboard on one PCB | [`boards/merged/<years>/`](boards/merged/) | 0.1 (1996–97: 0.4) | as that year's motherboard | as that year's motherboard, 4 layers |
 
 Each board folder contains:
 - the KiCad 7 project (schematic and board);
@@ -211,7 +215,7 @@ the throttle input). The kit, in the board's self-order BOM as "Manual cars":
 - **Or instead:** [Flyin' Miata's TPS upgrade kit](https://flyinmiata.com/products/tps-upgrade) with its sensor.
 
 Check the plug's wiring and the sensor's pins on your car before fitting R28: see the
-[1989–95 README](motherboards/1989-95/README.md). Automatics leave R28 and R30 off.
+[1989–95 README](boards/mother/1989-95/README.md). Automatics leave R28 and R30 off.
 
 ## Things to know before ordering
 - **[ORDERING.md](ORDERING.md)** is the ordering guide for the current boards: what to buy where, board settings at
@@ -237,7 +241,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
   holds 5 A.
 - **Clamp TVS.** The daughterboard's injector clamp TVS is Littelfuse's 1.5SMC16A (2,709 at JLCPCB on 2026-11-15).
   Any SMCJ14A or SMDJ14A fits the same pads if it runs out; the
-  [daughterboard README](daughterboard/README.md#before-ordering) names two.
+  [daughterboard README](boards/daughter/README.md#before-ordering) names two.
 - **1996–2005 case geometry is measured from photographs, not from a case.** Since rev 0.21 (1996–97) and 0.22 (1999–2005)
   these motherboards have the stock boards' outline and screw holes, measured from photographs of opened stock ECUs
   ([how](research/stock_ecu_hole_patterns.md)); earlier ones have the 1990–95 outline and do not bolt in. Nobody has tried
@@ -254,7 +258,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 ## Repository layout
 | Path | What |
 |---|---|
-| `daughterboard/`, `motherboards/<years>/` | The released boards (see above) |
+| `boards/` | Every current board ([README](boards/README.md)): `daughter/`, `mother/<years>/`, `merged/<years>/`, and the 3D models they share in `3dmodels/` |
 | [`TODO.md`](TODO.md) | The project's to-do list: what is open, on the hardware, the design and the tooling |
 | `case/` | Cases for 3D printing, shaped like the stock ones, for the current boards and the ones ordered in November 2026: first draft, not printed yet ([case/README.md](case/README.md)) |
 | `scripts/` | The design source. Every board is generated from Python: parts, netlist, placement, a grid router, schematic generation, release packaging |
@@ -263,7 +267,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `bom/` | Complete BOMs with prices, one CSV per year range: daughterboard, motherboard and the extra parts for the car installation ([how to read them](bom/README.md)) |
 | `ordered-boards/2026-11/` | The board set ordered in November 2026 (daughterboard rev 0.9), as ordered |
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |
-| `viewer/` | Interactive 3D viewer: the daughterboard alone, or assembled on any year's motherboard, with its printed case on or off. Click a part for its details and shop links |
+| `viewer/` | Interactive 3D viewer: the daughterboard alone, assembled on any year's motherboard, or the merged board of any year, with its printed case on or off. `viewer/build_all.sh` redraws it from the boards. Click a part for its details and shop links |
 | `firmware/` | The rusEFI board definition, the wideband flasher, the simulation tests and the verification tools. rusEFI itself is a submodule in `firmware/ext/rusefi` |
 | `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: how the website sells |
 | `quickstart/` | One page per model-year range: what to add, the steps in order, the settings, the first-start checks |
@@ -337,11 +341,11 @@ After a change to a finished board (or only its revision), regenerate everything
    revision text on a motherboard's silkscreen, and a `CHANGES` entry in its year module (`scripts/mb_*.py`).
 2. `scripts/reexport.sh daughter`, and for each motherboard
    `scripts/reexport.sh <year module> <short> <rev> <board folder>`, e.g.
-   `scripts/reexport.sh mb_na96 9697 0.12 motherboards/1996-97`. It runs the board's checks first and stops at the first
+   `scripts/reexport.sh mb_na96 9697 0.12 boards/mother/1996-97`. It runs the board's checks first and stops at the first
    that fails, showing what it said (courtyard overlaps and starved thermals are counted but allowed), then rewrites
    the fab files, BOMs, schematics, PDF, DRC report, parts workbook and README. Delete the previous revision's fab files.
 3. The 3D viewer: `viewer/pcb3d.py <board> "<prefix>" <key>` per board, e.g.
-   `viewer/pcb3d.py motherboards/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
+   `viewer/pcb3d.py boards/mother/1996-97/miata_mb_9697.kicad_pcb mb9697_ mb:mb_na96` (the daughterboard takes an
    empty prefix and the key `daughter`). Update the revisions in `viewer/index.html`. After a change to the printed cases:
    `case/viewer_export.py`, and a new `CASE_V` there.
 4. The pictures: `scripts/annotate.py --three <dir>`, then

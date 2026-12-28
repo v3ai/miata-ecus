@@ -6,7 +6,7 @@ set -eo pipefail
 MOD=$1; S=$(dirname "$(realpath "$0")"); T=$(mktemp -d); trap 'rm -rf $T' EXIT
 export PYTHONPATH=$S/kicad9${PYTHONPATH:+:$PYTHONPATH}
 read -r P YEAR < <(cd $S && python3 -c "import merged_common as M; print(*M.PROJECTS['$MOD'])")
-D=$S/../merged/$YEAR; B=$D/$P.kicad_pcb
+D=$S/../boards/merged/$YEAR; B=$D/$P.kicad_pcb
 if python3 $S/core_stamp.py check $B; then echo "nothing to do"; exit 0; fi
 python3 $S/core_stamp.py stamp $B $D/$P.kicad_sch $T/a.kicad_pcb
 cp $D/$P.kicad_pro $T/a.kicad_pro

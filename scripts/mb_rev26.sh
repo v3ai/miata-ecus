@@ -4,7 +4,7 @@
 # The change order to the 1989-95 motherboard rev 0.26: 1.3 mm harness header holes with 1.8 mm pads, as on the other boards.
 #   1. mb_rev26.py         the header's pads and holes; takes off every track and via
 #   2.-6.                  v3ai/router and the finishing steps of mb_rev25.sh, with the same nets file and rules
-# ROUTER, K9, KICAD9_CLI, JOBS and PROTECT as in mb_rev25.sh. Afterwards: reexport.sh mb_na6 8995 0.26 motherboards/1989-95.
+# ROUTER, K9, KICAD9_CLI, JOBS and PROTECT as in mb_rev25.sh. Afterwards: reexport.sh mb_na6 8995 0.26 boards/mother/1989-95.
 set -e
 SRC=$(realpath "$1"); OUT=$2; T=${3:-$(mktemp -d)}
 S=$(cd "$(dirname "$0")" && pwd)

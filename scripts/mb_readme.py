@@ -73,7 +73,7 @@ o.append(f'| `{FV}parts_list.csv` | Every part, including the hand-fitted and no
 o.append('| `fab/drc_report.txt` | KiCad DRC |')
 o.append('| `ecu_mb.pretty/`, `fp-lib-table` | Project footprints (harness header, MAP sensor lying flat, USB-C, M4 case hole) |')
 o.append('| `renders/` | Top and bottom copper; `assembly.jpg` / `assembly_lifted.jpg`, the 3D render of this board with the daughterboard (`scripts/render_photos.py`) |')
-o.append('| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../README.md#rebuilding) |\n')
+o.append('| `scripts/` (repo top level) | The design source; how the released boards were made from it: [README](../../../README.md#rebuilding) |\n')
 o.append('## Case fit')
 o.append(getattr(M, 'CASE_NOTE', '') + '\n')
 o.append(f'Board: **{W:.1f} × {Hh:.1f} mm**, 1.6 mm. The origin is the top-left corner and y points down, toward the bottom edge.\n')
@@ -89,14 +89,14 @@ for p, n in sorted(used, key=lambda t: (t[0][0], t[0][1])):
 o.append(f'\nNot connected: {", ".join(sorted(unused))}.\n')
 o.append('## Bottom edge, left to right')
 o.append('| Ref | What | Notes |\n|---|---|---|')
-o.append('| J2 | Wideband sensor (JST PUD side-entry header S08B-PUDSS-1, 2×4, 2.0 mm) | For the **AEM X-Series sensor harness 30-3427** and a Bosch LSU 4.9. Pin 1 trim (LSU RT, green wire), 2 heater − (white), 3 common (VM, orange), 5 pump current (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty. Pins 1/2 are the first column, odd pins in the row away from the board edge; the colours are printed beside the connector. The pin functions and the terminal (JST SPUD-001T-P0.5, the PUD series\' contact) are from AEM\'s instructions for the gauge; AEM does not say that its pin numbers are JST\'s, and **nobody has plugged a harness into this board yet: compare the wire colours with the print before the first use** ([INSTALL.md](../../INSTALL.md#header-pin-maps)). Heater fed from the main relay through F1 (5 A hold, 30 V, 2920); JST rates the contacts at 3 A. The controller is on the daughterboard |')
+o.append('| J2 | Wideband sensor (JST PUD side-entry header S08B-PUDSS-1, 2×4, 2.0 mm) | For the **AEM X-Series sensor harness 30-3427** and a Bosch LSU 4.9. Pin 1 trim (LSU RT, green wire), 2 heater − (white), 3 common (VM, orange), 5 pump current (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty. Pins 1/2 are the first column, odd pins in the row away from the board edge; the colours are printed beside the connector. The pin functions and the terminal (JST SPUD-001T-P0.5, the PUD series\' contact) are from AEM\'s instructions for the gauge; AEM does not say that its pin numbers are JST\'s, and **nobody has plugged a harness into this board yet: compare the wire colours with the print before the first use** ([INSTALL.md](../../../INSTALL.md#header-pin-maps)). Heater fed from the main relay through F1 (5 A hold, 30 V, 2920); JST rates the contacts at 3 A. The controller is on the daughterboard |')
 o.append('| J5 | Add-on header (JST PUD side-entry header S20B-PUDSS-1, 2×10, 2.0 mm) | Plug PUDP-20V-S, contacts SPUD-001T-P0.5, 22-26 AWG with insulation of 0.95 to 1.5 mm, 3 A a contact. Pins below |')
 o.append('| J4 | USB-C | USB 2.0 device: tuning, logging, DFU |')
 o.append('| U2 | MPX5700AP | Absolute MAP sensor (15-700 kPa, case 867B). Lies flat on 2 × M3, marking side up, leads bent 90° down, the single barb pointing down at the bottom edge |\n')
 o.append('**Air temperature:** the car\'s own sensor\'s harness wire goes straight to the air temperature input, and the firmware '
          'is set for the stock Mazda sensor\'s curve: on 1989-97 the sensor is inside the airflow meter, so the meter stays plugged in; on '
          '1999-2005 it is the separate sensor in the air filter box. A GM open-element sensor on the same wires is the option for a car '
-         'whose airflow meter comes out ([INSTALL.md](../../INSTALL.md#7-air-temperature)). The pull-up is 2.7 kΩ.\n')
+         'whose airflow meter comes out ([INSTALL.md](../../../INSTALL.md#7-air-temperature)). The pull-up is 2.7 kΩ.\n')
 o.append('**CAN:** R1 + R6 terminate the bus at the ECU end; remove R6 if the bus is terminated elsewhere. The bus is on the add-on header '
          '(J5-19 CAN H, J5-20 CAN L) for a dash or gauges; it is the bus the on-board wideband controller reports on, at 500 kbit/s.\n')
 AUXROLE = {'OUT_IGN3': 'ignition 3 (5 V logic), coil-on-plug', 'OUT_IGN4': 'ignition 4 (5 V logic), coil-on-plug',
@@ -190,7 +190,7 @@ HDR_SRC = {'mb_nb2': 'new: TE 353830-5, from distributors, LCSC has none; or sal
            'mb_nb1': 'new: TE 178780-1, LCSC C5166246, few in stock; or salvage one from a 1996-97 ECU (a 1999-2000 one has another header)'}.get(
     sys.argv[1], 'new: TE 174917-6, LCSC C592838, few in stock; or salvage one from a stock ECU')
 o.append('## Assembly')
-o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')
+o.append('- The daughterboard (rev 0.13 on) is a castellated module: it lies flat on the board and its 80 edge half-holes are soldered to the lands JD1 / JD2, by reflow or with an iron ([INSTALL.md](../../../INSTALL.md#soldering-the-daughterboard-to-the-motherboard)). Solder it on before the harness header, so the lands are easy to reach.')
 o.append(f'- Fitted by hand (all in `{FV}self_order_bom.csv`): the harness header ({HDR_SRC}), the wideband sensor connector{TPSJ}, the add-on header, any jumper headers and their shunts, the MAP sensor, and any not-fitted option links. JLCPCB fits only the SMD parts and USB-C. USB-C has through-hole shell pegs: check in JLC\'s quote whether that needs Standard PCBA.')
 o.append('- The case needs cut-outs in its bottom edge for the wideband plug, the add-on header\'s plug, USB-C and the MAP hose.\n')
 o.append('## Still to verify')

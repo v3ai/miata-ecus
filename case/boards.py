@@ -9,11 +9,11 @@ files are not in the repository, so without the folder their entries in boards.j
 import json, os, sys
 import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); OLD = 'ordered-boards/2026-11/motherboards/'
-BOARDS = {'new-1989-95': ('motherboards/1989-95/miata_mb_8995.kicad_pcb', 'mb8995_'), 'new-1996-97': ('motherboards/1996-97/miata_mb_9697.kicad_pcb', 'mb9697_'),
-          'new-1999-2000': ('motherboards/1999-2000/miata_mb_9900.kicad_pcb', 'mb9900_'), 'new-2001-05': ('motherboards/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_'),
+BOARDS = {'new-1989-95': ('boards/mother/1989-95/miata_mb_8995.kicad_pcb', 'mb8995_'), 'new-1996-97': ('boards/mother/1996-97/miata_mb_9697.kicad_pcb', 'mb9697_'),
+          'new-1999-2000': ('boards/mother/1999-2000/miata_mb_9900.kicad_pcb', 'mb9900_'), 'new-2001-05': ('boards/mother/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_'),
           'ordered-1989-93': (OLD + '1989-93/miata_mb_8993.kicad_pcb', 'o8993_'), 'ordered-1996-97': (OLD + '1996-97/miata_mb_9697.kicad_pcb', 'o9697_'),
           'ordered-1999-2000': (OLD + '1999-2000/miata_mb_9900.kicad_pcb', 'o9900_'), 'ordered-2001-05': (OLD + '2001-05/miata_mb_0105.kicad_pcb', 'o0105_')}
-DAUGHTER = {'new': ('daughterboard/miata_ecu_daughter.kicad_pcb', ''), 'ordered': ('ordered-boards/2026-11/daughterboard/miata_ecu_daughter.kicad_pcb', 'od_')}
+DAUGHTER = {'new': ('boards/daughter/miata_ecu_daughter.kicad_pcb', ''), 'ordered': ('ordered-boards/2026-11/daughterboard/miata_ecu_daughter.kicad_pcb', 'od_')}
 mm = pcbnew.ToMM
 
 

@@ -157,7 +157,7 @@ on this board, and the tables were made on other people's cars, so treat it as a
   only if the CAN wideband is switched off.
   - **1989-93 manual cars have no TPS**, only a throttle switch: the TPS input reads 0 V and rusEFI reports the sensor
     failed (open-loop idle, no TPS acceleration fuel, no overrun cut). For a sensor on the stock plug, fit R28 and move
-    R29 to R30 on the 1989-95 motherboard (see `motherboards/1989-95/README.md`), then calibrate closed and
+    R29 to R30 on the 1989-95 motherboard (see `boards/mother/1989-95/README.md`), then calibrate closed and
     wide-open throttle in TunerStudio. No firmware setting changes: the sensor arrives on the usual TPS input.
 - **Wideband:** the on-board unit, over CAN.
 

@@ -303,7 +303,7 @@ class Model:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('board', nargs='?', default=os.path.join(ROOT, 'daughterboard', 'miata_ecu_daughter.kicad_pcb'))
+    ap.add_argument('board', nargs='?', default=os.path.join(ROOT, 'boards', 'daughter', 'miata_ecu_daughter.kicad_pcb'))
     ap.add_argument('--h', type=float, default=10.0)
     ap.add_argument('--case', default='seq,batch1')
     ap.add_argument('--mh', type=float, default=20.0, help='injector inductance, mH')

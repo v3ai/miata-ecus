@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3D models (STEP) of the parts KiCad's own library has none for, for KiCad's 3D viewer: 3dmodels/*.step
+"""3D models (STEP) of the parts KiCad's own library has none for, for KiCad's 3D viewer: boards/3dmodels/*.step
 
   python scripts/models3d_make.py [name ...]      needs CadQuery (pip install cadquery)
 
@@ -17,7 +17,7 @@ Frame of a KiCad model: mm, x right, y UP the board (a footprint's y turned roun
 import math, os, re, sys
 import cadquery as cq
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '3dmodels')
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'boards', '3dmodels')
 BLACK, DARK, TIN, STEEL, GOLD = (30, 30, 32), (16, 16, 17), (190, 188, 180), (200, 200, 196), (205, 160, 70)
 NATURAL, IVORY, GREY, WHITE, GREEN = (206, 203, 194), (208, 200, 178), (134, 137, 139), (225, 225, 225), (28, 62, 44)
 PLANES = {'x': 'YZ', 'y': 'XZ', 'z': 'XY'}

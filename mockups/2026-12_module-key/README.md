@@ -35,7 +35,7 @@ connector mockup ([../2026-12_1989-95](../2026-12_1989-95/README.md), not routed
 [scripts/render_key_fit.py](../../scripts/render_key_fit.py) and [scripts/render_area.py](../../scripts/render_area.py):
 
 ```
-python3 scripts/mockup_key.py daughterboard/miata_ecu_daughter.kicad_pcb mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb mockups/2026-12_module-key
+python3 scripts/mockup_key.py boards/daughter/miata_ecu_daughter.kicad_pcb mockups/2026-12_1989-95/miata_mb_8995_mockup.kicad_pcb mockups/2026-12_module-key
 python3 scripts/render_key_fit.py mockups/2026-12_module-key/miata_mb_8995_key.kicad_pcb mockups/2026-12_module-key/renders
 ```
 

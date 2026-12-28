@@ -292,11 +292,11 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **DOC-07 Stale part names in sources and docs:** "ULN2003" in design.py (OUT-31), "SN65HVD230" in miata_board.cpp
   line 41, "TCAN1042V-Q1" in the daughterboard README. Reviewers check against the wrong datasheet. Raised in 2 of 3
   reviews.
-  **State: PASS** (2026-12-24, 7e181b4): miata_board.cpp and daughterboard/README.md's summary table name the
+  **State: PASS** (2026-12-24, 7e181b4): miata_board.cpp and boards/daughter/README.md's summary table name the
   TJA1042T/3, scripts/design.py the level shifter U12 on PC13 / PC14. ULN2003, SN65HVD230 and TCAN1042 are left only
   where a revision's history is told.
   Before: FAIL (2026-12-21, 7ea0412): firmware/board/miata_board.cpp line 41 "CAN2 peripheral on PB12/PB13
-  (SN65HVD230)"; daughterboard/README.md line 404 (the current summary table) "Comms | TCAN1042V-Q1 CAN";
+  (SN65HVD230)"; boards/daughter/README.md line 404 (the current summary table) "Comms | TCAN1042V-Q1 CAN";
   scripts/design.py lines 141-142 "(ULN2003 sits up-left)", "the two ULN2003 inputs" (OUT-31). Fitted: U10 / U106
   TJA1042T/3/1J, C132227 (design.py line 466); the relay outputs are ZXMS6004FF.
 - **DOC-08 BUILD.md's introduction says assembled units "arrive flashed and tested",** while no current revision has
@@ -397,7 +397,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   Before: FAIL (2026-12-21, 7ea0412): bom/README.md lines 11-13 "Daughterboard rev 0.14 (one revision back)" and "Not
   priced yet for the current boards"; its table rows are 1989-95 rev 0.20, 1996-97 rev 0.16, 1999-2000 / 2001-05 rev
   0.17. README.md ("Making a release", last paragraph) names "The costed BOMs (*_costed_bom.csv)", and no fab/ folder
-  of a current board holds one (ls daughterboard/fab motherboards/*/fab).
+  of a current board holds one (ls boards/daughter/fab boards/mother/*/fab).
 - **SRC-08 LCSC numbers were audited at rev 0.2 / 0.10;** no record of a re-check for the parts added since (CAN
   transceivers, F405, module fuses, JST header). In the repo: not found. Raised in 1 of 3 reviews.
   **State: PASS** (2026-12-21, 7ea0412): re-checked live: every LCSC number in scripts/mpn.json (154) read from LCSC's
@@ -533,7 +533,7 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   boards, schematics and fab files themselves carry the right revision. From the earlier records.
   **State: PASS** (2026-12-24, 7e181b4): the four READMEs are titled rev 0.27 / 0.22 / 0.24 / 0.23 and every fab file
   they name exists. scripts/mb_readme.py now stops when no revision is given.
-  Before: FAIL (2026-12-21, 7ea0412): line 1 of all four motherboards/*/README.md ends ", rev 0.3", and each Files
+  Before: FAIL (2026-12-21, 7ea0412): line 1 of all four boards/mother/*/README.md ends ", rev 0.3", and each Files
   table and hand-fitted list names "...-rev0.0_..." files (1989-95 lines 44-47 and 185) while fab/ holds rev0.24 /
   rev0.20 / rev0.21 / rev0.21 files. Cause: scripts/mb_readme.py line 44 defaults MBREV to "0.3", line 56 to "0.0".
 - **INV-03 The circuit simulation that CI runs is of the rev 0.5b / 0.6 circuit** (NCV8406A drivers, SMCJ40A, ULN2003,
@@ -601,13 +601,13 @@ Found by reading VERIFICATION.md, TODO.md, CHANGES.md, the check tools, the stor
   order, the motherboard rev 0.7 and daughterboard rev 0.9 that ran the car. Change it when rev 0.22 goes on sale.
   The other cases are settled: releases, the module's keying, one car against "nobody", R21 / R22's revisions, the pin
   table (MB-37), the two wires in CHANGES.md and ORDERING.md section 6 agree now, and README, INSTALL.md,
-  daughterboard/README.md and VERIFICATION.md give the same temperatures (31 / 59 / 85 / 76 / 96 C for the clamp),
+  boards/daughter/README.md and VERIFICATION.md give the same temperatures (31 / 59 / 85 / 76 / 96 C for the clamp),
   from the model run again on the current boards.
   Before: FAIL (2026-12-21, 7ea0412): several still hold: README.md line 176 "none has been released yet" against
   firmware/README.md line 33 "Released firmware is on the repository's Releases page"; INSTALL.md line 5 "One car runs
   on this ECU so far" against line 33 "nobody has installed one yet"; CHANGES.md line 63 "The daughterboard cannot go
-  on backwards" against daughterboard/README.md line 18 "nobody has tried a module the wrong way";
-  motherboards/1989-95/README.md line 84 "jumper JP3" in the pin table (JP1-JP4 replaced by R38-R42 at rev 0.19, line
+  on backwards" against boards/daughter/README.md line 18 "nobody has tried a module the wrong way";
+  boards/mother/1989-95/README.md line 84 "jumper JP3" in the pin table (JP1-JP4 replaced by R38-R42 at rev 0.19, line
   19); CHANGES.md line 195 "Two wires still need checking on a car" names neither. The thermal-figure and website
   cases were not re-checked.
   Checked twice more (2026-12-21); narrowed: the CHANGES.md / daughterboard README pair is design intent against a

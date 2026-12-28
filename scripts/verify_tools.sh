@@ -36,7 +36,7 @@ run() {   # <name> <command...>: run it from the repository root, keep the outpu
 BEFORE=$(cd "$ROOT" && git status --short 2>/dev/null)
 say "verification tools, $(date +%Y-%m-%d), commit $(cd "$ROOT" && git rev-parse --short HEAD 2>/dev/null)"
 say "kicad-cli $(kicad-cli version 2>/dev/null | head -1), pcbnew $(py -c 'import pcbnew; print(pcbnew.GetBuildVersion())' 2>/dev/null | tail -1); daughterboard rev $(cd "$S" && py -c 'import design; print(design.REV)' 2>/dev/null | tail -1)"
-say "motherboards: $(for d in 1989-95 1996-97 1999-2000 2001-05; do grep -ho '  rev [0-9.]*"' "$ROOT"/motherboards/$d/*.kicad_pcb | head -1 | tr -d '" '; done | tr '\n' ' ')"
+say "motherboards: $(for d in 1989-95 1996-97 1999-2000 2001-05; do grep -ho '  rev [0-9.]*"' "$ROOT"/boards/mother/$d/*.kicad_pcb | head -1 | tr -d '" '; done | tr '\n' ' ')"
 HAVE_DRC=yes; kicad-cli pcb drc --help > /dev/null 2>&1 || HAVE_DRC=no
 [ $HAVE_DRC = yes ] || say 'NOTE: this kicad-cli has no "pcb drc" (KiCad 8 or newer is needed): the KiCad DRC counts are NOT RUN'
 say ""
@@ -47,7 +47,7 @@ run check_pins          python3 firmware/tools/check_pins.py
 run check_mcu_pins      python3 firmware/tools/check_mcu_pins.py
 run check_lcsc          python3 scripts/check_lcsc.py
 run placement_drift     py scripts/placement_drift.py all
-run track_current_db    py scripts/track_current.py daughterboard/miata_ecu_daughter.kicad_pcb --all
+run track_current_db    py scripts/track_current.py boards/daughter/miata_ecu_daughter.kicad_pcb --all
 # one board at a time, on a scratch copy of its KiCad files
 board() {   # <tag> <folder> <project name> <netlist check command...>
   local tag=$1 D=$ROOT/$2 P=$3; shift 3
@@ -77,11 +77,11 @@ sys.exit(1 if e or u else 0)"; fi
     run ${tag}_gnd_islands      py scripts/mb_gnd_islands.py "$B" --check
   fi
 }
-board db     daughterboard          miata_ecu_daughter python3 scripts/check_sch_netlist.py
-board mb8995 motherboards/1989-95   miata_mb_8995      python3 scripts/check_mb_netlist.py mb_na6
-board mb9697 motherboards/1996-97   miata_mb_9697      python3 scripts/check_mb_netlist.py mb_na96
-board mb9900 motherboards/1999-2000 miata_mb_9900      python3 scripts/check_mb_netlist.py mb_nb1
-board mb0105 motherboards/2001-05   miata_mb_0105      python3 scripts/check_mb_netlist.py mb_nb2
+board db     boards/daughter        miata_ecu_daughter python3 scripts/check_sch_netlist.py
+board mb8995 boards/mother/1989-95   miata_mb_8995      python3 scripts/check_mb_netlist.py mb_na6
+board mb9697 boards/mother/1996-97   miata_mb_9697      python3 scripts/check_mb_netlist.py mb_na96
+board mb9900 boards/mother/1999-2000 miata_mb_9900      python3 scripts/check_mb_netlist.py mb_nb1
+board mb0105 boards/mother/2001-05   miata_mb_0105      python3 scripts/check_mb_netlist.py mb_nb2
 say ""
 AFTER=$(cd "$ROOT" && git status --short 2>/dev/null)
 if [ "$BEFORE" = "$AFTER" ]; then say "repository unchanged: yes"; else say "repository unchanged: NO"; echo "$AFTER" | tee -a "$OUT/summary.txt"; exit 1; fi

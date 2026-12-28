@@ -568,7 +568,7 @@ change doesn't alter them.
 ## Rev 0.8: driver temperature and protected outputs
 **Boards:** daughterboard rev 0.8 (125 × 76 mm, was 125 × 60); motherboards 1989-93 and 1994-95 rev 0.8, 1996-97 /
 1999-2000 / 2001-05 rev 0.6 (they carry the new protected sensor 5 V, V5_EXT, to the harness; 1989-93 also gets new
-injector clamps). The parts and the reasons are in `daughterboard/README.md` (What changed in rev 0.8). Everything below
+injector clamps). The parts and the reasons are in `boards/daughter/README.md` (What changed in rev 0.8). Everything below
 was run again on the released, routed boards: `circuit_sim_full.py` **84 OK / 12 CHECK / 1 REF / 0 FAIL** (rev 0.7:
 64 / 28 / 1 / 0), and `board_checks.py` **1587 OK / 270 CHECK / 4 FAIL** (rev 0.7: 1481 / 109 / 215). The CHECK count
 went up because faults that used to FAIL now end in a CHECK (a protected part working as designed, with a wrong reading
@@ -895,7 +895,7 @@ logic supply through 0.8 mm of inner track: 47 °C rise by IPC-2221. Since then:
   loads and judges every piece of track against its own layer's thickness. It runs in the release script.
 
 Released board: 34 nets, 41 load cases, 0 FAIL, 0 CHECK, worst rise 7.2 °C. The most an inner layer carries is 0.57 A:
-the clamp return on the battery-input net, in 1.0 mm (`daughterboard/fab/track_current.txt`).
+the clamp return on the battery-input net, in 1.0 mm (`boards/daughter/fab/track_current.txt`).
 
 ### Layout
 - **Stack:** F.Cu signal, In1 ground plane, In2 and In3 signal (crossing directions), In4 +3V3 plane, B.Cu signal.
@@ -1169,7 +1169,7 @@ the firmware was changed.
   - **INV-01** The fault simulator's fuse table is out of date. Evidence: firmware/tools/board_checks.py lines 1302-1304 against
     scripts/design.py line 221 and scripts/mb_common.py lines 43 and 104.
   - **INV-02** The four motherboard READMEs are titled "rev 0.3" and name rev0.0 fab files. Evidence: line 1 and the Files table
-    of all four motherboards/*/README.md.
+    of all four boards/mother/*/README.md.
   - **INV-03** The circuit simulation that CI runs is of the rev 0.5b / 0.6 circuit. Evidence: firmware/tools/circuit_sim.py
     names the NCV8406, SMCJ40A and ULN2003; .github/workflows/firmware.yaml line 177 runs it.
   - **INV-05** The emulation bench would fail as written. Evidence: firmware/sim/run_ecu.py lines 510-511 against
@@ -1275,7 +1275,7 @@ Desk work only; nothing here has been tested on hardware.
 
 These three revisions had no record of their own here. Rev 0.13 is under [Board temperature](#board-temperature) and the
 [lands for the castellated module](#motherboards-rev-016--012-lands-for-the-castellated-module-2026-11-20), rev 0.15 and 0.16 have their own sections. What each
-changed is in the [daughterboard README](daughterboard/README.md); the checks below were run on 2026-12-24 on the released
+changed is in the [daughterboard README](boards/daughter/README.md); the checks below were run on 2026-12-24 on the released
 rev 0.16 board, which carries all three.
 
 - **Rev 0.11: no via in or within 0.1 mm of an SMD pad; R110 is 62 ohm.** `jlc_fab_check.py` finds no via at a pad; the BOM lists C17971 for R110.

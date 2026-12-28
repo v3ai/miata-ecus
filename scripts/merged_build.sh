@@ -17,10 +17,10 @@ MOD=$1; T=${2:-$(mktemp -d)}; S=$(dirname "$(realpath "$0")"); ROOT=$S/..; ROUTE
 export PYTHONPATH=$S/kicad9${PYTHONPATH:+:$PYTHONPATH}
 q() { /usr/bin/python3 "$@" 2>&1 | grep --line-buffered -v "Debug: \|swig\|memory leak"; }
 read -r P YEAR REV SHORT < <(cd $S && python3 -c "import merged_common as M; p, y = M.PROJECTS['$MOD']; print(p, y, M.REVS['$MOD'], p[-4:])")
-D=$ROOT/merged/$YEAR; MB=$ROOT/motherboards/$YEAR/miata_mb_$SHORT; mkdir -p $T/sch
+D=$ROOT/boards/merged/$YEAR; MB=$ROOT/boards/mother/$YEAR/miata_mb_$SHORT; mkdir -p $T/sch
 # 1.
 U='s/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}//g'
-( cd $S && MBREV=$REV python3 gen_sch_mb.py $MOD $T/sch $P --merged ../../daughterboard )
+( cd $S && MBREV=$REV python3 gen_sch_mb.py $MOD $T/sch $P --merged ../../daughter )
 for f in $T/sch/*.kicad_sch; do
   cmp -s <(sed -E "$U" $f) <(sed -E "$U" $D/$(basename $f)) || { echo "the schematic changed: $(basename $f)"; NEW=1; }
 done
@@ -49,4 +49,4 @@ q $S/core_stamp.py stamp $T/s.kicad_pcb $D/$P.kicad_sch $T/out.kicad_pcb
 q $S/core_stamp.py check $T/out.kicad_pcb
 cp $T/out.kicad_pcb $D/$P.kicad_pcb
 python3 $S/models3d.py $D/$P.kicad_pcb
-echo "built merged/$YEAR/$P.kicad_pcb"
+echo "built boards/merged/$YEAR/$P.kicad_pcb"

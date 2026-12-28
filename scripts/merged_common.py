@@ -1,6 +1,6 @@
-"""merged_common.py: a merged board = one year's motherboard + the daughterboard's circuit on one 4-layer PCB (merged/README.md).
+"""merged_common.py: a merged board = one year's motherboard + the daughterboard's circuit on one 4-layer PCB (boards/merged/README.md).
 
-Both halves keep their own design source: the year module (mb_na96.py ...) and design.py with daughterboard/. This file
+Both halves keep their own design source: the year module (mb_na96.py ...) and design.py with boards/daughter/. This file
 says how they join:
  - the daughterboard keeps its part numbers; the motherboard's go up by 200 (R35 -> R235), because both have an R1;
  - the soldered lands JD1 / JD2 are gone: the daughterboard's J1 / J2 become rows of plain plated holes (core_stamp.py);
@@ -18,7 +18,7 @@ BOX = 'Daughterboard'                     # the sheet's name: the daughterboard'
 DX, DY = 14.5, 42.0                       # daughterboard file -> merged board file, mm
 LANDS = ('JD1', 'JD2')
 PROJECTS = {'mb_na6': ('miata_ecu_8995', '1989-95'), 'mb_na96': ('miata_ecu_9697', '1996-97'),
-            'mb_nb1': ('miata_ecu_9900', '1999-2000'), 'mb_nb2': ('miata_ecu_0105', '2001-05')}      # year module -> project, folder in merged/
+            'mb_nb1': ('miata_ecu_9900', '1999-2000'), 'mb_nb2': ('miata_ecu_0105', '2001-05')}      # year module -> project, folder in boards/merged/
 REVS = {'mb_na6': '0.1', 'mb_na96': '0.4', 'mb_nb1': '0.1', 'mb_nb2': '0.1'}
 TIE = dict(ref='NT1', value='Heater ground', fp='NetTie:NetTie-2_SMD_Pad2.0mm', lcsc='', pads={'1': 'HTR_GND', '2': 'GND'},
            desc='Net tie, copper only: the one place where the wideband heater\'s return meets ground', side='F')

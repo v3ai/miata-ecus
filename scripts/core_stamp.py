@@ -1,9 +1,9 @@
 """core_stamp.py: puts the daughterboard's PCB ("the core") into a merged board, or checks that it is still the same one.
 
   core_stamp.py stamp <merged.kicad_pcb> <merged.kicad_sch> <out.kicad_pcb>   takes the old core out, puts today's in
-  core_stamp.py check <merged.kicad_pcb>                                  exit 1 if the core differs from daughterboard/
+  core_stamp.py check <merged.kicad_pcb>                                  exit 1 if the core differs from boards/daughter/
 
-The one source is daughterboard/miata_ecu_daughter.kicad_pcb. Its parts, tracks, vias, pours and printing go in at
+The one source is boards/daughter/miata_ecu_daughter.kicad_pcb. Its parts, tracks, vias, pours and printing go in at
 (+14.5, +42) mm, locked, and in a group named CORE. Never edit them in the merged board: edit the daughterboard and stamp
 again. What changes on the way:
   - nets: a daughterboard-only net gets the box's name in front (/Outputs/INJ2_CL -> /Daughterboard/Outputs/INJ2_CL);
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from merged_common import BOX, DX, DY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, '..', 'daughterboard', 'miata_ecu_daughter.kicad_pcb')
+SOURCE = os.path.join(HERE, '..', 'boards', 'daughter', 'miata_ecu_daughter.kicad_pcb')
 OUTLINE = (100.0, 52.75, 225.0, 123.25)                        # the daughterboard, in its own file
 GROUP = 'CORE'
 NET = re.compile(r'\(net (\d+) "((?:[^"\\]|\\.)*)"\)')
@@ -124,7 +124,7 @@ def core():
             t = re.sub(r'^\(footprint ("[^"]*")', r'(footprint \1 locked', t)
             if '(zone_connect' not in t.split('(fp_text')[0]:
                 t = t.replace('(fp_text ', '(zone_connect 2)\n    (fp_text ', 1)
-            t = t.replace('${KIPRJMOD}/../', '${KIPRJMOD}/../../')     # our 3D models, seen from merged/<year>/
+            t = t.replace('${KIPRJMOD}/../', '${KIPRJMOD}/../../')     # our 3D models, seen from boards/merged/<year>/
             if ref_of(t) in ('J1', 'J2'):
                 t, n = re.subn(PAD, r'thru_hole circle \1 (size 1.6 1.6) (drill 0.9) \2', t)
                 assert n == 40, n
@@ -244,7 +244,7 @@ def check(path):
             bad.append(f'differs: {re.sub(chr(10), " ", want[u])[:90]}')
     for b in bad[:20]:
         print(' ', b)
-    print(f'core: {len(want)} items, {len(bad)} differ from daughterboard/miata_ecu_daughter.kicad_pcb')
+    print(f'core: {len(want)} items, {len(bad)} differ from boards/daughter/miata_ecu_daughter.kicad_pcb')
     return 1 if bad else 0
 
 

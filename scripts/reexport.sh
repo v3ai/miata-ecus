@@ -1,6 +1,6 @@
 #!/bin/bash
 # reexport.sh daughter | <year module> <short> <rev> <board folder>
-#   e.g. reexport.sh daughter        reexport.sh mb_na6 8995 0.14 motherboards/1989-95
+#   e.g. reexport.sh daughter        reexport.sh mb_na6 8995 0.14 boards/mother/1989-95
 #
 # Regenerates, in place, everything in a released board folder that is derived from the finished board and the
 # design scripts, WITHOUT changing the board itself: the schematic sheets (and their netlist check against the
@@ -69,7 +69,7 @@ board_checks() {   # <board> <report> [silk_clean.py options]: the report is rep
   sed -E '1s|for .*/([^/]+\.kicad_pcb) \*\*|for \1 **|' $TMP/drc_full.txt > $2     # the file name, not this machine's path
 }
 if [ "$1" = daughter ]; then
-  D=$ROOT/daughterboard; P=miata_ecu_daughter; B=$D/$P.kicad_pcb
+  D=$ROOT/boards/daughter; P=miata_ecu_daughter; B=$D/$P.kicad_pcb
   REV=$(cd $S && py -c 'import design; print(design.REV)' 2>/dev/null | tail -1)
   echo "daughterboard rev $REV"
   ( cd $S && python3 gen_sch2.py $TMP $P > /dev/null )
@@ -77,7 +77,7 @@ if [ "$1" = daughter ]; then
   ( cd $D && kicad-cli sch export netlist --format kicadsexpr -o $TMP/$P.net $P.kicad_sch >/dev/null 2>&1 )
   check schematic_vs_design python3 $S/check_sch_netlist.py $TMP/$P.net
   board_checks $B $D/fab/drc_report.txt
-  sed "1s|^.*/\($P.kicad_pcb\)|daughterboard/\1|" $TMP/track_current.txt > $D/fab/track_current.txt
+  sed "1s|^.*/\($P.kicad_pcb\)|boards/daughter/\1|" $TMP/track_current.txt > $D/fab/track_current.txt
   rm -f $D/fab/*_jlcpcb_gerbers.zip $D/fab/*_jlcpcb_bom.csv $D/fab/*_jlcpcb_cpl.csv $D/fab/*_self_order_bom.csv
   FABPREFIX=miata-ecu-daughterboard-rev${REV}_ bash $S/export.sh $B $D/fab > /dev/null
   rm -rf $D/fab/gerbers

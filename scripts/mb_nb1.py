@@ -16,12 +16,12 @@ CASE_NOTE = L.CASE_NOTE_MEASURED.replace(
     "The outline, the five case holes and the header\'s place are those", 'The outline and the five case holes are those').replace(
     'and the header within about 1 mm. ', '(the header stands where the 1996-97 board has it). ') + (
     ' **The opening for the plugs must be widened** by about 17 mm at the plug 1 end and 3 mm at the plug 3 end: the 178780-1 is 130 mm '
-    'wide, the stock header 109 mm ([INSTALL.md, section 3](../../INSTALL.md#3-fit-the-board-in-the-case)).')
+    'wide, the stock header 109 mm ([INSTALL.md, section 3](../../../INSTALL.md#3-fit-the-board-in-the-case)).')
 HEADER_DESC = ('TE **178780-1**, 76 positions, the same header as the 1996-97 board; the car\'s own is the 64-position 176122-6, an old '
                'part that is hard to buy, whose three plugs are the same housings: plug 1 = 1A-1V (22), plug 2 = 2A-2P (16), plug 3 = 3A-3Z '
                '(26). The 12-position bay between plugs 1 and 2 has no harness plug and is not connected. Fitted by hand. **The stock '
                'case must be cut for it:** the header is 130 mm wide, the car\'s own 109 mm '
-               '([INSTALL.md, section 3](../../INSTALL.md#3-fit-the-board-in-the-case)).')
+               '([INSTALL.md, section 3](../../../INSTALL.md#3-fit-the-board-in-the-case)).')
 CHANGES = [L.C.J5_EDGE.format(rev='0.24'),
            "Rev 0.23: **the harness header is the 76-position TE 178780-1 again, and the stock case is cut for it.** Rev 0.22 had the car's own 64-position 176122-6, an old part that is hard to buy. The header stands where it does on the 1996-97 board, clear of both corner screws, and the case's opening has to be widened by about 17 mm at the plug 1 end and 3 mm at the plug 3 end (INSTALL.md, section 3). Outline, screw holes, circuit and all other parts as rev 0.22; same daughterboard (rev 0.15); every track is new (scripts/mb_rev25.sh).",
            "Rev 0.22: **the board has the stock case's own outline and screw holes.** 154 x 159 mm with a hole in each corner (5.1 mm) and one on the right edge (4.6 mm), worked out from photographs of opened stock ECUs, where earlier revisions had the 1989-95 outline and holes as a stand-in: on those, all four stock corner screws fall where there is no board. **Not yet checked on a case.** **The harness header is the car's own 64-position TE 176122-6 again,** in the stock place, where rev 0.8 to 0.21 had the 76-position 178780-1: that one takes the same plugs but is 130 mm wide, too wide for the opening in the 1999-2000 case. The wideband plug, USB-C and the MAP sensor stand 2.5 mm higher, with the bottom edge. Same circuit and parts otherwise, same daughterboard (rev 0.15); every track is new (scripts/mb_rev25.sh).",

@@ -2,7 +2,7 @@
 """The README renders and the shop's product photos: the 3D viewer with black solder mask and gold pads.
 
   images/daughterboard.jpg, images/assembly_1989-95.jpg, images/assembly_lifted.jpg      (README)
-  motherboards/<years>/renders/assembly.jpg, assembly_lifted.jpg   (each motherboard with the daughterboard on it)
+  boards/mother/<years>/renders/assembly.jpg, assembly_lifted.jpg   (each motherboard with the daughterboard on it)
   website/theme/assets/render-*.jpg, website/product-images/*.jpg, website/mono-theme.zip  (shop)
 
 usage: scripts/render_photos.py --three <dir> --assets <dir> [--build] [--no-readme] [--no-shop]
@@ -18,11 +18,11 @@ import argparse, functools, http.server, os, shutil, socket, subprocess, sys, th
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEWER = os.path.join(ROOT, 'viewer')
 BOARDS = [   # (board file, asset prefix, pcb3d kind)
-    ('daughterboard/miata_ecu_daughter.kicad_pcb', '', 'daughter'),
-    ('motherboards/1989-95/miata_mb_8995.kicad_pcb', 'mb8995_', 'mb:mb_na6'),
-    ('motherboards/1996-97/miata_mb_9697.kicad_pcb', 'mb9697_', 'mb:mb_na96'),
-    ('motherboards/1999-2000/miata_mb_9900.kicad_pcb', 'mb9900_', 'mb:mb_nb1'),
-    ('motherboards/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_', 'mb:mb_nb2'),
+    ('boards/daughter/miata_ecu_daughter.kicad_pcb', '', 'daughter'),
+    ('boards/mother/1989-95/miata_mb_8995.kicad_pcb', 'mb8995_', 'mb:mb_na6'),
+    ('boards/mother/1996-97/miata_mb_9697.kicad_pcb', 'mb9697_', 'mb:mb_na96'),
+    ('boards/mother/1999-2000/miata_mb_9900.kicad_pcb', 'mb9900_', 'mb:mb_nb1'),
+    ('boards/mother/2001-05/miata_mb_0105.kicad_pcb', 'mb0105_', 'mb:mb_nb2'),
 ]
 # README pictures: canvas screenshots at a 2000 x 1150 window, cropped to (x, y, w, h)
 README = {'daughterboard': (5, 92, 1546, 814), 'assembly_1989-95': (32, 12, 1448, 1034), 'assembly_lifted': (32, 12, 1448, 1034)}
@@ -114,7 +114,7 @@ def main():
                         click(pg, '#t-lift'); time.sleep(a.settle)
                     f = f'{raw}/folder_{key}{"_lifted" if lifted else ""}.png'
                     pg.locator('#c').screenshot(path=f, timeout=300000)
-                    out = os.path.join(ROOT, 'motherboards', folder, 'renders', 'assembly_lifted.jpg' if lifted else 'assembly.jpg')
+                    out = os.path.join(ROOT, 'boards', 'mother', folder, 'renders', 'assembly_lifted.jpg' if lifted else 'assembly.jpg')
                     trim(Image.open(f).convert('RGB')).save(out, quality=88, optimize=True, progressive=True)
                     print('wrote', os.path.relpath(out, ROOT))
                 click(pg, '#t-lift'); time.sleep(a.settle)

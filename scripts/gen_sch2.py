@@ -1042,7 +1042,7 @@ def port_nets():
 
 def port_labels():
     """root sheet: every connection point as a hierarchical label tied to the global label the block sheets use"""
-    items = [f'(text "Connection points: the pins of this sheet when it is placed as a box in a merged board (merged/README.md)" '
+    items = [f'(text "Connection points: the pins of this sheet when it is placed as a box in a merged board (boards/merged/README.md)" '
              f'(at 30.48 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid {U()}))']
     for i, n in enumerate(port_nets()[0] + port_nets()[1]):
         x, y = r2(50.8 + (i // 16) * 63.5), r2(185.42 + (i % 16) * 5.08)

@@ -8,8 +8,7 @@ on:
   push:
     branches: ['**']
     paths:
-      - 'daughterboard/**'
-      - 'motherboards/**'
+      - 'boards/**'
       - 'mb/**'
       - 'scripts/**'
       - 'research/**'
@@ -18,8 +17,7 @@ on:
       - '.github/workflows/boards.yaml'
   pull_request:
     paths:
-      - 'daughterboard/**'
-      - 'motherboards/**'
+      - 'boards/**'
       - 'mb/**'
       - 'scripts/**'
       - 'research/**'

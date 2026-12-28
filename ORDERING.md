@@ -117,7 +117,7 @@ stock when you order, use **VND14NV04TR-E (C2649436)** for Q1-Q8. It is a drop-i
 and pinout, and already on the board for the wideband heater (Q101).
 
 If the injector clamp runs out, any SMCJ14A or SMDJ14A fits the same pads
-([daughterboard README](daughterboard/README.md#before-ordering)).
+([daughterboard README](boards/daughter/README.md#before-ordering)).
 
 Harness headers: see [section 1](#1-before-you-order).
 

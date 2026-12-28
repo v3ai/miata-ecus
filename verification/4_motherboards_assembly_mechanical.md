@@ -279,10 +279,10 @@ Part of the verification checklist. How to read an item, what the states mean an
   links R38-R42, fitted by JLCPCB per version. An installer reading the table looks for headers that are not there.
   Check: the table against mb_na6.py LINKS. In the repo: the HARNESS comments in scripts/mb_na6.py lines 110-140 carry
   the same old names. Found in the 2026-12-21 run.
-  **State: PASS** (2026-12-24, 7e181b4): motherboards/1989-95/README.md's pin table names the year links R40 (1R), R41
+  **State: PASS** (2026-12-24, 7e181b4): boards/mother/1989-95/README.md's pin table names the year links R40 (1R), R41
   (2S), R42 (2R), R38 (2Y) and R39 (2Z), as mb_na6.py LINKS and the board file have them. The comments in
   scripts/mb_na6.py, which the table is made from, are corrected.
-  Before: FAIL (2026-12-21, 7ea0412): motherboards/1989-95/README.md lines 84, 101, 102, 108, 109 read "jumper JP3",
+  Before: FAIL (2026-12-21, 7ea0412): boards/mother/1989-95/README.md lines 84, 101, 102, 108, 109 read "jumper JP3",
   "jumper JP4", "jumper JP3", "jumper JP1", "jumper JP2"; the same file, line 152, says "Up to rev 0.18 these were the
   jumper headers JP1-JP4", and mb_na6.py LINKS puts 2Y / 2Z / 1R / 2S / 2R on R38 / R39 / R40 / R41 / R42.
 

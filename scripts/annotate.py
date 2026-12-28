@@ -344,14 +344,14 @@ def pinouts(args):
     import pcbnew
     from playwright.sync_api import sync_playwright
     first = next(iter(YEARS.values()))
-    b = pcbnew.LoadBoard(os.path.join(ROOT, 'motherboards', first[2], first[3]))
+    b = pcbnew.LoadBoard(os.path.join(ROOT, 'boards', 'mother', first[2], first[3]))
     # the year-independent connectors have the same pins, laid out the same way, on every motherboard (J2 stands 2.5 mm higher on
     # the shorter 1996-2005 boards): check, then draw once
     def layout(fp):
         o = fp.GetPosition()
         return sorted((p.GetNumber(), p.GetPosition().x - o.x, p.GetPosition().y - o.y, p.GetNetname().split('/')[-1]) for p in fp.Pads())
     for _, _, folder, pcb, _ in YEARS.values():
-        o = pcbnew.LoadBoard(os.path.join(ROOT, 'motherboards', folder, pcb))
+        o = pcbnew.LoadBoard(os.path.join(ROOT, 'boards', 'mother', folder, pcb))
         for ref in ('J2', 'J5'):
             a, c = b.FindFootprintByReference(ref), o.FindFootprintByReference(ref)
             assert layout(a) == layout(c), f'{ref} differs on the {folder} motherboard'

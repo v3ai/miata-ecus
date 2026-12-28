@@ -1,5 +1,5 @@
 # Daughterboard headers J1 (top edge: power and outputs) and J2 (bottom edge: inputs).
-# Which harness pin each signal reaches depends on the motherboard: see motherboards/<years>/README.md.
+# Which harness pin each signal reaches depends on the motherboard: see boards/mother/<years>/README.md.
 # Must match scripts/design.py; firmware/tools/check_pins.py cross-checks the two.
 pins:
   - pin: J1-6

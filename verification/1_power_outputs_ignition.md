@@ -150,7 +150,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   maker "TI", MPN "TL431AIDBZR", SOT-23-3; scripts/mpn.json the same). TI SLVS543S (Aug 2004, rev. May 2024) page 4,
   Table 5-1 Pin Functions, TL431x DBZ column: CATHODE 1, REF 2, ANODE 3. scripts/design.py line 542: U15 {'1': 'SH_K',
   '2': 'SH_REF', '3': 'GND'} (cathode to the PNP base, REF to the 5.1k/12k divider, anode to ground). Board file
-  (pcbnew query of daughterboard/miata_ecu_daughter.kicad_pcb): U15 footprint SOT-23, pad 1 /Power/SH_K, pad 2
+  (pcbnew query of boards/daughter/miata_ecu_daughter.kicad_pcb): U15 footprint SOT-23, pad 1 /Power/SH_K, pad 2
   /Power/SH_REF, pad 3 GND. The pinout matches; the first-board current-injection check is still worth doing at
   bring-up.
 - **PWR-16 BCP53 (Q20) SOT-223 pinout** (1 B, 2 C, 3 E, tab C assumed): same failure modes. In the repo: not in the
@@ -666,7 +666,7 @@ Part of the verification checklist. How to read an item, what the states mean an
 - **IGN-05 The 10 nF capacitors at the ignition outputs (as on Hellen boards) were left off:** RF or ESD pickup on a
   long coil wire, ringing. In the repo: recorded in the daughterboard README as an option, not decided. Raised in 3 of
   3 reviews.
-  **State: OPEN** (2026-12-21, 7ea0412): confirmed as an open decision: daughterboard/README.md line 427, "The 10 nF
+  **State: OPEN** (2026-12-21, 7ea0412): confirmed as an open decision: boards/daughter/README.md line 427, "The 10 nF
   caps from the hellen ignition outputs were left off ... If you want them back, add them on the motherboard next to
   the coil connector". No footprint for them on the motherboards, no record of a decision, no ESD or RF test. Missing:
   the owner's decision, or a test (IEC 61000-4-2 contact discharge on the ignition pin; scope ringing on a 2 m wire).

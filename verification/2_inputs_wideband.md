@@ -506,7 +506,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   -20 C and at 85 C board temperature; passes with no lost frame and no error-passive state.
 - **WB-21 Wideband CAN IDs (0x190 / 0x191, index 0) collide** with an external wideband or dash added on J5's CAN. In
   the repo: not examined. Raised in 2 of 3 reviews.
-  **State: OPEN** (2026-12-21, 7ea0412): Facts: the on-board controller is at CAN index 0 (daughterboard/README.md
+  **State: OPEN** (2026-12-21, 7ea0412): Facts: the on-board controller is at CAN index 0 (boards/daughter/README.md
   line 418; firmware/README.md line 202) and J5 carries the same bus (scripts/mb_common.py AUX 1 / 11 CAN_L / CAN_H).
   No document warns that an added rusEFI-type wideband or a device using the same IDs must use another index
   (INSTALL.md, README.md searched for "index", "0x190", "external wideband"). Settling needs a line in INSTALL.md or
@@ -539,7 +539,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   B.Mask openings; its pads land at (221.73, 130.065) +3V3, (221.73, 131.335) WB_SWDIO, (223.0, 130.065) WB_NRST,
   (223.0, 131.335) WB_SWCLK. On all four motherboards each lies over filled F.Cu GND pour, and the GND via at (222.0,
   132.0), 0.7 mm, comes to 0.368 mm of the SWDIO pad's centre (pad radius 0.394 mm): they overlap in plan. README.md
-  line 188 still reads "(J102) are a fallback"; daughterboard/README.md line 45 says J102 can be reached only before
+  line 188 still reads "(J102) are a fallback"; boards/daughter/README.md line 45 says J102 can be reached only before
   the module is soldered.
 - **WB-25 Lambda protection is on by default on every year** (0.15 lean for 0.5 s above 2500 rpm): a misreading
   wideband cuts power at full throttle. In the repo: not examined. Raised in 2 of 3 reviews.
