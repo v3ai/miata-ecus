@@ -1,0 +1,20 @@
+#!/bin/bash
+# build_all.sh [name ...]: the viewer's board files (surface maps, 3D parts, parts tables) from the released boards, in black.
+# PYTHON: a python with pcbnew, trimesh, cascadio, scipy, shapely, mapbox_earcut (default /usr/bin/python3). GLTFPACK: gltfpack's path.
+# JOBS boards at a time (default 3; about 2 GB each). Then bump ASSET_V in index.html, so browsers fetch the new files.
+set -eo pipefail
+V=$(dirname "$(realpath "$0")"); export MASK=${MASK:-black} FINISH=${FINISH:-hasl} V
+export PYTHON=${PYTHON:-/usr/bin/python3} PYTHONPATH=$V/../scripts/kicad9${PYTHONPATH:+:$PYTHONPATH}
+all="daughter $(for k in mb m; do for y in 8995 9697 9900 0105; do echo $k$y; done; done)"
+one() {   # <name>: daughter, mb<year> (motherboard), m<year> (merged)
+  local n=$1 b=$V/../boards y m d
+  case $n in *8995) y=1989-95 m=mb_na6;; *9697) y=1996-97 m=mb_na96;; *9900) y=1999-2000 m=mb_nb1;; *0105) y=2001-05 m=mb_nb2;; esac
+  case $n in
+    daughter) set -- $b/daughter/miata_ecu_daughter.kicad_pcb "" daughter 4096;;
+    mb*) set -- $b/mother/$y/miata_mb_${n#mb}.kicad_pcb ${n}_ mb:$m 4096;;
+    m*)  set -- $b/merged/$y/miata_ecu_${n#m}.kicad_pcb ${n}_ merged:$m 4096;;
+  esac
+  $PYTHON $V/pcb3d.py "$@" 2>&1 | grep -v 'Debug: \|swig\|memory leak\|assert' | sed "s/^/$n: /"
+}
+export -f one
+printf '%s\n' ${@:-$all} | xargs -P ${JOBS:-3} -I{} bash -c 'set -o pipefail; one {}'

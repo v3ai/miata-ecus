@@ -242,6 +242,13 @@
             "question": "When does it ship?",
             "answer": "<p>The first boards are being built and tested. Sign up below and we'll email you once when the first batch is ready.</p>"
           }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Is a new version coming?",
+            "answer": "<p>Yes. We have designed one that puts everything on a single board, for every model year. It has not been built or tested yet, so it is not for sale: the boards in the shop are the two-board version. You can <a href=\"https://singularityboards.com/viewer/?board=1996-97&amp;design=one-board\">see the new one in 3D</a>.</p>"
+          }
         }
       },
       "block_order": [
@@ -250,7 +257,8 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q6",
+        "q7"
       ],
       "settings": {
         "anchor": "faq",

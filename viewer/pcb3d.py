@@ -1,6 +1,6 @@
 """Viewer assets for any board: photoreal surface maps, component model, parts table.
 
-usage: pcb3d.py <board.kicad_pcb> <prefix> <daughter | mb:<year module>> [px on the long side]
+usage: pcb3d.py <board.kicad_pcb> <prefix> <daughter | mb:<year module> | merged:<year module>> [px on the long side]
 writes (prefix '' = the daughterboard's historic names):
   <prefix>top_albedo/orm/normal.webp, <prefix>bottom_*.webp   board surfaces
   <prefix>board.glb.gz.b64.txt                                   merged component meshes
@@ -8,8 +8,9 @@ writes (prefix '' = the daughterboard's historic names):
 Board-local world frame: mm, Y up, board bottom face at y = 0, centred on the outline's bbox.
 Parts with no KiCad 3D model get procedural ones: the harness header, Micro-Fit and JST PUD plugs and microSD holder in detail (connectors.py),
 the MAP sensor, fuse, crystal and buttons below.
-Run it with KiCad 7's kicad-cli first on the PATH: the STEP file kicad-cli 9 writes comes through the conversion with
-no part colours, and every chip turns grey. The script stops if that happens (PLAIN_OK=1 goes on anyway).
+Each part's STEP model is read from KiCad's library by itself and set in its place here, so the parts keep their colours whatever
+KiCad's version (the whole-board export of KiCad 9 loses them). Needs trimesh, cascadio, scipy, shapely, mapbox_earcut, rsvg-convert, gltfpack.
+All nine boards of the viewer: viewer/build_all.sh.
 """
 import sys, os, json, math, subprocess, collections, re
 import numpy as np
@@ -166,6 +167,11 @@ print('surface maps done')
 if KIND == 'daughter':
     import design
     meta = {p['ref']: p for p in design.parts}
+elif KIND.startswith('merged:'):
+    import merged_common
+    core, mother = merged_common.parts(KIND.split(':')[1])
+    meta = {p['ref']: p for p in core + mother}
+    CORE = {p['ref'] for p in core}
 else:
     import importlib, mb_common
     M = importlib.import_module(KIND.split(':')[1]); M.build_parts()
@@ -175,7 +181,7 @@ EXTRA_MPN = {'TE 174917-6': ('TE Connectivity', '174917-6')}
 rows = []
 for fp in board.GetFootprints():
     ref = fp.GetReference()
-    if ref.startswith('H'):
+    if ref.startswith('H') or ref.startswith('NT'):
         continue
     b = fp.GetBoundingBox(False, False)
     md = meta.get(ref, {})
@@ -183,6 +189,8 @@ for fp in board.GetFootprints():
              fp=fp.GetFPIDAsString().split(':')[-1],
              x0=round(pcbnew.ToMM(b.GetLeft()) - ox, 3), y0=round(pcbnew.ToMM(b.GetTop()) - oy, 3),
              x1=round(pcbnew.ToMM(b.GetRight()) - ox, 3), y1=round(pcbnew.ToMM(b.GetBottom()) - oy, 3))
+    if KIND.startswith('merged:'):
+        r['half'] = 'd' if ref in CORE else 'mb'
     m = MPN.get(r['lcsc'])
     if m and m.get('mpn'):
         r['mfr'], r['mpn'] = m['mfr'], m['mpn']
@@ -191,33 +199,16 @@ for fp in board.GetFootprints():
     rows.append(r)
 
 # ---------------------------------------------------------------- component model
-step = f'{WORK}/board.step'
 # This KiCad install lacks a few library models: point those footprints at an equivalent body that it has
 # (the exposed pad of the SOIC-8 parts is underneath, out of sight). Crystal, tactile switches and the
 # parts with no library model at all get procedural models below.
 SUBST = {'SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm': 'Package_SO.3dshapes/SO-8_3.9x4.9mm_P1.27mm.wrl',
          'Infineon_PG-DSO-8-27_3.9x4.9mm_EP2.65x3mm': 'Package_SO.3dshapes/SO-8_3.9x4.9mm_P1.27mm.wrl',
          'Fuse_1812_4532Metric': 'Capacitor_SMD.3dshapes/C_1812_4532Metric.wrl'}
-MODELDIR = MODELS + '/'
-sub_board = pcbnew.LoadBoard(BOARD)
-nsub = 0
-for fp in sub_board.GetFootprints():
-    key = fp.GetFPIDAsString().split(':')[-1]
-    if key in SUBST:
-        models = [m for m in fp.Models()]          # the API hands out copies: rebuild the list
-        fp.Models().clear()
-        for m in models:
-            f = m.m_Filename.replace('${KICAD6_3DMODEL_DIR}/', MODELDIR).replace('${KICAD7_3DMODEL_DIR}/', MODELDIR)
-            if not os.path.exists(f) and not os.path.exists(os.path.splitext(f)[0] + '.step'):
-                m.m_Filename = MODELDIR + SUBST[key]; nsub += 1
-            fp.Add3DModel(m)
-step_src = f'{WORK}/step_src.kicad_pcb'
-sub_board.Save(step_src)
-print('substituted models:', nsub)
-subprocess.run(['kicad-cli', 'pcb', 'export', 'step', '--subst-models', '-f', '-o', step, step_src], env=ENV, capture_output=True)
 import cascadio
-cascadio.step_to_glb(step, f'{WORK}/board.glb', tol_linear=0.02, tol_angular=0.4)
-src = trimesh.load(f'{WORK}/board.glb')
+# drawn below or in connectors.py instead, in more detail
+DRAWN = re.compile(r'TE_\d+-\d+_|JST_PUD_|Molex_Micro-Fit|Molex_47219|Fuse_2920|Crystal_SMD_5032|TS-1187A|MPX5700')
+LOADED, LOST = {}, []
 
 
 def to_world(v):
@@ -225,26 +216,65 @@ def to_world(v):
     return np.column_stack([v[:, 0] - CX, v[:, 2], -v[:, 1] - CZ])
 
 
+def library(path):
+    """a STEP model's meshes in mm (x right, y up the board, z up), by colour"""
+    if path not in LOADED:
+        glb = f'{WORK}/part.glb'
+        cascadio.step_to_glb(path, glb, tol_linear=0.02, tol_angular=0.4)
+        src, out = trimesh.load(glb), []
+        for node in src.graph.nodes_geometry:
+            T, gname = src.graph[node]
+            g = src.geometry[gname].copy(); g.apply_transform(T)
+            m = getattr(g.visual, 'material', None)
+            col = (128, 128, 128) if m is None or m.baseColorFactor is None else tuple(int(c) for c in m.baseColorFactor[:3])
+            out.append((col, np.asarray(g.vertices) * 1000.0, np.asarray(g.faces)))
+        LOADED[path] = out
+    return LOADED[path]
+
+
+def spin(v, axis, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); a, b = [(1, 2), (2, 0), (0, 1)][axis]
+    v = v.copy(); v[:, a], v[:, b] = c * v[:, a] - s * v[:, b], s * v[:, a] + c * v[:, b]
+    return v
+
+
 groups = collections.defaultdict(list)
 boxes, brd = [], None
+for fp in board.GetFootprints():
+    key = fp.GetFPIDAsString().split(':')[-1]
+    if DRAWN.search(key) or not len(fp.Models()):
+        continue
+    assert not fp.IsFlipped(), fp.GetReference()      # every part with a body is on the top
+    x0, y0 = pcbnew.ToMM(fp.GetPosition().x), pcbnew.ToMM(fp.GetPosition().y)
+    for m in fp.Models():
+        f = re.sub(r'\$\{KICAD\d+_3DMODEL_DIR\}', MODELS, m.m_Filename).replace('${KIPRJMOD}', os.path.dirname(os.path.abspath(BOARD)))
+        f = os.path.splitext(f)[0] + '.step'
+        if not os.path.exists(f) and key in SUBST:
+            f = f'{MODELS}/{os.path.splitext(SUBST[key])[0]}.step'
+        if not os.path.exists(f):
+            LOST.append(f'{fp.GetReference()} {os.path.basename(f)}'); continue
+        for col, v, faces in library(f):
+            v = v * [m.m_Scale.x, m.m_Scale.y, m.m_Scale.z]
+            for axis, deg in enumerate((m.m_Rotation.x, m.m_Rotation.y, m.m_Rotation.z)):
+                v = spin(v, axis, -deg)
+            v = spin(v + [m.m_Offset.x, m.m_Offset.y, m.m_Offset.z], 2, fp.GetOrientationDegrees())
+            mesh = trimesh.Trimesh(np.column_stack([x0 + v[:, 0] - CX, v[:, 2] + 1.6, y0 - v[:, 1] - CZ]), faces, process=False)
+            groups[col].append(mesh); boxes.append(mesh.bounds)
+print('no 3D model:', LOST or 'none')
+# the bare board, for its outline and holes
+step = f'{WORK}/board.step'
+subprocess.run(['kicad-cli', 'pcb', 'export', 'step', '--no-components', '-f', '-o', step, BOARD], check=True, capture_output=True)
+cascadio.step_to_glb(step, f'{WORK}/board.glb', tol_linear=0.02, tol_angular=0.4)
+src = trimesh.load(f'{WORK}/board.glb')
 for node in src.graph.nodes_geometry:
     T, gname = src.graph[node]
     g = src.geometry[gname].copy(); g.apply_transform(T)
-    mesh = trimesh.Trimesh(to_world(np.asarray(g.vertices)), np.asarray(g.faces), process=False)
+    v = to_world(np.asarray(g.vertices)); v[:, 1] -= v[:, 1].min()
+    mesh = trimesh.Trimesh(v, np.asarray(g.faces), process=False)
     ext = mesh.bounds[1] - mesh.bounds[0]
     if ext[0] > 0.6 * BW and ext[2] > 0.6 * BH and ext[1] < 2.0:
-        brd = mesh; continue
-    vis = g.visual
-    col = tuple(int(c) for c in (vis.material.baseColorFactor[:3] if hasattr(vis, 'material')
-                                 and vis.material.baseColorFactor is not None else (128, 128, 128)))
-    groups[col].append(mesh); boxes.append(mesh.bounds)
-
-# The parts' colours come from the STEP export. If most meshes arrive with none (kicad-cli 9 does that), the models
-# and every picture made from them show grey parts: stop before anything is written from them.
-plain, total = len(groups.get((128, 128, 128), [])), sum(len(v) for v in groups.values())
-if total and plain > total / 2 and not os.environ.get('PLAIN_OK'):
-    sys.exit(f'{PRE}: {plain} of {total} part meshes have no colour after the STEP export, so the parts would be grey. '
-             'Run with KiCad 7\'s kicad-cli first on the PATH (PLAIN_OK=1 to go on anyway).')
+        brd = mesh
+assert brd is not None, 'no board in the STEP export'
 
 
 # procedural models for footprints without a usable KiCad model
