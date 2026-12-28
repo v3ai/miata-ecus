@@ -71,7 +71,7 @@ def main(src, drc, dst):
                 break
         if not best:
             assert sum(1 for p in pads if p.GetParentFootprint().GetReference() == ref) > 2, f'{ref}.{num}: no room for a spoke'
-            pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+            pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
             print(f'{ref}.{num}: joins the pour solidly')
             continue
         t = pcbnew.PCB_TRACK(b)

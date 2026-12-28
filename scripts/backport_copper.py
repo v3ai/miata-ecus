@@ -5,7 +5,7 @@ The routing scripts can run under a newer KiCad (9), whose pcbnew saves boards i
 takes every track and via, and every zone's fill, from the routed board and writes them into the KiCad 7 file in its
 own syntax; everything else (footprints, zone outlines and settings, graphics, net table, setup) stays exactly as in
 the KiCad 7 file. Nets are matched by name, zones by UUID. Footprints, zone outlines and nets must not have changed
-between the two (it stops if a net or zone is missing). usage as above; prints what it replaced."""
+between the two (it stops if a net or zone is missing); a pad set to join its pour solidly keeps that. usage as above; prints what it replaced."""
 import re
 import sys
 import pcbnew
@@ -62,6 +62,15 @@ def main(old_path, new_path, out_path):
                 out.append(f'    (filled_polygon\n      (layer "{b.GetLayerName(lay)}")\n      (pts\n'
                            + '\n'.join(rows) + '\n      )\n    )')
         fills[z.m_Uuid.AsString()] = out
+    # a pad mb_spokes.py joined solidly to its pour keeps that setting, or the next fill would undo it
+    solid = {p.m_Uuid.AsString() for f in b.GetFootprints() for p in f.Pads() if p.GetLocalZoneConnection() == pcbnew.ZONE_CONNECTION_FULL}
+
+    def pad(m):
+        u = re.findall(r'\(tstamp ([0-9a-f-]+)\)', m[0])[-1]
+        return m[0] if u not in solid or '(zone_connect' in m[0] else m[0].replace(f'(tstamp {u})', f'(zone_connect 2) (tstamp {u})')
+    before = text.count('(zone_connect 2)')
+    text = re.sub(r'^    \(pad (?:(?!^    \(|^  \)).)*', pad, text, flags=re.S | re.M)
+    nsolid = text.count('(zone_connect 2)') - before
     # rebuild the KiCad 7 text: drop its tracks and vias, put the routed ones where the first of them was
     src = text.split('\n')
     res, placed, nz = [], False, 0
@@ -101,7 +110,7 @@ def main(old_path, new_path, out_path):
     if not placed:
         sys.exit('no tracks in the KiCad 7 board to replace')
     open(out_path, 'w').write('\n'.join(res))
-    print(f'{nseg} segments, {nvia} vias, {nz} zone fills written into {out_path}')
+    print(f'{nseg} segments, {nvia} vias, {nz} zone fills{f', {nsolid} solid pads' if nsolid else ''} written into {out_path}')
 
 
 if __name__ == '__main__':

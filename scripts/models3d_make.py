@@ -4,7 +4,8 @@
   python scripts/models3d_make.py [name ...]      needs CadQuery (pip install cadquery)
 
 Drawn for this project; no maker's CAD file is used. Sizes:
-  TE 178780-1            TE customer drawing C-178780, as in viewer/connectors.py; pins and pegs from the footprint
+  TE 178780-1, 174917-6  TE customer drawings C-178780 and C-174917, as in viewer/connectors.py; pins and pegs from the footprint
+  TE 353830-5            measured on TE's catalogue views, as in viewer/connectors.py; pins and pegs from the footprint
   JST PUD, lying         JST's drawing ePUD.pdf, as in viewer/connectors.py; latch details by eye
   MPX5700AP, case 867B   NXP's case drawing 867B-04, as in viewer/pcb3d.py and scripts/mk_map_fp.py
   Molex 47219-2001       a part photo on a 1 mm grid and KiCad's footprint, as in viewer/connectors.py; 1.9 mm high
@@ -18,7 +19,7 @@ import cadquery as cq
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '3dmodels')
 BLACK, DARK, TIN, STEEL, GOLD = (30, 30, 32), (16, 16, 17), (190, 188, 180), (200, 200, 196), (205, 160, 70)
-NATURAL, IVORY, WHITE, GREEN = (206, 203, 194), (208, 200, 178), (225, 225, 225), (28, 62, 44)
+NATURAL, IVORY, GREY, WHITE, GREEN = (206, 203, 194), (208, 200, 178), (134, 137, 139), (225, 225, 225), (28, 62, 44)
 PLANES = {'x': 'YZ', 'y': 'XZ', 'z': 'XY'}
 
 
@@ -86,10 +87,15 @@ def bent(x, y0, y, z, zt, w, t, r=0.9):
 
 
 # ------------------------------------------------------------------------------------------------ the harness header
-def te_178780():
-    P = Part(); fp = open(os.path.join(HERE, '..', 'mb', 'ecu_mb.pretty', 'TE_178780-1_76P.kicad_mod')).read()
-    pads = [(n, float(x), -float(y)) for n, x, y in re.findall(r'\(pad "([^"]*)" \S+ \S+ \(at (\S+) ([^\s)]+)', fp)]
-    pins = [p for p in pads if p[0]]; pegs = [p[1:] for p in pads if not p[0]]; assert (len(pins), len(pegs)) == (76, 4)
+def header_pads(name, count):
+    fp = open(os.path.join(HERE, '..', 'mb', 'ecu_mb.pretty', name + '.kicad_mod')).read()
+    pads = [(n.strip('"'), float(x), -float(y)) for n, x, y in re.findall(r'\(pad ("[^"]*"|\S+) \S+ \S+ \(at (\S+) ([^\s)]+)', fp)]
+    pins = [p for p in pads if p[0]]; pegs = [p[1:] for p in pads if not p[0]]; assert (len(pins), len(pegs)) == count
+    return pins, pegs
+
+
+def te_two_row(name, count, colour):
+    P = Part(); pins, pegs = header_pads(name, count)
     xs = [x for _, x, _ in pins]; X0, X1 = min(xs) - 3.85, max(xs) + 3.85
     FRONT, FLOOR, REAR, LO, HI = 25.5, 11.0, 7.0, 3.9, 21.9
     plugs = {}
@@ -121,15 +127,44 @@ def te_178780():
     body = cut(body, holes)
     for x, y in pegs:                                                                               # feet, with a locating peg in the board
         a, b = (x - 3.4, x + 6.0) if x < X0 + 8 else (x - 6.0, x + 3.4) if x > X1 - 8 else (x - 5.7, x + 5.7)
+        if a < X0 - 1 or b > X1 + 1:                                                                # 174917: an ear past the end of the housing
+            a, b = (x - 3.2, x + 6.2) if x < X0 + 8 else (x - 6.2, x + 3.2)
         ribs.append(box(a, b, REAR, REAR + 8.3, 0, LO + .1, .4, 'z'))
         ribs.append(cyl(x, y, -2.2, .1, 1.7).faces('<Z').chamfer(.4))
-    P.add('housing', IVORY, body, *ribs)
+    P.add('housing', colour, body, *ribs)
     for a, b, c, wide in spans:
         for n, x, y in pins:
             if round(x, 2) in c:
                 h = .9 if round(x, 2) in wide else .32; z = 12.9 if abs(y) < 1 else 7.7; tip = FLOOR + (8.0 if h > .5 else 7.1)
                 P.add('pins', TIN, poly('z', [(x - h, FLOOR - .2), (x + h, FLOOR - .2), (x + h, tip - .7), (x + h / 2, tip), (x - h / 2, tip), (x - h, tip - .7)], z - .32, z + .32),
                       bent(x, REAR + 1.6, y, z, -4.0, .64, .64))
+    return P
+
+
+def te_353830():
+    """three rows; its housing stands on the board"""
+    P = Part(); pins, pegs = header_pads('TE_353830-5_72P', (72, 2))
+    xs = [x for _, x, _ in pins]; X0, X1 = min(xs) - 3.5, max(xs) + 3.5; FRONT, FLOOR, REAR, HI = 31.4, 16.5, 12.1, 19.7
+    plugs = {}
+    for n, x, _ in pins:
+        plugs.setdefault(n[0], set()).add(x)
+    holes, posts = [], []
+    for c in sorted((sorted(v) for v in plugs.values()), key=lambda v: v[0]):
+        a, b = c[0] - 2.1, c[-1] + 2.2; w = b - a; mid = a + .5 * w
+        holes.append(box(a, b, FLOOR, FRONT + 1, 1.5, 16.2))
+        holes += [box(u, v, FLOOR, FRONT + 1, 16, 18.1) for u, v in ((a + .5, a + 2.0), (b - 2.0, b - .5), (mid - .17 * w, mid + .17 * w))]
+        low, high = ((.45, .68), (.25,)) if w > 28 else ((.60,), (.31,)) if w > 18 else ((.59,), ())                 # keys from the floor and the roof
+        posts += [box(a + k * w - .65, a + k * w + .65, FLOOR - .1, FRONT, 1.4, 6.0) for k in low]
+        posts += [box(a + k * w - .65, a + k * w + .65, FLOOR - .1, FRONT, 11.6, 16.3) for k in high]
+    body = cut(box(X0, X1, REAR, FRONT, 0, HI, .6, 'y'), holes)
+    ends = [box(x - .15, x + 4.75, REAR, FRONT, HI - .7, HI + .2) for x in (X0, X1 - 4.6)]
+    hooks = [poly('x', [(24.8, .05), (18.0, .05), (18.0, -2.1), (22.0, -2.1)], a, b) for a, b in ((X0, X0 + 1.6), (X1 - 1.6, X1))]
+    plate = box(min(xs) - 2.0, max(xs) + 2.0, -2.0, REAR + .1, 0, 1.9)
+    P.add('housing', IVORY, body, *posts, *ends, *hooks, plate, *[cyl(x, y, -2.0, .05, 1.45) for x, y in pegs])
+    for _, x, y in pins:
+        z = 12.35 if y < 1 else 7.85 if y < 6 else 3.35
+        P.add('pins', TIN, poly('z', [(x - .5, FLOOR - .2), (x + .5, FLOOR - .2), (x + .5, FLOOR + 7), (x + .25, FLOOR + 7.6), (x - .25, FLOOR + 7.6), (x - .5, FLOOR + 7)], z - .32, z + .32),
+              bent(x, REAR + .1, y, z, -4.0, .6, .6))
     return P
 
 
@@ -226,7 +261,9 @@ def fuse(L, W, H, band):
     return P
 
 
-ALL = {'TE_178780-1_76P': te_178780, 'JST_PUD_S08B-PUDSS-1': lambda: jst_pud(4), 'JST_PUD_S20B-PUDSS-1': lambda: jst_pud(10),
+ALL = {'TE_178780-1_76P': lambda: te_two_row('TE_178780-1_76P', (76, 4), IVORY),
+       'TE_174917-6_48P': lambda: te_two_row('TE_174917-6_48P', (48, 3), GREY), 'TE_353830-5_72P': te_353830,
+       'JST_PUD_S08B-PUDSS-1': lambda: jst_pud(4), 'JST_PUD_S20B-PUDSS-1': lambda: jst_pud(10),
        'MPX5700AP_867B_Flat': mpx5700, 'Molex_47219-2001': micro_sd, 'XKB_TS-1187A': ts1187,
        'Fuse_1812': lambda: fuse(4.55, 3.2, 1.3, .75), 'Fuse_2920': lambda: fuse(7.4, 5.4, 1.6, 1.0)}
 if __name__ == '__main__':

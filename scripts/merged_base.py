@@ -79,7 +79,9 @@ def main(module, src, sch, dst):
     refs = [p['ref'] for p in MC.mb_parts(module)]
     donor = {CS.kind(b): b for b in CS.blocks(open(CS.SOURCE).read()) if CS.kind(b) in ('layers', 'setup')}
     nets, body, head = {'': 0}, [], []
-    items = CS.blocks(open(src).read())
+    text = open(src).read()
+    sheet = re.search(r'"(/[^"/]+/)AUX_VBAT"', text)[1]                 # a net of one sheet carries its name; mb_altpu.py left it out
+    items = CS.blocks(text.replace('"ALT_PU"', f'"{sheet}ALT_PU"'))
     for b in items:
         if CS.kind(b) == 'net':
             m = CS.NET.match(b)

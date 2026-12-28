@@ -10,6 +10,10 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**Merged boards for every year (2026-12-28).** 1989-95, 1999-2000 and 2001-05 rev 0.1 join 1996-97 (rev 0.4) in [merged/](merged/README.md): motherboard and
+daughterboard on one 4-layer PCB, all four from the same daughterboard file. The boost valve's diode D205 now sits beside the AUX connector it
+serves, no longer alone in the right margin. The 1989-95 and 2001-05 headers have 3D models. None has been built.
+
 **Daughterboard rev 0.17 (2026-12-28): four layers instead of six.**
 - Same circuit, parts, places and pinout; it goes on the same motherboards. 141 nets are routed again, on the outer layers (`scripts/daughter_rev17.sh`).
 - It needs no filled or capped vias and can be ordered with lead-free HASL.

@@ -12,7 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OWN = os.path.join(HERE, '..'
 LIB = os.environ.get('KICAD_3DMODELS', '/usr/share/kicad/3dmodels')
 # footprint (without its library): our model, or one of KiCad's for the same package
 MODELS = {
-    'TE_178780-1_76P': 'TE_178780-1_76P', 'MPX5700AP_867B_Flat': 'MPX5700AP_867B_Flat',
+    'TE_178780-1_76P': 'TE_178780-1_76P', 'TE_178780-1_76P_NB1': 'TE_178780-1_76P', 'TE_174917-6_48P': 'TE_174917-6_48P', 'TE_353830-5_72P': 'TE_353830-5_72P',
+    'MPX5700AP_867B_Flat': 'MPX5700AP_867B_Flat',
     'JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal': 'JST_PUD_S08B-PUDSS-1', 'JST_PUD_S20B-PUDSS-1_2x10_P2.00mm_Horizontal': 'JST_PUD_S20B-PUDSS-1',
     'microSD_HC_Molex_47219-2001': 'Molex_47219-2001', 'SW_Push_1P1T_XKB_TS-1187A': 'XKB_TS-1187A',
     'Fuse_1812_4532Metric': 'Fuse_1812', 'Fuse_2920_7451Metric': 'Fuse_2920',

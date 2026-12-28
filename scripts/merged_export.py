@@ -1,5 +1,5 @@
 """merged_export.py <year module> <board.kicad_pcb> <outdir>: JLCPCB BOM and placement, self-order BOM and parts list of a
-merged board. Each half's parts follow their own board's rules in order_bom.py; the files carry the merged part numbers."""
+merged board; the 1989-95 board gets a set for each of its two assembly versions (..._for-1989-93_...). Each half's parts follow their own board's rules in order_bom.py; the files carry the merged part numbers."""
 import collections
 import csv
 import os
@@ -13,9 +13,14 @@ import order_bom
 
 def main(module, board, out):
     b = pcbnew.LoadBoard(board)
-    pre = f'miata-ecu-{MC.PROJECTS[module][1]}-merged-rev{MC.REVS[module]}_'
-    core, mb = MC.parts(module)
-    own = [p for p in MC.mb_parts(module) if p['ref'] != 'NT1']              # under their own names: order_bom.py goes by them
+    for version in MC.versions(module):
+        write_set(module, b, out, version)
+
+
+def write_set(module, b, out, version):
+    pre = f'miata-ecu-{MC.PROJECTS[module][1]}-merged-rev{MC.REVS[module]}_' + (f'for-{version}_' if version else '')
+    core, mb = MC.parts(module, version)
+    own = [p for p in MC.mb_parts(module, version) if p['ref'] != 'NT1']              # under their own names: order_bom.py goes by them
     refs = [p['ref'] for p in own]
     fitted = [p for p in core if order_bom.is_jlc('daughter', p)] + [
         dict(p, ref=MC.renumber(p['ref'])) for p in own if order_bom.is_jlc('mb', p)]
@@ -52,7 +57,7 @@ def main(module, board, out):
                 asm = ('JLC' if p['ref'] in names else 'copper only' if p['ref'] in ('J1', 'J2', 'J3', 'J102', MC.renumber('NT1'))
                        else 'case hole' if p['ref'].startswith('H') else 'hand-fit' if p['lcsc'] else 'hand-fit / not fitted')
                 w.writerow([p['ref'], p['value'], p['fp'], p['lcsc'], asm, half, p.get('desc', '')])
-    print(f'{len(agg)} BOM lines, {len(names)} parts for JLCPCB to place')
+    print(f'{len(agg)} BOM lines, {len(names)} parts for JLCPCB to place' + (f' ({version})' if version else ''))
 
 
 if __name__ == '__main__':

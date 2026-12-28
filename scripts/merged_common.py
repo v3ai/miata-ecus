@@ -17,11 +17,13 @@ OFFSET = 200
 BOX = 'Daughterboard'                     # the sheet's name: the daughterboard's own nets are /Daughterboard/...
 DX, DY = 14.5, 42.0                       # daughterboard file -> merged board file, mm
 LANDS = ('JD1', 'JD2')
-PROJECTS = {'mb_na96': ('miata_ecu_9697', '1996-97')}          # year module -> project, folder in merged/
-REVS = {'mb_na96': '0.3'}
+PROJECTS = {'mb_na6': ('miata_ecu_8995', '1989-95'), 'mb_na96': ('miata_ecu_9697', '1996-97'),
+            'mb_nb1': ('miata_ecu_9900', '1999-2000'), 'mb_nb2': ('miata_ecu_0105', '2001-05')}      # year module -> project, folder in merged/
+REVS = {'mb_na6': '0.1', 'mb_na96': '0.4', 'mb_nb1': '0.1', 'mb_nb2': '0.1'}
 TIE = dict(ref='NT1', value='Heater ground', fp='NetTie:NetTie-2_SMD_Pad2.0mm', lcsc='', pads={'1': 'HTR_GND', '2': 'GND'},
            desc='Net tie, copper only: the one place where the wideband heater\'s return meets ground', side='F')
-MOVED = {'D5': (146.0, 80.0, 0)}            # off the daughterboard's notch, where it was the key that stops a module turned round
+MOVED = {'D5': (66.0, 133.0, 0)}            # from the daughterboard's notch, where it was the key that stops a module turned round, to
+                                           # the AUX connector it belongs to: across J5-3 (boost valve) and J5-15 (its +12 V)
 TIE_AT = (125.29, 119.5, 270)              # under J2-39/40
 
 
@@ -36,14 +38,21 @@ def rename_text(s, refs):
     return re.sub(r"(daughterboard(?:'s)? )?" + pat, lambda m: m[0] if m[1] else renumber(m[2]), s)
 
 
-def mb_parts(module):
-    """the motherboard's half under its own names, lands out and net tie in"""
-    return [p for p in importlib.import_module(module).build_parts() if p['ref'] not in LANDS] + [dict(TIE)]
+def versions(module):
+    """the assembly versions of a year's board: ('1989-93', '1994-95') for 1989-95, one PCB with other links fitted; (None,) else"""
+    M = importlib.import_module(module)
+    return tuple(M.YEARS) if hasattr(M, 'variant_parts') else (None,)
 
 
-def parts(module):
+def mb_parts(module, version=None):
+    """the motherboard's half under its own names, lands out and net tie in; as fitted for one assembly version if given"""
+    M = importlib.import_module(module)
+    return [p for p in (M.variant_parts(version) if version else M.build_parts()) if p['ref'] not in LANDS] + [dict(TIE)]
+
+
+def parts(module, version=None):
     """every part of the merged board under its final name: [daughterboard's], [motherboard's]"""
-    mb = mb_parts(module)
+    mb = mb_parts(module, version)
     refs = [p['ref'] for p in mb]
     out = [dict(p, ref=renumber(p['ref']), desc=rename_text(p.get('desc', ''), refs)) for p in mb]
     core = [dict(p) for p in design.parts]

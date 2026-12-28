@@ -1,8 +1,17 @@
 # Merged boards
 
 One year's motherboard and the daughterboard on a single 4-layer PCB: no module to solder on, no castellated edges.
-**Pilot: 1996-97 only, rev 0.3. Never built or tested.** The two-board ECUs in `daughterboard/` and `motherboards/` are
-still the ones to order.
+**Never built or tested.** The two-board ECUs in `daughterboard/` and `motherboards/` are still the ones to order.
+
+| Years | Folder | Rev | Year module | Harness header |
+|---|---|---|---|---|
+| 1989-95 | [`1989-95/`](1989-95/) | 0.1 | `mb_na6` | TE 174917-6, 48 pins |
+| 1996-97 | [`1996-97/`](1996-97/) | 0.4 | `mb_na96` | TE 178780-1, 76 pins |
+| 1999-2000 | [`1999-2000/`](1999-2000/) | 0.1 | `mb_nb1` | TE 178780-1, 76 pins; the stock case must be cut for it |
+| 2001-05 | [`2001-05/`](2001-05/) | 0.1 | `mb_nb2` | TE 353830-5, 72 pins |
+
+The 1989-95 board is one PCB with two assembly versions, as before: use the BOM and placement files `..._for-1989-93_...` or
+`..._for-1994-95_...`. Its jumpers are JP205 (tach) and JP206 (airflow meter / boost), its year links R238 to R242.
 
 ## One daughterboard, one source
 
@@ -16,12 +25,13 @@ The daughterboard is designed in `daughterboard/`, nowhere else.
 After a change to the daughterboard:
 
 ```sh
+# for each year module: mb_na6 mb_na96 mb_nb1 mb_nb2
 scripts/merged_update.sh mb_na96      # puts today's daughterboard in, about half a minute, no routing
 scripts/merged_export.sh mb_na96      # every check, then the fab files; stops if the core is not today's daughterboard
 ```
 
 If a connection point (J1 / J2) moved or changed, or the motherboard changed, build it afresh; this routes the motherboard's
-tracks again (about 3 minutes) and needs [v3ai/router](https://github.com/v3ai/router):
+tracks again (3 to 10 minutes) and needs [v3ai/router](https://github.com/v3ai/router):
 
 ```sh
 ROUTER=path/to/router/bin/router scripts/merged_build.sh mb_na96 && scripts/merged_export.sh mb_na96
@@ -47,7 +57,7 @@ points a board's parts at the models; `merged_build.sh` does it by itself.
 | J1 / J2 of the daughterboard | castellated edges, soldered to JD1 / JD2 | two rows of 40 plated holes (0.9 mm hole, 1.6 mm pad), open on both sides, usable as test points. A silkscreen line goes round them and the daughterboard's area |
 | Layers | 4 and 2 | 4 |
 | Wideband heater's return | meets ground at JD2-39/40 | meets ground at the net tie NT201, same place |
-| Boost diode | D5, in the module's notch | D205, in the right margin |
+| Boost diode | D5, in the module's notch | D205, above the AUX connector J205 whose pins 3 and 15 it joins |
 | Motherboard tracks | under the module | round the daughterboard's area, on the outer layers |
 
 ## Ordering notes
@@ -69,10 +79,15 @@ DRC and schematic parity, JLCPCB's limits and spacing, silkscreen, the core's po
 Not done:
 
 - Nothing has been built, and the outline has not been tried in a case.
-- The sensor inputs' tracks run round the core and are longer than on the two-board version, up to about twice (IN_AUX3
-  105 -> 213 mm). They lie over ground, but noise on them has not been measured or simulated.
-- Heat is a model's answer (`board_thermal.py`, the bare merged board in free air, sustained 7200 rpm, 20 mH): injector clamps 43 °C, drivers 27 °C
-  and the processor 29 °C above the air. Nothing has been measured.
+- 1989-95: two layer changes of injector 4's track (OUT_INJ4, used on 1994-95 cars only) have a single 0.35 mm via, there is no room for a
+  second one. It carries one injector, about 1.2 A at most.
+- The sensor inputs' tracks run round the core and are longer than on the two-board versions, up to 267 mm (IN_AUX1, 1989-95), and run beside
+  switching outputs for longer: at most about 100 mm at one stretch or several together (IN_TPS beside OUT_IGN4 on 2001-05, IN_AUX1 beside OUT_IGN4 on
+  1996-97, the crank and cam inputs beside OUT_BOOST for 74 mm on 1996-97). They lie 0.2 mm above a ground plane; by a hand estimate the coupling is about
+  2 pF a pair, which the input filters take out. It has not been simulated or measured.
+- Heat is a model's answer (`board_thermal.py`, the bare merged board in free air, sustained 7200 rpm, 20 mH). Air around the board at which a part reaches
+  its rating, on the 1989-95 board: sequential, clamps 107 °C and processor 76 °C; a stock-wired 1989-93 car in batch mode, clamps **43 °C** (25 °C with two
+  boards) and processor 64 °C. Run those cars sequentially all the same. The other three years have the same daughterboard area. Nothing has been measured.
 - `track_current.py` rates the daughterboard's half only; the motherboard's tracks have the widths of the two-board version.
 - The fault simulator, viewer, case, shop, order lists and website still describe two boards.
 - CI does not run the merged board's checks yet.

@@ -1,0 +1,379 @@
+Ref,Value,Footprint,LCSC,Assembly,Half,Description
+J1,Mezz_Power_Out,miata_ecu:Castellated_1x40_P2.54mm,,copper only,daughterboard,"Castellated edge, 40 half-holes, 2.54 mm, reflowed onto the motherboard (top edge)"
+J2,Mezz_Signal_In,miata_ecu:Castellated_1x40_P2.54mm,,copper only,daughterboard,"Castellated edge, 40 half-holes, 2.54 mm, reflowed onto the motherboard (bottom edge)"
+U1,STM32F405VGT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,C56621,JLC,daughterboard,"MCU, 168MHz Cortex-M4F, 1MB flash"
+C1,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C2,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C3,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C4,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C5,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C6,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C7,4.7u,Capacitor_SMD:C_0603_1608Metric,C19666,JLC,daughterboard,
+C8,4.7u,Capacitor_SMD:C_0603_1608Metric,C19666,JLC,daughterboard,
+C9,2.2u,Capacitor_SMD:C_0603_1608Metric,C23630,JLC,daughterboard,
+C10,2.2u,Capacitor_SMD:C_0603_1608Metric,C23630,JLC,daughterboard,
+FB1,BLM18PG221,Inductor_SMD:L_0603_1608Metric,C80165,JLC,daughterboard,VDDA ferrite
+C11,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+C12,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+Y1,8MHz,Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm,C115962,JLC,daughterboard,X50328MSB2GI 20pF
+C13,33p,Capacitor_SMD:C_0603_1608Metric,C1663,JLC,daughterboard,
+C14,33p,Capacitor_SMD:C_0603_1608Metric,C1663,JLC,daughterboard,
+R1,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+C15,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+SW1,BOOT,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,JLC,daughterboard,hold at power-up for DFU
+SW2,RESET,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,JLC,daughterboard,
+J3,SWD,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,,copper only,daughterboard,Tag-Connect TC2030-NL footprint (no part placed)
+R2,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+D1,GREEN,LED_SMD:LED_0603_1608Metric,C12624,JLC,daughterboard,
+R3,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+D2,BLUE,LED_SMD:LED_0603_1608Metric,C2288,JLC,daughterboard,
+R4,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+D3,YELLOW,LED_SMD:LED_0603_1608Metric,C2287,JLC,daughterboard,
+R5,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+D4,RED,LED_SMD:LED_0603_1608Metric,C2286,JLC,daughterboard,
+R6,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+D5,GREEN,LED_SMD:LED_0603_1608Metric,C12624,JLC,daughterboard,power LED
+D6,SMCJ30A,Diode_SMD:D_SMC,C224048,JLC,daughterboard,load dump TVS
+D7,SS34,Diode_SMD:D_SMA,C8678,JLC,daughterboard,reverse battery
+D8,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,wake on ignition
+F1,BSMD1812-110-33V,Fuse:Fuse_1812_4532Metric,C883150,JLC,daughterboard,"PTC 1.1 A hold / 2.2 A trip, 33 V: logic supply fuse"
+D12,SMAJ33A,Diode_SMD:D_SMA,C223988,JLC,daughterboard,TVS on the fused logic supply (Littelfuse)
+R7,1,Resistor_SMD:R_0603_1608Metric,C22936,JLC,daughterboard,
+C16,10u/50V,Capacitor_SMD:C_1206_3216Metric,C13585,JLC,daughterboard,
+L1,2.2uH,Inductor_SMD:L_Sunlord_MWSA0503S,C177247,JLC,daughterboard,"input filter (cjiang FXL0530-2R2-M, 7 A, 29 mOhm)"
+C17,10u/50V,Capacitor_SMD:C_1206_3216Metric,C13585,JLC,daughterboard,
+C18,10u/50V,Capacitor_SMD:C_1206_3216Metric,C13585,JLC,daughterboard,
+C71,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+U2,LMR14020,Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm,C187824,JLC,daughterboard,40V 2A buck -> 5V
+C19,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+R8,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+C20,10n,Capacitor_SMD:C_0603_1608Metric,C57112,JLC,daughterboard,
+D9,B360A,Diode_SMD:D_SMA,C94193,JLC,daughterboard,"catch diode, 60 V 3 A SMA (rev 0.5; Diodes B360A-13-F since 0.5b)"
+L2,10uH,Inductor_SMD:L_Sunlord_MWSA0603S,C132141,JLC,daughterboard,"buck inductor, Sunlord MWSA0603S-100MT"
+R9,68k,Resistor_SMD:R_0603_1608Metric,C23231,JLC,daughterboard,
+C21,220p,Capacitor_SMD:C_0603_1608Metric,C1603,JLC,daughterboard,
+R10,12k,Resistor_SMD:R_0603_1608Metric,C22790,JLC,daughterboard,
+C22,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+C23,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+C59,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+D10,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,bench power from USB
+U3,TLS115B0EJ,Package_SO:Infineon_PG-DSO-8-27_3.9x4.9mm_EP2.65x3mm,C3743696,JLC,daughterboard,"sensor 5V tracker, short-to-battery protected"
+C24,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+C25,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+U4,LDL1117S33R,Package_TO_SOT_SMD:SOT-223-3_TabPin2,C435835,JLC,daughterboard,"3.3 V LDO, 1.2 A, low dropout"
+C26,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+C27,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+R11,33k,Resistor_SMD:R_0402_1005Metric,C25779,JLC,daughterboard,
+R12,6.8k,Resistor_SMD:R_0402_1005Metric,C25917,JLC,daughterboard,
+C28,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+R13,33k,Resistor_SMD:R_0402_1005Metric,C25779,JLC,daughterboard,
+R14,6.8k,Resistor_SMD:R_0402_1005Metric,C25917,JLC,daughterboard,
+C29,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+Q9,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, FP (Diodes IntelliFET)"
+Q10,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, MAINRLY (Diodes IntelliFET)"
+Q11,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, AC (Diodes IntelliFET)"
+Q12,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, FAN (Diodes IntelliFET)"
+Q13,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, CEL (Diodes IntelliFET)"
+Q14,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, TACH (Diodes IntelliFET)"
+Q15,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,"protected low side, LS7 (Diodes IntelliFET)"
+U12,SN74LVC4245APWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,C7859,JLC,daughterboard,3.3 V -> 5 V level shifter for the relay drivers
+RN2,4x10k,Resistor_SMD:R_Array_Convex_4x0603,C29718,JLC,daughterboard,relay driver pull-downs
+RN3,4x10k,Resistor_SMD:R_Array_Convex_4x0603,C29718,JLC,daughterboard,relay driver pull-downs
+R160,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,
+U6,TC4427,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C20551,JLC,daughterboard,1.5A dual driver for coil-on-plug logic inputs
+U7,TC4427,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C20551,JLC,daughterboard,1.5A dual driver for coil-on-plug logic inputs
+R15,100,Resistor_SMD:R_1206_3216Metric,C17901,JLC,daughterboard,
+R16,100,Resistor_SMD:R_1206_3216Metric,C17901,JLC,daughterboard,
+R17,100,Resistor_SMD:R_1206_3216Metric,C17901,JLC,daughterboard,
+R18,100,Resistor_SMD:R_1206_3216Metric,C17901,JLC,daughterboard,
+RN1,4x10k,Resistor_SMD:R_Array_Convex_4x0603,C29718,JLC,daughterboard,ignition inputs pull-down
+C34,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,
+C35,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,
+D31,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,IGN1 source diode (blocks a short to battery)
+Q16,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,IGN1 protected pull-down
+D32,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,IGN2 source diode (blocks a short to battery)
+Q17,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,IGN2 protected pull-down
+D33,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,IGN3 source diode (blocks a short to battery)
+Q18,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,IGN3 protected pull-down
+D34,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,IGN4 source diode (blocks a short to battery)
+Q19,ZXMS6004FFTA,Package_TO_SOT_SMD:SOT-23,C95063,JLC,daughterboard,IGN4 protected pull-down
+R144,3.3k,Resistor_SMD:R_1206_3216Metric,C26032,JLC,daughterboard,
+R145,3.3k,Resistor_SMD:R_1206_3216Metric,C26032,JLC,daughterboard,
+R146,3.3k,Resistor_SMD:R_1206_3216Metric,C26032,JLC,daughterboard,
+R147,3.3k,Resistor_SMD:R_1206_3216Metric,C26032,JLC,daughterboard,
+U13,74HCT04PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C131317,JLC,daughterboard,"hex inverter (TTL inputs, 5 V): ignition pull-down gates"
+Q1,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q2,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q3,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q4,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q5,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q6,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q7,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+Q8,VND7NV04TR-E,Package_TO_SOT_SMD:TO-252-2,C155605,JLC,daughterboard,"protected low side (ST OMNIFET II), 40-55 V clamp"
+U11,SN74LVC4245APWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,C7859,JLC,daughterboard,8-bit 3.3 V -> 5 V level shifter for the low-side inputs
+R19,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R20,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R21,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R22,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R23,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R24,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R25,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R26,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R152,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R153,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R154,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R155,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R156,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R157,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R158,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+R159,220,Resistor_SMD:R_0402_1005Metric,C25091,JLC,daughterboard,
+D42,ES1D,Diode_SMD:D_SMA,C116492,JLC,daughterboard,INJ1 clamp diode (200 V 1 A ultrafast)
+D46,1.5SMC16A,Diode_SMD:D_SMC,C1973780,JLC,daughterboard,"INJ1 clamp TVS, returns to the battery input (Littelfuse 1.5SMC16A: 15.2-16.8 V, 150 C junction. Alternates, same footprint: any SMCJ14A or SMDJ14A, 15.6-17.2 V, 150 C, such as Diodes SMCJ14A-13-F, LCSC C135134, or Brightking SMDJ14A/TR13, LCSC C310102. Fitted by hand for a higher rating: Vishay TPSMC16AHE3_B/H, 185 C. See the board notes)"
+D43,ES1D,Diode_SMD:D_SMA,C116492,JLC,daughterboard,INJ2 clamp diode (200 V 1 A ultrafast)
+D47,1.5SMC16A,Diode_SMD:D_SMC,C1973780,JLC,daughterboard,"INJ2 clamp TVS, returns to the battery input (Littelfuse 1.5SMC16A: 15.2-16.8 V, 150 C junction. Alternates, same footprint: any SMCJ14A or SMDJ14A, 15.6-17.2 V, 150 C, such as Diodes SMCJ14A-13-F, LCSC C135134, or Brightking SMDJ14A/TR13, LCSC C310102. Fitted by hand for a higher rating: Vishay TPSMC16AHE3_B/H, 185 C. See the board notes)"
+D44,ES1D,Diode_SMD:D_SMA,C116492,JLC,daughterboard,INJ3 clamp diode (200 V 1 A ultrafast)
+D48,1.5SMC16A,Diode_SMD:D_SMC,C1973780,JLC,daughterboard,"INJ3 clamp TVS, returns to the battery input (Littelfuse 1.5SMC16A: 15.2-16.8 V, 150 C junction. Alternates, same footprint: any SMCJ14A or SMDJ14A, 15.6-17.2 V, 150 C, such as Diodes SMCJ14A-13-F, LCSC C135134, or Brightking SMDJ14A/TR13, LCSC C310102. Fitted by hand for a higher rating: Vishay TPSMC16AHE3_B/H, 185 C. See the board notes)"
+D45,ES1D,Diode_SMD:D_SMA,C116492,JLC,daughterboard,INJ4 clamp diode (200 V 1 A ultrafast)
+D49,1.5SMC16A,Diode_SMD:D_SMC,C1973780,JLC,daughterboard,"INJ4 clamp TVS, returns to the battery input (Littelfuse 1.5SMC16A: 15.2-16.8 V, 150 C junction. Alternates, same footprint: any SMCJ14A or SMDJ14A, 15.6-17.2 V, 150 C, such as Diodes SMCJ14A-13-F, LCSC C135134, or Brightking SMDJ14A/TR13, LCSC C310102. Fitted by hand for a higher rating: Vishay TPSMC16AHE3_B/H, 185 C. See the board notes)"
+R27,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R28,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C36,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R29,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R30,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C37,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R31,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R32,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C38,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R33,2.7k,Resistor_SMD:R_0603_1608Metric,C13167,JLC,daughterboard,
+R34,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R35,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C39,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R36,2.7k,Resistor_SMD:R_0603_1608Metric,C13167,JLC,daughterboard,
+R37,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R38,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C40,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R39,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R40,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C41,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R41,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R42,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C42,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R43,5.6k,Resistor_SMD:R_0603_1608Metric,C23189,JLC,daughterboard,
+R44,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C43,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+C44,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+R45,100k,Resistor_SMD:R_0603_1608Metric,C25803,JLC,daughterboard,
+R46,100k,Resistor_SMD:R_0603_1608Metric,C25803,JLC,daughterboard,
+R47,100k,Resistor_SMD:R_0603_1608Metric,C25803,JLC,daughterboard,
+C45,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+R48,47k,Resistor_SMD:R_0603_1608Metric,C25819,JLC,daughterboard,
+R49,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R50,330,Resistor_SMD:R_0603_1608Metric,C23138,JLC,daughterboard,
+C46,10n,Capacitor_SMD:C_0603_1608Metric,C57112,JLC,daughterboard,
+C47,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+U8,LMV321IDBVR,Package_TO_SOT_SMD:SOT-23-5,C7972,JLC,daughterboard,knock amp
+U9,LM2903DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C7549,JLC,daughterboard,dual comparator: VR conditioner (spare VR inputs)
+D15,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,VR input clamp (VR1_INP)
+D16,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,VR input clamp (VR1_INN)
+D17,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,VR input clamp (VR2_INP)
+D18,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,VR input clamp (VR2_INN)
+R73,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,
+R74,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,
+R75,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,
+R76,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,
+R77,1M,Resistor_SMD:R_0402_1005Metric,C26083,JLC,daughterboard,
+R78,1M,Resistor_SMD:R_0402_1005Metric,C26083,JLC,daughterboard,
+R79,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+R80,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C60,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+R51,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R52,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R53,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R54,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+C48,1n,Capacitor_SMD:C_0805_2012Metric,C46653,JLC,daughterboard,
+R55,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R56,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R57,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R58,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+R59,5.1k,Resistor_SMD:R_0805_2012Metric,C27834,JLC,daughterboard,
+C49,1n,Capacitor_SMD:C_0805_2012Metric,C46653,JLC,daughterboard,
+R60,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+C50,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+R61,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,daughterboard,
+R62,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+C51,1n,Capacitor_SMD:C_0402_1005Metric,C1523,JLC,daughterboard,
+R63,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,daughterboard,
+R64,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+C52,1n,Capacitor_SMD:C_0402_1005Metric,C1523,JLC,daughterboard,
+D13,1N4148WS,Diode_SMD:D_SOD-323,C2128,JLC,daughterboard,HALL1 clamp to +3V3
+D14,1N4148WS,Diode_SMD:D_SOD-323,C2128,JLC,daughterboard,HALL2 clamp to +3V3
+R65,22k,Resistor_SMD:R_0402_1005Metric,C25768,JLC,daughterboard,
+R66,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C53,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R67,22k,Resistor_SMD:R_0402_1005Metric,C25768,JLC,daughterboard,
+R68,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C54,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+R69,22k,Resistor_SMD:R_0402_1005Metric,C25768,JLC,daughterboard,
+R70,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+C55,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+U10,TJA1042T/3/1J,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C132227,JLC,daughterboard,
+C56,100n,Capacitor_SMD:C_0603_1608Metric,C14663,JLC,daughterboard,
+C57,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C58,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+R71,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+R72,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,
+D19,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_TPS clamp to +3V3 (Diodes BAT54WS-7-F)
+D20,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_MAP clamp to +3V3 (Diodes BAT54WS-7-F)
+D21,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_CLT clamp to +3V3 (Diodes BAT54WS-7-F)
+D22,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_IAT clamp to +3V3 (Diodes BAT54WS-7-F)
+D23,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_AFR clamp to +3V3 (Diodes BAT54WS-7-F)
+D24,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_AUX1 clamp to +3V3 (Diodes BAT54WS-7-F)
+D25,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_AUX2 clamp to +3V3 (Diodes BAT54WS-7-F)
+D26,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_AUX3 clamp to +3V3 (Diodes BAT54WS-7-F)
+D27,1N4148WS,Diode_SMD:D_SOD-323,C2128,JLC,daughterboard,SW1 clamp to +3V3
+D28,1N4148WS,Diode_SMD:D_SOD-323,C2128,JLC,daughterboard,SW2 clamp to +3V3
+D29,1N4148WS,Diode_SMD:D_SOD-323,C2128,JLC,daughterboard,SW3 clamp to +3V3
+R138,2.2k,Resistor_SMD:R_0402_1005Metric,C25879,JLC,daughterboard,
+U14,TLS115B0EJ,Package_SO:Infineon_PG-DSO-8-27_3.9x4.9mm_EP2.65x3mm,C3743696,JLC,daughterboard,"harness sensor 5V tracker, short-to-battery protected"
+C61,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+C62,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,daughterboard,
+D35,BAT54A,Package_TO_SOT_SMD:SOT-23,C916423,JLC,daughterboard,"hall pull-up supply diodes, common anode (block a crank/cam wire shorted to battery)"
+R139,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+R140,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,daughterboard,
+D36,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,flex input clamp
+D37,BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,JLC,daughterboard,nitrous arm input clamp
+C72,1n,Capacitor_SMD:C_0402_1005Metric,C1523,JLC,daughterboard,
+C73,10n,Capacitor_SMD:C_0402_1005Metric,C15195,JLC,daughterboard,
+J4,microSD,Connector_Card:microSD_HC_Molex_47219-2001,C164170,JLC,daughterboard,"microSD socket, hinged (Molex 47219-2001), SPI mode: 1 DAT2, 2 CS, 3 DI, 4 VDD, 5 CLK, 6 VSS, 7 DO, 8 DAT1"
+C69,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C70,10u,Capacitor_SMD:C_0805_2012Metric,C15850,JLC,daughterboard,
+R150,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,
+R151,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,
+R161,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,
+R162,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,
+R163,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,
+D38,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_VBATT clamp to +3V3
+D39,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,AN_VIGN clamp to +3V3
+U15,TL431AIDBZR,Package_TO_SOT_SMD:SOT-23,C23892,JLC,daughterboard,+3V3 shunt clamp reference
+Q20,BCP53-16,Package_TO_SOT_SMD:SOT-223,C85085,JLC,daughterboard,"+3V3 shunt clamp pass transistor (PNP, 1 A)"
+R141,1k,Resistor_SMD:R_0603_1608Metric,C21190,JLC,daughterboard,
+R142,5.1k,Resistor_SMD:R_0603_1608Metric,C23186,JLC,daughterboard,
+R143,12k,Resistor_SMD:R_0603_1608Metric,C22790,JLC,daughterboard,
+C63,100u,Capacitor_SMD:C_1206_3216Metric,C15008,JLC,daughterboard,
+C68,100u,Capacitor_SMD:C_1206_3216Metric,C15008,JLC,daughterboard,
+C64,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C65,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C66,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C67,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,
+C101,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,wideband
+C110,4.7u,Capacitor_SMD:C_0603_1608Metric,C19666,JLC,daughterboard,wideband
+C111,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C112,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C113,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C114,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C116,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C117,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,wideband
+C102,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C103,33n,Capacitor_SMD:C_0402_1005Metric,C106862,JLC,daughterboard,wideband
+C104,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,wideband
+C105,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C106,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,wideband
+C107,1u,Capacitor_SMD:C_0402_1005Metric,C52923,JLC,daughterboard,wideband
+C108,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+C109,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,wideband
+D101,RED,LED_SMD:LED_0603_1608Metric,C2286,JLC,daughterboard,wideband: heater
+D102,GREEN,LED_SMD:LED_0603_1608Metric,C12624,JLC,daughterboard,wideband: status
+D103,BLUE,LED_SMD:LED_0603_1608Metric,C2288,JLC,daughterboard,wideband: status
+J102,SWD (WBO),Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,,copper only,daughterboard,"Tag-Connect TC2030-NL footprint, wideband MCU SWD (fallback; normally flashed by the ECU)"
+Q101,VND14NV04,Package_TO_SOT_SMD:TO-252-2,C2649436,JLC,daughterboard,wideband: LSU heater low side (protected)
+R101,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R110,62,Resistor_SMD:R_1206_3216Metric,C17971,JLC,daughterboard,wideband
+R111,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R112,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R113,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R114,62k,Resistor_SMD:R_0603_1608Metric,C23221,JLC,daughterboard,wideband
+R115,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,wideband
+R116,6.8k,Resistor_SMD:R_0402_1005Metric,C25917,JLC,daughterboard,wideband
+R117,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,wideband
+R119,47k,Resistor_SMD:R_0402_1005Metric,C25792,JLC,daughterboard,wideband
+R102,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R120,100k,Resistor_SMD:R_0402_1005Metric,C25741,JLC,daughterboard,wideband
+R121,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R124,3.3k,Resistor_SMD:R_0402_1005Metric,C25890,JLC,daughterboard,wideband
+R125,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R126,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R127,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R129,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R103,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R130,1k,Resistor_SMD:R_0402_1005Metric,C11702,JLC,daughterboard,wideband
+R131,68k,Resistor_SMD:R_0402_1005Metric,C36871,JLC,daughterboard,wideband
+R132,68k,Resistor_SMD:R_0402_1005Metric,C36871,JLC,daughterboard,wideband
+R133,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R134,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R104,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband
+R105,27k,Resistor_SMD:R_0402_1005Metric,C25771,JLC,daughterboard,wideband
+R106,22k,Resistor_SMD:R_0402_1005Metric,C25768,JLC,daughterboard,wideband
+R107,27k,Resistor_SMD:R_0402_1005Metric,C25771,JLC,daughterboard,wideband
+R108,47,Resistor_SMD:R_1206_3216Metric,C17969,JLC,daughterboard,wideband
+R109,10,Resistor_SMD:R_1206_3216Metric,C17903,JLC,daughterboard,wideband
+U101,MCP6004,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C50282,JLC,daughterboard,"wideband: quad op-amp (virtual ground, pump driver, Nernst sense/buffer)"
+U102,STM32F103C8T6,Package_QFP:LQFP-48_7x7mm_P0.5mm,C8734,JLC,daughterboard,"wideband controller MCU (rusEFI wideband firmware, board port firmware/wideband/miata_f1)"
+U103,REF3033,Package_TO_SOT_SMD:SOT-23,C36658,JLC,daughterboard,wideband: 3.3 V ADC/analog reference
+U105,AD8628,Package_TO_SOT_SMD:SOT-23-5,C29309,JLC,daughterboard,wideband: pump current sense amp
+U106,TJA1042T/3/1J,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C132227,JLC,daughterboard,wideband CAN transceiver (shared CAN bus)
+C122,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,U106 VCC decoupling
+C118,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,U106 decoupling
+Y101,8MHz,Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm,C115962,JLC,daughterboard,wideband MCU crystal
+C119,33p,Capacitor_SMD:C_0402_1005Metric,C1562,JLC,daughterboard,Y101 load
+C120,33p,Capacitor_SMD:C_0402_1005Metric,C1562,JLC,daughterboard,Y101 load
+R135,10k,Resistor_SMD:R_0402_1005Metric,C25744,JLC,daughterboard,wideband MCU BOOT1 pull-down
+C121,100n,Capacitor_SMD:C_0402_1005Metric,C1525,JLC,daughterboard,U102 VDD decoupling
+D30,BAT54WS,Diode_SMD:D_SOD-323,C124205,JLC,daughterboard,F103 VDDA-to-VDD clamp (Diodes BAT54WS-7-F)
+R137,22k,Resistor_SMD:R_0402_1005Metric,C25768,JLC,daughterboard,Nernst buffer input series resistor (LSU_UN short protection)
+F2,nSMD010,Fuse:Fuse_1206_3216Metric,C70065,JLC,daughterboard,"PTC 0.1 A hold / 0.25 A trip, 60 V, 1.6 ohm: LSU VM wire (TECHFUSE nSMD010)"
+D40,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,pump drive clamp to +3V3
+D41,B5819W,Diode_SMD:D_SOD-123,C8598,JLC,daughterboard,virtual-ground drive clamp to +3V3
+J201,TE 174917-6,ecu_mb:TE_174917-6_48P,,hand-fit / not fitted,motherboard,"Stock harness header, 48 pins (22 + 26). Hand-solder"
+H201,M4,ecu_mb:MountingHole_M4_5.0mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+H202,M4,ecu_mb:MountingHole_M4_5.5mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+H203,M4,ecu_mb:MountingHole_M4_5.5mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+H204,M4,ecu_mb:MountingHole_M4_5.5mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+H205,M4,ecu_mb:MountingHole_M4_5.5mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+H206,M4,ecu_mb:MountingHole_M4_5.5mm_Pad7,,case hole,motherboard,"Case mounting boss, M4 x 10"
+R201,120,Resistor_SMD:R_0603_1608Metric,C22787,JLC,motherboard,CAN termination
+R206,0R,Resistor_SMD:R_0603_1608Metric,C21189,JLC,motherboard,CAN termination link: fitted = 120R terminator active; remove if the bus is terminated elsewhere
+F201,5A hold,Fuse:Fuse_2920_7451Metric,C19078763,JLC,motherboard,"Resettable fuse for the LSU heater supply (LUTE 2920L500/30GR: 5 A hold, 10 A trip, 30 V)"
+J202,AEM 30-3427,Connector_JST:JST_PUD_S08B-PUDSS-1_2x04_P2.00mm_Horizontal,,hand-fit / not fitted,motherboard,"Wideband sensor harness AEM 30-3427 (to a Bosch LSU 4.9). JST PUD side-entry header S08B-PUDSS-1. AEM pin: 1 trim (RT, green), 2 heater - (white), 3 common (VM, orange), 5 pump (IP, red), 6 sense (UN, black), 8 heater + (brown); 4 and 7 empty"
+R235,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,motherboard,Flex-fuel sensor signal pull-up to 5 V
+R236,10k,Resistor_SMD:R_0603_1608Metric,C25804,JLC,motherboard,"Nitrous arming input pull-down: an open wire reads ""not armed"""
+D205,SS34,Diode_SMD:D_SMA,C8678,JLC,motherboard,Boost valve freewheel diode to the AUX +12 V pin (feed the valve from J205-15)
+U202,MPX5700AP,ecu_mb:MPX5700AP_867B_Flat,C90152,hand-fit,motherboard,"MAP sensor, 15-700 kPa absolute, single barbed port (case 867B). Lies flat, marking up, leads bent 90 deg, 2x M3 screws"
+C201,1u,Capacitor_SMD:C_0603_1608Metric,C15849,JLC,motherboard,MAP supply
+C202,10n,Capacitor_SMD:C_0603_1608Metric,C57112,JLC,motherboard,MAP supply
+C203,470p,Capacitor_SMD:C_0603_1608Metric,C1620,JLC,motherboard,MAP output filter
+J204,USB-C,ecu_mb:USB_C_GCT_USB4105_16P,C3020560,JLC,motherboard,USB-C for tuning and firmware (USB 2.0 FS)
+R202,5.1k,Resistor_SMD:R_0603_1608Metric,C23186,JLC,motherboard,USB-C sink CC1
+R203,5.1k,Resistor_SMD:R_0603_1608Metric,C23186,JLC,motherboard,USB-C sink CC2
+U204,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,JLC,motherboard,USB ESD protection
+J205,S20B-PUDSS-1,Connector_JST:JST_PUD_S20B-PUDSS-1_2x10_P2.00mm_Horizontal,,hand-fit / not fitted,motherboard,"Add-on I/O: COP 3/4, boost, alternator, main relay, knock, VR crank/cam, external AFR, flex-fuel sensor, nitrous arming switch, CAN for gauges, 5 V, +12 V (fused, F204)"
+F204,1.1A hold,Fuse:Fuse_1812_4532Metric,C883150,JLC,motherboard,"Resettable fuse for the AUX +12 V pin J205-15 (BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip, 33 V, 1812; the daughterboard's F1 is the same part)"
+D201,SS34,Diode_SMD:D_SMA,C8678,JLC,motherboard,"Idle valve freewheel diode (to its +12 V feed, VBAT_IN): keeps the PWM turn-off energy out of the driver"
+D202,SS34,Diode_SMD:D_SMA,C8678,JLC,motherboard,"VVT-driver coil freewheel diode (to its +12 V feed, VBAT_IN)"
+R220,4.7k,Resistor_SMD:R_0603_1608Metric,,hand-fit / not fitted,motherboard,"NOT FITTED: 12 V pull-up for the vehicle speed input. Fit (4.7k 0603, LCSC C23162: 48 mW at 15 V with the signal low) only if your car's speed signal switches to ground or is open collector"
+R221,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,motherboard,12 V pull-up for the A/C request input (the switch closes to ground; 48 mW at 15 V with it closed). The firmware reads the input active low
+R222,4.7k,Resistor_SMD:R_0603_1608Metric,C23162,JLC,motherboard,12 V pull-up for the clutch switch input (the switch closes to ground; 48 mW at 15 V with it closed). The firmware reads the input active low
+JP205,TACH COP,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,hand-fit / not fitted,motherboard,"Leave OPEN with the stock igniter: it drives the tachometer and sends its signal to the ECU on 2I. Fit only after a coil-on-plug conversion with the igniter removed: the ECU then drives the tachometer through 2I (R237 is its 12 V pull-up; join the two tach wires at the old igniter plug). Shunt: 2.54 mm jumper cap (LCSC C5305), fitted by hand"
+JP206,2O,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,C49257,hand-fit,motherboard,"Airflow meter signal wire 2O: AFM = to the spare analog input (every year: the meter stays plugged in for its air-temperature sensor, and on 1989-93 its pump contact runs the fuel pump as stock). BOOST = the boost driver on that wire, only on a 1989-93 car whose airflow meter comes out: it then runs the fuel pump relay (link the meter plug's pump-contact cavity to its signal cavity, set the Fuel pump pin to the boost output). Shunt: 2.54 mm jumper cap (LCSC C5305), fitted by hand"
+R238,0R,Resistor_SMD:R_0805_2012Metric,C17477,JLC,motherboard,"Injector 3 on its own wire 2Y (was JP1 on SEQ). Fitted on 1994-95. 1989-93: not fitted (the stock harness has two injectors on each of 2U and 2V, one driver each); fit it by hand only for a 1989-93 car rewired with one wire per injector"
+R239,0R,Resistor_SMD:R_0805_2012Metric,C17477,JLC,motherboard,"Injector 4 on its own wire 2Z (was JP2 on SEQ). Fitted on 1994-95. 1989-93: not fitted; NEVER on a 1989-93 automatic, where 2Z is the A/T control unit"
+R240,0R,Resistor_SMD:R_0805_2012Metric,,hand-fit / not fitted,motherboard,"NOT FITTED: Second fan relay output on 1R, the 1990-91 A/C fan (was JP3 on 90-93). Fitted on 1989-93"
+R241,0R,Resistor_SMD:R_0805_2012Metric,C17477,JLC,motherboard,"Second fan relay output on 2S, the condenser fan (was JP3 on 94-95). Fitted on 1994-95"
+R242,0R,Resistor_SMD:R_0805_2012Metric,C17477,JLC,motherboard,Pressure regulator control solenoid on 2R (was JP4). Fitted on 1994-95
+D203,SMCJ30A,Diode_SMD:D_SMC,,hand-fit / not fitted,motherboard,"NOT FITTED with a rev 0.10 or later daughterboard, which clamps the injectors itself. With a rev 0.9 daughterboard on a 1989-93 car: fit (SMCJ30A, SMC, LCSC C224048), clamp for the two injectors on 2U"
+D204,SMCJ30A,Diode_SMD:D_SMC,,hand-fit / not fitted,motherboard,"NOT FITTED with a rev 0.10 or later daughterboard, which clamps the injectors itself. With a rev 0.9 daughterboard on a 1989-93 car: fit (SMCJ30A, SMC, LCSC C224048), clamp for the two injectors on 2V"
+R237,1k,Resistor_SMD:R_2512_6332Metric,,hand-fit / not fitted,motherboard,"Tachometer pull-up to 12 V for the coil-on-plug case (JP205 fitted): the stock tachometer needs it once the igniter is gone. 2512, 1 W (0.2 W at 14.4 V)"
+R227,4.7k,Resistor_SMD:R_0603_1608Metric,,hand-fit / not fitted,motherboard,"NOT FITTED: 5 V pull-up for the stock throttle switch contact on 2L (manual cars, R229 fitted). Fit (4.7k 0603, LCSC C23162; 1.1 mA with the switch closed) to read the stock switch; never with a sensor on 2L"
+R228,0R,Resistor_SMD:R_0805_2012Metric,,hand-fit / not fitted,motherboard,NOT FITTED: TPS conversion only (manual cars): protected 5 V to 1N for a 0-5 V sensor on the stock plug. Never with the stock throttle switch: it shorts 1N to ground at idle
+R229,0R,Resistor_SMD:R_0805_2012Metric,C17477,JLC,motherboard,Stock: 2L to the spare analog input AUX1 (remove for a TPS conversion)
+R230,0R,Resistor_SMD:R_0805_2012Metric,,hand-fit / not fitted,motherboard,"NOT FITTED: TPS conversion only (manual cars): 2L to the TPS input, in place of R229. Never on an automatic: its sensor is on 2M"
+NT201,Heater ground,NetTie:NetTie-2_SMD_Pad2.0mm,,copper only,motherboard,"Net tie, copper only: the one place where the wideband heater's return meets ground"
