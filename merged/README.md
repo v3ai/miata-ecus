@@ -1,0 +1,57 @@
+# Merged boards
+
+One year's motherboard and the daughterboard on a single 6-layer PCB: no module to solder on, no castellated edges.
+**Pilot: 1996-97 only, rev 0.1. Never built or tested.** The two-board ECUs in `daughterboard/` and `motherboards/` are
+unchanged and still the ones to order.
+
+## One daughterboard, one source
+
+The daughterboard is designed in `daughterboard/`, nowhere else.
+
+- **Schematic:** the merged project's root sheet shows it as a box with a pin for every signal of J1 / J2. The box opens
+  `daughterboard/miata_ecu_daughter.kicad_sch` itself, not a copy.
+- **PCB:** `scripts/core_stamp.py` puts the daughterboard's parts, tracks, vias, pours and printing into the merged board,
+  locked and in a group named CORE. Do not edit them there: the next stamp overwrites it, and the check fails until then.
+
+After a change to the daughterboard:
+
+```sh
+scripts/merged_update.sh mb_na96      # puts today's daughterboard in, about half a minute, no routing
+scripts/merged_export.sh mb_na96      # every check, then the fab files; stops if the core is not today's daughterboard
+```
+
+If a connection point (J1 / J2) moved or changed, or the motherboard changed, build it afresh; this routes the motherboard's
+tracks again (about 3 minutes) and needs [v3ai/router](https://github.com/v3ai/router):
+
+```sh
+ROUTER=path/to/router/bin/router scripts/merged_build.sh mb_na96 && scripts/merged_export.sh mb_na96
+```
+
+Both need KiCad 9, and `merged_build.sh` needs KiCad 7's symbols (`KICAD_SYMBOLS`, see `scripts/reexport.sh`).
+KiCad may add its own notes about the merged project to the daughterboard's sheets if you save them from there; open the
+daughterboard's own project to edit them.
+
+## What differs from the two boards
+
+| | Two boards | Merged |
+|---|---|---|
+| Part numbers | both start at 1 | daughterboard's unchanged; the motherboard's + 200 (J1 is J201, F1 is F201) |
+| J1 / J2 of the daughterboard | castellated edges, soldered to JD1 / JD2 | two rows of plain plated holes, usable as test points |
+| Layers | 6 and 2 | 6 |
+| Wideband heater's return | meets ground at JD2-39/40 | meets ground at the net tie NT201, same place |
+| Boost diode | D5, in the module's notch | D205, in the right margin |
+| Motherboard tracks | under the module | round the daughterboard's area, on the outer layers |
+
+## Checked, and not
+
+`merged_export.sh` passes: the netlist against both design sources pad by pad, the core against `daughterboard/`, KiCad's
+DRC and schematic parity, JLCPCB's limits and spacing, silkscreen, the core's pours and its track currents (`fab/`).
+
+Not done:
+
+- Nothing has been built, and the outline has not been tried in a case.
+- The sensor inputs' tracks run round the core and are longer than on the two-board version, up to about twice (IN_AUX3
+  105 -> 209 mm). They lie over ground, but noise on them has not been measured or simulated.
+- `track_current.py` rates the daughterboard's half only; the motherboard's tracks have the widths of the two-board version.
+- The heat model, fault simulator, viewer, case, shop, order lists and website still describe two boards.
+- CI does not run the merged board's checks yet.

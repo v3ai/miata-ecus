@@ -8,6 +8,7 @@ The one source is daughterboard/miata_ecu_daughter.kicad_pcb. Its parts, tracks,
 again. What changes on the way:
   - nets: a daughterboard-only net gets the box's name in front (/Outputs/INJ2_CL -> /Daughterboard/Outputs/INJ2_CL);
   - J1 / J2: plain plated holes in a row (1.6 mm, 0.9 mm hole) where the half-holes were, same pins, same places;
+    a track that ended off a pad's middle gets a short piece to the hole;
   - ground: the merged board has one ground pour a layer, over all of it, so the core's own five stay behind; its ground
     pads keep their solid joint to the pour. The +3V3 pour on In4 is cut to the core's outline;
   - the board outline stays behind, and pour fills are left out: KiCad fills them on the merged board.
@@ -135,6 +136,35 @@ def core():
         t = rename_nets(t, names)
         assert uid(t) not in out
         out[uid(t)] = t
+    out.update(stubs(out))
+    return out
+
+
+def stubs(items):
+    """the half-holes' pads were up to 2.6 mm long and a track could end anywhere on one: such an end gets a short track to
+    the middle of the round hole that takes the pad's place"""
+    ports, out, seen = [], {}, set()
+    for t in items.values():
+        if kind(t) == 'footprint' and ref_of(t) in ('J1', 'J2'):
+            x, y, a = map(float, re.search(r'\(at (\S+) (\S+) ([^)]+)\)', t).groups())
+            c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+            for px, py, net in re.findall(r'\(pad "\d+" \S+ \S+ \(at (\S+) ([^\s)]+)[^)]*\).*?\(net "([^"]*)"\)', t, re.S):
+                px, py = float(px), float(py)
+                ports.append((x + px * c + py * s, y - px * s + py * c, net))
+    assert len(ports) == 80
+    for u, t in sorted(items.items(), key=lambda i: (-float((re.search(r'\(width (\S+)\)', i[1]) or '00')[1]) if kind(i[1]) == 'segment' else 0, i[0])):
+        if kind(t) != 'segment':
+            continue
+        net = re.search(r'\(net "([^"]*)"\)', t)[1]
+        for end in ('start', 'end'):
+            ex, ey = map(float, re.search(rf'\({end} (\S+) ([^)]+)\)', t).groups())
+            for x, y, n in ports:
+                at = (ex, ey, re.search(r'\(layer [^)]*\)', t)[0])
+                if n == net and abs(ex - x) <= 0.8 and abs(ey - y) <= 1.3 and math.hypot(ex - x, ey - y) > 0.3 and at not in seen:
+                    seen.add(at)
+                    new = uuid.uuid5(uuid.NAMESPACE_URL, f'{u} {end}')
+                    s = re.sub(r'\(start [^)]*\) \(end [^)]*\)', f'(start {num(ex)} {num(ey)}) (end {num(x)} {num(y)})', t)
+                    out[str(new)] = re.sub(r'\(tstamp [^)]*\)', f'(tstamp {new})', s)
     return out
 
 

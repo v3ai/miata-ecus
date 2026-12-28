@@ -1,6 +1,6 @@
 #!/bin/bash
 # merged_update.sh <year module>: brings a merged board up to today's daughterboard without routing it again. For a change that
-# stays inside the daughterboard: same connection points J1 / J2, nothing new where the motherboard's tracks cross on In2 / In3.
+# stays inside the daughterboard: same connection points J1 / J2, nothing new past its old outline.
 # If it does not fit, merged_export.sh's checks say so: then build it afresh (merged_build.sh).
 set -eo pipefail
 MOD=$1; S=$(dirname "$(realpath "$0")"); T=$(mktemp -d); trap 'rm -rf $T' EXIT

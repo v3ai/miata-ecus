@@ -5,10 +5,11 @@
 #   1. gen_sch_mb.py --merged    the schematic; only written when it changed other than in its ids
 #   2. merged_base.py            the motherboard's half on six layers
 #   3. core_stamp.py stamp       the daughterboard's half
-#   4. merged_areas.py, v3ai/router, merged_finish.py     the motherboard's tracks, round and under the core
+#   4. merged_areas.py, v3ai/router, merged_finish.py     the motherboard's tracks, round the core
 #   5. mb_spokes.py, silk_clean.py                        as on the motherboards
 #   6. backport_copper.py, core_stamp.py                  back into a KiCad 7 file; the core exactly as in its source
 # A change to the daughterboard that leaves its connection points and outer edge alone needs only: merged_update.sh.
+# ROUTED = a board already routed from step 4 (skips the router, about 3 minutes).
 # ROUTER = v3ai/router's bin/router (made with commit 2103bd8), JOBS, KICAD_SYMBOLS as in reexport.sh. Needs KiCad 9.
 # Afterwards: merged_export.sh <year module>, the checks and the fab files.
 set -eo pipefail
@@ -34,7 +35,7 @@ cp $MB.kicad_pro $T/b.kicad_pro
 if [ -z "$ROUTED" ]; then
   ROUTED=$T/r.kicad_pcb
   $ROUTER route $T/b.kicad_pcb -o $ROUTED --strict --no-retry --via-pad-gap 100 --hole-gap 450 --via-pitch 850 \
-    --net-opts $T/nets.txt --stitch GND:4000 -j ${JOBS:-4} ${ROUTE_OPTS} | grep "^connections\|^result\|^unrouted"
+    --net-opts $T/nets.txt --stitch GND:4000 --layer-dir In2.Cu=v,In3.Cu=v,F.Cu=h,B.Cu=v --budget 1500 -j ${JOBS:-4} | grep "^connections\|^result\|^unrouted"
 fi
 for f in f p s; do cp $D/$P.kicad_pro $T/$f.kicad_pro; done
 q $S/merged_finish.py $T/a.kicad_pcb $ROUTED $T/f.kicad_pcb; cp $D/$P.kicad_pro $T/f.kicad_pro

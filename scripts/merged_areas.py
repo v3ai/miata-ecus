@@ -3,7 +3,8 @@
 Before the router (merged_build.sh): the board as the router shall see it, and its per-net file.
  - of the core only what a motherboard track can meet: its connection points J1 / J2 as pins to reach, its vias and inner
    tracks as copper of no net. Its parts and its own nets are finished, and drawn to tighter rules than the motherboard's;
- - no track of the motherboard's on the core's outer layers and no via inside the core: its tracks cross on In2 / In3 only;
+ - no track of the motherboard's on the core's outer layers and no via inside the core: its tracks go round it or
+   cross on In2 / In3 (rev 0.1 of 1996-97 goes round it with every one);
  - no track through the core's own pours on In2 / In3 (injector clamps, supply, outputs): each keeps its whole copper;
  - no via under a printed name (mb_rev25.py), as on the motherboards.
 merged_finish.py puts the new tracks on the whole board.

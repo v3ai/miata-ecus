@@ -36,7 +36,7 @@ def main(src, drc, dst):
     pads = [p for f in b.GetFootprints() for p in f.Pads()]
     for ref, num, x, y in sorted(want):
         # a footprint can have several pads of one number (the four shell pegs of J4 are all S1): the one the report is about
-        pad = min((p for p in pads if p.GetParent().GetReference() == ref and p.GetNumber() == num),
+        pad = min((p for p in pads if p.GetParentFootprint().GetReference() == ref and p.GetNumber() == num),
                   key=lambda p: (p.GetPosition() - pcbnew.VECTOR2I(mm(x), mm(y))).EuclideanNorm())
         c, layer = pad.GetPosition(), pcbnew.F_Cu
         pours = [z for z in b.Zones() if z.GetNetCode() == pad.GetNetCode() and z.IsOnLayer(layer)]
@@ -70,7 +70,7 @@ def main(src, drc, dst):
                     best = max(best or (-1,), (round(min(room, 0.5), 2), -r, a, e.x, e.y))
                 break
         if not best:
-            assert sum(1 for p in pads if p.GetParent().GetReference() == ref) > 2, f'{ref}.{num}: no room for a spoke'
+            assert sum(1 for p in pads if p.GetParentFootprint().GetReference() == ref) > 2, f'{ref}.{num}: no room for a spoke'
             pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
             print(f'{ref}.{num}: joins the pour solidly')
             continue

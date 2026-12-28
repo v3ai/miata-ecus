@@ -18,7 +18,10 @@ import json, sys, collections; d = json.load(open('$TMP/drc.json'))
 skip = ('courtyards_overlap', 'starved_thermal')
 bad = [v for v in d['violations'] if v['severity'] == 'error' and v['type'] not in skip] + d['unconnected_items']
 # J1 / J2 are drawn as the daughterboard's castellated edges and are plain holes here (core_stamp.py)
-par = [v for v in d['schematic_parity'] if not (v['type'] == 'footprint_symbol_mismatch' and any(' J1' in i['description'] or ' J2' in i['description'] for i in v['items']))]
+# the rest are KiCad's formalities, the same on the released boards: names for unconnected pins, USB pins the socket has no pad for, BOM flags
+par = [v for v in d['schematic_parity'] if not (
+    v['description'].startswith(('Pad missing net given by schematic (unconnected-', 'No pad found for pin')) or 'Exclude from bill' in v['description']
+    or v['type'] == 'footprint_symbol_mismatch' and any(i['description'] in ('Footprint J1', 'Footprint J2') for i in v['items']))]
 for v in bad + par: print(v['type'], v['description'], *(i['description'] for i in v['items']), sep='; ')
 n = collections.Counter(v['type'] for v in d['violations'])
 print(f'{len(bad)} errors or unconnected, {len(par)} differences from the schematic; not counted: ' + ', '.join(f'{n[k]} {k}' for k in skip))
@@ -28,7 +31,7 @@ netlist() {
   kicad-cli sch export netlist --format kicadsexpr -o $TMP/$P.net $D/$P.kicad_sch > /dev/null 2>&1
   python3 $S/check_merged_netlist.py $MOD $TMP/$P.net
 }
-start() { local n=$1; shift; ( "$@" > $TMP/$n.txt 2>&1; echo $? > $TMP/$n.rc ) & }
+start() { local n=$1; shift; ( rc=0; "$@" > $TMP/$n.txt 2>&1 || rc=$?; echo $rc > $TMP/$n.rc ) & }
 start core            python3 $S/core_stamp.py check $B
 start netlist         netlist
 start part_numbers    python3 $S/check_lcsc.py
