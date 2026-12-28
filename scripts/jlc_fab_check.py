@@ -28,7 +28,7 @@ def via_in_pad(b, min_gap=VIA_PAD_GAP):
             if lay is None:                     # paste-only helper pads (exposed-pad footprints) carry no copper
                 continue
             if not p.IsOnLayer(pcbnew.F_Mask if lay == pcbnew.F_Cu else pcbnew.B_Mask):
-                continue                        # under solder mask (a merged board's J1 / J2): nothing is soldered there
+                continue                        # under solder mask (the net tie, J102): nothing is soldered there
             ps = pcbnew.SHAPE_POLY_SET()
             p.TransformShapeToPolygon(ps, lay, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_INSIDE)
             polys = [Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())])

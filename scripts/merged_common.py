@@ -18,7 +18,7 @@ BOX = 'Daughterboard'                     # the sheet's name: the daughterboard'
 DX, DY = 14.5, 42.0                       # daughterboard file -> merged board file, mm
 LANDS = ('JD1', 'JD2')
 PROJECTS = {'mb_na96': ('miata_ecu_9697', '1996-97')}          # year module -> project, folder in merged/
-REVS = {'mb_na96': '0.2'}
+REVS = {'mb_na96': '0.3'}
 TIE = dict(ref='NT1', value='Heater ground', fp='NetTie:NetTie-2_SMD_Pad2.0mm', lcsc='', pads={'1': 'HTR_GND', '2': 'GND'},
            desc='Net tie, copper only: the one place where the wideband heater\'s return meets ground', side='F')
 MOVED = {'D5': (146.0, 80.0, 0)}            # off the daughterboard's notch, where it was the key that stops a module turned round

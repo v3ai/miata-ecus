@@ -16,7 +16,8 @@ It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY))
 - By the heat model at sustained 7200 rpm, soldered to a motherboard, the injector drivers reach 45 °C and the clamp TVSs 57 °C above the air (43 and 54 before).
   On a stock-wired 1989–93 car in batch mode at that load the clamps stay inside their rating up to 25 °C air (31 before), so the advice to
   run those cars sequentially matters more ([VERIFICATION.md](VERIFICATION.md#board-temperature)).
-- The merged 1996–97 board ([merged/README.md](merged/README.md)) is rev 0.2, four layers too.
+- The merged 1996–97 board ([merged/README.md](merged/README.md)) has four layers too since its rev 0.2. Rev 0.3: its J1 / J2 are single open plated
+  holes again, and a silkscreen line shows the daughterboard's area.
 
 **Motherboards rev 0.27 / 0.22 / 0.24 / 0.23 (2026-12-23): the add-on header is on the bottom edge.**
 - **J5 is a 20-pin JST PUD side-entry header** (S20B-PUDSS-1) between the wideband plug and USB-C, instead of an upright Micro-Fit inside the

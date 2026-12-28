@@ -3,6 +3,7 @@
 The motherboard's half of a merged board, before the core goes in (core_stamp.py): the released motherboard without its
 lands JD1 / JD2, tracks and vias, on four layers, its parts renumbered (merged_common.py) and tied to the merged schematic.
 The ground pour is on every layer (on In2 round the core's +3V3 pour). The net tie NT201 is put under J2-39/40.
+A line on the silkscreen shows where the daughterboard is.
 """
 import importlib
 import os
@@ -18,6 +19,8 @@ NEW = lambda name: uuid.uuid5(uuid.NAMESPACE_URL, 'miata-ecus merged ' + name)  
 LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
 TIE_VIAS = ((-1.65, 0), (1.65, 0), (-1.65, 1.6), (0, 1.6), (1.65, 1.6))                               # round its ground pad
 
+FRAME, FRAME_R = 1.3, 3.0
+
 
 def symbol_paths(sch):
     """{ref: /sheet/symbol} of the merged schematic's own sheets"""
@@ -29,6 +32,19 @@ def symbol_paths(sch):
             if b.startswith('(symbol (lib_id'):
                 out[re.search(r'"Reference" "([^"]+)"', b)[1]] = f'/{u}/{re.search(r"[(]uuid ([0-9a-f-]{36})[)]", b)[1]}'
     return out
+
+
+def frame():
+    """the daughterboard's place on the silkscreen: its outline, FRAME mm further out so that it goes round the two rows of holes"""
+    (x0, y0, x1, y1), r = CS.OUTLINE, FRAME_R
+    x0, x1, y0, y1 = x0 + CS.DX - FRAME, x1 + CS.DX + FRAME, y0 + CS.DY - FRAME, y1 + CS.DY + FRAME
+    k = r * (1 - .5 ** .5)
+    P = lambda *q: ' '.join(f'({n} {CS.num(a)} {CS.num(b)})' for n, (a, b) in zip(('start', 'end') if len(q) == 2 else ('start', 'mid', 'end'), q))   # noqa: E731
+    items = [('gr_line', P((x0 + r, y0), (x1 - r, y0))), ('gr_line', P((x1, y0 + r), (x1, y1 - r))),
+             ('gr_line', P((x1 - r, y1), (x0 + r, y1))), ('gr_line', P((x0, y1 - r), (x0, y0 + r))),
+             ('gr_arc', P((x0, y0 + r), (x0 + k, y0 + k), (x0 + r, y0))), ('gr_arc', P((x1 - r, y0), (x1 - k, y0 + k), (x1, y0 + r))),
+             ('gr_arc', P((x1, y1 - r), (x1 - k, y1 - k), (x1 - r, y1))), ('gr_arc', P((x0 + r, y1), (x0 + k, y1 - k), (x0, y1 - r)))]
+    return [f'({t} {at}\n    (stroke (width 0.2) (type solid)) (layer "F.SilkS") (tstamp {NEW(f"daughterboard frame {i}")}))' for i, (t, at) in enumerate(items)]
 
 
 def tie(nets, ref, path):
@@ -104,7 +120,7 @@ def main(module, src, sch, dst):
             assert not set(re.findall(r'\b[A-Z]+\d+\b', t)) & set(refs), t
             body.append(b)
         elif k == 'gr_line' and '"F.SilkS"' in b:
-            continue                                            # the daughterboard's outline: nothing is placed there any more
+            continue                                            # the module's outline as the two-board version prints it; frame() draws the merged one
         elif k == 'zone':
             assert 'net_name "GND"' in b
             if '"F.Cu"' in b.split('(tstamp')[0]:
@@ -114,7 +130,7 @@ def main(module, src, sch, dst):
             assert k in ('gr_line', 'gr_arc'), k
             body.append(b)
     t = MC.renumber('NT1')
-    body += tie(nets, t, path[t])
+    body += tie(nets, t, path[t]) + frame()
     assert done | {t} == set(want), done ^ set(want)
     for l in LAYERS:
         body.append(re.sub(r'\(tstamp [^)]*\)', f'(tstamp {NEW("ground " + l)})', outline.replace('(layer "F.Cu")', f'(layer "{l}")'), count=1))

@@ -7,9 +7,9 @@ The one source is daughterboard/miata_ecu_daughter.kicad_pcb. Its parts, tracks,
 (+14.5, +42) mm, locked, and in a group named CORE. Never edit them in the merged board: edit the daughterboard and stamp
 again. What changes on the way:
   - nets: a daughterboard-only net gets the box's name in front (/Outputs/INJ2_CL -> /Daughterboard/Outputs/INJ2_CL);
-  - J1 / J2: where the half-holes were, same pins, same places, each connection point is a 1.6 mm copper disc on the top
-    and one on the bottom, under solder mask, joined through all layers by 0.3 mm vias, closed by the solder mask (four for power
-    and ground, one for a signal). A track that ended off a half-hole's middle gets a short piece to the disc's middle;
+  - J1 / J2: plain plated holes in a row (1.6 mm, 0.9 mm hole) where the half-holes were, same pins, same places,
+    open on both sides (no solder mask);
+    a track that ended off a pad's middle gets a short piece to the hole;
   - ground: the merged board has one ground pour a layer, over all of it, so the core's own three stay behind; its ground
     pads keep their solid joint to the pour. The +3V3 pour on In2 is cut to the core's outline;
   - the board outline stays behind, and pour fills are left out: KiCad fills them on the merged board.
@@ -27,7 +27,6 @@ from merged_common import BOX, DX, DY
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, '..', 'daughterboard', 'miata_ecu_daughter.kicad_pcb')
 OUTLINE = (100.0, 52.75, 225.0, 123.25)                        # the daughterboard, in its own file
-POWER = ('GND', 'HTR_GND', 'LSU_HTR_N', 'V5_SENS', 'USB_VBUS')      # on J2; all of J1 counts as power
 GROUP = 'CORE'
 NET = re.compile(r'\(net (\d+) "((?:[^"\\]|\\.)*)"\)')
 PAD = (r'thru_hole roundrect (\(at [^)]*\)) \(size (?:2\.6|1\.7) 1\.6\) \(drill 1\) \(property pad_prop_castellated\) '
@@ -127,12 +126,10 @@ def core():
                 t = t.replace('(fp_text ', '(zone_connect 2)\n    (fp_text ', 1)
             t = t.replace('${KIPRJMOD}/../', '${KIPRJMOD}/../../')     # our 3D models, seen from merged/<year>/
             if ref_of(t) in ('J1', 'J2'):
-                t, n = re.subn(PAD, r'smd circle \1 (size 1.6 1.6) (layers "F.Cu")', t)
+                t, n = re.subn(PAD, r'thru_hole circle \1 (size 1.6 1.6) (drill 0.9) \2', t)
                 assert n == 40, n
-                t = re.sub(r'    \(pad "\d+" smd circle .*?\(tstamp ([^)]*)\)\)\n', both_sides, t, flags=re.S)
-                t = t.replace('(attr through_hole ', '(attr smd ', 1)
                 t = t.replace('Castellated_1x40_P2.54mm', 'CorePorts_1x40_P2.54mm').replace(
-                    'Castellated edge, 40 plated half-holes, 2.54 mm pitch', 'The core\'s connection points: 40 discs on each side under solder mask, joined by vias, 2.54 mm pitch')
+                    'Castellated edge, 40 plated half-holes, 2.54 mm pitch', 'The core\'s connection points: 40 plated holes, 2.54 mm pitch')
                 t = re.sub(r'\(fp_line \(start [^)]*\) \(end [^)]*\)\s*\(stroke [^)]*\) \(type \w+\)\) \(layer "[FB]\.CrtYd"\) \(tstamp [^)]*\)\)\s*', '', t)
         elif k in ('version', 'generator', 'general', 'paper', 'title_block', 'layers', 'setup', 'net', 'property'):
             continue
@@ -141,46 +138,22 @@ def core():
         t = rename_nets(t, names)
         assert uid(t) not in out
         out[uid(t)] = t
-    ports = nodes(out)
-    out.update(stubs(out, ports)); out.update(node_vias(ports))
+    out.update(stubs(out))
     return out
 
 
-def both_sides(m):
-    """a connection point is a copper disc on the top and one on the bottom, with no opening in the solder mask"""
-    under = m[0].replace('"F.Cu"', '"B.Cu"').replace(m[1], str(uuid.uuid5(uuid.NAMESPACE_URL, m[1] + ' bottom')))
-    return m[0] + under
-
-
-def nodes(items):
-    """the connection points: [(J1 or J2, pin, x, y, net)]"""
-    out = []
+def stubs(items):
+    """the half-holes' pads were up to 2.6 mm long and a track could end anywhere on one: such an end gets a short track to
+    the middle of the round hole that takes the pad's place"""
+    ports, out, seen = [], {}, set()
     for t in items.values():
         if kind(t) == 'footprint' and ref_of(t) in ('J1', 'J2'):
             x, y, a = map(float, re.search(r'\(at (\S+) (\S+) ([^)]+)\)', t).groups())
             c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-            for n, px, py, net in re.findall(r'\(pad "(\d+)" smd circle \(at (\S+) ([^\s)]+)[^)]*\) \(size [^)]*\) \(layers "F.Cu"\).*?\(net "([^"]*)"\)', t, re.S):
+            for px, py, net in re.findall(r'\(pad "\d+" \S+ \S+ \(at (\S+) ([^\s)]+)[^)]*\).*?\(net "([^"]*)"\)', t, re.S):
                 px, py = float(px), float(py)
-                out.append((ref_of(t), n, x + px * c + py * s, y - px * s + py * c, net))
-    assert len(out) == 80, len(out)
-    return out
-
-
-def node_vias(ports):
-    """what joins a connection point's two discs and the inner layers: 0.3 mm vias, small enough to be plugged and covered by the solder mask.
-    Four where power or ground goes through, one for a signal"""
-    out = {}
-    for ref, n, x, y, net in ports:
-        for dx, dy in [(a, b) for a in (-.35, .35) for b in (-.35, .35)] if ref == 'J1' or net in POWER else [(0, 0)]:
-            u = str(uuid.uuid5(uuid.NAMESPACE_URL, f'miata-ecus node {ref}-{n} {dx} {dy}'))
-            out[u] = f'(via locked (at {num(x + dx)} {num(y + dy)}) (size 0.5) (drill 0.3) (layers "F.Cu" "B.Cu") (net "{net}") (tstamp {u}))'
-    return out
-
-
-def stubs(items, points):
-    """the half-holes' pads were up to 2.6 mm long and a track could end anywhere on one: such an end gets a short track to
-    the middle of the round disc that takes the pad's place"""
-    ports, out, seen = [p[2:] for p in points], {}, set()
+                ports.append((x + px * c + py * s, y - px * s + py * c, net))
+    assert len(ports) == 80
     for u, t in sorted(items.items(), key=lambda i: (-float((re.search(r'\(width (\S+)\)', i[1]) or '00')[1]) if kind(i[1]) == 'segment' else 0, i[0])):
         if kind(t) != 'segment':
             continue

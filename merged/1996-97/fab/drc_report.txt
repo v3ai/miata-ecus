@@ -1,7 +1,7 @@
 ** Drc report for miata_ecu_9697.kicad_pcb **
-** Created on 2026-12-28 04:49:35 **
+** Created on 2026-12-28 05:23:18 **
 
-** Found 301 DRC violations **
+** Found 302 DRC violations **
 [lib_footprint_issues]: The footprint library 'Resistor_SMD' was not found at '}/Resistor_SMD.pretty'.
     Local override; warning
     @(186.5000 mm, 198.5000 mm): Footprint R203
@@ -1003,6 +1003,9 @@
     Rule: board setup constraints courtyard; error
     @(138.3500 mm, 159.6000 mm): Footprint C37
     @(137.7500 mm, 161.8000 mm): Footprint R29
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(154.1000 mm, 178.1000 mm): Track [IN_SW2] on F.Cu, length 0.1000 mm
 [isolated_copper]: Isolated copper fill
     Local override; warning
     @(185.1100 mm, 117.8000 mm): Zone 'clamp_D48_K' [/Daughterboard/Outputs/INJ3_CL] on B.Cu, priority 1
