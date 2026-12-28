@@ -44,11 +44,21 @@ points a board's parts at the models; `merged_build.sh` does it by itself.
 | | Two boards | Merged |
 |---|---|---|
 | Part numbers | both start at 1 | daughterboard's unchanged; the motherboard's + 200 (J1 is J201, F1 is F201) |
-| J1 / J2 of the daughterboard | castellated edges, soldered to JD1 / JD2 | two rows of plain plated holes, usable as test points |
+| J1 / J2 of the daughterboard | castellated edges, soldered to JD1 / JD2 | 80 connection points, closed: a 1.6 mm disc on top and bottom under solder mask, joined through all layers by filled 0.3 mm vias (four for power and ground, one for a signal). Not usable as test points |
 | Layers | 6 and 2 | 6 |
 | Wideband heater's return | meets ground at JD2-39/40 | meets ground at the net tie NT201, same place |
 | Boost diode | D5, in the module's notch | D205, in the right margin |
 | Motherboard tracks | under the module | round the daughterboard's area, on the outer layers |
+
+## Ordering notes
+
+Nothing is to be ordered yet. When it is, at JLCPCB:
+
+- **Via covering: Epoxy Filled & Capped.** This makes the connection points solid. Their pages say it is included on boards of 6 layers and up
+  and fills holes up to 0.5 mm; check the order form. **PCB remark:** "Fill and cap all 0.3 mm vias. Keep solder mask over them as in the
+  Gerbers." Their pages do not say outright that filled vias can stay under mask, so look at the production file before approving it.
+- **PCB colour: Black.** The colour is not in the Gerbers. KiCad shows what `scripts/board_color.py` wrote into the boards.
+- KiCad's 3D viewer draws every via as a tiny open hole, filled or not.
 
 ## Checked, and not
 
