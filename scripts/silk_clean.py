@@ -210,7 +210,9 @@ class Board:
         if not self.inside.contains(g):
             why.append('board edge')
         if g.intersects(self.pad_ko):
-            hit = [f'{r}.{n}' for r, n, pg in self.pads if pg.buffer(PAD_GAP).intersects(g)]
+            if not hasattr(self, 'pads_grown'):                         # pads do not move: grown once, not for every place tried
+                self.pads_grown = [(r, n, pg.buffer(PAD_GAP)) for r, n, pg in self.pads]
+            hit = [f'{r}.{n}' for r, n, pg in self.pads_grown if pg.intersects(g)]
             why.append('pad ' + ','.join(hit[:3]))
         for r, c in self.crt.items():
             if r == own:
@@ -232,11 +234,7 @@ class Board:
             gap = TEXT_GAP if (skip is not None and skip[1] == 'board' and t[1] == 'board') else READ_GAP
             if g.distance(t[3]) < gap:
                 why.append('text ' + t[2].GetShownText(False)[:12])
-        for r, d, line, w in self.shapes:
-            if line is None:
-                continue
-            if line.buffer(w).distance(g) < TEXT_GAP and not self._cut_away(r, line, w, g):
-                why.append('silk line of ' + (r or 'board'))
+        # a line that meets this text is cut there anyway (step 3): no reason to move the text
         for r, d, f in self.fills:
             if f is not None and f.distance(g) < TEXT_GAP:
                 why.append('silk mark of ' + r)
@@ -253,10 +251,6 @@ class Board:
             if r != own and b is not None and not b.is_empty and f.intersection(b).area > 1e-4:
                 why.append('part ' + r)
         return why
-
-    def _cut_away(self, own, line, w, g):
-        """A line that will be cut where it meets this text anyway (step 3) is not a reason to move the text."""
-        return True
 
     def candidates(self, ref, t):
         """Places round the part for its reference, nearest first."""
@@ -378,6 +372,8 @@ def clean(path, fab_refs, keepouts=()):
             board_moved[id(obj)] = (t, p0)
     # 3. lines
     text_ko = unary_union([t[3] for t in B.texts]).buffer(TEXT_GAP) if B.texts else None
+    parts = lambda g: [] if g is None else list(getattr(g, 'geoms', [g]))                                   # noqa: E731
+    pad_parts, text_parts = parts(B.pad_ko), parts(text_ko)
     cuts = {}
     kept = {}                    # owner -> silk already kept (lines and marks), which other parts' lines must clear
     for r, d, f in B.fills:
@@ -387,11 +383,13 @@ def clean(path, fab_refs, keepouts=()):
     for own, d, line, w in sorted(B.shapes, key=lambda s: -(s[2].length if s[2] is not None else 0)):
         if line is None:
             continue
-        ko = [B.pad_ko.buffer(w)]
-        ko += [b.buffer(w) for r, b in B.body.items() if r != own and b is not None and not b.is_empty]
-        ko += [g.buffer(w + LINE_GAP) for r, gs in kept.items() if r != own for g in gs]
-        if text_ko is not None:
-            ko.append(text_ko.buffer(w))
+        x0, y0, x1, y1 = line.bounds
+        near = lambda g, d: not g.is_empty and (g.bounds[0] <= x1 + d and g.bounds[2] >= x0 - d                # noqa: E731
+                                                and g.bounds[1] <= y1 + d and g.bounds[3] >= y0 - d)
+        # only what lies near this line can cut it
+        ko = [g.buffer(w) for g in pad_parts + text_parts if near(g, w + 0.1)]
+        ko += [b.buffer(w) for r, b in B.body.items() if r != own and b is not None and near(b, w + 0.1)]
+        ko += [g.buffer(w + LINE_GAP) for r, gs in kept.items() if r != own for g in gs if near(g, w + LINE_GAP + 0.1)]
         ko = unary_union(ko)
         keep = line.intersection(B.inside.buffer(-w))
         keep = keep.difference(ko)
@@ -601,6 +599,8 @@ def check(path, keepouts=()):
         why = B.fill_conflicts(own, f)
         if why:
             bad.append(f'filled mark of {own}: {", ".join(why[:3])}')
+    inside = B.inside.buffer(1e-3)                                # these are the same for every line below
+    text_ko = text_ko.buffer(TEXT_GAP - 0.02) if text_ko is not None else None
     silk_by = {}
     for own, d, line, w in B.shapes:
         if line is not None:
@@ -613,14 +613,14 @@ def check(path, keepouts=()):
             continue
         g = line.buffer(w)
         why = [f'silk of {r}' for r, o in silk_by.items() if r != own and g.distance(o) < LINE_GAP - 0.02]
-        if not B.inside.buffer(1e-3).contains(g):
+        if not inside.contains(g):
             why.append('board edge')
         if g.distance(B.pad_ko) < -1e-6 or g.intersection(B.pad_ko).area > 1e-4:
             why.append('pad')
         for r, b in B.body.items():
-            if r != own and b is not None and not b.is_empty and g.intersection(b).area > 1e-4:
+            if r != own and b is not None and not b.is_empty and g.intersects(b) and g.intersection(b).area > 1e-4:
                 why.append('part ' + r)
-        if text_ko is not None and g.intersection(text_ko.buffer(TEXT_GAP - 0.02)).area > 1e-4:
+        if text_ko is not None and g.intersection(text_ko).area > 1e-4:
             why.append('text')
         if why:
             bad.append(f'line of {own or "board"} at {pt(d.GetStart())}: {", ".join(why[:3])}')
