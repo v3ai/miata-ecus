@@ -8,10 +8,10 @@ The one source is daughterboard/miata_ecu_daughter.kicad_pcb. Its parts, tracks,
 again. What changes on the way:
   - nets: a daughterboard-only net gets the box's name in front (/Outputs/INJ2_CL -> /Daughterboard/Outputs/INJ2_CL);
   - J1 / J2: where the half-holes were, same pins, same places, each connection point is a 1.6 mm copper disc on the top
-    and one on the bottom, under solder mask, joined through all layers by 0.3 mm vias that JLCPCB fills (four for power
+    and one on the bottom, under solder mask, joined through all layers by 0.3 mm vias, closed by the solder mask (four for power
     and ground, one for a signal). A track that ended off a half-hole's middle gets a short piece to the disc's middle;
-  - ground: the merged board has one ground pour a layer, over all of it, so the core's own five stay behind; its ground
-    pads keep their solid joint to the pour. The +3V3 pour on In4 is cut to the core's outline;
+  - ground: the merged board has one ground pour a layer, over all of it, so the core's own three stay behind; its ground
+    pads keep their solid joint to the pour. The +3V3 pour on In2 is cut to the core's outline;
   - the board outline stays behind, and pour fills are left out: KiCad fills them on the merged board.
 Works on the text of KiCad 7 files (like backport_copper.py), so an unchanged daughterboard gives an unchanged core.
 """
@@ -132,7 +132,7 @@ def core():
                 t = re.sub(r'    \(pad "\d+" smd circle .*?\(tstamp ([^)]*)\)\)\n', both_sides, t, flags=re.S)
                 t = t.replace('(attr through_hole ', '(attr smd ', 1)
                 t = t.replace('Castellated_1x40_P2.54mm', 'CorePorts_1x40_P2.54mm').replace(
-                    'Castellated edge, 40 plated half-holes, 2.54 mm pitch', 'The core\'s connection points: 40 discs on each side under solder mask, joined by filled vias, 2.54 mm pitch')
+                    'Castellated edge, 40 plated half-holes, 2.54 mm pitch', 'The core\'s connection points: 40 discs on each side under solder mask, joined by vias, 2.54 mm pitch')
                 t = re.sub(r'\(fp_line \(start [^)]*\) \(end [^)]*\)\s*\(stroke [^)]*\) \(type \w+\)\) \(layer "[FB]\.CrtYd"\) \(tstamp [^)]*\)\)\s*', '', t)
         elif k in ('version', 'generator', 'general', 'paper', 'title_block', 'layers', 'setup', 'net', 'property'):
             continue
@@ -167,7 +167,7 @@ def nodes(items):
 
 
 def node_vias(ports):
-    """what joins a connection point's two discs and the inner layers: 0.3 mm vias, small enough to be filled solid and covered.
+    """what joins a connection point's two discs and the inner layers: 0.3 mm vias, small enough to be plugged and covered by the solder mask.
     Four where power or ground goes through, one for a signal"""
     out = {}
     for ref, n, x, y, net in ports:

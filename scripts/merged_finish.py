@@ -14,7 +14,7 @@ import mb_rev21_finish as F
 from merged_areas import CORE, area, mm
 from mb_rev25 import novia
 
-F.CHECK = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu)
+F.CHECK = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
 
 
 def main(src, routed, dst):

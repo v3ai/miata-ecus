@@ -54,7 +54,7 @@ F=$D/fab; rm -rf $F; mkdir -p $F/gerbers $D/renders
 PRE=miata-ecu-$YEAR-merged-rev${REV}_
 sed -E '1s|for .*/([^/]+\.kicad_pcb) \*\*|for \1 **|' $TMP/drc_full.txt > $F/drc_report.txt
 sed "1s|^.*/\($P.kicad_pcb\)|\1|" $TMP/track_current.txt > $F/track_current.txt
-kicad-cli pcb export gerbers -l F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
+kicad-cli pcb export gerbers -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
   --subtract-soldermask --no-x2 -o $F/gerbers/ $B > /dev/null
 kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format gerberx2 -o $F/gerbers/ $B > /dev/null
 ( cd $F/gerbers && python3 -m zipfile -c ../${PRE}jlcpcb_gerbers.zip * ); rm -rf $F/gerbers
@@ -62,6 +62,5 @@ kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-m
 ( cd $D && kicad-cli sch export pdf -o ${P}_schematic.pdf $P.kicad_sch > /dev/null 2>&1 )
 bash $S/render.sh $B $D/renders/top_copper_silk.png F.Cu,F.SilkS,Edge.Cuts 2400
 bash $S/render.sh $B $D/renders/bottom_copper.png B.Cu,B.SilkS,Edge.Cuts 2400
-bash $S/render.sh $B $D/renders/inner_signal.png In2.Cu,In3.Cu,Edge.Cuts 2400
 rm -f $D/*.kicad_prl $D/fp-info-cache
 echo "exported merged/$YEAR"

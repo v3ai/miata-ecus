@@ -18,7 +18,7 @@ TWIN = ('VBAT_IN', 'OUT_INJ1', 'OUT_INJ2', 'OUT_INJ3', 'OUT_INJ4')
 MUST = ('VBAT_IN',)
 CLEAR, PAD_GAP, HOLE_GAP, EDGE = 0.2, 0.1, 0.45, 0.4        # mm
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
-CHECK = LAYERS                                          # layers looked at for other copper (merged_finish.py: all six)
+CHECK = LAYERS                                          # layers looked at for other copper (merged_finish.py: all four)
 KEEP = []                                               # removed items stay referenced, or pcbnew frees them twice
 
 

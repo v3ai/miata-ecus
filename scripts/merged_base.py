@@ -1,8 +1,8 @@
 """merged_base.py <year module> <motherboard.kicad_pcb (KiCad 7)> <merged.kicad_sch> <out.kicad_pcb>
 
 The motherboard's half of a merged board, before the core goes in (core_stamp.py): the released motherboard without its
-lands JD1 / JD2, tracks and vias, on six layers, its parts renumbered (merged_common.py) and tied to the merged schematic.
-The ground pour is on every layer (on In4 round the core's +3V3 pour). The net tie NT201 is put under J2-39/40.
+lands JD1 / JD2, tracks and vias, on four layers, its parts renumbered (merged_common.py) and tied to the merged schematic.
+The ground pour is on every layer (on In2 round the core's +3V3 pour). The net tie NT201 is put under J2-39/40.
 """
 import importlib
 import os
@@ -15,7 +15,7 @@ import core_stamp as CS
 import merged_common as MC
 
 NEW = lambda name: uuid.uuid5(uuid.NAMESPACE_URL, 'miata-ecus merged ' + name)                         # noqa: E731
-LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu')
+LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
 TIE_VIAS = ((-1.65, 0), (1.65, 0), (-1.65, 1.6), (0, 1.6), (1.65, 1.6))                               # round its ground pad
 
 
