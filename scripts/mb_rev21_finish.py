@@ -18,6 +18,7 @@ TWIN = ('VBAT_IN', 'OUT_INJ1', 'OUT_INJ2', 'OUT_INJ3', 'OUT_INJ4')
 MUST = ('VBAT_IN',)
 CLEAR, PAD_GAP, HOLE_GAP, EDGE = 0.2, 0.1, 0.45, 0.4        # mm
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
+CHECK = LAYERS                                          # layers looked at for other copper (merged_finish.py: all six)
 KEEP = []                                               # removed items stay referenced, or pcbnew frees them twice
 
 
@@ -82,7 +83,7 @@ def twin(b, v, areas, box, narrow=False):
                     drop.add(near_index(near, w))
             for k, t in enumerate(near):
                 for mine in [n] + links:
-                    for l in LAYERS:
+                    for l in CHECK:
                         if t.IsOnLayer(l) and mine.IsOnLayer(l) and t.GetEffectiveShape(l).Collide(mine.GetEffectiveShape(l), mm(CLEAR)):
                             if t.GetClass() == 'PCB_VIA' and net(t) == 'GND':
                                 drop.add(k)

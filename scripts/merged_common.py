@@ -21,6 +21,7 @@ PROJECTS = {'mb_na96': ('miata_ecu_9697', '1996-97')}          # year module -> 
 REVS = {'mb_na96': '0.1'}
 TIE = dict(ref='NT1', value='Heater ground', fp='NetTie:NetTie-2_SMD_Pad2.0mm', lcsc='', pads={'1': 'HTR_GND', '2': 'GND'},
            desc='Net tie, copper only: the one place where the wideband heater\'s return meets ground', side='F')
+MOVED = {'D5': (146.0, 80.0, 0)}            # off the daughterboard's notch, where it was the key that stops a module turned round
 TIE_AT = (125.29, 119.5, 270)              # under J2-39/40
 
 
@@ -53,5 +54,6 @@ def parts(module):
 
 def placement(module):
     P = {r: at for r, at in importlib.import_module(module).placement().items() if r not in LANDS}
+    P.update(MOVED)
     P['NT1'] = TIE_AT
     return {renumber(r): at for r, at in P.items()}
