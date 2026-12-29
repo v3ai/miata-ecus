@@ -4,9 +4,11 @@ usage: traces.py <board.kicad_pcb> <prefix>      writes <prefix>traces.json next
   nets:  [{w: 1 if the net is a plane or a pour over much of the board (only the pieces next to the part are lit), t: tracks, v: vias, z: pours}]
          tracks: x0 y0 x1 y1 width layer, vias: x y diameter, one flat list each, in 1/100 mm from the board file's (100, 50) corner;
          layer 0 top, 1 bottom, 2 inside. pours: [layer, outline, hole, ...], each a flat list of x y, left out for w
+         n: the net's name, c: p power, g ground, left out for signals
   parts: {reference: {net index: [pin, x, y, pin, x, y, ...]}}
+  pads:  {reference: [pin, net index or -1, x, y, width, height, turn in degrees, side (0 top, 1 bottom, 2 through the board), ...]}
 """
-import sys, os, json, math
+import sys, os, json, math, re
 import pcbnew
 
 BOARD, PRE = sys.argv[1], sys.argv[2]
@@ -43,18 +45,27 @@ for z in b.Zones():
         for i in range(f.OutlineCount()):
             n['z'].append([side(l), ring(f.Outline(i))] + [ring(f.Hole(i, h)) for h in range(f.HoleCount(i))])
 
-parts = {}
+parts, pads = {}, {}
+POWER = re.compile(r'\+|VBAT_IN$|AUX_VBAT$|HTR_PWR$|IAC_12V$|OCV_12V$|USB_VBUS$|V5_|WB_VDDA$|VCAP\d$|BUCK_SW$')      # supplies; an output that switches a load is a signal
 for f in b.GetFootprints():
     for p in f.Pads():
         c = p.GetNetCode()
         if c > 0 and p.IsOnCopperLayer(): parts.setdefault(f.GetReference(), {}).setdefault(c, []).extend([p.GetNumber(), X(p.GetPosition().x), Y(p.GetPosition().y)])
         if c > 0: net(c)
+        if p.IsOnCopperLayer() and p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
+            z = p.GetSize(); top, low = p.IsOnLayer(pcbnew.F_Cu), p.IsOnLayer(pcbnew.B_Cu)
+            pads.setdefault(f.GetReference(), []).append([p.GetNumber(), c, X(p.GetPosition().x), Y(p.GetPosition().y), round(z.x / 1e4), round(z.y / 1e4), round(p.GetOrientation().AsDegrees()) % 180, 2 if top and low else 1 if low else 0])
 
 ix = {c: i for i, c in enumerate(nets)}
+for c, n in nets.items():
+    n['n'] = b.FindNet(c).GetNetname().split('/')[-1]
+    if n['n'] in ('GND', 'HTR_GND'): n['c'] = 'g'
+    elif POWER.match(n['n']): n['c'] = 'p'
 for n in nets.values():
     if n['w']: n['z'] = []
     for k in ('w', 't', 'v', 'z'):
         if not n[k]: del n[k]
-json.dump(dict(nets=list(nets.values()), parts={r: {ix[c]: v for c, v in d.items()} for r, d in parts.items()}),
+json.dump(dict(nets=list(nets.values()), parts={r: {ix[c]: v for c, v in d.items()} for r, d in parts.items()},
+               pads={r: [x for q in v for x in (q[0], ix.get(q[1], -1), *q[2:])] for r, v in pads.items()}),
           open(f'{OUT}/{PRE}traces.json', 'w'), separators=(',', ':'))
 print('nets', len(nets), 'whole-board', sorted(b.FindNet(c).GetNetname() for c, n in nets.items() if n.get('w')), 'pours', sum(len(n.get('z', [])) for n in nets.values()), 'kB', os.path.getsize(f'{OUT}/{PRE}traces.json') // 1000)

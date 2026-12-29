@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Same look as the website's theme (website/theme/assets/base.css): black on white, Jost, hairlines, square corners.
-   Red marks the selected part and its traces, and nothing else. The board fills the left, a panel of one scrolling column the right;
+   The selected part's traces are red for power, blue for ground, green for signals; nothing else on the page has a colour. The board fills the left, a panel of one scrolling column the right;
    on phones the panel is a sheet under the board, so the board and a part's details are on the screen together. */
-:root{--black:#000;--white:#fff;--red:#e0261b;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;
+:root{--black:#000;--white:#fff;--red:#d3221a;--blue:#1c5fd6;--green:#0d7a33;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;
   --font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;--pad:24px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
@@ -56,15 +56,18 @@ ul{list-style:none}
 .views{position:absolute;inset:0;pointer-events:none;font-size:.9375rem;line-height:1.2}
 .views>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .hl{fill:none;stroke-linejoin:round}
-.hl.case{stroke:var(--white);stroke-width:5}
-.hl.line{stroke:var(--red);stroke-width:2.5}
+.hl.case{stroke:var(--black);stroke-width:5}
+.hl.line{stroke:var(--white);stroke-width:2.5}
 .hl.over{stroke:var(--black);stroke-width:1.5}
 .hl.over.case{stroke:var(--white);stroke-width:4.5}
 .behind .hl.line{stroke-dasharray:7 5}
-.pin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border:2px solid var(--white);border-radius:50%;
-  background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:20px;text-align:center}
-.pin.on{z-index:1;background:var(--red)}
-.name{position:absolute;left:0;top:0;padding:6px 10px 7px;background:var(--red);color:var(--white);font-weight:700;white-space:nowrap}
+.name{position:absolute;left:0;top:0;padding:6px 10px 7px;background:var(--white);border:1px solid var(--black);font-weight:700;white-space:nowrap}
+/* a net's name, on its trace and in the panel */
+.net{display:inline-block;padding:1px 6px 2px;background:var(--green);color:var(--white);font-weight:700;font-size:.8125rem;line-height:1.25;overflow-wrap:anywhere}
+.net.p{background:var(--red)} .net.g{background:var(--blue)} .net.nc{background:none;color:var(--muted);font-weight:400;padding-inline:0}
+#tags .net{position:absolute;left:0;top:0;font-size:11px;padding:0 4px 1px;white-space:nowrap;box-shadow:0 0 0 1px var(--white)}
+#tags .net.at{background:var(--white);color:var(--green);box-shadow:0 0 0 1.5px var(--green)}
+#tags .net.at.p{color:var(--red);box-shadow:0 0 0 1.5px var(--red)} #tags .net.at.g{color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
 .cams,.shows{position:absolute;bottom:16px;display:flex;pointer-events:auto;background:var(--white)}
 .cams{left:var(--pad);border:1px solid var(--black)}
 .cams button{min-height:38px;padding:0 14px;white-space:nowrap}
@@ -128,15 +131,12 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 .list h2{padding:24px var(--pad) 8px;border-bottom:1px solid var(--rule);font-weight:700;font-size:1rem;line-height:1.2}
 .row{border-bottom:1px solid var(--rule)}
 .row>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:44px;padding:8px var(--pad)}
-.row.has-num>button{grid-template-columns:24px minmax(0,1fr) auto}
 .row>button:hover{background:var(--hover)}
 .row>button:focus-visible{outline-offset:-4px}
-.num{width:24px;height:24px;border-radius:50%;background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:24px;text-align:center}
 .what{min-width:0;line-height:1.25}
 .what small{display:block;overflow:hidden;color:var(--muted);font-size:.875rem;text-overflow:ellipsis;white-space:nowrap}
 .ref{color:var(--muted);white-space:nowrap}
 .row.on>button,.row.on>button:hover{background:var(--black);color:var(--white);font-weight:700}
-.row.on .num{background:var(--red)}
 .row.on .ref{color:var(--white)}
 .row.on .what small{display:none}
 .row.on>button:focus-visible{outline-color:var(--white)}
@@ -147,6 +147,17 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 .part .desc{color:var(--muted);font-size:.9375rem;line-height:1.4;overflow-wrap:anywhere}
 .part .kv{margin-top:12px;border-top:1px solid var(--rule)}
 .shops{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.pinbox{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--black)}
+.part h3{margin:18px 0 6px;font-weight:700;font-size:1rem;line-height:1.2}
+.part .key{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pinlist{border-top:1px solid var(--rule)}
+.pinbox .pinlist{margin-top:10px}
+.pinlist button{display:grid;grid-template-columns:minmax(44px,auto) minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:34px;padding:4px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.25}
+.pinlist.to button{grid-template-columns:minmax(0,1fr) auto}
+.pinlist button:hover{background:var(--hover)}
+.pinlist button[aria-pressed="true"]{font-weight:700;background:var(--hover)}
+.part details summary{cursor:pointer;padding:8px 0;font-size:.9375rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.link{margin-top:10px;font-size:.9375rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .none{padding:20px var(--pad)}
 .none p+p{margin-top:6px;color:var(--muted)}
 
@@ -170,7 +181,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
   .cams button,.shows label{min-height:44px}
   .shows{left:50%;right:auto;top:4px;width:max-content;transform:translateX(-50%)}
   .kv>div{grid-template-columns:120px minmax(0,1fr)}
-  .shops a{display:inline-flex;align-items:center;min-height:44px} .shops{gap:0 16px;margin-top:6px}
+  .pinlist button,.link,.part details summary{min-height:44px} .shops a{display:inline-flex;align-items:center;min-height:44px} .shops{gap:0 16px;margin-top:6px}
   /* typing a search: the sheet covers the board until a part is chosen */
   .app.searching aside{position:absolute;z-index:5;inset:0;border-top:0}
   .app.searching :is(.pick,.intro){display:none}
@@ -209,7 +220,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
     <canvas id="c" tabindex="0" role="application" aria-label="3D model of the board. Arrow keys turn it, plus and minus zoom. Every part is also in the list."></canvas>
     <div class="views">
       <svg aria-hidden="true"><g id="over"></g><g id="sel"></g></svg>
-      <div id="pins" aria-hidden="true"></div>
+      <div id="tags" aria-hidden="true"></div>
       <div class="name" id="name" aria-hidden="true" hidden></div>
       <div class="cams" id="cams" role="group" aria-label="View">
         <button type="button" id="v-iso" aria-pressed="true">Angle</button>
@@ -347,7 +358,7 @@ scene.add(ground);
 // Each board: surface maps (<pre>top_*.webp ...), a merged component model (<pre>board.glb.gz.b64.txt) and a
 // parts table (<pre>parts.json: size, centre in board mm, rows with 3D pick boxes in board-local mm).
 // ---- what the panel says ----
-// A numbered item is also marked on the board. k: 'm:' and the part's ref;
+// k: 'm:' and the part's ref;
 // x: where along the part the mark goes (the middle if not given).
 const LSU = 'Bosch LSU 4.9 wideband oxygen sensor';
 const CARD = {name:'microSD socket', note:'For logging engine data to a microSD card.'};
@@ -389,7 +400,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-129';
+const ASSET_V = '?v=one-130';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -501,7 +512,6 @@ function placeAll(){
   for (const p of parts) if (!byRef.has(p.ref.toLowerCase())) byRef.set(p.ref.toLowerCase(), p);
   const pc = document.getElementById('partcount');
   if (pc) pc.textContent = b.rows ? `${b.rows.length - 2}, plus the two rows of test points` : '';
-  for (const q of pins) q.p = null;
   sun.shadow.camera.left = -110; sun.shadow.camera.right = 110;
   sun.shadow.camera.top = 110; sun.shadow.camera.bottom = -110;
   sun.shadow.camera.updateProjectionMatrix();
@@ -553,6 +563,7 @@ function addMarkings(pcb){
 
 // ---- selection ----
 const $ = id => document.getElementById(id);
+let selPin = '', wantedPin = '';                      // one pin of the selected part, one asked for in a link
 let selKey = '', wanted = '', overPart = null;       // the selected part, one asked for before its board has loaded, the one under the pointer
 const keyOf = p => 'm:' + p.ref;
 const partOf = k => k ? parts.find(p => keyOf(p) === k) : undefined;
@@ -560,21 +571,21 @@ const partOf = k => k ? parts.find(p => keyOf(p) === k) : undefined;
 const lookup = s => { const m = /^(d|mb|m)[:-](.+)$/i.exec(s);
   return m ? parts.find(p => keyOf(p).toLowerCase() === (m[1] + ':' + m[2]).toLowerCase()) : byRef.get(s.toLowerCase()); };
 const itemOf = k => { const M = model(), i = M.items.findIndex(x => x.k === k);
-  if (i >= 0) return {...M.items[i], n:i + 1};
+  if (i >= 0) return M.items[i];
   const e = M.more.find(x => x[0] === k); return e && {k, name:e[1]}; };
 
-function select(p, {fly = true, focus = false} = {}){
-  selKey = keyOf(p); wanted = ''; overPart = null;
+function select(p, {fly = true, focus = false, pin = ''} = {}){
+  selKey = keyOf(p); selPin = String(pin); wanted = ''; overPart = null;
   $('app').classList.remove('searching');
   renderList(); reveal(focus);
   if (fly) flyToPart(p);
   overlay(); saveLink(); hint(false);
-  const it = itemOf(selKey); $('said').textContent = `Selected ${it ? it.name + ', ' : ''}${p.ref}`;
+  const it = itemOf(selKey); $('said').textContent = `Selected ${it ? it.name + ', ' : ''}${p.ref}${selPin ? ` pin ${selPin}, ${netName(p.pcb, pinPads(p.pcb, p.ref, selPin)[0]?.net)}` : ''}`;
 }
 function deselect(){
   if (!selKey && !wanted) return;
   const k = selKey, had = $('list').contains(document.activeElement);
-  selKey = wanted = ''; renderList(); overlay(); saveLink();
+  selKey = selPin = wanted = ''; renderList(); overlay(); saveLink();
   if (had) { const b = rowButton(k); (b || $('q')).focus({preventScroll:!!b}); }
 }
 
@@ -582,11 +593,11 @@ function deselect(){
 // <pre>traces.json (viewer/traces.py) lists every net's copper and every part's pins, in 1/100 mm. Bright where the copper is in view,
 // faint where it runs under a part, inside the board or on the other side. Ground and 3.3 V cover whole layers, so of those only
 // the pieces from the part's own pins to the next via are lit.
-const litMats = [1, 0.4].map(o => new THREE.MeshBasicMaterial({color:new THREE.Color(1.7, 0.02, 0.02), side:THREE.DoubleSide, transparent:true, opacity:o,
-  depthWrite:false, depthTest:o === 1, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-16}));
+const litMats = Object.fromEntries(Object.entries({p:[1.5, 0, 0], g:[0, 0.12, 1.9], s:[0, 0.42, 0.02]}).map(([k, c]) => [k, [1, 0.55].map(o => new THREE.MeshBasicMaterial({
+  color:new THREE.Color(...c), side:THREE.DoubleSide, transparent:true, opacity:o, depthWrite:false, depthTest:o === 1, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-16}))]));
 let litKey = '', litMeshes = [];
 async function loadTraces(pcb){
-  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); requestRender(); }
+  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); if (partOf(selKey)?.pcb === pcb) { renderList(); if (selPin) flyToPart(partOf(selKey)); } requestRender(); }
   catch (err) { console.warn(err); }                     // the viewer works without them
 }
 // the pieces of a whole-layer net that leave these pins, up to their vias
@@ -606,11 +617,24 @@ function stubs(net, at){
   }
   return out;
 }
+// every pad: its part, pin number, net (-1: none), middle, size and turn in 1/100 mm and degrees, side (0 top, 1 bottom, 2 through)
+function padsOf(pcb){
+  const T = pcb.traces; if (!T || !T.pads) return [];
+  return pcb.pads ||= Object.entries(T.pads).flatMap(([ref, q]) => { const out = [];
+    for (let i = 0; i < q.length; i += 8) out.push({ref, no:String(q[i]), net:q[i + 1], x:q[i + 2], y:q[i + 3], w:q[i + 4], h:q[i + 5], a:q[i + 6] * Math.PI / 180, side:q[i + 7]}); return out; });
+}
+const pinPads = (pcb, ref, no) => padsOf(pcb).filter(q => q.ref === ref && q.no === no);
+const byPin = (a, b) => a.ref.localeCompare(b.ref, 'en', {numeric:true}) || a.no.localeCompare(b.no, 'en', {numeric:true});
+const onePerPin = q => { const seen = new Set(); return q.filter(p => p.no && !seen.has(p.ref + '|' + p.no) && seen.add(p.ref + '|' + p.no)).sort(byPin); };
+const netName = (pcb, i) => i >= 0 ? pcb.traces.nets[i].n : 'not connected';
+const netClass = (pcb, i) => i >= 0 ? pcb.traces.nets[i].c || 's' : 'nc';
+const corners = (q, g = 0) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const u = i * (q.w / 2 + g), v = j * (q.h / 2 + g), c = Math.cos(q.a), n = Math.sin(q.a); return [q.x + u * c + v * n, q.y - u * n + v * c]; });
 function litGeometry(pcb, nets){
   const pos = [], [cx, cz] = pcb.centre, Y = [1.63, -0.03, 0.8], tri = (y, ...p) => { for (let i = 0; i < 6; i += 2) pos.push(p[i] / 100 - cx, y, p[i + 1] / 100 - cz); };
   const disc = (x, y, r, h, n = 10) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI;
     tri(h, x, y, x + r * Math.cos(a), y + r * Math.sin(a), x + r * Math.cos(b), y + r * Math.sin(b)); } };
-  for (const {t = [], v = [], z = []} of nets) {
+  for (const {t = [], v = [], z = [], pads = []} of nets) {
+    for (const q of pads) for (const l of q.side === 2 ? [0, 1] : [q.side]) { const [A, B, C, D] = corners(q, 4); tri(Y[l], ...A, ...B, ...C); tri(Y[l], ...A, ...C, ...D); }
     for (let i = 0; i < t.length; i += 6) {
       const [x0, y0, x1, y1, w, l] = t.slice(i, i + 6), r = Math.max(w, 34) / 2, d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * r, ny = (x1 - x0) / d * r, h = Y[l];
       tri(h, x0 + nx, y0 + ny, x1 + nx, y1 + ny, x1 - nx, y1 - ny); tri(h, x0 + nx, y0 + ny, x1 - nx, y1 - ny, x0 - nx, y0 - ny);
@@ -627,15 +651,51 @@ function litGeometry(pcb, nets){
   return g;
 }
 function lightTraces(){
-  const p = partOf(selKey), key = p && p.pcb.traces ? selKey + p.pcb.pre : '';
+  const p = partOf(selKey), key = p && p.pcb.traces ? selKey + p.pcb.pre + '|' + selPin : '';
   if (key === litKey) return;
   litKey = key; for (const m of litMeshes) { m.removeFromParent(); m.geometry.dispose(); } litMeshes = [];
+  tags = []; $('tags').textContent = '';
   requestRender(); if (!key) return;
-  const pinsOf = (o, ref) => Object.entries(o.traces.parts[ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]); return [+i, at]; });
-  const nets = pinsOf(p.pcb, p.ref).map(([i, at]) => { const n = p.pcb.traces.nets[i]; return n.w ? stubs(n, at) : n; });
-  const draw = (o, nets) => { const g = litGeometry(o, nets); if (!g.attributes.position.count) return;
-    litMats.forEach((mat, i) => { const m = new THREE.Mesh(g, mat); m.renderOrder = 5 - i; o.group.add(m); litMeshes.push(m); }); };
-  draw(p.pcb, nets);
+  const o = p.pcb, T = o.traces, mine = selPin && pinPads(o, p.ref, selPin), at = l => l.map(q => [q.x, q.y, q.no]);
+  let nets;
+  if (mine) {                                            // one pin: its whole net and every pad on it. Of a net that fills a layer: the pads and the pieces down to it
+    const i = mine.length ? mine[0].net : -1, on = i >= 0 ? padsOf(o).filter(q => q.net === i) : mine;
+    nets = i < 0 ? [] : [{...(T.nets[i].w ? stubs(T.nets[i], at(on)) : T.nets[i]), i, pads:on}];
+    tags = onePerPin(on).filter(q => !(q.ref === p.ref && q.no === selPin)).map(q => ({text:`${q.ref} pin ${q.no}`, cls:'at ' + netClass(o, i), at:[[q.x, q.y, q.side]], up:13}));
+    const [cx, cy] = [mine[0]?.x, mine[0]?.y]; tags.sort((a, b) => Math.hypot(a.at[0][0] - cx, a.at[0][1] - cy) - Math.hypot(b.at[0][0] - cx, b.at[0][1] - cy));
+  } else {
+    nets = Object.entries(T.parts[p.ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]);
+      return {...(T.nets[i].w ? stubs(T.nets[i], at) : T.nets[i]), i:+i, from:at}; });
+    // each net's name goes on its own trace, best a few millimetres outside the part
+    const X0 = p.x0 * 100, X1 = p.x1 * 100, Y0 = p.y0 * 100, Y1 = p.y1 * 100;
+    tags = nets.map(n => { const c = [];
+      for (let k = 0; k < (n.t || []).length; k += 6) { const [a, b, d, e, , l] = n.t.slice(k, k + 6), m = Math.min(12, Math.ceil(Math.hypot(d - a, e - b) / 250));
+        for (let j = 0; j < m; j++) { const f = (j + 0.5) / m; c.push([a + (d - a) * f, b + (e - b) * f, l]); } }
+      const far = ([x, y, l]) => { const d = Math.hypot(Math.max(X0 - x, 0, x - X1), Math.max(Y0 - y, 0, y - Y1)); return (d < 60 ? 900 : Math.abs(d - 250)) + (l === 2 ? 300 : 0); };
+      c.sort((a, b) => far(a) - far(b)); const step = Math.max(1, Math.floor(c.length / 40));
+      return {text:T.nets[n.i].n, cls:netClass(o, n.i), at:[...c.slice(0, 12), ...c.slice(12).filter((_, k) => k % step === 0), ...n.from.map(q => [q[0], q[1], 0])], up:0}; })
+      .sort((a, b) => 'gps'.indexOf(a.cls) - 'gps'.indexOf(b.cls));
+  }
+  for (const c of 'pgs') { const g = litGeometry(o, nets.filter(n => netClass(o, n.i) === c)); if (!g.attributes.position.count) { g.dispose(); continue; }
+    litMats[c].forEach((mat, i) => { const m = new THREE.Mesh(g, mat); m.renderOrder = 5 - i; m.raycast = () => {}; o.group.add(m); litMeshes.push(m); }); }
+  tags = tags.slice(0, 120); $('tags').innerHTML = tags.map(t => `<span class="net ${t.cls}">${esc(t.text)}</span>`).join('');
+  [...$('tags').children].forEach((el, i) => { tags[i].el = el; tags[i].w = el.offsetWidth; tags[i].h = el.offsetHeight; });
+}
+// names never overlap: a trace whose name finds no room shows it when you zoom in
+let tags = [];
+function placeTags(cam, W, H, taken, off){
+  const p = partOf(selKey); if (!p) return;
+  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, below = cam.position.y < 0;
+  const own = taken.at(-1);                              // the part itself: covered only by a name with no copper outside it
+  const spot = (t, c, over) => { const q = toScreen(c[0] / 100 - cx + g.x, g.y + (below ? 0 : 1.6), c[1] / 100 - cz + g.z, cam, W, H); if (!q) return null;
+    const x0 = q[0] - t.w / 2, y0 = q[1] - t.h / 2 - t.up, r = [x0 - 2, y0 - 2, x0 + t.w + 2, y0 + t.h + 2];
+    return r[0] < 4 || r[1] < 4 || r[2] > W - 4 || r[3] > H - 62 || taken.some(o => !(over && o === own) && r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]) ? null : r; };
+  for (const t of tags) {
+    let r = null;
+    if (!off) { if (t.last !== undefined) r = spot(t, t.at[t.last]); for (let i = 0; !r && i < t.at.length; i++) if ((r = spot(t, t.at[i]))) t.last = i;
+      if (!r && t.cls !== 's' && !t.up) for (let i = 0; !r && i < t.at.length; i++) r = spot(t, t.at[i], true); }
+    t.el.hidden = !r; if (r) { taken.push(r); t.el.style.transform = `translate(${(r[0] + 2).toFixed(1)}px,${(r[1] + 2).toFixed(1)}px)`; }
+  }
 }
 
 // ---- marks over the picture: plain 2D, redrawn with each frame, so they stay sharp and never touch the 3D scene ----
@@ -660,58 +720,40 @@ function outline(p, cam, W, H){
   const xs = hull.map(q => q[0]), ys = hull.map(q => q[1]);
   return {hull, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
 }
-const path = pts => 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
-let pins = [];
-// is another part in front of this point? (from the side, the tall connectors hide most of the board)
-const sight = new THREE.Ray();
-function hidden(p, x, y, z){
-  sight.origin.copy(camera.position); sight.direction.set(x, y, z).sub(camera.position);
-  const d = sight.direction.length() - 1.5; sight.direction.normalize();
-  return parts.some(o => o !== p && o.box.max.y > 4 && sight.intersectBox(o.box, v3) && v3.distanceTo(sight.origin) < d);
+// the same for the selected pin: its pad, or the pads that share its number
+function padOutline(p, cam, W, H){
+  const q = pinPads(p.pcb, p.ref, selPin)[0]; if (!q) return null;
+  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, y = g.y + (cam.position.y < 0 ? -0.02 : 1.64);
+  const hull = corners(q, 12).map(([a, b]) => toScreen(a / 100 - cx + g.x, y, b / 100 - cz + g.z, cam, W, H)); if (hull.includes(null)) return null;
+  const xs = hull.map(q => q[0]), ys = hull.map(q => q[1]);
+  return {hull, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
 }
-// the case's outside in the scene, while it is shown; where the MAP sensor's hose leaves it (board mm across, mm up)
-const HOSE = [100.16, 7.7];
+const path = pts => 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
+// the case's outside in the scene, while it is shown
 function caseBox(){
   const g = curCase(); return g && g.visible ? CASES[YEARS[year].box].box.clone().translate(g.position) : null;
-}
-function buildPins(){
-  $('pins').innerHTML = model().items.map((it, i) => `<div class="pin" data-k="${it.k}" hidden>${i + 1}</div>`).join('');
-  pins = [...$('pins').children].map((el, i) => ({el, k:el.dataset.k, x:model().items[i].x ?? 0.5, p:null, at:null}));
 }
 function overlay(){
   const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
   camera.updateMatrixWorld(); lightTraces();
   const boxed = caseBox();
-  const sel = partOf(selKey), below = camera.position.y < 0, o = sel && outline(sel, camera, W, H);
+  const sel = partOf(selKey), below = camera.position.y < 0, whole = sel && outline(sel, camera, W, H), o = selPin && whole && padOutline(sel, camera, W, H) || whole;
   $('sel').innerHTML = o ? `<path class="hl case" d="${path(o.hull)}"/><path class="hl line" d="${path(o.hull)}"/>` : '';
   $('sel').classList.toggle('behind', below || !!boxed); // every part sits on top: seen from below, or inside the case, the outline is dashed
   const ov = overPart && overPart !== sel && outline(overPart, camera, W, H);
   $('over').innerHTML = ov ? `<path class="hl over case" d="${path(ov.hull)}"/><path class="hl over" d="${path(ov.hull)}"/>` : '';
-  const name = $('name');
-  const small = W < 640;                                 // no room for a name on a phone: the mark turns red, the sheet names it
+  const name = $('name'), taken = [];
+  const small = W < 640;                                 // no room for a name on a phone: the sheet names it
   name.hidden = !(o && !small && o.x1 > 0 && o.x0 < W && o.y1 > 0 && o.y0 < H);
   if (!name.hidden) {
-    const it = itemOf(selKey); name.textContent = it ? it.name : `${sel.ref}  ${sel.value}`;
+    const it = itemOf(selKey); name.textContent = selPin ? `${sel.ref} pin ${selPin}  ${netName(sel.pcb, pinPads(sel.pcb, sel.ref, selPin)[0]?.net)}` : it ? it.name : `${sel.ref}  ${sel.value}`;
     const w = name.offsetWidth, h = name.offsetHeight;
     const x = Math.max(8, Math.min(W - w - 8, (o.x0 + o.x1) / 2 - w / 2)), above = o.y0 - h - 8;
     const y = above > 8 ? above : Math.min(H - h - 8, o.y1 + 8);
-    name.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    name.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; taken.push([x, y, x + w, y + h]);
   }
-  const showParts = $('t-parts').checked;
-  for (const q of pins) {
-    q.p ||= partOf(q.k);
-    const b = q.p && q.p.box; q.at = null;
-    if (b && boxed) {                                    // only what is reached from outside is marked, at its opening
-      const ref = refIn(q.k).replace(/^(J|U)20(\d)$/, '$1$2'), front = ref === 'J1', z = front ? boxed.min.z : boxed.max.z;
-      if (/^m:[A-Z]+2\d\d$/.test(q.k) && (small || q.k !== selKey) && (front ? camera.position.z < z : camera.position.z > z))
-        q.at = toScreen(ref === 'U2' ? HOSE[0] + boxed.min.x - CASES[YEARS[year].box].box.min.x : (b.min.x + b.max.x) / 2, ref === 'U2' ? HOSE[1] : (b.min.y + b.max.y) / 2, z, camera, W, H);
-    } else if (b && !below && (small || q.k !== selKey)) {
-      const at = [b.min.x + (b.max.x - b.min.x) * q.x, showParts ? b.max.y : q.p.pcb.group.position.y + 1.6, (b.min.z + b.max.z) / 2];
-      if (!showParts || !hidden(q.p, ...at)) q.at = toScreen(...at, camera, W, H);
-    }
-    q.el.hidden = !q.at; q.el.classList.toggle('on', q.k === selKey);
-    if (q.at) q.el.style.transform = `translate(${q.at[0].toFixed(1)}px,${q.at[1].toFixed(1)}px)`;
-  }
+  if (o) taken.push([o.x0, o.y0, o.x1, o.y1]);
+  placeTags(camera, W, H, taken, !!boxed);
   const away = !anim && !atHome();
   for (const id in VIEWS) { const on = String(!away && home.id === id), b = $(id); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
   $('v-reset').hidden = !away;
@@ -726,12 +768,11 @@ function renderModel(){
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('scale').textContent = M.size;
   $('case-wrap').hidden = false;
-  buildPins(); renderList();
+  renderList();
 }
-function rowHtml(k, {n, name, small, ref}){
+function rowHtml(k, {name, small, ref}){
   const on = k === selKey, p = on && partOf(k);
-  return `<li class="row${n ? ' has-num' : ''}${on ? ' on' : ''}"><button type="button" data-k="${esc(k)}" aria-expanded="${on}">`
-    + (n ? `<span class="num" aria-hidden="true">${n}</span>` : '')
+  return `<li class="row${on ? ' on' : ''}"><button type="button" data-k="${esc(k)}" aria-expanded="${on}">`
     + `<span class="what">${esc(name)}${small ? `<small>${esc(small)}</small>` : ''}</span><span class="ref">${esc(ref)}</span></button>`
     + (p ? partHtml(p) : '') + '</li>';
 }
@@ -740,7 +781,7 @@ const refIn = k => k.slice(k.indexOf(':') + 1);
 function partRow(p, withBoard){
   const k = keyOf(p), it = itemOf(k);
   const small = [it ? p.value : '', p.desc || (it ? '' : p.fp)].filter(Boolean).join(' · ');
-  return rowHtml(k, {n:0, name:it ? it.name : p.value, small, ref:p.ref});
+  return rowHtml(k, {name:it ? it.name : p.value, small, ref:p.ref});
 }
 function renderList(){
   const M = model(), list = $('list'), v = $('q').value.trim();
@@ -754,7 +795,7 @@ function renderList(){
   } else {
     const p = partOf(selKey);
     h = (p && !itemOf(selKey) ? `<ul>${partRow(p, false)}</ul>` : '')
-      + `<h2>Main parts</h2><ul>${M.items.map((it, i) => rowHtml(it.k, {n:i + 1, name:it.name, ref:refIn(it.k)})).join('')}</ul>`
+      + `<h2>Main parts</h2><ul>${M.items.map(it => rowHtml(it.k, {name:it.name, ref:refIn(it.k)})).join('')}</ul>`
       + `<h2>More parts</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:n, ref:refIn(k)})).join('')}</ul>`;
   }
   list.innerHTML = h;
@@ -789,15 +830,33 @@ function shopLinks(p){
   return '<p class="shops"><span class="visually-hidden">Find this part at</span>'
     + L.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('') + '</p>';
 }
+const chip = (pcb, i) => `<span class="net ${netClass(pcb, i)}">${esc(netName(pcb, i))}</span>`;
+const more = (rows, n, what, cls) => { const ul = r => `<ul class="pinlist${cls}">${r.join('')}</ul>`;
+  return rows.length <= n + 3 ? ul(rows) : ul(rows.slice(0, n)) + `<details><summary>${rows.length - n} more ${what}</summary>${ul(rows.slice(n))}</details>`; };
+// the selected pin and everything on its net
+function pinHtml(p){
+  const o = p.pcb, i = pinPads(o, p.ref, selPin)[0]?.net ?? -1, on = i < 0 ? [] : onePerPin(padsOf(o).filter(q => q.net === i)).filter(q => q.ref !== p.ref || q.no !== selPin);
+  const kind = {p:'Power', g:'Ground', s:'Signal'}[netClass(o, i)];
+  const rows = on.map(q => { const r = partOf('m:' + q.ref), it = itemOf('m:' + q.ref);
+    return `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}"><span>${esc(it ? it.name : r ? r.value : '')}</span><span>${esc(q.ref)} pin ${esc(q.no)}</span></button></li>`; });
+  return `<div class="pinbox"><p class="value">Pin ${esc(selPin)} ${chip(o, i)}</p>`
+    + `<p class="desc">${i < 0 ? 'This pin is not connected to anything.' : `${kind}. Connected to ${on.length} other ${on.length === 1 ? 'pin' : 'pins'}${o.traces.nets[i].w ? ', through a copper layer that covers the board' : ''}.`}</p>`
+    + (rows.length ? more(rows, 12, 'pins', ' to') : '') + `<button type="button" class="link" data-pin="${esc(p.ref)}|">Back to all of ${esc(p.ref)}</button></div>`;
+}
+function pinsHtml(p){
+  const l = onePerPin(padsOf(p.pcb).filter(q => q.ref === p.ref)); if (!l.length) return '';
+  const rows = l.map(q => `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}" aria-pressed="${q.no === selPin}"><span>${esc(q.no)}</span><span>${chip(p.pcb, q.net)}</span></button></li>`);
+  return `<h3>Pins</h3><p class="key"><span class="net p">power</span><span class="net g">ground</span><span class="net">signal</span></p>` + more(rows, 12, 'pins', '');
+}
 function partHtml(p){
   const it = itemOf(keyOf(p)), kv = [];
   if (p.mfr) kv.push(['Maker', p.mfr]);
   if (p.mpn) kv.push(['Part number', p.mpn]);
   if (p.lcsc) kv.push(['LCSC number', p.lcsc]);
   kv.push(['Footprint', p.fp], ['Position', `${((p.x0+p.x1)/2).toFixed(1)}, ${((p.y0+p.y1)/2).toFixed(1)} mm from the top left`]);
-  return '<div class="part">' + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (it && it.note ? `<p>${esc(it.note)}</p>` : '')
+  return '<div class="part">' + (selPin && p.pcb.traces ? pinHtml(p) : '') + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (it && it.note ? `<p>${esc(it.note)}</p>` : '')
     + (p.desc ? `<p class="desc">${esc(p.desc)}</p>` : '') + shopLinks(p)
-    + `<dl class="kv">${kv.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b).replace(/_/g, '_<wbr>')}</dd></div>`).join('')}</dl></div>`;
+    + `<dl class="kv">${kv.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b).replace(/_/g, '_<wbr>')}</dd></div>`).join('')}</dl>${pinsHtml(p)}</div>`;
 }
 
 // ---- search ----
@@ -832,6 +891,8 @@ $('q-clear').addEventListener('click', () => { const s = sheet.matches; clearSea
 
 const list = $('list');
 list.addEventListener('click', e => {
+  const w = e.target.closest('button[data-pin]');
+  if (w) { const [ref, pin] = w.dataset.pin.split('|'), p = partOf('m:' + ref); if (p) select(p, {pin, fly:keyOf(p) !== selKey, focus:true}); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
   if (b.dataset.k === selKey) return deselect();
   const p = partOf(b.dataset.k);
@@ -854,6 +915,7 @@ addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('menu').open) { $('menu').open = false; $('menu').firstElementChild.focus(); }
   else if (document.activeElement === q && (q.value || $('app').classList.contains('searching') && sheet.matches)) { clearSearch(); if (sheet.matches) q.blur(); }
+  else if (selPin) select(partOf(selKey), {fly:false});
   else if (selKey || wanted) deselect();
   else if (q.value) clearSearch();
 });
@@ -865,12 +927,13 @@ function saveLink(){
   u.searchParams.set('board', YEARS[year].slug); u.searchParams.delete('design');
   if (caseOn()) u.searchParams.set('case', 'on'); else u.searchParams.delete('case');
   if (p) u.searchParams.set('part', byRef.get(p.ref.toLowerCase()) === p ? p.ref : keyOf(p).replace(':', '-')); else u.searchParams.delete('part');
+  if (p && selPin) u.searchParams.set('pin', selPin); else u.searchParams.delete('pin');
   try { history.replaceState(null, '', u); } catch {}
 }
 function readLink(){
   const s = new URLSearchParams(location.search), b = (s.get('board') || '').replace('–', '-');
   for (const y in YEARS) if (YEARS[y].slug === b) year = y;       // an old link (1989-95, a draft) opens the first board
-  wanted = (s.get('part') || '').trim();
+  wanted = (s.get('part') || '').trim(); wantedPin = (s.get('pin') || '').trim();
   $('t-case').checked = s.get('case') === 'on';
 }
 
@@ -895,10 +958,10 @@ async function bring(){
   }
   placeAll(); arrived();
   loadingEl.hidden = true;
-  if (selKey && !partOf(selKey)) { selKey = ''; saveLink(); }
+  if (selKey && !partOf(selKey)) { selKey = selPin = ''; saveLink(); }
   const n = parts.length; $('q').placeholder = `Search ${n} parts`;
   renderList();
-  if (wanted) { const p = lookup(wanted); wanted = ''; if (p) select(p); }
+  if (wanted) { const p = lookup(wanted), pin = wantedPin; wanted = wantedPin = ''; if (p) select(p, {pin}); }
   overlay(); hint(true);
 }
 function caseFailed(){
@@ -916,7 +979,7 @@ function arrived(){               // the chosen board is on the stage, perhaps s
 let shownOnce = false;
 async function switchYear(y){
   if (y === year) return;
-  year = y; selKey = ''; wanted = ''; overPart = null; loadingEl.classList.remove('failed');
+  year = y; selKey = selPin = ''; wanted = ''; overPart = null; loadingEl.classList.remove('failed');
   renderModel(); placeAll();
   $('scroll').scrollTop = 0;
   await bring();
@@ -952,39 +1015,55 @@ function partAt(ev){
 }
 function flat(q){ const y = q.pcb.group.position.y;
   return q._flat || (q._flat = new THREE.Box3(new THREE.Vector3(q.box.min.x, y + 1.55, q.box.min.z), new THREE.Vector3(q.box.max.x, y + 1.65, q.box.max.z))); }
-// the numbered marks first: they sit on top of the picture
-function pinAt(ev){
-  const r = canvas.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, reach = ev.pointerType === 'touch' ? 22 : 13;
-  let best = null, bd = reach;
-  for (const q of pins) if (q.at) { const d = Math.hypot(q.at[0] - x, q.at[1] - y); if (d <= bd) { best = q; bd = d; } }
-  return best && partOf(best.k);
+// the pad under the pointer: what is really touched there has to be low on the board (a pad, a lead's foot, a chip part's end), or a pin's tail underneath
+function padAt(ev){
+  const o = board(); if (!o.group || !o.traces || curCase()?.visible) return null;
+  partAt(ev);                                            // aims the ray
+  const meet = ray.intersectObject(o.group, true).find(h => h.object.visible); if (!meet) return null;
+  const q = o.group.worldToLocal(meet.point.clone()), low = q.y < 0.3; if (low ? q.y < -5 : q.y > 2.45) return null;
+  const x = (q.x + o.centre[0]) * 100, y = (q.z + o.centre[1]) * 100, slack = ev.pointerType === 'touch' ? 25 : 8; let best = null, bd = 1e9;
+  for (const c of padsOf(o)) { if (!c.no || c.side !== 2 && (c.side === 1) !== low) continue;
+    const dx = x - c.x, dy = y - c.y, u = Math.abs(dx * Math.cos(c.a) - dy * Math.sin(c.a)), v = Math.abs(dx * Math.sin(c.a) + dy * Math.cos(c.a));
+    if (u > c.w / 2 + slack || v > c.h / 2 + slack) continue;
+    const d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = c; } }
+  if (!best) return null;
+  const px = canvas.clientHeight / (2 * Math.tan(camera.fov * Math.PI / 360) * meet.distance);           // too small to aim at from here: the whole part
+  return Math.min(best.w, best.h) / 100 * px < (ev.pointerType === 'touch' ? 9 : 4) ? null : best;
 }
-const hit = ev => pinAt(ev) || partAt(ev);
 const tip = $('tip');
-let downAt = null;
+let downAt = null, resting = 0;
 function hover(p){ if (p !== overPart) { overPart = p; overlay(); } }
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; hover(null); tip.hidden = true; hint(false); });
 canvas.addEventListener('pointermove', e => {
   if (e.buttons || e.pointerType === 'touch') { tip.hidden = true; return; }
-  const p = hit(e);
+  const p = partAt(e);
   if (p) {
     const r = canvas.getBoundingClientRect(), it = itemOf(keyOf(p)), x = e.clientX - r.left, y = e.clientY - r.top;
     tip.textContent = it ? `${it.name} (${p.ref})` : `${p.ref}  ${p.value}`; tip.hidden = false;
     tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
   } else tip.hidden = true;
   canvas.classList.toggle('picking', !!p); hover(p);
+  clearTimeout(resting); resting = setTimeout(() => {      // at rest over a pad: which pin it is
+    const c = padAt(e); if (!c) return;
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    tip.textContent = `${c.ref} pin ${c.no}: ${netName(board(), c.net)}`; tip.hidden = false; canvas.classList.add('picking');
+    tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
+  }, 70);
 });
-canvas.addEventListener('pointerleave', () => { tip.hidden = true; hover(null); });
+canvas.addEventListener('pointerleave', () => { clearTimeout(resting); tip.hidden = true; hover(null); });
 canvas.addEventListener('pointerup', e => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > (e.pointerType === 'touch' ? 9 : 4)) return;
-  const p = hit(e); if (p) { if (keyOf(p) !== selKey) select(p, {fly:false}); } else deselect();
+  clearTimeout(resting);
+  const c = padAt(e), own = c && partOf('m:' + c.ref);
+  if (own) { if (selKey !== keyOf(own) || selPin !== c.no) select(own, {fly:false, pin:c.no}); return; }
+  const p = partAt(e); if (p) { if (keyOf(p) !== selKey || selPin) select(p, {fly:false}); } else deselect();
 });
 canvas.addEventListener('wheel', () => hint(false), {passive:true});
 // one line of help until the board is first touched
 let hinted = false;
 function hint(show){
   if (hinted) return;
-  $('status').textContent = show ? (matchMedia('(pointer: coarse)').matches ? 'Drag to turn, pinch to zoom, tap a part' : 'Drag to turn, scroll to zoom, click a part') : '';
+  $('status').textContent = show ? (matchMedia('(pointer: coarse)').matches ? 'Drag to turn, pinch to zoom, tap a part or a pin' : 'Drag to turn, scroll to zoom, click a part or a pin') : '';
   if (!show) hinted = true;
 }
 
@@ -1046,6 +1125,13 @@ for (const id in VIEWS) $(id).addEventListener('click', () => { stopSpin(); goHo
 $('v-reset').addEventListener('click', () => { stopSpin(); goHome(true, 'v-iso'); $('v-iso').focus(); });
 // move in only if the part cannot be seen well from where the camera is, or is on its way to
 function flyToPart(p){
+  const pad = selPin && p.pcb.traces && pinPads(p.pcb, p.ref, selPin)[0];
+  if (pad) {                                             // close enough to see the pin among its neighbours
+    const c = new THREE.Vector3(pad.x / 100 - p.pcb.centre[0], 1.6, pad.y / 100 - p.pcb.centre[1]).add(p.pcb.group.position), u = pad.side === 1;
+    ground.visible = !light;
+    if (camera.position.distanceTo(c) > 60 || (camera.position.y < 0) !== u) flyTo(c, c.clone().addScaledVector(new THREE.Vector3(-0.2, u ? -0.9 : 0.9, 0.4), 48 / Math.min(1, camera.aspect)));
+    return;
+  }
   const W = canvas.clientWidth, H = canvas.clientHeight, cam = camera.clone();
   if (homing) { cam.position.copy(home.pos); cam.lookAt(home.tgt); }
   cam.updateMatrixWorld();
