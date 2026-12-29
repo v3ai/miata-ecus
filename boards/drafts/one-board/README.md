@@ -31,3 +31,5 @@ between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the 
 On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: one warning, on C53:
 it joins the ground pour through one spoke instead of two, and has its own track to a ground via as well. Currents were calculated for the motherboard halves only
 (all under 10 C rise).
+
+Simulation and verification, with the list of what to fix: [verification/](verification/README.md).

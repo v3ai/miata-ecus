@@ -15,10 +15,12 @@ item links to them.
 - [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
   [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
   daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
+- [ ] **Carry out the findings of the 2026-12-29 simulation and verification** of the combined boards: 4 must-fix, 10 should-fix, firmware lines and
+  measurements, in one [list](boards/drafts/one-board/verification/README.md).
 - [ ] **Heater fuse F201 (F1 on the older motherboards): 5 A hold / 10 A trip does not look right** (raised 2026-12-29; reopens D3 below, which kept
   the 5 A part). It feeds only the wideband sensor's heater, through plug contacts rated 3 A, so a fault of 5 to 10 A can run without tripping it. Against
   a smaller resettable one: the 4 A part holds 2.65 A at 60 °C, under the 3 A warm-up. Look at a limit on the warm-up current in the firmware with a
-  smaller fuse, a one-time or blade fuse (holds its rating better when hot), and an electronic high-side switch with a set current limit. The bench measurements WB-06 and WB-07 decide the size.
+  smaller fuse, a one-time or blade fuse (holds its rating better when hot), and an electronic high-side switch with a set current limit. **Suggested 2026-12-29: 2920L330/33GR (C19078757), 3.3 A hold / 5.5 A trip, same pads**; measure a hot warm-up (WB-07). The bench measurements WB-06 and WB-07 decide the size.
 - [ ] **Buy sample throttle sensors** (Bosch 0 280 122 001 type, [list](additional-parts/tps-bracket/README.md#the-sensor)): two or three cheap makes and one Bosch, and sweep-test them.
 - [ ] **The released 1989-95 board drives the wrong fan wire on early cars:** 1R is the main radiator fan's relay, not the second fan
   (Mazda 1990 workshop manual, page F-129), and 1L is empty. The car's own thermoswitch still runs the fan. Correct the 1R wording in the README and INSTALL.
@@ -188,9 +190,8 @@ tested yet are under *Build and test on hardware*.
   is the bench check of Q20 in the same fault at 24 V).
   Decided 2026-12-22 (D4): accept it. The repair is in [BUILD.md](BUILD.md#6-flash-the-on-board-wideband), end of section 6
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
-- [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
-  resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
-  ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
+- [x] **"The wideband runs its sensor about 40 °C cold" (N12) was wrong** (2026-12-29): the simulation assumed 1.2 ms per half cycle; the firmware's ADC
+  settings give about 0.2 ms, so about 776 °C against 780. Do not apply a calibration ([wideband check](boards/drafts/one-board/verification/wideband.md)).
 - [ ] **Processor's analog supply filter is in the wrong place:** C12 and ferrite FB1 are 8 to 9 mm from the processor's VDDA pin (U1 pin 22). The
   readings work; move them beside the pin at the next daughterboard layout ([NEXT-REV.md](review/2026-11/NEXT-REV.md)).
 - [ ] **Stock outputs that nothing drives** (OUT-26): the purge solenoid on 1989-95 (2X), the pressure-regulator solenoid on 1994-95 (2R) and the
