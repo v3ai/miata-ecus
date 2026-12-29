@@ -8,7 +8,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 T_EAR, T = 3.8, 10.16                 # ears; whole part (sets how deep the shaft reaches into the sensor: keep)
 BORE, NOSE, NOSE_DEEP = 10.2, 15.2, 2.55     # shaft (8 mm) clearance; recess for the sensor's nose and O-ring (Bosch: 15.1 D10, at least 2.3 deep)
 BOLT = (30.5, -24.5)                  # sensor screws, above and below the shaft, tapped M4 through (Bosch data sheet, 0 280 122 001)
-R_SLOT, W_SLOT, A_SLOT, SPAN = 34.89, 4.4, 53.0, 16.8   # slots: radius, width, direction, degrees between end centres
+R_SLOT, W_SLOT, A_SLOT, SPAN = 34.9, 5.2, 53.0, 20.0   # slots: radius, width, direction, degrees between end centres
 R_DISC, R_EAR, W_EAR = 21.2, 42.4, 22.0
 
 def base():
@@ -54,7 +54,7 @@ dim_v(42, 0, BOLT[0], '%.2f' % BOLT[0]); dim_v(42, BOLT[1], 0, '%.2f' % -BOLT[1]
 def note(t, xy, to): ax.annotate(t, xy, to, fontsize=10, arrowprops=dict(arrowstyle='->', lw=.7), va='center')
 u = lambda r, d: (r * math.cos(math.radians(d)), r * math.sin(math.radians(d)))
 note('2 x tapped M4 x 0.7, through', (-2, BOLT[0] + 1.5), (-40, 44)); note('Ø%.1f through\nØ%.1f x %.2f deep, from this side' % (BORE, NOSE, NOSE_DEEP), u(NOSE / 2, 200), (-54, -8))
-note('2 x slot %.1f wide on R%.2f\n%.1f° between end centres' % (W_SLOT, R_SLOT, SPAN), u(R_SLOT, A_SLOT - 5), (24, 46)); note('R%.1f' % R_EAR, u(R_EAR, 242), (-38, -38)); note('ears %.1f thick' % T_EAR, u(27, 232), (-52, -22)); note('R%.1f' % R_DISC, u(R_DISC, 160), (-40, 18)); note('R12.8', u(12.8, 175), (-30, 5)); note('2 x R6.6', (4.7, BOLT[1] - 4.6), (14, -38))
+note('2 x slot %.1f wide on R%.1f\n%.1f° between end centres' % (W_SLOT, R_SLOT, SPAN), u(R_SLOT, A_SLOT - 6), (24, 46)); note('R%.1f' % R_EAR, u(R_EAR, 242), (-38, -38)); note('ears %.1f thick' % T_EAR, u(27, 232), (-52, -22)); note('R%.1f' % R_DISC, u(R_DISC, 160), (-40, 18)); note('R12.8', u(12.8, 175), (-30, 5)); note('2 x R6.6', (4.7, BOLT[1] - 4.6), (14, -38))
 ax.plot([0, u(48, A_SLOT)[0]], [0, u(48, A_SLOT)[1]], 'k-.', lw=.4); ax.text(5, 14.5, '%.0f° from\nhorizontal' % A_SLOT, fontsize=8, ha='center')
 ax.text(-52, -44, 'ear width %.1f, corners R2.5' % W_EAR, fontsize=10)
 ax.set_xlim(-56, 50); ax.set_ylim(-50, 50); ax.set_aspect('equal'); ax.axis('off'); ax.set_title('Seen from the sensor side', fontsize=11)

@@ -36,14 +36,27 @@ Not at DigiKey, Mouser, Newark or Arrow, going by a search. RockAuto's SKP SKTH3
 Buyers of cheap BMW-type sensors report noisy signals. Try samples first, against a genuine Bosch: sweep each one slowly and look for jumps
 or dropouts, cold and hot. Then sweep every sensor before it goes in a kit.
 
-## Before ordering
-**Prototype: not tried on a car.** Print it and fit it before ordering any in metal. To check:
-- the throttle shaft turns freely in the 10.2 mm bore through its whole travel (metal does not give as plastic does);
-- the shaft reaches the sensor and turns it, and the sensor's seal sits in the recess;
-- the two stock switch screws reach through the 3.8 mm ears, and the slots line up with their holes;
-- the stock plug reaches the sensor.
+## Does it fit the stock throttle body?
+**Very likely, but not proven: nobody has fitted this aluminum part yet.** What each fit rests on:
 
-Compared with the printed original: same bore, slots, screw positions and thickness; Bosch's own hole spacing; tapped M4 holes instead of pockets for hex nuts, and
+| Fit | Ours | Evidence |
+|---|---|---|
+| Sensor to bracket | 30.5 / 24.5 mm, M4 | Bosch's data sheet; the printed mount has 30.48 / 24.51 |
+| Bracket to throttle body | screws 69.8 mm apart, slots 5.2 mm wide | an adapter [tested on an NA6 throttle body](https://www.thingiverse.com/thing:4773854) has 69.82, the printed mount 69.78, [another](https://www.thingiverse.com/thing:4861803) 68.96. One [rough plate](https://www.thingiverse.com/thing:2217150) has 76.2; its sensor holes are 3 % off as well |
+| Shaft into the sensor | keyed | "the right shaft fitting", "fits the shaft end" ([owner, 2013](https://www.miataturbo.net/megasquirt-18/another-tps-option-90-93mt-tps4185-75375/)) |
+| Shaft length | sensor 10.16 mm off the throttle body | bolted straight on, the shaft is too long (same thread); two separately drawn mounts, both pictured on cars, use 10.16 |
+| Plug | stock plug, no rewiring | pictured plugged in; a 1990 car ran it with 5 V on 1N, ground on 2D and the signal on 2L, as our board does (same thread, page 2) |
+
+## Before ordering any in metal
+Print the STL and try it on a 1.6 manual throttle body, with the sensor that will be in the kit:
+1. Measure on the throttle body: spacing of the two switch screws, how far the shaft sticks out, its diameter and its flat.
+2. Bolt it on by hand. It must sit flat with nothing forced, and the shaft must not touch the bracket or the end of the sensor.
+3. **Safety: the sensor must never stop the throttle.** It has internal end stops 95 degrees apart. Before starting the engine, work the throttle slowly from closed to
+   fully open: it must reach both of its own stops and snap shut freely. If it does not, turn the bracket in its slots.
+4. Read the sensor in TunerStudio: a smooth sweep, not pinned at either end. The signal may fall as the throttle opens; the calibration handles that.
+5. Tighten and repeat 3 and 4. Sensor screws M4 x 12; stock switch screws 1.6 to 2.4 Nm (Mazda's 1990 manual, page F-137).
+
+Compared with the printed original: same bore, slot position and thickness; wider and longer slots; Bosch's own hole spacing; tapped M4 holes instead of pockets for hex nuts, and
 a plainer outline that stays inside the original's, so all of it can be cut from one side.
 
 Adapted from [Mazda Miata NA Variable TPS Mount](https://www.thingiverse.com/thing:3414132) by nicholaschase29, licensed under
