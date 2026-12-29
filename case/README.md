@@ -13,9 +13,10 @@ ECU cases for 3D printing, shaped like the stock ones: one for each current moth
 | Current 1989-95 (rev 0.27) | [`new-1989-95`](new-1989-95) | frame, two lids |
 | Current 1996-97 (rev 0.22) and 1999-2000 (rev 0.24) | [`new-1996-2000`](new-1996-2000) | shell, one lid |
 | Current 2001-05 (rev 0.23) | [`new-2001-05`](new-2001-05) | shell, one lid |
+| Combined board drafts: 1989-93 and 1994-95, 1996-97 and 1999-2000, 2001-05 | [`one-1989-95`](one-1989-95), [`one-1996-2000`](one-1996-2000), [`one-2001-05`](one-2001-05) | as above, the hose hole 14.7 mm further left |
 
 Each folder has the pieces as STL, already turned the way they print, `gauge.stl` to try the bracket holes first, and `assembly.step` with all pieces in place for changes in CAD.
-The 3D viewer shows the current boards' cases: tick *Case* on a complete ECU (`viewer_export.py` makes its models).
+The 3D viewer shows the combined boards' cases: tick *Case* (`viewer_export.py` makes its models).
 
 <img src="pictures/ordered-1996-97.jpg" width="49%" alt="The case for the ordered 1996-97 board, apart and closed"> <img src="pictures/new-1989-95.jpg" width="49%" alt="The case for the current 1989-95 board, apart and closed">
 

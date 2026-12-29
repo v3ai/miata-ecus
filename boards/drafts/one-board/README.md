@@ -27,6 +27,12 @@ between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the 
 - 1N (idle contact), 1R (EGR solenoid) and 2L (rear defroster relay) are not connected. The shared board tied 2L to an analog input.
 - From a redrawn 1994 wiring diagram; no Mazda original has been found for 1994-95.
 
+## Changed on 2026-12-29
+- No printed outline round the daughterboard part.
+- The MAP sensor stands 14.74 mm further left: 4.7 mm from USB-C, the same as USB-C from the add-on plug. CAN and USB pass left of its leads. The hose hole moves
+  with it: cases `one-...` in [`case/`](../../../case/README.md).
+- BOOT and RESET are XUNPU TS-1088-AR02016 (C720477, a JLCPCB basic part): 3.9 x 3.0 x 2.0 mm with a black 1.8 mm button in a metal frame, instead of 6 x 6 x 5 mm.
+
 ## Checked
 On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: one warning, on C53:
 it joins the ground pour through one spoke instead of two, and has its own track to a ground via as well. Currents were calculated for the motherboard halves only

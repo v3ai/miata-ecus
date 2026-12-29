@@ -1,7 +1,8 @@
 # Simulation and verification of the combined boards, 2026-12-29
 
 Six checks on the five boards with the 60 mm daughterboard part, starting from the parts and connections in the board files. Everything is simulated,
-calculated or read from data sheets: **nothing has been measured on hardware.** Details: [supply](supply.md), [outputs](outputs.md), [inputs](inputs.md),
+calculated or read from data sheets: **nothing has been measured on hardware.** The MAP sensor and the two
+buttons moved or changed after these checks; the design rules and netlists were run again, the simulations were not. Details: [supply](supply.md), [outputs](outputs.md), [inputs](inputs.md),
 [wideband](wideband.md), [copper, heat, manufacturing](copper.md), [parts, pins, harness](parts.md).
 
 ## Must be fixed before a board is built

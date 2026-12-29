@@ -12,7 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import case as C
 
 
-def things(key):
+MAP_ONE = -14.74                       # the combined boards: the MAP sensor's place against the current motherboards'
+
+
+def things(key, dx_map=0):
     """{name: (x0, y0, z0, x1, y1, z1)} for one motherboard with its daughterboard on it"""
     b = C.DATA[key]; age = key.split('-')[0]; d = C.DATA['daughterboard-' + age]; W, H = b['size']; out = {}
     for r, p in b['parts'].items():
@@ -23,9 +26,9 @@ def things(key):
         out['header'] = (x0, y0, 1.6, x1, back, z1)
     else:                                                                                # the housing stands on low feet that reach past its ends
         out['header'] = (P[0] - 3.85, y0, 5.5, P[1] + 3.85, back, z1); out['header feet'] = (x0, back - 8.5, 1.6, x1, back, 5.6)
-    x0, y0, z0, x1, y1, z1 = out.pop('U2')                                               # MAP sensor: body 8 mm, strap under the board, leads, hose barb
+    x0, y0, z0, x1, y1, z1 = out.pop('U2'); x0 += dx_map; x1 += dx_map                                               # MAP sensor: body 8 mm, strap under the board, leads, hose barb
     if age == 'new':
-        out['MAP body'] = (x0, y0 + 4, 1.6, x1, y1 - 11, z1); out['MAP leads'] = (112, y0, -2, 126, y0 + 4, 3.4); out['MAP barb'] = (112.4, y1 - 11.2, 5.2, 117.4, y1, 10.2)
+        out['MAP body'] = (x0, y0 + 4, 1.6, x1, y1 - 11, z1); out['MAP leads'] = (112 + dx_map, y0, -2, 126 + dx_map, y0 + 4, 3.4); out['MAP barb'] = (112.4 + dx_map, y1 - 11.2, 5.2, 117.4 + dx_map, y1, 10.2)
         out['MAP strap'] = (x0 + 2, y0 + 11.5, z0, x1 - 2, y0 + 16.5, 0)
     else:
         out['MAP body'] = (x0 + 11, y0, 1.6, x1 - 4, y1, z1); out['MAP leads'] = (x1 - 4, 135.2, -2, x1, 148.9, 3.4); out['MAP barb'] = (x0, 135.5, 5.2, x0 + 11.2, 148.6, 10.2)
@@ -54,7 +57,7 @@ def vol(a, b):
 def run(name):
     c = C.Case(name); parts = c.parts(); body = parts['frame' if c.frame else 'shell']; lids = [p for k, p in parts.items() if 'lid' in k]; bad = []
     for key in c.s['boards']:
-        b = C.DATA[key]; T = things(key)
+        b = C.DATA[key]; T = things(key, MAP_ONE if name.startswith('one-') else 0)
         plate = lambda z0, z1: cq.Workplane('XY').polyline([(x, -y) for x, y in b['outline']]).close().extrude(z1 - z0).translate((0, 0, z0))
         if vol(plate(-60, 1.59), body) > .01:
             bad.append(f'{key}: the board does not go in')
@@ -102,7 +105,7 @@ def run(name):
                 bad.append(f'{n}, {at:.1f}: only {gap:.2f} mm to the next insert')
             tip = c.bore(wall, at, z, 5, 8.5, 0)                                          # a screw that sticks through by 2.5 mm
             for key in c.s['boards']:
-                for r, q in things(key).items():
+                for r, q in things(key, MAP_ONE if name.startswith('one-') else 0).items():
                     if vol(tip, solid(q)) > .01:
                         bad.append(f'{key}: the screw at {n}, {at:.1f} reaches {r}')
     print(f'{name:18s} bracket inserts: {sum(len(h) for _, h in c.m5.values())}, least plastic to another insert {least:.2f} mm')
