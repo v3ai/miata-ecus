@@ -23,8 +23,15 @@ Prices found on 2026-12-29, shipping not included:
 | Automega 150061510 | $3.36 (cars245) |
 | Topran 205 631 | $7.33 (cars245) |
 | Delphi SS10992-12B1 | $8.81 (cars245) |
+| Made-in-China, for Hyundai 35170-22010 | $8.00 from 10, $7.50 from 100, $6.00 from 500 [China Runtong](https://china-runtong.en.made-in-china.com/product/gtwpaSqOfUcs/China-Throttle-Position-Sensor-TPS-480ee1008051-471q1l1107800-35170-22001-35170-22010-35170-23000.html) |
+| Famous Brand ECC1099, closeout, 30-day warranty | $12.95 [RockAuto](https://www.rockauto.com/en/catalog/kia,2000,sportage,2.0l+l4,1434280,fuel+&+air,throttle+position+sensor+(tps),5136) |
+| Holstein 2TPS0087 | $19.36 (RockAuto) |
+| Walker 2001332 | $23.79 (RockAuto) |
+| Standard TH291, Beck/Arnley 1580486, Wells 5S5504 | $30.79, $31.89, $33.99 (RockAuto) |
 | Bosch 0 280 122 001 | $24.76 (cars245) |
 | Kia 0K24718911 | about $50 |
+
+Not at DigiKey, Mouser, Newark or Arrow, going by a search. RockAuto's SKP SKTH366 and Dorman 977404 are listed for other Hyundai numbers: do not assume they fit.
 
 Buyers of cheap BMW-type sensors report noisy signals. Try samples first, against a genuine Bosch: sweep each one slowly and look for jumps
 or dropouts, cold and hot. Then sweep every sensor before it goes in a kit.
