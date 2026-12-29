@@ -5,7 +5,7 @@
   images/annotated_motherboard_<years>.jpg   the motherboard alone: daughterboard lands, fuses, jumpers and option links
   images/header_pinouts.png                  where pin 1 is on J5 and J2 (pad positions from the PCB file)
 
-The board pictures are the 3D viewer (viewer/index.html) looking straight down; the label positions are the viewer's
+The board pictures are the 3D viewer (viewer/all_boards.html) looking straight down; the label positions are the viewer's
 own part boxes projected through its camera, so a label always points at the real part.
 
 usage: scripts/annotate.py --three <dir> [--out images] [--only 8995 ...] [--no-boards] [--no-pinouts]
@@ -273,7 +273,7 @@ def boards(args):
         route.fulfill(path=f, content_type='application/javascript') if os.path.exists(f) else route.abort()
 
     def page_with_handles(route):
-        body = open(os.path.join(VIEWER, 'index.html'), encoding='utf-8').read()
+        body = open(os.path.join(VIEWER, 'all_boards.html'), encoding='utf-8').read()
         i = body.rindex('</script>')
         route.fulfill(body=body[:i] + EXPORT + body[i:], content_type='text/html; charset=utf-8')
 
@@ -281,16 +281,16 @@ def boards(args):
         b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
         pg = b.new_page(viewport={'width': 1500, 'height': 1500}, device_scale_factor=1)
         pg.route('https://cdn.jsdelivr.net/**', cdn)
-        pg.route('**/index.html', page_with_handles)
+        pg.route('**/all_boards.html', page_with_handles)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(f'http://127.0.0.1:{port}/index.html')
+        pg.goto(f'http://127.0.0.1:{port}/all_boards.html')
         pg.wait_for_function("document.getElementById('loading').hidden", timeout=600000)
         pg.add_style_tag(content=CSS); time.sleep(3)
         jobs = []          # composed afterwards, in a second browser: this one is busy software-rendering WebGL
         for y in args.only or list(YEARS):
             suffix, name, folder, _, _ = YEARS[y]
-            rev = open(os.path.join(VIEWER, 'index.html'), encoding='utf-8').read().split(f"'{y}': {{")[1].split("rev:'")[1].split("'")[0]
+            rev = open(os.path.join(VIEWER, 'all_boards.html'), encoding='utf-8').read().split(f"'{y}': {{")[1].split("rev:'")[1].split("'")[0]
             foot = (f'Drawn from the design files: {name} motherboard rev {rev}, daughterboard rev {DAUGHTER_REV}. '
                     'The oxygen sensor plug, the MAP sensor and the heater fuse are simplified models. scripts/annotate.py redraws this picture.')
             for bare in (False, True):

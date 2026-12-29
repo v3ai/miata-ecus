@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>3D board viewer – Singularity Boards</title>
-<meta name="description" content="Turn the Miata ECU boards around in 3D and look up every part, for each model year from 1989 to 2005.">
+<meta name="description" content="Turn the newest one-board Miata ECU design around in 3D and look up every part, for each model year from 1989 to 2005.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Jost: the rest of the website. IBM Plex Mono: only the lettering drawn on the chips in the 3D model -->
@@ -98,9 +98,7 @@ aside{position:relative;display:flex;flex-direction:column;min-width:0;min-heigh
 .seg{display:flex}
 .seg button{flex:1 1 0;min-height:46px;padding:0 4px;text-align:center;font-size:.9375rem;line-height:1.1;white-space:nowrap}
 .seg button+button{border-left:1px solid var(--black)}
-.seg.years button{flex:1 1 auto}
-.seg.kind button{flex:1 1 auto;padding:0 2px;white-space:normal;font-weight:700;font-size:.75rem;letter-spacing:.02em;text-transform:uppercase}
-.seg.years{border-top:1px solid var(--black)}
+.seg.years button{flex:1 1 auto;padding:0 2px;font-size:.8125rem}
 .seg button:hover{background:var(--hover)}
 .seg button[aria-pressed="true"]{background:var(--black);color:var(--white)}
 .seg button:focus-visible{outline-offset:-5px}
@@ -222,7 +220,6 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
       </div>
       <div class="shows" role="group" aria-label="Show">
         <label id="case-wrap" hidden><input type="checkbox" id="t-case"> Case</label>
-        <label id="lift-wrap" hidden><input type="checkbox" id="t-lift"> <span>Lift<span class="long"> daughterboard</span></span></label>
         <label><input type="checkbox" id="t-parts" checked> Parts</label>
         <label><input type="checkbox" id="t-spin"> Rotate</label>
       </div>
@@ -235,29 +232,17 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 
   <aside aria-label="Board and parts">
     <div class="pick">
-      <div class="seg kind" role="group" aria-label="What to show">
-        <button type="button" id="m-d" aria-pressed="true">Daughterboard</button>
-        <button type="button" id="m-a" aria-pressed="false">Two boards</button>
-        <button type="button" id="m-o" aria-pressed="false">One board</button>
-        <button type="button" id="m-n" aria-pressed="false">Drafts</button>
-      </div>
       <div class="seg years" id="years" role="group" aria-label="ECU for model years">
-        <button type="button" data-y="8995" aria-pressed="false">1989–95</button>
+        <button type="button" data-y="8993" aria-pressed="true">1989–93</button>
+        <button type="button" data-y="9495" aria-pressed="false">1994–95</button>
         <button type="button" data-y="9697" aria-pressed="false">1996–97</button>
         <button type="button" data-y="9900" aria-pressed="false">1999–2000</button>
         <button type="button" data-y="0105" aria-pressed="false">2001–05</button>
       </div>
-      <div class="seg years" id="drafts" role="group" aria-label="Draft layout" hidden>
-        <button type="button" data-n="aligned" aria-pressed="true">Aligned</button>
-        <button type="button" data-n="dial" aria-pressed="false">Dial</button>
-        <button type="button" data-n="grid" aria-pressed="false">Grid</button>
-        <button type="button" data-n="temple" aria-pressed="false">Temple</button>
-        <button type="button" data-n="river" aria-pressed="false">River</button>
-      </div>
     </div>
     <div class="scroll" id="scroll">
       <div class="intro">
-        <h1 id="title">Daughterboard</h1>
+        <h1 id="title">1989–93 ECU</h1>
         <p id="subtitle"></p>
         <p class="sale" id="sale"></p>
         <details class="facts">
@@ -362,143 +347,59 @@ scene.add(ground);
 // Each board: surface maps (<pre>top_*.webp ...), a merged component model (<pre>board.glb.gz.b64.txt) and a
 // parts table (<pre>parts.json: size, centre in board mm, rows with 3D pick boxes in board-local mm).
 // ---- what the panel says ----
-// A numbered item is also marked on the board. k: which board the part is on (mb motherboard, d daughterboard) and its ref;
+// A numbered item is also marked on the board. k: 'm:' and the part's ref;
 // x: where along the part the mark goes (the middle if not given).
 const LSU = 'Bosch LSU 4.9 wideband oxygen sensor';
 const CARD = {name:'microSD socket', note:'For logging engine data to a microSD card.'};
-const LIGHTS = {name:'Status lights', note:'Five lights, named on the board: RUN, COMM, WARN, ERR and PWR. This one is PWR. ERR, the red one, means a fault.'};
+const LIGHTS = {name:'Status lights', note:'Five lights, from the top: RUN, COMM, WARN, ERR and PWR. This one is PWR. ERR, the red one, means a fault. The two below them belong to the wideband controller.'};
 const CPU = {name:'Main processor', note:'Runs the engine, with the rusEFI firmware.'};
 const WBO = {name:'Wideband controller', note:`The second processor. It runs the ${LSU}.`};
-const DAUGHTER = {
-  title:'Daughterboard', page:'Daughterboard in 3D', size:'125 × 70.5 mm',
-  sub:'The module that runs the engine. It is the same for every model year, and is soldered flat onto the motherboard for your car. The one-board design has the same circuit built in.',
-  sale:'This is the newest design, rev 0.17. The boards on sale are an earlier revision: <a href="../index.html#shop">see the shop</a>.',
-  specs:[['Size','125 × 70.5 mm, 1.6 mm thick'],['Layers','4: signal, ground, 3.3 V, signal'],
-         ['Processors','STM32F407VGT6 for the engine, STM32F103C8 for the wideband'],
-         ['Outputs','8 low-side drivers (injectors, idle, VVT, boost, alternator), 7 protected relay, lamp and tach drivers, 4 ignition outputs'],
-         ['Edges','J1, power and outputs. J2, sensors, communication and wideband. Plated half-holes, soldered flat onto the motherboard.'],
-         ['Parts','<span id="partcount"></span>']],
-  notes:'The parts are KiCad’s 3D models, at their placed positions. The crystals, buttons and card socket are drawn to their datasheet sizes.',
-  items:[{k:'d:U1', ...CPU}, {k:'d:U102', ...WBO},
-    {k:'d:Q1', name:'Injector drivers', note:'The first of four, Q1 to Q4. Each limits its current and shuts down if it overheats.'},
-    {k:'d:U6', name:'Coil drivers', note:'U6 and U7 make the four 5 V ignition signals.'},
-    {k:'d:Q9', name:'Relay, lamp and tach drivers', note:'The first of seven protected outputs. This one is for the fuel pump.'},
-    {k:'d:J4', ...CARD}, {k:'d:D5', ...LIGHTS},
-    {k:'d:SW2', name:'Buttons', note:'This one is RESET. BOOT is next to it.'},
-    {k:'d:U2', name:'5 V supply', note:'Makes 5 V from the car’s 12 V.'},
-    {k:'d:J1', name:'Edge J1: power and outputs', x:0.02}, {k:'d:J2', name:'Edge J2: sensors and communication', x:0.02}],
-  more:[['d:D46','Injector clamp'],['d:Q101','Oxygen sensor heater driver'],['d:U8','Knock sensor amplifier'],['d:U9','Crank and cam (VR) inputs, spare'],
-        ['d:U10','CAN bus transceiver'],['d:U11','Level shifter'],['d:U15','3.3 V clamp']],
-};
-// one motherboard per harness family; all share the daughterboard and its position
-// slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
+// one board per year range: boards/drafts/one-board/one<key>.kicad_pcb. slug: its name in a link (?board=1996-97), also the shop's product
 const YEARS = {
-  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm',
-           slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
-           extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
-                  ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
-  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.22', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
-           slug:'1996-97', car:'NA Miata with OBD-II', sold:[['1996–97','1996-97']],
-           extra:[['D1','Idle valve diode']]},
-  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.24', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
-           slug:'1999-2000', car:'NB Miata', sold:[['1999–2000','1999-2000']],
-           extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
-  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.23', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true, box:'new-2001-05', boxSize:'160 × 169 × 34 mm',
-           slug:'2001-05', car:'NB Miata with VVT', sold:[['2001–05','2001-05']],
-           extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode'],['D1','Idle valve diode']]},
+  '8993': {name:'1989–93', chassis:'NA6', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm', slug:'1989-93', car:'1.6 NA Miata',
+           extra:[['R228','Throttle sensor 5 V link'],['R238','Injector 3 link (one wire per injector)'],['R239','Injector 4 link (one wire per injector)'],['JP205','Tach jumper'],['JP206','Airflow meter wire jumper'],['D202','VVT output diode']]},
+  '9495': {name:'1994–95', chassis:'NA8', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm', slug:'1994-95', car:'1.8 NA Miata',
+           extra:[['JP205','Tach jumper'],['D202','VVT output diode']]},
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm', slug:'1996-97', car:'NA Miata with OBD-II', extra:[]},
+  '9900': {name:'1999–2000', chassis:'NB1', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
+           slug:'1999-2000', car:'NB Miata', extra:[['F202','Idle valve fuse']]},
+  '0105': {name:'2001–05', chassis:'NB2, VVT', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true, box:'new-2001-05', boxSize:'160 × 169 × 34 mm', slug:'2001-05', car:'NB Miata with VVT',
+           extra:[['F202','Idle valve fuse'],['F203','VVT valve fuse'],['D202','VVT valve diode']]},
 };
-function assembly(y){
-  const Y = YEARS[y];
-  return {title:`${Y.name} ECU`, page:`${Y.name} ECU in 3D`, size:`154 × ${Y.prov ? 159 : 161.5} mm`,
-    sub:`The complete ECU for the ${Y.car}: the daughterboard soldered onto its motherboard. `
-      + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : '')
-      + (Y.prov ? `The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
-    sale:`This is the newest design. The boards on sale are an earlier revision: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
-    specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
-           ['Daughterboard', 'Rev 0.17, 125 × 70.5 mm, 4 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
+function model(){
+  const Y = YEARS[year], size = `154 × ${Y.prov ? 159 : 161.5} mm`;
+  return {title:`${Y.name} ECU`, page:`${Y.name} ECU in 3D`, size,
+    sub:`The newest design for the ${Y.car}: the whole ECU on one board.` + (Y.prov ? ` The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
+    sale:`Work in progress: not built or tested, and not for sale. It will change. The boards on sale are an earlier, two-board design: <a href="../products/plug-in-ecu-${Y.slug}.html">${Y.name}</a>.`,
+    specs:[['Board', `Draft (${Y.chassis}), ${size}, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')], ['Layers','4: signal, ground, 3.3 V and ground, signal'],
+           ['Processors','STM32F407VGT6 for the engine, STM32F103C8 for the wideband'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],
+           ['Test points','Two rows of 40 plated holes, J1 and J2, where the two halves of the circuit meet.'],
            ['Case', `Our own design for 3D printing, close to the stock case: ${Y.boxSize}. Not printed or tried yet, and not included with a board.`],
-           ['Parts','<span id="partcount"></span>']],
+           ['Checked','KiCad’s design rules: nothing left unconnected, no spacing errors. Not built or fitted.'], ['Parts','<span id="partcount"></span>']],
     notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
       + 'The oxygen sensor plug, the MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
-    items:[{k:'mb:J1', name:'Harness plug', note:'The car’s own ECU plugs go in here.'},
-      {k:'mb:U2', name:'MAP sensor', note:'Takes the vacuum hose from the intake manifold.'},
-      {k:'mb:J2', name:'Oxygen sensor plug', note:`For a ${LSU} on AEM’s X-Series sensor harness (30-3427). The wire colours are printed beside it.`},
-      {k:'mb:J4', name:'USB-C', note:'For the laptop: tuning and firmware updates.'},
-      {k:'mb:J5', name:'Add-on header', note:'20 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
-      {k:'d:D5', ...LIGHTS}, {k:'d:J4', ...CARD}, {k:'d:U1', ...CPU}, {k:'d:U102', ...WBO}],
-    more:[['mb:F1','Oxygen sensor heater fuse'],['mb:F4','Add-on 12 V fuse'], ...Y.extra.map(([r, n]) => ['mb:' + r, n]),
-          ['mb:JD1','Solder lands, top edge (JD1)'],['mb:JD2','Solder lands, bottom edge (JD2)']]};
+    items:[{k:'m:J201', name:'Harness plug', note:'The car’s own ECU plugs go in here.'},
+      {k:'m:U202', name:'MAP sensor', note:'Takes the vacuum hose from the intake manifold.'},
+      {k:'m:J202', name:'Oxygen sensor plug', note:`For a ${LSU} on AEM’s X-Series sensor harness (30-3427). The wire colours are printed beside it.`},
+      {k:'m:J204', name:'USB-C', note:'For the laptop: tuning and firmware updates.'},
+      {k:'m:J205', name:'Add-on header', note:'20 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
+      {k:'m:D5', ...LIGHTS}, {k:'m:J4', ...CARD}, {k:'m:U1', ...CPU}, {k:'m:U102', ...WBO}],
+    more:[['F201','Oxygen sensor heater fuse'],['F204','Add-on 12 V fuse'],['D201','Idle valve diode'],['D205','Boost valve diode'], ...Y.extra, ['Q1','Injector driver'],['D46','Injector clamp'],
+          ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
-// the merged board: the daughterboard's circuit laid out on the motherboard itself. The motherboard's parts are numbered from 201 there
-const ONE_REV = {'8995':'0.1', '9697':'0.4', '9900':'0.1', '0105':'0.1'};
-const onOne = k => 'm:' + (k.startsWith('d:') ? k.slice(2) : k.slice(3).replace(/\d+$/, n => +n + 200));
-function oneBoard(y){
-  const Y = YEARS[y], A = assembly(y), layers = '4: signal, ground, 3.3 V and ground, signal';
-  return {title:`${Y.name} ECU on one board`, page:`${Y.name} ECU on one board in 3D`, size:A.size,
-    sub:`The next design for the ${Y.car}: the daughterboard’s circuit is built into the motherboard, so there is no module to solder on. The white outline shows where it is. `
-      + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : ''),
-    sale:`A design only: none has been built or tested yet, and it is not for sale. The boards on sale are two boards: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
-    specs:[['Board', `Rev ${ONE_REV[y]} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')], ['Layers', layers],
-           ['Test points', 'Two rows of 40 plated holes, J1 and J2, where the two halves of the circuit meet.'], ...A.specs.slice(2)],
-    notes:A.notes,
-    items:A.items.map(i => ({...i, k:onOne(i.k)})),
-    more:[...A.more.filter(([k]) => !/:JD\d/.test(k)).map(([k, n]) => [onOne(k), n]), ['m:D205', 'Boost valve diode'], ['m:J1','Test points, top row (J1)'], ['m:J2','Test points, bottom row (J2)']]};
-}
-// drafts of new layouts: work in progress, replaced as they improve (boards/drafts/). aligned: two boards for every year; the others are
-// the 1996–97 ECU on one board
-const DRAFTS = {
-  aligned:{name:'Aligned'},
-  dial:{name:'Dial', version:'second draft', count:294, idea:'The parts stand in rings round the processor like the marks on a gauge, each output and sensor named on the rim. The wideband is a second, smaller dial. The back shows one engine cycle: firing order, valve timing and the crank and cam pulses.',
-        note:'Not being taken further for now.', plugs:'In the same order as on today’s one-board design'},
-  grid:{name:'Grid', version:'first draft', count:313, idea:'Laid out like a printed page: the output drivers stand in one row at the top and everything else hangs below them in sixteen equal columns, with the processor in the middle.',
-        note:'Not being taken further for now.', plugs:'In a new order, so the case openings would change'},
-  temple:{name:'Temple', version:'first draft', count:313, idea:'Laid out like the front of a temple: a row of small output drivers on top, the big drivers below as columns, and the processor on the centre line.',
-          note:'Not being taken further for now.', plugs:'In a new order, so the case openings would change'},
-  river:{name:'River', version:'first draft', count:313, idea:'The layout explains itself: signals flow from the sensors on the left to the outputs on the right, and power flows down the middle.',
-         note:'Not being taken further for now.', plugs:'In the same order as on today’s one-board design'},
-};
-function alignedBoards(y){
-  const Y = YEARS[y], A = assembly(y);
-  return {...A, title:`Draft: Aligned, ${Y.name}`, page:`Aligned, a draft layout for ${Y.name}, in 3D`,
-    sub:`The two boards for the ${Y.car}, laid out again: parts in straight rows in line with the pins they serve, wider battery tracks, and 263 parts on the daughterboard instead of 334. One daughterboard still fits every year. This is the one being worked on.`,
-    sale:'Work in progress: not built or tested, and not for sale. It will change.',
-    specs:[['Motherboard', `Draft for ${Y.name} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, same outline and plugs as today’s`],
-           ['Daughterboard', 'Draft for every year, 125 × 70.5 mm, 4 layers. Same outline and edge pins as today’s.'],
-           ...A.specs.slice(2, 4), ['Checked', 'KiCad’s design rules: no errors, nothing left unconnected. Not built or fitted.'], A.specs.at(-1)]};
-}
-function draftBoard(n){
-  const D = DRAFTS[n], A = oneBoard('9697');
-  return {title:`Draft: ${D.name}`, page:`${D.name}, a draft layout, in 3D`, size:A.size,
-    sub:`${D.idea} A new layout for the 1996–97 ECU on one board. ${D.note}`,
-    sale:'Work in progress: not finished, built or tested, and not for sale. It will change.',
-    specs:[['Board', `${D.version[0].toUpperCase() + D.version.slice(1)}, 154 × 159 mm`], ['Layers', '4: signal, ground, 3.3 V, signal'],
-           ['Bottom plugs', D.plugs], ['Checked', 'KiCad’s design rules: no errors, nothing left unconnected. The firmware has not been run on it.'],
-           ['Parts','<span id="partcount"></span>']],
-    notes:A.notes, items:A.items.filter(i => i.k !== 'm:D5').concat([{k:'m:D5', name:'Status lights', note:'Named on the board. This one is PWR.'}]),
-    more:[['m:F201','Oxygen sensor heater fuse'],['m:F204','Add-on 12 V fuse'],['m:Q1','Injector driver'],['m:Q9','Relay driver'],['m:U2','5 V supply']]};
-}
-const aligned = () => mode === 'n' && draft === 'aligned';       // the draft that is two boards, for every year
-const two = () => mode === 'a' || aligned();
-const one = () => mode === 'o' || mode === 'n' && !aligned();       // a single PCB on the stage: the merged board or a draft
-const dB = () => aligned() ? PCBS.ald : PCBS.d;                   // the daughterboard
-const model = () => mode === 'a' ? assembly(year) : mode === 'o' ? oneBoard(year) : aligned() ? alignedBoards(year) : mode === 'n' ? draftBoard(draft) : DAUGHTER;
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=d017-mb027-m04-n2';
-const PCBS = {d:{pre:'', daughter:true}, ald:{pre:'ald_', daughter:true}};
-for (const y in YEARS) { PCBS['mb' + y] = {pre:`mb${y}_`}; PCBS['m' + y] = {pre:`m${y}_`, one:true}; PCBS['ald' + y] = {pre:`ald${y}_`}; }
-for (const n in DRAFTS) if (n !== 'aligned') PCBS[n] = {pre:`${n}_`, one:true};
-let year = '8995', mode = 'd', draft = 'aligned';         // d: the daughterboard, a: two boards, o: one board, n: a draft
-const curMB = () => aligned() ? PCBS['ald' + year] : mode === 'n' ? PCBS[draft] : PCBS[(mode === 'o' ? 'm' : 'mb') + year];        // the motherboard, or the one board
+const ASSET_V = '?v=one-125';
+const PCBS = {};
+for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
+let year = '8993';
+const board = () => PCBS[year];
 // The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
 const CASE_V = '?v=c0.2';
 const CASES = {};
-const caseOn = () => mode !== 'd' && mode !== 'n' && document.getElementById('t-case').checked;
+const caseOn = () => document.getElementById('t-case').checked;
 const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded
-const STACK = 1.7;                       // daughterboard underside above the motherboard underside: 1.6 board + 0.1 solder (rev 0.13: castellated, soldered flat; was 12.6 on sockets)
-const DAUGHTER_AT = [14.5, 42.0];         // daughterboard top-left corner on the motherboard (mm; rev 0.9: J1 on the top edge, centred)
 let parts = [], byRef = new Map();
-const assy = new THREE.Group(); assy.visible = false; scene.add(assy);
 
 
 const fr4Edge = new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(0.66, 0.66, 0.5, THREE.SRGBColorSpace), roughness:0.7});
@@ -587,68 +488,24 @@ async function loadCase(name){
   return c.loading;
 }
 
-// where each board sits in the scene for the current mode, and the world-space pick boxes
-function liftHeight(){ return document.getElementById('t-lift').checked ? 30 : 0; }
+// the board on the stage, and the world-space pick boxes
 function placeAll(){
-  const d = dB(), mb = curMB();
-  for (const pcb of Object.values(PCBS)) if (pcb !== d && pcb !== mb && pcb.group) pcb.group.visible = false;
-  if (d.group) d.group.visible = !one();
-  if (one()) {
-    if (mb.group) { mb.group.visible = true; mb.group.position.set(0, 0, 0); }
-    assy.visible = false;
-  } else if (mode === 'd' || !mb.group || !d.group) {
-    if (d.group) d.group.position.set(0, 0, 0);
-    if (mb.group) mb.group.visible = false;
-    assy.visible = false;
-  } else {
-    mb.group.visible = true; mb.group.position.set(0, 0, 0);
-    // daughter centre in motherboard mm, minus the motherboard's own centre
-    const dx = DAUGHTER_AT[0] + d.centre[0] - mb.centre[0], dz = DAUGHTER_AT[1] + d.centre[1] - mb.centre[1];
-    d.group.position.set(dx, STACK + liftHeight(), dz);
-    buildHardware(dx, dz);
-    assy.visible = true;
-  }
+  const b = board();
+  for (const pcb of Object.values(PCBS)) if (pcb.group) pcb.group.visible = pcb === b;
   for (const c of Object.values(CASES)) if (c.group) c.group.visible = false;
-  const box = mb.group && (one() || d.group) && curCase();
-  if (box) { box.position.set(-mb.centre[0], 0, -mb.centre[1]); box.updateMatrixWorld(true); box.visible = true; }
+  const box = b.group && curCase();
+  if (box) { box.position.set(-b.centre[0], 0, -b.centre[1]); box.updateMatrixWorld(true); box.visible = true; }
   parts = [];
-  for (const pcb of mode === 'd' ? [d] : one() ? [mb] : [mb, d]) {
-    if (!pcb.rows) continue;
-    for (const p of pcb.rows) { p.box = p.lbox.clone().translate(pcb.group.position); p._flat = null; parts.push(p); }
-  }
+  for (const p of b.rows || []) { p.box = p.lbox.clone().translate(b.group.position); p._flat = null; parts.push(p); }
   byRef = new Map();
   for (const p of parts) if (!byRef.has(p.ref.toLowerCase())) byRef.set(p.ref.toLowerCase(), p);
   const pc = document.getElementById('partcount');
-  if (pc) pc.textContent = one() && mode === 'n' ? (mb.rows ? `${mb.rows.length} (357 on today’s one-board design)` : '') : one() ? `${(mb.rows || []).length - 2}, plus the two rows of test points` : !d.rows ? '' : mode === 'd' ? `${d.rows.length - 2}, plus the two edge rows`
-    : `${(mb.rows || []).length} on the motherboard, ${d.rows.length} on the daughterboard`;
+  if (pc) pc.textContent = b.rows ? `${b.rows.length - 2}, plus the two rows of test points` : '';
   for (const q of pins) q.p = null;
-  sun.shadow.camera.left = mode === 'd' ? -75 : -110; sun.shadow.camera.right = -sun.shadow.camera.left;
-  sun.shadow.camera.top = mode === 'd' ? 75 : 110; sun.shadow.camera.bottom = -sun.shadow.camera.top;
+  sun.shadow.camera.left = -110; sun.shadow.camera.right = 110;
+  sun.shadow.camera.top = 110; sun.shadow.camera.bottom = -110;
   sun.shadow.camera.updateProjectionMatrix();
   renderer.shadowMap.needsUpdate = true; requestRender();
-}
-
-// standoffs and screws between the boards (assembly only; none from daughterboard rev 0.13, which has no mounting holes)
-let hwKey = '';
-function buildHardware(dx, dz){
-  const key = dx.toFixed(2) + ',' + dz.toFixed(2);
-  if (hwKey === key) { assy.children.forEach(o => { if (o.userData.top) o.position.y = o.userData.y + liftHeight(); }); return; }
-  hwKey = key;
-  assy.clear();
-  const steel = new THREE.MeshPhysicalMaterial({color:0xb9bcc0, metalness:1, roughness:0.32});
-  const brass = new THREE.MeshPhysicalMaterial({color:0xc9a55a, metalness:1, roughness:0.38});
-  const d = dB();
-  // the daughterboard's own mounting holes (parts.json), so the posts always sit under them
-  for (const [hx, hy] of (d.holes || [])) {
-    const x = dx + hx - d.centre[0], z = dz + hy - d.centre[1];
-    const st = new THREE.Mesh(new THREE.CylinderGeometry(3.175, 3.175, STACK - 1.6, 6), brass);
-    st.position.set(x, 1.6 + (STACK - 1.6) / 2, z); st.castShadow = st.receiveShadow = true; assy.add(st);
-    for (const [y, top] of [[STACK + 1.6 + 0.9, true], [-0.9, false]]) {
-      const h = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.75, 1.8, 28), steel);
-      h.position.set(x, y, z); h.castShadow = true; h.userData = {top, y}; assy.add(h);
-      if (top) h.position.y = y + liftHeight();
-    }
-  }
 }
 
 // The KiCad models only carry flat colours; give each family a real surface finish.
@@ -697,7 +554,7 @@ function addMarkings(pcb){
 // ---- selection ----
 const $ = id => document.getElementById(id);
 let selKey = '', wanted = '', overPart = null;       // the selected part, one asked for before its board has loaded, the one under the pointer
-const keyOf = p => (p.pcb.daughter ? 'd:' : p.pcb.one ? 'm:' : 'mb:') + p.ref;
+const keyOf = p => 'm:' + p.ref;
 const partOf = k => k ? parts.find(p => keyOf(p) === k) : undefined;
 // a part named in a link: J1, or d-J4 / mb-J4 where both boards have one
 const lookup = s => { const m = /^(d|mb|m)[:-](.+)$/i.exec(s);
@@ -769,25 +626,16 @@ function litGeometry(pcb, nets){
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
   return g;
 }
-const EDGE = {J1:'JD1', J2:'JD2', JD1:'J1', JD2:'J2'};     // the two boards' edges are soldered pin to pin: a net carries on across them
 function lightTraces(){
-  const p = partOf(selKey), other = p && two() ? (p.pcb.daughter ? curMB() : dB()) : null;
-  const key = p && p.pcb.traces ? [selKey, p.pcb.pre, other && other.traces && other.group ? other.pre : ''].join() : '';
+  const p = partOf(selKey), key = p && p.pcb.traces ? selKey + p.pcb.pre : '';
   if (key === litKey) return;
   litKey = key; for (const m of litMeshes) { m.removeFromParent(); m.geometry.dispose(); } litMeshes = [];
   requestRender(); if (!key) return;
   const pinsOf = (o, ref) => Object.entries(o.traces.parts[ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]); return [+i, at]; });
-  const show = (o, ref, only) => { const nets = [], on = new Set();
-    for (const [i, at] of pinsOf(o, ref)) { const n = o.traces.nets[i], mine = only ? at.filter(a => only.has(a[2])) : at; if (!mine.length) continue;
-      if (n.w) nets.push(stubs(n, mine)); else { nets.push(n); on.add(i); } }
-    return [nets, on]; };
+  const nets = pinsOf(p.pcb, p.ref).map(([i, at]) => { const n = p.pcb.traces.nets[i]; return n.w ? stubs(n, at) : n; });
   const draw = (o, nets) => { const g = litGeometry(o, nets); if (!g.attributes.position.count) return;
     litMats.forEach((mat, i) => { const m = new THREE.Mesh(g, mat); m.renderOrder = 5 - i; o.group.add(m); litMeshes.push(m); }); };
-  const [nets, on] = show(p.pcb, p.ref); draw(p.pcb, nets);
-  if (other && other.traces && other.group) for (const ref of p.pcb.daughter ? ['J1', 'J2'] : ['JD1', 'JD2']) {
-    const cross = new Set(pinsOf(p.pcb, ref).filter(([i]) => on.has(i)).flatMap(([, at]) => at.map(a => a[2])));
-    if (cross.size) draw(other, show(other, EDGE[ref], cross)[0].filter(n => n.v || n.t || n.z));
-  }
+  draw(p.pcb, nets);
 }
 
 // ---- marks over the picture: plain 2D, redrawn with each frame, so they stay sharp and never touch the 3D scene ----
@@ -854,8 +702,8 @@ function overlay(){
     q.p ||= partOf(q.k);
     const b = q.p && q.p.box; q.at = null;
     if (b && boxed) {                                    // only what is reached from outside is marked, at its opening
-      const ref = refIn(q.k).replace(/^(J|U)20(\d)$/, q.k.startsWith('m:') ? '$1$2' : '$&'), front = ref === 'J1', z = front ? boxed.min.z : boxed.max.z;
-      if ((q.k.startsWith('mb:') || /^m:[A-Z]+2\d\d$/.test(q.k)) && (small || q.k !== selKey) && (front ? camera.position.z < z : camera.position.z > z))
+      const ref = refIn(q.k).replace(/^(J|U)20(\d)$/, '$1$2'), front = ref === 'J1', z = front ? boxed.min.z : boxed.max.z;
+      if (/^m:[A-Z]+2\d\d$/.test(q.k) && (small || q.k !== selKey) && (front ? camera.position.z < z : camera.position.z > z))
         q.at = toScreen(ref === 'U2' ? HOSE[0] + boxed.min.x - CASES[YEARS[year].box].box.min.x : (b.min.x + b.max.x) / 2, ref === 'U2' ? HOSE[1] : (b.min.y + b.max.y) / 2, z, camera, W, H);
     } else if (b && !below && (small || q.k !== selKey)) {
       const at = [b.min.x + (b.max.x - b.min.x) * q.x, showParts ? b.max.y : q.p.pcb.group.position.y + 1.6, (b.min.z + b.max.z) / 2];
@@ -872,17 +720,12 @@ function overlay(){
 // ---- the panel ----
 function renderModel(){
   const M = model();
-  $('m-d').setAttribute('aria-pressed', mode === 'd');
-  $('m-a').setAttribute('aria-pressed', mode === 'a');
-  $('m-o').setAttribute('aria-pressed', mode === 'o');
-  $('m-n').setAttribute('aria-pressed', mode === 'n'); $('years').hidden = mode === 'n' && !aligned(); $('drafts').hidden = mode !== 'n';
-  for (const b of document.querySelectorAll('#drafts button')) b.setAttribute('aria-pressed', b.dataset.n === draft);
-  for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', mode !== 'd' && b.dataset.y === year);
+  for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', b.dataset.y === year);
   document.title = M.page + ' – Singularity Boards';
   $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('scale').textContent = M.size;
-  $('lift-wrap').hidden = !two(); $('case-wrap').hidden = mode === 'd' || mode === 'n';
+  $('case-wrap').hidden = false;
   buildPins(); renderList();
 }
 function rowHtml(k, {n, name, small, ref}){
@@ -896,7 +739,7 @@ const refIn = k => k.slice(k.indexOf(':') + 1);
 // the row of any part: its plain name if it has one, else its value
 function partRow(p, withBoard){
   const k = keyOf(p), it = itemOf(k);
-  const small = [withBoard && two() ? (p.pcb.daughter ? 'Daughterboard' : 'Motherboard') : '', it ? p.value : '', p.desc || (it ? '' : p.fp)].filter(Boolean).join(' · ');
+  const small = [it ? p.value : '', p.desc || (it ? '' : p.fp)].filter(Boolean).join(' · ');
   return rowHtml(k, {n:0, name:it ? it.name : p.value, small, ref:p.ref});
 }
 function renderList(){
@@ -912,7 +755,7 @@ function renderList(){
     const p = partOf(selKey);
     h = (p && !itemOf(selKey) ? `<ul>${partRow(p, false)}</ul>` : '')
       + `<h2>Main parts</h2><ul>${M.items.map((it, i) => rowHtml(it.k, {n:i + 1, name:it.name, ref:refIn(it.k)})).join('')}</ul>`
-      + `<h2>${mode !== 'd' && !(mode === 'n' && one()) ? 'Fuses, links and jumpers' : 'More parts'}</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:n, ref:refIn(k)})).join('')}</ul>`;
+      + `<h2>More parts</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:n, ref:refIn(k)})).join('')}</ul>`;
   }
   list.innerHTML = h;
   if (focused) rowButton(focused)?.focus({preventScroll:true});
@@ -948,8 +791,6 @@ function shopLinks(p){
 }
 function partHtml(p){
   const it = itemOf(keyOf(p)), kv = [];
-  if (two()) kv.push(['Board', p.pcb.daughter ? 'Daughterboard' : 'Motherboard']);
-  if (mode === 'o') kv.push(['Designed in', p.half === 'd' ? 'The daughterboard, same for every year' : 'The motherboard for these years']);
   if (p.mfr) kv.push(['Maker', p.mfr]);
   if (p.mpn) kv.push(['Part number', p.mpn]);
   if (p.lcsc) kv.push(['LCSC number', p.lcsc]);
@@ -1021,31 +862,28 @@ document.addEventListener('click', e => { if ($('menu').open && !$('menu').conta
 // ---- links to a board and a part: ?board=1996-97&part=J1 ----
 function saveLink(){
   const u = new URL(location.href), p = partOf(selKey);
-  if (mode !== 'd' && !(mode === 'n' && one())) u.searchParams.set('board', YEARS[year].slug); else u.searchParams.delete('board');
-  if (mode === 'o') u.searchParams.set('design', 'one-board'); else if (mode === 'n') u.searchParams.set('design', draft); else u.searchParams.delete('design');
+  u.searchParams.set('board', YEARS[year].slug); u.searchParams.delete('design');
   if (caseOn()) u.searchParams.set('case', 'on'); else u.searchParams.delete('case');
   if (p) u.searchParams.set('part', byRef.get(p.ref.toLowerCase()) === p ? p.ref : keyOf(p).replace(':', '-')); else u.searchParams.delete('part');
   try { history.replaceState(null, '', u); } catch {}
 }
 function readLink(){
   const s = new URLSearchParams(location.search), b = (s.get('board') || '').replace('–', '-');
-  for (const y in YEARS) if (YEARS[y].slug === b || YEARS[y].sold.some(x => x[1] === b)) { mode = 'a'; year = y; }
-  if (s.get('design') === 'one-board') mode = 'o';
-  if (Object.hasOwn(DRAFTS, s.get('design') || '')) { mode = 'n'; draft = s.get('design'); }
+  for (const y in YEARS) if (YEARS[y].slug === b) year = y;       // an old link (1989-95, a draft) opens the first board
   wanted = (s.get('part') || '').trim();
-  $('t-case').checked = mode !== 'd' && s.get('case') === 'on';
+  $('t-case').checked = s.get('case') === 'on';
 }
 
 // the boards the current choice needs; a later choice overtakes an earlier one that is still loading
 let turn = 0;
 async function bring(){
-  const t = ++turn, need = mode === 'd' ? [dB()] : one() ? [curMB()] : [dB(), curMB()];
-  if (!need.every(p => p.ready)) {
-    const what = mode === 'd' || mode === 'n' ? 'the board' : `the ${YEARS[year].name} ${mode === 'a' && dB().ready ? 'motherboard' : 'ECU'}`;
+  const t = ++turn;
+  if (!board().ready) {
+    const what = `the ${YEARS[year].name} ECU`;
     say(`Loading ${what}…`);
     const timer = setTimeout(() => { if (t === turn && !loadingEl.hidden) say(`Still loading ${what}. The connection may be slow.`); }, 15000);
-    try { await Promise.all(need.map(ensure)); }
-    catch (err) { console.error(err); if (t === turn) viewerFailed(`${mode === 'd' || mode === 'n' ? 'The board' : `The ${YEARS[year].name} ECU`} did not load. Check your connection.`, bring); return; }
+    try { await ensure(board()); }
+    catch (err) { console.error(err); if (t === turn) viewerFailed(`The ${YEARS[year].name} ECU did not load. Check your connection.`, bring); return; }
     finally { clearTimeout(timer); }
     if (t !== turn) return;                          // the user moved on while this one loaded
   }
@@ -1068,43 +906,30 @@ function caseFailed(){
   setTimeout(() => { $('status').textContent = ''; }, 6000);
 }
 // small once there is something to look at
-function say(text){ loadingEl.hidden = false; loadingEl.className = dB().group || curMB().group ? 'loading small' : 'loading'; loadingEl.textContent = text; }
+function say(text){ loadingEl.hidden = false; loadingEl.className = board().group ? 'loading small' : 'loading'; loadingEl.textContent = text; }
 
-let flyPending = false;           // a mode change still owes a camera move (survives a superseded load)
 function arrived(){               // the chosen board is on the stage, perhaps still without its parts
-  if (!one() && !dB().group || mode !== 'd' && !curMB().group) return;
+  if (!board().group) return;
   if (!loadingEl.hidden) loadingEl.classList.add('small');
-  if (flyPending || atHome() || homing) { const jump = !shownOnce; shownOnce = true; flyPending = false; goHome(!jump); }
+  if (!shownOnce || atHome() || homing) { const jump = !shownOnce; shownOnce = true; goHome(!jump); }
 }
 let shownOnce = false;
-async function switchMode(m, y, n){
-  if (m === mode && (!y || y === year) && (!n || n === draft)) return;
-  if (m !== mode) flyPending = true;
-  mode = m; if (y) year = y; if (n) draft = n;
-  if (selKey && (m === 'o' || m === 'n' || selKey.startsWith('m:') || m === 'd' && selKey.startsWith('mb:'))) selKey = '';   // other part numbers there
-  wanted = ''; overPart = null; loadingEl.classList.remove('failed');
-  renderModel(); placeAll();                         // the daughterboard alone until the new motherboard arrives
-  if (!selKey) $('scroll').scrollTop = 0;
+async function switchYear(y){
+  if (y === year) return;
+  year = y; selKey = ''; wanted = ''; overPart = null; loadingEl.classList.remove('failed');
+  renderModel(); placeAll();
+  $('scroll').scrollTop = 0;
   await bring();
   saveLink();
 }
-$('m-d').addEventListener('click', () => switchMode('d'));
-$('m-a').addEventListener('click', () => switchMode('a'));
-$('m-o').addEventListener('click', () => switchMode('o'));
-$('m-n').addEventListener('click', () => switchMode('n'));
-$('drafts').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) switchMode('n', '', b.dataset.n); });
-$('years').addEventListener('click', e => {
-  const b = e.target.closest('[data-y]'); if (b) switchMode(aligned() ? 'n' : one() ? 'o' : 'a', b.dataset.y); });
-// the lifted daughterboard would stand through the lid, so the case and the lift take turns
+$('years').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (b) switchYear(b.dataset.y); });
 async function setCase(){
   const h = atHome() || homing;
-  if ($('t-case').checked) $('t-lift').checked = false;
   tip.hidden = true; overPart = null;
   placeAll(); saveLink(); await bring();
   if (h) goHome(true); overlay();
 }
 $('t-case').addEventListener('change', setCase);
-$('t-lift').addEventListener('change', () => { const h = atHome() || homing; if ($('t-lift').checked) $('t-case').checked = false; placeAll(); saveLink(); if (h) goHome(true); overlay(); });
 
 // ---- picking ----
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -1184,11 +1009,9 @@ const VIEWS = {
 // what has to be in the picture: every part's box and the board outlines, in world mm
 function silhouette(){
   const pts = [], add = (x0, y0, z0, x1, y1, z1) => { for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) pts.push([x, y, z]); };
-  const dy = dB().group ? dB().group.position : new THREE.Vector3();
-  if (!one()) add(dy.x - 62.5, dy.y, dy.z - 35.3, dy.x + 62.5, dy.y + 1.6, dy.z + 35.3);
   for (const p of parts) add(...p.box.min.toArray(), ...p.box.max.toArray());
   const boxed = caseBox(); if (boxed) add(...boxed.min.toArray(), ...boxed.max.toArray());
-  if (mode !== 'd') { const z = curMB().centre ? curMB().centre[1] : 80.9; add(-77, 0, -z, 77, 1.6, (mode === 'n' && one() || YEARS[year].prov ? 159 : 161.5) - z); }
+  { const z = board().centre ? board().centre[1] : 80.9; add(-77, 0, -z, 77, 1.6, (YEARS[year].prov ? 159 : 161.5) - z); }
   return pts;
 }
 // the camera position that shows all of it, as large as the stage allows, clear of the buttons
@@ -1309,7 +1132,7 @@ function watchFrameRate(now){
 }
 
 
-readLink(); renderModel(); flyPending = true;
+readLink(); renderModel();
 window.viewerStarted = true;
 bring();
 </script>

@@ -1,8 +1,13 @@
-# 1989-93 and 1994-95 as two boards (draft)
+# The combined board (draft): one PCB per year range
 
-The shared 1989-95 board becomes two. Each is one PCB with the motherboard and daughterboard on it. **Not for ordering:** nothing here
-has been built, the parts lists and schematics still describe the shared board, and the daughterboard part is due to be laid out again.
+**This is the design being worked on.** Each ECU is one PCB with the motherboard's and the daughterboard's circuit on it, one board per year range:
+`one8993`, `one9495`, `one9697`, `one9900`, `one0105`. They are the boards in the [3D viewer](https://singularityboards.com/viewer/).
+**Not for ordering:** nothing here has been built, and the parts lists and schematics do not describe these boards yet.
 
+The daughterboard part is the same on all five: the layout of [`even-layout`](../even-layout/README.md) (similar parts packed together, the space shared
+between the groups). Its wiring is a quick test: the wide power copper is still to come.
+
+## 1989-93 and 1994-95: two boards instead of one
 | | `one8993` | `one9495` | shared board |
 |---|---|---|---|
 | Links between years | none | none | 5 |
@@ -22,4 +27,7 @@ has been built, the parts lists and schematics still describe the shared board, 
 - 1N (idle contact), 1R (EGR solenoid) and 2L (rear defroster relay) are not connected. The shared board tied 2L to an analog input.
 - From a redrawn 1994 wiring diagram; no Mazda original has been found for 1994-95.
 
-Checked on both: no open connections, netlist against the circuit, spacing, track currents (all under 10 C rise).
+## Checked
+On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: four small filter
+capacitors (C36, C39, C41, C72) join the ground pour through one spoke instead of two. Currents were calculated for the motherboard halves only
+(all under 10 C rise).

@@ -8,7 +8,7 @@ item links to them.
 - **Decided 2026-12-29: only the combined one-board design is developed from here on** (motherboard and daughterboard circuits on one PCB, one
   board per year range). The separate daughterboard and motherboards stay in the repository for reference; new layouts are checked as the joined board.
 - [ ] **Split 1989-95 into a 1989-93 and a 1994-95 board** (decided 2026-12-29). Drafts of both are in
-  [boards/drafts/one-board-split/](boards/drafts/one-board-split/README.md). Left: the final daughterboard layout, schematics, parts lists,
+  [boards/drafts/one-board/](boards/drafts/one-board/README.md). Left: the final daughterboard layout, schematics, parts lists,
   factory files, INSTALL and the website.
 - [ ] **1989-93 complete kit: a real throttle sensor and an [aluminum bracket](additional-parts/tps-bracket/README.md)** (decided 2026-12-29). Print
   the bracket and fit it on a car, get a machining quote, then add both to the product page.

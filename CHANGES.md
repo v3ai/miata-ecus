@@ -10,8 +10,11 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**The website's 3D viewer shows only the newest combined board (2026-12-29),** one per year range. The released two-board sets and the earlier drafts
+stay in the repository.
+
 **1989-95 split into two boards, draft (2026-12-29).** One board for 1989-93 and one for 1994-95, with no links between years, in
-[boards/drafts/one-board-split/](boards/drafts/one-board-split/README.md). The 1989-93 complete kit gets a real throttle sensor on a machined
+[boards/drafts/one-board/](boards/drafts/one-board/README.md). The 1989-93 complete kit gets a real throttle sensor on a machined
 [aluminum bracket](additional-parts/tps-bracket/README.md). Not built or tested. The released board is unchanged.
 
 **Aligned mother and daughterboards, draft (2026-12-29).** The two-board design laid out again on one grid, for all years, in
