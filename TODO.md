@@ -5,6 +5,13 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
+- [ ] **Split 1989-95 into a 1989-93 and a 1994-95 board** (decided 2026-12-29). Drafts of both are in
+  [boards/drafts/one-board-split/](boards/drafts/one-board-split/README.md). Left: the final daughterboard layout, schematics, parts lists,
+  factory files, INSTALL and the website.
+- [ ] **1989-93 complete kit: a real throttle sensor and an [aluminum bracket](additional-parts/tps-bracket/README.md)** (decided 2026-12-29). Print
+  the bracket and fit it on a car, get a machining quote, then add both to the product page.
+- [ ] **The released 1989-95 board drives the wrong fan wire on early cars:** 1R is the main radiator fan's relay, not the second fan
+  (Mazda 1990 workshop manual, page F-129), and 1L is empty. The car's own thermoswitch still runs the fan. Correct the 1R wording in the README and INSTALL.
 - [ ] **Carry out the decisions on the first verification run's findings,** D1 to D18, all answered on 2026-12-22 except D8
   and D9 ([record](VERIFICATION.md#verification-run-of-2026-12-21);
   [checklist](verification/README.md): 351 points, 50 known wrong, 144 to measure on a bench and 66 in a car, 62 open, 29 right).
