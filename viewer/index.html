@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Same look as the website's theme (website/theme/assets/base.css): black on white, Jost, hairlines, square corners.
-   Red marks the selected part and nothing else. The board fills the left, a panel of one scrolling column the right;
+   Red marks the selected part and its traces, and nothing else. The board fills the left, a panel of one scrolling column the right;
    on phones the panel is a sheet under the board, so the board and a part's details are on the screen together. */
 :root{--black:#000;--white:#fff;--red:#e0261b;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;
   --font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;--pad:24px;color-scheme:light}
@@ -566,7 +566,7 @@ async function loadParts(pcb){
   pcb.group.add(gltf.scene);
   await markFont;
   addMarkings(pcb);
-  pcb.ready = true;
+  pcb.ready = true; loadTraces(pcb);
 }
 
 async function ensure(pcb){
@@ -721,6 +721,75 @@ function deselect(){
   if (had) { const b = rowButton(k); (b || $('q')).focus({preventScroll:!!b}); }
 }
 
+// ---- the selected part's traces light up ----
+// <pre>traces.json (viewer/traces.py) lists every net's copper and every part's pins, in 1/100 mm. Bright where the copper is in view,
+// faint where it runs under a part, inside the board or on the other side. Ground and 3.3 V cover whole layers, so of those only
+// the pieces from the part's own pins to the next via are lit.
+const litMats = [1, 0.4].map(o => new THREE.MeshBasicMaterial({color:new THREE.Color(1.7, 0.02, 0.02), side:THREE.DoubleSide, transparent:true, opacity:o,
+  depthWrite:false, depthTest:o === 1, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-16}));
+let litKey = '', litMeshes = [];
+async function loadTraces(pcb){
+  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); requestRender(); }
+  catch (err) { console.warn(err); }                     // the viewer works without them
+}
+// the pieces of a whole-layer net that leave these pins, up to their vias
+function stubs(net, at){
+  const t = net.t || [], v = net.v || [], out = {t:[], v:[]}, used = new Set(), todo = at.map(([x, y]) => [x, y, 60, -1]);
+  while (todo.length) {
+    const [x, y, near, layer] = todo.pop(), via = [];
+    for (let i = 0; i < v.length; i += 3) if (Math.hypot(v[i] - x, v[i + 1] - y) <= 3) via.push(i);
+    if (via.length && layer >= 0) { for (const i of via) if (!used.has('v' + i)) { used.add('v' + i); out.v.push(v[i], v[i + 1], v[i + 2]); } continue; }
+    for (let i = 0; i < t.length; i += 6) {
+      if (used.has(i) || layer >= 0 && t[i + 5] !== layer) continue;
+      const a = Math.hypot(t[i] - x, t[i + 1] - y) <= near, b = Math.hypot(t[i + 2] - x, t[i + 3] - y) <= near;
+      if (!a && !b) continue;
+      used.add(i); out.t.push(...t.slice(i, i + 6));
+      if (!a) todo.push([t[i], t[i + 1], 3, t[i + 5]]); if (!b) todo.push([t[i + 2], t[i + 3], 3, t[i + 5]]);
+    }
+  }
+  return out;
+}
+function litGeometry(pcb, nets){
+  const pos = [], [cx, cz] = pcb.centre, Y = [1.63, -0.03, 0.8], tri = (y, ...p) => { for (let i = 0; i < 6; i += 2) pos.push(p[i] / 100 - cx, y, p[i + 1] / 100 - cz); };
+  const disc = (x, y, r, h, n = 10) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI;
+    tri(h, x, y, x + r * Math.cos(a), y + r * Math.sin(a), x + r * Math.cos(b), y + r * Math.sin(b)); } };
+  for (const {t = [], v = [], z = []} of nets) {
+    for (let i = 0; i < t.length; i += 6) {
+      const [x0, y0, x1, y1, w, l] = t.slice(i, i + 6), r = Math.max(w, 34) / 2, d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * r, ny = (x1 - x0) / d * r, h = Y[l];
+      tri(h, x0 + nx, y0 + ny, x1 + nx, y1 + ny, x1 - nx, y1 - ny); tri(h, x0 + nx, y0 + ny, x1 - nx, y1 - ny, x0 - nx, y0 - ny);
+      disc(x0, y0, r, h); disc(x1, y1, r, h);
+    }
+    for (let i = 0; i < v.length; i += 3) for (const h of Y.slice(0, 2)) disc(v[i], v[i + 1], v[i + 2] / 2, h, 16);
+    for (const [l, ...rings] of z) {
+      const R = rings.map(o => { const q = []; for (let i = 0; i < o.length; i += 2) q.push(new THREE.Vector2(o[i], o[i + 1])); return q; }), all = R.flat();
+      for (const f of THREE.ShapeUtils.triangulateShape(R[0], R.slice(1))) tri(Y[l], ...f.flatMap(i => [all[i].x, all[i].y]));
+    }
+  }
+  const g = new THREE.BufferGeometry(), n = new Float32Array(pos.length); for (let i = 1; i < n.length; i += 3) n[i] = 1;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  return g;
+}
+const EDGE = {J1:'JD1', J2:'JD2', JD1:'J1', JD2:'J2'};     // the two boards' edges are soldered pin to pin: a net carries on across them
+function lightTraces(){
+  const p = partOf(selKey), other = p && two() ? (p.pcb.daughter ? curMB() : dB()) : null;
+  const key = p && p.pcb.traces ? [selKey, p.pcb.pre, other && other.traces && other.group ? other.pre : ''].join() : '';
+  if (key === litKey) return;
+  litKey = key; for (const m of litMeshes) { m.removeFromParent(); m.geometry.dispose(); } litMeshes = [];
+  requestRender(); if (!key) return;
+  const pinsOf = (o, ref) => Object.entries(o.traces.parts[ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]); return [+i, at]; });
+  const show = (o, ref, only) => { const nets = [], on = new Set();
+    for (const [i, at] of pinsOf(o, ref)) { const n = o.traces.nets[i], mine = only ? at.filter(a => only.has(a[2])) : at; if (!mine.length) continue;
+      if (n.w) nets.push(stubs(n, mine)); else { nets.push(n); on.add(i); } }
+    return [nets, on]; };
+  const draw = (o, nets) => { const g = litGeometry(o, nets); if (!g.attributes.position.count) return;
+    litMats.forEach((mat, i) => { const m = new THREE.Mesh(g, mat); m.renderOrder = 5 - i; o.group.add(m); litMeshes.push(m); }); };
+  const [nets, on] = show(p.pcb, p.ref); draw(p.pcb, nets);
+  if (other && other.traces && other.group) for (const ref of p.pcb.daughter ? ['J1', 'J2'] : ['JD1', 'JD2']) {
+    const cross = new Set(pinsOf(p.pcb, ref).filter(([i]) => on.has(i)).flatMap(([, at]) => at.map(a => a[2])));
+    if (cross.size) draw(other, show(other, EDGE[ref], cross)[0].filter(n => n.v || n.t || n.z));
+  }
+}
+
 // ---- marks over the picture: plain 2D, redrawn with each frame, so they stay sharp and never touch the 3D scene ----
 const v3 = new THREE.Vector3();
 function toScreen(x, y, z, cam, W, H){
@@ -763,7 +832,7 @@ function buildPins(){
 }
 function overlay(){
   const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
-  camera.updateMatrixWorld();
+  camera.updateMatrixWorld(); lightTraces();
   const boxed = caseBox();
   const sel = partOf(selKey), below = camera.position.y < 0, o = sel && outline(sel, camera, W, H);
   $('sel').innerHTML = o ? `<path class="hl case" d="${path(o.hull)}"/><path class="hl line" d="${path(o.hull)}"/>` : '';

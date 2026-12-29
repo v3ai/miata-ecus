@@ -1,6 +1,7 @@
 #!/bin/bash
-# build_all.sh [name ...]: the viewer's board files (surface maps, 3D parts, parts tables) from the released boards and the drafts, in black.
+# build_all.sh [name ...]: the viewer's board files (surface maps, 3D parts, parts tables, traces) from the released boards and the drafts, in black.
 # PYTHON: a python with pcbnew, trimesh, cascadio, scipy, shapely, mapbox_earcut (default /usr/bin/python3). GLTFPACK: gltfpack's path.
+# TRACES_ONLY=1: just the lists of traces the viewer lights up (traces.py; seconds, needs only pcbnew).
 # JOBS boards at a time (default 3; about 2 GB each). Then bump ASSET_V in index.html, so browsers fetch the new files.
 set -eo pipefail
 V=$(dirname "$(realpath "$0")"); export MASK=${MASK:-black} FINISH=${FINISH:-hasl} V
@@ -17,7 +18,7 @@ one() {   # <name>: daughter, mb<year> (motherboard), m<year> (merged), ald / al
     mb*) set -- $b/mother/$y/miata_mb_${n#mb}.kicad_pcb ${n}_ mb:$m 4096;;
     m*)  set -- $b/merged/$y/miata_ecu_${n#m}.kicad_pcb ${n}_ merged:$m 4096;;
   esac
-  $PYTHON $V/pcb3d.py "$@" 2>&1 | grep -v 'Debug: \|swig\|memory leak\|assert' | sed "s/^/$n: /"
+  { [ -n "$TRACES_ONLY" ] || $PYTHON $V/pcb3d.py "$@"; $PYTHON $V/traces.py "$1" "$2"; } 2>&1 | grep -v 'Debug: \|swig\|memory leak\|assert' | sed "s/^/$n: /"
 }
 export -f one
 printf '%s\n' ${@:-$all} | xargs -P ${JOBS:-3} -I{} bash -c 'set -o pipefail; one {}'
