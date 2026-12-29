@@ -15,6 +15,10 @@ item links to them.
 - [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
   [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
   daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
+- [ ] **Heater fuse F201 (F1 on the older motherboards): 5 A hold / 10 A trip does not look right** (raised 2026-12-29; reopens D3 below, which kept
+  the 5 A part). It feeds only the wideband sensor's heater, through plug contacts rated 3 A, so a fault of 5 to 10 A can run without tripping it. Against
+  a smaller resettable one: the 4 A part holds 2.65 A at 60 °C, under the 3 A warm-up. Look at a limit on the warm-up current in the firmware with a
+  smaller fuse, a one-time or blade fuse (holds its rating better when hot), and an electronic high-side switch with a set current limit. The bench measurements WB-06 and WB-07 decide the size.
 - [ ] **Buy sample throttle sensors** (Bosch 0 280 122 001 type, [list](additional-parts/tps-bracket/README.md#the-sensor)): two or three cheap makes and one Bosch, and sweep-test them.
 - [ ] **The released 1989-95 board drives the wrong fan wire on early cars:** 1R is the main radiator fan's relay, not the second fan
   (Mazda 1990 workshop manual, page F-129), and 1L is empty. The car's own thermoswitch still runs the fan. Correct the 1R wording in the README and INSTALL.
@@ -29,7 +33,7 @@ item links to them.
     °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
     fuse. Suggested: 1, after two bench measurements: 5 A through J2 for 30 minutes (WB-06), and a cold-sensor warm-up with the
     board at 60 to 70 °C (WB-07), where the 5 A part itself holds only 3.3 to 2.9 A.
-    **Decided 2026-12-22:** option 1, keep 5 A. The comment is corrected (2026-12-24); the two bench measurements (WB-06, WB-07) stay to do.
+    **Reopened 2026-12-29** (F201, above). **Decided 2026-12-22:** option 1, keep 5 A. The comment is corrected (2026-12-24); the two bench measurements (WB-06, WB-07) stay to do.
   - [ ] **D4: a wideband sense wire shorted to battery burns R108 / R110** (WB-03, WB-09). (1) Accept it and write the repair into
     the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
     resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
