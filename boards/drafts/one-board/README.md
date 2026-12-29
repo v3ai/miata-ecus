@@ -33,6 +33,9 @@ between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the 
   with it: cases `one-...` in [`case/`](../../../case/README.md).
 - BOOT and RESET are XUNPU TS-1088-AR02016 (C720477, a JLCPCB basic part): 3.9 x 3.0 x 2.0 mm with a black 1.8 mm button in a metal frame, instead of 6 x 6 x 5 mm.
 
+- The pin names of J202 (wideband) and J205 (add-on) are printed on the bottom, each beside its pin with its number. Four to six stitching vias on each board moved up to 3 mm for them, one went.
+- One board for 1989-95 again, with three solder bridges on the left edge: [plan](combine-1989-95.md).
+
 ## Checked
 On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: one warning, on C53:
 it joins the ground pour through one spoke instead of two, and has its own track to a ground via as well. Currents were calculated for the motherboard halves only
