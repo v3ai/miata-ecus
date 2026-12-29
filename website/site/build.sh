@@ -4,7 +4,8 @@
 #   - the Mono theme's pages, rendered without a store (preview/render.js with SITE=1): the homepage, a page per
 #     product (shown as coming soon), the shop page and the 404 page
 #   - the product photos replaced by site/photos/: renders of the boards ordered in November 2026
-#   - the 3D board viewer at /viewer/ (viewer/index.html and its assets as committed)
+#   - the 3D board viewer at /viewer/: its page, the boards it shows and the printed cases. The other boards' files in viewer/
+#     are not shown and stay out of the site (tools in case/ and scripts/ read them)
 # Needs node and liquidjs on NODE_PATH (npm i liquidjs@10.30.0).
 set -e
 OUT=$(realpath -m "$1"); W=$(cd "$(dirname "$0")/.." && pwd); R=$(cd "$W/.." && pwd)
@@ -13,5 +14,5 @@ SITE=1 node "$W/preview/render.js" "$W/theme" "$OUT"
 cp "$W"/site/photos/*.jpg "$OUT/assets/"      # the boards as ordered in November 2026 (photos/README.md)
 cp "$W"/site/install/*.jpg "$OUT/assets/"     # pictures of the installation guides (/install/)
 cp "$W"/site/pages/*.{png,jpg} "$OUT/assets/"  # pictures of the board design page
-( cd "$R" && git ls-files viewer | grep -vE '\.(py|sh)$' | while read -r f; do cp "$f" "$OUT/$f"; done )
+( cd "$R" && git ls-files viewer | grep -E '^viewer/(index\.html$|n(8993|9495|9697|9900|0105)_|case_)' | while read -r f; do cp "$f" "$OUT/$f"; done )
 echo "site in $OUT: $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"

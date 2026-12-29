@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Not on the website: the page as it was with every board (released, merged, drafts). scripts/annotate.py and scripts/render_photos.py photograph the released boards with it. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>3D board viewer – Singularity Boards</title>
+<meta name="description" content="Turn the Miata ECU boards around in 3D and look up every part, for each model year from 1989 to 2005.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Jost: the rest of the website. IBM Plex Mono: only the lettering drawn on the chips in the 3D model -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as the website's theme (website/theme/assets/base.css): black on white, Jost, hairlines, square corners.
+   Red marks the selected part and its traces, and nothing else. The board fills the left, a panel of one scrolling column the right;
+   on phones the panel is a sheet under the board, so the board and a part's details are on the screen together. */
+:root{--black:#000;--white:#fff;--red:#e0261b;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;
+  --font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;--pad:24px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--white);color:var(--black);
+  font:400 16px/1.45 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:0;background:none;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+::selection{background:var(--black);color:var(--white)}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+
+/* header: the website's, lower */
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:12px 16px;background:var(--black);color:var(--white)}
+.skip:focus{top:8px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:56px;padding-inline:var(--pad);border-bottom:1px solid var(--black)}
+.logo{justify-self:start;font-weight:700;font-size:1.125rem;line-height:1;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:clamp(16px,2.4vw,36px)}
+.nav a,.menu summary{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+.menu{display:none}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;z-index:30;left:0;right:0;top:53px;padding:4px var(--pad) 20px;background:var(--white);border-bottom:1px solid var(--black)}
+.menu nav a{display:block;padding:14px 0;border-bottom:1px solid var(--black);font-weight:700;font-size:1.25rem;line-height:1.2;text-transform:uppercase;text-decoration:none}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 384px;min-height:0}
+
+/* ---- the board ---- */
+.stage{position:relative;overflow:hidden;min-width:0;min-height:0;background:var(--white)}
+#c{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#c.picking{cursor:pointer}
+#c:focus-visible{outline-offset:-4px}
+.views{position:absolute;inset:0;pointer-events:none;font-size:.9375rem;line-height:1.2}
+.views>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.hl{fill:none;stroke-linejoin:round}
+.hl.case{stroke:var(--white);stroke-width:5}
+.hl.line{stroke:var(--red);stroke-width:2.5}
+.hl.over{stroke:var(--black);stroke-width:1.5}
+.hl.over.case{stroke:var(--white);stroke-width:4.5}
+.behind .hl.line{stroke-dasharray:7 5}
+.pin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border:2px solid var(--white);border-radius:50%;
+  background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:20px;text-align:center}
+.pin.on{z-index:1;background:var(--red)}
+.name{position:absolute;left:0;top:0;padding:6px 10px 7px;background:var(--red);color:var(--white);font-weight:700;white-space:nowrap}
+.cams,.shows{position:absolute;bottom:16px;display:flex;pointer-events:auto;background:var(--white)}
+.cams{left:var(--pad);border:1px solid var(--black)}
+.cams button{min-height:38px;padding:0 14px;white-space:nowrap}
+.cams button+button{border-left:1px solid var(--black)}
+.cams button:hover{background:var(--hover)}
+.cams button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.shows{right:calc(var(--pad) - 12px);gap:20px;padding:0 12px}
+.shows label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;white-space:nowrap}
+.shows input{width:16px;height:16px;margin:0;accent-color:var(--black)}
+/* beside the view buttons while there is room, else above them */
+.stage{container-type:inline-size}
+@container (max-width:820px){.shows .long{display:none}}
+@container (max-width:700px){.shows{bottom:62px;right:auto;left:calc(var(--pad) - 12px)}}
+.tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;padding:5px 9px 6px;background:var(--white);border:1px solid var(--black);font-size:.9375rem;line-height:1.2;white-space:nowrap}
+.status,.scale,.loading{position:absolute;top:14px;padding:3px 8px 4px;background:var(--white);pointer-events:none}
+.status,.loading{left:calc(var(--pad) - 8px);max-width:calc(100% - 2*var(--pad))}
+.status:empty{display:none}
+.status{color:var(--muted)}
+.scale{right:calc(var(--pad) - 8px);color:var(--muted)}
+.loading:not([hidden])~.status{visibility:hidden}
+.loading:not(.small){inset:0;max-width:none;display:grid;align-content:center;justify-items:center;gap:16px;padding:24px;text-align:center}
+.loading.failed{z-index:4;inset:0;max-width:none;display:grid;align-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:var(--white);pointer-events:auto}
+.loading p{max-width:38ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--black);color:var(--white);border:1px solid var(--black);
+  font-weight:700;font-size:.875rem;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--white);color:var(--black)}
+
+/* ---- the panel ---- */
+aside{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--black);background:var(--white)}
+.pick{flex:none;border-bottom:1px solid var(--black)}
+.seg{display:flex}
+.seg button{flex:1 1 0;min-height:46px;padding:0 4px;text-align:center;font-size:.9375rem;line-height:1.1;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--black)}
+.seg.years button{flex:1 1 auto}
+.seg.kind button{flex:1 1 auto;padding:0 2px;white-space:normal;font-weight:700;font-size:.75rem;letter-spacing:.02em;text-transform:uppercase}
+.seg.years{border-top:1px solid var(--black)}
+.seg button:hover{background:var(--hover)}
+.seg button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.seg button:focus-visible{outline-offset:-5px}
+.seg button[aria-pressed="true"]:focus-visible{outline-color:var(--white)}
+.scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8a8a8a transparent}
+.intro{padding:22px var(--pad) 20px}
+h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wrap:balance}
+.intro p{margin-top:10px}
+.intro .sale{color:var(--muted)}
+.intro .sale a{color:var(--black)}
+.facts{margin-top:14px}
+.facts summary{display:inline-block;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.facts summary:hover{text-decoration-thickness:2px}
+.kv>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.35}
+.kv dt{color:var(--muted)}
+.kv dd{overflow-wrap:anywhere}
+.facts .kv{margin-top:10px;border-top:1px solid var(--rule)}
+.facts p{font-size:.9375rem}
+.find{position:sticky;top:-1px;z-index:2;display:flex;align-items:center;background:var(--white);border-block:1px solid var(--black)}
+.find input{flex:1;min-width:0;height:48px;padding:0 var(--pad);border:0;border-radius:0;background:none;appearance:none}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible{outline-offset:-5px}
+.find button{min-height:48px;padding:0 var(--pad) 0 12px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.list{min-height:calc(100% - 50px)}
+.count{padding:12px var(--pad);border-bottom:1px solid var(--rule);color:var(--muted)}
+.list h2{padding:24px var(--pad) 8px;border-bottom:1px solid var(--rule);font-weight:700;font-size:1rem;line-height:1.2}
+.row{border-bottom:1px solid var(--rule)}
+.row>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:44px;padding:8px var(--pad)}
+.row.has-num>button{grid-template-columns:24px minmax(0,1fr) auto}
+.row>button:hover{background:var(--hover)}
+.row>button:focus-visible{outline-offset:-4px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--black);color:var(--white);font-weight:700;font-size:12px;line-height:24px;text-align:center}
+.what{min-width:0;line-height:1.25}
+.what small{display:block;overflow:hidden;color:var(--muted);font-size:.875rem;text-overflow:ellipsis;white-space:nowrap}
+.ref{color:var(--muted);white-space:nowrap}
+.row.on>button,.row.on>button:hover{background:var(--black);color:var(--white);font-weight:700}
+.row.on .num{background:var(--red)}
+.row.on .ref{color:var(--white)}
+.row.on .what small{display:none}
+.row.on>button:focus-visible{outline-color:var(--white)}
+.row.on .ref::after{content:"\00d7";display:inline-block;margin-left:12px;font-weight:400;font-size:1.5rem;line-height:0;vertical-align:-.12em}
+.part{padding:14px var(--pad) 22px}
+.part p+p{margin-top:6px}
+.part .value{font-weight:700;font-size:1.125rem;line-height:1.25;overflow-wrap:anywhere}
+.part .desc{color:var(--muted);font-size:.9375rem;line-height:1.4;overflow-wrap:anywhere}
+.part .kv{margin-top:12px;border-top:1px solid var(--rule)}
+.shops{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.none{padding:20px var(--pad)}
+.none p+p{margin-top:6px;color:var(--muted)}
+
+@media (min-width:1500px){.app{grid-template-columns:minmax(0,1fr) 440px} :root{--pad:28px}}
+@media (max-width:1023px){.app{grid-template-columns:minmax(0,1fr) 340px} :root{--pad:20px}}
+@media (max-width:899px){
+  .top{grid-template-columns:1fr auto 1fr;gap:12px}
+  .nav{display:none} .menu{display:block;order:-1} .logo{justify-self:center}
+  .shows{bottom:auto;top:10px} .scale,.status{display:none}
+}
+
+/* upright screens: the board above, the panel as a sheet below it */
+@media (max-width:639px),(max-width:899px) and (min-height:700px){
+  .app{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  aside{display:block;overflow-y:auto;overscroll-behavior:contain;border-left:0;border-top:1px solid var(--black)}
+  .pick{display:flex} .seg{flex:3} .seg.years{flex:4;border-top:0;border-left:1px solid var(--black)}
+  .scroll{overflow:visible}
+  .status{display:block}
+  .status,.loading.small{top:auto;bottom:66px;left:50%;width:max-content;max-width:100%;transform:translateX(-50%)}
+  .cams{left:50%;bottom:14px;transform:translateX(-50%)}
+  .cams button,.shows label{min-height:44px}
+  .shows{left:50%;right:auto;top:4px;width:max-content;transform:translateX(-50%)}
+  .kv>div{grid-template-columns:120px minmax(0,1fr)}
+  .shops a{display:inline-flex;align-items:center;min-height:44px} .shops{gap:0 16px;margin-top:6px}
+  /* typing a search: the sheet covers the board until a part is chosen */
+  .app.searching aside{position:absolute;z-index:5;inset:0;border-top:0}
+  .app.searching :is(.pick,.intro){display:none}
+  .app.searching .find{border-top:0}
+}
+@media (max-width:639px){
+  .shows .long{display:none}
+  :root{--pad:16px}
+  .logo{font-size:1rem}
+  .top{min-height:52px} .menu nav{top:51px}
+  .pick{display:block} .seg.years{border-left:0;border-top:1px solid var(--black)}
+  .cams button{padding:0 13px}
+  .pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px;line-height:18px}
+  h1{font-size:1.625rem} .intro{padding-block:16px 12px} .facts{margin-top:8px} .list h2{padding-top:16px}
+  .find input{font-size:16px}
+}
+@media (max-width:639px) and (max-height:700px){.status{display:none} .seg button{min-height:44px} .cams{bottom:10px}}
+@media (pointer:coarse){.cams button,.shows label,.facts summary{min-height:44px} .facts summary{display:inline-flex;align-items:center} .facts{margin-top:2px!important}}
+@media (prefers-reduced-motion:no-preference){.row>button,.seg button,.cams button,.btn{transition:background-color .12s,color .12s}}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#q">Skip to the parts list</a>
+<header class="top">
+  <details class="menu" id="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Menu"><a href="../index.html#shop">Shop</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
+  </details>
+  <a class="logo" href="../index.html">Singularity Boards</a>
+  <nav class="nav" aria-label="Main"><a href="../index.html#shop">Shop</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
+</header>
+
+<main class="app" id="app">
+  <section class="stage" aria-label="Board in 3D">
+    <canvas id="c" tabindex="0" role="application" aria-label="3D model of the board. Arrow keys turn it, plus and minus zoom. Every part is also in the list."></canvas>
+    <div class="views">
+      <svg aria-hidden="true"><g id="over"></g><g id="sel"></g></svg>
+      <div id="pins" aria-hidden="true"></div>
+      <div class="name" id="name" aria-hidden="true" hidden></div>
+      <div class="cams" id="cams" role="group" aria-label="View">
+        <button type="button" id="v-iso" aria-pressed="true">Angle</button>
+        <button type="button" id="v-top" aria-pressed="false">Top</button>
+        <button type="button" id="v-bot" aria-pressed="false">Bottom</button>
+        <button type="button" id="v-side" aria-pressed="false">Side</button>
+        <button type="button" id="v-reset" hidden>Reset</button>
+      </div>
+      <div class="shows" role="group" aria-label="Show">
+        <label id="case-wrap" hidden><input type="checkbox" id="t-case"> Case</label>
+        <label id="lift-wrap" hidden><input type="checkbox" id="t-lift"> <span>Lift<span class="long"> daughterboard</span></span></label>
+        <label><input type="checkbox" id="t-parts" checked> Parts</label>
+        <label><input type="checkbox" id="t-spin"> Rotate</label>
+      </div>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="loading" id="loading" role="status">Loading the board…</div>
+    <div class="status" id="status"></div>
+    <div class="scale" id="scale"></div>
+  </section>
+
+  <aside aria-label="Board and parts">
+    <div class="pick">
+      <div class="seg kind" role="group" aria-label="What to show">
+        <button type="button" id="m-d" aria-pressed="true">Daughterboard</button>
+        <button type="button" id="m-a" aria-pressed="false">Two boards</button>
+        <button type="button" id="m-o" aria-pressed="false">One board</button>
+        <button type="button" id="m-n" aria-pressed="false">Drafts</button>
+      </div>
+      <div class="seg years" id="years" role="group" aria-label="ECU for model years">
+        <button type="button" data-y="8995" aria-pressed="false">1989–95</button>
+        <button type="button" data-y="9697" aria-pressed="false">1996–97</button>
+        <button type="button" data-y="9900" aria-pressed="false">1999–2000</button>
+        <button type="button" data-y="0105" aria-pressed="false">2001–05</button>
+      </div>
+      <div class="seg years" id="drafts" role="group" aria-label="Draft layout" hidden>
+        <button type="button" data-n="aligned" aria-pressed="true">Aligned</button>
+        <button type="button" data-n="dial" aria-pressed="false">Dial</button>
+        <button type="button" data-n="grid" aria-pressed="false">Grid</button>
+        <button type="button" data-n="temple" aria-pressed="false">Temple</button>
+        <button type="button" data-n="river" aria-pressed="false">River</button>
+      </div>
+    </div>
+    <div class="scroll" id="scroll">
+      <div class="intro">
+        <h1 id="title">Daughterboard</h1>
+        <p id="subtitle"></p>
+        <p class="sale" id="sale"></p>
+        <details class="facts">
+          <summary>Specifications</summary>
+          <dl class="kv" id="specs"></dl>
+          <p id="notes"></p>
+        </details>
+      </div>
+      <div class="find" role="search">
+        <label class="visually-hidden" for="q">Search the parts</label>
+        <input type="search" id="q" placeholder="Search the parts" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" id="q-clear" hidden>Clear</button>
+      </div>
+      <p class="visually-hidden" id="said" role="status"></p>
+      <div class="list" id="list"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+/* the 3D library or WebGL can fail before the module below gets to run: say so instead of "Loading" forever */
+function viewerFailed(text, retry){
+  const el = document.getElementById('loading'), p = document.createElement('p'), b = document.createElement('button');
+  p.textContent = text; b.type = 'button'; b.className = 'btn'; b.textContent = 'Try again';
+  b.onclick = retry || (() => location.reload());
+  el.className = 'loading failed'; el.replaceChildren(p, b); el.hidden = false;
+}
+function moduleFailed(){
+  if (window.viewerStarted) return;
+  const gl = document.createElement('canvas').getContext('webgl2');
+  viewerFailed(gl ? 'The 3D viewer did not load. Check your connection.' : 'This browser cannot show 3D: WebGL is missing or switched off.');
+}
+addEventListener('error', moduleFailed);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" onerror="moduleFailed()">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;   // the scene is static: redraw shadows only when it changes
+
+const scene = new THREE.Scene();
+
+// Photo-studio lighting baked into an environment map: a dark room with a big overhead softbox,
+// two strip lights and a warm low fill. Glossy solder mask and tinned leads pick these up as
+// the long soft highlights you see on a real board under studio lights.
+function studioEnvironment(){
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(100, 60, 100),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(0.045, 0.047, 0.05), side:THREE.BackSide}));
+  room.position.y = 20; env.add(room);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshBasicMaterial({color:new THREE.Color(0.16, 0.165, 0.16)}));
+  floor.rotation.x = -Math.PI/2; floor.position.y = -9.9; env.add(floor);
+  const panel = (w, h, k, tint, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(...tint).multiplyScalar(k), side:THREE.DoubleSide}));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(40, 26, 7.0, [1, 0.98, 0.95], [0, 48, 6], [0, 0, 0]);       // overhead softbox
+  panel(8, 46, 9.0, [0.95, 0.98, 1], [-46, 18, -10], [0, 0, 0]);    // left strip
+  panel(8, 46, 7.0, [1, 0.99, 0.97], [46, 16, 14], [0, 0, 0]);      // right strip
+  panel(60, 8, 1.6, [1, 0.86, 0.7], [0, 2, 48], [0, 0, 0]);         // warm low front fill
+  panel(30, 12, 2.2, [1, 1, 1], [-10, 30, -48], [0, 0, 0]);         // back rim
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(env, 0.02).texture; pm.dispose();
+  return tex;
+}
+scene.environment = studioEnvironment();
+
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 12; controls.maxDistance = 900;
+
+// key light matches the overhead softbox, so shadows fall where the reflections say they should
+const sun = new THREE.DirectionalLight(0xfff6ea, 1.3);
+sun.position.set(-25, 160, 40); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, {left:-75, right:75, top:45, bottom:-45, near:60, far:260});
+scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({opacity:0.32}));
+ground.rotation.x = -Math.PI/2; ground.position.y = -10; ground.receiveShadow = true;
+scene.add(ground);
+
+// ---- boards ----
+// Each board: surface maps (<pre>top_*.webp ...), a merged component model (<pre>board.glb.gz.b64.txt) and a
+// parts table (<pre>parts.json: size, centre in board mm, rows with 3D pick boxes in board-local mm).
+// ---- what the panel says ----
+// A numbered item is also marked on the board. k: which board the part is on (mb motherboard, d daughterboard) and its ref;
+// x: where along the part the mark goes (the middle if not given).
+const LSU = 'Bosch LSU 4.9 wideband oxygen sensor';
+const CARD = {name:'microSD socket', note:'For logging engine data to a microSD card.'};
+const LIGHTS = {name:'Status lights', note:'Five lights, named on the board: RUN, COMM, WARN, ERR and PWR. This one is PWR. ERR, the red one, means a fault.'};
+const CPU = {name:'Main processor', note:'Runs the engine, with the rusEFI firmware.'};
+const WBO = {name:'Wideband controller', note:`The second processor. It runs the ${LSU}.`};
+const DAUGHTER = {
+  title:'Daughterboard', page:'Daughterboard in 3D', size:'125 × 70.5 mm',
+  sub:'The module that runs the engine. It is the same for every model year, and is soldered flat onto the motherboard for your car. The one-board design has the same circuit built in.',
+  sale:'This is the newest design, rev 0.17. The boards on sale are an earlier revision: <a href="../index.html#shop">see the shop</a>.',
+  specs:[['Size','125 × 70.5 mm, 1.6 mm thick'],['Layers','4: signal, ground, 3.3 V, signal'],
+         ['Processors','STM32F407VGT6 for the engine, STM32F103C8 for the wideband'],
+         ['Outputs','8 low-side drivers (injectors, idle, VVT, boost, alternator), 7 protected relay, lamp and tach drivers, 4 ignition outputs'],
+         ['Edges','J1, power and outputs. J2, sensors, communication and wideband. Plated half-holes, soldered flat onto the motherboard.'],
+         ['Parts','<span id="partcount"></span>']],
+  notes:'The parts are KiCad’s 3D models, at their placed positions. The crystals, buttons and card socket are drawn to their datasheet sizes.',
+  items:[{k:'d:U1', ...CPU}, {k:'d:U102', ...WBO},
+    {k:'d:Q1', name:'Injector drivers', note:'The first of four, Q1 to Q4. Each limits its current and shuts down if it overheats.'},
+    {k:'d:U6', name:'Coil drivers', note:'U6 and U7 make the four 5 V ignition signals.'},
+    {k:'d:Q9', name:'Relay, lamp and tach drivers', note:'The first of seven protected outputs. This one is for the fuel pump.'},
+    {k:'d:J4', ...CARD}, {k:'d:D5', ...LIGHTS},
+    {k:'d:SW2', name:'Buttons', note:'This one is RESET. BOOT is next to it.'},
+    {k:'d:U2', name:'5 V supply', note:'Makes 5 V from the car’s 12 V.'},
+    {k:'d:J1', name:'Edge J1: power and outputs', x:0.02}, {k:'d:J2', name:'Edge J2: sensors and communication', x:0.02}],
+  more:[['d:D46','Injector clamp'],['d:Q101','Oxygen sensor heater driver'],['d:U8','Knock sensor amplifier'],['d:U9','Crank and cam (VR) inputs, spare'],
+        ['d:U10','CAN bus transceiver'],['d:U11','Level shifter'],['d:U15','3.3 V clamp']],
+};
+// one motherboard per harness family; all share the daughterboard and its position
+// slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
+const YEARS = {
+  '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm',
+           slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
+           extra:[['R38','Injector 3 link (94–95)'],['R39','Injector 4 link (94–95)'],['R40','Second fan link (90–93)'],['R41','Second fan link (94–95)'],['R42','2R link (94–95)'],
+                  ['JP5','Tach jumper'],['JP6','Airflow-meter wire jumper'],['D1','Idle valve diode'],['R28','TPS conversion link (not fitted)']]},
+  '9697': {name:'1996–97', chassis:'NA8, OBD-II', rev:'0.22', hdr:'TE 178780-1, 76 positions (plugs 1, 3, 4; plug 2 unused)', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
+           slug:'1996-97', car:'NA Miata with OBD-II', sold:[['1996–97','1996-97']],
+           extra:[['D1','Idle valve diode']]},
+  '9900': {name:'1999–2000', chassis:'NB1', rev:'0.24', hdr:'TE 178780-1, 76 positions (plugs 1, 2 and 3; the 12-way bay is unused). The stock case is cut for it', prov:true, box:'new-1996-2000', boxSize:'160 × 169 × 34 mm',
+           slug:'1999-2000', car:'NB Miata', sold:[['1999–2000','1999-2000']],
+           extra:[['F2','Idle valve fuse'],['D1','Idle valve diode']]},
+  '0105': {name:'2001–05', chassis:'NB2, VVT', rev:'0.23', hdr:'TE 353830-5, 72 positions in 3 rows (plugs 2–4)', prov:true, box:'new-2001-05', boxSize:'160 × 169 × 34 mm',
+           slug:'2001-05', car:'NB Miata with VVT', sold:[['2001–05','2001-05']],
+           extra:[['F2','Idle valve fuse'],['F3','VVT valve fuse'],['D2','VVT valve diode'],['D1','Idle valve diode']]},
+};
+function assembly(y){
+  const Y = YEARS[y];
+  return {title:`${Y.name} ECU`, page:`${Y.name} ECU in 3D`, size:`154 × ${Y.prov ? 159 : 161.5} mm`,
+    sub:`The complete ECU for the ${Y.car}: the daughterboard soldered onto its motherboard. `
+      + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : '')
+      + (Y.prov ? `The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
+    sale:`This is the newest design. The boards on sale are an earlier revision: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
+    specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
+           ['Daughterboard', 'Rev 0.17, 125 × 70.5 mm, 4 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
+           ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],
+           ['Case', `Our own design for 3D printing, close to the stock case: ${Y.boxSize}. Not printed or tried yet, and not included with a board.`],
+           ['Parts','<span id="partcount"></span>']],
+    notes:'The harness plug, the add-on header and the microSD socket are modelled from TE’s drawings, photos of the parts and the footprints. '
+      + 'The oxygen sensor plug, the MAP sensor and the sensor heater fuse are simplified stand-ins. Everything else is KiCad’s 3D model.',
+    items:[{k:'mb:J1', name:'Harness plug', note:'The car’s own ECU plugs go in here.'},
+      {k:'mb:U2', name:'MAP sensor', note:'Takes the vacuum hose from the intake manifold.'},
+      {k:'mb:J2', name:'Oxygen sensor plug', note:`For a ${LSU} on AEM’s X-Series sensor harness (30-3427). The wire colours are printed beside it.`},
+      {k:'mb:J4', name:'USB-C', note:'For the laptop: tuning and firmware updates.'},
+      {k:'mb:J5', name:'Add-on header', note:'20 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
+      {k:'d:D5', ...LIGHTS}, {k:'d:J4', ...CARD}, {k:'d:U1', ...CPU}, {k:'d:U102', ...WBO}],
+    more:[['mb:F1','Oxygen sensor heater fuse'],['mb:F4','Add-on 12 V fuse'], ...Y.extra.map(([r, n]) => ['mb:' + r, n]),
+          ['mb:JD1','Solder lands, top edge (JD1)'],['mb:JD2','Solder lands, bottom edge (JD2)']]};
+}
+// the merged board: the daughterboard's circuit laid out on the motherboard itself. The motherboard's parts are numbered from 201 there
+const ONE_REV = {'8995':'0.1', '9697':'0.4', '9900':'0.1', '0105':'0.1'};
+const onOne = k => 'm:' + (k.startsWith('d:') ? k.slice(2) : k.slice(3).replace(/\d+$/, n => +n + 200));
+function oneBoard(y){
+  const Y = YEARS[y], A = assembly(y), layers = '4: signal, ground, 3.3 V and ground, signal';
+  return {title:`${Y.name} ECU on one board`, page:`${Y.name} ECU on one board in 3D`, size:A.size,
+    sub:`The next design for the ${Y.car}: the daughterboard’s circuit is built into the motherboard, so there is no module to solder on. The white outline shows where it is. `
+      + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : ''),
+    sale:`A design only: none has been built or tested yet, and it is not for sale. The boards on sale are two boards: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
+    specs:[['Board', `Rev ${ONE_REV[y]} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')], ['Layers', layers],
+           ['Test points', 'Two rows of 40 plated holes, J1 and J2, where the two halves of the circuit meet.'], ...A.specs.slice(2)],
+    notes:A.notes,
+    items:A.items.map(i => ({...i, k:onOne(i.k)})),
+    more:[...A.more.filter(([k]) => !/:JD\d/.test(k)).map(([k, n]) => [onOne(k), n]), ['m:D205', 'Boost valve diode'], ['m:J1','Test points, top row (J1)'], ['m:J2','Test points, bottom row (J2)']]};
+}
+// drafts of new layouts: work in progress, replaced as they improve (boards/drafts/). aligned: two boards for every year; the others are
+// the 1996–97 ECU on one board
+const DRAFTS = {
+  aligned:{name:'Aligned'},
+  dial:{name:'Dial', version:'second draft', count:294, idea:'The parts stand in rings round the processor like the marks on a gauge, each output and sensor named on the rim. The wideband is a second, smaller dial. The back shows one engine cycle: firing order, valve timing and the crank and cam pulses.',
+        note:'Not being taken further for now.', plugs:'In the same order as on today’s one-board design'},
+  grid:{name:'Grid', version:'first draft', count:313, idea:'Laid out like a printed page: the output drivers stand in one row at the top and everything else hangs below them in sixteen equal columns, with the processor in the middle.',
+        note:'Not being taken further for now.', plugs:'In a new order, so the case openings would change'},
+  temple:{name:'Temple', version:'first draft', count:313, idea:'Laid out like the front of a temple: a row of small output drivers on top, the big drivers below as columns, and the processor on the centre line.',
+          note:'Not being taken further for now.', plugs:'In a new order, so the case openings would change'},
+  river:{name:'River', version:'first draft', count:313, idea:'The layout explains itself: signals flow from the sensors on the left to the outputs on the right, and power flows down the middle.',
+         note:'Not being taken further for now.', plugs:'In the same order as on today’s one-board design'},
+};
+function alignedBoards(y){
+  const Y = YEARS[y], A = assembly(y);
+  return {...A, title:`Draft: Aligned, ${Y.name}`, page:`Aligned, a draft layout for ${Y.name}, in 3D`,
+    sub:`The two boards for the ${Y.car}, laid out again: parts in straight rows in line with the pins they serve, wider battery tracks, and 263 parts on the daughterboard instead of 334. One daughterboard still fits every year. This is the one being worked on.`,
+    sale:'Work in progress: not built or tested, and not for sale. It will change.',
+    specs:[['Motherboard', `Draft for ${Y.name} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, same outline and plugs as today’s`],
+           ['Daughterboard', 'Draft for every year, 125 × 70.5 mm, 4 layers. Same outline and edge pins as today’s.'],
+           ...A.specs.slice(2, 4), ['Checked', 'KiCad’s design rules: no errors, nothing left unconnected. Not built or fitted.'], A.specs.at(-1)]};
+}
+function draftBoard(n){
+  const D = DRAFTS[n], A = oneBoard('9697');
+  return {title:`Draft: ${D.name}`, page:`${D.name}, a draft layout, in 3D`, size:A.size,
+    sub:`${D.idea} A new layout for the 1996–97 ECU on one board. ${D.note}`,
+    sale:'Work in progress: not finished, built or tested, and not for sale. It will change.',
+    specs:[['Board', `${D.version[0].toUpperCase() + D.version.slice(1)}, 154 × 159 mm`], ['Layers', '4: signal, ground, 3.3 V, signal'],
+           ['Bottom plugs', D.plugs], ['Checked', 'KiCad’s design rules: no errors, nothing left unconnected. The firmware has not been run on it.'],
+           ['Parts','<span id="partcount"></span>']],
+    notes:A.notes, items:A.items.filter(i => i.k !== 'm:D5').concat([{k:'m:D5', name:'Status lights', note:'Named on the board. This one is PWR.'}]),
+    more:[['m:F201','Oxygen sensor heater fuse'],['m:F204','Add-on 12 V fuse'],['m:Q1','Injector driver'],['m:Q9','Relay driver'],['m:U2','5 V supply']]};
+}
+const aligned = () => mode === 'n' && draft === 'aligned';       // the draft that is two boards, for every year
+const two = () => mode === 'a' || aligned();
+const one = () => mode === 'o' || mode === 'n' && !aligned();       // a single PCB on the stage: the merged board or a draft
+const dB = () => aligned() ? PCBS.ald : PCBS.d;                   // the daughterboard
+const model = () => mode === 'a' ? assembly(year) : mode === 'o' ? oneBoard(year) : aligned() ? alignedBoards(year) : mode === 'n' ? draftBoard(draft) : DAUGHTER;
+// bump when the board assets change, so browsers don't keep showing cached older boards
+const ASSET_V = '?v=d017-mb027-m04-n2';
+const PCBS = {d:{pre:'', daughter:true}, ald:{pre:'ald_', daughter:true}};
+for (const y in YEARS) { PCBS['mb' + y] = {pre:`mb${y}_`}; PCBS['m' + y] = {pre:`m${y}_`, one:true}; PCBS['ald' + y] = {pre:`ald${y}_`}; }
+for (const n in DRAFTS) if (n !== 'aligned') PCBS[n] = {pre:`${n}_`, one:true};
+let year = '8995', mode = 'd', draft = 'aligned';         // d: the daughterboard, a: two boards, o: one board, n: a draft
+const curMB = () => aligned() ? PCBS['ald' + year] : mode === 'n' ? PCBS[draft] : PCBS[(mode === 'o' ? 'm' : 'mb') + year];        // the motherboard, or the one board
+// The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
+const CASE_V = '?v=c0.2';
+const CASES = {};
+const caseOn = () => mode !== 'd' && mode !== 'n' && document.getElementById('t-case').checked;
+const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded
+const STACK = 1.7;                       // daughterboard underside above the motherboard underside: 1.6 board + 0.1 solder (rev 0.13: castellated, soldered flat; was 12.6 on sockets)
+const DAUGHTER_AT = [14.5, 42.0];         // daughterboard top-left corner on the motherboard (mm; rev 0.9: J1 on the top edge, centred)
+let parts = [], byRef = new Map();
+const assy = new THREE.Group(); assy.visible = false; scene.add(assy);
+
+
+const fr4Edge = new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(0.66, 0.66, 0.5, THREE.SRGBColorSpace), roughness:0.7});
+let needsRender = true;
+const requestRender = () => { needsRender = true; };
+const loadingEl = document.getElementById('loading');
+
+async function fetchModel(url){
+  // gzip + base64 text: no WebAssembly and no data: URLs, so it works under strict page security rules
+  const b64 = (await fetch(url).then(r => { if (!r.ok) throw new Error('model file ' + r.status); return r.text(); })).trim();
+  const bin = atob(b64), gz = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) gz[i] = bin.charCodeAt(i);
+  const buf = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  return new GLTFLoader().parseAsync(buf, '');
+}
+
+// stage 1: board surface + parts table (small files) so something shows right away
+async function loadSurface(pcb){
+  const tl = new THREE.TextureLoader(), pre = pcb.pre;
+  const maps = side => Promise.all(['albedo', 'orm', 'normal'].map(k => tl.loadAsync(`${pre}${side}_${k}.webp${ASSET_V}`)));
+  const [top, bot, tab] = await Promise.all([maps('top'), maps('bottom'), fetch(`${pre}parts.json${ASSET_V}`).then(r => r.json())]);
+  const [BW, BH] = tab.size;
+  pcb.centre = tab.centre; pcb.size = tab.size; pcb.holes = tab.holes;
+  pcb.group = new THREE.Group(); scene.add(pcb.group);
+  pcb.partMeshes = []; pcb.markings = [];
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(BW - 0.2, 1.58, BH - 0.2), fr4Edge);
+  slab.position.y = 0.8; slab.castShadow = slab.receiveShadow = true;
+  pcb.group.add(slab); pcb.boardMesh = slab;
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  for (const [[alb, orm, nrm], y, side] of [[top, 1.612, THREE.FrontSide], [bot, -0.012, THREE.BackSide]]) {
+    alb.colorSpace = THREE.SRGBColorSpace;
+    for (const t of [alb, orm, nrm]) t.anisotropy = aniso;
+    // solder mask is a glossy lacquer over the copper: a clear coat only where the mask is (orm.r),
+    // tinned pads are metal (orm.b), silkscreen is matte (orm.g)
+    const mat = new THREE.MeshPhysicalMaterial({map:alb, alphaTest:0.5, side,
+      roughnessMap:orm, metalnessMap:orm, roughness:1, metalness:1,
+      clearcoat:1, clearcoatMap:orm, clearcoatRoughness:0.1,
+      normalMap:nrm, normalScale:new THREE.Vector2(1, side === THREE.BackSide ? -1 : 1),
+      // the surface sits 0.012 mm off the board slab: pull it forward in depth so the slab's own faces
+      // (fanned out from every drill hole) never show through at assembly-view distances
+      polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-8});
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), mat);
+    m.rotation.x = -Math.PI/2; m.position.y = y; m.receiveShadow = true;
+    pcb.group.add(m);
+  }
+  pcb.rows = tab.parts;
+  for (const p of pcb.rows) {
+    p.lbox = new THREE.Box3(new THREE.Vector3(p.box[0], p.box[1], p.box[2]), new THREE.Vector3(p.box[3], p.box[4], p.box[5]));
+    p.pcb = pcb;
+  }
+}
+
+// stage 2: the component models (one compressed file, ~15 merged meshes)
+async function loadParts(pcb){
+  const gltf = await fetchModel(`${pcb.pre}board.glb.gz.b64.txt${ASSET_V}`);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const c = o.material.color;                // the board is the only mesh in the solder-mask green
+    if (Math.abs(c.r - 29/255) < 0.01 && Math.abs(c.g - 79/255) < 0.01) {   // real outline: notches, holes
+      o.material = fr4Edge; o.castShadow = o.receiveShadow = true;
+      pcb.group.remove(pcb.boardMesh); pcb.boardMesh = o;
+    } else { o.material = partMaterial(o.material); o.castShadow = o.receiveShadow = true;
+      pcb.partMeshes.push(o); o.visible = document.getElementById('t-parts').checked; }
+  });
+  pcb.group.add(gltf.scene);
+  await markFont;
+  addMarkings(pcb);
+  pcb.ready = true; loadTraces(pcb);
+}
+
+async function ensure(pcb){
+  if (!pcb.loading) pcb.loading = (async () => { await loadSurface(pcb); placeAll(); arrived(); await loadParts(pcb); })()
+    .catch(err => { if (pcb.group) scene.remove(pcb.group); pcb.group = pcb.rows = pcb.loading = null; throw err; });   // so "Try again" can
+  return pcb.loading;
+}
+
+async function loadCase(name){
+  const c = CASES[name] ||= {};
+  if (!c.loading) c.loading = (async () => {
+    const g = (await fetchModel(`case_${name}.glb.gz.b64.txt${CASE_V}`)).scene;
+    const plastic = new THREE.MeshPhysicalMaterial({color:new THREE.Color().setRGB(66/255, 70/255, 75/255, THREE.SRGBColorSpace), roughness:0.62});
+    g.traverse(o => { if (o.isMesh) { o.material = plastic; o.castShadow = o.receiveShadow = true; } });
+    g.visible = false; g.updateMatrixWorld(true); scene.add(g);
+    c.box = new THREE.Box3().setFromObject(g); c.group = g;                     // the box in board mm, before the group is moved
+  })().catch(err => { c.loading = null; throw err; });
+  return c.loading;
+}
+
+// where each board sits in the scene for the current mode, and the world-space pick boxes
+function liftHeight(){ return document.getElementById('t-lift').checked ? 30 : 0; }
+function placeAll(){
+  const d = dB(), mb = curMB();
+  for (const pcb of Object.values(PCBS)) if (pcb !== d && pcb !== mb && pcb.group) pcb.group.visible = false;
+  if (d.group) d.group.visible = !one();
+  if (one()) {
+    if (mb.group) { mb.group.visible = true; mb.group.position.set(0, 0, 0); }
+    assy.visible = false;
+  } else if (mode === 'd' || !mb.group || !d.group) {
+    if (d.group) d.group.position.set(0, 0, 0);
+    if (mb.group) mb.group.visible = false;
+    assy.visible = false;
+  } else {
+    mb.group.visible = true; mb.group.position.set(0, 0, 0);
+    // daughter centre in motherboard mm, minus the motherboard's own centre
+    const dx = DAUGHTER_AT[0] + d.centre[0] - mb.centre[0], dz = DAUGHTER_AT[1] + d.centre[1] - mb.centre[1];
+    d.group.position.set(dx, STACK + liftHeight(), dz);
+    buildHardware(dx, dz);
+    assy.visible = true;
+  }
+  for (const c of Object.values(CASES)) if (c.group) c.group.visible = false;
+  const box = mb.group && (one() || d.group) && curCase();
+  if (box) { box.position.set(-mb.centre[0], 0, -mb.centre[1]); box.updateMatrixWorld(true); box.visible = true; }
+  parts = [];
+  for (const pcb of mode === 'd' ? [d] : one() ? [mb] : [mb, d]) {
+    if (!pcb.rows) continue;
+    for (const p of pcb.rows) { p.box = p.lbox.clone().translate(pcb.group.position); p._flat = null; parts.push(p); }
+  }
+  byRef = new Map();
+  for (const p of parts) if (!byRef.has(p.ref.toLowerCase())) byRef.set(p.ref.toLowerCase(), p);
+  const pc = document.getElementById('partcount');
+  if (pc) pc.textContent = one() && mode === 'n' ? (mb.rows ? `${mb.rows.length} (357 on today’s one-board design)` : '') : one() ? `${(mb.rows || []).length - 2}, plus the two rows of test points` : !d.rows ? '' : mode === 'd' ? `${d.rows.length - 2}, plus the two edge rows`
+    : `${(mb.rows || []).length} on the motherboard, ${d.rows.length} on the daughterboard`;
+  for (const q of pins) q.p = null;
+  sun.shadow.camera.left = mode === 'd' ? -75 : -110; sun.shadow.camera.right = -sun.shadow.camera.left;
+  sun.shadow.camera.top = mode === 'd' ? 75 : 110; sun.shadow.camera.bottom = -sun.shadow.camera.top;
+  sun.shadow.camera.updateProjectionMatrix();
+  renderer.shadowMap.needsUpdate = true; requestRender();
+}
+
+// standoffs and screws between the boards (assembly only; none from daughterboard rev 0.13, which has no mounting holes)
+let hwKey = '';
+function buildHardware(dx, dz){
+  const key = dx.toFixed(2) + ',' + dz.toFixed(2);
+  if (hwKey === key) { assy.children.forEach(o => { if (o.userData.top) o.position.y = o.userData.y + liftHeight(); }); return; }
+  hwKey = key;
+  assy.clear();
+  const steel = new THREE.MeshPhysicalMaterial({color:0xb9bcc0, metalness:1, roughness:0.32});
+  const brass = new THREE.MeshPhysicalMaterial({color:0xc9a55a, metalness:1, roughness:0.38});
+  const d = dB();
+  // the daughterboard's own mounting holes (parts.json), so the posts always sit under them
+  for (const [hx, hy] of (d.holes || [])) {
+    const x = dx + hx - d.centre[0], z = dz + hy - d.centre[1];
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(3.175, 3.175, STACK - 1.6, 6), brass);
+    st.position.set(x, 1.6 + (STACK - 1.6) / 2, z); st.castShadow = st.receiveShadow = true; assy.add(st);
+    for (const [y, top] of [[STACK + 1.6 + 0.9, true], [-0.9, false]]) {
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.75, 1.8, 28), steel);
+      h.position.set(x, y, z); h.castShadow = true; h.userData = {top, y}; assy.add(h);
+      if (top) h.position.y = y + liftHeight();
+    }
+  }
+}
+
+// The KiCad models only carry flat colours; give each family a real surface finish.
+function partMaterial(src){
+  const c = src.color, k = [c.r, c.g, c.b].map(v => Math.round(v * 255)), key = k.join(',');
+  const srgb = (r, g, b) => new THREE.Color().setRGB(r/255, g/255, b/255, THREE.SRGBColorSpace);
+  const metal = new Set(['165,163,146', '164,163,146', '198,196,160']);
+  if (metal.has(key)) return new THREE.MeshPhysicalMaterial({color:srgb(196, 197, 194), metalness:1, roughness:0.26});   // tinned leads
+  if (key === '181,129,54') return new THREE.MeshPhysicalMaterial({color:srgb(240, 196, 120), metalness:1, roughness:0.34});   // gold flash
+  if (key.startsWith('111,10')) return new THREE.MeshPhysicalMaterial({color:srgb(150, 128, 92), roughness:0.55, clearcoat:0.2});  // ceramic
+  if (key === '24,107,42') return new THREE.MeshPhysicalMaterial({color:srgb(40, 170, 80), roughness:0.12, clearcoat:1, transmission:0});
+  if (key === '114,3,1') return new THREE.MeshPhysicalMaterial({color:srgb(170, 20, 16), roughness:0.42, sheen:0.3});
+  if (Math.max(...k) < 40) return new THREE.MeshPhysicalMaterial({color:srgb(24, 24, 26), roughness:0.52, clearcoat:0.12, clearcoatRoughness:0.5});  // epoxy
+  return new THREE.MeshPhysicalMaterial({color:srgb(...k), roughness:0.5});
+}
+
+// the lettering's font has to be there before it is drawn (or given up on)
+const markFont = Promise.race([Promise.all(['600 120px', '500 70px'].map(f => document.fonts.load(f + ' "IBM Plex Mono"'))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+// laser-etched part markings on the IC packages (part number + a made-up lot code), grey on black
+function addMarkings(pcb){
+  for (const p of pcb.rows) {
+    if (!/^(U|Q)\d/.test(p.ref) || p.lbox.max.y < 2.2 || /MPX/.test(p.value)) continue;
+    const size = p.lbox.getSize(new THREE.Vector3()), along = size.x >= size.z;
+    const L = (along ? size.x : size.z) * 0.62, Wd = (along ? size.z : size.x) * 0.42;
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+    const g = cv.getContext('2d');
+    g.fillStyle = 'rgba(178,178,174,0.85)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const name = p.value.replace(/\(.*\)/, '').slice(0, 14);
+    let fs = 120; g.font = `600 ${fs}px "IBM Plex Mono", monospace`;
+    while (g.measureText(name).width > 480 && fs > 20) { fs -= 4; g.font = `600 ${fs}px "IBM Plex Mono", monospace`; }
+    g.fillText(name, 256, 96);
+    g.font = `500 ${Math.min(70, fs * 0.7)}px "IBM Plex Mono", monospace`;
+    g.fillText('2618 ' + (p.ref.charCodeAt(1) * 7 % 90 + 10) + 'A', 256, 190);
+    g.beginPath(); g.arc(40, 222, 16, 0, Math.PI * 2); g.fill();     // pin-1 dot
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L, Math.min(Wd, L * 0.5)),
+      new THREE.MeshStandardMaterial({map:tex, transparent:true, roughness:0.8, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2}));
+    const c = p.lbox.getCenter(new THREE.Vector3());
+    m.position.set(c.x, p.lbox.max.y + 0.01, c.z);
+    m.rotation.x = -Math.PI/2; if (!along) m.rotation.z = Math.PI/2;
+    m.visible = document.getElementById('t-parts').checked;
+    pcb.group.add(m); pcb.markings.push(m);
+  }
+}
+
+// ---- selection ----
+const $ = id => document.getElementById(id);
+let selKey = '', wanted = '', overPart = null;       // the selected part, one asked for before its board has loaded, the one under the pointer
+const keyOf = p => (p.pcb.daughter ? 'd:' : p.pcb.one ? 'm:' : 'mb:') + p.ref;
+const partOf = k => k ? parts.find(p => keyOf(p) === k) : undefined;
+// a part named in a link: J1, or d-J4 / mb-J4 where both boards have one
+const lookup = s => { const m = /^(d|mb|m)[:-](.+)$/i.exec(s);
+  return m ? parts.find(p => keyOf(p).toLowerCase() === (m[1] + ':' + m[2]).toLowerCase()) : byRef.get(s.toLowerCase()); };
+const itemOf = k => { const M = model(), i = M.items.findIndex(x => x.k === k);
+  if (i >= 0) return {...M.items[i], n:i + 1};
+  const e = M.more.find(x => x[0] === k); return e && {k, name:e[1]}; };
+
+function select(p, {fly = true, focus = false} = {}){
+  selKey = keyOf(p); wanted = ''; overPart = null;
+  $('app').classList.remove('searching');
+  renderList(); reveal(focus);
+  if (fly) flyToPart(p);
+  overlay(); saveLink(); hint(false);
+  const it = itemOf(selKey); $('said').textContent = `Selected ${it ? it.name + ', ' : ''}${p.ref}`;
+}
+function deselect(){
+  if (!selKey && !wanted) return;
+  const k = selKey, had = $('list').contains(document.activeElement);
+  selKey = wanted = ''; renderList(); overlay(); saveLink();
+  if (had) { const b = rowButton(k); (b || $('q')).focus({preventScroll:!!b}); }
+}
+
+// ---- the selected part's traces light up ----
+// <pre>traces.json (viewer/traces.py) lists every net's copper and every part's pins, in 1/100 mm. Bright where the copper is in view,
+// faint where it runs under a part, inside the board or on the other side. Ground and 3.3 V cover whole layers, so of those only
+// the pieces from the part's own pins to the next via are lit.
+const litMats = [1, 0.4].map(o => new THREE.MeshBasicMaterial({color:new THREE.Color(1.7, 0.02, 0.02), side:THREE.DoubleSide, transparent:true, opacity:o,
+  depthWrite:false, depthTest:o === 1, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-16}));
+let litKey = '', litMeshes = [];
+async function loadTraces(pcb){
+  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); requestRender(); }
+  catch (err) { console.warn(err); }                     // the viewer works without them
+}
+// the pieces of a whole-layer net that leave these pins, up to their vias
+function stubs(net, at){
+  const t = net.t || [], v = net.v || [], out = {t:[], v:[]}, used = new Set(), todo = at.map(([x, y]) => [x, y, 60, -1]);
+  while (todo.length) {
+    const [x, y, near, layer] = todo.pop(), via = [];
+    for (let i = 0; i < v.length; i += 3) if (Math.hypot(v[i] - x, v[i + 1] - y) <= 3) via.push(i);
+    if (via.length && layer >= 0) { for (const i of via) if (!used.has('v' + i)) { used.add('v' + i); out.v.push(v[i], v[i + 1], v[i + 2]); } continue; }
+    for (let i = 0; i < t.length; i += 6) {
+      if (used.has(i) || layer >= 0 && t[i + 5] !== layer) continue;
+      const a = Math.hypot(t[i] - x, t[i + 1] - y) <= near, b = Math.hypot(t[i + 2] - x, t[i + 3] - y) <= near;
+      if (!a && !b) continue;
+      used.add(i); out.t.push(...t.slice(i, i + 6));
+      if (!a) todo.push([t[i], t[i + 1], 3, t[i + 5]]); if (!b) todo.push([t[i + 2], t[i + 3], 3, t[i + 5]]);
+    }
+  }
+  return out;
+}
+function litGeometry(pcb, nets){
+  const pos = [], [cx, cz] = pcb.centre, Y = [1.63, -0.03, 0.8], tri = (y, ...p) => { for (let i = 0; i < 6; i += 2) pos.push(p[i] / 100 - cx, y, p[i + 1] / 100 - cz); };
+  const disc = (x, y, r, h, n = 10) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI;
+    tri(h, x, y, x + r * Math.cos(a), y + r * Math.sin(a), x + r * Math.cos(b), y + r * Math.sin(b)); } };
+  for (const {t = [], v = [], z = []} of nets) {
+    for (let i = 0; i < t.length; i += 6) {
+      const [x0, y0, x1, y1, w, l] = t.slice(i, i + 6), r = Math.max(w, 34) / 2, d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * r, ny = (x1 - x0) / d * r, h = Y[l];
+      tri(h, x0 + nx, y0 + ny, x1 + nx, y1 + ny, x1 - nx, y1 - ny); tri(h, x0 + nx, y0 + ny, x1 - nx, y1 - ny, x0 - nx, y0 - ny);
+      disc(x0, y0, r, h); disc(x1, y1, r, h);
+    }
+    for (let i = 0; i < v.length; i += 3) for (const h of Y.slice(0, 2)) disc(v[i], v[i + 1], v[i + 2] / 2, h, 16);
+    for (const [l, ...rings] of z) {
+      const R = rings.map(o => { const q = []; for (let i = 0; i < o.length; i += 2) q.push(new THREE.Vector2(o[i], o[i + 1])); return q; }), all = R.flat();
+      for (const f of THREE.ShapeUtils.triangulateShape(R[0], R.slice(1))) tri(Y[l], ...f.flatMap(i => [all[i].x, all[i].y]));
+    }
+  }
+  const g = new THREE.BufferGeometry(), n = new Float32Array(pos.length); for (let i = 1; i < n.length; i += 3) n[i] = 1;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  return g;
+}
+const EDGE = {J1:'JD1', J2:'JD2', JD1:'J1', JD2:'J2'};     // the two boards' edges are soldered pin to pin: a net carries on across them
+function lightTraces(){
+  const p = partOf(selKey), other = p && two() ? (p.pcb.daughter ? curMB() : dB()) : null;
+  const key = p && p.pcb.traces ? [selKey, p.pcb.pre, other && other.traces && other.group ? other.pre : ''].join() : '';
+  if (key === litKey) return;
+  litKey = key; for (const m of litMeshes) { m.removeFromParent(); m.geometry.dispose(); } litMeshes = [];
+  requestRender(); if (!key) return;
+  const pinsOf = (o, ref) => Object.entries(o.traces.parts[ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]); return [+i, at]; });
+  const show = (o, ref, only) => { const nets = [], on = new Set();
+    for (const [i, at] of pinsOf(o, ref)) { const n = o.traces.nets[i], mine = only ? at.filter(a => only.has(a[2])) : at; if (!mine.length) continue;
+      if (n.w) nets.push(stubs(n, mine)); else { nets.push(n); on.add(i); } }
+    return [nets, on]; };
+  const draw = (o, nets) => { const g = litGeometry(o, nets); if (!g.attributes.position.count) return;
+    litMats.forEach((mat, i) => { const m = new THREE.Mesh(g, mat); m.renderOrder = 5 - i; o.group.add(m); litMeshes.push(m); }); };
+  const [nets, on] = show(p.pcb, p.ref); draw(p.pcb, nets);
+  if (other && other.traces && other.group) for (const ref of p.pcb.daughter ? ['J1', 'J2'] : ['JD1', 'JD2']) {
+    const cross = new Set(pinsOf(p.pcb, ref).filter(([i]) => on.has(i)).flatMap(([, at]) => at.map(a => a[2])));
+    if (cross.size) draw(other, show(other, EDGE[ref], cross)[0].filter(n => n.v || n.t || n.z));
+  }
+}
+
+// ---- marks over the picture: plain 2D, redrawn with each frame, so they stay sharp and never touch the 3D scene ----
+const v3 = new THREE.Vector3();
+function toScreen(x, y, z, cam, W, H){
+  v3.set(x, y, z).applyMatrix4(cam.matrixWorldInverse);
+  if (v3.z > -cam.near) return null;
+  v3.applyMatrix4(cam.projectionMatrix);
+  return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H];
+}
+function outline(p, cam, W, H){
+  const box = $('t-parts').checked ? p.box : flat(p), g = 0.25, pts = [];
+  for (const y of [box.min.y - g, box.max.y + g])
+    for (const [x, z] of [[box.min.x - g, box.min.z - g], [box.max.x + g, box.min.z - g], [box.max.x + g, box.max.z + g], [box.min.x - g, box.max.z + g]]) {
+      const q = toScreen(x, y, z, cam, W, H); if (!q) return null; pts.push(q); }
+  const s = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), hull = [];
+  for (const list of [s, s.slice().reverse()]) {          // convex hull: the box's silhouette
+    const h = [];
+    for (const q of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (q[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (q[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(q); }
+    h.pop(); hull.push(...h);
+  }
+  const xs = hull.map(q => q[0]), ys = hull.map(q => q[1]);
+  return {hull, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
+}
+const path = pts => 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
+let pins = [];
+// is another part in front of this point? (from the side, the tall connectors hide most of the board)
+const sight = new THREE.Ray();
+function hidden(p, x, y, z){
+  sight.origin.copy(camera.position); sight.direction.set(x, y, z).sub(camera.position);
+  const d = sight.direction.length() - 1.5; sight.direction.normalize();
+  return parts.some(o => o !== p && o.box.max.y > 4 && sight.intersectBox(o.box, v3) && v3.distanceTo(sight.origin) < d);
+}
+// the case's outside in the scene, while it is shown; where the MAP sensor's hose leaves it (board mm across, mm up)
+const HOSE = [114.9, 7.7];
+function caseBox(){
+  const g = curCase(); return g && g.visible ? CASES[YEARS[year].box].box.clone().translate(g.position) : null;
+}
+function buildPins(){
+  $('pins').innerHTML = model().items.map((it, i) => `<div class="pin" data-k="${it.k}" hidden>${i + 1}</div>`).join('');
+  pins = [...$('pins').children].map((el, i) => ({el, k:el.dataset.k, x:model().items[i].x ?? 0.5, p:null, at:null}));
+}
+function overlay(){
+  const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
+  camera.updateMatrixWorld(); lightTraces();
+  const boxed = caseBox();
+  const sel = partOf(selKey), below = camera.position.y < 0, o = sel && outline(sel, camera, W, H);
+  $('sel').innerHTML = o ? `<path class="hl case" d="${path(o.hull)}"/><path class="hl line" d="${path(o.hull)}"/>` : '';
+  $('sel').classList.toggle('behind', below || !!boxed); // every part sits on top: seen from below, or inside the case, the outline is dashed
+  const ov = overPart && overPart !== sel && outline(overPart, camera, W, H);
+  $('over').innerHTML = ov ? `<path class="hl over case" d="${path(ov.hull)}"/><path class="hl over" d="${path(ov.hull)}"/>` : '';
+  const name = $('name');
+  const small = W < 640;                                 // no room for a name on a phone: the mark turns red, the sheet names it
+  name.hidden = !(o && !small && o.x1 > 0 && o.x0 < W && o.y1 > 0 && o.y0 < H);
+  if (!name.hidden) {
+    const it = itemOf(selKey); name.textContent = it ? it.name : `${sel.ref}  ${sel.value}`;
+    const w = name.offsetWidth, h = name.offsetHeight;
+    const x = Math.max(8, Math.min(W - w - 8, (o.x0 + o.x1) / 2 - w / 2)), above = o.y0 - h - 8;
+    const y = above > 8 ? above : Math.min(H - h - 8, o.y1 + 8);
+    name.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  }
+  const showParts = $('t-parts').checked;
+  for (const q of pins) {
+    q.p ||= partOf(q.k);
+    const b = q.p && q.p.box; q.at = null;
+    if (b && boxed) {                                    // only what is reached from outside is marked, at its opening
+      const ref = refIn(q.k).replace(/^(J|U)20(\d)$/, q.k.startsWith('m:') ? '$1$2' : '$&'), front = ref === 'J1', z = front ? boxed.min.z : boxed.max.z;
+      if ((q.k.startsWith('mb:') || /^m:[A-Z]+2\d\d$/.test(q.k)) && (small || q.k !== selKey) && (front ? camera.position.z < z : camera.position.z > z))
+        q.at = toScreen(ref === 'U2' ? HOSE[0] + boxed.min.x - CASES[YEARS[year].box].box.min.x : (b.min.x + b.max.x) / 2, ref === 'U2' ? HOSE[1] : (b.min.y + b.max.y) / 2, z, camera, W, H);
+    } else if (b && !below && (small || q.k !== selKey)) {
+      const at = [b.min.x + (b.max.x - b.min.x) * q.x, showParts ? b.max.y : q.p.pcb.group.position.y + 1.6, (b.min.z + b.max.z) / 2];
+      if (!showParts || !hidden(q.p, ...at)) q.at = toScreen(...at, camera, W, H);
+    }
+    q.el.hidden = !q.at; q.el.classList.toggle('on', q.k === selKey);
+    if (q.at) q.el.style.transform = `translate(${q.at[0].toFixed(1)}px,${q.at[1].toFixed(1)}px)`;
+  }
+  const away = !anim && !atHome();
+  for (const id in VIEWS) { const on = String(!away && home.id === id), b = $(id); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
+  $('v-reset').hidden = !away;
+}
+
+// ---- the panel ----
+function renderModel(){
+  const M = model();
+  $('m-d').setAttribute('aria-pressed', mode === 'd');
+  $('m-a').setAttribute('aria-pressed', mode === 'a');
+  $('m-o').setAttribute('aria-pressed', mode === 'o');
+  $('m-n').setAttribute('aria-pressed', mode === 'n'); $('years').hidden = mode === 'n' && !aligned(); $('drafts').hidden = mode !== 'n';
+  for (const b of document.querySelectorAll('#drafts button')) b.setAttribute('aria-pressed', b.dataset.n === draft);
+  for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', mode !== 'd' && b.dataset.y === year);
+  document.title = M.page + ' – Singularity Boards';
+  $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
+  $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('scale').textContent = M.size;
+  $('lift-wrap').hidden = !two(); $('case-wrap').hidden = mode === 'd' || mode === 'n';
+  buildPins(); renderList();
+}
+function rowHtml(k, {n, name, small, ref}){
+  const on = k === selKey, p = on && partOf(k);
+  return `<li class="row${n ? ' has-num' : ''}${on ? ' on' : ''}"><button type="button" data-k="${esc(k)}" aria-expanded="${on}">`
+    + (n ? `<span class="num" aria-hidden="true">${n}</span>` : '')
+    + `<span class="what">${esc(name)}${small ? `<small>${esc(small)}</small>` : ''}</span><span class="ref">${esc(ref)}</span></button>`
+    + (p ? partHtml(p) : '') + '</li>';
+}
+const refIn = k => k.slice(k.indexOf(':') + 1);
+// the row of any part: its plain name if it has one, else its value
+function partRow(p, withBoard){
+  const k = keyOf(p), it = itemOf(k);
+  const small = [withBoard && two() ? (p.pcb.daughter ? 'Daughterboard' : 'Motherboard') : '', it ? p.value : '', p.desc || (it ? '' : p.fp)].filter(Boolean).join(' · ');
+  return rowHtml(k, {n:0, name:it ? it.name : p.value, small, ref:p.ref});
+}
+function renderList(){
+  const M = model(), list = $('list'), v = $('q').value.trim();
+  const focused = list.contains(document.activeElement) && document.activeElement.dataset.k;
+  let h;
+  if (v) {
+    const r = search(v);
+    $('said').textContent = r.length ? `${r.length} ${r.length === 1 ? 'part' : 'parts'} found` : 'No part found';
+    h = r.length ? `<p class="count" aria-hidden="true">${r.length} ${r.length === 1 ? 'part' : 'parts'}</p><ul>${r.map(p => partRow(p, true)).join('')}</ul>`
+      : `<div class="none"><p>${parts.length ? `No part matches “${esc(v)}”.` : 'The parts are still loading.'}</p><p>Try a name (USB), a reference printed on the board (U1), a value (10k) or an LCSC number (C7859).</p></div>`;
+  } else {
+    const p = partOf(selKey);
+    h = (p && !itemOf(selKey) ? `<ul>${partRow(p, false)}</ul>` : '')
+      + `<h2>Main parts</h2><ul>${M.items.map((it, i) => rowHtml(it.k, {n:i + 1, name:it.name, ref:refIn(it.k)})).join('')}</ul>`
+      + `<h2>${mode !== 'd' && !(mode === 'n' && one()) ? 'Fuses, links and jumpers' : 'More parts'}</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:n, ref:refIn(k)})).join('')}</ul>`;
+  }
+  list.innerHTML = h;
+  if (focused) rowButton(focused)?.focus({preventScroll:true});
+  $('q-clear').hidden = !v && !$('app').classList.contains('searching');
+}
+const rowButton = k => [...$('list').querySelectorAll('button[data-k]')].find(b => b.dataset.k === k);
+// bring the selected row up under the search box
+function reveal(focus){
+  const b = rowButton(selKey); if (!b) return;
+  if (focus) b.focus({preventScroll:true});
+  const box = sheet.matches ? $('scroll').parentElement : $('scroll');
+  const top = b.getBoundingClientRect().top - box.getBoundingClientRect().top - $('q').parentElement.offsetHeight;
+  const row = b.parentElement.getBoundingClientRect(), fits = top >= 0 && row.bottom <= box.getBoundingClientRect().bottom;
+  if (!fits) box.scrollTo({top:box.scrollTop + top, behavior:reduced.matches ? 'auto' : 'smooth'});
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// part listings: LCSC/JLCPCB by LCSC number, distributors by manufacturer part number
+function shopLinks(p){
+  const q = encodeURIComponent(p.mpn || '');
+  const L = [];
+  if (p.lcsc) {
+    L.push(['LCSC', `https://www.lcsc.com/product-detail/${encodeURIComponent(p.lcsc)}.html`]);
+    L.push(['JLCPCB', `https://jlcpcb.com/partdetail/${encodeURIComponent(p.lcsc)}`]);
+  }
+  if (p.mpn) {
+    L.push(['DigiKey', `https://www.digikey.com/en/products/result?keywords=${q}`]);
+    L.push(['Mouser', `https://www.mouser.com/c/?q=${q}`]);
+    L.push(['Octopart', `https://octopart.com/search?q=${q}`]);
+  }
+  if (!L.length) return '';
+  return '<p class="shops"><span class="visually-hidden">Find this part at</span>'
+    + L.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('') + '</p>';
+}
+function partHtml(p){
+  const it = itemOf(keyOf(p)), kv = [];
+  if (two()) kv.push(['Board', p.pcb.daughter ? 'Daughterboard' : 'Motherboard']);
+  if (mode === 'o') kv.push(['Designed in', p.half === 'd' ? 'The daughterboard, same for every year' : 'The motherboard for these years']);
+  if (p.mfr) kv.push(['Maker', p.mfr]);
+  if (p.mpn) kv.push(['Part number', p.mpn]);
+  if (p.lcsc) kv.push(['LCSC number', p.lcsc]);
+  kv.push(['Footprint', p.fp], ['Position', `${((p.x0+p.x1)/2).toFixed(1)}, ${((p.y0+p.y1)/2).toFixed(1)} mm from the top left`]);
+  return '<div class="part">' + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (it && it.note ? `<p>${esc(it.note)}</p>` : '')
+    + (p.desc ? `<p class="desc">${esc(p.desc)}</p>` : '') + shopLinks(p)
+    + `<dl class="kv">${kv.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b).replace(/_/g, '_<wbr>')}</dd></div>`).join('')}</dl></div>`;
+}
+
+// ---- search ----
+const q = $('q'), sheet = matchMedia('(max-width:639px),(max-width:899px) and (min-height:700px)'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function search(v){
+  v = v.toLowerCase(); const words = v.split(/\s+/), out = [];
+  for (const p of parts) {
+    const it = itemOf(keyOf(p)), low = s => (s || '').toLowerCase();
+    const ref = low(p.ref), val = low(p.value), lcsc = low(p.lcsc), mpn = low(p.mpn), name = low(it && it.name), desc = low(p.desc);
+    let s = ref === v ? 0 : lcsc === v || val === v || mpn === v ? 1 : name.startsWith(v) ? 2 : ref.startsWith(v) ? 3
+      : name.includes(v) ? 4 : val.startsWith(v) || mpn.startsWith(v) || (v.length > 2 && lcsc.startsWith(v)) ? 5 : val.includes(v) || mpn.includes(v) ? 6 : desc.includes(v) ? 7 : -1;
+    if (s < 0 && words.length > 1) { const all = [ref, val, lcsc, mpn, name, desc, low(it && it.note)].join(' '); if (words.every(w => all.includes(w))) s = 8; }
+    if (s >= 0) out.push([s, p]);
+  }
+  return out.sort((a, b) => a[0] - b[0] || a[1].ref.localeCompare(b[1].ref, 'en', {numeric:true})).map(x => x[1]);
+}
+// results start right under the search box
+function typed(){
+  renderList(); if (!q.value) return;
+  const box = sheet.matches ? $('scroll').parentElement : $('scroll');
+  box.scrollTop = document.querySelector('.intro').offsetHeight + (sheet.matches ? document.querySelector('.pick').offsetHeight : 0) + 1;
+}
+function clearSearch(){ q.value = ''; $('app').classList.remove('searching'); renderList(); if (selKey) reveal(false); }
+q.addEventListener('input', typed);
+q.addEventListener('focus', () => { $('app').classList.add('searching'); $('q-clear').hidden = !sheet.matches && !q.value; });
+q.addEventListener('blur', () => setTimeout(() => { if (!q.value && document.activeElement !== q) { $('app').classList.remove('searching'); $('q-clear').hidden = true; } }, 250));
+q.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); const p = q.value.trim() && search(q.value.trim())[0]; if (p) select(p, {focus:true}); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); $('list').querySelector('button[data-k]')?.focus(); }
+});
+$('q-clear').addEventListener('click', () => { const s = sheet.matches; clearSearch(); if (s) q.blur(); else q.focus(); });
+
+const list = $('list');
+list.addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  if (b.dataset.k === selKey) return deselect();
+  const p = partOf(b.dataset.k);
+  if (p) select(p, {focus:true}); else wanted = b.dataset.k;       // its board is still loading: selected when it arrives
+});
+list.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || !e.target.dataset.k) return;
+  e.preventDefault();
+  const all = [...list.querySelectorAll('button[data-k]')], i = all.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+  (all[i] || (i < 0 ? q : e.target)).focus();
+});
+// the row under the pointer, or with the focus, is outlined on the board
+const overRow = e => { const b = e.target.closest?.('button[data-k]'), p = b ? partOf(b.dataset.k) : null; if (p !== overPart) { overPart = p || null; overlay(); } };
+list.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') overRow(e); });
+list.addEventListener('pointerleave', () => { overPart = null; overlay(); });
+list.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) overRow(e); });
+list.addEventListener('focusout', () => { overPart = null; overlay(); });
+
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('menu').open) { $('menu').open = false; $('menu').firstElementChild.focus(); }
+  else if (document.activeElement === q && (q.value || $('app').classList.contains('searching') && sheet.matches)) { clearSearch(); if (sheet.matches) q.blur(); }
+  else if (selKey || wanted) deselect();
+  else if (q.value) clearSearch();
+});
+document.addEventListener('click', e => { if ($('menu').open && !$('menu').contains(e.target)) $('menu').open = false; });
+
+// ---- links to a board and a part: ?board=1996-97&part=J1 ----
+function saveLink(){
+  const u = new URL(location.href), p = partOf(selKey);
+  if (mode !== 'd' && !(mode === 'n' && one())) u.searchParams.set('board', YEARS[year].slug); else u.searchParams.delete('board');
+  if (mode === 'o') u.searchParams.set('design', 'one-board'); else if (mode === 'n') u.searchParams.set('design', draft); else u.searchParams.delete('design');
+  if (caseOn()) u.searchParams.set('case', 'on'); else u.searchParams.delete('case');
+  if (p) u.searchParams.set('part', byRef.get(p.ref.toLowerCase()) === p ? p.ref : keyOf(p).replace(':', '-')); else u.searchParams.delete('part');
+  try { history.replaceState(null, '', u); } catch {}
+}
+function readLink(){
+  const s = new URLSearchParams(location.search), b = (s.get('board') || '').replace('–', '-');
+  for (const y in YEARS) if (YEARS[y].slug === b || YEARS[y].sold.some(x => x[1] === b)) { mode = 'a'; year = y; }
+  if (s.get('design') === 'one-board') mode = 'o';
+  if (Object.hasOwn(DRAFTS, s.get('design') || '')) { mode = 'n'; draft = s.get('design'); }
+  wanted = (s.get('part') || '').trim();
+  $('t-case').checked = mode !== 'd' && s.get('case') === 'on';
+}
+
+// the boards the current choice needs; a later choice overtakes an earlier one that is still loading
+let turn = 0;
+async function bring(){
+  const t = ++turn, need = mode === 'd' ? [dB()] : one() ? [curMB()] : [dB(), curMB()];
+  if (!need.every(p => p.ready)) {
+    const what = mode === 'd' || mode === 'n' ? 'the board' : `the ${YEARS[year].name} ${mode === 'a' && dB().ready ? 'motherboard' : 'ECU'}`;
+    say(`Loading ${what}…`);
+    const timer = setTimeout(() => { if (t === turn && !loadingEl.hidden) say(`Still loading ${what}. The connection may be slow.`); }, 15000);
+    try { await Promise.all(need.map(ensure)); }
+    catch (err) { console.error(err); if (t === turn) viewerFailed(`${mode === 'd' || mode === 'n' ? 'The board' : `The ${YEARS[year].name} ECU`} did not load. Check your connection.`, bring); return; }
+    finally { clearTimeout(timer); }
+    if (t !== turn) return;                          // the user moved on while this one loaded
+  }
+  if (caseOn() && !curCase()) {
+    say('Loading the case…');
+    try { await loadCase(YEARS[year].box); }
+    catch (err) { console.error(err); if (t === turn) { $('t-case').checked = false; saveLink(); caseFailed(); } }
+    if (t !== turn) return;
+  }
+  placeAll(); arrived();
+  loadingEl.hidden = true;
+  if (selKey && !partOf(selKey)) { selKey = ''; saveLink(); }
+  const n = parts.length; $('q').placeholder = `Search ${n} parts`;
+  renderList();
+  if (wanted) { const p = lookup(wanted); wanted = ''; if (p) select(p); }
+  overlay(); hint(true);
+}
+function caseFailed(){
+  hinted = true; $('status').textContent = 'The case did not load. Check your connection and try again.';
+  setTimeout(() => { $('status').textContent = ''; }, 6000);
+}
+// small once there is something to look at
+function say(text){ loadingEl.hidden = false; loadingEl.className = dB().group || curMB().group ? 'loading small' : 'loading'; loadingEl.textContent = text; }
+
+let flyPending = false;           // a mode change still owes a camera move (survives a superseded load)
+function arrived(){               // the chosen board is on the stage, perhaps still without its parts
+  if (!one() && !dB().group || mode !== 'd' && !curMB().group) return;
+  if (!loadingEl.hidden) loadingEl.classList.add('small');
+  if (flyPending || atHome() || homing) { const jump = !shownOnce; shownOnce = true; flyPending = false; goHome(!jump); }
+}
+let shownOnce = false;
+async function switchMode(m, y, n){
+  if (m === mode && (!y || y === year) && (!n || n === draft)) return;
+  if (m !== mode) flyPending = true;
+  mode = m; if (y) year = y; if (n) draft = n;
+  if (selKey && (m === 'o' || m === 'n' || selKey.startsWith('m:') || m === 'd' && selKey.startsWith('mb:'))) selKey = '';   // other part numbers there
+  wanted = ''; overPart = null; loadingEl.classList.remove('failed');
+  renderModel(); placeAll();                         // the daughterboard alone until the new motherboard arrives
+  if (!selKey) $('scroll').scrollTop = 0;
+  await bring();
+  saveLink();
+}
+$('m-d').addEventListener('click', () => switchMode('d'));
+$('m-a').addEventListener('click', () => switchMode('a'));
+$('m-o').addEventListener('click', () => switchMode('o'));
+$('m-n').addEventListener('click', () => switchMode('n'));
+$('drafts').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) switchMode('n', '', b.dataset.n); });
+$('years').addEventListener('click', e => {
+  const b = e.target.closest('[data-y]'); if (b) switchMode(aligned() ? 'n' : one() ? 'o' : 'a', b.dataset.y); });
+// the lifted daughterboard would stand through the lid, so the case and the lift take turns
+async function setCase(){
+  const h = atHome() || homing;
+  if ($('t-case').checked) $('t-lift').checked = false;
+  tip.hidden = true; overPart = null;
+  placeAll(); saveLink(); await bring();
+  if (h) goHome(true); overlay();
+}
+$('t-case').addEventListener('change', setCase);
+$('t-lift').addEventListener('change', () => { const h = atHome() || homing; if ($('t-lift').checked) $('t-case').checked = false; placeAll(); saveLink(); if (h) goHome(true); overlay(); });
+
+// ---- picking ----
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const hitPt = new THREE.Vector3();
+function partAt(ev){
+  const r = canvas.getBoundingClientRect();
+  ptr.set(((ev.clientX - r.left)/r.width)*2 - 1, -((ev.clientY - r.top)/r.height)*2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const showParts = document.getElementById('t-parts').checked;
+  let best = null, bestD = Infinity, bestA = Infinity;
+  const box = curCase(), wall = box && box.visible ? ray.intersectObject(box, true)[0] : null;      // nothing can be picked through the case
+  for (const q of parts) {
+    if (!ray.ray.intersectBox(showParts ? q.box : flat(q), hitPt)) continue;
+    const d = hitPt.distanceTo(ray.ray.origin); if (wall && d > wall.distance) continue;
+    const a = (q.x1-q.x0)*(q.y1-q.y0);
+    // nearest box wins; among boxes hit at about the same depth, the smaller footprint wins
+    if (d < bestD - 0.3 || (Math.abs(d - bestD) <= 0.3 && a < bestA)) { best = q; bestD = d; bestA = a; }
+  }
+  return best;
+}
+function flat(q){ const y = q.pcb.group.position.y;
+  return q._flat || (q._flat = new THREE.Box3(new THREE.Vector3(q.box.min.x, y + 1.55, q.box.min.z), new THREE.Vector3(q.box.max.x, y + 1.65, q.box.max.z))); }
+// the numbered marks first: they sit on top of the picture
+function pinAt(ev){
+  const r = canvas.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, reach = ev.pointerType === 'touch' ? 22 : 13;
+  let best = null, bd = reach;
+  for (const q of pins) if (q.at) { const d = Math.hypot(q.at[0] - x, q.at[1] - y); if (d <= bd) { best = q; bd = d; } }
+  return best && partOf(best.k);
+}
+const hit = ev => pinAt(ev) || partAt(ev);
+const tip = $('tip');
+let downAt = null;
+function hover(p){ if (p !== overPart) { overPart = p; overlay(); } }
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; hover(null); tip.hidden = true; hint(false); });
+canvas.addEventListener('pointermove', e => {
+  if (e.buttons || e.pointerType === 'touch') { tip.hidden = true; return; }
+  const p = hit(e);
+  if (p) {
+    const r = canvas.getBoundingClientRect(), it = itemOf(keyOf(p)), x = e.clientX - r.left, y = e.clientY - r.top;
+    tip.textContent = it ? `${it.name} (${p.ref})` : `${p.ref}  ${p.value}`; tip.hidden = false;
+    tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
+  } else tip.hidden = true;
+  canvas.classList.toggle('picking', !!p); hover(p);
+});
+canvas.addEventListener('pointerleave', () => { tip.hidden = true; hover(null); });
+canvas.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > (e.pointerType === 'touch' ? 9 : 4)) return;
+  const p = hit(e); if (p) { if (keyOf(p) !== selKey) select(p, {fly:false}); } else deselect();
+});
+canvas.addEventListener('wheel', () => hint(false), {passive:true});
+// one line of help until the board is first touched
+let hinted = false;
+function hint(show){
+  if (hinted) return;
+  $('status').textContent = show ? (matchMedia('(pointer: coarse)').matches ? 'Drag to turn, pinch to zoom, tap a part' : 'Drag to turn, scroll to zoom, click a part') : '';
+  if (!show) hinted = true;
+}
+
+// ---- camera ----
+let anim = null, homing = false;
+function flyTo(target, pos){
+  const t0 = performance.now(), fromT = controls.target.clone(), fromP = camera.position.clone();
+  homing = false;
+  anim = now => {
+    const k = reduced.matches ? 1 : Math.min(1, (now - t0)/700), e = 1 - Math.pow(1 - k, 3);
+    controls.target.lerpVectors(fromT, target, e); camera.position.lerpVectors(fromP, pos, e);
+    if (k >= 1) { anim = null; homing = false; }
+  };
+}
+// direction each view looks from
+const VIEWS = {
+  'v-iso': new THREE.Vector3(-70, 95, 110).normalize(),
+  'v-top': new THREE.Vector3(0, 0.927, 0.375),             // 22 degrees off straight down: from there the glossy board mirrors the overhead light and turns white
+  'v-bot': new THREE.Vector3(0, -190, 0.01).normalize(),
+  'v-side':new THREE.Vector3(0, 12, 120).normalize(),
+};
+// what has to be in the picture: every part's box and the board outlines, in world mm
+function silhouette(){
+  const pts = [], add = (x0, y0, z0, x1, y1, z1) => { for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) pts.push([x, y, z]); };
+  const dy = dB().group ? dB().group.position : new THREE.Vector3();
+  if (!one()) add(dy.x - 62.5, dy.y, dy.z - 35.3, dy.x + 62.5, dy.y + 1.6, dy.z + 35.3);
+  for (const p of parts) add(...p.box.min.toArray(), ...p.box.max.toArray());
+  const boxed = caseBox(); if (boxed) add(...boxed.min.toArray(), ...boxed.max.toArray());
+  if (mode !== 'd') { const z = curMB().centre ? curMB().centre[1] : 80.9; add(-77, 0, -z, 77, 1.6, (mode === 'n' && one() || YEARS[year].prov ? 159 : 161.5) - z); }
+  return pts;
+}
+// the camera position that shows all of it, as large as the stage allows, clear of the buttons
+function fit(id){
+  const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, dir = VIEWS[id], stacked = sheet.matches;
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
+  const t = Math.tan(camera.fov * Math.PI / 360), side = W < 640 ? 14 : 28, above = stacked ? 52 : innerWidth < 900 ? 58 : 36, under = stacked && H > 340 ? 94 : !stacked && W <= 700 ? 106 : 64;
+  const kx = t * camera.aspect * (1 - 2 * side / W), ka = t * (1 - 2 * above / H), kb = t * (1 - 2 * under / H);
+  let A = -1e9, B = -1e9, C = -1e9, D = -1e9;
+  for (const [x, y, z] of silhouette()) {
+    v3.set(x, y, z); const h = v3.dot(right), v = v3.dot(up), d = v3.dot(dir);
+    A = Math.max(A, h + d * kx); B = Math.max(B, -h + d * kx); C = Math.max(C, v + d * ka); D = Math.max(D, -v + d * kb);
+  }
+  const dist = Math.max((A + B) / (2 * kx), (C + D) / (ka + kb));
+  const tgt = new THREE.Vector3().addScaledVector(right, (A - B) / 2).addScaledVector(up, (C - D - dist * (ka - kb)) / 2);
+  const pos = tgt.clone().addScaledVector(dir, dist);
+  if (Math.abs(dir.y) > 0.3) tgt.addScaledVector(dir, (2 - tgt.y) / dir.y);       // turn about a point on the board
+  return [tgt, pos];
+}
+const home = {id:'v-iso', tgt:new THREE.Vector3(), pos:new THREE.Vector3()};
+const atHome = () => camera.position.distanceToSquared(home.pos) < 1e-2 && controls.target.distanceToSquared(home.tgt) < 1e-2;
+function goHome(fly, id = home.id){
+  const [tgt, pos] = fit(id), same = tgt.distanceToSquared(home.tgt) + pos.distanceToSquared(home.pos) < 1e-2;
+  home.id = id; home.tgt = tgt; home.pos = pos;
+  if (same && (homing || atHome())) return requestRender();           // already there, or on the way
+  ground.visible = id !== 'v-bot' && !light;
+  if (fly) { flyTo(home.tgt, home.pos); homing = true; }
+  else { anim = null; homing = false; controls.target.copy(home.tgt); camera.position.copy(home.pos); controls.update(); }
+  requestRender();
+}
+for (const id in VIEWS) $(id).addEventListener('click', () => { stopSpin(); goHome(true, id); });
+$('v-reset').addEventListener('click', () => { stopSpin(); goHome(true, 'v-iso'); $('v-iso').focus(); });
+// move in only if the part cannot be seen well from where the camera is, or is on its way to
+function flyToPart(p){
+  const W = canvas.clientWidth, H = canvas.clientHeight, cam = camera.clone();
+  if (homing) { cam.position.copy(home.pos); cam.lookAt(home.tgt); }
+  cam.updateMatrixWorld();
+  const o = cam.position.y > 0 && outline(p, cam, W, H);
+  if (o && o.x0 > 6 && o.x1 < W - 6 && o.y0 > 6 && o.y1 < H - 6 && Math.max(o.x1 - o.x0, o.y1 - o.y0) > 34) return;
+  const c = p.box.getCenter(new THREE.Vector3()), size = p.box.getSize(new THREE.Vector3()).length();
+  ground.visible = !light;
+  flyTo(c, c.clone().addScaledVector(VIEWS['v-iso'], Math.max(95, size * 4) / Math.min(1, camera.aspect)));
+}
+controls.addEventListener('start', () => { anim = null; homing = false; });
+// keyboard: arrows turn, plus and minus zoom
+canvas.addEventListener('keydown', e => {
+  const turnBy = {ArrowLeft:[-0.14, 0], ArrowRight:[0.14, 0], ArrowUp:[0, -0.1], ArrowDown:[0, 0.1]}[e.key], zoom = {'+':0.87, '=':0.87, '-':1.15, '_':1.15}[e.key];
+  if ((!turnBy && !zoom) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); anim = null; homing = false; hint(false);
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  if (turnBy) { s.theta += turnBy[0]; s.phi = Math.max(0.01, Math.min(Math.PI - 0.01, s.phi + turnBy[1])); }
+  else s.radius = Math.max(controls.minDistance, Math.min(controls.maxDistance, s.radius * zoom));
+  camera.position.setFromSpherical(s).add(controls.target); requestRender();
+});
+
+// ---- toggles ----
+$('t-parts').addEventListener('change', e => {
+  for (const pcb of Object.values(PCBS)) for (const m of (pcb.partMeshes || []).concat(pcb.markings || [])) m.visible = e.target.checked;
+  renderer.shadowMap.needsUpdate = true; requestRender(); });
+const spin = $('t-spin');
+spin.addEventListener('change', () => { anim = null; homing = false; controls.autoRotate = spin.checked; controls.autoRotateSpeed = 1.2; requestRender(); });
+function stopSpin(){ spin.checked = controls.autoRotate = false; }
+
+// ---- loop ----
+// post: ambient occlusion (soft contact darkening between parts and board) and MSAA,
+// rendered once the view comes to rest; while orbiting we draw the cheaper direct image
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:4}));
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.updateGtaoMaterial({radius:2.2, distanceExponent:1.5, thickness:1.5, scale:1.15, samples:16});
+gtao.updatePdMaterial({lumaPhi:10, depthPhi:2, normalPhi:3, radius:6, rings:2, samples:16});
+gtao.blendIntensity = 0.9;
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+let refineAt = 0;
+let lastFrame = 0, slow = 0, light = false;
+
+function resize(){
+  const r = canvas.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(r.width, r.height);
+  if (homing) goHome(true); else if (atHome()) goHome(false);       // keep the whole board in the picture
+  requestRender();
+}
+new ResizeObserver(resize).observe(canvas); resize();
+
+// draw only when something changed, so an idle tab costs nothing
+controls.addEventListener('change', requestRender);
+renderer.setAnimationLoop(now => {
+  const flying = !!anim;                // the page's own short moves say little about the frame rate
+  if (anim) { anim(now); needsRender = true; }
+  if (controls.update()) needsRender = true;
+  if (!needsRender) {
+    lastFrame = 0;
+    if (refineAt && now >= refineAt) { refineAt = 0; if (!light) composer.render(); }
+    return;
+  }
+  needsRender = false;
+  renderer.render(scene, camera);
+  overlay();
+  refineAt = now + 220;
+  if (flying) lastFrame = 0; else watchFrameRate(now);
+});
+
+// if the browser can't keep up while orbiting (slow GPU, some Firefox setups), drop to a lighter mode once
+function watchFrameRate(now){
+  if (light) return;
+  if (lastFrame) { const dt = now - lastFrame; slow = dt > 45 ? slow + 1 : Math.max(0, slow - 1); }
+  lastFrame = now;
+  if (slow < 8) return;
+  light = true;
+  renderer.setPixelRatio(1); resize();
+  renderer.shadowMap.enabled = false; sun.castShadow = false; ground.visible = false;
+  scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+  hinted = true; $('status').textContent = 'Shadows are off to keep this smooth on your device.';
+  setTimeout(() => { $('status').textContent = ''; }, 6000);
+}
+
+
+readLink(); renderModel(); flyPending = true;
+window.viewerStarted = true;
+bring();
+</script>
+</body>
+</html>

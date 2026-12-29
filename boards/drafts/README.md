@@ -3,11 +3,11 @@
 **Work in progress. Not finished, not built, not tested, not for ordering.** The boards to use are in [`../mother/`](../mother/),
 [`../daughter/`](../daughter/) and [`../merged/`](../merged/). These files are replaced as the drafts improve.
 
-**Current direction: [`aligned/`](aligned/)**, the separate mother and daughterboards laid out again on one common grid. The four one-board drafts
-below are set aside and kept for reference.
+**Current direction: [`one-board/`](one-board/README.md)**, the whole ECU on one PCB, one board per year range. It is the design in the
+[3D viewer](https://singularityboards.com/viewer/). [`even-layout/`](even-layout/README.md) and [`short-layout/`](short-layout/README.md) are layouts of its daughterboard part.
+Everything else here is kept for reference: [`aligned/`](aligned/), separate mother and daughterboards on one common grid, and the four one-board drafts below.
 
-These four are the 1996-97 ECU on one board (154 x 159 mm, 4 layers), with a simpler circuit and a new arrangement. See them in 3D in the
-[viewer](https://singularityboards.com/viewer/?design=dial), under "Drafts".
+These four are the 1996-97 ECU on one board (154 x 159 mm, 4 layers), with a simpler circuit and a new arrangement.
 
 | Draft | Idea | Stage | Footprints | Bottom plugs |
 |---|---|---|---|---|

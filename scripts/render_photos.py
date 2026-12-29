@@ -78,7 +78,7 @@ def main():
     from playwright.sync_api import sync_playwright
     if a.build:
         build(a.assets)
-    shutil.copyfile(os.path.join(VIEWER, 'index.html'), os.path.join(a.assets, 'index.html'))
+    shutil.copyfile(os.path.join(VIEWER, 'all_boards.html'), os.path.join(a.assets, 'index.html'))
     raw = os.path.join(a.assets, 'shots'); os.makedirs(raw, exist_ok=True)
     three = os.path.abspath(a.three)
     srv, port = serve(a.assets)
