@@ -3,12 +3,15 @@
 **Work in progress. Not finished, not built, not tested, not for ordering.** The boards to use are in [`../mother/`](../mother/),
 [`../daughter/`](../daughter/) and [`../merged/`](../merged/). These files are replaced as the drafts improve.
 
-All four are the 1996-97 ECU on one board (154 x 159 mm, 4 layers), with a simpler circuit and a new arrangement. See them in 3D in the
+**Current direction: [`aligned/`](aligned/)**, the separate mother and daughterboards laid out again on one common grid. The four one-board drafts
+below are set aside and kept for reference.
+
+These four are the 1996-97 ECU on one board (154 x 159 mm, 4 layers), with a simpler circuit and a new arrangement. See them in 3D in the
 [viewer](https://singularityboards.com/viewer/?design=dial), under "Drafts".
 
 | Draft | Idea | Stage | Footprints | Bottom plugs |
 |---|---|---|---|---|
-| [`dial/`](dial/) | Parts in rings round the processor, like the marks on a gauge; the wideband is a second, smaller dial. One engine cycle is drawn on the back | Second draft, being worked on | 294 | Same order as the merged board |
+| [`dial/`](dial/) | Parts in rings round the processor, like the marks on a gauge; the wideband is a second, smaller dial. One engine cycle is drawn on the back | Second draft, set aside for now | 294 | Same order as the merged board |
 | [`grid/`](grid/) | Sixteen equal columns under one row of drivers | First draft, set aside for now | 313 | New order: the case openings would change |
 | [`temple/`](temple/) | A row of small drivers, big drivers as columns below, the processor on the centre line | First draft, set aside for now | 313 | New order: the case openings would change |
 | [`river/`](river/) | Sensors on the left, outputs on the right, power down the middle | First draft, set aside for now | 313 | Same order as the merged board |
