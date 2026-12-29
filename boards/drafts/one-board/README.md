@@ -4,8 +4,8 @@
 `one8993`, `one9495`, `one9697`, `one9900`, `one0105`. They are the boards in the [3D viewer](https://singularityboards.com/viewer/).
 **Not for ordering:** nothing here has been built, and the parts lists and schematics do not describe these boards yet.
 
-The daughterboard part is the same on all five: the layout of [`even-layout`](../even-layout/README.md) (similar parts packed together, the space shared
-between the groups). Its wiring is a quick test: the wide power copper is still to come.
+The daughterboard part is the same on all five: 60 mm tall, [`h60`](../short-layout/README.md) (similar parts packed together, the space shared
+between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the wide power copper is still to come.
 
 ## 1989-93 and 1994-95: two boards instead of one
 | | `one8993` | `one9495` | shared board |
@@ -28,6 +28,6 @@ between the groups). Its wiring is a quick test: the wide power copper is still 
 - From a redrawn 1994 wiring diagram; no Mazda original has been found for 1994-95.
 
 ## Checked
-On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: four small filter
-capacitors (C36, C39, C41, C72) join the ground pour through one spoke instead of two. Currents were calculated for the motherboard halves only
+On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: one warning, on C53:
+it joins the ground pour through one spoke instead of two, and has its own track to a ground via as well. Currents were calculated for the motherboard halves only
 (all under 10 C rise).
