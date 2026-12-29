@@ -10,6 +10,11 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
+**Aligned mother and daughterboards, draft (2026-12-29).** The two-board design laid out again on one grid, for all years, in
+[boards/drafts/aligned/](boards/drafts/aligned/README.md) and in the website's 3D viewer under "Drafts". The daughterboard has 263 parts instead of 334. Not built or tested.
+The released boards are unchanged. Known on the released 2001-05 motherboard: its 1.2 mm battery track calculates to
+about 100 C rise with every load on at once (7.5 A). The 2001-05 one-board design uses the same width; its heating has not been calculated.
+
 **Drafts of a new layout (2026-12-29).** Four drafts of a simpler, better-looking 1996-97 one-board ECU are in [boards/drafts/](boards/drafts/README.md) and in the website's
 3D viewer under "Drafts". Work in progress: not finished, built or tested. The released boards are unchanged.
 

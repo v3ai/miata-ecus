@@ -207,7 +207,8 @@ for fp in board.GetFootprints():
 # This KiCad install lacks a few library models: point those footprints at an equivalent body that it has
 # (the exposed pad of the SOIC-8 parts is underneath, out of sight). Crystal, tactile switches and the
 # parts with no library model at all get procedural models below.
-SUBST = {'SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm': 'Package_SO.3dshapes/SO-8_3.9x4.9mm_P1.27mm.wrl',
+SUBST = {'USB_C_Receptacle_HRO_TYPE-C-31-M-12': 'Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.wrl',   # the same size
+         'SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm': 'Package_SO.3dshapes/SO-8_3.9x4.9mm_P1.27mm.wrl',
          'Infineon_PG-DSO-8-27_3.9x4.9mm_EP2.65x3mm': 'Package_SO.3dshapes/SO-8_3.9x4.9mm_P1.27mm.wrl',
          'Fuse_1812_4532Metric': 'Capacitor_SMD.3dshapes/C_1812_4532Metric.wrl'}
 import cascadio
