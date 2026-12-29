@@ -14,7 +14,7 @@ has been built, the parts lists and schematics still describe the shared board, 
   board drove 1R as a second fan. The second fan output is not connected.
 - Throttle sensor: 1N carries 5 V through R28, now 270 ohm, and 2L joins 2M as the throttle signal. There is nothing to set: a manual car
   with the kit's sensor uses 1N, 2D and 2L, an automatic its own sensor on 2M. On an automatic 1N is a contact that closes to ground at idle;
-  R28 then limits it to 19 mA. With a 3 kohm sensor the signal tops out near 4.6 V, which the throttle calibration takes care of.
+  R28 then limits it to 19 mA. With the kit's 2 kohm sensor the signal tops out near 4.2 V, which the throttle calibration takes care of.
 - R38 and R39 (injectors 3 and 4 on 2Y and 2Z) stay as empty places, for a car wired with one wire per injector. Never fit R39 on an automatic.
 
 **1994-95**

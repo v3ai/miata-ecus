@@ -1,6 +1,6 @@
 # Throttle sensor bracket, 1989-93
 
-Holds a real throttle position sensor (Kia 0K24718911, which replaces 0K01118911) on the 1.6 throttle body in place of the stock
+Holds a real throttle position sensor (Bosch 0 280 122 001 or a copy of it, below) on the 1.6 throttle body in place of the stock
 switch. Machined aluminum, 65.5 x 77.5 x 10.2 mm, 44 g. Goes in the 1989-93 complete kit with the sensor and its screws.
 
 | File | What it is |
@@ -10,14 +10,33 @@ switch. Machined aluminum, 65.5 x 77.5 x 10.2 mm, 44 g. Goes in the 1989-93 comp
 | `tps_bracket_test_print.stl` | the same shape for a 3D printer, to try the fit first |
 | `make_bracket.py` | makes the three files above |
 
+## The sensor
+Kia's $50 part (0K24718911, 0K01118911, 0K30A18911) is listed as interchangeable with the **Bosch 0 280 122 001**, fitted to Volvo, Opel,
+Saab, Peugeot, Fiat, Hyundai and Kia cars. Bosch's [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) gives the sizes this
+bracket is made to: M4 screws 30.5 and 24.5 mm from the shaft, 15.1 mm nose, 8 mm shaft; and 2 kohm +-20 %, -40 to +130 C, 2 million cycles.
+Prices found on 2026-12-29, shipping not included:
+
+| Sensor | Price each |
+|---|---|
+| Unbranded, Alibaba, 50 to 100 pieces | $1.42 to $3.50 (search results, listings not opened) |
+| NTY ECP-AR-013 | $2.53 [cars245](https://cars245.com/en/item/bosch-0280122001-sensor-throttle-position/), EUR 4.47 [Trodo](https://www.trodo.com/sensor-throttle-position-nty-ecp-ar-013) |
+| Automega 150061510 | $3.36 (cars245) |
+| Topran 205 631 | $7.33 (cars245) |
+| Delphi SS10992-12B1 | $8.81 (cars245) |
+| Bosch 0 280 122 001 | $24.76 (cars245) |
+| Kia 0K24718911 | about $50 |
+
+Buyers of cheap BMW-type sensors report noisy signals. Try samples first, against a genuine Bosch: sweep each one slowly and look for jumps
+or dropouts, cold and hot. Then sweep every sensor before it goes in a kit.
+
+## Before ordering
 **Prototype: not tried on a car.** Print it and fit it before ordering any in metal. To check:
 - the throttle shaft turns freely in the 10.2 mm bore through its whole travel (metal does not give as plastic does);
 - the shaft reaches the sensor and turns it, and the sensor's seal sits in the recess;
-- M5 screws pass through the sensor's metal sleeves;
 - the two stock switch screws reach through the 3.8 mm ears, and the slots line up with their holes;
 - the stock plug reaches the sensor.
 
-Compared with the printed original: same bore, slots, screw positions and thickness; tapped M5 holes instead of pockets for hex nuts, and
+Compared with the printed original: same bore, slots, screw positions and thickness; Bosch's own hole spacing; tapped M4 holes instead of pockets for hex nuts, and
 a plainer outline that stays inside the original's, so all of it can be cut from one side.
 
 Adapted from [Mazda Miata NA Variable TPS Mount](https://www.thingiverse.com/thing:3414132) by nicholaschase29, licensed under
