@@ -27,7 +27,7 @@ def mesh(part):
     return m
 
 
-for name in sys.argv[1:] or [n for n in C.SPECS if n.startswith('new-')]:
+for name in sys.argv[1:] or [n for n in C.SPECS if n.startswith(('new-', 'one-'))]:
     s = trimesh.Scene()
     for k, p in C.Case(name).parts().items():
         m = mesh(p); m.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(name=k, baseColorFactor=[60, 64, 68, 255], metallicFactor=0, roughnessFactor=.7))
