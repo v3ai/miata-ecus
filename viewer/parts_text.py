@@ -1,4 +1,4 @@
-"""What every part on the combined boards does: writes viewer/parts.json, which the viewer shows when a part is clicked.
+"""What every part on the combined boards does: writes viewer/part_texts.json, which the viewer shows when a part is clicked.
 Harness and processor pin numbers come from the board files, so each year gets its own.
     /usr/bin/python3 viewer/parts_text.py            (needs KiCad's pcbnew)
     /usr/bin/python3 viewer/parts_text.py --check    (parts without a text, parts named that are not there, broken signal paths)
@@ -412,5 +412,5 @@ if __name__ == '__main__':
     # texts shared by all years once, the others per year
     same = {r: t for r, t in ys['8993'].t.items() if all(Y.t.get(r) == t for Y in ys.values())}
     out = {'all': same, 'year': {y: {r: t for r, t in Y.t.items() if r not in same} for y, Y in ys.items()}}
-    json.dump(out, open(os.path.join(HERE, 'parts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(out, open(os.path.join(HERE, 'part_texts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(same), 'texts for all years;', {y: len(v) for y, v in out['year'].items()})

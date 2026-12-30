@@ -682,7 +682,7 @@ const itemOf = k => { const M = model(), i = M.items.findIndex(x => x.k === k);
 // what each part does, for the year shown: viewer/parts_text.py. [name, what it does, signal path, note]
 let TEXTS = null;
 const textOf = ref => TEXTS && (TEXTS.year[year]?.[ref] || TEXTS.all[ref]);
-fetch(`parts.json${ASSET_V}`).then(r => { if (!r.ok) throw new Error('parts ' + r.status); return r.json(); }).then(j => { TEXTS = j; if (parts.length) renderList(); }).catch(e => console.warn(e));
+fetch(`part_texts.json${ASSET_V}`).then(r => { if (!r.ok) throw new Error('parts ' + r.status); return r.json(); }).then(j => { TEXTS = j; if (parts.length) renderList(); }).catch(e => console.warn(e));
 
 function select(p, {fly = true, focus = false, pin = ''} = {}){
   selKey = keyOf(p); selPin = String(pin); wanted = ''; overPart = null;
