@@ -4,6 +4,25 @@ The project's open work in one list. Tick an item (`- [x]`), add the date and th
 when it is finished; add new items under the section they belong to. Details stay where they are written up: each
 item links to them.
 
+## To decide
+Questions from the studies and checks of 2026-12-29, for the combined boards. Prices are per board at 30 boards. Also open, with their details under Next: how the 1989-93 injectors are fired, 2O on 2001-05,
+R228 / R238 / R239 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97 car, the throttle input's resistors, the heater fuse F201, and the parts changes in the verification list.
+- [ ] **The 80 holes that join the two halves (J1, J2).** (1) Keep 0.9 mm. (2) 0.5 mm in the same 1.6 mm circle, no rings on the inner layers: looks almost solid, more ground copper between the holes, same price,
+  no track moves. (3) Solid circles on both sides with a small plugged via beside each: same price, about 45 new vias and short tracks per board. Suggested: 2.
+- [ ] **Leave injector drivers 3 and 4 off the 1989-93 board** (Q3, Q4, D44, D45, D48, D49): saves $3.63. Those cars have two injector wires, so only a rewired car needs them; the pads stay. Suggested: yes.
+- [ ] **Leave Q6 off the 1996-2000 boards:** saves $1.56. It only heats the car's own front oxygen sensor, which our install guide replaces with the wideband.
+- [ ] **Leave Q8 off the 1989-93 and 1996-97 boards:** saves $1.56. It is only a spare output there (add-on plug pin 4).
+- [ ] **Q6 on 1989-95 (purge valve) and Q8 on 1994-95 (fuel pressure solenoid):** the firmware drives neither. Add presets, or leave the parts off ($1.56 each). Goes with D8 below.
+- [ ] **V8 support: drop it for this board?** Nothing on the board is there for a V8, so nothing has to come out. Adding it would cost about $10 to 18 and make the board 16 to 29 mm taller. Suggested: drop it, and
+  make a separate board if it is ever wanted.
+- [ ] **Remove what nothing uses:** J2 holes 19-22 (old magnetic sensor inputs, or tie them to ground), R116 and R119 (other oxygen sensors). Saves cents, makes the board simpler. Suggested: yes.
+- [ ] **Nitrous arming and external wideband inputs** (add-on plug pins 9 and 7): keep or drop? They cost $0.03, but we advertise them. Suggested: keep.
+- [ ] **1996-97 and 1999-2000: one shared parts list for the two boards?** The parts are nearly the same. One board for both is not practical (about 35 solder bridges). Suggested: two boards, one list.
+- [ ] **One board for 1989-95 with solder bridges only, or two boards?** On hold since 2026-12-29. About three bridges would do; the split into two boards is the current plan.
+- [ ] **1989-93, a car without its airflow meter: run the fuel pump from the pump output?** JP206 now sends 2O to the boost output, so such a car loses boost control. Sending it to OUT_FP would free boost and
+  need no pin change in TunerStudio. To be checked first.
+- [ ] **Look up on a car, then decide:** does the 1996-2005 tachometer wire need the pull-up we leave empty (R237)? The same question for the alternator wire (R243, D206) is M5 below.
+
 ## Next
 - **Decided 2026-12-29: only the combined one-board design is developed from here on** (motherboard and daughterboard circuits on one PCB, one
   board per year range). The separate daughterboard and motherboards stay in the repository for reference; new layouts are checked as the joined board.
