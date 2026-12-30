@@ -45,7 +45,7 @@ be short too: 4 mm long in the shells for current boards, at most 6 mm in the ot
 4. Screw the lid on. On the current 1996-2005 boards the four lid screws hold the board's corners too, as on the stock ECU.
 
 **Openings:** the harness header, and at the other end the wideband plug, the add-on plug, USB-C and the hose. On the current boards the strips between the first three are
-2 mm wide and easy to break while the lid is off; the JST plugs sit 1 to 3 mm inside the wall, and their latches are pressed with a small screwdriver. On the ordered boards: the sensor plug,
+2 mm wide and easy to break while the lid is off; the add-on plug of the combined boards has 16 pins, so its opening is 4 mm shorter there and that strip is 6 mm; the JST plugs sit 1 to 3 mm inside the wall, and their latches are pressed with a small screwdriver. On the ordered boards: the sensor plug,
 the air-temperature plug, USB-C and the hose, and beside them a thin spot, 0.8 mm, to cut out when the add-on header is used.
 
 ## Stock brackets

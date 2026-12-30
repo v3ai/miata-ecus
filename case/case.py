@@ -34,15 +34,16 @@ NOTCH = [(5.05, 2.3), (148.95, 2.3), (5.05, 156.4), (148.95, 156.4)]
 
 # rear openings: x0, x1, height above the board's underside (all open downwards, so the board can go in from below)
 NEW_REAR = [('sensor', 32.7, 45.4, 11.6), ('add-on', 47.4, 71.9, 11.6), ('usb', 73.8, 86.2, 7.4)]        # the strips between them: 2 mm
+ONE_REAR = [('sensor', 32.7, 45.4, 11.6), ('add-on', 51.4, 71.9, 11.6), ('usb', 73.8, 86.2, 7.4)]        # the combined boards: the add-on plug has 16 pins
 OLD_REAR = [('sensor', 17.8, 34.2, 12.6), ('air', 47.0, 60.0, 9.6), ('usb', 73.0, 87.0, 7.4)]
 SPECS = {
     'new-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None),
     'new-1996-2000': dict(kind='shell', boards=['new-1996-97', 'new-1999-2000'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None, left=True),
     'new-2001-05': dict(kind='shell', boards=['new-2001-05'], y=(-7.0, None), rear=NEW_REAR, hose=[(114.9, 7.7, 10, 10)], blank=None, front_pad=(6, 32)),
-    # the combined boards (boards/drafts/one-board): the same outline and plugs, the MAP sensor 12.2 mm further left
-    'one-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=NEW_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None),
-    'one-1996-2000': dict(kind='shell', boards=['new-1996-97', 'new-1999-2000'], y=(-7.0, None), rear=NEW_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None, left=True),
-    'one-2001-05': dict(kind='shell', boards=['new-2001-05'], y=(-7.0, None), rear=NEW_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None, front_pad=(6, 32)),
+    # the combined boards (boards/drafts/one-board): the same outline and plugs, the MAP sensor 12.2 mm further left, a shorter add-on plug
+    'one-1989-95': dict(kind='frame', boards=['new-1989-95'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=ONE_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None),
+    'one-1996-2000': dict(kind='shell', boards=['new-1996-97', 'new-1999-2000'], y=(-7.0, None), rear=ONE_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None, left=True),
+    'one-2001-05': dict(kind='shell', boards=['new-2001-05'], y=(-7.0, None), rear=ONE_REAR, hose=[(102.7, 7.7, 10, 10)], blank=None, front_pad=(6, 32)),
     'ordered-1989-95': dict(kind='frame', boards=['ordered-1989-93'], x=(-2.95, 156.95), y=(-6.5, 165.4), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20)),
     'ordered-1996-97': dict(kind='shell', boards=['ordered-1996-97'], y=(-10.45, None), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20), left=True),
     'ordered-1999-2000': dict(kind='shell', boards=['ordered-1999-2000'], y=(-10.45, None), rear=OLD_REAR, hose=[(100, 7.7, 18, 10)], blank=(62, 85, 15, 20)),

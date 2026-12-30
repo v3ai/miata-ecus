@@ -39,7 +39,8 @@ def things(key, dx_map=0):
     if 'J5' in out and age == 'ordered':
         q = out['J5']; out['J5'] = (q[0], q[1], -1.6, q[3], q[4], 21.0)                  # the ribbon's socket on the 2 x 8 header, with its strain relief
     if age == 'new':                                                                     # J2 and J5, JST PUD: 8.5 mm and the plug's 0.4 mm lip (JST's drawing)
-        q = out['J5']; out['J5'] = (q[0], q[1], 1.6, q[3], q[4], 10.5); out['J5 pins'] = (q[0] + 1.3, q[1], -1.5, q[3] - 1.2, q[1] + 3.5, 1.6)
+        q = out['J5']; q = [q[0] + (4 if dx_map else 0), *q[1:]]                           # the combined boards' add-on plug has 16 pins: 4 mm shorter on the left
+        out['J5'] = (q[0], q[1], 1.6, q[3], q[4], 10.5); out['J5 pins'] = (q[0] + 1.3, q[1], -1.5, q[3] - 1.2, q[1] + 3.5, 1.6)
     dz = 1.6 if age == 'new' else 12.6; dx, dy = b['row1'][0] - d['row1'][0], b['row1'][1] - d['row1'][1]; w, h = d['size']
     out['daughterboard'] = (dx, dy, dz, dx + w, dy + h, dz + 1.6); top = max(p[5] for p in d['parts'].values())
     out['its parts'] = (dx, dy, dz + 1.6, dx + w, dy + h, dz + top)

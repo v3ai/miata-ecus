@@ -263,7 +263,7 @@ def fuse(L, W, H, band):
 
 ALL = {'TE_178780-1_76P': lambda: te_two_row('TE_178780-1_76P', (76, 4), IVORY),
        'TE_174917-6_48P': lambda: te_two_row('TE_174917-6_48P', (48, 3), GREY), 'TE_353830-5_72P': te_353830,
-       'JST_PUD_S08B-PUDSS-1': lambda: jst_pud(4), 'JST_PUD_S20B-PUDSS-1': lambda: jst_pud(10),
+       'JST_PUD_S08B-PUDSS-1': lambda: jst_pud(4), 'JST_PUD_S20B-PUDSS-1': lambda: jst_pud(10), 'JST_PUD_S16B-PUDSS-1': lambda: jst_pud(8),
        'MPX5700AP_867B_Flat': mpx5700, 'Molex_47219-2001': micro_sd, 'XKB_TS-1187A': ts1187,
        'Fuse_1812': lambda: fuse(4.55, 3.2, 1.3, .75), 'Fuse_2920': lambda: fuse(7.4, 5.4, 1.6, 1.0)}
 if __name__ == '__main__':
