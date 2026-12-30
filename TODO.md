@@ -23,7 +23,11 @@ item links to them.
   1996-2000, where 1.5 mm is the aim. `case/check.py` samples 9000 random points, so it passed or failed by luck: make it test these places every time, then move the holes or thicken the wall.
 - [ ] **2003-05 cars without an immobiliser: the fuel pump may be on 2O, which the 2001-05 board leaves open** (found 2026-12-29). Mazda's 2003, 2004 and 2005 wiring
   diagrams run the pump relay from 2O (red) without an immobiliser and from 2M (red/white) with one; its voltage tables list 2M only. If the diagrams are right, the pump does not run on those cars.
-  Joining 2O to 2M on the board covers both. The released 2001-05 boards need the same look. Check on a car.
+  **To decide: join 2O to 2M on the 2001-05 board?** That covers both, and there is room for the track on the top copper (2O down between the pin columns to 2M).
+  The released 2001-05 boards leave 2O open too. Check on a car.
+- [ ] **1989-93 board, before ordering: three parts the factory would get wrong.** The board file would have R238 and R239 fitted; they must stay empty on automatics, where 2Z goes to the gearbox computer.
+  It would leave off R228, the 270 ohm feed of the kit's throttle sensor, because it has no order code. **To decide: fix them now?** Mark R238 and R239 "do not fit" and give R228 the code C17590
+  (also item 4 of the [verification list](boards/drafts/one-board/verification/README.md)).
 - [ ] **Never let a 1999-2000 board go into a 1996-97 car:** the plugs fit each other, and the car's main 12 V (4B) meets the board's ground (3B): a short circuit, limited only by the car's
   fuse. The other way round the board has no power. Found 2026-12-29 while looking at one board for both years, which would need about 35 solder bridges. Mark the year clearly on board and case, or
   leave 3B open if the header's other ground pins can carry its current.
