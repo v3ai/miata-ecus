@@ -152,6 +152,8 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 .part{padding:14px var(--pad) 22px}
 .part p+p{margin-top:6px}
 .part .value{font-weight:700;font-size:1.125rem;line-height:1.25;overflow-wrap:anywhere}
+.part .link.in{display:inline;min-height:0;padding:0;font:inherit;text-align:left}
+.part .path{line-height:1.8} .part .path span{white-space:nowrap} .part .path i{font-style:normal;color:var(--muted)}
 .part .desc{color:var(--muted);font-size:.9375rem;line-height:1.4;overflow-wrap:anywhere}
 .part .kv{margin-top:12px;border-top:1px solid var(--rule)}
 .shops{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
@@ -414,7 +416,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-134';
+const ASSET_V = '?v=one-135';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -675,7 +677,12 @@ const lookup = s => { const m = /^(d|mb|m)[:-](.+)$/i.exec(s);
   return m ? parts.find(p => keyOf(p).toLowerCase() === (m[1] + ':' + m[2]).toLowerCase()) : byRef.get(s.toLowerCase()); };
 const itemOf = k => { const M = model(), i = M.items.findIndex(x => x.k === k);
   if (i >= 0) return M.items[i];
+  const t = textOf(refIn(k)); if (t) return {k, name:t[0]};
   const e = M.more.find(x => x[0] === k); return e && {k, name:e[1]}; };
+// what each part does, for the year shown: viewer/parts_text.py. [name, what it does, signal path, note]
+let TEXTS = null;
+const textOf = ref => TEXTS && (TEXTS.year[year]?.[ref] || TEXTS.all[ref]);
+fetch(`part_texts.json${ASSET_V}`).then(r => { if (!r.ok) throw new Error('parts ' + r.status); return r.json(); }).then(j => { TEXTS = j; if (parts.length) renderList(); }).catch(e => console.warn(e));
 
 function select(p, {fly = true, focus = false, pin = ''} = {}){
   selKey = keyOf(p); selPin = String(pin); wanted = ''; overPart = null;
@@ -908,9 +915,9 @@ function renderList(){
       : `<div class="none"><p>${parts.length ? `No part matches “${esc(v)}”.` : 'The parts are still loading.'}</p><p>Try a name (USB), a reference printed on the board (U1), a value (10k) or an LCSC number (C7859).</p></div>`;
   } else {
     const p = partOf(selKey);
-    h = (p && !itemOf(selKey) ? `<ul>${partRow(p, false)}</ul>` : '')
+    h = (p && !M.items.some(x => x.k === selKey) && !M.more.some(x => x[0] === selKey) ? `<ul>${partRow(p, false)}</ul>` : '')
       + `<h2>Main parts</h2><ul>${M.items.map(it => rowHtml(it.k, {name:it.name, ref:refIn(it.k)})).join('')}</ul>`
-      + `<h2>More parts</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:n, ref:refIn(k)})).join('')}</ul>`;
+      + `<h2>More parts</h2><ul>${M.more.map(([k, n]) => rowHtml(k, {name:textOf(refIn(k))?.[0] || n, ref:refIn(k)})).join('')}</ul>`;
   }
   list.innerHTML = h;
   if (focused) rowButton(focused)?.focus({preventScroll:true});
@@ -988,13 +995,17 @@ function pinsHtml(p){
   const rows = l.map(q => `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}" aria-pressed="${q.no === selPin}"${info ? ' class="named"' : ''}><span>${esc(q.no)}</span>${info ? `<span>${esc(pinInfo(p, q.no)?.name || '')}</span>` : ''}<span>${chip(p.pcb, q.net)}</span></button></li>`);
   return `<h3>Pins</h3><p class="key"><span class="net p">power</span><span class="net g">ground</span><span class="net">signal</span></p>` + more(rows, 12, 'pins', '');
 }
+// a part or pin named in a text becomes a button that shows it
+const linked = (s, self) => esc(s).replace(/\b([A-Z]{1,2}\d{1,3})(?: pin (\w+))?\b/g, (m, r, n) => (r !== self || n) && partOf('m:' + r) ? `<button type="button" class="link in" data-pin="${r}|${n || ''}">${m}</button>` : m);
+const textHtml = ([name, does, path, note], self) => `<p>${linked(does, self)}</p>` + (note ? `<p>${linked(note, self)}</p>` : '')
+  + (path ? `<h3>Signal path</h3><p class="path">${path.split(' → ').map(x => `<span>${linked(x, self)}</span>`).join(' <i aria-hidden="true">→</i> ')}</p>` : '');
 function partHtml(p){
   const it = itemOf(keyOf(p)), kv = [];
   if (p.mfr) kv.push(['Maker', p.mfr]);
   if (p.mpn) kv.push(['Part number', p.mpn]);
   if (p.lcsc) kv.push(['LCSC number', p.lcsc]);
   kv.push(['Footprint', p.fp], ['Position', `${((p.x0+p.x1)/2).toFixed(1)}, ${((p.y0+p.y1)/2).toFixed(1)} mm from the top left`]);
-  return '<div class="part">' + (selPin && p.pcb.traces ? pinHtml(p) : '') + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (it && it.note ? `<p>${esc(it.note)}</p>` : '')
+  return '<div class="part">' + (selPin && p.pcb.traces ? pinHtml(p) : '') + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (textOf(p.ref) ? textHtml(textOf(p.ref), p.ref) : it && it.note ? `<p>${esc(it.note)}</p>` : '')
     + (p.desc ? `<p class="desc">${esc(p.desc)}</p>` : '') + shopLinks(p)
     + `<dl class="kv">${kv.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b).replace(/_/g, '_<wbr>')}</dd></div>`).join('')}</dl>${pinsHtml(p)}</div>`;
 }
@@ -1008,7 +1019,7 @@ function search(v){
     const ref = low(p.ref), val = low(p.value), lcsc = low(p.lcsc), mpn = low(p.mpn), name = low(it && it.name), desc = low(p.desc);
     let s = ref === v ? 0 : lcsc === v || val === v || mpn === v ? 1 : name.startsWith(v) ? 2 : ref.startsWith(v) ? 3
       : name.includes(v) ? 4 : val.startsWith(v) || mpn.startsWith(v) || (v.length > 2 && lcsc.startsWith(v)) ? 5 : val.includes(v) || mpn.includes(v) ? 6 : desc.includes(v) ? 7 : -1;
-    if (s < 0 && words.length > 1) { const all = [ref, val, lcsc, mpn, name, desc, low(it && it.note)].join(' '); if (words.every(w => all.includes(w))) s = 8; }
+    if (s < 0 && words.length > 1) { const all = [ref, val, lcsc, mpn, name, desc, low(it && it.note), low(textOf(p.ref)?.join(' '))].join(' '); if (words.every(w => all.includes(w))) s = 8; }
     if (s >= 0) out.push([s, p]);
   }
   return out.sort((a, b) => a[0] - b[0] || a[1].ref.localeCompare(b[1].ref, 'en', {numeric:true})).map(x => x[1]);

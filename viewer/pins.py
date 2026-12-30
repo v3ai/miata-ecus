@@ -8,15 +8,15 @@ KINDS says how a kind of signal works. CARS lists the harness plug's pins, a lin
     pin | kind | name | wire colour | voltage | note | what the board does, when not as in KINDS
 Voltages are Mazda's, from the engine computer terminal tables of the years named in SOURCES.
 """
-import json, os, sys
+import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # kind: [type, how it works, what this board does with it (shown only when the pin is connected)]
 PULL12 = 'A pull-up resistor to 12 V holds the wire high, then a divider brings it down to 3.3 V for the processor.'
 LOW = 'Switched to ground by a protected transistor.'
 KINDS = {
- 'hall': ['Input, Hall sensor: 0 or 5 V pulses',
-   'Not a magnetic (VR) sensor. A chip inside the sensor watches a magnetic field and switches the wire to ground as metal passes, so the signal is a clean square wave of the same height at any speed. The sensor cannot make the high level itself: the ECU has to pull the wire up to 5 V.',
+ 'hall': ['Input, digital sensor: 0 or 5 V pulses',
+   'Not a magnetic (VR) sensor. Electronics inside the sensor switch the wire to ground, so the signal is a clean square wave of the same height at any speed. The sensor does not make the high level itself: the ECU pulls the wire up to 5 V.',
    'Pulled up to 5 V through 1 kΩ, filtered, and limited to 3.3 V at the processor.'],
  'vr': ['Input, magnetic (VR) sensor: small AC voltage',
    'A coil round a magnet. Each passing tooth makes a small wave, positive then negative, that grows with speed: under a volt at cranking, far more at high revs. It needs a special input circuit.', ''],
@@ -37,7 +37,7 @@ KINDS = {
    'The steady part is blocked by a capacitor, and the rest is amplified about three times.'],
  'gnd_sw': ['Input, switch to ground: 0 V or battery voltage', 'The switch connects the wire to ground when it closes. When it is open, the ECU’s own resistor holds the wire at battery voltage.', PULL12],
  'bat_sw': ['Input, switch to battery: 0 V or battery voltage', 'The switch puts battery voltage on the wire when it closes. When it is open, the wire sits near 0 V.', ''],
- 'speed': ['Input, digital pulses', 'The speedometer sends a square wave: more pulses per second, more speed. When the car is stopped the wire rests high or low, depending on where it stopped.', PULL12],
+ 'speed': ['Input, digital pulses', 'The speedometer sends a square wave: more pulses per second, more speed. When the car is stopped the wire rests high or low, depending on where it stopped.', 'A divider brings it down to 3.3 V for the processor. There is a place for a pull-up resistor (R220), left empty: the car is expected to supply it.'],
  'inj': ['Output, switches to ground', 'The injector gets battery voltage from the main relay. The ECU grounds the other end to open it, for a few thousandths of a second per shot. The wire therefore sits at battery voltage and dips to 0 V. When it lets go, the coil kicks to a much higher voltage for a moment.',
    'Switched by its own transistor. A clamp on the board absorbs the kick.'],
  'ign': ['Output, 0 or 5 V logic', 'A signal, not power: it drives the igniter, which switches the coil. High charges the coil. The spark fires at the moment the signal drops. A meter shows about 0.2 V at idle because the pulses are short.',
@@ -50,8 +50,8 @@ KINDS = {
    'Switched to ground by its own transistor. A diode carries the coil current between pulses.'],
  'feed': ['Power out: battery voltage', 'Supplies the valve. The other wire of the valve is the one that is switched.', 'From the main relay through a self-resetting 2 A fuse.'],
  'heat': ['Output, switches to ground', 'The heater inside the oxygen sensor has battery voltage on its other end. Grounding this wire warms the sensor, which only works when hot.', LOW],
- 'tach': ['Output, digital pulses', 'Two pulses for each turn of the engine. The tachometer counts them.', 'Switched to ground by a transistor, with a pull-up to battery voltage.'],
- 'field': ['Output, fast pulses', 'Controls the current in the alternator’s rotor. More current, more charging.', 'Switched to ground by its own transistor, with a weak pull-up to 5 V. Alternator control is off in the firmware as supplied.'],
+ 'tach': ['Output, digital pulses', 'Two pulses for each turn of the engine. The tachometer counts them.', 'Switched to ground by a transistor. There is a place for a pull-up resistor (R237), left empty: the instrument cluster is expected to supply it.'],
+ 'field': ['Output, fast pulses', 'Controls the current in the alternator’s rotor. More current, more charging.', 'Switched to ground by its own transistor, and there is a place for a weak pull-up to 5 V (R243), left empty. Alternator control is off in the firmware as supplied.'],
  'v5': ['Power out: 5 V', 'The supply for the sensors. They are read against it, so it has to be steady.', 'From its own regulator, protected against shorts to ground and to battery.'],
  'pwr': ['Power in: battery voltage with the key on', 'Comes from the main relay and runs the ECU.', 'Feeds the whole board, through protection against reversed polarity and voltage spikes.'],
  'back': ['Power in: battery voltage, always', 'Keeps the factory computer’s memory alive with the key off.', ''],
@@ -70,7 +70,7 @@ SOURCES = {
  '9495': 'Mazda’s 1994 terminal table',
  '9697': 'Mazda’s 1997 terminal table',
  '9900': 'Mazda’s 2000 terminal table',
- '0105': 'Mazda’s 2003 terminal table',
+ '0105': 'Mazda’s 2003 terminal table and oscilloscope pictures',
 }
 NA_G = 'One long and one short pulse per turn of the cam. It tells the ECU which cylinder is next.'
 NB_CAM = 'Three pulses per turn of the cam: one alone, then two together. It tells the ECU which cylinder is next.'
@@ -96,19 +96,19 @@ CARS = {
 1O|bat_sw|Brake light switch|G|0 V released, about 12 V pressed
 1P|gnd_sw|Power steering pressure switch|L/Y|About 12 V, 0 V while the steering is turned
 1Q|gnd_sw|A/C switch|LG/B|Below 2.5 V with the A/C on, about 12 V off (blower on)
-1R|relay|Cooling fan relay|B/G|0 V with the fan running (coolant above 97 °C), about 12 V off
+1R|relay|Cooling fan relay|B/G|0 V with the fan running (coolant above 97 °C), about 12 V off|On the factory car this wire is an input: a coolant switch grounds the fan relay, and the ECU only watches it.|Drives the same wire, so the board can start the fan too. The factory switch still works.
 1S|gnd_sw|Heater blower switch|L/O|0 V on medium or higher, about 12 V off or low
 1T|nc|Not used
 1U|bat_sw|Headlight switch|R/B|About 12 V with the lights on, 0 V off
-1V|gnd_sw|Clutch and neutral switches|BR/W|{BOTH}|On an automatic: near 0 V in N or P.
+1V|gnd_sw|Clutch and neutral switches|BR/W. Automatic: B/L|{BOTH}|On an automatic: near 0 V in N or P.
 2A|gnd|Ground, injectors|B|0 V
 2B|gnd|Ground, outputs|B|0 V
 2C|gnd|Ground, computer|B/LG|0 V
 2D|sgnd|Ground, sensors|B/LG|0 V
-2E|hall|Crank angle signal (Mazda: Ne)|W|0 or 5 V key on, about 2 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank.
+2E|hall|Crank angle signal (Mazda: Ne)|W|0 or 5 V key on, about 2 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank. Mazda describes it as optical: a slotted disc turns between a light and a light sensor.
 2F|gnd|Ground on this board|||The car has no wire here.
-2G|hall|Cylinder signal (Mazda: G)|Y/L|0 or 5 V key on, about 1.5 V average at idle|{NA_G} Same sensor as 2E.
-2H|test|California or other states|R/W|0 V on California cars, about 2 V open on others|A link in the harness, not a sensor.
+2G|hall|Cylinder signal (Mazda: G)|Y/L|0 or 5 V key on, about 1.5 V average at idle|{NA_G} Same sensor as 2E. Mazda describes it as optical: a slotted disc turns between a light and a light sensor.
+2H|test|California or other states|R/W|0 V on California cars, about 2 V open on others|A link in the harness, not a sensor. Mazda’s table and its wiring diagram disagree about which states have it.
 2I|igf|Igniter reply|B/W|Below 0.5 V key on, about 1 V at idle|Not read by this board. A solder jumper can put the tachometer signal here, for cars converted to one coil per plug.
 2J|nc|Not used
 2K|v5|5 V sensor supply|LG/R|4.5 to 5.5 V
@@ -124,7 +124,7 @@ CARS = {
 2U|inj|Injectors 1 and 3|Y|Battery voltage, dipping to 0 V with each shot|Two injectors on one wire.
 2V|inj|Injectors 2 and 4|Y/B|Battery voltage, dipping to 0 V with each shot|Two injectors on one wire.
 2W|idle|Idle valve|L/O|About 7 V key on, about 9 V at idle
-2X|sol|Fuel vapour purge valve|Y/R|About 12 V key on and at idle|Our wiring sources disagree on the colour: some say white/blue.
+2X|sol|Fuel vapour purge valve|Y/R|About 12 V key on and at idle
 2Y|nc|Not used|||Reported as injector 3 on some 1993 California cars. Not confirmed.
 2Z|at|Automatic gearbox computer|LG|0 V key on''',
 
@@ -133,20 +133,20 @@ CARS = {
 1B|pwr|Main power, from the main relay|W/R|0 V key off, battery voltage key on
 1C|key|Starter signal|V|About 10 V while cranking, 0 V with the key on
 1D|test|Diagnosis connector (monitor lamp)|W/G|4.5 to 5.5 V or battery voltage, with Mazda’s test tool connected
-1E|lamp|Check-engine lamp|Y/B|Below 2.5 V lit, battery voltage off
+1E|lamp|Check-engine lamp|Y/B|Below 2.5 V lit, battery voltage off|The fault codes blink out on this wire too.
 1F|nc|Not used
 1G|ign|Ignition, cylinders 1 and 4|BR/Y|0 V key on, about 0.2 V at idle
 1H|ign|Ignition, cylinders 2 and 3|BR|0 V key on, about 0.2 V at idle
 1I|at|Automatic gearbox computer (engine cold signal)|L/W|Below 1.0 V with the coolant below 60 °C
 1J|relay|A/C relay|L/B|Below 2.5 V with the A/C on, battery voltage off
-1K|test|Manual or automatic|B|Below 1.0 V on a manual, battery voltage on an automatic|A link in the harness, not a sensor.
+1K|test|Manual or automatic|B in 1994, B/LG in 1995|Below 1.0 V on a manual, battery voltage on an automatic|A link in the harness, not a sensor.
 1L|relay|Cooling fan relay|B/G|Below 1.0 V with the fan running (coolant above 97 °C), battery voltage off
 1M|speed|Vehicle speed|G/R|2 to 5 V average while driving. 1 or 7 V stopped
 1N|gnd_sw|Throttle switch, idle contact|R|0 V pedal up, battery voltage pedal pressed
 1O|bat_sw|Brake light switch|G/B|0 V released, battery voltage pressed
 1P|gnd_sw|Power steering pressure switch|L/Y|Battery voltage, 0 V while the steering is turned
 1Q|gnd_sw|A/C switch|LG/B|Below 2.5 V with the A/C on, battery voltage off (blower on)
-1R|sol|EGR valve, vent solenoid|Y/B|Battery voltage at idle
+1R|sol|EGR valve, vent solenoid|Y/B in 1994, Y in 1995|Battery voltage at idle
 1S|gnd_sw|Heater blower switch|L/O|0 V on medium or higher, about 12 V off or low
 1T|sol|EGR valve, vacuum solenoid|Y/R|Battery voltage at idle
 1U|bat_sw|Headlight switch|R/B|About 12 V with the lights on, 0 V off
@@ -155,9 +155,9 @@ CARS = {
 2B|gnd|Ground, outputs|B|0 V
 2C|gnd|Ground, computer|B/LG|0 V
 2D|sgnd|Ground, sensors|B/L|0 V
-2E|hall|Crank angle signal (Mazda: SGT)|W|0 or 5 V key on, about 2 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank.
-2F|sgnd|Airflow sensor ground|B/R|Below 1.0 V|Our wiring sources disagree on the colour: some say black/light green.
-2G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or 5 V key on, about 1.5 V average at idle|{NA_G} Same sensor as 2E.
+2E|hall|Crank angle signal (Mazda: SGT)|W|0 or 5 V key on, about 2 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank. Mazda does not name the type; owners report a Hall sensor.
+2F|sgnd|Airflow sensor ground|B/R|Below 1.0 V|It changes to black/light green further along the harness.
+2G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or 5 V key on, about 1.5 V average at idle|{NA_G} Same sensor as 2E. Mazda does not name the type; owners report a Hall sensor.
 2H|test|Diagnosis connector (test switch)|LG/Y|Battery voltage normally, 0 V in self-test
 2I|igf|Igniter reply|B/W|Below 0.5 V key on, about 1 V at idle|Not read by this board. A solder jumper can put the tachometer signal here, for cars converted to one coil per plug.
 2J|posn|EGR valve position|LG/R|About 1.0 V key on, 0 to 5 V running
@@ -165,7 +165,7 @@ CARS = {
 2L|gnd_sw|Rear window defroster|L/R|Battery voltage off, below 1.0 V on
 2M|pot|Throttle position|R/B|0.1 to 1.0 V pedal up, 3.1 to 4.5 V at full throttle
 2N|o2|Oxygen sensor|R/L|0 to 1 V warm. 0.5 to 1 V accelerating, 0 to 0.4 V slowing down
-2O|analog|Mass airflow sensor|R|Below 1.0 V key on, 1.0 to 2.0 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
+2O|analog|Mass airflow sensor|R in 1994, R/W in 1995|Below 1.0 V key on, 1.0 to 2.0 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
 2P|ntc|Intake air temperature|R/B|About 2.5 V at 20 °C|The sensor is inside the airflow sensor.
 2Q|ntc|Coolant temperature|L/W|About 2.5 V at 20 °C, about 0.4 V warm
 2R|sol|Fuel pressure solenoid (PRC)|Y/G|Battery voltage. Below 1.0 V for 150 seconds after a hot start|Raises the fuel pressure after a hot start, against vapour in the fuel rail.
@@ -181,14 +181,14 @@ CARS = {
 '9697': f'''
 1A|relay|Cooling fan relay|B/G|Below 1.0 V with the fan running (coolant above 97 °C), battery voltage off
 1B|relay|Condenser fan relay|L/W|Below 1.0 V with the fan running (coolant above 108 °C or A/C on), battery voltage off
-1C|unk|Not in Mazda’s table|V||The wiring diagram shows a violet wire from the starting system.
+1C|unk|Starting system wire|V||1996 cars only; 1997 cars have no wire here. Probably the starter signal. Mazda’s table does not list it.
 1D|ser|Diagnosis data (K-line)|W/B
 1E|lamp|Check-engine lamp|Y/B|Below 2.0 V lit, battery voltage off
 1F|nc|Not used
 1G|relay|A/C relay|L/B|Below 2.0 V with the A/C running, battery voltage off
 1H|bat_sw|Headlight switch|R/B|Below 1.0 V off, battery voltage on
 1I|test|Diagnosis connector (TEN)|LG/Y|Battery voltage open, below 1.0 V when bridged to ground
-1J|unk|Rear window defroster (from the wiring diagram)|R/W||Not in the part of Mazda’s table we have.
+1J|bat_sw|Rear window defroster switch|R/W|Below 1.0 V off, battery voltage on|1996 cars only; 1997 cars have no wire here.
 1K|gnd_sw|A/C switch|LG/B|About 2.0 V with the A/C and blower on, battery voltage off
 1L|gnd_sw|Clutch and neutral switches|BR/W|{BOTH}|On an automatic: near 0 V in N or P.
 1M|speed|Vehicle speed|G/R|About 3.0 V average while driving. About 7.0 V or below 1.5 V stopped
@@ -203,7 +203,7 @@ CARS = {
 1V|nc|Not used
 3A|nc|Not used
 3B|analog|Mass airflow sensor|R/W|0.5 V key on, 1.0 to 2.0 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
-3C|o2|Front oxygen sensor|R/G|0 to 1.0 V. 0.5 to 1.0 V accelerating, 0 to 0.5 V slowing down
+3C|o2|Front oxygen sensor|R/G in 1996, L/R in 1997|0 to 1.0 V. 0.5 to 1.0 V accelerating, 0 to 0.5 V slowing down
 3D|o2|Rear oxygen sensor|R/L|0 to 1.0 V|Behind the catalytic converter.
 3E|nc|Not used
 3F|pot|Throttle position|R/B|0.1 to 1.1 V closed, 3.0 to 4.6 V wide open
@@ -221,10 +221,10 @@ CARS = {
 4B|pwr|Main power, from the main relay|W/R|Below 1.0 V key off, battery voltage key on
 4C|gnd|Ground, injectors|B|Below 1.0 V
 4D|gnd|Ground, outputs|B|Below 1.0 V
-4E|vr|Crank pulley sensor −|Y/B|Below 1.0 V key on and at idle|The coil measures 500 to 600 Ω at 20 °C. Mazda used it to spot misfires. The engine runs from the cam sensor on 4F and 4G.
-4F|hall|Crank angle signal (Mazda: SGT)|W|0 or about 5.0 V key on, about 2.0 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank.
-4G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or about 5.0 V key on, about 1.5 V average at idle|It tells the ECU which cylinder is next. Same sensor as 4F. Mazda’s 1997 manual says one pulse per turn of the cam, its 1994 manual two; our firmware expects two. Not confirmed on a car.
-4H|vr|Crank pulley sensor +|Y/W|Below 1.0 V key on and at idle|The other end of the coil on 4E.
+4E|vr|Crank pulley sensor −|Y/B in 1996, G/O in 1997|Below 1.0 V key on and at idle|The coil measures 500 to 600 Ω at 20 °C. Mazda used it to spot misfires. The engine runs from the cam sensor on 4F and 4G.
+4F|hall|Crank angle signal (Mazda: SGT)|W|0 or about 5.0 V key on, about 2.0 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank. Mazda does not name the type; owners report a Hall sensor.
+4G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or about 5.0 V key on, about 1.5 V average at idle|It tells the ECU which cylinder is next. Same sensor as 4F. Mazda’s 1997 manual says one pulse per turn of the cam, its 1994 manual two; our firmware expects two. Not confirmed on a car. Mazda does not name the type; owners report a Hall sensor.
+4H|vr|Crank pulley sensor +|Y/W in 1996, G/B in 1997|Below 1.0 V key on and at idle|The other end of the coil on 4E.
 4I|back|Memory supply|L/R|Battery voltage, always
 4J|sol|Fuel pressure solenoid (PRC)|Y/G|Battery voltage. Below 3.0 V for about 149 seconds after a hot start
 4K|nc|Not used
@@ -233,7 +233,7 @@ CARS = {
 4N|ign|Ignition, cylinders 1 and 4|BR/Y|Below 1.0 V key on, about 0.2 V at idle
 4O|sol|EGR valve, vent solenoid|Y|Battery voltage key on and at idle
 4P|sol|EGR valve, vacuum solenoid|Y/W|Battery voltage key on and at idle
-4Q|idle|Idle valve|L/O|About 10 V key on, about 4.8 V at warm idle
+4Q|idle|Idle valve|L/O|About 10 V key on, about 4.8 V at warm idle|Those are the 1997 values. Mazda’s 1996 table has them the other way round: below 4.8 V key on, about 10 V at idle.
 4R|ign|Ignition, cylinders 2 and 3|BR|Below 1.0 V key on, about 0.2 V at idle
 4S|nc|Not used
 4T|sol|Fuel vapour purge valve|Y/R|Battery voltage key on and at idle
@@ -241,8 +241,8 @@ CARS = {
 4V|inj|Injector 2|Y/B|Battery voltage, dipping to 0 V with each shot
 4W|inj|Injector 3|G/W|Battery voltage, dipping to 0 V with each shot
 4X|inj|Injector 4|G|Battery voltage, dipping to 0 V with each shot
-4Y|at|Automatic gearbox computer (coolant signal)|L/Y|Below 1.5 V with the coolant below 50 °C, above 1.5 V over 60 °C
-4Z|heat|Rear oxygen sensor heater||Battery voltage below 70 °C coolant, below 2.0 V above|The wiring diagram we have shows no wire here.''',
+4Y|at|Automatic gearbox computer (coolant signal)|L/W|Below 1.5 V with the coolant below 50 °C, above 1.5 V over 60 °C
+4Z|heat|Rear oxygen sensor heater|V|Battery voltage below 70 °C coolant, below 2.0 V above|1997 cars only; 1996 cars have no wire here.''',
 
 '9900': f'''
 1A|back|Memory supply|L/R|Battery voltage, always
@@ -252,7 +252,7 @@ CARS = {
 1E|lamp|Check-engine lamp|W/L|Below 1.0 V lit, battery voltage off
 1F|bat_sw|Brake light switch|G|Below 1.0 V released, battery voltage pressed
 1G|gnd_sw|Power steering pressure switch|BR|Battery voltage, below 1.0 V with the wheel fully turned
-1H|unk|Wire from the fuel injection fuse|G/R||From the wiring diagram. Not in Mazda’s table.
+1H|back|Battery feed, from the fuel injection fuse|G/R|Battery voltage, always|From the wiring diagram, not from Mazda’s table: it branches off before the main relay.
 1I|relay|Condenser fan relay|L/W|Below 1.0 V with the fan running (coolant above 108 °C or A/C on), battery voltage off
 1J|nc|Not used
 1K|at|Automatic gearbox computer|V/G
@@ -274,9 +274,9 @@ CARS = {
 2E|ntc|Coolant temperature|R/L|About 3.0 V at 20 °C, about 0.9 V at 80 °C
 2F|knock|Knock sensor|W|About 2.4 V with Mazda’s computer
 2G|nc|Not used
-2H|hall|Cam signal|GY/L|Below 1.0 V or about 5.0 V key on|{NB_CAM}
+2H|hall|Cam signal|GY/L|Below 1.0 V or about 5.0 V key on|{NB_CAM} It has its own electronics; Haltech lists it as a Hall sensor.
 2I|v5|5 V sensor supply|LG/R|About 5.0 V
-2J|hall|Crank signal|GY/R|About 0.3 V key on, about 4.8 V average at idle|{NB_CRK} The line rests at 5 V and dips to 0 V as each tooth passes.
+2J|hall|Crank signal|GY/R|0 or 5 V key on, depending on where the engine stopped. About 4.8 V average at idle|{NB_CRK} The line rests at 5 V and dips to 0 V as each tooth passes. It has its own electronics; Haltech lists it as a Hall sensor.
 2K|tach|Tachometer|G/O|Below 1.0 V key on, about 5.0 V average at idle
 2L|analog|Mass airflow sensor|LG/B|0.9 to 2.0 V key on, 1.7 to 2.4 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
 2M|sol|EGR valve, coil 1|V|Below 1.0 V|One of four coils of a stepper motor. The valve turns one step each time the coils change over.
@@ -295,9 +295,9 @@ CARS = {
 3J|o2|Rear oxygen sensor|R|0 to 1.0 V|Behind the catalytic converter.
 3K|posn|Fuel level|BR/B|0.2 to 0.5 V full, 1.8 to 2.8 V half, 3.4 to 4.4 V empty
 3L|sol|Fuel vapour purge valve|BR/R|Battery voltage
-3M|idle|Idle valve, switched side|O|Battery voltage in Mazda’s table|Mazda’s table has 3M and 3O the other way round from the wiring diagram we followed: it calls this the supply side. The valve is a plain coil and works either way.
+3M|idle|Idle valve, switched side|O|Battery voltage in Mazda’s table|Mazda’s table calls this the supply side and 3O the switched side; this board uses them the other way round. The valve is a plain coil and works either way.
 3N|relay|Fuel pump relay|LG|Battery voltage key on, below 1.0 V cranking and running
-3O|feed|Idle valve supply|V/R|About 7.5 V key on, about 11.0 V at idle in Mazda’s table|See 3M: Mazda’s table calls this the switched side.
+3O|feed|Idle valve supply|V/R|About 7.5 V key on, about 11.0 V at idle in Mazda’s table|See 3M.
 3P|nc|Not used
 3Q|sol|Intake runner valve (VICS)|W/L|Below 1.0 V under 5,250 rpm, battery voltage above|Changes the length of the intake runners. The firmware does not drive it yet.
 3R|nc|Not used
@@ -311,78 +311,78 @@ CARS = {
 3Z|inj|Injector 4|Y/G|Battery voltage, dipping to 0 V with each shot''',
 
 '0105': f'''
-2A|inj|Injector 1||Battery voltage, dipping to 0 V with each shot
-2B|relay|Cooling fan relay||Below 1.0 V with the fan running, battery voltage off
-2C|relay|Condenser fan relay||Below 1.0 V with the fan running, battery voltage off
-2D|inj|Injector 2||Battery voltage, dipping to 0 V with each shot
-2E|sol|EGR valve, coil 1||Below 1.0 V|One of four coils of a stepper motor. The valve turns one step each time the coils change over.
-2F|sol|EGR valve, coil 2||Battery voltage|See 2E.
-2G|inj|Injector 3||Battery voltage, dipping to 0 V with each shot
-2H|sol|EGR valve, coil 3||Battery voltage|See 2E.
-2I|sol|EGR valve, coil 4||Below 1.0 V|See 2E.
-2J|inj|Injector 4||Battery voltage, dipping to 0 V with each shot
-2K|relay|A/C relay||Below 1.0 V with the A/C running, battery voltage off
-2M|relay|Fuel pump relay||Battery voltage key on, below 1.0 V cranking and running
-2N|sol|Intake tumble valve (VTCS)||Battery voltage at warm idle, below 1.0 V cold at 3,500 rpm|Closes flaps in the intake on a cold engine, for cleaner running.
-2O|nc|Not used
-2P|feed|Idle valve supply||0 to 12 V pulses with Mazda’s computer|The board gives it steady battery voltage and pulses the other wire, 2Q.
-2Q|idle|Idle valve, switched side
-2R|lamp|Check-engine lamp||Below 1.0 V lit, battery voltage off
-3A|gnd|Ground, injectors||Below 1.0 V
-3B|gnd|Ground, computer||Below 1.0 V
-3C|sol|Fuel vapour purge valve||Pulses between 0 V and battery voltage
-3D|sol|Valve for the EGR boost sensor||Battery voltage
-3E|sol|Charcoal canister shut-off valve||Battery voltage key on|2001–02 only.
-3F|ign|Ignition, cylinders 1 and 4||Pulses of about 4 to 5 V
-3H|relay|Main relay||Battery voltage key off, below 1.0 V key on|2003–05 only. The ECU switches its own power: it stays on for a moment after the key goes off.
-3I|ign|Ignition, cylinders 2 and 3||Pulses of about 4 to 5 V
-3J|heat|Front oxygen sensor heater||Below 1.0 V while heating
-3K|relay|Fuel vapour leak test pump||Battery voltage key on and at idle|2003–05 only.
+2A|inj|Injector 1|Y/B|Battery voltage, dipping to 0 V with each shot
+2B|relay|Cooling fan relay|R/Y|Below 1.0 V with the fan running, battery voltage off
+2C|relay|Condenser fan relay|L/W|Below 1.0 V with the fan running, battery voltage off
+2D|inj|Injector 2|V/G|Battery voltage, dipping to 0 V with each shot
+2E|sol|EGR valve, coil 1|LG|Below 1.0 V|One of four coils of a stepper motor. The valve turns one step each time the coils change over.
+2F|sol|EGR valve, coil 2|W/G|Battery voltage|See 2E.
+2G|inj|Injector 3|Y/R|Battery voltage, dipping to 0 V with each shot
+2H|sol|EGR valve, coil 3|P/B|Battery voltage|See 2E.
+2I|sol|EGR valve, coil 4|P|Below 1.0 V|See 2E.
+2J|inj|Injector 4|Y/G|Battery voltage, dipping to 0 V with each shot
+2K|relay|A/C relay|L/B|Below 1.0 V with the A/C running, battery voltage off
+2M|relay|Fuel pump relay|R/W|Battery voltage key on, below 1.0 V cranking and running|On 2003–05 cars without an immobiliser, Mazda’s diagrams show the pump on 2O instead.
+2N|sol|Intake tumble valve (VTCS)|B/W|Battery voltage at warm idle, below 1.0 V cold at 3,500 rpm|Closes flaps in the intake on a cold engine, for cleaner running.
+2O|relay|Fuel pump relay, cars without immobiliser|R|Not in Mazda’s table|2003–05 only; no wire in 2001–02. Mazda’s 2003–05 wiring diagrams run the fuel pump from this pin on cars without an immobiliser, and from 2M on cars with one. Its voltage tables list only 2M. Check which one your car has.
+2P|feed|Idle valve supply|O|0 to 12 V pulses with Mazda’s computer|The board gives it steady battery voltage and pulses the other wire, 2Q.
+2Q|idle|Idle valve, switched side|V/R
+2R|lamp|Check-engine lamp|W/L|Below 1.0 V lit, battery voltage off
+3A|gnd|Ground, injectors|B|Below 1.0 V
+3B|gnd|Ground, computer|B/R|Below 1.0 V
+3C|sol|Fuel vapour purge valve|G/Y|Pulses between 0 V and battery voltage
+3D|sol|Valve for the EGR boost sensor|GY/B|Battery voltage
+3E|sol|Charcoal canister shut-off valve|L/O|Battery voltage key on|2001–02 only.
+3F|ign|Ignition, cylinders 1 and 4|BR/W|Pulses of about 4 to 5 V
+3H|relay|Main relay|L/O|Battery voltage key off, below 1.0 V key on|2003–05 only. The ECU switches its own power: it stays on for a moment after the key goes off.
+3I|ign|Ignition, cylinders 2 and 3|B/Y|Pulses of about 4 to 5 V
+3J|heat|Front oxygen sensor heater|B/O|Below 1.0 V while heating
+3K|sol|Fuel vapour leak test pump|Y/B|Battery voltage key on and at idle|2003–05 only. The ECU drives the pump itself, without a relay.
 3L|nc|Not used
-3M|field|Alternator field control||Pulses that lengthen with electrical load
+3M|field|Alternator field control|GY/R|Pulses that lengthen with electrical load
 3N|nc|Not used
-3O|tach|Tachometer||Pulses between 0 and about 12 V
-3P|heat|Rear oxygen sensor heater||Battery voltage key on, below 1.0 V while heating
-3Q|ser|Diagnosis data (K-line)
-3S|ser|Immobiliser data
-3T|speed|Vehicle speed||Pulses between 0 and about 5 V while driving
-3U|lamp|Charge warning lamp||Below 1.0 V key on (lit), battery voltage running
-3V|hall|Cam signal (Mazda: SGC)||Pulses between 0 and 5 V|{NB_CAM} The variable valve timing moves these pulses, and the ECU measures by how much.
+3O|tach|Tachometer|G/O|Pulses between 0 and about 12 V
+3P|heat|Rear oxygen sensor heater|W/B|Battery voltage key on, below 1.0 V while heating
+3Q|ser|Diagnosis data (K-line)|G/W
+3S|ser|Immobiliser data|R/B
+3T|speed|Vehicle speed|G/R|Pulses between 0 and about 5 V while driving
+3U|lamp|Charge warning lamp|BR/R|Below 1.0 V key on (lit), battery voltage running
+3V|hall|Cam signal (Mazda: SGC)|GY/L|Pulses between 0 and 5 V|{NB_CAM} The variable valve timing moves these pulses, and the ECU measures by how much. It has its own 12 V supply and electronics. Mazda’s wiring manual calls it a magnetic pickup, Haltech a Hall sensor.
 3W|nc|Not used
 3X|nc|Not used
-3Y|hall|Crank signal (Mazda: NE)||Rests at about 5 V, dips to 0 V as each tooth passes|{NB_CRK}
+3Y|hall|Crank signal (Mazda: NE)|V/W|Rests at about 5 V, dips to 0 V as each tooth passes|{NB_CRK} It has its own 12 V supply and electronics. Mazda’s wiring manual calls it a magnetic pickup, Haltech a Hall sensor.
 3Z|nc|Not used
-4A|gnd|Ground, outputs||Below 1.0 V
-4AA|o2|Rear oxygen sensor||0 to 1.0 V|Behind the catalytic converter.
-4AB|analog|Fuel tank pressure||About 2.5 V with no pressure in the tank|2001–02 only.
-4AC|ser|From the automatic gearbox computer|||Automatics only.
-4AD|posn|Fuel level||0.2 to 0.5 V full, 3.4 to 4.4 V empty
-4AE|analog|Air and EGR pressure (EGR boost sensor)||About 4.1 to 4.3 V for outside air
-4AF|pwr|Main power, from the main relay||Below 1.0 V key off, battery voltage key on
-4AG|back|Memory supply||Battery voltage, always
-4AH|sol|Fuel vapour leak test valve||Battery voltage|2003–05 only.
-4B|bat_sw|Brake light switch||Below 1.0 V released, battery voltage pressed
-4C|gnd_sw|Power steering pressure switch||Battery voltage, below 1.0 V with the wheel fully turned
-4D|feed|Valve timing (VVT) valve supply||0 to 12 V pulses with Mazda’s computer|The board gives it steady battery voltage and pulses the other wire, 4R.
-4E|test|Diagnosis connector (TEN)||Battery voltage open
-4F|gnd_sw|A/C request||Below 1.0 V with the A/C and blower on, battery voltage off
-4H|gnd_sw|Neutral switch||Below 1.0 V in neutral, battery voltage in gear
-4I|gnd_sw|Clutch switch||Battery voltage pedal up, below 1.0 V pressed|Our notes on Mazda’s 2005 manual say the opposite: battery voltage when pressed. Measure it on the car.
-4J|gnd_sw|Vacuum switch for the tumble valve (VTCS)
+4A|gnd|Ground, outputs|B/L|Below 1.0 V
+4AA|o2|Rear oxygen sensor|R|0 to 1.0 V|Behind the catalytic converter.
+4AB|analog|Fuel tank pressure|R/G|About 2.5 V with no pressure in the tank|2001–02 only.
+4AC|ser|From the automatic gearbox computer|V/G||Automatics only. On turbo (Mazdaspeed) cars this is the diagnosis (TEN) wire.
+4AD|posn|Fuel level|BR/B|0.2 to 0.5 V full, 1.8 to 2.8 V half, 3.4 to 4.4 V empty
+4AE|analog|Air and EGR pressure (EGR boost sensor)|L/Y|4.1 to 4.3 V for outside air near sea level, 3.0 to 3.4 V with vacuum
+4AF|pwr|Main power, from the main relay|W/R. 2005 without turbo: B|Below 1.0 V key off, battery voltage key on|Careful: plain black is main power on a 2005 car without a turbo, not ground.
+4AG|back|Memory supply|L/R|Battery voltage, always
+4AH|sol|Fuel vapour leak test valve|R/G|Battery voltage|2003–05 only.
+4B|bat_sw|Brake light switch|G|Below 1.0 V released, battery voltage pressed
+4C|gnd_sw|Power steering pressure switch|BR|Battery voltage, below 1.0 V with the wheel fully turned
+4D|feed|Valve timing (VVT) valve supply|Y|0 to 12 V pulses with Mazda’s computer|The board gives it steady battery voltage and pulses the other wire, 4R. On turbo (Mazdaspeed) cars it feeds the wastegate valve.
+4E|test|Diagnosis connector (TEN)|BR/Y|Battery voltage open|On turbo (Mazdaspeed) cars this is the wastegate valve.
+4F|gnd_sw|A/C request|LG/B|Below 1.0 V with the A/C and blower on, battery voltage off
+4H|gnd_sw|Neutral switch|V|Below 1.0 V in neutral, battery voltage in gear
+4I|gnd_sw|Clutch switch|W/G|Battery voltage pedal up, below 1.0 V pressed
+4J|gnd_sw|Vacuum switch for the tumble valve (VTCS)|O|Battery voltage key on and at warm idle, below 1.0 V cold at 3,500 rpm
 4K|nc|Not used
-4L|v5|5 V sensor supply||About 5.0 V
-4M|knock|Knock sensor||About 2.4 V with Mazda’s computer
-4N|ntc|Intake air temperature||2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|The sensor is inside the airflow sensor. Turbo (Mazdaspeed) cars are wired differently.
-4O|sgnd|Ground, sensors||Below 1.0 V
-4P|ntc|Coolant temperature||About 3.0 V at 20 °C, about 0.9 V at 80 °C
-4R|sol|Valve timing (VVT) valve, switched side|||A valve that lets oil pressure turn the intake cam. The ECU pulses it to hold the cam where it wants it. On turbo (Mazdaspeed) cars this wire is a second air temperature sensor.
-4S|key|Ignition switch||Below 1.0 V key off, battery voltage key on|2003–05 only.
-4T|unk|Alternator output sense||3 to 8 V at idle|Mazda’s computer watched the alternator here.
+4L|v5|5 V sensor supply|LG/R|About 5.0 V
+4M|knock|Knock sensor|W|About 2.4 V with Mazda’s computer
+4N|ntc|Intake air temperature|P/L. 2005 without turbo: B/L|2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|The sensor is inside the airflow sensor. Turbo (Mazdaspeed) cars are wired differently.
+4O|sgnd|Ground, sensors|B/R|Below 1.0 V
+4P|ntc|Coolant temperature|R/L|About 3.0 V at 20 °C, about 0.9 V at 80 °C
+4R|sol|Valve timing (VVT) valve, switched side|V/Y||A valve that lets oil pressure turn the intake cam. The ECU pulses it to hold the cam where it wants it. On turbo (Mazdaspeed) cars this wire is a second air temperature sensor.
+4S|key|Ignition switch|B/W|Below 1.0 V key off, battery voltage key on|2003–05 only.
+4T|unk|Alternator output sense|GY|Below 1.0 V key on, 3 to 8 V at idle|Mazda’s computer watched the alternator here.
 4U|nc|Not used
-4V|pot|Throttle position||0.1 to 1.1 V closed, 3.0 to 4.6 V wide open|Mazda’s 2003 table lists it as 4Y. Its 2001 and 2002 tables say 4V, and the plug has no 4Y.
-4W|o2|Front oxygen sensor||0 to 1.0 V. 0.5 to 1.0 V accelerating, 0 to 0.5 V slowing down
-4X|analog|Mass airflow sensor||0.9 to 2.0 V key on, 1.7 to 2.4 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
-4Z|ser|To the automatic gearbox computer|||Automatics only.''',
+4V|pot|Throttle position|G/B|0.1 to 1.1 V closed, 3.0 to 4.6 V wide open|Mazda’s 2003 table lists it as 4Y. Its 2001 and 2002 tables say 4V, and the plug has no 4Y.
+4W|o2|Front oxygen sensor|L|0 to 1.0 V. 0.5 to 1.0 V accelerating, 0 to 0.5 V slowing down
+4X|analog|Mass airflow sensor|P. 2005 without turbo: B|0.9 to 2.0 V key on, 1.7 to 2.4 V at idle|A hot wire in the intake: the more air cools it, the higher the voltage. The board works out the air from its MAP sensor instead.
+4Z|ser|To the automatic gearbox computer|P/B||Automatics only. No wire on turbo (Mazdaspeed) cars.''',
 }
 
 # the board's own connectors, the same on every year: pin: [name, type, text]
@@ -444,8 +444,9 @@ def data():
         for line in text.strip().splitlines():
             f = (line.split('|') + [''] * 7)[:7]
             assert f[1] in KINDS and f[0] not in rows and line.count('|') <= 6, line
-            c = [COLOUR[x] for x in f[3].split('/')] if f[3] else []
-            f[3] = (c[0] + (f' with {c[1]} stripe' if len(c) > 1 else '')).capitalize() if c else ''
+            # colour codes to words, also inside a phrase such as 'R in 1994, R/W in 1995'
+            f[3] = re.sub(r'\b([A-Z]{1,2})(?:/([A-Z]{1,2}))?\b', lambda m: COLOUR[m[1]] + (f' with {COLOUR[m[2]]} stripe' if m[2] else ''), f[3])
+            f[3] = f[3][:1].upper() + f[3][1:]
             rows[f[0]] = f[1:]
         cars[y] = rows
     return dict(kinds=KINDS, sources=SOURCES, cars=cars, board=BOARD)
