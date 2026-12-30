@@ -3,7 +3,7 @@
 Six checks on the five boards with the 60 mm daughterboard part, starting from the parts and connections in the board files. Everything is simulated,
 calculated or read from data sheets: **nothing has been measured on hardware.** The MAP sensor and the two
 buttons, then the daughterboard part and its power copper, moved or changed after these checks; the design rules and netlists were run again, the simulations were not. Details: [supply](supply.md), [outputs](outputs.md), [inputs](inputs.md),
-[wideband](wideband.md), [copper, heat, manufacturing](copper.md), [parts, pins, harness](parts.md).
+[wideband](wideband.md), [copper, heat, manufacturing](copper.md), [temperatures (newer)](temperature.md), [parts, pins, harness](parts.md).
 
 ## Must be fixed before a board is built
 | | Years | Problem | Fix |
@@ -24,7 +24,7 @@ buttons, then the daughterboard part and its power copper, moved or changed afte
 | 10 | all | Clamp diodes leak when hot: at 85 C, 100 C coolant reads 4 C low, 15 C at worst | D19, D22, D24, D26, D38: BAS40-05, C85391 |
 | 11 | all | C61 is about 0.5 to 0.66 uF in use, U14 needs 0.7 | 10 uF, C15850 |
 | 12 | all | D201, D202, D205 (40 V) see more in a load dump | SS36, C7420367 |
-| 13 | 1989-93 | D46, D47 carry two injectors each: over 150 C at a steady 7200 rpm if the injectors are 20 mH, fine at 8 mH | Copper added 2026-12-29: 161 to 138 C above the air (nets kept apart in the model; the figures in the reports are too cool). Still over with 20 mH. Measure an injector, then decide on one pulse per cycle ([TODO](../../../../TODO.md)) |
+| 13 | 1989-93 | D46, D47 carry two injectors each: over 150 C at a steady 7200 rpm if the injectors are 20 mH, fine at 8 mH | Copper added 2026-12-29. New calculation with a hot coil and the closed case: 129 C at 20 mH and 40 C air, inside the limit; 211 C in the worst case ([temperatures](temperature.md)). Measure an injector, then decide on one pulse per cycle ([TODO](../../../../TODO.md)) |
 | 14 | all | R220, R237, R243, D206, JP206 are optional but not marked | "Do not fit" |
 
 **Firmware:** MAP scale 0.1982 / 4.657 V (reads 1.2 % low now); Mazda's coolant curve for 1999-2005; each board's own default year; heater ramp stops when

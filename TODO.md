@@ -15,10 +15,13 @@ item links to them.
 - [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
   [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
   daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
+- [ ] **Smaller add-on plug on the combined boards** (raised 2026-12-29, open). J205 has 20 positions and uses 16: pins 7 to 10 were the two magnetic (VR) sensor
+  inputs, removed with their 27 parts on 2026-12-28 because no Miata uses them; the plug was not changed then. JST PUD side entry comes in 16 (S16B-PUDSS-1, fits exactly)
+  and 18 (S18B-PUDSS-1, two spare). Either changes the pin numbers, the case opening and the routing at the plug. Check stock first.
 - [ ] **Decide how the 1989-93 injectors are fired** (raised 2026-12-29, open). Two injectors share each wire and one clamp diode (D46, D47). Firing each
-  pair twice per cycle (batch, as now) puts the clamps at an estimated 138 °C above the air in the case at a steady 7200 rpm with 20 mH injectors, over their 150 °C
-  limit; firing each pair once per cycle halves the clamp heat (about 77 °C above). With 8 mH injectors batch is fine (about 65 °C above). Measure a stock injector's
-  inductance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
+  pair twice per cycle (batch, as now) puts the clamps at an estimated 129 °C at a steady 7200 rpm with 20 mH injectors (limit 150 °C; closed case, 40 °C air outside it),
+  146 °C at 60 °C air, and about 211 °C in the worst case (24 mH, 12 ohm). Once per cycle: 94 °C, worst case 137 °C ([temperatures](boards/drafts/one-board/verification/temperature.md)).
+  Measure a stock injector's inductance and resistance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
 - [ ] **`firmware/tools/board_thermal.py` lets heat cross the gaps between two nets' copper** (found 2026-12-29), so it hides the effect of spreading copper and reads
   too cool for small copper areas: the 1989-93 clamps come out at 161 °C instead of the 98 to 134 °C reported before. Keep the nets apart in it, then rerun the released boards.
 - [ ] **Carry out the findings of the 2026-12-29 simulation and verification** of the combined boards: 4 must-fix, 10 should-fix, firmware lines and
