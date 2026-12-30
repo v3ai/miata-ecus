@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import case as C
 
 
-MAP_ONE = -14.74                       # the combined boards: the MAP sensor's place against the current motherboards'
+MAP_ONE = -12.2                       # the combined boards: the MAP sensor's place against the current motherboards'
 
 
 def things(key, dx_map=0):

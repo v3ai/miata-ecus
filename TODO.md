@@ -15,6 +15,12 @@ item links to them.
 - [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
   [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
   daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
+- [ ] **Decide how the 1989-93 injectors are fired** (raised 2026-12-29, open). Two injectors share each wire and one clamp diode (D46, D47). Firing each
+  pair twice per cycle (batch, as now) puts the clamps at an estimated 138 °C above the air in the case at a steady 7200 rpm with 20 mH injectors, over their 150 °C
+  limit; firing each pair once per cycle halves the clamp heat (about 77 °C above). With 8 mH injectors batch is fine (about 65 °C above). Measure a stock injector's
+  inductance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
+- [ ] **`firmware/tools/board_thermal.py` lets heat cross the gaps between two nets' copper** (found 2026-12-29), so it hides the effect of spreading copper and reads
+  too cool for small copper areas: the 1989-93 clamps come out at 161 °C instead of the 98 to 134 °C reported before. Keep the nets apart in it, then rerun the released boards.
 - [ ] **Carry out the findings of the 2026-12-29 simulation and verification** of the combined boards: 4 must-fix, 10 should-fix, firmware lines and
   measurements, in one [list](boards/drafts/one-board/verification/README.md).
 - [ ] **Heater fuse F201 (F1 on the older motherboards): 5 A hold / 10 A trip does not look right** (raised 2026-12-29; reopens D3 below, which kept

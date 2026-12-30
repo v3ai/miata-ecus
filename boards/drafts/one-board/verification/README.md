@@ -2,13 +2,13 @@
 
 Six checks on the five boards with the 60 mm daughterboard part, starting from the parts and connections in the board files. Everything is simulated,
 calculated or read from data sheets: **nothing has been measured on hardware.** The MAP sensor and the two
-buttons moved or changed after these checks; the design rules and netlists were run again, the simulations were not. Details: [supply](supply.md), [outputs](outputs.md), [inputs](inputs.md),
+buttons, then the daughterboard part and its power copper, moved or changed after these checks; the design rules and netlists were run again, the simulations were not. Details: [supply](supply.md), [outputs](outputs.md), [inputs](inputs.md),
 [wideband](wideband.md), [copper, heat, manufacturing](copper.md), [parts, pins, harness](parts.md).
 
 ## Must be fixed before a board is built
 | | Years | Problem | Fix |
 |---|---|---|---|
-| 1 | all | The wideband heater's 2 to 3 A runs through 0.15 mm tracks and one via (HTR_GND, LSU_HTR_N at Q101) | LSU_HTR_N 3 mm on top; HTR_GND 2.5 to 3 mm on the bottom, 6 vias |
+| 1 | all | The wideband heater's 2 to 3 A runs through 0.15 mm tracks and one via (HTR_GND, LSU_HTR_N at Q101) | **Done 2026-12-29:** pours of 3 mm and more, five vias |
 | 2 | all | A severe spike on the 12 V wire (ISO 7637-2 pulse 2a, +112 V) puts 55 to 82 V on U2, limit 44 V. At +50 V two calculations differ: 38 and 45 V | 100 uF 50 V electrolytic from +12V_F to ground at U2, for example C2983307: 30 to 34 V. 47 V with a very cold capacitor and today's D6 |
 | 3 | all | U14 (sensor 5 V, TLS115B0EJ) is out of stock at JLCPCB | Buy elsewhere, or make the footprint take TPS7B4253QDDARQ1 (C129339) as well |
 | 4 | 1989-93 | R238, R239 would be fitted (injector pulses on the automatic's wire 2Z); R228, the kit throttle sensor's supply, would not | "Do not fit" on R238, R239; code C17590 on R228 |
@@ -17,14 +17,14 @@ buttons moved or changed after these checks; the design rules and netlists were 
 | | Years | Problem | Fix |
 |---|---|---|---|
 | 5 | all | F201 (5 A hold, 10 A trip) may never trip on a 5 to 10 A fault; the plug's contacts are rated 3 A | 2920L330/33GR, C19078757 (3.3 A hold, 5.5 A trip), same pads. Measure a hot warm-up |
-| 6 | all | D6 carries a battery surge through one via; a load dump without a limit in the alternator also overheats it | 6 vias, 3 mm track; SM8S28A (C2990539) if there is room |
+| 6 | all | D6 carries a battery surge through one via; a load dump without a limit in the alternator also overheats it | Six more ground vias and a wide battery pour: **done 2026-12-29**. Open: SM8S28A (C2990539) if there is room |
 | 7 | 1989-95, 2001-05 | D8 (40 V) can fail short from a spike on the START / ignition wire | 1N4007W, C3018540 |
 | 8 | all | Q1 to Q8 have one ground via each; Q2 and Q4 depend on it alone | 4 or more each; join Q4's ground to Q3's |
 | 9 | all | Throttle input loads the sensor (0.32 mA, Bosch allows 0.018) and reads 5 to 7 % low | R27 100k, R28 180k, AN_TPS off D19 pin 1. PA4 has its own clamp |
 | 10 | all | Clamp diodes leak when hot: at 85 C, 100 C coolant reads 4 C low, 15 C at worst | D19, D22, D24, D26, D38: BAS40-05, C85391 |
 | 11 | all | C61 is about 0.5 to 0.66 uF in use, U14 needs 0.7 | 10 uF, C15850 |
 | 12 | all | D201, D202, D205 (40 V) see more in a load dump | SS36, C7420367 |
-| 13 | 1989-93 | D46, D47 carry two injectors each: over 150 C at a steady 7200 rpm if the injectors are 20 mH, fine at 8 mH | Measure an injector first. Then more copper, or sequential injection with a wire per injector |
+| 13 | 1989-93 | D46, D47 carry two injectors each: over 150 C at a steady 7200 rpm if the injectors are 20 mH, fine at 8 mH | Copper added 2026-12-29: 161 to 138 C above the air (nets kept apart in the model; the figures in the reports are too cool). Still over with 20 mH. Measure an injector, then decide on one pulse per cycle ([TODO](../../../../TODO.md)) |
 | 14 | all | R220, R237, R243, D206, JP206 are optional but not marked | "Do not fit" |
 
 **Firmware:** MAP scale 0.1982 / 4.657 V (reads 1.2 % low now); Mazda's coolant curve for 1999-2005; each board's own default year; heater ramp stops when
