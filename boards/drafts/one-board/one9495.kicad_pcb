@@ -67345,8 +67345,8 @@
 			)
 		)
 	)
-	(gr_text "GRN"
-		(at 136 196.801191 90)
+	(gr_text "RT"
+		(at 136 197.444048 90)
 		(layer "B.SilkS")
 		(uuid "6b44dea9-c131-4cd4-96cf-567d3e89dd99")
 		(effects
@@ -67357,8 +67357,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "WHT"
-		(at 136 203.951191 90)
+	(gr_text "H-"
+		(at 136 203.617857 90)
 		(layer "B.SilkS")
 		(uuid "d4911a93-04bd-45ed-9a9a-4e35d5301f75")
 		(effects
@@ -67369,8 +67369,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "ORG"
-		(at 138 196.801191 90)
+	(gr_text "VM"
+		(at 138 197.325 90)
 		(layer "B.SilkS")
 		(uuid "1aa26e44-84be-40f4-bdfe-af9b3c63962d")
 		(effects
@@ -67393,8 +67393,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "RED"
-		(at 140 196.872619 90)
+	(gr_text "IP"
+		(at 140 197.586905 90)
 		(layer "B.SilkS")
 		(uuid "43498188-c257-4333-8a48-b590e6bbc25b")
 		(effects
@@ -67405,8 +67405,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "BLK"
-		(at 140 203.879762 90)
+	(gr_text "UN"
+		(at 140 203.522619 90)
 		(layer "B.SilkS")
 		(uuid "207b748d-1e5c-41f6-a317-d897ea03b628")
 		(effects
@@ -67417,8 +67417,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "BRN"
-		(at 142 203.99881 90)
+	(gr_text "H+"
+		(at 142 203.617857 90)
 		(layer "B.SilkS")
 		(uuid "8c9d6dd9-09f7-4b26-b63f-ea999a0b4594")
 		(effects

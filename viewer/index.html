@@ -161,6 +161,8 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 .pinlist{border-top:1px solid var(--rule)}
 .pinbox .pinlist{margin-top:10px}
 .pinlist button{display:grid;grid-template-columns:minmax(44px,auto) minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:34px;padding:4px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.25}
+.pinlist button.named{grid-template-columns:44px minmax(0,1fr) auto}
+.pinbox p+p{margin-top:8px} .pinbox .ptype{font-weight:700} .pinbox .kv{margin:12px 0}
 .pinlist.to button{grid-template-columns:minmax(0,1fr) auto}
 .pinlist button:hover{background:var(--hover)}
 .pinlist button[aria-pressed="true"]{font-weight:700;background:var(--hover)}
@@ -412,7 +414,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-132';
+const ASSET_V = '?v=one-133';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -698,7 +700,7 @@ const litMats = Object.fromEntries(Object.entries({p:[1.5, 0, 0], g:[0, 0.12, 1.
   color:new THREE.Color(...c), side:THREE.DoubleSide, transparent:true, opacity:o, depthWrite:false, depthTest:o === 1, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-16}))]));
 let litKey = '', litMeshes = [];
 async function loadTraces(pcb){
-  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); if (partOf(selKey)?.pcb === pcb) { renderList(); if (selPin) flyToPart(partOf(selKey)); } requestRender(); }
+  try { const r = await fetch(`${pcb.pre}traces.json${ASSET_V}`); if (!r.ok) throw new Error('traces ' + r.status); pcb.traces = await r.json(); loadPins(); if (partOf(selKey)?.pcb === pcb) { renderList(); if (selPin) flyToPart(partOf(selKey)); } requestRender(); }
   catch (err) { console.warn(err); }                     // the viewer works without them
 }
 // the pieces of a whole-layer net that leave these pins, up to their vias
@@ -945,19 +947,45 @@ function shopLinks(p){
 const chip = (pcb, i) => `<span class="net ${netClass(pcb, i)}">${esc(netName(pcb, i))}</span>`;
 const more = (rows, n, what, cls) => { const ul = r => `<ul class="pinlist${cls}">${r.join('')}</ul>`;
   return rows.length <= n + 3 ? ul(rows) : ul(rows.slice(0, n)) + `<details><summary>${rows.length - n} more ${what}</summary>${ul(rows.slice(n))}</details>`; };
+// what each connector pin is for, from the service manuals: viewer/pins.py
+let PINS = null, pinsAsked = false;
+async function loadPins(){
+  if (pinsAsked) return; pinsAsked = true;
+  try { const r = await fetch(`pins.json${ASSET_V}`); if (!r.ok) throw new Error('pins ' + r.status); PINS = await r.json(); if (partOf(selKey)) renderList(); } catch (e) { pinsAsked = false; console.warn(e); }
+}
+// {name, type, how, does, rows, note} of a connector pin, or null
+function pinInfo(p, no){
+  if (!PINS) return null;
+  if (p.ref === 'J201') {
+    const c = PINS.cars[year]?.[no]; if (!c) return null;
+    const [kind, name, colour, volts, note, does] = c, k = PINS.kinds[kind];
+    return {name, type:k[0] === name ? '' : k[0], how:k[1], does:does || k[2], note, src:PINS.sources[year], rows:[['Wire', colour], ['Voltage', volts]].filter(x => x[1])};
+  }
+  const b = PINS.board[p.ref]?.[no];
+  return b && {name:b[0], type:b[1], how:b[2], rows:[]};
+}
+function pinInfoHtml(p, on){
+  const f = pinInfo(p, selPin); if (!f) return '';
+  return (f.type ? `<p class="ptype">${esc(f.type)}</p>` : '') + (f.note ? `<p>${esc(f.note)}</p>` : '') + (f.how ? `<p>${esc(f.how)}</p>` : '')
+    + (p.ref === 'J201' && f.type ? `<p>${on ? (f.does ? '<b>On this board:</b> ' + esc(f.does) : '') : '<b>On this board:</b> not connected.'}</p>`.replace('<p></p>', '') : '')
+    + (f.rows.length ? `<dl class="kv">${f.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : '')
+    + (f.src && f.rows.some(x => x[0] === 'Voltage') ? `<p class="desc">Voltages: ${esc(f.src)}.</p>` : '');
+}
 // the selected pin and everything on its net
 function pinHtml(p){
   const o = p.pcb, i = pinPads(o, p.ref, selPin)[0]?.net ?? -1, on = i < 0 ? [] : onePerPin(padsOf(o).filter(q => q.net === i)).filter(q => q.ref !== p.ref || q.no !== selPin);
   const kind = {p:'Power', g:'Ground', s:'Signal'}[netClass(o, i)];
   const rows = on.map(q => { const r = partOf('m:' + q.ref), it = itemOf('m:' + q.ref);
     return `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}"><span>${esc(it ? it.name : r ? r.value : '')}</span><span>${esc(q.ref)} pin ${esc(q.no)}</span></button></li>`; });
-  return `<div class="pinbox"><p class="value">Pin ${esc(selPin)} ${chip(o, i)}</p>`
-    + `<p class="desc">${i < 0 ? 'This pin is not connected to anything.' : `${kind}. Connected to ${on.length} other ${on.length === 1 ? 'pin' : 'pins'}${o.traces.nets[i].w ? ', through a copper layer that covers the board' : ''}.`}</p>`
+  const f = pinInfo(p, selPin);
+  return `<div class="pinbox"><p class="value">Pin ${esc(selPin)}${f ? ': ' + esc(f.name) : ''} ${chip(o, i)}</p>` + pinInfoHtml(p, i >= 0)
+    + (f && i < 0 ? '' : `<p class="desc">${i < 0 ? 'This pin is not connected to anything.' : `${kind}. Connected to ${on.length} other ${on.length === 1 ? 'pin' : 'pins'}${o.traces.nets[i].w ? ', through a copper layer that covers the board' : ''}.`}</p>`)
     + (rows.length ? more(rows, 12, 'pins', ' to') : '') + `<button type="button" class="link" data-pin="${esc(p.ref)}|">Back to all of ${esc(p.ref)}</button></div>`;
 }
 function pinsHtml(p){
   const l = onePerPin(padsOf(p.pcb).filter(q => q.ref === p.ref)); if (!l.length) return '';
-  const rows = l.map(q => `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}" aria-pressed="${q.no === selPin}"><span>${esc(q.no)}</span><span>${chip(p.pcb, q.net)}</span></button></li>`);
+  const info = !!pinInfo(p, l[0].no);
+  const rows = l.map(q => `<li><button type="button" data-pin="${esc(q.ref + '|' + q.no)}" aria-pressed="${q.no === selPin}"${info ? ' class="named"' : ''}><span>${esc(q.no)}</span>${info ? `<span>${esc(pinInfo(p, q.no)?.name || '')}</span>` : ''}<span>${chip(p.pcb, q.net)}</span></button></li>`);
   return `<h3>Pins</h3><p class="key"><span class="net p">power</span><span class="net g">ground</span><span class="net">signal</span></p>` + more(rows, 12, 'pins', '');
 }
 function partHtml(p){
@@ -1189,7 +1217,8 @@ canvas.addEventListener('pointermove', e => {
   clearTimeout(resting); resting = setTimeout(() => {      // at rest over a pad: which pin it is
     const c = padAt(e); if (!c) return;
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    tip.textContent = `${c.ref} pin ${c.no}: ${netName(board(), c.net)}`; tip.hidden = false; canvas.classList.add('picking');
+    const own = partOf('m:' + c.ref), f = own && pinInfo(own, c.no);
+    tip.textContent = `${c.ref} pin ${c.no}: ${f ? f.name + ', ' : ''}${netName(board(), c.net)}`; tip.hidden = false; canvas.classList.add('picking');
     tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
   }, 70);
 });
