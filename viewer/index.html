@@ -412,13 +412,13 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-131';
+const ASSET_V = '?v=one-132';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
 const board = () => PCBS[year];
 // The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
-const CASE_V = '?v=c0.2';
+const CASE_V = '?v=c0.3';
 const CASES = {};
 const caseOn = () => document.getElementById('t-case').checked;
 const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded

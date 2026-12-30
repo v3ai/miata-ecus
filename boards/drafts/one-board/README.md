@@ -5,7 +5,7 @@
 **Not for ordering:** nothing here has been built, and the parts lists and schematics do not describe these boards yet.
 
 The daughterboard part is the same on all five: 60 mm tall, [`h60`](../short-layout/README.md) (similar parts packed together, the space shared
-between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the wide power copper is still to come.
+between the groups; 70.5 mm before 2026-12-29). It stands in the middle of the board, left to right and top to bottom.
 
 ## 1989-93 and 1994-95: two boards instead of one
 | | `one8993` | `one9495` | shared board |
@@ -29,11 +29,16 @@ between the groups; 70.5 mm before 2026-12-29). Its wiring is a quick test: the 
 
 ## Changed on 2026-12-29
 - No printed outline round the daughterboard part.
-- The MAP sensor stands 14.74 mm further left: 4.7 mm from USB-C, the same as USB-C from the add-on plug. CAN and USB pass left of its leads. The hose hole moves
+- The MAP sensor stands 12.2 mm further left than on the released motherboards, 7.3 mm from USB-C. CAN and USB pass left of its leads. The hose hole moves
   with it: cases `one-...` in [`case/`](../../../case/README.md).
 - BOOT and RESET are XUNPU TS-1088-AR02016 (C720477, a JLCPCB basic part): 3.9 x 3.0 x 2.0 mm with a black 1.8 mm button in a metal frame, instead of 6 x 6 x 5 mm.
 
-- The pin names of J202 (wideband) and J205 (add-on) are printed on the bottom, each beside its pin with its number. Four to six stitching vias on each board moved up to 3 mm for them, one went.
+- **The daughterboard part moved down to the middle of the board:** 4.75 mm on 1996-2005, 6 mm on 1989-95. Everything between it and the plugs was routed again.
+- **Pin names on the bottom, by function or wire colour, without pin numbers:** J201 (harness; its cavity names on the top are gone), J202 (wideband), J205 (add-on). Pins that are not
+  connected have no name. 1989-93: 2Y and 2Z have none either, their links stay empty.
+- **Spreading copper round the injector clamps D46-D49,** on both outer layers, joined by vias. The first combined boards had lost it.
+- **Wideband heater: wide copper** from Q101 to J2 instead of 0.15 mm tracks, five vias instead of one. **D6:** six more ground vias and wide battery copper.
+- **J102 (SWD of the wideband processor) can be used:** its pads, on the bottom, were under solder mask, because on the soldered module they lay 0.1 mm over the motherboard's copper.
 
 ## Checked
 On all five: no open connections, the netlist against the circuit, no spacing errors, no overlapping parts, only 45 and 90 degree tracks. Left: one warning, on C53:

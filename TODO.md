@@ -5,6 +5,31 @@ when it is finished; add new items under the section they belong to. Details sta
 item links to them.
 
 ## Next
+- **Decided 2026-12-29: only the combined one-board design is developed from here on** (motherboard and daughterboard circuits on one PCB, one
+  board per year range). The separate daughterboard and motherboards stay in the repository for reference; new layouts are checked as the joined board.
+- [ ] **Split 1989-95 into a 1989-93 and a 1994-95 board** (decided 2026-12-29). Drafts of both are in
+  [boards/drafts/one-board/](boards/drafts/one-board/README.md). Left: the final daughterboard layout, schematics, parts lists,
+  factory files, INSTALL and the website.
+- [ ] **1989-93 complete kit: a real throttle sensor and an [aluminum bracket](additional-parts/tps-bracket/README.md)** (decided 2026-12-29). Print
+  the bracket and fit it on a car, get a machining quote, then add both to the product page.
+- [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
+  [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
+  daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
+- [ ] **Decide how the 1989-93 injectors are fired** (raised 2026-12-29, open). Two injectors share each wire and one clamp diode (D46, D47). Firing each
+  pair twice per cycle (batch, as now) puts the clamps at an estimated 138 °C above the air in the case at a steady 7200 rpm with 20 mH injectors, over their 150 °C
+  limit; firing each pair once per cycle halves the clamp heat (about 77 °C above). With 8 mH injectors batch is fine (about 65 °C above). Measure a stock injector's
+  inductance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
+- [ ] **`firmware/tools/board_thermal.py` lets heat cross the gaps between two nets' copper** (found 2026-12-29), so it hides the effect of spreading copper and reads
+  too cool for small copper areas: the 1989-93 clamps come out at 161 °C instead of the 98 to 134 °C reported before. Keep the nets apart in it, then rerun the released boards.
+- [ ] **Carry out the findings of the 2026-12-29 simulation and verification** of the combined boards: 4 must-fix, 10 should-fix, firmware lines and
+  measurements, in one [list](boards/drafts/one-board/verification/README.md).
+- [ ] **Heater fuse F201 (F1 on the older motherboards): 5 A hold / 10 A trip does not look right** (raised 2026-12-29; reopens D3 below, which kept
+  the 5 A part). It feeds only the wideband sensor's heater, through plug contacts rated 3 A, so a fault of 5 to 10 A can run without tripping it. Against
+  a smaller resettable one: the 4 A part holds 2.65 A at 60 °C, under the 3 A warm-up. Look at a limit on the warm-up current in the firmware with a
+  smaller fuse, a one-time or blade fuse (holds its rating better when hot), and an electronic high-side switch with a set current limit. **Suggested 2026-12-29: 2920L330/33GR (C19078757), 3.3 A hold / 5.5 A trip, same pads**; measure a hot warm-up (WB-07). The bench measurements WB-06 and WB-07 decide the size.
+- [ ] **Buy sample throttle sensors** (Bosch 0 280 122 001 type, [list](additional-parts/tps-bracket/README.md#the-sensor)): two or three cheap makes and one Bosch, and sweep-test them.
+- [ ] **The released 1989-95 board drives the wrong fan wire on early cars:** 1R is the main radiator fan's relay, not the second fan
+  (Mazda 1990 workshop manual, page F-129), and 1L is empty. The car's own thermoswitch still runs the fan. Correct the 1R wording in the README and INSTALL.
 - [ ] **Carry out the decisions on the first verification run's findings,** D1 to D18, all answered on 2026-12-22 except D8
   and D9 ([record](VERIFICATION.md#verification-run-of-2026-12-21);
   [checklist](verification/README.md): 351 points, 50 known wrong, 144 to measure on a bench and 66 in a car, 62 open, 29 right).
@@ -16,7 +41,7 @@ item links to them.
     °C, under AEM's 3 A warm-up figure, so it would trip. (3) Limit the warm-up current in the wideband firmware, then fit a smaller
     fuse. Suggested: 1, after two bench measurements: 5 A through J2 for 30 minutes (WB-06), and a cold-sensor warm-up with the
     board at 60 to 70 °C (WB-07), where the 5 A part itself holds only 3.3 to 2.9 A.
-    **Decided 2026-12-22:** option 1, keep 5 A. The comment is corrected (2026-12-24); the two bench measurements (WB-06, WB-07) stay to do.
+    **Reopened 2026-12-29** (F201, above). **Decided 2026-12-22:** option 1, keep 5 A. The comment is corrected (2026-12-24); the two bench measurements (WB-06, WB-07) stay to do.
   - [ ] **D4: a wideband sense wire shorted to battery burns R108 / R110** (WB-03, WB-09). (1) Accept it and write the repair into
     the build notes. (2) A small resettable fuse in each wire, once a simulation shows the pump circuit tolerates it. (3) Larger
     resistors, which only delay it. Suggested: 1, plus the bench check of Q20 in the same fault at 24 V (PWR-18).
@@ -171,9 +196,8 @@ tested yet are under *Build and test on hardware*.
   is the bench check of Q20 in the same fault at 24 V).
   Decided 2026-12-22 (D4): accept it. The repair is in [BUILD.md](BUILD.md#6-flash-the-on-board-wideband), end of section 6
   ([VERIFICATION.md](VERIFICATION.md#rev-08-driver-temperature-and-protected-outputs)).
-- [ ] **The wideband runs its sensor about 40 °C cold** (N12: about 740 °C instead of 780 °C, simulated), because it reads the sensor's
-  resistance 27 % low; FOME's circuit does the same. Fix by calibration in the wideband firmware, or accept it
-  ([VERIFICATION.md](VERIFICATION.md#new-hardware-findings-2026-11-02)).
+- [x] **"The wideband runs its sensor about 40 °C cold" (N12) was wrong** (2026-12-29): the simulation assumed 1.2 ms per half cycle; the firmware's ADC
+  settings give about 0.2 ms, so about 776 °C against 780. Do not apply a calibration ([wideband check](boards/drafts/one-board/verification/wideband.md)).
 - [ ] **Processor's analog supply filter is in the wrong place:** C12 and ferrite FB1 are 8 to 9 mm from the processor's VDDA pin (U1 pin 22). The
   readings work; move them beside the pin at the next daughterboard layout ([NEXT-REV.md](review/2026-11/NEXT-REV.md)).
 - [ ] **Stock outputs that nothing drives** (OUT-26): the purge solenoid on 1989-95 (2X), the pressure-regulator solenoid on 1994-95 (2R) and the

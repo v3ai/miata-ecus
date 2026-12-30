@@ -1,10 +1,10 @@
 """The copper layers for the viewer's expanded view: one picture per layer, seen from above (the lower ones as through glass).
 
 usage: layers.py <board.kicad_pcb> <prefix> [px on the long side]      writes <prefix>cu1.webp (top) ... cu4.webp (bottom) next to the viewer (or in OUTDIR)
-Bright copper: tracks, vias and pads. Darker copper: the poured ground, redder where the pour is a supply. Pale: the fibreglass under it. Clear: holes and beyond the edge.
+Bright copper: tracks, vias, pads and the pours of single wires. Darker copper: the poured ground, redder where the pour is a supply. Pale: the fibreglass under it. Clear: holes and beyond the edge.
 The picture covers the same rectangle as the surface maps of pcb3d.py, whose <prefix>parts.json has to be there. Needs pcbnew, kicad-cli, rsvg-convert.
 """
-import sys, os, json, subprocess, tempfile
+import sys, os, re, json, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 import pcbnew
@@ -53,9 +53,11 @@ for n, l in enumerate(b.GetEnabledLayers().CuStack(), 1):
     for f in b.GetFootprints():
         for p in f.Pads():
             if p.IsOnLayer(l) and p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH: s = pcbnew.SHAPE_POLY_SET(); p.TransformShapeToPolygon(s, l, 0, 5000, pcbnew.ERROR_INSIDE); poly(d, s)
-    sup, d = canvas()
+    sup, d = canvas(); own = ImageDraw.Draw(im)
     for z in b.Zones():
-        if z.IsOnLayer(l) and z.GetNetname() != 'GND': poly(d, z.GetFilledPolysList(l))
+        net = z.GetNetname().split('/')[-1]
+        if not z.IsOnLayer(l) or z.GetIsRuleArea() or net == 'GND': continue
+        poly(d if re.match(r'\+|VBAT|V5_|.*12V', net) else own, z.GetFilledPolysList(l))      # another net's pour: as bright as its tracks
     sup = half(sup); wire = np.minimum(half(im), cu); rgb = GLASS * (1 - cu) + (POUR * (1 - sup) + SUPPLY * sup) * (cu - wire) + WIRE * wire
     o = f'{OUT}/{PRE}cu{n}.webp'; Image.fromarray(np.dstack([rgb, solid * 255]).round().astype('uint8'), 'RGBA').save(o, quality=72, method=5, alpha_quality=80); size.append(os.path.getsize(o) // 1000)
 print('copper layers', len(size), 'kB', size)
