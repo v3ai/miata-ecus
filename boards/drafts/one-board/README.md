@@ -31,6 +31,9 @@ between the groups; 70.5 mm before 2026-12-29). It stands in the middle of the b
 - No printed outline round the daughterboard part.
 - The MAP sensor stands 12.2 mm further left than on the released motherboards, 7.3 mm from USB-C. CAN and USB pass left of its leads. The hose hole moves
   with it: cases `one-...` in [`case/`](../../../case/README.md).
+- **The add-on plug J205 has 16 pins:** JST S16B-PUDSS-1 (C545744; its plug is the PUDP-16V-S) instead of S20B-PUDSS-1. The old pins 7 to 10 were the magnetic-sensor inputs, which were already
+  gone. Pins 1 to 6 stand 4 mm further right, everything else keeps its place. **The numbers change:** 1 IGN3, 2 IGN4, 3 BOOST, 4 ALT, 5 RELAY, 6 KNOCK, 7 AFR, 8 FLEX, 9 N2O, 10 +5 V, 11 +12 V,
+  12 to 14 GND, 15 CAN H, 16 CAN L. A cable made for a released board's 20-pin plug does not fit. `INSTALL.md` still describes the 20-pin plug of the released boards.
 - BOOT and RESET are XUNPU TS-1088-AR02016 (C720477, a JLCPCB basic part): 3.9 x 3.0 x 2.0 mm with a black 1.8 mm button in a metal frame, instead of 6 x 6 x 5 mm.
 
 - **The daughterboard part moved down to the middle of the board:** 4.75 mm on 1996-2005, 6 mm on 1989-95. Everything between it and the plugs was routed again.

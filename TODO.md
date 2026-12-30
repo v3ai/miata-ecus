@@ -15,13 +15,15 @@ item links to them.
 - [ ] **Throttle input draws more from the sensor than Bosch allows:** the 5.6k / 10k divider takes up to 0.27 mA from the wiper; the
   [data sheet](https://www.motofab.com/data/pdf/bosch_tps_1100_1150.pdf) limit for the 0 280 122 001 is 0.018 mA. Decide on the next
   daughterboard: larger resistors (about 280k in all, then clamp leakage when hot matters) or a buffer. Same input on every year.
-- [ ] **Smaller add-on plug on the combined boards** (raised 2026-12-29, open). J205 has 20 positions and uses 16: pins 7 to 10 were the two magnetic (VR) sensor
-  inputs, removed with their 27 parts on 2026-12-28 because no Miata uses them; the plug was not changed then. JST PUD side entry comes in 16 (S16B-PUDSS-1, fits exactly)
-  and 18 (S18B-PUDSS-1, two spare). Either changes the pin numbers, the case opening and the routing at the plug. Check stock first.
 - [ ] **Decide how the 1989-93 injectors are fired** (raised 2026-12-29, open). Two injectors share each wire and one clamp diode (D46, D47). Firing each
   pair twice per cycle (batch, as now) puts the clamps at an estimated 129 °C at a steady 7200 rpm with 20 mH injectors (limit 150 °C; closed case, 40 °C air outside it),
   146 °C at 60 °C air, and about 211 °C in the worst case (24 mH, 12 ohm). Once per cycle: 94 °C, worst case 137 °C ([temperatures](boards/drafts/one-board/verification/temperature.md)).
   Measure a stock injector's inductance and resistance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
+- [ ] **1996-2005 cases: thin plastic at the stock-bracket screw holes** (found 2026-12-29): 0.6 mm near the heat-sink side's upper corner, 0.28 mm at one point left of the harness header on
+  1996-2000, where 1.5 mm is the aim. `case/check.py` samples 9000 random points, so it passed or failed by luck: make it test these places every time, then move the holes or thicken the wall.
+- [ ] **Never let a 1999-2000 board go into a 1996-97 car:** the plugs fit each other, and the car's main 12 V (4B) meets the board's ground (3B): a short circuit, limited only by the car's
+  fuse. The other way round the board has no power. Found 2026-12-29 while looking at one board for both years, which would need about 35 solder bridges. Mark the year clearly on board and case, or
+  leave 3B open if the header's other ground pins can carry its current.
 - [ ] **`firmware/tools/board_thermal.py` lets heat cross the gaps between two nets' copper** (found 2026-12-29), so it hides the effect of spreading copper and reads
   too cool for small copper areas: the 1989-93 clamps come out at 161 °C instead of the 98 to 134 °C reported before. Keep the nets apart in it, then rerun the released boards.
 - [ ] **Carry out the findings of the 2026-12-29 simulation and verification** of the combined boards: 4 must-fix, 10 should-fix, firmware lines and

@@ -408,19 +408,19 @@ function model(){
       {k:'m:U202', name:'MAP sensor', note:'Takes the vacuum hose from the intake manifold.'},
       {k:'m:J202', name:'Oxygen sensor plug', note:`For a ${LSU} on AEM’s X-Series sensor harness (30-3427). The wire colours are printed beside it.`},
       {k:'m:J204', name:'USB-C', note:'For the laptop: tuning and firmware updates.'},
-      {k:'m:J205', name:'Add-on header', note:'20 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
+      {k:'m:J205', name:'Add-on header', note:'16 pins for extras such as a boost valve, flex-fuel sensor, nitrous arming switch, CAN gauges or a knock sensor.'},
       {k:'m:D5', ...LIGHTS}, {k:'m:J4', ...CARD}, {k:'m:U1', ...CPU}, {k:'m:U102', ...WBO}],
     more:[['F201','Oxygen sensor heater fuse'],['F204','Add-on 12 V fuse'],['D201','Idle valve diode'],['D205','Boost valve diode'], ...Y.extra, ['Q1','Injector driver'],['D46','Injector clamp'],
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-133';
+const ASSET_V = '?v=one-134';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
 const board = () => PCBS[year];
 // The printed cases (case/viewer_export.py): one model per case, fetched the first time it is shown.
-const CASE_V = '?v=c0.3';
+const CASE_V = '?v=c0.4';
 const CASES = {};
 const caseOn = () => document.getElementById('t-case').checked;
 const curCase = () => caseOn() && CASES[YEARS[year].box]?.group || null;       // the one on the stage, once it has loaded
