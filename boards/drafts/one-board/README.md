@@ -34,7 +34,7 @@ between the groups; 70.5 mm before 2026-12-29). It stands in the middle of the b
 - BOOT and RESET are XUNPU TS-1088-AR02016 (C720477, a JLCPCB basic part): 3.9 x 3.0 x 2.0 mm with a black 1.8 mm button in a metal frame, instead of 6 x 6 x 5 mm.
 
 - **The daughterboard part moved down to the middle of the board:** 4.75 mm on 1996-2005, 6 mm on 1989-95. Everything between it and the plugs was routed again.
-- **Pin names on the bottom, by function or wire colour, without pin numbers:** J201 (harness; its cavity names on the top are gone), J202 (wideband), J205 (add-on). Pins that are not
+- **Pin names on the bottom, by function, without pin numbers:** J201 (harness; its cavity names on the top are gone), J202 (wideband, Bosch's names for the LSU 4.9: RT, H-, VM, IP, UN, H+), J205 (add-on). Pins that are not
   connected have no name. 1989-93: 2Y and 2Z have none either, their links stay empty.
 - **Spreading copper round the injector clamps D46-D49,** on both outer layers, joined by vias. The first combined boards had lost it.
 - **Wideband heater: wide copper** from Q101 to J2 instead of 0.15 mm tracks, five vias instead of one. **D6:** six more ground vias and wide battery copper.
