@@ -77,9 +77,17 @@ ul{list-style:none}
 .shows{right:calc(var(--pad) - 12px);gap:20px;padding:0 12px}
 .shows label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;white-space:nowrap}
 .shows input{width:16px;height:16px;margin:0;accent-color:var(--black)}
+/* the board's layers, top to bottom, while it is expanded */
+.layers{position:absolute;left:var(--pad);top:16px;display:flex;flex-direction:column;pointer-events:auto;background:var(--white);border:1px solid var(--black)}
+.layers button{min-height:34px;padding:0 14px;white-space:nowrap;font-size:.875rem}
+.layers button+button{border-top:1px solid var(--rule)}
+.layers button:hover,.layers button.over{background:var(--hover)}
+.layers button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.layered~.status{top:300px;left:var(--pad);max-width:151px;padding:0;font-size:.875rem;line-height:1.35}
 /* beside the view buttons while there is room, else above them */
 .stage{container-type:inline-size}
 @container (max-width:820px){.shows .long{display:none}}
+@container (max-width:639px){.layers{left:0;right:0;top:54px;flex-direction:row;overflow-x:auto;border-width:1px 0;scrollbar-width:none} .layers button{min-height:44px;flex:none} .layers button+button{border-top:0;border-left:1px solid var(--rule)} .layered~.status,.layered~.scale{display:none}}
 @container (max-width:700px){.shows{bottom:62px;right:auto;left:calc(var(--pad) - 12px)}}
 .tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;padding:5px 9px 6px;background:var(--white);border:1px solid var(--black);font-size:.9375rem;line-height:1.2;white-space:nowrap}
 .status,.scale,.loading{position:absolute;top:14px;padding:3px 8px 4px;background:var(--white);pointer-events:none}
@@ -218,10 +226,11 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 <main class="app" id="app">
   <section class="stage" aria-label="Board in 3D">
     <canvas id="c" tabindex="0" role="application" aria-label="3D model of the board. Arrow keys turn it, plus and minus zoom. Every part is also in the list."></canvas>
-    <div class="views">
+    <div class="views" id="views">
       <svg aria-hidden="true"><g id="over"></g><g id="sel"></g></svg>
       <div id="tags" aria-hidden="true"></div>
       <div class="name" id="name" aria-hidden="true" hidden></div>
+      <div class="layers" id="layers" role="group" aria-label="Layer" hidden></div>
       <div class="cams" id="cams" role="group" aria-label="View">
         <button type="button" id="v-iso" aria-pressed="true">Angle</button>
         <button type="button" id="v-top" aria-pressed="false">Top</button>
@@ -231,6 +240,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
       </div>
       <div class="shows" role="group" aria-label="Show">
         <label id="case-wrap" hidden><input type="checkbox" id="t-case"> Case</label>
+        <label><input type="checkbox" id="t-layers"> Layers</label>
         <label><input type="checkbox" id="t-parts" checked> Parts</label>
         <label><input type="checkbox" id="t-spin"> Rotate</label>
       </div>
@@ -342,7 +352,7 @@ scene.environment = studioEnvironment();
 const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 12; controls.maxDistance = 900;
+controls.minDistance = 12; controls.maxDistance = 1600;
 
 // key light matches the overhead softbox, so shadows fall where the reflections say they should
 const sun = new THREE.DirectionalLight(0xfff6ea, 1.3);
@@ -350,6 +360,8 @@ sun.position.set(-25, 160, 40); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 Object.assign(sun.shadow.camera, {left:-75, right:75, top:45, bottom:-45, near:60, far:260});
 scene.add(sun);
+// only for the underside, which the overhead lights leave dark: its print and pads have to be readable
+const under = new THREE.DirectionalLight(0xffffff, 1.5); under.position.set(35, -160, 60); scene.add(under);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({opacity:0.32}));
 ground.rotation.x = -Math.PI/2; ground.position.y = -10; ground.receiveShadow = true;
 scene.add(ground);
@@ -400,7 +412,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-130';
+const ASSET_V = '?v=one-131';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -454,7 +466,7 @@ async function loadSurface(pcb){
       polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-8});
     const m = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), mat);
     m.rotation.x = -Math.PI/2; m.position.y = y; m.receiveShadow = true;
-    pcb.group.add(m);
+    pcb.group.add(m); (pcb.faces ||= []).push(m);
   }
   pcb.rows = tab.parts;
   for (const p of pcb.rows) {
@@ -473,18 +485,106 @@ async function loadParts(pcb){
       o.material = fr4Edge; o.castShadow = o.receiveShadow = true;
       pcb.group.remove(pcb.boardMesh); pcb.boardMesh = o;
     } else { o.material = partMaterial(o.material); o.castShadow = o.receiveShadow = true;
-      pcb.partMeshes.push(o); o.visible = document.getElementById('t-parts').checked; }
+      pcb.partMeshes.push(o); }
   });
-  pcb.group.add(gltf.scene);
+  pcb.group.add(gltf.scene); pcb.model = gltf.scene;
   await markFont;
-  addMarkings(pcb);
-  pcb.ready = true; loadTraces(pcb);
+  addMarkings(pcb); for (const m of pcb.markings) m.userData.y = m.position.y;
+  pcb.ready = true; if (pcb === board()) setLayers(); loadTraces(pcb);
 }
 
 async function ensure(pcb){
   if (!pcb.loading) pcb.loading = (async () => { await loadSurface(pcb); placeAll(); arrived(); await loadParts(pcb); })()
-    .catch(err => { if (pcb.group) scene.remove(pcb.group); pcb.group = pcb.rows = pcb.loading = null; throw err; });   // so "Try again" can
+    .catch(err => { if (pcb.group) scene.remove(pcb.group); pcb.group = pcb.rows = pcb.loading = pcb.faces = pcb.model = pcb.sheets = null; throw err; });   // so "Try again" can
   return pcb.loading;
+}
+
+// ---- the board taken apart ----
+// From the top: the parts, the top surface, the four copper sheets (viewer/layers.py), the bottom surface. spread runs from 0 (together) to 1.
+const STACK = [
+  {id:'parts', name:'Parts', at:6.2}, {id:'top', name:'Top surface', at:5, note:'Solder mask, print and pads.'},
+  {id:'cu1', name:'Top copper', at:4, note:'Tracks and pads, with ground poured between them.'}, {id:'cu2', name:'Ground', at:3, note:'One sheet of ground under the whole board.'},
+  {id:'cu3', name:'3.3 V and ground', at:2, note:'The redder area is 3.3 V, the rest is ground.'}, {id:'cu4', name:'Bottom copper', at:1, note:'Seen through the board from above.'},
+  {id:'bottom', name:'Bottom surface', at:0, note:'Solder mask, print and pads.'}];
+const GAP = 30;                                          // mm between the sheets
+let spread = 0, spreading = null, solo = '', overLayer = '';
+const apart = () => spread > 0 || !!solo;
+const layerOf = id => STACK.find(l => l.id === id);
+const partsShown = () => solo ? solo === 'parts' : document.getElementById('t-parts').checked;
+// where a layer lies: board mm up from the bottom face, or null while it is not shown
+const layerY = id => solo ? (solo === id ? id === 'parts' ? 0 : 1.6 : null) : layerOf(id).at * GAP * spread;
+const partsLift = () => solo ? 0 : layerOf('parts').at * GAP * spread;
+// the height of the copper on a side (0 top, 1 bottom, 2 inside) in the board's frame
+function sideY(side){
+  if (!apart()) return [1.63, -0.03, 0.8][side];
+  if (solo === 'top') return side === 0 ? 1.64 : null;
+  if (solo === 'bottom') return side === 1 ? 1.56 : null;
+  if (solo === 'cu2' || solo === 'cu3') return side === 2 ? 1.64 : null;
+  const y = layerY(side === 0 ? 'cu1' : side === 1 ? 'cu4' : 'cu2'); return y === null ? null : y + 0.04;
+}
+async function loadSheets(pcb){
+  if (!pcb.sheetsLoading) pcb.sheetsLoading = (async () => {
+    const tl = new THREE.TextureLoader(), t = await Promise.all([1, 2, 3, 4].map(n => tl.loadAsync(`${pcb.pre}cu${n}.webp${ASSET_V}`)));
+    pcb.sheets = t.map((map, i) => { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(...pcb.size), new THREE.MeshStandardMaterial({map, alphaTest:0.5, side:THREE.DoubleSide, roughness:0.85, metalness:0, envMapIntensity:0.45}));
+      m.rotation.x = -Math.PI/2; m.visible = false; m.userData.id = 'cu' + (i + 1); pcb.group.add(m); return m; });
+  })().catch(err => { pcb.sheetsLoading = null; throw err; });
+  return pcb.sheetsLoading;
+}
+// put everything where spread and solo say
+function setLayers(){
+  const b = board(); if (!b.group) return;
+  const off = apart(), lift = partsLift(), show = partsShown();
+  if (b.boardMesh) b.boardMesh.visible = !off;
+  (b.faces || []).forEach((m, i) => { const y = layerY(i ? 'bottom' : 'top'), side = off ? THREE.DoubleSide : i ? THREE.BackSide : THREE.FrontSide;
+    m.visible = !off || y !== null; m.position.y = off ? y ?? 0 : i ? -0.012 : 1.612; if (m.material.side !== side) { m.material.side = side; m.material.needsUpdate = true; } });
+  for (const m of b.sheets || []) { const y = layerY(m.userData.id); m.visible = off && y !== null; m.position.y = y ?? 0; }
+  if (b.model) { b.model.position.y = lift; if (b.boardMesh && b.boardMesh.parent === b.group) b.boardMesh.visible = !off; }
+  for (const m of b.partMeshes || []) m.visible = show;
+  for (const m of b.markings || []) { m.visible = show; m.position.y = (m.userData.y ?? m.position.y) + lift; }
+  for (const p of b.rows || []) { p.box = p.lbox.clone().translate(b.group.position); p.box.min.y += lift; p.box.max.y += lift; p._flat = null; }
+  sun.castShadow = !light && (!off || solo === 'parts'); renderer.shadowMap.needsUpdate = true; requestRender();
+}
+function layerButtons(){
+  const on = $('t-layers').checked, el = $('layers'); el.hidden = !on; $('views').classList.toggle('layered', on);
+  el.innerHTML = [{id:'', name:'All layers'}, ...STACK].map(l => `<button type="button" data-l="${l.id}" aria-pressed="${l.id === solo}">${l.name}</button>`).join('');
+  const c = el.querySelector('[aria-pressed="true"]'); if (c && el.scrollWidth > el.clientWidth) el.scrollLeft = c.offsetLeft - 40;
+}
+function layerNote(){
+  const l = solo && layerOf(solo); $('status').textContent = l ? l.note || '' : $('t-layers').checked ? 'Click a layer to see it alone' : ''; hinted = true;
+}
+// take the board apart or put it back together
+async function setApart(on, {fly = true} = {}){
+  const b = board(); solo = ''; $('t-layers').checked = on;
+  if (on && $('t-case').checked) { $('t-case').checked = false; placeAll(); }
+  if (on && !b.sheets) {
+    say('Loading the layers…');
+    try { await loadSheets(b); } catch (err) { console.error(err); $('t-layers').checked = false; loadingEl.hidden = true; layerButtons(); saveLink();
+      $('status').textContent = 'The layers did not load. Check your connection and try again.'; return; }
+    loadingEl.hidden = true; if (b !== board() || !$('t-layers').checked) return;
+  }
+  layerButtons(); layerNote(); saveLink(); overLayer = '';
+  const from = spread, to = on ? 1 : 0, t0 = performance.now(), end = spread; spread = to; setLayers();
+  if (fly) goHome(true, home.id === 'v-bot' || home.id === 'v-top' ? 'v-iso' : home.id);       // framed for the end of the move
+  spread = end; setLayers(); renderer.shadowMap.needsUpdate = true;
+  spreading = now => { const k = reduced.matches || !fly ? 1 : Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+    spread = from + (to - from) * e; if (k >= 1) { spread = to; spreading = null; } setLayers(); };
+  requestRender();
+}
+function showLayer(id){
+  if (!$('t-layers').checked || spreading) return;
+  solo = solo === id ? '' : id; overLayer = ''; tip.hidden = true; if (selKey && !partOf(selKey)) deselect();
+  layerButtons(); layerNote(); setLayers(); saveLink();
+  goHome(true, solo === 'bottom' ? 'v-bot' : solo && solo !== 'parts' ? 'v-top' : 'v-iso');
+}
+// the layer under the pointer; one that is alone needs no picking
+function layerAt(){
+  const b = board(); let best = null, bd = 1e9;
+  if (!apart() || solo || !b.group) return null;
+  for (const l of STACK) { if (l.id === 'parts') continue;
+    const o = ray.ray.origin, d = ray.ray.direction, k = (layerY(l.id) + b.group.position.y - o.y) / d.y; if (!(k > 0) || k > bd) continue;
+    if (Math.abs(o.x + d.x * k) < b.size[0] / 2 && Math.abs(o.z + d.z * k) < b.size[1] / 2) { best = l; bd = k; } }
+  return best && {...best, d:bd};
 }
 
 async function loadCase(name){
@@ -507,7 +607,8 @@ function placeAll(){
   const box = b.group && curCase();
   if (box) { box.position.set(-b.centre[0], 0, -b.centre[1]); box.updateMatrixWorld(true); box.visible = true; }
   parts = [];
-  for (const p of b.rows || []) { p.box = p.lbox.clone().translate(b.group.position); p._flat = null; parts.push(p); }
+  for (const p of b.rows || []) parts.push(p);
+  if (b.group) setLayers();
   byRef = new Map();
   for (const p of parts) if (!byRef.has(p.ref.toLowerCase())) byRef.set(p.ref.toLowerCase(), p);
   const pc = document.getElementById('partcount');
@@ -630,18 +731,22 @@ const netName = (pcb, i) => i >= 0 ? pcb.traces.nets[i].n : 'not connected';
 const netClass = (pcb, i) => i >= 0 ? pcb.traces.nets[i].c || 's' : 'nc';
 const corners = (q, g = 0) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const u = i * (q.w / 2 + g), v = j * (q.h / 2 + g), c = Math.cos(q.a), n = Math.sin(q.a); return [q.x + u * c + v * n, q.y - u * n + v * c]; });
 function litGeometry(pcb, nets){
-  const pos = [], [cx, cz] = pcb.centre, Y = [1.63, -0.03, 0.8], tri = (y, ...p) => { for (let i = 0; i < 6; i += 2) pos.push(p[i] / 100 - cx, y, p[i + 1] / 100 - cz); };
+  const pos = [], [cx, cz] = pcb.centre, Y = [0, 1, 2].map(sideY), far = apart() && !solo, holes = far ? ['cu1', 'cu2', 'cu3', 'cu4'].map(l => layerY(l) + 0.04) : apart() ? Y.filter(y => y !== null) : Y.slice(0, 2), tri = (y, ...p) => { for (let i = 0; i < 6; i += 2) pos.push(p[i] / 100 - cx, y, p[i + 1] / 100 - cz); };
   const disc = (x, y, r, h, n = 10) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI;
     tri(h, x, y, x + r * Math.cos(a), y + r * Math.sin(a), x + r * Math.cos(b), y + r * Math.sin(b)); } };
-  for (const {t = [], v = [], z = [], pads = []} of nets) {
-    for (const q of pads) for (const l of q.side === 2 ? [0, 1] : [q.side]) { const [A, B, C, D] = corners(q, 4); tri(Y[l], ...A, ...B, ...C); tri(Y[l], ...A, ...C, ...D); }
+  // the way down through the stack: a thin upright cross
+  const pole = (x, y, y0, y1) => { for (const [a, b] of [[22, 0], [0, 22]]) { const P = [[x - a, y - b, y0], [x + a, y + b, y0], [x + a, y + b, y1], [x - a, y - b, y1]];
+    for (const i of [0, 1, 2, 0, 2, 3]) pos.push(P[i][0] / 100 - cx, P[i][2], P[i][1] / 100 - cz); } };
+  for (const {t = [], v = [], z = [], pads = [], up = []} of nets) {
+    if (far) { for (let i = 0; i < v.length; i += 3) pole(v[i], v[i + 1], holes[3], holes[0]); if (partsShown()) for (const [x, y] of up) pole(x, y, holes[0], partsLift() + 1.6); }
+    for (const q of pads) for (const l of q.side === 2 ? [0, 1, 2] : [q.side]) { if (Y[l] === null || l === 2 && !solo) continue; const [A, B, C, D] = corners(q, 4); tri(Y[l], ...A, ...B, ...C); tri(Y[l], ...A, ...C, ...D); }
     for (let i = 0; i < t.length; i += 6) {
-      const [x0, y0, x1, y1, w, l] = t.slice(i, i + 6), r = Math.max(w, 34) / 2, d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * r, ny = (x1 - x0) / d * r, h = Y[l];
+      const [x0, y0, x1, y1, w, l] = t.slice(i, i + 6), r = Math.max(w, 34) / 2, d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * r, ny = (x1 - x0) / d * r, h = Y[l]; if (h === null) continue;
       tri(h, x0 + nx, y0 + ny, x1 + nx, y1 + ny, x1 - nx, y1 - ny); tri(h, x0 + nx, y0 + ny, x1 - nx, y1 - ny, x0 - nx, y0 - ny);
       disc(x0, y0, r, h); disc(x1, y1, r, h);
     }
-    for (let i = 0; i < v.length; i += 3) for (const h of Y.slice(0, 2)) disc(v[i], v[i + 1], v[i + 2] / 2, h, 16);
-    for (const [l, ...rings] of z) {
+    for (let i = 0; i < v.length; i += 3) for (const h of holes) disc(v[i], v[i + 1], v[i + 2] / 2, h, 16);
+    for (const [l, ...rings] of z) { if (Y[l] === null) continue;
       const R = rings.map(o => { const q = []; for (let i = 0; i < o.length; i += 2) q.push(new THREE.Vector2(o[i], o[i + 1])); return q; }), all = R.flat();
       for (const f of THREE.ShapeUtils.triangulateShape(R[0], R.slice(1))) tri(Y[l], ...f.flatMap(i => [all[i].x, all[i].y]));
     }
@@ -651,7 +756,7 @@ function litGeometry(pcb, nets){
   return g;
 }
 function lightTraces(){
-  const p = partOf(selKey), key = p && p.pcb.traces ? selKey + p.pcb.pre + '|' + selPin : '';
+  const p = partOf(selKey), key = p && p.pcb.traces && !spreading ? [selKey, p.pcb.pre, selPin, spread, solo, partsShown()].join('|') : '';
   if (key === litKey) return;
   litKey = key; for (const m of litMeshes) { m.removeFromParent(); m.geometry.dispose(); } litMeshes = [];
   tags = []; $('tags').textContent = '';
@@ -660,16 +765,16 @@ function lightTraces(){
   let nets;
   if (mine) {                                            // one pin: its whole net and every pad on it. Of a net that fills a layer: the pads and the pieces down to it
     const i = mine.length ? mine[0].net : -1, on = i >= 0 ? padsOf(o).filter(q => q.net === i) : mine;
-    nets = i < 0 ? [] : [{...(T.nets[i].w ? stubs(T.nets[i], at(on)) : T.nets[i]), i, pads:on}];
+    nets = i < 0 ? [] : [{...(T.nets[i].w ? stubs(T.nets[i], at(on)) : T.nets[i]), i, pads:on, up:mine.map(q => [q.x, q.y])}];
     tags = onePerPin(on).filter(q => !(q.ref === p.ref && q.no === selPin)).map(q => ({text:`${q.ref} pin ${q.no}`, cls:'at ' + netClass(o, i), at:[[q.x, q.y, q.side]], up:13}));
     const [cx, cy] = [mine[0]?.x, mine[0]?.y]; tags.sort((a, b) => Math.hypot(a.at[0][0] - cx, a.at[0][1] - cy) - Math.hypot(b.at[0][0] - cx, b.at[0][1] - cy));
   } else {
     nets = Object.entries(T.parts[p.ref] || {}).map(([i, q]) => { const at = []; for (let k = 0; k < q.length; k += 3) at.push([q[k + 1], q[k + 2], q[k]]);
-      return {...(T.nets[i].w ? stubs(T.nets[i], at) : T.nets[i]), i:+i, from:at}; });
+      return {...(T.nets[i].w ? stubs(T.nets[i], at) : T.nets[i]), i:+i, from:at, up:at}; });
     // each net's name goes on its own trace, best a few millimetres outside the part
     const X0 = p.x0 * 100, X1 = p.x1 * 100, Y0 = p.y0 * 100, Y1 = p.y1 * 100;
     tags = nets.map(n => { const c = [];
-      for (let k = 0; k < (n.t || []).length; k += 6) { const [a, b, d, e, , l] = n.t.slice(k, k + 6), m = Math.min(12, Math.ceil(Math.hypot(d - a, e - b) / 250));
+      for (let k = 0; k < (n.t || []).length; k += 6) { const [a, b, d, e, , l] = n.t.slice(k, k + 6); if (sideY(l) === null) continue; const m = Math.min(12, Math.ceil(Math.hypot(d - a, e - b) / 250));
         for (let j = 0; j < m; j++) { const f = (j + 0.5) / m; c.push([a + (d - a) * f, b + (e - b) * f, l]); } }
       const far = ([x, y, l]) => { const d = Math.hypot(Math.max(X0 - x, 0, x - X1), Math.max(Y0 - y, 0, y - Y1)); return (d < 60 ? 900 : Math.abs(d - 250)) + (l === 2 ? 300 : 0); };
       c.sort((a, b) => far(a) - far(b)); const step = Math.max(1, Math.floor(c.length / 40));
@@ -685,9 +790,10 @@ function lightTraces(){
 let tags = [];
 function placeTags(cam, W, H, taken, off){
   const p = partOf(selKey); if (!p) return;
-  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, below = cam.position.y < 0;
+  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, below = cam.position.y < 0, split = apart();
   const own = taken.at(-1);                              // the part itself: covered only by a name with no copper outside it
-  const spot = (t, c, over) => { const q = toScreen(c[0] / 100 - cx + g.x, g.y + (below ? 0 : 1.6), c[1] / 100 - cz + g.z, cam, W, H); if (!q) return null;
+  const spot = (t, c, over) => { const h = !split ? below ? 0 : 1.6 : sideY(c[2]) ?? (c[2] === 2 ? sideY(0) ?? sideY(1) : null); if (h === null) return null;
+    const q = toScreen(c[0] / 100 - cx + g.x, g.y + h, c[1] / 100 - cz + g.z, cam, W, H); if (!q) return null;
     const x0 = q[0] - t.w / 2, y0 = q[1] - t.h / 2 - t.up, r = [x0 - 2, y0 - 2, x0 + t.w + 2, y0 + t.h + 2];
     return r[0] < 4 || r[1] < 4 || r[2] > W - 4 || r[3] > H - 62 || taken.some(o => !(over && o === own) && r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]) ? null : r; };
   for (const t of tags) {
@@ -707,7 +813,7 @@ function toScreen(x, y, z, cam, W, H){
   return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H];
 }
 function outline(p, cam, W, H){
-  const box = $('t-parts').checked ? p.box : flat(p), g = 0.25, pts = [];
+  const box = partsShown() ? p.box : flat(p), g = 0.25, pts = [];
   for (const y of [box.min.y - g, box.max.y + g])
     for (const [x, z] of [[box.min.x - g, box.min.z - g], [box.max.x + g, box.min.z - g], [box.max.x + g, box.max.z + g], [box.min.x - g, box.max.z + g]]) {
       const q = toScreen(x, y, z, cam, W, H); if (!q) return null; pts.push(q); }
@@ -720,10 +826,13 @@ function outline(p, cam, W, H){
   const xs = hull.map(q => q[0]), ys = hull.map(q => q[1]);
   return {hull, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
 }
+// does the part stand on the layer that is shown alone?
+const markable = p => solo === 'top' || solo === 'cu1' || padsOf(p.pcb).some(q => q.ref === p.ref && (q.side === 2 || q.side === 1 && (solo === 'bottom' || solo === 'cu4')));
 // the same for the selected pin: its pad, or the pads that share its number
 function padOutline(p, cam, W, H){
   const q = pinPads(p.pcb, p.ref, selPin)[0]; if (!q) return null;
-  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, y = g.y + (cam.position.y < 0 ? -0.02 : 1.64);
+  const [cx, cz] = p.pcb.centre, g = p.pcb.group.position, h = apart() ? sideY(q.side === 1 ? 1 : 0) ?? sideY(q.side === 2 ? 1 : 0) ?? (q.side === 2 ? sideY(2) : null) : cam.position.y < 0 ? -0.02 : 1.64; if (h === null) return null;
+  const y = g.y + h;
   const hull = corners(q, 12).map(([a, b]) => toScreen(a / 100 - cx + g.x, y, b / 100 - cz + g.z, cam, W, H)); if (hull.includes(null)) return null;
   const xs = hull.map(q => q[0]), ys = hull.map(q => q[1]);
   return {hull, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
@@ -737,11 +846,14 @@ function overlay(){
   const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
   camera.updateMatrixWorld(); lightTraces();
   const boxed = caseBox();
-  const sel = partOf(selKey), below = camera.position.y < 0, whole = sel && outline(sel, camera, W, H), o = selPin && whole && padOutline(sel, camera, W, H) || whole;
+  const sel = partOf(selKey), below = camera.position.y < 0, whole = sel && outline(sel, camera, W, H), o = selPin && whole && padOutline(sel, camera, W, H) || (sel && solo && solo !== 'parts' && !markable(sel) ? null : whole);
   $('sel').innerHTML = o ? `<path class="hl case" d="${path(o.hull)}"/><path class="hl line" d="${path(o.hull)}"/>` : '';
   $('sel').classList.toggle('behind', below || !!boxed); // every part sits on top: seen from below, or inside the case, the outline is dashed
   const ov = overPart && overPart !== sel && outline(overPart, camera, W, H);
-  $('over').innerHTML = ov ? `<path class="hl over case" d="${path(ov.hull)}"/><path class="hl over" d="${path(ov.hull)}"/>` : '';
+  let edge = '';
+  if (overLayer && !solo) { const b = board(), y = layerY(overLayer) + b.group.position.y + (overLayer === 'parts' ? 1.6 : 0), [w, h] = b.size.map(v => v / 2);
+    const c = [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, z]) => toScreen(x, y, z, camera, W, H)); if (!c.includes(null)) edge = `<path class="hl over case" d="${path(c)}"/><path class="hl over" d="${path(c)}"/>`; }
+  $('over').innerHTML = edge + (ov ? `<path class="hl over case" d="${path(ov.hull)}"/><path class="hl over" d="${path(ov.hull)}"/>` : '');
   const name = $('name'), taken = [];
   const small = W < 640;                                 // no room for a name on a phone: the sheet names it
   name.hidden = !(o && !small && o.x1 > 0 && o.x0 < W && o.y1 > 0 && o.y0 < H);
@@ -917,6 +1029,7 @@ addEventListener('keydown', e => {
   else if (document.activeElement === q && (q.value || $('app').classList.contains('searching') && sheet.matches)) { clearSearch(); if (sheet.matches) q.blur(); }
   else if (selPin) select(partOf(selKey), {fly:false});
   else if (selKey || wanted) deselect();
+  else if (solo) showLayer(solo);
   else if (q.value) clearSearch();
 });
 document.addEventListener('click', e => { if ($('menu').open && !$('menu').contains(e.target)) $('menu').open = false; });
@@ -925,6 +1038,7 @@ document.addEventListener('click', e => { if ($('menu').open && !$('menu').conta
 function saveLink(){
   const u = new URL(location.href), p = partOf(selKey);
   u.searchParams.set('board', YEARS[year].slug); u.searchParams.delete('design');
+  if ($('t-layers').checked) u.searchParams.set('layer', solo || 'all'); else u.searchParams.delete('layer');
   if (caseOn()) u.searchParams.set('case', 'on'); else u.searchParams.delete('case');
   if (p) u.searchParams.set('part', byRef.get(p.ref.toLowerCase()) === p ? p.ref : keyOf(p).replace(':', '-')); else u.searchParams.delete('part');
   if (p && selPin) u.searchParams.set('pin', selPin); else u.searchParams.delete('pin');
@@ -935,6 +1049,7 @@ function readLink(){
   for (const y in YEARS) if (YEARS[y].slug === b) year = y;       // an old link (1989-95, a draft) opens the first board
   wanted = (s.get('part') || '').trim(); wantedPin = (s.get('pin') || '').trim();
   $('t-case').checked = s.get('case') === 'on';
+  const l = s.get('layer'); if (l) { $('t-layers').checked = true; $('t-case').checked = false; spread = 1; solo = layerOf(l) ? l : ''; if (solo) home.id = solo === 'bottom' ? 'v-bot' : solo === 'parts' ? 'v-iso' : 'v-top'; layerButtons(); layerNote(); }
 }
 
 // the boards the current choice needs; a later choice overtakes an earlier one that is still loading
@@ -949,6 +1064,11 @@ async function bring(){
     catch (err) { console.error(err); if (t === turn) viewerFailed(`The ${YEARS[year].name} ECU did not load. Check your connection.`, bring); return; }
     finally { clearTimeout(timer); }
     if (t !== turn) return;                          // the user moved on while this one loaded
+  }
+  if ($('t-layers').checked && !board().sheets) {
+    say('Loading the layers…');
+    try { await loadSheets(board()); } catch (err) { console.error(err); if (t === turn) { $('t-layers').checked = false; spread = 0; solo = ''; layerButtons(); } }
+    if (t !== turn) return;
   }
   if (caseOn() && !curCase()) {
     say('Loading the case…');
@@ -987,6 +1107,7 @@ async function switchYear(y){
 }
 $('years').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (b) switchYear(b.dataset.y); });
 async function setCase(){
+  if ($('t-case').checked && $('t-layers').checked) { $('t-layers').checked = false; spreading = null; spread = 0; solo = ''; layerButtons(); layerNote(); }
   const h = atHome() || homing;
   tip.hidden = true; overPart = null;
   placeAll(); saveLink(); await bring();
@@ -1001,7 +1122,7 @@ function partAt(ev){
   const r = canvas.getBoundingClientRect();
   ptr.set(((ev.clientX - r.left)/r.width)*2 - 1, -((ev.clientY - r.top)/r.height)*2 + 1);
   ray.setFromCamera(ptr, camera);
-  const showParts = document.getElementById('t-parts').checked;
+  const showParts = partsShown(); if (!showParts && apart()) return null;       // a sheet on its own: its pads and tracks are picked, not the parts
   let best = null, bestD = Infinity, bestA = Infinity;
   const box = curCase(), wall = box && box.visible ? ray.intersectObject(box, true)[0] : null;      // nothing can be picked through the case
   for (const q of parts) {
@@ -1013,12 +1134,30 @@ function partAt(ev){
   }
   return best;
 }
-function flat(q){ const y = q.pcb.group.position.y;
+function flat(q){ const y = q.pcb.group.position.y + (apart() && !solo ? layerY('top') - 1.6 : 0);
   return q._flat || (q._flat = new THREE.Box3(new THREE.Vector3(q.box.min.x, y + 1.55, q.box.min.z), new THREE.Vector3(q.box.max.x, y + 1.65, q.box.max.z))); }
 // the pad under the pointer: what is really touched there has to be low on the board (a pad, a lead's foot, a chip part's end), or a pin's tail underneath
+// on a sheet that is shown alone: the pad there, or the track, given as the pad nearest to it
+function sheetAt(ev, o){
+  const y = 1.6, d = (y + o.group.position.y - ray.ray.origin.y) / ray.ray.direction.y; if (!(d > 0)) return null;
+  const at = ray.ray.at(d, new THREE.Vector3()).sub(o.group.position), x = (at.x + o.centre[0]) * 100, z = (at.z + o.centre[1]) * 100;
+  const mm = 100 * d * 2 * Math.tan(camera.fov * Math.PI / 360) / canvas.clientHeight, slack = mm * (ev.pointerType === 'touch' ? 14 : 4);      // a few pixels' reach
+  const side = solo === 'top' || solo === 'cu1' ? 0 : solo === 'bottom' || solo === 'cu4' ? 1 : 2; let best = null, bd = slack;
+  for (const c of padsOf(o)) { if (!c.no || c.side !== 2 && c.side !== side) continue;
+    const dx = x - c.x, dy = z - c.y, u = Math.abs(dx * Math.cos(c.a) - dy * Math.sin(c.a)) - c.w / 2, v = Math.abs(dx * Math.sin(c.a) + dy * Math.cos(c.a)) - c.h / 2, far = Math.hypot(Math.max(u, 0), Math.max(v, 0));
+    if (far < bd) { bd = far; best = c; } }
+  if (best && bd <= 0 || side === 2) return best;
+  let net = -1;
+  o.traces.nets.forEach((n, i) => { for (let k = 0, t = n.t || []; k < t.length; k += 6) { if (t[k + 5] !== side) continue;
+    const ax = t[k], ay = t[k + 1], bx = t[k + 2] - ax, by = t[k + 3] - ay, f = Math.max(0, Math.min(1, ((x - ax) * bx + (z - ay) * by) / (bx * bx + by * by || 1))), far = Math.max(0, Math.hypot(x - ax - bx * f, z - ay - by * f) - t[k + 4] / 2);
+    if (far < bd) { bd = far; net = i; } } });
+  if (net < 0) return best;
+  return padsOf(o).filter(q => q.net === net && q.no).sort((a, b) => Math.hypot(a.x - x, a.y - z) - Math.hypot(b.x - x, b.y - z))[0] || null;
+}
 function padAt(ev){
   const o = board(); if (!o.group || !o.traces || curCase()?.visible) return null;
   partAt(ev);                                            // aims the ray
+  if (apart()) return solo && solo !== 'parts' ? sheetAt(ev, o) : null;
   const meet = ray.intersectObject(o.group, true).find(h => h.object.visible); if (!meet) return null;
   const q = o.group.worldToLocal(meet.point.clone()), low = q.y < 0.3; if (low ? q.y < -5 : q.y > 2.45) return null;
   const x = (q.x + o.centre[0]) * 100, y = (q.z + o.centre[1]) * 100, slack = ev.pointerType === 'touch' ? 25 : 8; let best = null, bd = 1e9;
@@ -1033,7 +1172,7 @@ function padAt(ev){
 const tip = $('tip');
 let downAt = null, resting = 0;
 function hover(p){ if (p !== overPart) { overPart = p; overlay(); } }
-canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; hover(null); tip.hidden = true; hint(false); });
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; hover(null); tip.hidden = true; if (!apart()) hint(false); });
 canvas.addEventListener('pointermove', e => {
   if (e.buttons || e.pointerType === 'touch') { tip.hidden = true; return; }
   const p = partAt(e);
@@ -1042,7 +1181,11 @@ canvas.addEventListener('pointermove', e => {
     tip.textContent = it ? `${it.name} (${p.ref})` : `${p.ref}  ${p.value}`; tip.hidden = false;
     tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
   } else tip.hidden = true;
-  canvas.classList.toggle('picking', !!p); hover(p);
+  const l = apart() && !p && layerAt(), id = l ? l.id : '';
+  if (l) { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; tip.textContent = l.name; tip.hidden = false;
+    tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`; }
+  if (id !== overLayer) { overLayer = id; markLayer(); overlay(); }
+  canvas.classList.toggle('picking', !!p || !!l); hover(p);
   clearTimeout(resting); resting = setTimeout(() => {      // at rest over a pad: which pin it is
     const c = padAt(e); if (!c) return;
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -1050,13 +1193,16 @@ canvas.addEventListener('pointermove', e => {
     tip.style.transform = `translate(${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 14))}px,${y > 44 ? y - 38 : y + 20}px)`;
   }, 70);
 });
-canvas.addEventListener('pointerleave', () => { clearTimeout(resting); tip.hidden = true; hover(null); });
+const markLayer = () => { for (const b of $('layers').children) b.classList.toggle('over', !!overLayer && b.dataset.l === overLayer); };
+canvas.addEventListener('pointerleave', () => { clearTimeout(resting); if (overLayer) { overLayer = ''; markLayer(); } tip.hidden = true; hover(null); });
 canvas.addEventListener('pointerup', e => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > (e.pointerType === 'touch' ? 9 : 4)) return;
   clearTimeout(resting);
   const c = padAt(e), own = c && partOf('m:' + c.ref);
   if (own) { if (selKey !== keyOf(own) || selPin !== c.no) select(own, {fly:false, pin:c.no}); return; }
-  const p = partAt(e); if (p) { if (keyOf(p) !== selKey || selPin) select(p, {fly:false}); } else deselect();
+  const p = partAt(e); if (p) { if (keyOf(p) !== selKey || selPin) select(p, {fly:false}); return; }
+  const l = layerAt(); if (l) return showLayer(l.id);
+  deselect();
 });
 canvas.addEventListener('wheel', () => hint(false), {passive:true});
 // one line of help until the board is first touched
@@ -1085,29 +1231,32 @@ const VIEWS = {
   'v-bot': new THREE.Vector3(0, -190, 0.01).normalize(),
   'v-side':new THREE.Vector3(0, 12, 120).normalize(),
 };
+// taken apart, the usual view looks from lower down, so every sheet shows
+const APART = new THREE.Vector3(-62, 66, 112).normalize();
+const viewDir = id => id === 'v-iso' && apart() && !solo ? APART : VIEWS[id];
 // what has to be in the picture: every part's box and the board outlines, in world mm
 function silhouette(){
   const pts = [], add = (x0, y0, z0, x1, y1, z1) => { for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) pts.push([x, y, z]); };
-  for (const p of parts) add(...p.box.min.toArray(), ...p.box.max.toArray());
+  if (partsShown()) for (const p of parts) add(...p.box.min.toArray(), ...p.box.max.toArray());
   const boxed = caseBox(); if (boxed) add(...boxed.min.toArray(), ...boxed.max.toArray());
-  { const z = board().centre ? board().centre[1] : 80.9; add(-77, 0, -z, 77, 1.6, (YEARS[year].prov ? 159 : 161.5) - z); }
+  { const z = board().centre ? board().centre[1] : 80.9; add(-77, 0, -z, 77, apart() && !solo ? layerY('top') : 1.6, (YEARS[year].prov ? 159 : 161.5) - z); }
   return pts;
 }
 // the camera position that shows all of it, as large as the stage allows, clear of the buttons
 function fit(id){
-  const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, dir = VIEWS[id], stacked = sheet.matches;
+  const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, dir = viewDir(id), stacked = sheet.matches;
   const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
-  const t = Math.tan(camera.fov * Math.PI / 360), side = W < 640 ? 14 : 28, above = stacked ? 52 : innerWidth < 900 ? 58 : 36, under = stacked && H > 340 ? 94 : !stacked && W <= 700 ? 106 : 64;
-  const kx = t * camera.aspect * (1 - 2 * side / W), ka = t * (1 - 2 * above / H), kb = t * (1 - 2 * under / H);
+  const t = Math.tan(camera.fov * Math.PI / 360), side = W < 640 ? 14 : 28, list = $('t-layers').checked, left = list && W >= 640 ? 196 : side, above = stacked || list && W < 640 ? list && W < 640 ? 106 : 52 : innerWidth < 900 ? 58 : 36, under = stacked && H > 340 ? 94 : !stacked && W <= 700 ? 106 : 64;
+  const kx = t * camera.aspect * (1 - 2 * side / W), kl = t * camera.aspect * (1 - 2 * left / W), ka = t * (1 - 2 * above / H), kb = t * (1 - 2 * under / H);
   let A = -1e9, B = -1e9, C = -1e9, D = -1e9;
   for (const [x, y, z] of silhouette()) {
     v3.set(x, y, z); const h = v3.dot(right), v = v3.dot(up), d = v3.dot(dir);
-    A = Math.max(A, h + d * kx); B = Math.max(B, -h + d * kx); C = Math.max(C, v + d * ka); D = Math.max(D, -v + d * kb);
+    A = Math.max(A, h + d * kx); B = Math.max(B, -h + d * kl); C = Math.max(C, v + d * ka); D = Math.max(D, -v + d * kb);
   }
-  const dist = Math.max((A + B) / (2 * kx), (C + D) / (ka + kb));
-  const tgt = new THREE.Vector3().addScaledVector(right, (A - B) / 2).addScaledVector(up, (C - D - dist * (ka - kb)) / 2);
+  const dist = Math.max((A + B) / (kx + kl), (C + D) / (ka + kb));
+  const tgt = new THREE.Vector3().addScaledVector(right, (A - B - dist * (kx - kl)) / 2).addScaledVector(up, (C - D - dist * (ka - kb)) / 2);
   const pos = tgt.clone().addScaledVector(dir, dist);
-  if (Math.abs(dir.y) > 0.3) tgt.addScaledVector(dir, (2 - tgt.y) / dir.y);       // turn about a point on the board
+  if (Math.abs(dir.y) > 0.3) tgt.addScaledVector(dir, ((apart() && !solo ? layerY('cu2') : 2) - tgt.y) / dir.y);       // turn about a point on the board
   return [tgt, pos];
 }
 const home = {id:'v-iso', tgt:new THREE.Vector3(), pos:new THREE.Vector3()};
@@ -1125,6 +1274,7 @@ for (const id in VIEWS) $(id).addEventListener('click', () => { stopSpin(); goHo
 $('v-reset').addEventListener('click', () => { stopSpin(); goHome(true, 'v-iso'); $('v-iso').focus(); });
 // move in only if the part cannot be seen well from where the camera is, or is on its way to
 function flyToPart(p){
+  if (apart()) return;                                   // the stack stays in view
   const pad = selPin && p.pcb.traces && pinPads(p.pcb, p.ref, selPin)[0];
   if (pad) {                                             // close enough to see the pin among its neighbours
     const c = new THREE.Vector3(pad.x / 100 - p.pcb.centre[0], 1.6, pad.y / 100 - p.pcb.centre[1]).add(p.pcb.group.position), u = pad.side === 1;
@@ -1154,9 +1304,12 @@ canvas.addEventListener('keydown', e => {
 });
 
 // ---- toggles ----
-$('t-parts').addEventListener('change', e => {
-  for (const pcb of Object.values(PCBS)) for (const m of (pcb.partMeshes || []).concat(pcb.markings || [])) m.visible = e.target.checked;
-  renderer.shadowMap.needsUpdate = true; requestRender(); });
+$('t-parts').addEventListener('change', () => { setLayers(); if (atHome() || homing) goHome(true); });
+$('t-layers').addEventListener('change', e => setApart(e.target.checked));
+$('layers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.l;
+  if (id !== solo) { if (!id) showLayer(solo); else showLayer(id); $('layers').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); } });
+$('layers').addEventListener('pointerover', e => { const b = e.target.closest('button'), id = b ? b.dataset.l : ''; if (id !== overLayer) { overLayer = id; overlay(); } });
+$('layers').addEventListener('pointerleave', () => { overLayer = ''; overlay(); });
 const spin = $('t-spin');
 spin.addEventListener('change', () => { anim = null; homing = false; controls.autoRotate = spin.checked; controls.autoRotateSpeed = 1.2; requestRender(); });
 function stopSpin(){ spin.checked = controls.autoRotate = false; }
@@ -1189,6 +1342,7 @@ new ResizeObserver(resize).observe(canvas); resize();
 controls.addEventListener('change', requestRender);
 renderer.setAnimationLoop(now => {
   const flying = !!anim;                // the page's own short moves say little about the frame rate
+  if (spreading) { spreading(now); needsRender = true; }
   if (anim) { anim(now); needsRender = true; }
   if (controls.update()) needsRender = true;
   if (!needsRender) {
