@@ -21,6 +21,9 @@ item links to them.
   Measure a stock injector's inductance and resistance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
 - [ ] **1996-2005 cases: thin plastic at the stock-bracket screw holes** (found 2026-12-29): 0.6 mm near the heat-sink side's upper corner, 0.28 mm at one point left of the harness header on
   1996-2000, where 1.5 mm is the aim. `case/check.py` samples 9000 random points, so it passed or failed by luck: make it test these places every time, then move the holes or thicken the wall.
+- [ ] **2003-05 cars without an immobiliser: the fuel pump may be on 2O, which the 2001-05 board leaves open** (found 2026-12-29). Mazda's 2003, 2004 and 2005 wiring
+  diagrams run the pump relay from 2O (red) without an immobiliser and from 2M (red/white) with one; its voltage tables list 2M only. If the diagrams are right, the pump does not run on those cars.
+  Joining 2O to 2M on the board covers both. The released 2001-05 boards need the same look. Check on a car.
 - [ ] **Never let a 1999-2000 board go into a 1996-97 car:** the plugs fit each other, and the car's main 12 V (4B) meets the board's ground (3B): a short circuit, limited only by the car's
   fuse. The other way round the board has no power. Found 2026-12-29 while looking at one board for both years, which would need about 35 solder bridges. Mark the year clearly on board and case, or
   leave 3B open if the header's other ground pins can carry its current.

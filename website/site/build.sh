@@ -14,5 +14,5 @@ SITE=1 node "$W/preview/render.js" "$W/theme" "$OUT"
 cp "$W"/site/photos/*.jpg "$OUT/assets/"      # the boards as ordered in November 2026 (photos/README.md)
 cp "$W"/site/install/*.jpg "$OUT/assets/"     # pictures of the installation guides (/install/)
 cp "$W"/site/pages/*.{png,jpg} "$OUT/assets/"  # pictures of the board design page
-( cd "$R" && git ls-files viewer | grep -E '^viewer/(index\.html$|pins\.json$|n(8993|9495|9697|9900|0105)_|case_one-)' | while read -r f; do cp "$f" "$OUT/$f"; done )
+( cd "$R" && git ls-files viewer | grep -E '^viewer/(index\.html$|pins\.json$|parts\.json$|n(8993|9495|9697|9900|0105)_|case_one-)' | while read -r f; do cp "$f" "$OUT/$f"; done )
 echo "site in $OUT: $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"
