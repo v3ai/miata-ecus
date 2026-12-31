@@ -106,6 +106,16 @@ ul{list-style:none}
 .sim-open{width:100%;justify-content:center;margin-top:16px;padding:0 12px;min-height:44px} .sim-open.other{background:none;border:0;padding:0;min-height:0;width:auto;margin-top:10px;font:inherit;letter-spacing:0;text-transform:none;color:var(--black);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .sim{position:fixed;inset:0;z-index:50;width:100%;height:100%;border:0;background:var(--white)}
 
+/* a part's data sheet, in a window over the board: drag its title, pull its corner, full screen, close */
+.win{position:fixed;z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:300px;min-height:240px;max-width:100vw;max-height:100dvh;overflow:hidden;resize:both;background:var(--white);border:1px solid var(--black);box-shadow:0 10px 34px rgb(0 0 0/.28)}
+.win header{display:flex;align-items:stretch;border-bottom:1px solid var(--black);cursor:move;user-select:none;touch-action:none}
+.win h2{flex:1;min-width:0;align-self:center;padding:0 14px;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win header button{flex:none;min-width:44px;min-height:44px;padding:0 14px;border-left:1px solid var(--black);text-align:center;white-space:nowrap;cursor:pointer} .win header button:hover{background:var(--black);color:var(--white)} .win header button:focus-visible{outline-offset:-5px}
+.win header svg{display:block;margin:auto}
+.win iframe{display:block;width:100%;height:100%;border:0;background:#eee} .win.moving iframe{pointer-events:none}
+.win footer{padding:4px 26px 5px 14px;border-top:1px solid var(--rule);font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win:fullscreen{width:100%!important;height:100%!important;border:0;resize:none} .win:fullscreen header{cursor:default}
+
 /* ---- the panel ---- */
 aside{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--black);background:var(--white)}
 .pick{flex:none;border-bottom:1px solid var(--black)}
@@ -291,6 +301,13 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
     </div>
   </aside>
 </main>
+<section class="win" id="win" role="dialog" aria-labelledby="win-t" hidden>
+  <header id="win-bar"><h2 id="win-t"></h2>
+    <button type="button" id="win-full">Full screen</button>
+    <button type="button" id="win-x" aria-label="Close the datasheet"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button></header>
+  <iframe id="win-doc" title="Datasheet" referrerpolicy="no-referrer"></iframe>
+  <footer><span id="win-from"></span> <a class="link" id="win-tab" target="_blank" rel="noopener noreferrer">Open it in a new tab</a></footer>
+</section>
 
 <script>
 /* the 3D library or WebGL can fail before the module below gets to run: say so instead of "Loading" forever */
@@ -421,7 +438,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-136';
+const ASSET_V = '?v=one-137';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -952,7 +969,43 @@ function sheetUrl(p){
   const code = p.lcsc || CODES[p.value];
   return SHEETS[code] || SHEETS[p.value] || (code ? `https://www.lcsc.com/datasheet/${encodeURIComponent(code)}.pdf` : '');
 }
-const sheetLink = p => { const u = sheetUrl(p); return u ? `<a class="btn sheet" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Datasheet<span class="visually-hidden"> of ${esc(p.mpn || p.value)}, opens in a new tab</span></a>` : ''; };
+// the same sheets as plain PDFs that may be shown in the window here: viewer/datasheets.py
+let PDFS = {};
+fetch(`datasheets.json${ASSET_V}`).then(r => { if (!r.ok) throw new Error('datasheets ' + r.status); return r.json(); }).then(j => { PDFS = j; }).catch(e => console.warn(e));
+const sheetLink = p => { const u = sheetUrl(p); return u ? `<a class="btn sheet" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-code="${esc(p.lcsc || CODES[p.value] || '')}" data-t="${esc(sheetName(p))}">Datasheet<span class="visually-hidden"> of ${esc(p.mpn || p.value)}</span></a>` : ''; };
+const sheetName = p => { const it = itemOf(keyOf(p)), n = p.mpn || p.value; return `${p.ref}: ${it && it.name !== n ? it.name + ', ' : ''}${n}`; };
+// Phones and tablets show only a PDF's first page inside a page, so there it opens in a tab. A sheet that its maker keeps out of other pages gets a browser window of its own.
+const win = $('win'), full = $('win-full');
+function openSheet(a){
+  const u = PDFS[a.dataset.code];
+  if (!u) { const w = Math.min(1000, screen.availWidth), h = Math.min(900, screen.availHeight); open(a.href, '_blank', `popup,noopener,noreferrer,width=${w},height=${h},left=${(screen.availWidth - w) / 2 | 0},top=${(screen.availHeight - h) / 2 | 0}`); return; }
+  $('win-t').textContent = a.dataset.t; $('win-from').textContent = `From ${new URL(u).hostname.replace(/^www\./, '')}.`; $('win-tab').href = a.href;
+  if ($('win-doc').src !== u) $('win-doc').src = u;
+  if (win.hidden) {
+    win.hidden = false;
+    if (!win.style.width) { const s = document.querySelector('.stage').getBoundingClientRect(), w = Math.min(920, s.width - 32), h = Math.max(240, s.height - 32); Object.assign(win.style, {width:w + 'px', height:h + 'px', left:s.left + (s.width - w) / 2 + 'px', top:s.top + 16 + 'px'}); }
+    keepIn();
+  }
+  $('win-x').focus({preventScroll:true});
+}
+function closeSheet(){ if (document.fullscreenElement === win) document.exitFullscreen(); win.hidden = true; $('win-doc').removeAttribute('src'); document.querySelector('a.sheet')?.focus({preventScroll:true}); }
+// the title bar stays within reach
+function keepIn(){ if (win.hidden || document.fullscreenElement === win) return; const r = win.getBoundingClientRect(); win.style.left = Math.max(120 - r.width, Math.min(innerWidth - 120, r.left)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 46, r.top)) + 'px'; }
+$('list').addEventListener('click', e => { const a = e.target.closest('a.sheet'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !navigator.pdfViewerEnabled || matchMedia('(pointer:coarse)').matches) return; e.preventDefault(); openSheet(a); });
+$('win-x').onclick = closeSheet;
+full.hidden = !document.fullscreenEnabled;
+full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : win.requestFullscreen();
+document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement === win ? 'Exit full screen' : 'Full screen'; keepIn(); });
+$('win-bar').addEventListener('dblclick', e => { if (!e.target.closest('button') && !full.hidden) full.click(); });
+win.addEventListener('pointerdown', () => win.classList.add('moving'));     // else the document takes the pointer while the window is dragged or resized
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => win.classList.remove('moving'));
+$('win-bar').addEventListener('pointerdown', e => {
+  if (e.button || e.target.closest('button') || document.fullscreenElement) return;
+  const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, bar = $('win-bar'); bar.setPointerCapture(e.pointerId);
+  const move = m => { win.style.left = m.clientX - dx + 'px'; win.style.top = m.clientY - dy + 'px'; keepIn(); };
+  bar.addEventListener('pointermove', move); bar.addEventListener('lostpointercapture', () => bar.removeEventListener('pointermove', move), {once:true});
+});
+addEventListener('resize', keepIn);
 // part listings: LCSC/JLCPCB by LCSC number, distributors by manufacturer part number
 function shopLinks(p){
   const q = encodeURIComponent(p.mpn || '');
@@ -1083,6 +1136,7 @@ list.addEventListener('focusout', () => { overPart = null; overlay(); });
 
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (!win.hidden) { closeSheet(); return; }
   if ($('menu').open) { $('menu').open = false; $('menu').firstElementChild.focus(); }
   else if (document.activeElement === q && (q.value || $('app').classList.contains('searching') && sheet.matches)) { clearSearch(); if (sheet.matches) q.blur(); }
   else if (selPin) select(partOf(selKey), {fly:false});
