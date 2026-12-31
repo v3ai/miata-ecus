@@ -113,6 +113,7 @@ ul{list-style:none}
 .win header button{flex:none;min-width:44px;min-height:44px;padding:0 14px;border-left:1px solid var(--black);text-align:center;white-space:nowrap;cursor:pointer} .win header button:hover{background:var(--black);color:var(--white)} .win header button:focus-visible{outline-offset:-5px}
 .win header svg{display:block;margin:auto}
 .win iframe{display:block;width:100%;height:100%;border:0;background:#eee} .win.moving iframe{pointer-events:none}
+.win iframe[hidden],.win-no[hidden]{display:none} .win-no{align-self:center;justify-self:center;max-width:40ch;padding:24px;text-align:center} .win-no .btn{margin-top:14px;min-height:44px;justify-content:center} .nosheet{margin-bottom:14px}
 .win footer{padding:4px 26px 5px 14px;border-top:1px solid var(--rule);font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win:fullscreen{width:100%!important;height:100%!important;border:0;resize:none} .win:fullscreen header{cursor:default}
 
@@ -306,6 +307,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
     <button type="button" id="win-full">Full screen</button>
     <button type="button" id="win-x" aria-label="Close the datasheet"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button></header>
   <iframe id="win-doc" title="Datasheet" referrerpolicy="no-referrer"></iframe>
+  <div class="win-no" id="win-no" hidden><p>The maker of this part does not let other pages show its datasheet.</p><a class="btn" id="win-go" target="_blank" rel="noopener noreferrer">Open the maker’s datasheet</a></div>
   <footer><span id="win-from"></span> <a class="link" id="win-tab" target="_blank" rel="noopener noreferrer">Open it in a new tab</a></footer>
 </section>
 
@@ -964,7 +966,9 @@ const SHEETS = {
   C164170:'https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf',
   C90152:'https://www.st.com/resource/en/datasheet/mpx5700ap.pdf',                        // MAP sensor, an ST part now
   'TE 353830-5':'https://www.te.com/usa-en/product-353830-5.datasheet.pdf'};
-const CODES = {'TE 174917-6':'C592838', 'TE 178780-1':'C5166246', 'S16B-PUDSS-1':'C545744', 'AEM 30-3427':'C412098'};   // the plugs, by value
+const CODES = {'TE 174917-6':'C592838', 'TE 178780-1':'C5166246', 'S16B-PUDSS-1':'C545744', 'AEM 30-3427':'C412098',   // the plugs, by value
+  '270':'C21190', '1k':'C21190', '2.2k':'C21190', '4.7k':'C21190', '1N4148W':'C81598'};   // places without an order code in the board file: the sheet of a usual part (the resistor sheet covers every size used)
+const usual = p => !p.lcsc && ['C21190', 'C81598'].includes(CODES[p.value]), PADS = /^(JP\d+|J1|J2|J3|J102)$/;            // PADS: bare copper or holes, nothing is fitted there
 function sheetUrl(p){
   const code = p.lcsc || CODES[p.value];
   return SHEETS[code] || SHEETS[p.value] || (code ? `https://www.lcsc.com/datasheet/${encodeURIComponent(code)}.pdf` : '');
@@ -972,15 +976,15 @@ function sheetUrl(p){
 // the same sheets as plain PDFs that may be shown in the window here: viewer/datasheets.py
 let PDFS = {};
 fetch(`datasheets.json${ASSET_V}`).then(r => { if (!r.ok) throw new Error('datasheets ' + r.status); return r.json(); }).then(j => { PDFS = j; }).catch(e => console.warn(e));
-const sheetLink = p => { const u = sheetUrl(p); return u ? `<a class="btn sheet" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-code="${esc(p.lcsc || CODES[p.value] || '')}" data-t="${esc(sheetName(p))}">Datasheet<span class="visually-hidden"> of ${esc(p.mpn || p.value)}</span></a>` : ''; };
+const sheetLink = p => { const u = sheetUrl(p); return u ? `<a class="btn sheet" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-code="${esc(p.lcsc || CODES[p.value] || '')}" data-t="${esc(sheetName(p))}"${usual(p) ? ' data-usual' : ''}>Datasheet<span class="visually-hidden"> of ${esc(p.mpn || p.value)}</span></a>` : PADS.test(p.ref) ? '<p class="nosheet">No datasheet: this is bare copper on the board, not a part.</p>' : ''; };
 const sheetName = p => { const it = itemOf(keyOf(p)), n = p.mpn || p.value; return `${p.ref}: ${it && it.name !== n ? it.name + ', ' : ''}${n}`; };
-// Phones and tablets show only a PDF's first page inside a page, so there it opens in a tab. A sheet that its maker keeps out of other pages gets a browser window of its own.
+// Phones and tablets show only a PDF's first page inside a page, so there it opens in a tab. For a sheet that its maker keeps out of other pages the window says so and links to it.
 const win = $('win'), full = $('win-full');
 function openSheet(a){
   const u = PDFS[a.dataset.code];
-  if (!u) { const w = Math.min(1000, screen.availWidth), h = Math.min(900, screen.availHeight); open(a.href, '_blank', `popup,noopener,noreferrer,width=${w},height=${h},left=${(screen.availWidth - w) / 2 | 0},top=${(screen.availHeight - h) / 2 | 0}`); return; }
-  $('win-t').textContent = a.dataset.t; $('win-from').textContent = `From ${new URL(u).hostname.replace(/^www\./, '')}.`; $('win-tab').href = a.href;
-  if ($('win-doc').src !== u) $('win-doc').src = u;
+  $('win-doc').hidden = !u; $('win-no').hidden = !!u; $('win-go').href = a.href;
+  $('win-t').textContent = a.dataset.t; $('win-from').textContent = (a.dataset.usual === undefined ? '' : 'A usual part for this place. ') + `From ${new URL(u || a.href).hostname.replace(/^www\./, '')}.`; $('win-tab').href = a.href;
+  if (!u) $('win-doc').removeAttribute('src'); else if ($('win-doc').src !== u) $('win-doc').src = u;
   if (win.hidden) {
     win.hidden = false;
     if (!win.style.width) { const s = document.querySelector('.stage').getBoundingClientRect(), w = Math.min(920, s.width - 32), h = Math.max(240, s.height - 32); Object.assign(win.style, {width:w + 'px', height:h + 'px', left:s.left + (s.width - w) / 2 + 'px', top:s.top + 16 + 'px'}); }

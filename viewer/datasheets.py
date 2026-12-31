@@ -8,10 +8,11 @@ import concurrent.futures as cf, json, pathlib, re, sys, urllib.request
 
 HERE = pathlib.Path(__file__).parent
 # the sheets LCSC does not have, or whose maker does not let another page show them: the same sheet elsewhere.
-# None: no copy that can be shown, the viewer opens the maker's own address (SHEETS in index.html) in a browser window
+# None: no copy that can be shown; the viewer's window then links to the maker's own address (SHEETS in index.html)
 OWN = {'C164170': 'https://www.farnell.com/datasheets/2157450.pdf',                       # microSD socket 47219-2001, Molex
        'C132227': 'https://www.electrokit.com/upload/quick/d2/2f/9f17_41038377-tds.pdf',  # CAN chip, NXP
-       'C132141': None, 'C90152': None}                                                   # coil, Sunlord; MAP sensor, ST
+       'C132141': 'https://static.chipdip.ru/lib/821/DOC012821173.pdf',                   # coil, Sunlord's MWSA-S series
+       'C90152': 'https://xonstorage.z8.web.core.windows.net/pdf/nxp_mpx5700asx_apr22_xonlink.pdf'}   # MAP sensor MPX5700, Freescale Rev 10; ST's own copy may not be shown
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)'}
 
 
@@ -27,7 +28,7 @@ def pdf(code):
 
 
 html = (HERE / 'index.html').read_text()
-codes = set(re.findall(r"'(C\d+)'", re.search(r'const CODES = \{.*?\}', html)[0]))
+codes = set(re.findall(r"'(C\d+)'", re.search(r'const CODES = \{.*?\}', html, re.S)[0]))
 for f in HERE.glob('n*_parts.json'):
     codes |= {p['lcsc'] for p in json.loads(f.read_text())['parts'] if p.get('lcsc')}
 want = {c: OWN.get(c, c) for c in sorted(codes, key=lambda c: int(c[1:]))}
