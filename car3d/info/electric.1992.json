@@ -1,0 +1,97 @@
+{
+ "parts": {
+  "el_ground_8": {
+   "name": "Ground point 8",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals at the left end of the dash frame.",
+   "how": "The black wires of these pieces end here: heater panel, lid and hazard buttons, dash light dimmer, instrument cluster, left, instrument cluster, right, window switches, radio, cigarette lighter, interior light, right, defroster switch, cruise main switch, air bag back-up power unit, interior light, left. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "sw_haz",
+    "dimmer",
+    "l_hi",
+    "l_ret",
+    "l_tl",
+    "l_tr",
+    "gauges",
+    "bulbchk",
+    "wlog",
+    "wlcg",
+    "wrog",
+    "wrcg",
+    "radio",
+    "mem",
+    "lighter",
+    "sw_def",
+    "l_crz"
+   ],
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 124 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_g8_1": {
+   "name": "Ground wires to point 8, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the instrument panel harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: dash light dimmer, instrument cluster, left, instrument cluster, right, defroster switch, cruise main switch, air bag back-up power unit.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "sw_haz",
+    "dimmer",
+    "l_hi",
+    "l_ret",
+    "l_tl",
+    "l_tr",
+    "gauges",
+    "bulbchk",
+    "wlog",
+    "wlcg",
+    "wrog",
+    "wrcg",
+    "radio",
+    "mem",
+    "lighter",
+    "sw_def",
+    "l_crz"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Dash light dimmer",
+   "to": "Instrument cluster, left, Instrument cluster, right, Defroster switch, Cruise main switch, Air bag back-up power unit, ground point 8, instrument panel harness, console branch"
+  }
+ },
+ "drop": [],
+ "years": [
+  1992,
+  1992
+ ]
+}

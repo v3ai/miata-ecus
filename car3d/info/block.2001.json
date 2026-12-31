@@ -1,0 +1,419 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "bk_baffle"
+ ],
+ "parts": {
+  "bk_piston_1": {
+   "name": "Piston 1",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_1",
+    "bk_ring_top_1",
+    "bk_oil_jet_1"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "10.0 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "3.9 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 1
+   }
+  },
+  "bk_piston_2": {
+   "name": "Piston 2",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_2",
+    "bk_ring_top_2",
+    "bk_oil_jet_2"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "10.0 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "3.9 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 2
+   }
+  },
+  "bk_piston_3": {
+   "name": "Piston 3",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_3",
+    "bk_ring_top_3",
+    "bk_oil_jet_3"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "10.0 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "3.9 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 3
+   }
+  },
+  "bk_piston_4": {
+   "name": "Piston 4",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_4",
+    "bk_ring_top_4",
+    "bk_oil_jet_4"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "10.0 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "3.9 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 4
+   }
+  },
+  "bk_support_plate": {
+   "name": "Main bearing support plate",
+   "group": "Oil pump and pan",
+   "what": "Pressed steel trough between crankshaft and oil pan, bolted to the main bearing caps as well.",
+   "how": "It takes the place of the plain baffle of the earlier cars. It ties the bearing caps to the rim of the block, which makes the bottom of the engine stiffer and quieter. Like the baffle it keeps the spinning crankshaft from whipping up the oil. Large openings let the oil drain.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 8,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque at the caps",
+     "16 to 21 N·m",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Pockets",
+     "reach the caps at 2 and 4 here; the depth is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "bk_pan",
+    "bk_pickup",
+    "bk_support_bolts",
+    "bk_main_cap_2"
+   ]
+  },
+  "bk_support_bolts": {
+   "name": "Support plate bolts",
+   "group": "Oil pump and pan",
+   "what": "Four bolts in the two pockets of the support plate.",
+   "how": "They hold the plate on the main bearing caps 2 and 4. The plate shows four pairs of holes and four caps have threads; which pairs carry bolts is not certain.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Tightening torque",
+     "16 to 21 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "bk_support_plate",
+    "bk_main_cap_2",
+    "bk_main_cap_4"
+   ]
+  },
+  "bk_main_cap_1": {
+   "name": "Main bearing cap 1",
+   "group": "Crankshaft",
+   "what": "Iron cap that holds the crankshaft up against web 1 of the block, counted from the front.",
+   "how": "It is bored together with the block, so each cap fits only its own place. The number and the arrow on it show the place and the direction to the front. Two small threaded bosses below are for the support plate.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 16,
+   "sure": "photos",
+   "with": [
+    "bk_main_bolts_1",
+    "bk_main_shell_lo_1",
+    "bk_block"
+   ],
+   "fails": "A cap put back in the wrong place squeezes the bearing and ruins the crankshaft."
+  },
+  "bk_main_cap_2": {
+   "name": "Main bearing cap 2",
+   "group": "Crankshaft",
+   "what": "Iron cap that holds the crankshaft up against web 2 of the block, counted from the front.",
+   "how": "It is bored together with the block, so each cap fits only its own place. The number and the arrow on it show the place and the direction to the front. Two small threaded bosses below are for the support plate.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 16,
+   "sure": "photos",
+   "with": [
+    "bk_main_bolts_2",
+    "bk_main_shell_lo_2",
+    "bk_block"
+   ],
+   "fails": "A cap put back in the wrong place squeezes the bearing and ruins the crankshaft."
+  },
+  "bk_main_cap_3": {
+   "name": "Main bearing cap 3",
+   "group": "Crankshaft",
+   "what": "Iron cap that holds the crankshaft up against web 3 of the block, counted from the front.",
+   "how": "It is bored together with the block, so each cap fits only its own place. The number and the arrow on it show the place and the direction to the front. Two small threaded bosses below are for the support plate.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 16,
+   "sure": "photos",
+   "with": [
+    "bk_main_bolts_3",
+    "bk_main_shell_lo_3",
+    "bk_block"
+   ],
+   "fails": "A cap put back in the wrong place squeezes the bearing and ruins the crankshaft."
+  },
+  "bk_main_cap_4": {
+   "name": "Main bearing cap 4",
+   "group": "Crankshaft",
+   "what": "Iron cap that holds the crankshaft up against web 4 of the block, counted from the front.",
+   "how": "It is bored together with the block, so each cap fits only its own place. The number and the arrow on it show the place and the direction to the front. Two small threaded bosses below are for the support plate.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 16,
+   "sure": "photos",
+   "with": [
+    "bk_main_bolts_4",
+    "bk_main_shell_lo_4",
+    "bk_block"
+   ],
+   "fails": "A cap put back in the wrong place squeezes the bearing and ruins the crankshaft."
+  },
+  "bk_pickup": {
+   "name": "Oil pick-up pipe",
+   "group": "Oil pump and pan",
+   "what": "Steel pipe with a wire strainer in the deepest part of the oil pan.",
+   "how": "The pump sucks the oil through it. The strainer keeps large bits away from the rotors, and it sits low in the middle so that it stays covered in corners.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "bk_pickup_gasket",
+    "bk_oil_pump_body",
+    "bk_support_plate"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.9 to 10.7 Nm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "fails": "Sludge on the strainer starves the pump; an air leak at the gasket makes the pressure flicker."
+  },
+  "bk_pan": {
+   "name": "Oil pan",
+   "group": "Oil pump and pan",
+   "what": "Cast aluminium pan with a shallow front and a deep sump at the rear.",
+   "how": "It holds the engine oil. The front is flat because the steering rack and the front subframe run below it. Fins cool the oil, and webs at the rear bolt to the gearbox and stiffen the joint between engine and gearbox.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_support_plate",
+    "bk_drain_plug",
+    "bk_pan_seal_f",
+    "bk_pan_seal_r"
+   ],
+   "specs": [
+    [
+     "Oil fill",
+     "3.8 litres, with a new filter 4.0 litres",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "fails": "It is sealed with silicone, not with a gasket, and can only come off with the subframe lowered."
+  },
+  "bk_block": {
+   "name": "Cylinder block",
+   "group": "Engine block",
+   "what": "Cast iron block with four cylinders in line, the water jackets round them and the five webs that carry the crankshaft.",
+   "how": "The pistons run straight in bores cut in the iron, without liners. Water flows round the bores from the pump at the front and goes up into the head through the holes in the top face. An oil gallery along the right side feeds the five main bearings through drillings in the webs. A small seat above the oil filter feeds the pipe to the variable intake cam.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 22,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "bk_crank",
+    "bk_pan",
+    "bk_oil_pump_body"
+   ],
+   "specs": [
+    [
+     "Bore",
+     "83.000 to 83.019 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Bore taper and out-of-round",
+     "at most 0.019 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Height, crank side face to deck",
+     "221.5 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Deck distortion",
+     "at most 0.15 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "fails": "Overheating can warp the top face or crack the casting between water and oil. Worn or scored bores burn oil and lose compression."
+  }
+ }
+}

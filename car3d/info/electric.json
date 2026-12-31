@@ -3161,8 +3161,8 @@
    ],
    "off": [
     0.0,
-    -0.885,
-    -0.466
+    -0.937,
+    -0.351
    ],
    "step": 2,
    "sure": "estimate",
@@ -4261,8 +4261,8 @@
    ],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.937,
+    -0.351
    ],
    "step": 2,
    "sure": "estimate",
@@ -4479,8 +4479,8 @@
    "with": [],
    "off": [
     0.0,
-    0.981,
-    -0.196
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4513,14 +4513,14 @@
   "el_p_abshu": {
    "name": "ABS hydraulic unit plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
-   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, yellow with a white stripe, yellow with a red stripe, yellow, yellow with a black stripe, yellow with a green stripe, brown, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "what": "The black plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
+   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, yellow with a white stripe, yellow with a red stripe, yellow, yellow with a black stripe, yellow with a green stripe, brown, blue with an orange stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "br_abs_body"
+    "br_abs_cover"
    ],
    "off": [
+    1.0,
     0.0,
-    -1.0,
     0.0
    ],
    "step": 2,
@@ -18455,23 +18455,6 @@
    "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "ride": "lids"
-  },
-  "el_branch_fr_lids": {
-   "name": "Front harness, right side of the engine bay: branches on the headlights",
-   "group": "Harness covers",
-   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
-   "with": [
-    "el_loom_fr"
    ],
    "off": [
     0.0,

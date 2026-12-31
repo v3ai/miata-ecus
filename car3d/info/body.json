@@ -514,7 +514,7 @@
    "name": "Outer sill skin, left",
    "group": "Outer panels",
    "what": "The strip under the door between the two wheels.",
-   "how": "It closes the box section that carries the car in place of a roof. A rough, stone-proof coating covers it because the front wheels throw gravel against it.",
+   "how": "It closes the box section that carries the car in place of a roof. Its upper edge is a rounded lip in body colour that runs on into the front wing and the rear quarter. Below the lip a rough, stone-proof black coating covers it, because the front wheels throw gravel against it.",
    "off": [
     0.9439,
     0.0,
@@ -533,7 +533,7 @@
    "name": "Outer sill skin, right",
    "group": "Outer panels",
    "what": "The strip under the door between the two wheels.",
-   "how": "It closes the box section that carries the car in place of a roof. A rough, stone-proof coating covers it because the front wheels throw gravel against it.",
+   "how": "It closes the box section that carries the car in place of a roof. Its upper edge is a rounded lip in body colour that runs on into the front wing and the rear quarter. Below the lip a rough, stone-proof black coating covers it, because the front wheels throw gravel against it.",
    "off": [
     -0.9439,
     0.0,
@@ -1148,7 +1148,7 @@
    "name": "Rear quarter panel, left",
    "group": "Outer panels",
    "what": "The large rear side panel, from the door to the tail lamp.",
-   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial. Beside the boot lid its edge folds down into a rain channel that carries the rubber seal.",
    "off": [
     0.9701,
     0.1455,
@@ -1175,7 +1175,7 @@
    "name": "Rear quarter panel, right",
    "group": "Outer panels",
    "what": "The large rear side panel, from the door to the tail lamp.",
-   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial. Beside the boot lid its edge folds down into a rain channel that carries the rubber seal.",
    "off": [
     -0.9701,
     0.1455,
@@ -1202,7 +1202,7 @@
    "name": "Rear deck panel",
    "group": "Outer panels",
    "what": "The narrow painted strip between the soft top and the boot lid.",
-   "how": "It ties the two rear quarters together behind the soft top. The boot hinges sit below it, and its front edge carries the rubber rail of the soft top.",
+   "how": "It ties the two rear quarters together behind the soft top. The boot hinges sit below it, and its front edge carries the rubber rail of the soft top. Its rear edge folds down into the rain channel of the boot opening.",
    "off": [
     0.0,
     -0.1961,
@@ -1219,8 +1219,8 @@
   "bd_trunk_skin": {
    "name": "Boot lid outer panel",
    "group": "Boot lid",
-   "what": "The painted lid with its tail face, lamp slot and plate recess.",
-   "how": "Top and tail are one sheet with a tight bend, which makes it stiff. The step from lamp to lamp and the recess for the plate stiffen the flat tail face.",
+   "what": "The painted lid. It ends in a straight edge between the lamps, just above the licence plate, and has a slot for the high brake lamp.",
+   "how": "Top and rear edge are one sheet with a tight bend, which makes it stiff. The edge is folded round the inner frame, so there is no sharp rim and the two sheets hold together.",
    "off": [
     0.0,
     0.4104,
@@ -1230,16 +1230,9 @@
    "sure": "measured",
    "with": [
     "bd_trunk_frame",
+    "bd_rear_finisher",
     "bd_quarter_l",
-    "bd_quarter_r",
-    "bd_bumper_cover_r"
-   ],
-   "specs": [
-    [
-     "Tail face at lamp height",
-     "3028 mm behind the front axle",
-     "Photographs of 1996-97 cars, solved cameras"
-    ]
+    "bd_quarter_r"
    ],
    "anim": {
     "k": "swing",
@@ -1260,11 +1253,43 @@
     ]
    }
   },
+  "bd_rear_finisher": {
+   "name": "Rear finisher",
+   "group": "Boot lid",
+   "what": "The fixed painted panel between the rear lamps, with the recess for the licence plate, the badges and the lock. It stays on the car when the boot opens.",
+   "how": "It is bolted to the tail panel of the body and closes the gap between lamps, boot opening and bumper. A ledge along its top runs forward to the rubber seal, so water from the lid runs off to the outside. The walls of the recess hold the two lamps that light the plate.",
+   "off": [
+    0.0,
+    0.9756,
+    0.2195
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_trunk_skin",
+    "bd_bumper_cover_r",
+    "bd_trunk_lock",
+    "bd_badge_miata",
+    "bd_badge_mazda"
+   ],
+   "specs": [
+    [
+     "Face at lamp height",
+     "3028 mm behind the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Upper edge",
+     "732 mm above the ground",
+     "Photograph from behind, solved camera"
+    ]
+   ]
+  },
   "bd_trunk_frame": {
    "name": "Boot lid inner frame",
    "group": "Boot lid",
-   "what": "The stamped inner panel with a border and three ribs.",
-   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the latch and pass the forces between them.",
+   "what": "The stamped inner panel with a border and ribs, and a low cross member along its rear edge.",
+   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the cross member, which presses on the rubber seal and carries the striker.",
    "off": [
     0.0,
     0.2873,
@@ -1419,7 +1444,7 @@
   "bd_trunk_striker": {
    "name": "Boot striker",
    "group": "Boot lid",
-   "what": "The steel loop under the rear end of the boot lid.",
+   "what": "The steel loop under the rear cross member of the boot lid.",
    "how": "It drops into the latch. The screws of its plate sit in slots, so the loop can be moved until the lid closes level with the quarters.",
    "off": [
     0.0,
@@ -1437,7 +1462,7 @@
   "bd_trunk_lock": {
    "name": "Boot lock cylinder",
    "group": "Boot lid",
-   "what": "The key cylinder in the tail face, between the licence plate and the right lamp. Its plain steel face lies at the bottom of a round dish pressed into the painted lid.",
+   "what": "The key cylinder in the rear finisher, between the licence plate and the right lamp. Its plain steel face lies at the bottom of a round dish pressed into the painted panel.",
    "how": "Turning the key moves a small arm at the inner end of the cylinder. A rod passes that movement on to the latch.",
    "off": [
     -0.1952,
@@ -1448,10 +1473,9 @@
    "sure": "photos",
    "with": [
     "bd_trunk_lock_rod",
-    "bd_trunk_skin"
+    "bd_rear_finisher"
    ],
-   "fails": "Used rarely, the plates in the cylinder seize.",
-   "ride": "trunk"
+   "fails": "Used rarely, the plates in the cylinder seize."
   },
   "bd_trunk_lock_rod": {
    "name": "Boot lock rod",
@@ -1468,8 +1492,7 @@
    "with": [
     "bd_trunk_lock",
     "bd_trunk_latch"
-   ],
-   "ride": "trunk"
+   ]
   },
   "bd_trunk_buffer_l": {
    "name": "Boot lid rubber buffer, left",
@@ -1508,7 +1531,7 @@
   "bd_bumper_cover_r": {
    "name": "Rear bumper cover",
    "group": "Rear bumper",
-   "what": "The painted rear end below the boot lid, in one flexible piece.",
+   "what": "The painted rear end below the boot lid and the rear finisher, in one flexible piece.",
    "how": "It wraps around the tail from one wheel arch to the other and springs back after a light touch. The notch on the right leaves room for the tail pipe and its heat.",
    "off": [
     0.0,
@@ -1521,7 +1544,8 @@
     "bd_beam_r",
     "bd_retainer_r",
     "bd_quarter_l",
-    "bd_quarter_r"
+    "bd_quarter_r",
+    "bd_rear_finisher"
    ],
    "specs": [
     [
@@ -1757,7 +1781,7 @@
   "bd_badge_miata": {
    "name": "Miata badge",
    "group": "Badges",
-   "what": "The model badge at the left of the tail face.",
+   "what": "The model badge at the left of the rear finisher.",
    "how": "The letters are recesses that show the colour of the car through the bright plate. It is glued on, so it leaves no holes that could rust.",
    "off": [
     0.1952,
@@ -1767,14 +1791,13 @@
    "step": 1,
    "sure": "photos",
    "with": [
-    "bd_trunk_skin"
-   ],
-   "ride": "trunk"
+    "bd_rear_finisher"
+   ]
   },
   "bd_badge_mazda": {
    "name": "Maker's badge",
    "group": "Badges",
-   "what": "The maker's name in bright letters at the right of the tail face.",
+   "what": "The maker's name in bright letters at the right of the rear finisher.",
    "how": "The letters are linked to one piece so that they stay in line, and are held with adhesive tape.",
    "off": [
     -0.1952,
@@ -1784,9 +1807,8 @@
    "step": 1,
    "sure": "photos",
    "with": [
-    "bd_trunk_skin"
-   ],
-   "ride": "trunk"
+    "bd_rear_finisher"
+   ]
   },
   "bd_door_handle_gasket_l": {
    "name": "Outer door handle gasket, left",

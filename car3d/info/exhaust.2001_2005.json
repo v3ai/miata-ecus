@@ -1,0 +1,95 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "ex_heat_shield_lower_in"
+ ],
+ "parts": {
+  "ex_manifold": {
+   "name": "Exhaust manifold",
+   "group": "Exhaust manifold",
+   "what": "Four bent steel pipes welded into one collector, on a thick flange at the left side of the cylinder head.",
+   "how": "From 2001 on the iron casting of 1999 and 2000 is gone again. Each cylinder has its own pipe, which is lighter, and the pulses disturb each other less. At the rear end of the flange a nut holds the pipe that takes a little exhaust gas back to the intake.",
+   "fails": "The welds near the collector crack from heating and cooling. One hears ticking on a cold start that fades as the metal grows warm.",
+   "with": [
+    "ex_manifold_gasket",
+    "ex_manifold_nuts",
+    "ex_heat_shield_upper",
+    "ex_gasket_manifold_outlet",
+    "ex_front_pipe"
+   ],
+   "off": [
+    0.981,
+    0.0,
+    0.196
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_heat_shield_upper": {
+   "name": "Manifold heat shield, outer",
+   "group": "Exhaust manifold",
+   "what": "Stamped cover over the manifold, white with aluminium, with the letters BP6F: the engine family of 2001 to 2005.",
+   "how": "The manifold gets hot enough to burn paint and cook hoses. The cover stands a finger's breadth away from the pipes, throws the radiated heat back and lets air rise between them. It also keeps heat from the steering shaft and the wiring beside it.",
+   "fails": "The bolt holes crack and the cover buzzes at certain engine speeds.",
+   "with": [
+    "ex_manifold",
+    "ex_heat_shield_bolts",
+    "ex_heat_shield_lower"
+   ],
+   "off": [
+    0.944,
+    0.0,
+    0.33
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_heat_shield_lower": {
+   "name": "Manifold heat shield, inner",
+   "group": "Exhaust manifold",
+   "what": "Smaller cover on the engine side of the collector, held by three ears.",
+   "how": "It closes the back of the collector, so that the engine block, the mount and the wiring there do not get the full heat. Together with the outer cover it makes a box round the hottest part of the manifold.",
+   "with": [
+    "ex_manifold",
+    "ex_heat_shield_upper",
+    "ex_heat_shield_bolts"
+   ],
+   "off": [
+    -0.287,
+    0.0,
+    -0.958
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_heat_shield_bolts": {
+   "name": "Heat shield bolts",
+   "group": "Exhaust manifold",
+   "what": "Small M6 flange bolts that hold both heat shields to tabs on the manifold.",
+   "how": "The bolts sit in tabs welded to the pipes, not in the engine. The tabs keep an air gap, so little heat is led into the cover.",
+   "fails": "They seize from heat and often break when loosened.",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8–10.8 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "ex_heat_shield_upper",
+    "ex_heat_shield_lower",
+    "ex_manifold"
+   ],
+   "off": [
+    0.99,
+    0,
+    0.17
+   ],
+   "step": 1,
+   "sure": "photos"
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "years": [
+  2004,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "su_tower_brace": {
+   "name": "Tower brace",
+   "group": "Subframes",
+   "what": "A round steel tube across the engine with a pressed channel welded to each end. It joins the tops of the two front spring towers.",
+   "how": "In a bend the springs push the two towers sideways, one in and one out. The tube holds them at the same distance, so the wheels keep their angle and the steering answers more exactly. It must be taken off for some work on the engine; the car can be driven without it.",
+   "fails": "A bent tube means the front of the car has been hit.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tube",
+     "about 22 mm across",
+     "measured in photos"
+    ],
+    [
+     "Distance of the tower centres",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Height over the engine",
+     "estimated",
+     "drawn value"
+    ],
+    [
+     "Fitted",
+     "to every car of 2004",
+     "US brochure 2004"
+    ]
+   ],
+   "with": [
+    "su_tower_bracket_l",
+    "su_tower_bracket_r",
+    "su_tower_brace_bolts"
+   ]
+  },
+  "su_tower_bracket_l": {
+   "name": "Tower brace bracket, left",
+   "group": "Subframes",
+   "what": "A pressed steel ring round the damper’s top with a raised shelf towards the engine.",
+   "how": "It lies on the spring tower under the same two nuts that hold the damper’s top mount. The shelf carries the end of the tube, so the pull and push go straight into the tower’s strongest place.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_topmount_fl"
+   ]
+  },
+  "su_tower_bracket_r": {
+   "name": "Tower brace bracket, right",
+   "group": "Subframes",
+   "what": "A pressed steel ring round the damper’s top with a raised shelf towards the engine.",
+   "how": "It lies on the spring tower under the same two nuts that hold the damper’s top mount. The shelf carries the end of the tube, so the pull and push go straight into the tower’s strongest place.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_topmount_fr"
+   ]
+  },
+  "su_tower_brace_bolts": {
+   "name": "Tower brace bolts",
+   "group": "Subframes",
+   "what": "Four bolts with wide flanges, two on each side.",
+   "how": "They screw the ends of the tube to the two brackets. With these four out, the tube lifts off and the brackets stay on the towers, so the springs need not be touched.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_tower_bracket_l",
+    "su_tower_bracket_r"
+   ]
+  },
+  "su_topmount_fl": {
+   "name": "Front damper top mount, left",
+   "group": "Front damper and spring, left",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the front tops across the car",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_fl",
+    "su_springrubber_fl",
+    "su_boot_cup_fl",
+    "su_tower_bracket_l"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topmount_fr": {
+   "name": "Front damper top mount, right",
+   "group": "Front damper and spring, right",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the front tops across the car",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_fr",
+    "su_springrubber_fr",
+    "su_boot_cup_fr",
+    "su_tower_bracket_r"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

@@ -2,6 +2,7 @@
 
 - `CAR_YEAR` (US model year, 1996 if not set) is `YEAR` in every system script. `CAR_YEAR=1990 CAR_OUT=<own folder for that year> car3d/run.sh build head`.
 - 1996 is the base. Building without `CAR_YEAR` must give exactly the car that is there now; a year's difference stands behind `if YEAR < 1994:` and the like, close to the piece it changes. Large differences go into a file of their own, `systems/<system>_<first year>.py`, called from the system's script.
+- The second generation's cabin is in cabin_nb.py, run at the end of cabin.py for 1999 on: it replaces the groups of the dashboard, centre panel, cluster, switches, wheel, glove box and console and uses the same helpers. 1999-2000 and 2001-05 differ by LATE (white dials, cup places).
 - A piece that is the same keeps its code and its id, so its mesh comes out identical and the page loads it once. A piece of another shape in the same job keeps the id too. Only a piece without a counterpart gets a new id.
 - Texts: `info/<system>.json` is the base. What differs stands in `info/<system>.<first year>.json`: the same form, `parts` with only the changed or new records (whole records), `drop` with the ids that year does not have, `years` as [first, last].
 - What a system gives to others (joints, plugs, hard points) and changes with the year is written into JOINTS.md with the years.

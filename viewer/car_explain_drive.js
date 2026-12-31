@@ -10,7 +10,7 @@ const synchro = {
     const {fx} = K, push = [fx.arrow(.0016, INK.force, {top: true}), fx.arrow(.0016, INK.force, {top: true})], heat = fx.dots(40, .0011, INK.heat, {glow: 1.5}); let t0 = 0, out = 0, inn = 0;
     return S => {
       const x = S.x, dt = clamp(S.t - t0, 0, .2); t0 = S.t; const rub = soft(part(x, .18, .34)), same = soft(part(x, .34, .66)), lock = soft(part(x, .70, .98)); S.same = same; S.rub = rub; S.lock = lock; const w = 60, r = mix(R2, R3, same); S.ratio = r / R3; out += w * dt; inn += w * r * dt; if (out > 36000) out = inn = 0;
-      if (x > .67) inn = Math.round((inn / R3 - out) / 10) * 0 + (inn); K.hold({output: out, input: inn}); const d = .0082 * (part(x, .06, .22) * .28 + lock * .72); K.move('gb_sleeve_34', {by: [0, d, 0]}); K.move('gb_ring3', {by: [0, .0014 * rub, 0], axis: [0, 1, 0], at: AXS, deg: -6 * rub * (1 - lock)});
+      if (x > .67) inn = Math.round((inn / R3 - out) / 10) * 0 + (inn); K.hold({output: out, input: inn}); const d = .0082 * (part(x, .06, .22) * .28 + lock * .72); K.move('gb_sleeve_34', {by: [0, d, 0]}); K.move('gb_ring3', {by: [0, .0014 * rub, 0], axis: [0, 1, 0], at: AXS, deg: 6 * rub * (1 - lock)});
       K.tint('ring', .35 + .5 * rub * (1 - lock)); K.tint('sleeve', .5); K.tint('gear', .5); const p = x > .05 && x < .99 ? 1 : 0; push.forEach((a, i) => { const z = .345 + (i ? -.056 : .056); a.set([0, .489 + d, .345 + (i ? -.0475 : .0475)], [0, .503 + d, .345 + (i ? -.0475 : .0475)], p); });
       heat.set(i => { const a = i * 3.58 + S.t * .6, j = mod(i * .618 + S.t * .8, 1), q = .037 + .012 * j; return Math.cos(a) < .86 ? null : [q * Math.sin(a), .5115 + .002 * Math.sin(i), .345 + q * Math.cos(a), 1 - j * .6]; }, rub * (1 - same) > .08);
     };
@@ -34,10 +34,10 @@ const diff = {
   tints: {l: ['#1f6fe0', ['dr_side_gear_l', FL.l]], r: ['#d3221a', ['dr_side_gear_r', FL.r]], sp: ['#e0a11a', ['dr_spider_gear_f', 'dr_spider_gear_b']]}, glass: ['dr_diff_case'], plain: ['dr_diff_case'], solid: ['dr_pinion', 'dr_ring_gear', 'dr_side_gear_l', 'dr_side_gear_r', 'dr_spider_gear_f', 'dr_spider_gear_b', 'dr_spider_shaft', FL.l, FL.r],
   view: {dir: [-.45, -1, .62], fit: ['dr_ring_gear', FL.l, FL.r], side: .22}, ctl: {kind: 'slider', label: 'Straight on to tight bend'},
   make(K) {
-    const {fx} = K, ar = [1, -1].map(s => fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = (-1.2 + i / 18 * 4.1); return [s * XF, 2.265 + .052 * Math.sin(a), .300 + .052 * Math.cos(a)]; })), {r: .0045, gap: .020, arrow: true, color: s > 0 ? '#1f6fe0' : '#d3221a'})), inp = fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = -1.4 + i / 18 * 4.4; return [.047 * Math.sin(a), K.year < 1994 ? 2.045 : 1.997, .272 + .047 * Math.cos(a)]; })), {r: .004, gap: .018, arrow: true}); let t0 = 0, c = 0, d = 0;
+    const {fx} = K, ar = [1, -1].map(s => fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = (-1.2 + i / 18 * 4.1); return [s * XF, 2.265 - .052 * Math.sin(a), .300 + .052 * Math.cos(a)]; })), {r: .0045, gap: .020, arrow: true, color: s > 0 ? '#1f6fe0' : '#d3221a'})), inp = fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = -1.4 + i / 18 * 4.4; return [.047 * Math.sin(a), K.year < 1994 ? 2.045 : 1.997, .272 + .047 * Math.cos(a)]; })), {r: .004, gap: .018, arrow: true}); let t0 = 0, c = 0, d = 0;
     return S => {
       const k = S.k, x = S.x, dt = clamp(S.t - t0, 0, .2); t0 = S.t; const w = k === 'ice' ? 26 : 46, q = k === 'ice' ? 1 : .5 * x; S.q = q; c += w * dt; d += w * q * dt; K.hold({wheel: c, output: c * (K.engine.final || 4.1)}); const mv = (ids, s) => K.move(ids, {axis: [1, 0, 0], at: DC, deg: s * d}); mv(['dr_side_gear_l', FL.l], 1); mv(['dr_side_gear_r', FL.r], -1); K.move('dr_spider_gear_f', {axis: [0, 1, 0], at: DC, deg: 7.5 + d * 14 / 10}); K.move('dr_spider_gear_b', {axis: [0, 1, 0], at: DC, deg: 7.5 - d * 14 / 10});
-      for (const n of ['l', 'r', 'sp']) K.tint(n, .55); ar[0].set(c * .00006 * 14 * (1 + q), clamp(.35 + .65 * (1 + q) / 1.5)); ar[1].set(c * .00006 * 14 * (1 - q), q > .97 ? 0 : clamp(.35 + .65 * (1 - q) / 1.5)); inp.set(-c * .0025, .8);
+      for (const n of ['l', 'r', 'sp']) K.tint(n, .55); ar[0].set(c * .00006 * 14 * (1 + q), clamp(.35 + .65 * (1 + q) / 1.5)); ar[1].set(c * .00006 * 14 * (1 - q), q > .97 ? 0 : clamp(.35 + .65 * (1 - q) / 1.5)); inp.set(c * .0025, .8);
     };
   },
   steps: [

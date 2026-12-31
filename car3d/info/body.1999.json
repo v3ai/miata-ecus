@@ -1,0 +1,43 @@
+{
+ "years": [
+  1999,
+  2000
+ ],
+ "drop": [],
+ "parts": {
+  "bd_fog_ring_l": {
+   "name": "Fog lamp ring, left",
+   "group": "Front bumper",
+   "what": "A ring in body colour round the fog lamp, with a flat raised rim and a wall that narrows back to the round lamp. It belongs to the option package with fog lamps.",
+   "how": "It closes the gap between the hole in the soft cover and the lamp behind it, so no dirt or water gets behind the nose and the edge of the hole stays stiff.",
+   "off": [
+    0.3303,
+    -0.9427,
+    0.0471
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "li_fog_lens_l"
+   ]
+  },
+  "bd_fog_ring_r": {
+   "name": "Fog lamp ring, right",
+   "group": "Front bumper",
+   "what": "A ring in body colour round the fog lamp, with a flat raised rim and a wall that narrows back to the round lamp. It belongs to the option package with fog lamps.",
+   "how": "It closes the gap between the hole in the soft cover and the lamp behind it, so no dirt or water gets behind the nose and the edge of the hole stays stiff.",
+   "off": [
+    -0.3303,
+    -0.9427,
+    0.0471
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "li_fog_lens_r"
+   ]
+  }
+ }
+}

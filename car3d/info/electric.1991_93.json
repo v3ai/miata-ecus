@@ -1,0 +1,179 @@
+{
+ "parts": {
+  "el_w_met_1": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Black with a yellow stripe wire in the front harness, right side of the engine bay.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights and the cruise switch. Here it only passes through, from the front harness, behind the dash to the engine harness.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "front harness, behind the dash",
+   "to": "engine harness"
+  },
+  "el_w_met_3": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: engine",
+   "what": "Black with a yellow stripe wire in the engine harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights and the cruise switch. Here it only passes through, from the front harness, right side of the engine bay to the battery and gearbox harness.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "battery and gearbox harness"
+  },
+  "el_w_met_4": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Black with a yellow stripe wire in the battery and gearbox harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights and the cruise switch. In this harness it reaches: reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Reversing light switch",
+   "to": "engine harness"
+  },
+  "el_w_met_5": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights and the cruise switch. In this harness it reaches: cabin fuse block, light, turn and wiper switches.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Cabin fuse block",
+   "to": "Light, turn and wiper switches, front harness, right side of the engine bay, instrument panel harness"
+  },
+  "el_w_met_6": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a yellow stripe wires in the instrument panel harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights and the cruise switch. In this harness it reaches: instrument cluster, left, instrument cluster, right, cruise main switch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Instrument cluster, left",
+   "to": "Instrument cluster, right, Cruise main switch, front harness, behind the dash"
+  }
+ },
+ "drop": [],
+ "years": [
+  1991,
+  1993
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "years": [
+  1999,
+  2000
+ ],
+ "parts": {
+  "bk_piston_1": {
+   "name": "Piston 1",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_1",
+    "bk_ring_top_1",
+    "bk_oil_jet_1"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.5 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "1.6 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 1
+   }
+  },
+  "bk_piston_2": {
+   "name": "Piston 2",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_2",
+    "bk_ring_top_2",
+    "bk_oil_jet_2"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.5 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "1.6 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 2
+   }
+  },
+  "bk_piston_3": {
+   "name": "Piston 3",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_3",
+    "bk_ring_top_3",
+    "bk_oil_jet_3"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.5 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "1.6 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 3
+   }
+  },
+  "bk_piston_4": {
+   "name": "Piston 4",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front. The middle of its top is raised, which leaves less room for the gas at the top of the stroke and so gives the higher compression.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_4",
+    "bk_ring_top_4",
+    "bk_oil_jet_4"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "82.954 to 82.974 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.032 to 0.059 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.5 : 1",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Raised part",
+     "1.6 mm high here: its volume is worked out from the ratio, its shape is an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 4
+   }
+  }
+ }
+}

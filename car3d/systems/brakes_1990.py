@@ -39,13 +39,14 @@ if YEAR < 1994:
         else: c.append(capsign(80.75, 1.12))
         return c
 if YEAR < 1995:
+    MATS.update(zinc_olive=('a59d7c', .55, .5, {}), plug_grey=('a7a59c', 0, .55, {}))          # dull pale coating and light grey plug on the photo of a 1994 car
     AX, AY, AZ = -.446, .204, .702
     def abs_unit():
         """First hydraulic unit: stepped block with three pipe unions on top, three valve bodies under it, pump block with the motor behind, relays in a box over the motor. After photos of a 1993 and a 1994 engine bay and the 1994 manual; sizes estimated from the fuse box beside it."""
-        Y0 = 'zinc_yellow'; U3 = [AX - .055, AX - .008, AX + .053]; yb = AY + .003; zl = AZ - .092; AL = AX + .012          # the lower block is shorter and sits further inboard, clear of the wing
-        rail = loft([[V((x, y, z)) for y, z in ((AY - .022, AZ - .020), (AY + .024, AZ - .020), (AY + .024, AZ + .0195), (AY + .0235, AZ + .020), (AY - .0095, AZ + .020), (AY - .010, AZ + .0195), (AY - .010, AZ + .001), (AY - .0215, AZ + .001), (AY - .022, AZ + .0005))] for x in (AX - .070, AX - .0695, AX + .0695, AX + .070)], 'zinc_yellow')
+        Y0 = 'zinc_olive'; U3 = [AX - .055, AX - .008, AX + .053]; yb = AY + .003; zl = AZ - .092; AL = AX + .012          # the lower block is shorter and sits further inboard, clear of the wing
+        rail = loft([[V((x, y, z)) for y, z in ((AY - .022, AZ - .020), (AY + .024, AZ - .020), (AY + .024, AZ + .0195), (AY + .0235, AZ + .020), (AY - .0095, AZ + .020), (AY - .010, AZ + .0195), (AY - .010, AZ + .001), (AY - .0215, AZ + .001), (AY - .022, AZ + .0005))] for x in (AX - .070, AX - .0695, AX + .0695, AX + .070)], 'zinc_olive')
         cut(rail, [cyl((x, AY + .003, AZ - .012), (x, AY + .003, AZ + .024), .0051, Y0, 16) for x in U3] + [cyl((AL + k * .040, yb, AZ - .024), (AL + k * .040, yb, AZ - .008), .0068, Y0, 18) for k in (-1, 0, 1)])
-        low = box((AL, yb, zl), (.116, .050, .038), 'zinc_yellow', .0015, 2); inl = [V((AL - .044, yb - .025, zl)), V((AL + .044, yb - .025, zl))]
+        low = box((AL, yb, zl), (.116, .050, .038), 'zinc_olive', .0015, 2); inl = [V((AL - .044, yb - .025, zl)), V((AL + .044, yb - .025, zl))]
         union(low, [cyl(p + V((0, .004, 0)), p + V((0, -.006, 0)), .0085, Y0, 20, bevel=.0006) for p in inl]); cut(low, [cyl(p + V((0, .016, 0)), p + V((0, -.008, 0)), .0051, Y0, 16) for p in inl] + [cyl((AL, yb + .008, zl), (AL, yb + .030, zl), .0310 / 2, Y0, 24)] + [cyl((AL + k * .040, yb, zl + .010), (AL + k * .040, yb, zl + .024), .0068, Y0, 18) for k in (-1, 0, 1)] + [cyl((AL - .050, yb + .014, zl), (AL + .050, yb + .014, zl), .0050, Y0, 18)])
         inl = [p + V((0, -.006, 0)) for p in inl]
         xl, xu, z1, z2 = AL - .0580, AX - .0702, AZ - .024, zl + .024
@@ -81,8 +82,8 @@ if YEAR < 1995:
         part('br_abs_bracket', *ob)
         part('br_abs_unions', *[m for q in U3 for m in banjo((q, AY + .003, AZ + .020), (0, 0, 1), (0, -1, 0))])
         # wiring tail with the unit's half of the grey plug: ten wires in fifteen places
-        c = V((AX - .024, .1625, .690)); tail = box(c, (.036, .021, .026), 'grey_plastic', .002, 2); cut(tail, [box(c - V((0, .004, 0)), (.0325, .021, .0225), 'grey_plastic', .0012, 1)])
-        w = smooth_path([c + V((0, .0100, -.004)), c + V((.002, .0150, -.014)), c + V((.004, .0165, -.030)), V((AL - .020, yb - .0205, AZ - .049)), V((AL - .020, yb - .010, AZ - .054))], 6); part('br_abs_plug', tail, box(c + V((0, .0060, 0)), (.030, .010, .021), 'grey_plastic', .0008, 1), tube(w, .0060, 'black_plastic', 14), *[box(c + V(((i - 2) * .0062, -.004, (j - 1) * .0066)), (.0016, .012, .0008), 'brass', 0, 1) for i, j in ((0, 2), (1, 2), (3, 2), (4, 2), (0, 1), (2, 1), (4, 1), (0, 0), (2, 0), (4, 0))])
+        c = V((AX - .024, .1625, .690)); tail = box(c, (.036, .021, .026), 'plug_grey', .002, 2); cut(tail, [box(c - V((0, .004, 0)), (.0325, .021, .0225), 'plug_grey', .0012, 1)])
+        w = smooth_path([c + V((0, .0100, -.004)), c + V((.002, .0150, -.014)), c + V((.004, .0165, -.030)), V((AL - .020, yb - .0205, AZ - .049)), V((AL - .020, yb - .010, AZ - .054))], 6); part('br_abs_plug', tail, box(c + V((0, .0060, 0)), (.030, .010, .021), 'plug_grey', .0008, 1), tube(w, .0060, 'black_plastic', 14), *[box(c + V(((i - 2) * .0062, -.004, (j - 1) * .0066)), (.0016, .012, .0008), 'brass', 0, 1) for i, j in ((0, 2), (1, 2), (3, 2), (4, 2), (0, 1), (2, 1), (4, 1), (0, 0), (2, 0), (4, 0))])
         abs_ecu(); d = V((0, -1, 0))
         return [V((q, AY + .003, AZ + .0262)) + d * .0205 for q in U3], inl
     def pipes_old(p, q, ab, yl, za, zb, zc):
@@ -92,10 +93,10 @@ if YEAR < 1995:
             out, inn = ab; f = V((0, -.020, 0))
             part('br_pipe_abs_in1', *pipe([p, p + V((0, 0, .040)), (p.x, yl, za), (.306, yl, .694), (.236, yl, .694), (.212, yl, za), (-.302, yl, za), (-.338, .345, .738), (-.338, .200, .726), (-.338, .160, .690), (-.345, .140, .588), (-.440, .128, .582), (inn[0].x, .130, .594), (inn[0].x, .148, inn[0].z), inn[0]], nuts=(0, -1), bend=.012))
             part('br_pipe_abs_in2', *pipe([q, q + V((0, 0, .034)), (q.x, yl, zb), (.322, yl, zb), (.303, yl, .7065), (.243, yl, .7065), (.223, yl, zb), (-.320, yl, zb), (-.352, .345, .728), (-.352, .205, .714), (-.354, .178, .680), (-.374, .160, .650), (inn[1].x, .138, .628), (inn[1].x, .136, inn[1].z + .003), (inn[1].x, .146, inn[1].z), inn[1]], nuts=(0, -1), bend=.010))
-            return dict(fl=[out[2], out[2] + f, (out[2].x + .002, .136, .690), (-.384, .102, .655), (-.350, .100, .630), (-.326, .140, .622), (-.324, .200, .700), (-.324, .335, .752), (-.322, yl, zc), (.612, yl, zc - .010), (.612, yl, .665), (.597, .200, .610), (.585, .110, .585)],
-                        fr=[out[1], out[1] + f, (-.444, .122, .706), (-.450, .121, .645), (-.480, .119, .600), (-.548, .112, .588)],
+            return dict(fl=[out[2], out[2] + f, (out[2].x + .002, .136, .690), (-.384, .102, .655), (-.350, .100, .630), (-.326, .140, .622), (-.324, .200, .700), (-.324, .335, .752), (-.322, yl, zc), (.612, yl, zc - .010), (.612, yl, .665), (.575, .245, .620), (.511, .138, .590)],
+                        fr=[out[1], out[1] + f, (-.444, .122, .706), (-.450, .121, .645), (-.480, .119, .600), (-.506, .126, .588)],
                         rear=[out[0], out[0] + f, (out[0].x, .132, .668), (-.478, .111, .636), (-.400, .108, .626), (-.332, .110, .602), (-.312, .128, .600), (-.3055, .162, .586), (-.3055, .265, .588), (-.298, .325, .596), (-.285, .347, .600)] + down)
         a = V((BX, .132 + YF - .380, BZ + .0185))          # each front pipe goes through the inner wing at one place
-        return dict(fl=[a, a + V((0, 0, .034)), a + V((.018, .018, .050)), (.470, .190, .702), (.510, .206, .690), (.545, .214, .668), (.580, .205, .630), (.588, .150, .606), (.588, .115, .600)],
-                    fr=[p, p + V((0, 0, .040)), (p.x, yl, za), (.306, yl, .694), (.236, yl, .694), (.212, yl, za), (-.322, yl, za), (-.362, .354, .716), (-.362, .354, .680), (-.362, .3695, .645), (-.362, .3695, .585), (-.392, .330, .566), (-.462, .200, .560), (-.548, .112, .588)],
+        return dict(fl=[a, a + V((0, 0, .034)), a + V((.018, .018, .050)), (.470, .190, .702), (.510, .206, .690), (.545, .214, .668), (.562, .206, .632), (.519, .146, .592)],
+                    fr=[p, p + V((0, 0, .040)), (p.x, yl, za), (.306, yl, .694), (.236, yl, .694), (.212, yl, za), (-.322, yl, za), (-.362, .354, .716), (-.362, .354, .680), (-.362, .3695, .645), (-.362, .3695, .585), (-.392, .330, .566), (-.462, .200, .560), (-.486, .175, .568), (-.507, .138, .584)],
                     rear=[q, q + V((0, 0, .034)), (q.x, yl, zb), (.322, yl, zb), (.303, yl, .7065), (.243, yl, .7065), (.223, yl, zb), (-.280, yl, zb), (-.306, .353, .742), (-.306, .353, .690), (-.306, .362, .655), (-.300, .362, .625)] + down)

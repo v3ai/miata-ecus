@@ -1,0 +1,457 @@
+{
+ "years": [
+  1995,
+  1995
+ ],
+ "drop": [],
+ "parts": {
+  "op_seat_low_cover_back_l": {
+   "name": "Low seat back cover, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The tan leather cover of the low seat back that only the 1995 M Edition had. It ends at shoulder height; the ordinary seat goes up to the head in one piece.",
+   "how": "Three padded fields lie across the middle, held down by seams; firm bolsters run up both sides. The cover is pulled over the foam and hooked to it.",
+   "fails": "The leather dries out in the sun and cracks on the bolster beside the door.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_foam_back_l",
+    "op_seat_low_cover_cushion_l",
+    "op_seat_low_head_collars_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_foam_back_l": {
+   "name": "Foam of the low seat back, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam under the leather.",
+   "how": "It gives the back its shape and spreads the weight of the body over the steel shell behind it. The shape follows the cover; no photo shows it bare.",
+   "fails": "It crumbles with age, and the bolster beside the door goes first.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_cover_back_l",
+    "op_seat_low_frame_back_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_frame_back_l": {
+   "name": "Frame of the low seat back, left (M Edition)",
+   "group": "Seat frame",
+   "what": "The pressed steel shell of the low back, with two tubes for the posts of the head restraint.",
+   "how": "It carries the foam and is bolted to the recliner. The two tubes hold the posts upright. Drawn after the ordinary seat frame; no photo shows it bare.",
+   "fails": "Hardly ever fails.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_foam_back_l",
+    "op_seat_low_head_posts_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_head_collars_l": {
+   "name": "Collars of the head restraint, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "Two black plastic rings in the top of the seat back.",
+   "how": "The bright posts slide through them. One has a small button: when it is pressed, a catch lets go of the notches in the post and the head restraint can be set higher or lower.",
+   "fails": "A worn catch lets the head restraint sink by itself.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_cover_back_l",
+    "op_seat_low_head_posts_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_head_posts_l": {
+   "name": "Posts of the head restraint, left (M Edition)",
+   "group": "Seat frame",
+   "what": "A bright steel bar bent into a long arch, with both ends down in the seat back.",
+   "how": "The padded head sits on the arch. In a crash from behind the posts carry the push of the head into the frame of the seat.",
+   "fails": "Rarely fails; the plating may rust.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_head_collars_l",
+    "op_seat_low_head_foam_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_head_cover_l": {
+   "name": "Leather of the head restraint, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The leather cover of the separate, adjustable head restraint.",
+   "how": "A seam runs round the front face. In a crash from behind the pad catches the head before the neck is bent backwards.",
+   "fails": "The leather dries out in the sun.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_head_foam_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_head_foam_l": {
+   "name": "Foam of the head restraint, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The foam block inside the head restraint.",
+   "how": "It is moulded round the arch of the posts and gives way a little when the head meets it. The inside is an estimate.",
+   "fails": "Hardens with age.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_head_cover_l",
+    "op_seat_low_head_posts_l"
+   ],
+   "for": [
+    "tr_seat_cover_back_l",
+    "tr_seat_zip_l",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_insert_l",
+    "tr_seat_hog_rings_l",
+    "tr_seat_frame_back_l",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_out_l",
+    "tr_seat_speaker_lead_l"
+   ]
+  },
+  "op_seat_low_cover_cushion_l": {
+   "name": "Leather cushion cover, left (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The seat cushion of the M Edition in tan leather, with the same seams as the cloth one.",
+   "how": "A cross seam and two long seams hold the leather down on the foam, so that it does not slide about under the legs.",
+   "fails": "Cracks along the seams when the leather is not cared for.",
+   "off": [
+    0.0,
+    -0.5145,
+    0.8575
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_cover_back_l",
+    "tr_seat_foam_cushion_l"
+   ],
+   "for": [
+    "tr_seat_cover_cushion_l"
+   ]
+  },
+  "op_seat_low_cover_back_r": {
+   "name": "Low seat back cover, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The tan leather cover of the low seat back that only the 1995 M Edition had. It ends at shoulder height; the ordinary seat goes up to the head in one piece.",
+   "how": "Three padded fields lie across the middle, held down by seams; firm bolsters run up both sides. The cover is pulled over the foam and hooked to it.",
+   "fails": "The leather dries out in the sun and cracks on the bolster beside the door.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_foam_back_r",
+    "op_seat_low_cover_cushion_r",
+    "op_seat_low_head_collars_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_foam_back_r": {
+   "name": "Foam of the low seat back, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam under the leather.",
+   "how": "It gives the back its shape and spreads the weight of the body over the steel shell behind it. The shape follows the cover; no photo shows it bare.",
+   "fails": "It crumbles with age, and the bolster beside the door goes first.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_cover_back_r",
+    "op_seat_low_frame_back_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_frame_back_r": {
+   "name": "Frame of the low seat back, right (M Edition)",
+   "group": "Seat frame",
+   "what": "The pressed steel shell of the low back, with two tubes for the posts of the head restraint.",
+   "how": "It carries the foam and is bolted to the recliner. The two tubes hold the posts upright. Drawn after the ordinary seat frame; no photo shows it bare.",
+   "fails": "Hardly ever fails.",
+   "off": [
+    0,
+    -1,
+    0.2
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_foam_back_r",
+    "op_seat_low_head_posts_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_head_collars_r": {
+   "name": "Collars of the head restraint, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "Two black plastic rings in the top of the seat back.",
+   "how": "The bright posts slide through them. One has a small button: when it is pressed, a catch lets go of the notches in the post and the head restraint can be set higher or lower.",
+   "fails": "A worn catch lets the head restraint sink by itself.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_cover_back_r",
+    "op_seat_low_head_posts_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_head_posts_r": {
+   "name": "Posts of the head restraint, right (M Edition)",
+   "group": "Seat frame",
+   "what": "A bright steel bar bent into a long arch, with both ends down in the seat back.",
+   "how": "The padded head sits on the arch. In a crash from behind the posts carry the push of the head into the frame of the seat.",
+   "fails": "Rarely fails; the plating may rust.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_head_collars_r",
+    "op_seat_low_head_foam_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_head_cover_r": {
+   "name": "Leather of the head restraint, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The leather cover of the separate, adjustable head restraint.",
+   "how": "A seam runs round the front face. In a crash from behind the pad catches the head before the neck is bent backwards.",
+   "fails": "The leather dries out in the sun.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_head_foam_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_head_foam_r": {
+   "name": "Foam of the head restraint, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The foam block inside the head restraint.",
+   "how": "It is moulded round the arch of the posts and gives way a little when the head meets it. The inside is an estimate.",
+   "fails": "Hardens with age.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_seat_low_head_cover_r",
+    "op_seat_low_head_posts_r"
+   ],
+   "for": [
+    "tr_seat_cover_back_r",
+    "tr_seat_zip_r",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_insert_r",
+    "tr_seat_hog_rings_r",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_in_r",
+    "tr_headrest_speaker_out_r",
+    "tr_seat_speaker_lead_r"
+   ]
+  },
+  "op_seat_low_cover_cushion_r": {
+   "name": "Leather cushion cover, right (M Edition)",
+   "group": "Seat covers and foam",
+   "what": "The seat cushion of the M Edition in tan leather, with the same seams as the cloth one.",
+   "how": "A cross seam and two long seams hold the leather down on the foam, so that it does not slide about under the legs.",
+   "fails": "Cracks along the seams when the leather is not cared for.",
+   "off": [
+    0.0,
+    -0.5145,
+    0.8575
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_seat_low_cover_back_r",
+    "tr_seat_foam_cushion_r"
+   ],
+   "for": [
+    "tr_seat_cover_cushion_r"
+   ]
+  }
+ }
+}

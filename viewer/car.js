@@ -120,7 +120,7 @@ function setApart(x) {
 
 /* ---------------------------------------------------------------- motion: `anim` and `ride` become matrices */
 const C = {}, ONE = 'hood trunk door_l door_r lids top window_l window_r throttle clutch_pedal brake_pedal park_brake wiper antenna key tach speedo temp fuel oil'.split(' '), TWO = 'steer shift_x shift_y susp_fl susp_fr susp_rl susp_rr'.split(' '), CTL = [...ONE, ...TWO]; for (const k of CTL) C[k] = 0;
-const want = {hood: 0, trunk: 0, door_l: 0, door_r: 0, top: 0, steer: 0, ...Object.fromEntries(['fl', 'fr', 'rl', 'rr'].map(k => ['susp_' + k, 0]))}, {FIRE} = M, RATIO = {1: 3.1365079365079365, 2: 1.8881987577639752, 3: 1.330532212885154, 4: 1, 5: .8142857142857143, R: 3.758241758241758}, ang = {crank: 0, input: 0, output: 0, wheel: 0, motor: {}};
+const want = {hood: 0, trunk: 0, door_l: 0, door_r: 0, top: 0, steer: 0, ...Object.fromEntries(['fl', 'fr', 'rl', 'rr'].map(k => ['susp_' + k, 0]))}, {FIRE} = M, RATIO = {1: 3.1365079365079365, 2: 1.8881987577639752, 3: 1.330532212885154, 4: 1, 5: .8142857142857143, R: 3.758241758241758}, ang = {crank: 0, input: 0, output: 0, wheel: 0, six: 0, motor: {}}, BACK = {wiper: false, lids: false};          // BACK: these motors turn one way only; in the second half of their turn the piece they drive goes back
 const end = ([id, p]) => ({i: id === null ? -1 : ID.get(id) ?? -1, p: v3(p)});
 const ANIM = P.map(p => p.a ? (Array.isArray(p.a) ? p.a : [p.a]).map(a => ({...a, ax: a.axis && v3(a.axis).normalize(), pt: a.at && v3(a.at), d: (a.dir || a.by) && v3(a.dir || a.by), ...(a.k === 'link' ? {f: end(a.from), to: end(a.to)} : {})})) : null);
 const lead = {}; P.forEach((p, i) => { if (p.a && !p.r) for (const a of ANIM[i]) if (a.on && !(a.on in lead)) lead[a.on] = i; });
@@ -147,7 +147,7 @@ function own(a, i, o, depth) {
     case 'piston': case 'rod': { const t0 = a.cyl === 1 || a.cyl === 4 ? 0 : Math.PI, t = ang.crank * rad + t0, h = q => THROW * Math.cos(q) + Math.sqrt(ROD * ROD - (THROW * Math.sin(q)) ** 2), dz = h(t) - h(t0); if (a.k === 'piston') return o.makeTranslation(0, dz, 0);
       about(o, FRONT, qa.set(0, CRANK_Z + h(t0), 0), -Math.asin(THROW * Math.sin(t) / ROD) / rad); o.elements[13] += dz; return o; }        // the small end goes with the piston, the big end stays on the crank pin
     case 'valve': { const l = valveLift(a.cyl, a.side); if (!a.squash) return o.makeTranslation(a.d.x * l, a.d.y * l, a.d.z * l); const b = P[i].b; let lo = 9, hi = -9; for (let q = 0; q < 8; q++) { const h = v3([b[q & 1 ? 3 : 0], b[q & 2 ? 4 : 1], b[q & 4 ? 5 : 2]]).dot(a.d); lo = Math.min(lo, h); hi = Math.max(hi, h); } return stretch(o, a.d, -l / Math.max(.01, hi - lo), qa.copy(a.d).multiplyScalar(hi)); }
-    case 'swing': case 'slide': { let x = C[a.on] ?? 0; if (a.gear && A(C.shift_x - GATE[a.gear[0]][0]) > .5) x = 0; if (a.span) x = clamp((x - a.span[0]) / (a.span[1] - a.span[0])); if (a.ease === 'crank') x = (1 - Math.cos(Math.PI * x)) / 2; if (a.k === 'slide') return o.makeTranslation(a.d.x * x, a.d.y * x, a.d.z * x); const [f, t] = a.deg, T = P[i].nd?.table; return about(o, a.ax, a.pt, T?.length && NEEDLE[a.on] ? table(T, NEEDLE[a.on]()) : f + (t - f) * (TWO.includes(a.on) ? (x + 1) / 2 : x)); }
+    case 'swing': case 'slide': { let x = C[a.on] ?? 0; if (a.round && BACK[a.on]) x = 2 - x; if (a.gear && !a.gear.some(q => { const p = GATE[q.toUpperCase()]; return p && A(C.shift_x - p[0]) <= .5 && p[1] * C.shift_y >= 0; })) x = 0; if (a.span) x = clamp((x - a.span[0]) / (a.span[1] - a.span[0])); if (a.ease === 'crank') x = (1 - Math.cos(Math.PI * x)) / 2; if (a.k === 'slide') return o.makeTranslation(a.d.x * x, a.d.y * x, a.d.z * x); const [f, t] = a.deg, T = P[i].nd?.table; return about(o, a.ax, a.pt, T?.length && NEEDLE[a.on] ? table(T, NEEDLE[a.on]()) : f + (t - f) * (TWO.includes(a.on) ? (x + 1) / 2 : x)); }
     case 'link': { const p = a.f.p.clone(), q = a.to.p.clone(), d0 = q.clone().sub(p), L = d0.length() || 1; d0.divideScalar(L); if (a.f.i >= 0 && MAT[a.f.i]) p.applyMatrix4(matrix(a.f.i, depth + 1)); if (a.to.i >= 0 && MAT[a.to.i]) q.applyMatrix4(matrix(a.to.i, depth + 1)); const d1 = q.sub(p), l = d1.length() || 1; d1.divideScalar(l);
       o.makeRotationFromQuaternion(qt.setFromUnitVectors(d0, d1)); const e = o.elements, c = a.f.p; e[12] = p.x - e[0] * c.x - e[4] * c.y - e[8] * c.z; e[13] = p.y - e[1] * c.x - e[5] * c.y - e[9] * c.z; e[14] = p.z - e[2] * c.x - e[6] * c.y - e[10] * c.z; if (a.squash) o.multiply(stretch(m3, d0, l / L - 1, c)); return o; }
   }
@@ -165,13 +165,14 @@ function place() {
 
 /* ---------------------------------------------------------------- the car runs */
 var s = M.newCar(Q.get('ecu') === 'ours' ? 'ours' : 'stock'); let held = '', latch = 0, slow = .02, hand = 0, was = '', seen = null, simT = 0;
-const MOTOR = DYN.filter(i => ANIM[i]?.some(a => a.k === 'spin' && (a.of === 'motor' || a.of === 'fan'))).map(i => { const w = (P[i].w || []).filter(x => BY[x]); return [i, w.length ? w : ['fan1']]; });
+const MOTOR = DYN.filter(i => ANIM[i]?.some(a => a.k === 'spin' && (a.of === 'motor' || a.of === 'fan'))).map(i => { const w = (P[i].w || []).filter(x => BY[x]); const a = ANIM[i].find(a => a.with), q = a && P[ID.get(a.with)]?.a; return [i, w.length ? w : ['fan1'], q ? ([q].flat()[0].ratio ?? 1) / (a.ratio ?? 1) : 0]; });          // the last: driven by the engine through this pulley while its clutch has current
 const CLEAR = /^(h_|r_[lr]$|lp_|fog|dome|trunkl|ill|l_hi)/, AMBER = /^(t_|pk_|fm_|l_ret|l_mil|l_abs)/, DIM = /^(tl_|pk_|fm_|rm_)/;
 const bright = id => A(s.i[id]) < .002 ? 0 : Math.min(1, Math.pow(A(s.v[BY[id].a] - s.v[BY[id].b]) / 12.8, 3) * (DIM.test(id) ? .42 : 1));
 const LAMPS = P.map((p, i) => [i, (p.w || []).filter(w => BY[w]?.type === 'lamp')]).filter(x => x[1].length);
 function lamps() {
   let c = false; for (const [i, l] of LAMPS) { let r = 0, a = 0, w = 0, all = 0; for (const id of l) { const b = bright(id); all = Math.max(all, b); if (CLEAR.test(id)) w = Math.max(w, b); else if (AMBER.test(id)) a = Math.max(a, b); else r = Math.max(r, b); } if (l.length === 1) r = a = w = all; else if (!l.some(id => CLEAR.test(id))) w = all; if (l.every(id => AMBER.test(id))) w = -w; if (g.setGlow(i, r, a, w)) c = true; } return c;
 }
+const SIX = q => { const p = P[ID.get('op_six_gear' + (q === 'R' ? '_r' : q))]; return p ? [p.a].flat()[0].ratio : 1; };          // main shaft of the six-speed gearbox by the gear that is in; its fifth is straight through
 const GATE = {N: [0, 0], 1: [1, -1], 2: [1, 1], 3: [0, -1], 4: [0, 1], 5: [-1, -1], R: [-1, 1]}, SPEED = {hood: 1.6, trunk: 2, door_l: 2, door_r: 2, top: .8, steer: 4, throttle: 9};
 // what a synchro ring does: while a gear goes in, the input side turns a few degrees until the dog teeth meet the gaps of the sleeve
 const DOGS = {1: 45, 2: 45, 3: 42, 4: 42, 5: 36, R: 36}; let slip = 0;
@@ -186,12 +187,12 @@ function run(dt) {
   if (A(C.shift_x - gx) > .02) { to.shift_y = 0; if (A(C.shift_y) > .05) to.shift_x = C.shift_x; }          // through neutral first
   for (const k in to) { const d = to[k] - C[k]; C[k] = A(d) < .003 ? to[k] : C[k] + d * Math.min(1, dt * (SPEED[k] || 7)); }
   { const up = clamp(s.lid * 2 - 1); if (g.setBeams(...['h_ll', 'h_lr', 'h_hl', 'h_hr'].map(x => bright(x) * up))) dirty = true; }
-  C.lids = s.lid; C.window_l = s.winLPos; C.window_r = s.winRPos; C.antenna = s.ant; C.wiper = .5 - .5 * Math.cos(s.wipePos * 2 * Math.PI);
+  C.lids = s.lid; C.window_l = s.winLPos; C.window_r = s.winRPos; C.antenna = s.ant; C.wiper = 1 - A(1 - 2 * s.wipePos); BACK.wiper = s.wipePos > .5; if (s.lid > .999) BACK.lids = true; else if (s.lid < .001) BACK.lids = false;
   // what turns: slowed down on screen, or turned by hand
   const R = s.gear === 'N' ? 0 : RATIO[s.gear] * (s.gear === 'R' ? -1 : 1), da = hand || (handOn ? 0 : s.rpm * 6 * dt * slow), road = hand || handOn ? 0 : s.speed / 3.6 / .288 / rad * dt * slow * Math.sign(R || 1); hand = 0;
-  const di = !s.clutch ? da : R ? road * FINAL * R : 0, dout = R && !s.clutch ? di / R : road * FINAL; ang.crank += da; ang.input += di + syncTeeth(R, dt); ang.output += dout; ang.wheel += dout / FINAL;
-  const H = hooks._.hold; if (H) { for (const k in H) if (k in C) C[k] = H[k]; else if (k === 'motor') Object.keys(H.motor).forEach(id => { ang.motor[ID.get(id)] = H.motor[id]; }); else if (k in ang) ang[k] = H[k]; const h = JSON.stringify(H); if (h !== held) { held = h; force = true; } }
-  let spin = !!(da || di || dout || A(slip) > .001); for (const [i, w] of MOTOR) if (w.some(x => A(s.i[x]) > .3)) { ang.motor[i] = (ang.motor[i] || 0) + 3600 * dt * Math.max(slow, .04); spin = true; }
+  const di = !s.clutch ? da : R ? road * FINAL * R : 0, dout = R && !s.clutch ? di / R : road * FINAL; ang.crank += da; ang.input += di + syncTeeth(R, dt); ang.output += dout; ang.wheel += dout / FINAL; ang.six += R && !s.clutch ? di * SIX(s.gear) : dout;
+  const H = hooks._.hold; if (H) { for (const k in H) if (k in C) { C[k] = H[k]; if (k in BACK && (BACK[k] = H[k] > 1)) C[k] = 2 - H[k]; } else if (k === 'motor') Object.keys(H.motor).forEach(id => { ang.motor[ID.get(id)] = H.motor[id]; }); else if (k in ang) ang[k] = H[k]; const h = JSON.stringify(H); if (h !== held) { held = h; force = true; } }
+  let spin = !!(da || di || dout || A(slip) > .001); for (const [i, w, geared] of MOTOR) { const q = w.find(x => A(s.i[x]) > .3); if (q) { ang.motor[i] = (ang.motor[i] || 0) + (geared ? da * geared : Math.sign(s.i[q]) * 3600 * dt * Math.max(slow, .04)); spin = true; } }
   const now = CTL.map(k => C[k].toFixed(3)).join(), moved = now !== was; was = now; if (!moved && !force && !spin) return; const all = force; place(); if (mode.strokes) gases();
   if (moved || all) redraw(true); else { if (!seen && still > 5) seen = g.look(); if (!seen || mode.strokes || [...SPIN].some(i => seen.has(i))) redraw(); }     // only hidden pieces turn: the picture can stay; the shadows wait for the next stop
 }

@@ -126,7 +126,7 @@ def both(ids):                         # right-hand pieces are mirrored left-han
     for i in ids: slim(i + '_l')
     for i in ids:
         o = mirror(PARTS[i + '_l'], i + '_r'); PARTS[i + '_r'] = o
-        if i == 'tr_scuff_plate':          # the script is laid for the right side; turn it round on the left so that it reads from outside there, too
+        if i == 'tr_scuff_plate' and YEAR < 1999:          # the script is laid for the right side; turn it round on the left so that it reads from outside there, too
             me = PARTS[i + '_l'].data; bm = bmesh.new(); bm.from_mesh(me); q = [f for f in bm.faces if me.materials[f.material_index].name.startswith('label_white')]; vs = {v for f in q for v in f.verts}; m2 = min(v.co.y for v in vs) + max(v.co.y for v in vs)
             for v in vs: v.co.y = m2 - v.co.y
             bmesh.ops.reverse_faces(bm, faces=q); bm.to_mesh(me); bm.free()
@@ -314,8 +314,9 @@ def seat():
     w += [tube(smooth_path([Bk(.0335, t, b_c(t) - b_h(t) + .0085) for t in (.56, .45, .3, .12, .02)]), .0045, 'black_plastic', 10), box(V((XS + .0335, 1.512, .206)), (.014, .022, .010), 'white_plastic', .001), box(V((XS + .0335, 1.522, .213)), (.005, .010, .003), 'white_plastic', .0005)]
     part('tr_seat_speaker_lead_l', *w)
 
+    seat_hard()
+def seat_hard():                       # everything under the covers, then both seats are put in their places
     # pressed frames
-    def pan(t): return V((0, 0, 0))
     rows = []
     for t in [-.035 + (.800 + .035) * k / 40 for k in range(41)]:   # back bucket: pressed shell behind the foam with turned-in flanges
         w_ = b_w(t) - .012 - .004 * ss(.30, .05, t) - (.05 * ss(.74, .80, t)); d = b_c(t) - b_h(t) + .010; fl = .040 if t < .55 else .030; dish = .007 * (1 if .06 < t < .30 or .38 < t < .52 else 0) ; r = []
@@ -370,21 +371,23 @@ def seat():
     part('tr_seat_recliner_return_spring_l', spring((O.x + .0165, 1.545, .2435), (O.x + .0165, 1.512, .2435), .0042, .0009, 11, 'zinc', 6), tube(fillet_path([V((O.x + .0165, 1.512, .2435)), V((O.x + .0165, 1.508, .2475)), V((O.x + .0165, 1.5055, .2475))], .001), .0006, 'zinc', 6))
     part('tr_seat_recliner_bolts_l', bolt((O.x + .0018, 1.532, .250), X, .010, .018), bolt((O.x + .0018, 1.345, .234), X, .010, .018))
     # plastic covers of the recliner
-    ol = [bt(.215, .030), bt(.215, -.030), bt(.10, -.048), (1.566, .300), (1.560, .232), (1.500, .216), (1.320, .213), (1.308, .222), (1.312, .236), (1.375, .262), (1.420, .300), bt(.06, .052), bt(.13, .040)]
-    m = lambda th, x, g=0: round_poly(ol, .018, 5)
-    O2 = m(0, 0); rows = []
-    O2 = [(p.x, p.y) for p in resample([(a, b, 0) for a, b in O2], 120, True)]
-    def inset(i, d):
-        a, b, c_ = V((*O2[i - 1], 0)), V((*O2[i], 0)), V((*O2[(i + 1) % len(O2)], 0)); t = (c_ - a).normalized(); n_ = V((t.y, -t.x, 0)); q = b + n_ * d; area = sum(O2[k - 1][0] * O2[k][1] - O2[k][0] * O2[k - 1][1] for k in range(len(O2)))
-        return b + n_ * d * (-1 if area > 0 else 1)
-    prof = [(0.0012, -.016), (0, -.012), (0, .004), (.0008, .0120), (.0030, .0168), (.0070, .0190), (.0160, .0200)]
-    for dn_, xx in prof: rows.append([V((O.x + .012 + xx, *inset(i, dn_)[:2])) for i in range(len(O2))])
-    cv0 = grid_mesh('cv0', rows, True, False, 'black_plastic'); in_ = [(p.y, p.z) for p in rows[-1]]
-    face = plate(in_, .0006, (O.x + .012 + .0200, 0, 0), Y, Z, (), 'black_plastic', .0001)
-    slot = plate(round_poly([(1.450, .232), (1.355, .228), (1.355, .252), (1.450, .258)], .004), .012, (O.x + .032, 0, 0), Y, Z, (), 'black_plastic', .0001); cut(face, slot)
-    lip = tube([V((O.x + .0322, p.x, p.y)) for p in resample([(a, b, 0) for a, b in round_poly([(1.450, .232), (1.355, .228), (1.355, .252), (1.450, .258)], .004)], 40, True)], .0012, 'black_plastic', 8, closed=True)
-    dome = lathe([(.018, .046), (.0205, .0452), (.0225, .0435), (.0228, .0405), (.0216, .0395), (.0216, .0375), (.0230, .0365), (.0236, .030), (.0238, .006), (.0225, .0055), (.0215, 0)], (O.x + .012, *pv), X, 72, 'black_plastic')
-    part('tr_seat_recliner_cover_l', cv0, face, lip, dome, screw((O.x + .0350, *pv), X, .004, 'steel_dark', .02), smooth=40)
+    if YEAR > 1998: recliner_cover_nb(bt, pv, O)
+    else:
+        ol = [bt(.215, .030), bt(.215, -.030), bt(.10, -.048), (1.566, .300), (1.560, .232), (1.500, .216), (1.320, .213), (1.308, .222), (1.312, .236), (1.375, .262), (1.420, .300), bt(.06, .052), bt(.13, .040)]
+        m = lambda th, x, g=0: round_poly(ol, .018, 5)
+        O2 = m(0, 0); rows = []
+        O2 = [(p.x, p.y) for p in resample([(a, b, 0) for a, b in O2], 120, True)]
+        def inset(i, d):
+            a, b, c_ = V((*O2[i - 1], 0)), V((*O2[i], 0)), V((*O2[(i + 1) % len(O2)], 0)); t = (c_ - a).normalized(); n_ = V((t.y, -t.x, 0)); q = b + n_ * d; area = sum(O2[k - 1][0] * O2[k][1] - O2[k][0] * O2[k - 1][1] for k in range(len(O2)))
+            return b + n_ * d * (-1 if area > 0 else 1)
+        prof = [(0.0012, -.016), (0, -.012), (0, .004), (.0008, .0120), (.0030, .0168), (.0070, .0190), (.0160, .0200)]
+        for dn_, xx in prof: rows.append([V((O.x + .012 + xx, *inset(i, dn_)[:2])) for i in range(len(O2))])
+        cv0 = grid_mesh('cv0', rows, True, False, 'black_plastic'); in_ = [(p.y, p.z) for p in rows[-1]]
+        face = plate(in_, .0006, (O.x + .012 + .0200, 0, 0), Y, Z, (), 'black_plastic', .0001)
+        slot = plate(round_poly([(1.450, .232), (1.355, .228), (1.355, .252), (1.450, .258)], .004), .012, (O.x + .032, 0, 0), Y, Z, (), 'black_plastic', .0001); cut(face, slot)
+        lip = tube([V((O.x + .0322, p.x, p.y)) for p in resample([(a, b, 0) for a, b in round_poly([(1.450, .232), (1.355, .228), (1.355, .252), (1.450, .258)], .004)], 40, True)], .0012, 'black_plastic', 8, closed=True)
+        dome = lathe([(.018, .046), (.0205, .0452), (.0225, .0435), (.0228, .0405), (.0216, .0395), (.0216, .0375), (.0230, .0365), (.0236, .030), (.0238, .006), (.0225, .0055), (.0215, 0)], (O.x + .012, *pv), X, 72, 'black_plastic')
+        part('tr_seat_recliner_cover_l', cv0, face, lip, dome, screw((O.x + .0350, *pv), X, .004, 'steel_dark', .02), smooth=40)
     ix = -.227; I = XS + ix
     ilow = round_poly([(1.545, .224), (1.430, .220), (1.428, .236), (1.470, .256), (1.484, .330), (1.505, .350), (1.527, .335), (1.545, .270)], .010); iarm = round_poly([bt(-.02, .018), bt(.09, .018), bt(.115, .008), bt(.115, -.018), bt(.09, -.024), bt(-.02, -.018)], .008)
     part('tr_seat_hinge_l', pl(ilow, I, ho=[(*pv, .007)]), pl(iarm, I + .0062), bolt((I - .002, *pv), -X, .010, .014), cyl((I + .008, *pv), (I - .001, *pv), .011, 'steel', 24, bevel=.0008), bolt((I + .0045, *bt(.095, -.004)), -X, .007, .02), bolt((I - .0018, 1.530, .236), -X, .008, .016), bolt((I - .0018, 1.445, .2285), -X, .008, .016))
@@ -431,7 +434,7 @@ def seat():
         if k.startswith(('tr_seat', 'tr_headrest')) and 'rail_lower' not in k:
             for v in o.data.vertices: v.co.y -= .022
     both(ids)
-if 'seat' in DO: seat()
+if 'seat' in DO and YEAR < 1999: seat()
 def script(size, f, r=.0009, material='vinyl_dash', seg=6):
     """The word Miata in a running hand; f(a, b) places it (a along the line, b up), size = height of the capital."""
     st = [[(-1.62, .02), (-1.56, .10), (-1.46, .55), (-1.36, .98), (-1.30, 1.0), (-1.27, .62), (-1.24, .28), (-1.10, .62), (-.92, .98), (-.86, .98), (-.88, .55), (-.90, .12), (-.82, 0), (-.70, .14), (-.60, .40), (-.63, .16), (-.55, .0), (-.42, .10), (-.30, .32)],
@@ -540,7 +543,12 @@ def door():
     cy, cz = (CY0 + CY1) / 2, (CZ0 + CZ1) / 2; bo = [(cy + (y - cy) * .985, cz + (z - cz) * .972) for y, z in DOOR_OUT]
     clips = [Dp(*p) for p in [(1165, 470), (1125, 650), (1000, 700), (800, 700), (590, 695), (300, 690), (110, 685), (40, 600), (40, 420)]]; clips = [(cy + (y - cy) * .965, cz + (z - cz) * .95) for y, z in clips]
     bd = plate(bo, .0025, (.7005, 0, 0), Y, Z, [(SPK[0], SPK[1], .064 * KS), stadium(HDL[0], HDL[1], .0680, .0260, 32), (*Dp(440, 590), .012)], 'gasket', .0004)
-    part('tr_door_board_l', hang(bd, .7032), *[lathe([(-.001, .009), (.0015, .009), (.002, .004), (.005, .004), (.0075, .0062), (.0135, .0025), (.0140, 0)], (XD(z) - .0014, y, z), X, 16, 'white_plastic') for y, z in clips])
+    bd = hang(bd, .7032); zt_ = max(v.co.z for v in bd.data.vertices); bd.data.materials.append(mat('vinyl_dash'))      # the skin of the card is folded over the board's edge
+    bm = bmesh.new(); bm.from_mesh(bd.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, zt_ - .012), plane_no=(0, 0, 1))
+    for f_ in bm.faces:
+        if f_.calc_center_median().z > zt_ - .012: f_.material_index = len(bd.data.materials) - 1
+    bm.to_mesh(bd.data); bm.free()
+    part('tr_door_board_l', bd, *[lathe([(-.001, .009), (.0015, .009), (.002, .004), (.005, .004), (.0075, .0062), (.0135, .0025), (.0140, 0)], (XD(z) - .0014, y, z), X, 16, 'white_plastic') for y, z in clips])
     # arm rest and pull: one moulding; padded upper part, hollow for the fingers behind it, lower part set back
     def sect(p, tdir, a, b, sq=3.0, n=30, dip=0, low=0):
         u = X.cross(tdir).normalized(); o = []
@@ -641,7 +649,7 @@ def door():
     ks = [k for k in list(PARTS) if k.startswith('tr_door') and k.endswith('_l')]
     for k in ks: fit_door(PARTS[k])
     both([k[:-2] for k in ks])
-if 'door' in DO: door()
+if 'door' in DO and YEAR < 1999: door()
 # ---------------------------------------------------------------- window switches on the console's slope
 def switches():
     c = V((-.0125, 1.3795, .5085)); u = V((1, 0, 0)); v = V((0, .835, .550)).normalized(); w = u.cross(v); f = lambda a, b, d: c + u * a + v * b + w * d; M = Matrix((u, v, w)).transposed()      # flush in the slope of cabin's console
@@ -653,7 +661,7 @@ def switches():
             t = -1 + 2 * k / 14; h = .0062 + .0042 * abs(t) ** 2 - .0052 * max(0, abs(t) - .86) / .14; a = .0087 * (1 - .28 * max(0, abs(t) - .75) / .25)
             rows.append([f(x + p, t * .0180, d + .0012) for p, d in ((-a, -.002), (-a, h - .0022), (-a + .0006, h - .0008), (-a + .002, h), (0, h - .0004), (a - .002, h), (a - .0006, h - .0008), (a, h - .0022), (a, -.002))])
         part('tr_window_rocker_' + nm, grid_mesh('rk', rows, True, True, 'black_plastic_gloss'), cyl(f(x - .0085, 0, .001), f(x + .0085, 0, .001), .0016, 'steel', 10), smooth=50)
-if 'door' in DO: switches()
+if 'door' in DO and YEAR < 1999: switches()
 # ---------------------------------------------------------------- seat belts
 TWR = 1.800                                                                       # front face of the steel belt tower behind the door (shell)
 RC = V((.6125, TWR + .039, .574)); GD = V((.606, 1.772, .862)); AN = V((.6250, 1.655, .262))      # spool, guide, floor end
@@ -714,7 +722,7 @@ def belt():
     part('tr_buckle_latch_l', *[box(q(.148, 0, d), (.0020, .026, .060), 'zinc', .0008, rot=M3) for d in (-.0045, .0045)], box(q(.120, 0, 0), (.011, .020, .006), 'zinc', .0008, rot=M3), box(q(.158, -.002, .0010), (.0022, .012, .022), 'steel', .0006, rot=M3 @ Matrix.Rotation(.18, 3, 'Y')), box(q(.1665, -.002, -.0010), (.0070, .010, .0028), 'steel', .0006, rot=M3), cyl(q(.146, -.011, .0015), q(.146, .009, .0015), .0016, 'steel', 12), spring(q(.126, .006, 0), q(.170, .006, 0), .0028, .0006, 12, 'steel', 6))
     both([k[:-2] for k in list(PARTS) if k.startswith(('tr_belt', 'tr_buckle')) and k.endswith('_l')])
     part('tr_buckle_switch_l', box(q(.140, .0125, .0), (.0085, .0050, .014), 'white_plastic', .0006, rot=M3), box(q(.1495, .0125, 0), (.0008, .0035, .008), 'copper', .0001, rot=M3), *[tube(smooth_path([q(.133, .0125, s), q(.112, .009, s * 1.4), q(.07, .0062, s * 1.2), q(.02, .010, s * 1.2), B0 + V((.012, -.02, 0)) + Y * s * 1.2]), .0009, m, 6) for s, m in ((-.0018, 'wire_L/W'), (.0018, 'wire_B'))])
-if 'belt' in DO: belt()
+if 'belt' in DO and YEAR < 1999: belt()
 # ---------------------------------------------------------------- carpets and hard trim in the cabin
 FL = FLOOR_Z + .0045; (BY0, BZ0), (BY1, BZ1) = BULKHEAD; SHF = .655      # rear shelf over the tank, from Mazda's side elevation
 def tw(y): return curve([(.40, .252), (.60, .238), (.72, .222), (.90, .200), (1.15, .165), (1.4, .152), (1.7, .148)])(y)       # half width of the tunnel, covered
@@ -789,7 +797,7 @@ def carpet():
         def side_(s):
             xe = max(.0008, XE(y, s) + .002 if YC0 < y < YC1 and z0 < .492 else 0); ze = float(np.interp(xe, [q[0] for q in half[:6]], [q[1] for q in half[:6]])); pts = [(xe, ze)] + [q for q in half if q[0] > xe + .008]
             P = [V((x + (.0150 * lv * ss(.118, .136, x) * ss(.24, .215, x) if s > 0 else 0) + .012 * ss(1.64, 1.70, y) * ss(.09, .12, x) * ss(.26, .18, x), y - .0165 * ss(1.735, 1.785, y) * ss(.180, .160, x), max(z, z0) + .0120 * ss(1.735, 1.785, y) * ss(.180, .160, x) + .010 * math.exp(-((y - .693) / .028) ** 2) * ss(t + .015, t + .04, x) + (b * ss(t + .015, t + .05, x) * (ss(.640, .628, x) if k0 < .5 else ss(.590, .560, x)) if z < .27 else 0))) for x, z in pts]; R_ = [V((s * q.x, q.y, max(q.z, seat_top(s * q.x, q.y)))) for q in resample(smooth_path(P, 4), 62)]
-            if s < 0 and ia < ip < ib and YEAR > 1995:
+            if s < 0 and ia < ip < ib and 1995 < YEAR < 1999:
                 for q in R_: k = ss(-.160, -.186, q.x); q.y += (box_[ip - ia].y - y) * k; q.z += (box_[ip - ia].z - max(z0, FL)) * k
             return R_
         rows.append(side_(-1)[::-1] + side_(1))
@@ -807,7 +815,10 @@ def carpet():
             if h and abs(c.x) < abs(h.x) + .0092: c.x = h.x + q * .0092
         s = {61: -1, 62: 1}.get(i)
         if s and YC0 < c.y < YC1 and c.z < .500: c.x = s * (XE(c.y, s) + .0008)
-    part('tr_carpet_main', rug(rows, .0056, snap=butt, holes=hole, on=(FLOORS, cabin, .0092, .055, 6, 2, lambda p: (0 if seat_top(p.x, p.y) else 1) * (1 - edge_on(p.y) * ss(.545, .570, abs(p.x))) * (1 - ss(1.140, 1.175, p.y) * ss(1.330, 1.300, p.y) * ss(.095, .110, p.x) * ss(.30, .27, p.x) * ss(.225, .245, p.z)) * (1 - ss(1.605, 1.625, p.y) * ss(-.150, -.175, p.x) * (YEAR > 1995)) * (1 - ss(1.66, 1.70, p.y) * ss(.180, .160, abs(p.x))) * (1 - ss(.525, .495, p.y) * ss(.32, .28, abs(p.x)) * ss(.30, .33, p.z)))), smooth=60)
+    rear_mat = lambda c: YEAR > 1998 and c.z > FL + .028 and c.y > BY0 + (c.z - BZ0) * (BY1 - BY0) / (BZ1 - BZ0) - .034      # 1999-2005: the rear wall has a mat of its own, open over the tunnel
+    rug_ = lambda no: rug(rows, .0056, snap=butt, holes=lambda c: hole(c) or no(c), on=(FLOORS, cabin, .0092, .055, 6, 2, lambda p: (0 if seat_top(p.x, p.y) else 1) * (1 - edge_on(p.y) * ss(.545, .570, abs(p.x))) * (1 - ss(1.140, 1.175, p.y) * ss(1.330, 1.300, p.y) * ss(.095, .110, p.x) * ss(.30, .27, p.x) * ss(.225, .245, p.z)) * (1 - ss(1.605, 1.625, p.y) * ss(-.150, -.175, p.x) * (1995 < YEAR < 1999)) * (1 - ss(1.66, 1.70, p.y) * ss(.180, .160, abs(p.x))) * (1 - ss(.525, .495, p.y) * ss(.32, .28, abs(p.x)) * ss(.30, .33, p.z))))
+    part('tr_carpet_main', rug_(rear_mat), smooth=60)
+    if YEAR > 1998: part('tr_carpet_rear', rug_(lambda c: not rear_mat(c)), smooth=60)
     cut_box(PARTS['tr_carpet_main'], (.1125, .1530), (1.186, 1.296), (.425, .60))      # slot for the hand brake lever
     for a, b in feet: cut_box(PARTS['tr_carpet_main'], (a - .0190, a + .0190), (b - .0190, b + .0190), (.19, .32))      # round the seat bolts
     # brace bar: grained foam over the steel tube, bent forward at both ends into plastic covers that run to the belt towers
@@ -818,9 +829,9 @@ def carpet():
     for i, p in enumerate(full):
         t = (full[min(len(full) - 1, i + 1)] - full[max(0, i - 1)]).normalized(); e = min(i, len(full) - 1 - i) / 14; k = ss(1, 0, e); g_ = .93 if i in (0, len(full) - 1) else 1
         rows.append(barsec(p, t, (.0215 + .0035 * k) * g_, (.0215 - .0045 * k) * g_, 2.0 + 2.4 * k))
-    if YEAR > 1993: part('tr_brace_pad', grid_mesh('bp', rows, True, True, 'vinyl_dash'), *[tube([V((s_ * x, E0.y - .0125, E0.z - .0176)) for x in (0, .2, .455)], .0006, 'vinyl_dash', 5) for s_ in (1, -1)], smooth=60)
+    if 1993 < YEAR < 1999: part('tr_brace_pad', grid_mesh('bp', rows, True, True, 'vinyl_dash'), *[tube([V((s_ * x, E0.y - .0125, E0.z - .0176)) for x in (0, .2, .455)], .0006, 'vinyl_dash', 5) for s_ in (1, -1)], smooth=60)
     ar = [barsec(sm.lerp(E1 + ua * .012 + Z * .002, k), ua, .0262 * g_, .0172 * g_, 6.5, 40) for k, g_ in ((.004, .96), (.012, 1), (.25, 1.0), (.5, 1.0), (.75, 1.0), (.965, .99), (1.0, .90))]; ao = grid_mesh('ar', ar, True, True, 'black_plastic'); sew(ao, [], None, ['black_plastic'], fine=.02, wrinkle=0)
-    if YEAR > 1993: part('tr_brace_arm_l', ao, screw(sm.lerp(E1, .6) - Z * .0168, -Z, .0045, 'steel_dark', .012), smooth=40)
+    if 1993 < YEAR < 1999: part('tr_brace_arm_l', ao, screw(sm.lerp(E1, .6) - Z * .0168, -Z, .0045, 'steel_dark', .012), smooth=40)
     # side cover: closes the space between belt tower and shelf; its long sloping edge is rolled over
     yt = [(1.792, .828), (1.875, .820), (1.900, .800), (1.930, .7745), (1.958, .7660), (2.158, .6900)]; yb = [(1.792, .600), (1.846, .640), (1.870, .662), (2.050, .676), (2.095, .690), (2.158, .686)]
     wx = lambda y: float(np.interp(y, [1.792, 1.850, 1.905, 2.158], [.5535, .5530, .5190, .5125])); rows = []
@@ -829,19 +840,19 @@ def carpet():
         rows.append(q + [V((x + ro * (1 - cos(a)), y + ro * .35 * sin(a), zt - ro + ro * sin(a))) for a in (.5, 1.0, 1.57)] + [V((x + ro + .010 * ss(1.86, 1.95, y) + .0006, y + ro * .35, zt - .0006)), V((x + ro + .013 * ss(1.86, 1.95, y) + .0008, y + ro * .3, zt - .008 * ss(1.86, 1.95, y) - .001))])
     q_ = grid_mesh('sw', rows, False, False, 'black_plastic'); mod(q_, 'SOLIDIFY', thickness=.0024, offset=0); apply(q_)
     part('tr_shelf_side_l', q_, screw(V((wx(1.955) - .0012, 1.955, .722)), -X, .007, 'steel_dark', .016), lathe([(0, .0098), (.0012, .0098), (.0018, .0080), (.0018, 0)], V((wx(1.955) - .0012, 1.955, .722)), -X, 24, 'black_plastic'), smooth=45)
-    both((['tr_brace_arm'] if YEAR > 1993 else []) + ['tr_shelf_side'])
+    both((['tr_brace_arm'] if 1993 < YEAR < 1999 else []) + ['tr_shelf_side'])
     # one large carpet on the shelf: up the step behind the seats, over the steel plate and the boot's front wall to the rear deck
     sh = []; pw = resample(fillet_path([(0, 1.8050, .5440), (0, 1.856, .668), (0, 2.060, .684), (0, 2.120, .720), (0, 2.392, .736), (0, 2.442, .752), (0, 2.449, .790)], .022, 6), 74)
     for p in pw:
         wd = .5075 + .022 * ss(1.90, 1.84, p.y); sh.append([V((wd * (-1 + 2 * k / 84), p.y, p.z + .010 * ss(.955, 1, abs(-1 + 2 * k / 84)) * ss(1.845, 1.86, p.y))) for k in range(85)])
     top_ = lambda p, n: p + V((0, -.055, .085))
-    o = rug(sh, .0062, seed=3, on=(('sh_shelf_cover', 'sh_boot_partition', 'sh_bulkhead', 'sh_wheelhouse', 'sh_floor_rear'), top_, .0070, .05)); T = bvh(o); at = lambda x, y: T.ray_cast(V((x, y, .9)), -Z)[0]; pins = []
+    o = rug(sh, .0062, seed=3, on=(('sh_shelf_cover', 'sh_boot_partition', 'sh_bulkhead', 'sh_wheelhouse', 'sh_floor_rear'), top_, .0070, .05, 6, 2, lambda p: 1 - ss(.10, .055, abs(abs(p.x) - .475)) * ss(2.25, 2.29, p.y))); T = bvh(o); at = lambda x, y: T.ray_cast(V((x, y, .9)), -Z)[0]; pins = []
     for y, xs_ in ((1.900, (-.40, -.20, 0, .20, .40)), (2.150, (-.46, .46)), (2.385, (-.43, -.215, 0, .215, .43))):
         for x in xs_:
             h = at(x, y)
             if h: pins += [lathe([(-.001, .0034), (.0012, .0036), (.0020, .0050), (.0016, .0068), (-.0006, .0076)], h, Z, 20, 'steel'), cyl(h - Z * .004, h + Z * .0006, .0036, 'steel_dark', 14)]
     edge = [q + V((0, -.001, 0)) for q in (T.ray_cast(V((-.52 + 1.04 * k / 60, 1.70, .5490)), Y, .3)[0] for k in range(61)) if q]
-    part('tr_carpet_shelf', o, tube(edge, .0032, 'cloth_seat', 8), *pins, smooth=60)
+    part('tr_carpet_shelf', cut(o, [box((x, 2.400, .790), (.079, .160, .170), 'carpet', 0) for x in (.475, -.475)]), tube(edge, .0032, 'cloth_seat', 8), *pins, smooth=60)      # round the pockets of the hinges of the trunk lid
     # floor mats with the script and heel pad, guard beside the pedals
     mz = FL + .0092
     for s, nm in ((1, 'l'), (-1, 'r')):
@@ -855,16 +866,18 @@ def carpet():
         t = (k + .5) / 6; a = (.636, .285 + .135 * t); b = (.793 - .075 * max(0, t - .25), .2525 + .0945 * t); gd.append(strap([pl(a[0] + (b[0] - a[0]) * j / 14, a[1] + (b[1] - a[1]) * j / 14, .001) for j in range(15)], .0085, Z, .004, 'black_plastic'))
     part('tr_carpet_guard', *gd, smooth=50)
     # scuff plates
-    y0, y1 = .702, 1.690; tz = lambda x: .3105 - (x - .662) * .1957                # tread of the steel step
-    pf = [(.6478, .3140), (.6476, .3270), (.6486, .3350), (.6520, .3388), (.6560, .3398), (.6595, .3386), (.6618, .3350), (.6628, .3270), (.6645, .3185), (.6680, .3142)] + [(x, tz(x) + .0032) for x in (.676, .690, .704, .718, .728)] + [(.7345, .3000), (.7378, .2965), (.7390, .2905)]
-    ys = [y0, y0 + .003] + [y0 + .003 + (y1 - y0 - .006) * k / 16 for k in range(1, 17)] + [y1]
-    sc = grid_mesh('sc', [[V((a, y, b - (.0022 if y in (y0, y1) else 0))) for a, b in pf] for y in ys], False, False, 'black_plastic'); mod(sc, 'SOLIDIFY', thickness=.0024, offset=0); apply(sc); o = [sc]
-    mid = (y0 + y1) / 2; zz = lambda x: tz(x) + .0044
-    for j in range(13):                                          # fine ribs along the tread, left out round the name plate
-        x = .6755 + .0044 * j
-        for a, b in (((y0 + .012, mid - .125), (mid + .125, y1 - .012)) if .685 < x < .722 else ((y0 + .012, y1 - .012),)): o.append(tube([V((x, a, zz(x) - .0009)), V((x, a + .004, zz(x) + .0001)), V((x, b - .004, zz(x) + .0001)), V((x, b, zz(x) - .0009))], .0009, 'black_plastic', 6))
-    o.append(tube([V((a, b, zz(a) - .0002)) for a, b in round_poly([(.687, mid - .118), (.7205, mid - .118), (.7205, mid + .118), (.687, mid + .118)], .0165)], .0008, 'black_plastic', 6, closed=True)); o += script(.0165, lambda a, b: V((.7110 - b, mid - a, zz(.7110 - b) + .0001)), .0010, 'label_white')
-    part('tr_scuff_plate_l', *o, *[screw(V((.6725, y, zz(.6725) - .0010)), Z, .0045, 'steel_dark', .014) for y in (.966, 1.156, 1.40, 1.640, .72)], *[box((.700, y, tz(.700) - .0045), (.0035, .009, .012), 'white_plastic', .001) for y in (.817, 1.097, 1.477)], smooth=32)
+    if YEAR > 1998: scuff_nb()
+    else:
+        y0, y1 = .702, 1.690; tz = lambda x: .3105 - (x - .662) * .1957                # tread of the steel step
+        pf = [(.6478, .3140), (.6476, .3270), (.6486, .3350), (.6520, .3388), (.6560, .3398), (.6595, .3386), (.6618, .3350), (.6628, .3270), (.6645, .3185), (.6680, .3142)] + [(x, tz(x) + .0032) for x in (.676, .690, .704, .718, .728)] + [(.7345, .3000), (.7378, .2965), (.7390, .2905)]
+        ys = [y0, y0 + .003] + [y0 + .003 + (y1 - y0 - .006) * k / 16 for k in range(1, 17)] + [y1]
+        sc = grid_mesh('sc', [[V((a, y, b - (.0022 if y in (y0, y1) else 0))) for a, b in pf] for y in ys], False, False, 'black_plastic'); mod(sc, 'SOLIDIFY', thickness=.0024, offset=0); apply(sc); o = [sc]
+        mid = (y0 + y1) / 2; zz = lambda x: tz(x) + .0044
+        for j in range(13):                                          # fine ribs along the tread, left out round the name plate
+            x = .6755 + .0044 * j
+            for a, b in (((y0 + .012, mid - .125), (mid + .125, y1 - .012)) if .685 < x < .722 else ((y0 + .012, y1 - .012),)): o.append(tube([V((x, a, zz(x) - .0009)), V((x, a + .004, zz(x) + .0001)), V((x, b - .004, zz(x) + .0001)), V((x, b, zz(x) - .0009))], .0009, 'black_plastic', 6))
+        o.append(tube([V((a, b, zz(a) - .0002)) for a, b in round_poly([(.687, mid - .118), (.7205, mid - .118), (.7205, mid + .118), (.687, mid + .118)], .0165)], .0008, 'black_plastic', 6, closed=True)); o += script(.0165, lambda a, b: V((.7110 - b, mid - a, zz(.7110 - b) + .0001)), .0010, 'label_white')
+        part('tr_scuff_plate_l', *o, *[screw(V((.6725, y, zz(.6725) - .0010)), Z, .0045, 'steel_dark', .014) for y in (.966, 1.156, 1.40, 1.640, .72)], *[box((.700, y, tz(.700) - .0045), (.0035, .009, .012), 'white_plastic', .001) for y in (.817, 1.097, 1.477)], smooth=32)
     # front side trim (kick panel): blade with a rolled rear edge and a foot that hooks under the scuff plate
     K = [(a - .075, b) for a, b in round_poly([(.565, .318), (.512, .410), (.520, .610), (.640, .645), (.798, .640), (.806, .560), (.806, .430), (.800, .300), (.784, .262), (.665, .262)], [.03, .04, .04, .05, .03, .06, .02, .02, .02, .02], 6)]; K = [(p.x, p.y) for p in resample([(a, b, 0) for a, b in K], 110, True)]; c = (.60, .42); rw = []
     box__ = lambda a, b: .0165 * ss(.588, .604, a) * ss(.722, .703, a) * ss(.297, .312, b) * ss(.648, .634, b)
@@ -881,14 +894,15 @@ def carpet():
         d2 = min(DR(zq) + .018 - D1, .004); P = [(.7120, -.008 + d2), (.7105, -.004 + d2), (.7040, -.001 + d2), (.6900, .000 + d2)] + [(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + d * (1 - k * .55)) for a, b in zip(inn, tow)]; rows.append(resample(smooth_path([(a, D1 + b, zq) for a, b in P], 4), 44))
     top = [[p.lerp(V((min(.648, max(.560, p.x)), D1 + .122, QT + .003)), t) + Z * .006 * sin(pi * min(1, t * 1.4) * .5) for p in rows[-1]] for t in (.03, .10, .18, .26, .34, .42, .5, .6, .75, 1)]
     q_ = grid_mesh('qt', rows + top, False, False, 'black_plastic'); bm = bmesh.new(); bm.from_mesh(q_.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if (lambda c: (c.z < .600 and c.y > BY0 + (c.z - BZ0) * (BY1 - BY0) / (BZ1 - BZ0) - .012) or c.z > QT - .004 and abs(c.x - GD.x) < .0305 and 1.7690 < c.y < 1.7965)(f.calc_center_median())], context='FACES'); bm.to_mesh(q_.data); bm.free(); mod(q_, 'SOLIDIFY', thickness=.0025, offset=0)
-    apply(q_); YEAR < 1994 or cut_box(q_, (.50, .640), (1.838, 1.93), (.796, .87)); cut_box(q_, (.658, .76), (1.728, 1.93), (.690, .87))
+    apply(q_); 1993 < YEAR < 1999 and cut_box(q_, (.50, .640), (1.838, 1.93), (.796, .87)); cut_box(q_, (.658, .76), (1.728, 1.93), (.690, .87))
     lipq = tube([V((GD.x + a, 1.7830 + b, QT + .0062)) for a, b in round_poly([(-.0315, -.0150), (.0315, -.0150), (.0315, .0150), (-.0315, .0150)], .006, 4)], .0021, 'black_plastic', 8, closed=True)
     part('tr_quarter_trim_l', q_, lipq, *[lathe([(0, .0075), (.0015, .0070), (.0022, .0045), (.0024, 0)], V((.5578, D1 + .080, a)), -X, 18, 'black_plastic') for a in (.760, .715)], *[cyl((.700, D1 + .005 + sl(a), a), (.700, D1 + .016 + sl(a), a), .0045, 'white_plastic', 12) for a in (.46, .74)], smooth=45)
     both(['tr_scuff_plate', 'tr_kick_panel', 'tr_quarter_trim'])
     for v in PARTS['tr_kick_panel_r'].data.vertices: v.co.z = min(v.co.z, .498 + .30 * ss(.628, .646, v.co.y))      # cut lower in front, under the blower
-if 'carpet' in DO: carpet()
+if 'carpet' in DO and YEAR < 1999: carpet()
 # ---------------------------------------------------------------- boot
 SH = .5575; WF = TRUNK_FLOOR_Z + .0065
+SPZ = .6265                            # its height
 SPC = (-.264, 2.370)                   # middle of the spare wheel
 def pipe_way(u):                       # 1990-93: way of the cover's foot from the boot's front wall to the left wheel housing -> point, direction to the hidden side
     P = [V((a, b, 0)) for a, b in ((.262, 2.160), (.268, 2.250), (.312, 2.338), (.395, 2.390), (.462, 2.412), (.502, 2.462), (.532, 2.522), (.566, 2.566), (.622, 2.584))]; Q = smooth_path(P, 6); L = [0]
@@ -909,6 +923,27 @@ def pipe_cover():
     for u in (.16, .42):                                         # two feet screwed to the floor
         p, n = pipe_way(u); q = p - n * .016; ex += [box((q.x, q.y, SH + .0065), (.026, .030, .0016), 'black_paint', .0005), bolt((q.x, q.y, SH + .0073), Z, .006, .014, 'zinc_yellow')]
     part('tr_boot_pipe_cover', o, *ex, smooth=50)
+def spare_wheel():
+    # spare wheel flat on the raised floor, right front (Mazda's side elevation)
+    ax = V((0, 0, 1)); C = V((*SPC, SPZ))      # over the anchor plate on the bare boot floor (shell/bat96_27_167), front edge under the ledge; Mazda's side elevation agrees
+    ty = [(-.0440, .1810), (-.0500, .1860), (-.0545, .2000), (-.0575, .2200), (-.0560, .2370), (-.0500, .2490), (-.0430, .2540), (-.0400, .2558), (.0400, .2558), (.0430, .2540), (.0500, .2490), (.0560, .2370), (.0575, .2200), (.0545, .2000), (.0500, .1860), (.0440, .1810)]
+    tr = [lathe(ty + [(.040, .1785), (-.040, .1785)], C, ax, 96, 'tyre', closed=True)]
+    u = X; v = ax.cross(X).normalized(); tp = lambda a, r, d: C + (u * cos(a) + v * sin(a)) * r + ax * d
+    for d in (-.031, -.0155, 0, .0155, .031):                   # tread: ribs between narrow grooves, cut across
+        for k in range(60): a = TAU * (k + (.5 if abs(d) == .0155 else 0)) / 60; tr.append(loft([[tp(a + b, r, d + e) for b, e in ((-.044, -.0062), (.044, -.0062), (.044, .0062), (-.044, .0062))] for r in (.2545, .2583)], 'tyre'))
+    def around(txt, r, d, size, a0):
+        o = []; n = len(txt)
+        for i, ch in enumerate(txt):
+            if ch == ' ': continue
+            a = a0 - (i - n / 2) * size * .72 / r; o.append(text(ch, tp(a, r, d), size, u * sin(a) - v * cos(a), u * cos(a) + v * sin(a), .0005, 'tyre'))
+        return o
+    tr += around('T115/70D14', .2140, .0572, .016, pi / 2) + around('TEMPORARY USE ONLY', .2140, .0572, .012, -pi / 2)
+    part('tr_spare_tyre', *tr, smooth=40)
+    rim = lathe([(-.0560, .1870), (-.0545, .1885), (-.0525, .1870), (-.0505, .1795), (-.0400, .1770), (-.0300, .1765), (-.0220, .1640), (.0080, .1640), (.0200, .1760), (.0400, .1770), (.0505, .1795), (.0525, .1870), (.0545, .1885), (.0560, .1870), (.0530, .1775), (.0410, .1750), (.0210, .1738), (.0095, .1618), (-.0225, .1618), (-.0315, .1740), (-.0510, .1770), (-.0535, .1800)], C, ax, 84, 'black_paint' if YEAR > 1993 else 'primer_olive' if 'primer_olive' in MATS else 'zinc_yellow', closed=True)
+    disc = lathe([(-.0150, .1622), (-.0050, .1610), (.0060, .1520), (.0085, .1380), (.0060, .1180), (.0005, .1020), (.0020, .0900), (.0085, .0780), (.0090, .0400), (.0110, .0350), (.0160, .0305), (.0160, .0275), (.0085, .0275), (.0055, .0400), (.0050, .0760), (-.0015, .0890), (-.0030, .1020), (.0025, .1190), (.0050, .1380), (.0030, .1500), (-.0070, .1580), (-.0150, .1590)], C - ax * .024, ax, 84, 'black_paint', closed=True); dk = -.024
+    cut(disc, [cyl(tp(TAU * k / 4 + .4, .050, -.07), tp(TAU * k / 4 + .4, .050, .05), .0062, seg=20) for k in range(4)] + ([] if YEAR > 1998 else [cyl(tp(TAU * k / 8 + .2, .127, -.07), tp(TAU * k / 8 + .2, .127, .05), .0130, seg=20) for k in range(8)]))
+    part('tr_spare_rim', rim, disc, *[lathe([(.0070, .0095), (.0095, .0095), (.0100, .0064), (.0070, .0060)], tp(TAU * k / 4 + .4, .050, dk), ax, 20, 'black_paint', closed=True) for k in range(4)], tube([tp(1.2, .1690, .012), tp(1.2, .1600, .022), tp(1.2, .1555, .034)], .0040, 'rubber', 12), cyl(tp(1.2, .1555, .033), tp(1.2, .1520, .041), .0046, 'black_plastic', 14, bevel=.0008), smooth=40)
+    return ax, C, tp
 def boot():
     cx = curve([(2.05, .545), (2.45, .545), (2.62, .590), (2.80, .615), (2.915, .600)])
     way = resample(fillet_path([(0, 2.174, SH), (0, 2.500, SH), (0, 2.860, SH), (0, 2.872, SH + .010)], .030, 6), 108); rows = []; WELL = round_poly([(-.312, 2.534), (.312, 2.534), (.312, 2.893), (-.312, 2.893)], [.10, .15, .05, .05], 6)
@@ -951,28 +986,12 @@ def boot():
         for k in range(121):
             x = .585 * (-1 + 2 * k / 120); lat = .030 + .048 * (abs(x) / .59) ** 3 + .072 * ss(.35, .395, abs(x)) + .024 * ss(.085, .060, abs(x)) * ss(.60, .635, z_); r.append(V((x, 2.915 - rb * ss(.075, .095, abs(x)) * ss(.575, .55, abs(x)) - lat, z_)))
         g.append(r)
-    g.append([p + V((0, .010, .003)) for p in g[-1]])
-    part('tr_boot_end_trim', rug(g, .0046, seed=6, bump=.0010, holes=lambda c: (abs(c.x) < .018 and .682 < c.z < .718) or c.x < -.438), *[lathe([(0, .0095), (.0018, .0090), (.0026, .006), (.0028, 0)], V((x, 2.8825 - .048 * (abs(x) / .59) ** 3 - .072 * ss(.35, .395, abs(x)), zq)), -Y, 20, 'black_plastic') for x in (-.40, -.24, .27, .54) for zq in (.706, .568)], smooth=40)
+    lip = lambda x: float(np.interp(abs(x), (0, .25, .42), (2.952, 2.941, 2.912)))      # front edge of the tail panel's lip, under the rubber seal
+    top_ = g[-1]; g.append([p + V((0, .010, .003)) for p in top_])
+    for k_ in (.35, .7, 1): g.append([V((p.x, (p.y + .010) * (1 - k_) + k_ * max(p.y + .012, lip(p.x) - .10 * ss(.42, .50, abs(p.x))), p.z + .003 + .0004 * k_)) for p in top_])      # the felt runs back over latch and lamps right up to the seal
+    part('tr_boot_end_trim', rug(g, .0046, seed=6, bump=.0010, holes=lambda c: (abs(c.x) < .018 and .682 < c.z < .718) or (abs(c.x) < .039 and c.y > 2.904) or c.x < -.438), *[lathe([(0, .0095), (.0018, .0090), (.0026, .006), (.0028, 0)], V((x, 2.8825 - .048 * (abs(x) / .59) ** 3 - .072 * ss(.35, .395, abs(x)), zq)), -Y, 20, 'black_plastic') for x in (-.40, -.24, .27, .54) for zq in (.706, .568)], smooth=40)
 
-    # spare wheel flat on the raised floor, right front (Mazda's side elevation)
-    ax = V((0, 0, 1)); C = V((*SPC, .6265))      # over the anchor plate on the bare boot floor (shell/bat96_27_167), front edge under the ledge; Mazda's side elevation agrees
-    ty = [(-.0440, .1810), (-.0500, .1860), (-.0545, .2000), (-.0575, .2200), (-.0560, .2370), (-.0500, .2490), (-.0430, .2540), (-.0400, .2558), (.0400, .2558), (.0430, .2540), (.0500, .2490), (.0560, .2370), (.0575, .2200), (.0545, .2000), (.0500, .1860), (.0440, .1810)]
-    tr = [lathe(ty + [(.040, .1785), (-.040, .1785)], C, ax, 96, 'tyre', closed=True)]
-    u = X; v = ax.cross(X).normalized(); tp = lambda a, r, d: C + (u * cos(a) + v * sin(a)) * r + ax * d
-    for d in (-.031, -.0155, 0, .0155, .031):                   # tread: ribs between narrow grooves, cut across
-        for k in range(60): a = TAU * (k + (.5 if abs(d) == .0155 else 0)) / 60; tr.append(loft([[tp(a + b, r, d + e) for b, e in ((-.044, -.0062), (.044, -.0062), (.044, .0062), (-.044, .0062))] for r in (.2545, .2583)], 'tyre'))
-    def around(txt, r, d, size, a0):
-        o = []; n = len(txt)
-        for i, ch in enumerate(txt):
-            if ch == ' ': continue
-            a = a0 - (i - n / 2) * size * .72 / r; o.append(text(ch, tp(a, r, d), size, u * sin(a) - v * cos(a), u * cos(a) + v * sin(a), .0005, 'tyre'))
-        return o
-    tr += around('T115/70D14', .2140, .0572, .016, pi / 2) + around('TEMPORARY USE ONLY', .2140, .0572, .012, -pi / 2)
-    part('tr_spare_tyre', *tr, smooth=40)
-    rim = lathe([(-.0560, .1870), (-.0545, .1885), (-.0525, .1870), (-.0505, .1795), (-.0400, .1770), (-.0300, .1765), (-.0220, .1640), (.0080, .1640), (.0200, .1760), (.0400, .1770), (.0505, .1795), (.0525, .1870), (.0545, .1885), (.0560, .1870), (.0530, .1775), (.0410, .1750), (.0210, .1738), (.0095, .1618), (-.0225, .1618), (-.0315, .1740), (-.0510, .1770), (-.0535, .1800)], C, ax, 84, 'black_paint' if YEAR > 1993 else 'primer_olive' if 'primer_olive' in MATS else 'zinc_yellow', closed=True)
-    disc = lathe([(-.0150, .1622), (-.0050, .1610), (.0060, .1520), (.0085, .1380), (.0060, .1180), (.0005, .1020), (.0020, .0900), (.0085, .0780), (.0090, .0400), (.0110, .0350), (.0160, .0305), (.0160, .0275), (.0085, .0275), (.0055, .0400), (.0050, .0760), (-.0015, .0890), (-.0030, .1020), (.0025, .1190), (.0050, .1380), (.0030, .1500), (-.0070, .1580), (-.0150, .1590)], C - ax * .024, ax, 84, 'black_paint', closed=True); dk = -.024
-    cut(disc, [cyl(tp(TAU * k / 4 + .4, .050, -.07), tp(TAU * k / 4 + .4, .050, .05), .0062, seg=20) for k in range(4)] + [cyl(tp(TAU * k / 8 + .2, .127, -.07), tp(TAU * k / 8 + .2, .127, .05), .0130, seg=20) for k in range(8)])
-    part('tr_spare_rim', rim, disc, *[lathe([(.0070, .0095), (.0095, .0095), (.0100, .0064), (.0070, .0060)], tp(TAU * k / 4 + .4, .050, dk), ax, 20, 'black_paint', closed=True) for k in range(4)], tube([tp(1.2, .1690, .012), tp(1.2, .1600, .022), tp(1.2, .1555, .034)], .0040, 'rubber', 12), cyl(tp(1.2, .1555, .033), tp(1.2, .1520, .041), .0046, 'black_plastic', 14, bevel=.0008), smooth=40)
+    ax, C, tp = spare_wheel()
     # elastic cover: smooth under the tread, gathered at the upper edge
     rows = []; n = 240
     for d, r, am in ((-.052, .205, .0), (-.0600, .222, .0004), (-.0590, .2420, .0010), (-.0500, .2560, .0012), (-.0430, .2605, .0008), (-.020, .2622, .0012), (0, .2628, .0016), (.020, .2625, .0022), (.0400, .2608, .0030), (.0500, .2540, .0042), (.0585, .2420, .0052), (.0612, .2280, .0058), (.0615, .2140, .0054), (.0602, .2050, .0046), (.0585, .1990, .0034), (.0600, .1965, .0030)):
@@ -1013,7 +1032,8 @@ def boot():
     so = lathe([(-.016, .0085), (-.008, .0142), (.012, .0150), (.0145, .0142), (.0145, .0118)], so_, ax, 28, 'zinc'); hx = [[so_ + ax * d + (Y * cos(TAU * k / 6) + X * sin(TAU * k / 6)) * .0121 for k in range(6)] for d in (.0146, .001)]; part('tr_wheel_wrench', wr, so, loft(hx, 'steel_dark'), smooth=30)
     rows = [[wp(-.136 + .206 * i / 30, .0235 * w_ * math.copysign(abs(cos(TAU * k / 36)) ** .8, cos(TAU * k / 36)) + .002 * sin(i * .35), (.0112 + .0012 * noise.noise(V((i * .2, k * .3, 3)))) * sin(TAU * k / 36) * (1 - .45 * abs(cos(TAU * k / 36)) ** 3)) for k in range(36)] for i in range(31) for w_ in (1 - .08 * ss(.5, 0, i / 30),)]
     tb = grid_mesh('tb', rows, True, False, 'carpet'); mod(tb, 'SOLIDIFY', thickness=.0018, offset=1); apply(tb); part('tr_tool_bag', tb, smooth=60)
-if 'boot' in DO: boot()
+if 'boot' in DO and YEAR < 1999: boot()
+if YEAR >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trim_nb.py')).read(), 'trim_nb.py', 'exec'))      # 1999-2005
 def close_up(o, t):                    # thin moulded caps and cones drawn as a skin get their thickness, so that a cut through them is filled
     bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.index_update(); seen = set()
     for f0 in list(bm.faces):

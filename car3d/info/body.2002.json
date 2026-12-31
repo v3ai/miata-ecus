@@ -1,0 +1,25 @@
+{
+ "years": [
+  2002,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "bd_trunk_escape_handle": {
+   "name": "Release handle inside the boot",
+   "group": "Boot lid",
+   "what": "A pale T-shaped handle on a cable at the right side of the boot. The owner's book printed in March 2002 shows it for the first time.",
+   "how": "Someone shut in the boot pulls it, and the cable draws the pawl off the striker, so the lid springs open. The pale plastic is easy to find with little light.",
+   "off": [
+    0.0,
+    0.6,
+    -0.8
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_latch"
+   ]
+  }
+ }
+}

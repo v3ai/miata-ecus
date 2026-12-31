@@ -391,7 +391,7 @@
   "ca_demister_l": {
    "name": "Side window grille, left",
    "group": "Vents and ducts",
-   "what": "Small slatted outlet above the left vent.",
+   "what": "Quarter-round nozzle with five slanting blades above the left vent.",
    "how": "It blows dry air at the side window where the driver looks at the door mirror. It gets its air from the end of the defroster nozzle, so it works when the mode lever is on defrost.",
    "with": [
     "ca_duct_demist_l",
@@ -460,7 +460,7 @@
   "ca_demister_r": {
    "name": "Side window grille, right",
    "group": "Vents and ducts",
-   "what": "Small slatted outlet above the right vent.",
+   "what": "Quarter-round nozzle with five slanting blades above the right vent.",
    "how": "It blows dry air at the side window where the driver looks at the door mirror. It gets its air from the end of the defroster nozzle, so it works when the mode lever is on defrost.",
    "with": [
     "ca_duct_demist_r",

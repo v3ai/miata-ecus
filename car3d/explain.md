@@ -27,10 +27,11 @@ All is drawn from the state `S`: step `i`, share of the step `u`, running time `
 Drawing blocks in `car_explain_fx.js`: `run` (beads or arrow heads along a line: current, air), `field` (field lines), `fill` and `chain` (fluid with a pressure front), `dots`, `spray`, `spark`, `arrow`, `gas` (a coloured cylinder of gas or fluid), `lathe`, `tube`, `box`, `ball`, `cylinder` (gas in an engine cylinder with its stroke), `helix`, `loop`.
 
 ## Other model years
-- The list in `car_explain.js` can name the years a component is about: `[1994, 2005]`. Some years need another explanation for the same job (`coils` and `coils16`, `maf` and `flap`, `tps` and `tswitch`, `crank` and `cas`).
+- The list in `car_explain.js` can name the years a component is about: `[1994, 2005]`. Some years need another explanation for the same job (`coils` and `coils16`, `maf` and `flap`, `tps` and `tswitch`, `crank` and `cas`, `abs` and `abs3`).
 - For a year other than 1996-97 every explanation is checked first: it is offered only if all its pieces exist and are where they were (3 mm), or have all been moved by the same way. In that case it moves along by itself. `window.car.explains` lists what is offered.
 - `knows: [first, last]`: the explanation was looked at for these years and may show changed pieces. `maybe: [ids]`: pieces it can do without.
 - `frame`, for the whole explanation or for one step: a piece that has only been moved, by name, or `{at: point of 1996-97, to: where it is now, turn: [axis, degrees]}` when it also lies differently. Everything written in the places of 1996-97 is carried along: drawn shapes, labels, movements, cuts, the frame of the picture. `K.at(point)` turns a true place of this year's car into such a place.
+- `K.path(id)` gives nothing when the shown year has no such piece: that is how the brake explanation finds the way of the pipes without the anti-lock unit (1990-93). An anim point that did not move with its piece shows at once as a part flying off its axis: give the piece a record of its own in the file of that year.
 - `K.year` and `window.carYear` say which year is shown; sentences that hold only for some years ask for it.
 - Look at every step of a year before adding `knows`: `scripts/test_explain.py --year 1990`.
 

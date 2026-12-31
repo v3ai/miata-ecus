@@ -81,9 +81,9 @@ bl, nt = [], []
 for q in q4: p = V((BC * math.cos(q), 0, PZ + BC * math.sin(q))); bl.append(bolt(p + Y * (FL + .009), Y, .008, .034, 'zinc_yellow', False)); nt += [ring(p + Y * (FL - .0100), Y, .0074, .0041, .002, 'zinc_yellow', 24), nut(p + Y * (FL - .011), -Y, .008)]
 part('dr_propshaft_bolts', *bl); part('dr_propshaft_nuts', *nt)
 
-# ================= hypoid gear set 41 / 10. Ring on the left, its teeth look to -x; the pinion lies E below its centre
-NR, NP = (43, 10) if SMALL else (41, 10); E = DZ - PZ; R0, R1, RM = .0620 * KS, .0890 * KS, .076 * KS; HT, HR = .0016 * KS, -.0063 * KS
-xp = lambda R: .0258 * KS + (.2127 if SMALL else .2217) * (R - RM)                                                    # pitch surface of the ring gear
+# ================= hypoid gear set 41 / 10 (43 / 10 up to 1993 and with the five-speed gearbox from 1999). Ring on the left, its teeth look to -x; the pinion lies E below its centre
+NR, NP = (43, 10) if SMALL or YEAR >= 1999 else (41, 10); E = DZ - PZ; R0, R1, RM = .0620 * KS, .0890 * KS, .076 * KS; HT, HR = .0016 * KS, -.0063 * KS
+xp = lambda R: .0258 * KS + (.2127 if NR == 43 else .2217) * (R - RM)                                                    # pitch surface of the ring gear
 PSI = lambda R: np.radians(33 + 350 * (R - RM))                                            # spiral angle, growing outwards as a face mill cuts it
 _R = np.linspace(R0 - .003, R1 + .003, 600); _b = np.cumsum(np.tan(PSI(_R)) / _R) * (_R[1] - _R[0]); _b -= np.interp(RM, _R, _b); bc = lambda R: math.asin(E / RM) + float(np.interp(R, _R, _b))
 def half(R, h, grow=0.): c = math.cos(PSI(R)); return (.42 * TAU * R / NR * c - 2 * h * math.tan(math.radians(20)) + 2 * grow) / (2 * c * R)       # half a tooth's angle at height h over the pitch surface
@@ -116,10 +116,11 @@ PB = .0205 if SMALL else .0225; G = generate(); prow = []
 for i in range(ND): d = D0 + (D1 - D0) * i / (ND - 1); R = math.hypot(d, E); prow.append((d, np.maximum(np.minimum(G[i], xp(R) + .0052 * KS * R / RM), .0125)))
 print('pinion: tip', round(max(g.max() for d, g in prow), 4), 'root', round(min(g.min() for d, g in prow), 4), 'never cut', int((G > 1).sum()))
 sg = NT * NP; psec = lambda d, g: [V((g[k % NT] * math.cos(q), A - d, PZ - g[k % NT] * math.sin(q))) for k in range(sg) for q in [TAU * k / sg + float(tw(min(max(d, D0), D1)))]]; at = lambda y: (0, y, PZ)
-part('dr_pinion', loft([psec(D0 - .0006, [.0075] * NT), psec(D0 - .0006, [float(prow[0][1].min()) - .0010] * NT)] + [psec(d, g) for d, g in prow] + [psec(D1 + .0010, [PB] * NT)], 'steel'),
+pinion_ = lambda: [loft([psec(D0 - .0006, [.0075] * NT), psec(D0 - .0006, [float(prow[0][1].min()) - .0010] * NT)] + [psec(d, g) for d, g in prow] + [psec(D1 + .0010, [PB] * NT)], 'steel'),
      lathe([(A - D1 - .0008, 0), (A - D1 - .0008, PB), (2.1755, PB), (2.1755, .0174), (2.1490 - NOSE, .0174), (2.1485 - NOSE, .0150), (2.100 - NOSE, .0148), (2.0985 - NOSE, .0139), (2.0790 - NOSE, .0139), (2.0785 - NOSE, .0126), (2.0785 - NOSE, 0)], at(0), Y, 48, 'steel'),
      polar([(2.0787, .0100), (2.0785, spline(.0125, 22, .0011)), (2.0470, spline(.0125, 22, .0011)), (2.0462, .0108)], at(-NOSE), Y, 176, 'steel'),
-     lathe([(2.0465, 0), (2.0465, .0098), (2.0455, .0100)] + [(2.0455 - .00075 * k, .0100 if k % 2 else .0092) for k in range(1, 20)] + [(2.0300, .0088), (2.0290, .0075), (2.0290, 0)], at(-NOSE), Y, 32, 'steel'), smooth=32)
+     lathe([(2.0465, 0), (2.0465, .0098), (2.0455, .0100)] + [(2.0455 - .00075 * k, .0100 if k % 2 else .0092) for k in range(1, 20)] + [(2.0300, .0088), (2.0290, .0075), (2.0290, 0)], at(-NOSE), Y, 32, 'steel')]
+part('dr_pinion', *pinion_(), smooth=32)
 part('dr_pinion_shim', lathe([(-.0016, .0176), (-.0016, .0240), (.0010, .0240), (.0017, .0232), (.0017, .0176)], at(2.1738), Y, 48, 'steel', closed=True))
 b, c = taper(at(2.1610), -Y, .0175, .0362, .0225, 15); part('dr_pinion_bearing_rear', b); part('dr_pinion_cup_rear', c)
 b, c = taper(at(2.0880 - NOSE), Y, .0140, .0312, .0180, 14); part('dr_pinion_bearing_front', b); part('dr_pinion_cup_front', c)
@@ -372,4 +373,5 @@ flush()
 for k in [k for k in PARTS if k.endswith('_l') and k.startswith(('dr_inner_', 'dr_stub_', 'dr_halfshaft', 'dr_outer_', 'dr_boot_', 'dr_axle_', 'dr_output_flange', 'dr_shaft_'))]: part(k[:-2] + '_r', mirror(PARTS[k], 'tmp_mirror'), raw=True)
 flush()
 if YEAR < 1996: f90 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'driveline_1990.py'); exec(compile(open(f90).read(), f90, 'exec'))          # limited slip units, options
+if YEAR >= 1999: f99 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'driveline_1999.py'); exec(compile(open(f99).read(), f99, 'exec'))          # six-speed's final drive, limited slip units, Mazdaspeed shafts, options
 export('driveline')

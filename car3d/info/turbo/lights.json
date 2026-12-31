@@ -1,0 +1,198 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [
+  "li_wash_bracket",
+  "op_abs_wash_cap",
+  "op_abs_wash_hood_hose",
+  "op_abs_wash_hose",
+  "op_abs_wash_pump",
+  "op_abs_wash_pump_grommet",
+  "op_abs_wash_tank",
+  "op_abs_wash_tank_bolts"
+ ],
+ "parts": {
+  "li_wash_tank": {
+   "name": "Washer tank",
+   "group": "Windscreen washer",
+   "what": "The white tank at the left rear of the engine bay, between the engine and the brake fluid. The ABS unit takes the place at the right where cars without ABS have it.",
+   "how": "It holds the washer water. The pump sits at its lowest point, so it always has water. The ABS unit takes the usual place in the engine bay, which is why the tank hides here.",
+   "fails": "Plain water freezes and splits it.",
+   "specs": [],
+   "with": [
+    "li_wash_pump",
+    "li_wash_cap",
+    "li_wash_tank_bolts"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "li_wash_tank_bolts": {
+   "name": "Washer tank bolts",
+   "group": "Windscreen washer",
+   "what": "The bolts through the ears of the washer tank.",
+   "how": "They hold the tank to the body beside the brake master cylinder. With both out, the tank lifts up.",
+   "with": [
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "li_wash_cap": {
+   "name": "Washer filler cap",
+   "group": "Windscreen washer",
+   "what": "The round white cap on top of the washer tank.",
+   "how": "Lift it by an ear to fill in washer water. It keeps dirt out, which would block the fine nozzles.",
+   "with": [
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "li_wash_pump": {
+   "name": "Washer pump",
+   "group": "Windscreen washer",
+   "what": "The small electric pump pushed into the side of the tank.",
+   "how": "While you pull the stalk, its motor spins a little paddle wheel that throws the water into the hose. It works only with the key on.",
+   "fails": "Left dry or frozen it seizes. If it hums and no water comes, a nozzle or hose is blocked.",
+   "specs": [
+    [
+     "Mazda part number",
+     "LA01-67-482",
+     "1996 parts catalogue"
+    ]
+   ],
+   "with": [
+    "li_wash_tank",
+    "li_wash_pump_grommet",
+    "li_wash_hose"
+   ],
+   "wire": [
+    "washer"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_wash_pump_grommet": {
+   "name": "Washer pump grommet",
+   "group": "Windscreen washer",
+   "what": "The rubber ring between pump and tank.",
+   "how": "The spout of the pump is pushed through it. The ring holds the pump and seals the hole.",
+   "fails": "When it hardens, the tank slowly runs empty.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_tank"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "li_wash_hose": {
+   "name": "Washer hose",
+   "group": "Windscreen washer",
+   "what": "The thin rubber hose from the pump, up beside the brake fluid and along the firewall to the hood hinge.",
+   "how": "It carries the water to the bonnet, where a joint links it to the hose under the bonnet.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_hood_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "li_wash_hood_hose": {
+   "name": "Washer hose under the bonnet",
+   "group": "Windscreen washer",
+   "what": "The hose along the inside of the bonnet that feeds the two nozzles.",
+   "how": "It passes the left nozzle and goes on to the right one, so both get the same pressure. It moves with the bonnet.",
+   "fails": "It cracks at the hinge, where it bends each time the bonnet opens.",
+   "with": [
+    "li_wash_nozzle_l",
+    "li_wash_nozzle_r",
+    "li_wash_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "hood"
+  },
+  "li_head_reflector_l": {
+   "name": "Left headlight reflector",
+   "group": "Headlights",
+   "what": "The inside of the lamp: a faceted silver bowl for the high beam, a smooth bowl for the turn signal. On the Mazdaspeed car the frame round them is dark instead of silver.",
+   "how": "The bowl in the middle gathers the light of the high beam bulb into one far beam. Every small mirror sends its share to another part of the road.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l",
+    "li_head_beam_bulb_l"
+   ],
+   "wire": [
+    "h_hl"
+   ],
+   "fails": "Water in the lamp makes the silver layer dull or flake off."
+  },
+  "li_head_reflector_r": {
+   "name": "Right headlight reflector",
+   "group": "Headlights",
+   "what": "The inside of the lamp: a faceted silver bowl for the high beam, a smooth bowl for the turn signal. On the Mazdaspeed car the frame round them is dark instead of silver.",
+   "how": "The bowl in the middle gathers the light of the high beam bulb into one far beam. Every small mirror sends its share to another part of the road.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r",
+    "li_head_beam_bulb_r"
+   ],
+   "wire": [
+    "h_hr"
+   ],
+   "fails": "Water in the lamp makes the silver layer dull or flake off."
+  }
+ }
+}

@@ -70,6 +70,12 @@ COLUMN_LOWER_BRACKET = _on(.610)                         # lower bracket: two ea
 COLUMN_TUBE_R = .0230; LOCK_AT = _on(.170)               # column tube; where the ignition lock housing clamps on
 HOSE_PORTS = dict(pressure=(.2130, .0020, .2660), back=(.2520, -.0170, .2460))  # power steering unions on the valve housing (hoses belong to `cooling` up to here)
 
+# ---- 1999-2005: another front end (Mazda 1999 workshop manual: camber and caster table, steering axis 11 deg 38 min; US brochure: roll centre 20 mm lower). Front track 1405 with offset 45, 1415 with offset 40 ----
+if int(os.environ.get('CAR_YEAR', 1996)) >= 1999:         # inner pivots, subframes, rack, bars and the whole rear corner stay; ball centres solved from that table, +-5 mm like the rest
+    TRACK_F = 1.405; F_WHEEL_FACE = .7475; F_HUB_FACE = F_WHEEL_FACE - .0065; _in = lambda p: (round(p[0] - .0025, 5), *p[1:])          # hub, disc, caliper and upright stand 2.5 mm further in
+    F_WHEEL = (TRACK_F / 2, 0.0, WHEEL_Z); F_LBJ = (.6562, -.0079, .1709); F_UBJ = (.6127, .0135, .3823); F_TRE = (.6615, -.1110, .2051); F_DAMPER_LOW = (.5560, -.0030, .2114)
+    F_CALIPER_BOLTS = tuple(_in(p) for p in F_CALIPER_BOLTS); F_SHIELD_FACE -= .0025; F_SHIELD_BOLTS = [_in(p) for p in F_SHIELD_BOLTS]; F_ABS_RING = _in(F_ABS_RING); F_ABS_SENSOR = _in(F_ABS_SENSOR)
+
 # ---- boolean with a check, for the two systems that build on this file (from susp_if import _cut) --------------------------------
 def _volume(me):
     import numpy as np

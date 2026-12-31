@@ -16,13 +16,17 @@ c_e = level(par(K.CURVES['hood_e']), 6, HF); c_e[-1, 0] = 0; c_s = cu('hood_s', 
 c_cf = level(par(K.CURVES['crease_f']), 8); c_cf[-1, 0] = 0; FA = c_cf[0]; iNB, NB_ = near(c_cf, par(K.CURVES['nose'][-1])[0]); c_nose = cu('nose', 6, (HF, NB_))
 q = par(K.CURVES['lid']); iLF, LFI = near(c_e, q[0]); iLR, LRO = near(c_s, q[-1]); n = len(q)
 def fitline(p): m = p.mean(0); return m, np.linalg.svd(p - m)[2][0]
+def exact(P, closed=False, k=3):
+    """A measured curve in the plane, point by point, k steps between two points (Catmull-Rom): lamp opening and bumper seam lie within 0.1 mm of it."""
+    q = par(P); n = len(q); e = (lambda i: q[i % n]) if closed else (lambda i: q[i] if 0 <= i < n else 2 * q[0] - q[-i] if i < 0 else 2 * q[-1] - q[2 * n - 2 - i]); t = np.arange(k)[:, None] / k
+    o = [.5 * (2 * e(i) + (e(i + 1) - e(i - 1)) * t + (2 * e(i - 1) - 5 * e(i) + 4 * e(i + 1) - e(i + 2)) * t ** 2 + (3 * e(i) - e(i - 1) - 3 * e(i + 1) + e(i + 2)) * t ** 3) for i in range(n if closed else n - 1)]; return np.vstack(o + ([] if closed else [q[-1:]]))
 (m1, d1), (m2, d2) = fitline(q[4:int(n * .42)]), fitline(q[int(n * .62):-4]); tt = np.linalg.solve(np.stack([d1, -d2], 1), m2 - m1); corner = m1 + d1 * tt[0]; c_lid = rounded([LFI, corner, LRO], .028)
 c_belt = cu('belt', 6); DFT, DRT = c_belt[0], c_belt[-1]; c_df = cu('door_f', 9, (DFT, None)); c_dr = cu('door_r', 9, (DRT, None)); SILL = .279; c_sill = side_line(SILL, .30, 2.02); c_mold = side_line(.4865, .22, 2.1)
 i1, DFB = near(c_sill, c_df[-1]); i2, DRB = near(c_sill, c_dr[-1]); c_df = fair(c_df, 9, (DFT, DFB)); c_dr = fair(c_dr, 9, (DRT, DRB))
-c_af = cu('arch_f', 9, (FA, None)); i3, RF = near(c_sill, c_af[-1]); c_af = fair(c_af, 9, (FA, RF)); c_sm = level(par(K.CURVES['seam_r']), 9); c_sm[-1, 0] = 0; RA = c_sm[0]
+c_af = cu('arch_f', 9, (FA, None)); i3, RF = near(c_sill, c_af[-1]); c_af = fair(c_af, 9, (FA, RF)); c_sm = exact(K.CURVES['seam_r']); c_sm[-1, 0] = 0; RA = c_sm[0]
 v = K.CURVES['arch_r']; k = ((v - K.CURVES['seam_r'][0]) ** 2).sum(1).argmin(); q = par(v[:k + 1]); i4, RR_ = near(c_sill, q[0]); c_ar = fair(q, 9, (RR_, RA))
-c_deck = level(par(K.CURVES['deck_e']), 10, DRT); c_deck[-1, 0] = 0; c_te = level(par(K.CURVES['trunk_e']), 6); c_te[-1, 0] = 0; TF = c_te[0]; tail = loop('tail'); iTL, TKL = near(tail, par(K.CURVES['trunk_s'][-1])[0]); c_ts = cu('trunk_s', 7, (TF, TKL))
-xt = K.surf(tail[:, 0], tail[:, 1]); low = np.where(xt[:, 2] < xt[:, 2].mean())[0]; iTB = low[abs(xt[low, 0] - .583).argmin()]; TBT = tail[iTB]; sx = K.surf(c_sm[:, 0], c_sm[:, 1]); iTK = abs(sx[:, 0] - .583).argmin(); TKB = c_sm[iTK]; c_tkb = np.stack([TBT + (TKB - TBT) * t for t in np.linspace(0, 1, 12)])
+c_deck = level(par(K.CURVES['deck_e']), 10, DRT); c_deck[-1, 0] = 0; c_te = level(par(K.CURVES['trunk_e']), 6); c_te[-1, 0] = 0; TF = c_te[0]; tail = exact(K.CURVES['tail'][:-1], True); iTL, TKL = near(tail, par(K.CURVES['trunk_s'][-1])[0]); c_ts = cu('trunk_s', 7, (TF, TKL))
+xt = K.surf(tail[:, 0], tail[:, 1]); low = np.where(xt[:, 2] < xt[:, 2].mean())[0]; iTB = low[abs(xt[low, 0] - .583).argmin()]; TBT = tail[iTB]; sx = K.surf(c_sm[:, 0], c_sm[:, 1]); iTK = abs(sx[:, 0] - .583).argmin(); TKB = c_sm[iTK]; _e = K.surf(A([TBT[0], TKB[0]]), A([TBT[1], TKB[1]])); _x, _z = np.linspace(_e[0, 0], _e[1, 0], 14), np.linspace(_e[0, 2], _e[1, 2], 14); c_tkb = par(np.stack([_x, K.rear_y(_x, _z), _z], 1)); c_tkb[0], c_tkb[-1] = TBT, TKB
 dx = K.surf(c_deck[:, 0], c_deck[:, 1]); j = np.where(dx[:, 1] > 2.1)[0]; iDT = j[abs(dx[j, 0] - .508).argmin()]; DT = c_deck[iDT]; c_ditch = np.stack([TF + (DT - TF) * t for t in np.linspace(0, 1, 14)])
 def arc(a, b, inner):       # tail loop from index a to b, the way that contains the lamp's inner (inner=True) or outer end
     n = len(tail); f = [(a + i) % n for i in range((b - a) % n + 1)]; g = [(a - i) % n for i in range((a - b) % n + 1)]; fx = lambda s: xt[s, 0].min(); s = f if (fx(f) < fx(g)) == inner else g; return tail[s]
@@ -35,33 +39,38 @@ LOW = .172; low_f = par([(K.half_width(.40, LOW), .40, LOW)])[0]; low_r = par([(
 # ------------------------------------------------------------------ surface detail: feature-line groove, sill ledge, bonnet bulge
 ss_ = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
 _zx = lambda x, z: par(np.stack([A(x, float), K.rear_y(A(x, float), A(z, float)), A(z, float)], 1))
-c_step = fair(_zx(np.linspace(0, .345, 30), np.full(30, .752)), 5); c_step[0, 0] = 0; STEPD, RECD = .0045, .034; BADGE = -STEPD
+SEAM_Z = .732      # lower edge of the boot lid between the lamps, measured in a solved photo from behind; below it stands the fixed rear finisher
+_up = [i for i in range(len(tail)) if xt[i, 0] < .45 and xt[i, 2] > .66]; iSE = min(_up, key=lambda i: abs(xt[i, 2] - SEAM_Z)); SE = tail[iSE]      # where the seam meets the lamp
+c_step = fair(_zx(np.linspace(0, xt[iSE, 0], 40), np.r_[np.full(39, SEAM_Z), xt[iSE, 2]]), 5); c_step[0, 0] = 0; c_step[-1] = SE; STEPD, RECD = .0015, .0355; BADGE = -STEPD
 def rec_k(P, g=0):
     """How far down the walls of the number plate's recess a point lies: 0 at the outer edge, 1 on the floor. g: the same recess, larger all round."""
-    X = K.surf(P[:, 0], P[:, 1]); mn = lambda a, b, h=.9: np.minimum(a, b) - np.maximum(h - abs(a - b), 0) ** 2 / (4 * h); return mn(mn((.1925 + g - abs(X[:, 0])) / .0145, (X[:, 2] - .566 + g) / .020), (.743 + g - X[:, 2]) / .006)
+    X = K.surf(P[:, 0], P[:, 1]); mn = lambda a, b, h=.9: np.minimum(a, b) - np.maximum(h - abs(a - b), 0) ** 2 / (4 * h); return mn((.1925 + g - abs(X[:, 0])) / .0145, (X[:, 2] - .566 + g) / .020)      # open at the top: the lid's edge covers it
 def rec_f(k, h=.12): up = lambda u: np.where(u < -h, 0, np.where(u > h, u, (u + h) ** 2 / (4 * h))); return up(k) - up(k - 1)
 def rec_row(k, g=0):
     """Line along the recess at one depth, from the middle of the car round to the middle."""
-    t = np.linspace(0, math.pi, 500); lo, hi = np.zeros(500), np.full(500, .23); at = lambda r: _zx(np.maximum(r * np.sin(t), 0), .66 + r * np.cos(t))
+    t = np.linspace(.45, math.pi, 500); lo, hi = np.zeros(500), np.full(500, .23); at = lambda r: _zx(np.maximum(r * np.sin(t), 0), .66 + r * np.cos(t))
     for _ in range(26): m = (lo + hi) / 2; q = rec_k(at(m), g) > k; lo, hi = np.where(q, m, lo), np.where(q, hi, m)
-    q = at(lo); q[[0, -1], 0] = 0; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; o = np.linspace(0, l[-1], 100); return np.stack([np.interp(o, l, q[:, i]) for i in (0, 1)], 1)
-def disp_boot(P):
-    s, at = poly_dist(P, c_step)
-    below = P[:, 1] > np.interp(P[:, 0], c_step[:, 0], c_step[:, 1]); s = np.where(below, 1, -1) * abs(s); return -STEPD * ss_(s / .005) * ss_((.52 - K.surf(P[:, 0], P[:, 1])[:, 0]) / .12) - RECD * rec_f(rec_k(P))
+    q = at(lo); q[-1, 0] = 0; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; o = np.linspace(0, l[-1], 100); return np.stack([np.interp(o, l, q[:, i]) for i in (0, 1)], 1)
+def disp_boot(P): X = K.surf(P[:, 0], P[:, 1]); return -STEPD * ss_((.52 - X[:, 0]) / .12) * ss_((X[:, 2] - .547) / .026) - RECD * rec_f(rec_k(P))      # the finisher lies a little deeper than the lid; at the bumper it comes out level with the seam
+# the painted lip under the door, one line from wheel to wheel: it stands 4 mm outside the door's lower edge and ends at z .262 (four solved photos); the black band starts 9 mm further in, 3 mm outside the shell's sill
+LIP_S, LIP_D = A([0, .0025, .0055, .0090, .0115, .0132, .0146, .0160, .0170]), A([0, .0035, .0070, .0088, .0095, .0092, .0074, .0034, .0030]); LIP_Z = .2612
+def lip(s, y):
+    """Outward run of the skin s metres below (above: s < 0) the door's lower edge. Beside the door, wing and quarter bend into the lip over 14 mm."""
+    w = np.maximum(ss((.640 - y) / .04), ss((y - 1.66) / .04)); return np.where(s < 0, .0035 * w * ss((s + .014) / .014), np.maximum(np.interp(s, LIP_S, LIP_D), w * (.0035 + .59 * s) * (s < .009))) * ss((y - .315) / .06) * ss((1.970 - y) / .06)
 FEAT = [(c_mold, .0032, 1), (c_cf, .0042, -1)]
 def disp(P, extra=None):
     d = np.zeros(len(P)); y = P[:, 1]
     for L, dep, sgn in FEAT:
         s, at = poly_dist(P, L); s = s * sgn * -1; near_ = (abs(s) < .03); g = np.where(s < 0, 0, np.where(s < .0032, ss(s / .0032), 1 - ss((s - .0032) / .0065))); d -= np.where(near_, g * dep * ss(at / .004) * ss((1 - at) / .004 if L is c_mold else at * 0 + 1), 0)
-    X = K.surf(P[:, 0], P[:, 1]); m = (y > .3) & (y < 2.05) & (X[:, 2] < .30) & (X[:, 0] > .55); 
-    d += np.where(m, .0065 * ss((SILL - X[:, 2]) / .007) * ss((y - .37) / .10) * ss((1.94 - y) / .10), 0)
+    X = K.surf(P[:, 0], P[:, 1]); m = (y > .3) & (y < 2.05) & (X[:, 2] < .30) & (X[:, 0] > .55)
+    d += np.where(m, lip(SILL - X[:, 2], y), 0)
     x, yy = X[:, 0], X[:, 1]; r = np.hypot(x / .175, (yy - .07) / .285); d += np.where((P[:, 0] < .4) & (yy < .46) & (yy > -.40), .0085 * ss((1.12 - r) / .62) * ss((.47 - yy) / .34), 0)       # the oval bulge of the bonnet
     return d
 def place(P, extra=0):
     X, N = K.surf(P[:, 0], P[:, 1]), K.normals(P[:, 0], P[:, 1]); return X + N * (disp(P) + extra)[:, None], N
 
 # ------------------------------------------------------------------ cutting a panel
-_gr = (-.0005, .0016, .0032, .0055, .0097, .015); panelkit.MAIN = Skin(K.surf, K.normals, place, [c_mold, c_cf, c_sill], [[-s for s in _gr], list(_gr), [-s for s in (-.0035, 0, .0031, .0052, .0075, .012)]])
+_gr = (-.0005, .0016, .0032, .0055, .0097, .015); panelkit.MAIN = Skin(K.surf, K.normals, place, [c_mold, c_cf, c_sill], [[-s for s in _gr], list(_gr), [-.842 * s for s in (-.014, -.009, -.004, *LIP_S, .020)]])
 PLAIN = Skin(K.surf, K.normals, lambda P, e=0: (K.surf(P[:, 0], P[:, 1]) + K.normals(P[:, 0], P[:, 1]) * np.broadcast_to(e, (len(P),))[:, None], K.normals(P[:, 0], P[:, 1])), [], [])
 # ------------------------------------------------------------------ the panels
 lid_line = cat(c_e[:iLF + 1], c_lid[::-1][::-1])                                                                       # hood front corner .. lid front inner
@@ -81,12 +90,16 @@ def mouth_duct():
     full = [np.vstack([r, (r * [-1, 1, 1])[::-1][1:]]) for r in rows]; m = len(full[0]); vs = [tuple(p) for r in full for p in r]; fs = [(i * m + k, i * m + k + 1, (i + 1) * m + k + 1, (i + 1) * m + k) for i in range(len(rows) - 1) for k in range(m - 1)]
     o = new('duct', vs, fs, 'paint'); return o
 part('bd_bumper_cover_f', nose, mouth_duct(), smooth=50)
-blk = (lambda c: c[2] < SILL - .0055 and .3 < c[1] < 2.05, 'black_paint')
-fen = cat(c_s, seg(HR, DFT), c_df, seg(DFB, c_low[jf]), c_low[:jf + 1][::-1], seg(low_f, RF), c_af[::-1], c_cf[:iNB + 1], c_nose[::-1]); both('bd_wing_f', panel('fender', fen, matfn=blk, fl_at=lambda q: np.where(abs(poly_dist(q, c_df)[0]) < .004, .0025, FL)))      # short return beside the door, whose front edge swings in behind it
+blk = (lambda c: c[2] < LIP_Z and .3 < c[1] < 2.05, 'black_paint'); c_wj = seg(DFB, c_low[jf]); wj_gap = lambda q: np.where(abs(poly_dist(q, c_wj)[0]) < .0015, .0005 + .0015 * np.clip(1 - np.linalg.norm(q - DFB, axis=1) / .012, 0, 1), GAP / 2)      # the wing's joint on the sill: a fine line through the lip
+fen = cat(c_s, seg(HR, DFT), c_df, seg(DFB, c_low[jf]), c_low[:jf + 1][::-1], seg(low_f, RF), c_af[::-1], c_cf[:iNB + 1], c_nose[::-1]); both('bd_wing_f', panel('fender', fen, matfn=blk, gap=wj_gap, tie=True, fl_at=lambda q: np.where(abs(poly_dist(q, c_df)[0]) < .004, .0025, FL)))      # short return beside the door, whose front edge swings in behind it
 hnd = slot(K.OPENINGS['handle']['centre'], .1270, .0370); door_ln = cat(c_df, c_sill[i1:i2 + 1], c_dr[::-1], c_belt[::-1]); both('bd_door_skin', panel('door', door_ln, [hnd]))
 sill = cat(c_sill[i1:i2 + 1], c_sill[i2:i4 + 1], seg(RR_, low_r), c_low[jf:][::-1], seg(c_low[jf], DFB)); wl = c_sill[i2:i4 + 1]
-both('bd_sill', panel('sill', sill, weld=[wl], material='black_paint', near_=.0009, tie=True), smooth=78)
+both('bd_sill', panel('sill', sill, weld=[wl], matfn=blk, gap=wj_gap, near_=.0009, tie=True), smooth=78)
 quarter = cat(c_dr, wl, c_ar, c_sm[:iTK + 1], c_tkb[::-1], arc(iTB, iTL, False), c_ts[::-1], c_ditch, c_deck[:iDT + 1][::-1])
+def seam_back(q, side, dep, w=.010):
+    """Folded edge behind a joint: it hangs on the return of the panel at one side (side 1: the outer one) and reaches below the other, so no light comes through."""
+    X, N = K.surf(q[:, 0], q[:, 1]), K.normals(q[:, 0], q[:, 1]); t = np.gradient(X, axis=0); s = np.cross(t, N); s /= np.linalg.norm(s, axis=1)[:, None]; s *= np.sign(s[:, :1]) * side
+    return [X + s * o - N * z for o, z in ((.0046, .0060), (.0046, dep - .002), (.0030, dep), (-w, dep))]
 def black_inside(o, y0=1.83, y1=2.47, z0=.56):      # the inner face is black where one looks into the well of the folded top
     me = o.data; me.materials.append(mat('black_paint')); k = len(me.materials) - 1; bm = bmesh.new(); bm.from_mesh(me); bm.normal_update(); fs = [f for f in bm.faces if y0 < f.calc_center_median().y < y1 and f.calc_center_median().z > z0]; vs = {}
     for f in fs:
@@ -95,13 +108,30 @@ def black_inside(o, y0=1.83, y1=2.47, z0=.56):      # the inner face is black wh
     for v in list(vs): vs[v] = bm.verts.new(v.co - v.normal * .0014)
     for f in fs: g = bm.faces.new([vs[v] for v in reversed(f.verts)]); g.material_index = k; g.smooth = True
     bm.to_mesh(me); bm.free(); return o
-fl_ = black_inside(panel('quarter_l', quarter, [fuel], weld=[wl, c_ditch])); fr_ = mirror(black_inside(panel('quarter_r', quarter, [slot((.60, 2.40, float(K.top_z(.60, 2.40))), .02, .02)], weld=[wl, c_ditch])), 'qr'); part('bd_quarter_l', fl_, smooth=50); part('bd_quarter_r', fr_, smooth=50)
+# ---- rain channel round the boot opening: the sheet of deck and quarters folds down beside the lid; the inner upright edge carries the rubber seal (gl_seal_trunk: same line)
+def channel():
+    te, ts_ = K.surf(c_te[:, 0], c_te[:, 1]), K.surf(c_ts[:, 0], c_ts[:, 1]); te = te[np.argsort(te[:, 0])]; hz = lambda P, i, v, k: np.interp(v, P[:, i], P[:, k])
+    f = lambda x: A([x, hz(te, 0, x, 1), hz(te, 0, x, 2)]); g = lambda y: A([hz(ts_, 1, y, 0), y, hz(ts_, 1, y, 2)]); q = lambda a, b, c, t: a * (1 - t) ** 2 + b * 2 * t * (1 - t) + c * t ** 2
+    O = [f(x) for x in np.linspace(0, .40, 21)]; I = [p + [0, .022, -.026] for p in O]; s0 = g(2.51); a, c = I[-1], s0 + [-.026, 0, -.026]; crn = np.vstack([[f(x) for x in np.linspace(.41, te[-1, 0], 9)], [g(y) for y in np.linspace(ts_[0, 1] + .004, 2.50, 6)]])
+    O += list(crn); I += [q(a, A([c[0], a[1] + .004, (a[2] + c[2]) / 2]), c, t) for t in np.linspace(0, 1, 17)[1:-1]]
+    sd = [g(y) for y in np.linspace(2.51, 2.83, 17)]; O += sd; I += [p + [-.026, 0, -.026] for p in sd]; e = I[-1]
+    rr = [g(y) for y in np.linspace(2.845, 2.925, 9)]; O += rr; w = A([e, [e[0] - .012, 2.868, e[2] - .014], [.448, 2.902, .744], [.425, 2.9175, .742]]); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(w, axis=0), axis=1))]; I += [A([np.interp(t, l / l[-1], w[:, k]) for k in range(3)]) for t in np.linspace(0, 1, 10)[1:]]
+    O, I = A(O), A(I); I = np.stack([np.convolve(np.pad(I[:, k], 2, mode='edge'), [.1, .2, .4, .2, .1], 'valid') for k in range(3)], 1); I[:, 0] = np.where(np.arange(len(I)) < 3, O[:, 0], I[:, 0]); d = (I - O) * [1, 1, 0]; d /= np.linalg.norm(d, axis=1)[:, None]; fl = np.minimum(I[:, 2] - .0112, O[:, 2] - .016); Z = lambda P, z: np.stack([P[:, 0], P[:, 1], z], 1)
+    return [Z(O - d * .0022, O[:, 2] - .010), Z(O - d * .0020, fl + .004), Z(O + d * .002, fl), Z(I - d * .0035, fl), Z(I - d * .0005, fl + .003), Z(I - d * .0005, I[:, 2] + .001)]
+CHN = channel(); _nc = 21
+fl_ = black_inside(panel('quarter_l', quarter, [fuel], weld=[wl, c_ditch])); fr_ = mirror(black_inside(panel('quarter_r', quarter, [slot((.60, 2.40, float(K.top_z(.60, 2.40))), .02, .02)], weld=[wl, c_ditch])), 'qr'); _sb = seam_back(c_ts[K.surf(c_ts[:, 0], c_ts[:, 1])[:, 1] > 2.905], 1, .0155); part('bd_quarter_l', fl_, strip([q[_nc - 1:] for q in CHN], 'paint', 'channel'), strip(_sb, 'paint', 'seam_back'), smooth=50); part('bd_quarter_r', fr_, strip([q[_nc - 1:] * [-1, 1, 1] for q in CHN], 'paint', 'channel'), strip([q * [-1, 1, 1] for q in _sb], 'paint', 'seam_back'), smooth=50)
 near_te = lambda q: np.where(abs(poly_dist(q, c_te)[0]) < .004, .0035, FL)      # short returns where the boot lid's front edge swings forward
-part('bd_rear_deck', panel('deck', cat(A([c_te[-1]]), c_te[::-1], c_ditch, c_deck[iDT:]), mirror_a0=True, weld=[c_ditch], fl_at=near_te), smooth=50)
-trunk_ln = cat(A([c_te[-1]]), c_te[::-1], c_ts, arc(iTL, iTB, True), c_tkb, c_sm[iTK:])
+part('bd_rear_deck', panel('deck', cat(A([c_te[-1]]), c_te[::-1], c_ditch, c_deck[iDT:]), mirror_a0=True, weld=[c_ditch], fl_at=near_te), strip([full(q[:_nc]) for q in CHN], 'paint', 'channel'), smooth=50)
+def lamp_arc(a, b): n = len(tail); f = [(a + i) % n for i in range((b - a) % n + 1)]; g = [(a - i) % n for i in range((a - b) % n + 1)]; return tail[f if len(f) < len(g) else g]
+c_lamp = lamp_arc(iTL, iSE); trunk_ln = cat(A([c_te[-1]]), c_te[::-1], c_ts, c_lamp, c_step[::-1])      # the lid ends above the lamps
+def blunt(p, q, d=.007):
+    """Two lines that meet in a needle point: cut back by d metres and joined by a small round."""
+    m = lambda l: np.r_[0, np.cumsum(np.linalg.norm(np.diff(K.surf(l[:, 0], l[:, 1]), axis=0), axis=1))]; at = lambda l, u: A([np.interp(u, m(l), l[:, i]) for i in (0, 1)]); a, b, c = at(p, m(p)[-1] - d), p[-1], at(q, d); t = np.linspace(0, 1, 7)[:, None]
+    return np.vstack([p[m(p) < m(p)[-1] - d - .0015], a * (1 - t) ** 2 + (b * .55 + (a + c) * .225) * 2 * t * (1 - t) + c * t ** 2, q[m(q) > d + .0015]])
+fin_ln = cat(blunt(c_step, arc(iSE, iTB, True)), c_tkb, c_sm[iTK:])
 REC_K = (-.13, -.04, .05, .14, .5, .86, .95, 1.04, 1.13)
 def boot_place(P, e=0): N = K.normals(P[:, 0], P[:, 1]); return K.surf(P[:, 0], P[:, 1]) + N * (disp_boot(P) + e)[:, None], N
-BOOT = Skin(K.surf, K.normals, boot_place, [c_step] + [rec_row(k) for k in REC_K], [[-.004, 0, .0017, .0034, .005]] + [[0]] * len(REC_K))
+BOOT = Skin(K.surf, K.normals, boot_place, [rec_row(k) for k in REC_K], [[0]] * len(REC_K))
 _b = K.OPENINGS['brake_light']; _bz = _b['centre'][2]; bl = [A(q) for q in np.stack([[.0775 - .0160 + .0160 * math.cos(t), .0160 * math.sin(t)] for t in np.linspace(math.pi / 2, -math.pi / 2, 15)])]; bl = _zx([0] + [q[0] for q in bl] + [0], [_bz + .0160] + [_bz + q[1] for q in bl] + [_bz - .0160]); bl[[0, -1], 0] = 0
 # the lamp slot crosses the middle: the lid's half outline goes round it
 _o = trunk_ln; trunk_sl = np.vstack([_o, bl[::-1]]) if _o[-1, 1] > _o[0, 1] else np.vstack([_o, bl])
@@ -117,7 +147,14 @@ def lock_dish(o):
     for v in bm.verts:
         if near_(v.co, LKR + .004): d = v.co - LKP; r = (d - LKN * d.dot(LKN)).length; v.co -= LKN * LKD * float(ss((LKR + .0015 - r) / .0085) * .55 + np.clip((LKR - r) / .0095, 0, 1) * .45)
     bm.to_mesh(o.data); bm.free(); return o
-part('bd_trunk_skin', lock_dish(panel('trunk', trunk_sl, [pl_hole], hole_flange=0, hole_gap=-ROLL, fl_at=lambda q: np.where(near_bl(q), .0015, near_te(q)), n_at=lambda q, N: np.where(near_bl(q)[:, None], A([[0, 1., 0]]), N), mirror_a0=True, sk=BOOT, tie=True)), smooth=50)
+part('bd_trunk_skin', panel('trunk', trunk_sl, fl_at=lambda q: np.where(near_bl(q), .0015, near_te(q)), n_at=lambda q, N: np.where(near_bl(q)[:, None], A([[0, 1., 0]]), N), mirror_a0=True, sk=PLAIN, tie=True), smooth=50)
+# the fixed panel between the lamps, with a ledge at the top that runs forward to the edge of the boot opening
+SEAL_Y = lambda x: np.interp(abs(x), [0, .12, .25, .35, .42, .47], [2.958, 2.956, 2.947, 2.936, 2.918, 2.895])
+near_st = lambda q: abs(poly_dist(q, c_step)[0]) < 1e-3
+def ledge():
+    q = np.stack([np.interp(np.linspace(0, 1, 150), np.linspace(0, 1, len(c_step)), c_step[:, i]) for i in (0, 1)], 1); q[:, 1] += GAP / 2 + .0012; e = boot_place(q, -.0012)[0]; x = e[:, 0]; ye = SEAL_Y(x) + .0105
+    g = lambda dy, z: np.stack([x, np.maximum(e[:, 1] - dy, ye), z], 1); zl = np.full(len(x), .7303); return strip([full(e), full(g(.002, e[:, 2] + .0010)), full(g(.009, zl)), full(np.stack([x, ye, zl], 1)), full(np.stack([x, ye, zl - .013], 1))], 'paint', 'ledge')
+_tb = seam_back(c_tkb, -1, .0150); part('bd_rear_finisher', lock_dish(panel('finisher', fin_ln, [pl_hole], bstep=.005, hole_flange=0, hole_gap=-ROLL, fl_at=lambda q: np.where(near_st(q), .0005, FL), mirror_a0=True, sk=BOOT, tie=True)), ledge(), strip(_tb, 'paint', 'tongue_l'), strip([q * [-1, 1, 1] for q in _tb], 'paint', 'tongue_r'), *[cyl((x, y0, z), (x, 2.957 - .06 * x * x, z), .0028, 'zinc', 12) for x, y0, z in ((.225, 2.995, .640), (-.225, 2.995, .640), (.225, 3.000, .590), (-.225, 3.000, .590))], smooth=50)
 part('bd_fuel_door', panel('fuel', fuel, gap=.0015), smooth=50)
 
 # ------------------------------------------------------------------ rear bumper cover
@@ -157,7 +194,7 @@ _rx = rb_surf(np.linspace(0, LB, 200), .10); pl = [(x, float(np.interp(abs(x), _
 part('bd_beam_r', beam(pl, .405, .493, .062, 'black_paint'), smooth=40)
 sr = lambda s: join([box((s * .332, 3.000, .470), (.085, .058, .075), 'steel_dark', .004), box((s * .332, 2.976, .500), (.125, .006, .130), 'steel_dark', .002), box((s * .332, 3.008, .512), (.095, .040, .004), 'zinc_yellow', .001)] + [bolt((s * .332 + dx, 2.979, .500 + dz), (0, 1, 0), .010, .025) for dx in (-.050, .050) for dz in (-.045, .045)])
 part('bd_beam_stay_r_l', sr(1)); part('bd_beam_stay_r_r', sr(-1))
-sm = K.CURVES['seam_r'][::-1][:96][::5].copy(); sm[0, 0] = 0; nn = sm * [1, 1, 0] - [0, 2.2, 0]; nn /= np.linalg.norm(nn, axis=1)[:, None]; r0 = sm - nn * .004 - [0, 0, .010]; r1 = sm - nn * .028 - [0, 0, .010]; r2 = r1 - [0, 0, .014]
+sm = K.CURVES['seam_r'][::-1][:117][::4].copy(); sm[0, 0] = 0; nn = sm * [1, 1, 0] - [0, 2.2, 0]; nn /= np.linalg.norm(nn, axis=1)[:, None]; r0 = sm - nn * .001 - [0, 0, .010]; r1 = sm - nn * .028 - [0, 0, .010]; r2 = r1 - [0, 0, .014]
 part('bd_retainer_r', strip([full(r0), full(r1), full(r2)], 'zinc', thick=.0015), *[bolt(tuple((p + q) / 2 * [s, 1, 1] + [0, 0, .001]), (0, 0, 1), .006, .014, 'zinc') for p, q in zip(r0[2::4], r1[2::4]) for s in (1, -1)])
 
 # ------------------------------------------------------------------ bonnet: inner frame, hinges, latch, prop, buffers
@@ -187,30 +224,43 @@ def hbase(): return join([cyl((.602, HAX[1], HAX[2]), (.642, HAX[1], HAX[2]), .0
 both('bd_hood_hinge_arm', hhinge()); both('bd_hood_hinge_base', hbase())
 part('bd_hood_prop', tube(fillet_path([(-.560, -.470, .612), (-.560, -.470, .632), (-.535, -.500, .634), (.30, -.512, .634), (.335, -.512, .634), (.335, -.512, .614)], .012), .0038, 'zinc', 12)); part('bd_hood_prop_clip', box((.24, -.512, .632), (.016, .014, .014), 'black_plastic', .003), ring((-.560, -.470, .620), Z_, .010, .0042, .014, 'black_plastic'))
 e0 = K.nearest(K.CURVES['hood_e'][::-1]); e0[0, 0] = 0; e0 = e0[e0[:, 0] < .345][::4]; e0[:, 0] = np.maximum(e0[:, 0], 0); sh = [full(e0 + A([0, dy, dz])) for dy, dz in ((-.004, -.017), (.010, -.020), (.040, -.024), (.075, -.030), (.080, -.036))]
-if YEAR < 1994:      # only a strip along the edge of the bumper cover with bolted tongues, and a cover beside the lock; the lock panel is in view
+if YEAR < 1994:      # only a strip along the edge of the bumper cover with bolted tongues; the lock panel is in view, the cover beside the lock belongs to the crash sensor (electric)
     P_ = lambda x, k=0: V((x, float(np.interp(abs(x), e0[:, 0], e0[:, 1])) + .010 + k, float(np.interp(abs(x), e0[:, 0], e0[:, 2])) - .022 - k * .05)); tg = round_poly([(-.042, 0), (.042, 0), (.034, .026), (.026, .058), (-.026, .058), (-.034, .026)], [.004, .004, .02, .02, .02, .02])
-    lk = round_poly([(-.020, .060), (-.020, .118), (.018, .118), (.022, .060), (.036, .050), (.036, .004), (-.036, .004), (-.036, .050)], [.006, .016, .016, .006, .008, .006, .006, .008])
-    part('bd_nose_shield', strip([full(e0 + A([0, dy, dz])) for dy, dz in ((-.004, -.017), (.006, -.0195), (.016, -.0205), (.024, -.024))], 'black_plastic', thick=.002), *[plate(tg, .002, P_(x, .010), X_, V((0, 1, -.05)), material='black_plastic') for x in (-.325, .325)], *[bolt(P_(x, .047) + Z_ * .001, (0, 0, 1), .006, .012, 'black_paint') for x in (-.325, .325)], plate(lk, .022, P_(.105, .012) - Z_ * .006, X_, V((0, 1, -.05)), material='black_plastic', bevel=.005), smooth=40)
+    part('bd_nose_shield', strip([full(e0 + A([0, dy, dz])) for dy, dz in ((-.004, -.017), (.006, -.0195), (.016, -.0205), (.024, -.024))], 'black_plastic', thick=.002), *[plate(tg, .002, P_(x, .010), X_, V((0, 1, -.05)), material='black_plastic') for x in (-.325, .325)], *[bolt(P_(x, .047) + Z_ * .001, (0, 0, 1), .006, .012, 'black_paint') for x in (-.325, .325)], smooth=40)
 else: part('bd_nose_shield', _cut(strip(sh, 'black_plastic', thick=.002), cyl((.245, -.557, .55), (.245, -.557, .75), .027, 'black_plastic', 40)), smooth=40)      # round hole for the washer filler
 
 # ------------------------------------------------------------------ boot lid: frame, hinges, bars, latch, lock
-g_ = lambda b: .13 + .27 * (2.90 - b) / .40; TP = [poly([(.016, 2.545), (g_(2.545) - .03, 2.545), (g_(2.86) - .03, 2.86), (.016, 2.86)], .025), poly([(.405, 2.58), (.415, 2.87), (g_(2.87) + .03, 2.87)], .02), np.vstack([_zx([0, .15, .16, .16, .15, 0], [.735, .735, .725, .60, .59, .59]) * [s, 1] for s in (1, -1)][:1])]
-bl_in = _zx([0, .06, .108, .114, .114, .108, .06, 0], [.816, .816, .816, .809, .775, .769, .769, .769]); bl_in[[0, -1], 0] = 0; trunk_in_ln = np.vstack([_o, bl_in[::-1]]) if _o[-1, 1] > _o[0, 1] else np.vstack([_o, bl_in])      # wider than the slot: the lamp housing passes
-_fk = (-.10, .10, .5, .90, 1.10); FRAME_ = Skin(K.surf, K.normals, PLAIN.place, [rec_row(k, .008) for k in _fk], [[0]] * 5)      # bulges inwards round the recess
-part('bd_trunk_frame', panel('trunk_in', trunk_in_ln, [pl_open, ell((.45, 2.70), .007, .022), ell((.10, 2.475), .024, .008), ell((.22, 2.485), .024, .008)], gap=.014, roll=.001, flange=0, hole_flange=0, step=.0085, sk=FRAME_, mirror_a0=True, tie=True, lift=lambda P, l: np.minimum(rib_lift(TP, .020)(P, l) - .015 * ss((P[:, 1] - 2.90) / .06), np.where(rec_k(P, .008) > -.1, -.0105 - RECD * rec_f(rec_k(P, .008)), 0))), smooth=60)
+g_ = lambda b: .13 + .27 * (2.90 - b) / .40; TP = [poly([(.016, 2.545), (g_(2.545) - .03, 2.545), (g_(2.86) - .03, 2.86), (.016, 2.86)], .025), poly([(.405, 2.58), (.415, 2.87), (g_(2.87) + .03, 2.87)], .02)]
+_cut = 2.885; _k = int(np.argmax(K.surf(c_ts[:, 0], c_ts[:, 1])[:, 1] > _cut)); _cx = np.linspace(K.surf(*c_ts[_k - 1:_k].T)[0, 0], 0, 30); c_cut = par(np.stack([_cx, np.full(30, _cut), [float(np.ravel(K.top_z(x, _cut))[0]) for x in _cx]], 1)); c_cut[0] = c_ts[_k - 1]; c_cut[-1, 0] = 0; trunk_in_ln = cat(A([c_te[-1]]), c_te[::-1], c_ts[:_k], c_cut)      # up to the rear cross member
+def rib_in(P, l): t = ss_((K.surf(P[:, 0], P[:, 1])[:, 1] - 2.836) / .014); return rib_lift(TP, .020)(P, l) * (1 - t) - .016 * t
+def rear_member():
+    """The low cross member at the rear edge of the lid: it presses on the rubber seal and carries the striker."""
+    n = 90; rs = lambda q: np.stack([np.interp(np.linspace(0, 1, n), np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))] / np.linalg.norm(np.diff(q, axis=0), axis=1).sum(), q[:, i]) for i in (0, 1)], 1)
+    r0 = rs(c_cut[::-1] - [0, .0150]); eq = rs(cat(c_step, c_lamp[::-1])); eq[:, 1] -= .0045; eq[:, 0] = np.minimum(eq[:, 0], TKL[0] - .006)
+    at = lambda q, d: K.surf(q[:, 0], q[:, 1]) + K.normals(q[:, 0], q[:, 1]) * d; a, e = at(r0, -.0158), at(eq, -.0025); u = np.linspace(0, 1, n); x = a[:, 0] * .5 + e[:, 0] * .5; w = ss_((x - .435) / .06); rows = [a]
+    for dy, z in ((-.034, .7565), (-.028, .7545), (.012, .7545), (.017, .7520)):
+        y = np.minimum(SEAL_Y(x) + dy, e[:, 1] - .006); k = np.clip((y - a[:, 1]) / (e[:, 1] - a[:, 1]), .05, .97)[:, None]; rows.append(np.stack([x, y, np.full(n, z)], 1) * (1 - w[:, None]) + (a + (e - a) * k) * w[:, None])
+    k = ss_((.030 - x) / .012)[:, None] * A([0, -.35, -1]); rows[1:1] = [a + (rows[1] - a) * .30 + k * .009, a + (rows[1] - a) * .75 + k * .009]      # a dent in the middle: room for the bulb holder of the high brake lamp
+    return strip([full(q) for q in rows + [e]], 'paint', 'rear_member')
+part('bd_trunk_frame', panel('trunk_in', trunk_in_ln, [ell((.45, 2.70), .007, .022), ell((.10, 2.475), .024, .008), ell((.22, 2.485), .024, .008)], gap=.014, roll=.001, flange=0, hole_flange=0, step=.0085, sk=PLAIN, mirror_a0=True, tie=True, lift=rib_in), rear_member(), smooth=60)
 TAX = K.HINGES['trunk']['at']
-def thinge():
-    e = V((.475, 2.515, K.top_z(.475, 2.515) - .024)); pv = V((.475, TAX[1], TAX[2])); p = smooth_path([e + V((0, .10, -.004)), e, e + V((0, -.040, -.018)), e + V((0, -.055, -.060)), pv + V((0, .055, -.045)), pv + V((0, .012, -.022)), pv], 6); return join([tube(p, .0085, 'paint', 14), box(tuple(e + V((0, .055, -.004))), (.030, .095, .005), 'paint', .0015), ring(pv, X_, .012, .0055, .024, 'paint')] + [bolt(tuple(e + V((0, y, -.0065))), (0, 0, -1), .006, .012) for y in (.025, .085)])
-both('bd_trunk_hinge', thinge()); both('bd_trunk_hinge_base', box((.475, TAX[1] - .002, TAX[2] - .018), (.052, .040, .004), 'paint', .001), box((.452, TAX[1], TAX[2] - .004), (.003, .034, .032), 'paint', .001), box((.498, TAX[1], TAX[2] - .004), (.003, .034, .032), 'paint', .001), cyl((.448, TAX[1], TAX[2]), (.502, TAX[1], TAX[2]), .0052, 'steel', 16))
+STEEP_ARM = False      # the steep arm needs the boot lining cut down to z .650 (trim); until then the flat one
+def thinge_steep():
+    """Hinge arm: from the pin steeply down, round below the rain channel and up again inside the rubber seal, so it swings through 68 degrees without touching either."""
+    e = V((.464, 2.515, K.top_z(.464, 2.515) - .024)); pv = V((.475, TAX[1], TAX[2])); q = lambda x, y, z: pv + V((x - .475, y, z)); p = smooth_path([e + V((0, .10, -.004)), e + V((0, .034, -.003)), e + V((0, .013, -.018)), q(.465, .156, -.055), q(.468, .146, -.105), q(.471, .124, -.141), q(.474, .092, -.160), q(.475, .060, -.156), q(.475, .038, -.135), q(.475, .025, -.093), q(.475, .012, -.045), pv], 6)
+    return join([tube(p, .0085, 'paint', 14), box(tuple(e + V((0, .055, -.004))), (.030, .095, .005), 'paint', .0015), ring(pv, X_, .012, .0055, .024, 'paint')] + [bolt(tuple(e + V((0, y, -.0065))), (0, 0, -1), .006, .012) for y in (.025, .085)])
+def thinge_flat():
+    e = V((.475, 2.515, K.top_z(.475, 2.515) - .024)); pv = V((.475, TAX[1], TAX[2])); p = smooth_path([e + V((0, .10, -.004)), e + V((0, .034, -.003)), e + V((0, .013, -.018)), e + V((0, .008, -.050)), e + V((0, -.014, -.078)), pv + V((0, .070, -.058)), pv + V((0, .012, -.022)), pv], 6); return join([tube(p, .0085, 'paint', 14), box(tuple(e + V((0, .055, -.004))), (.030, .095, .005), 'paint', .0015), ring(pv, X_, .012, .0055, .024, 'paint')] + [bolt(tuple(e + V((0, y, -.0065))), (0, 0, -1), .006, .012) for y in (.025, .085)])
+both('bd_trunk_hinge', thinge_steep() if STEEP_ARM else thinge_flat()); both('bd_trunk_hinge_base', box((.475, TAX[1] - .002, TAX[2] - .018), (.052, .040, .004), 'paint', .001), box((.452, TAX[1], TAX[2] - .004), (.003, .034, .032), 'paint', .001), box((.498, TAX[1], TAX[2] - .004), (.003, .034, .032), 'paint', .001), cyl((.448, TAX[1], TAX[2]), (.502, TAX[1], TAX[2]), .0052, 'steel', 16))
 def tbar(s):
-    y = TAX[1] + .010 + (.010 if s > 0 else 0); z = TAX[2] - .032 - (.012 if s > 0 else 0); return tube(fillet_path([(s * .468, y + .040, z + .012), (s * .468, y + .006, z - .006), (s * .455, y, z), (-s * .440, y, z), (-s * .440, y + .012, z - .050), (-s * .470, y + .012, z - .050)], .008), .0032, 'steel_dark', 12)
+    y = TAX[1] + .010 + (.010 if s > 0 else 0); z = TAX[2] - .032 - (.012 if s > 0 else 0); return tube(fillet_path([(s * .468, y + .040, z + .012), (s * .468, y + .006, z - .006), (s * .455, y, z), (-s * .440, y, z), (-s * .440, y + .012, z - .044), (-s * .470, y + .012, z - .044)], .008), .0032, 'steel_dark', 12)
 part('bd_trunk_bar_l', tbar(1)); part('bd_trunk_bar_r', tbar(-1)); part('bd_trunk_bar_clip', box((0, TAX[1] + .015, TAX[2] - .038), (.014, .022, .030), 'white_plastic', .003))
-LT = V((0, 2.952, .690)); part('bd_trunk_latch', plate(round_poly([(-.032, -.040), (.032, -.040), (.032, .034), (.010, .034), (.010, .004), (-.010, .004), (-.010, .034), (-.032, .034)], .004), .003, LT, X_, Z_, material='zinc_yellow'), plate(round_poly([(-.024, -.020), (.018, -.020), (.018, -.012), (-.010, -.006), (-.010, .010), (-.024, .010)], .003), .005, LT - Y_ * .005, X_, Z_, material='steel_dark'), cyl(LT + V((-.018, -.010, -.004)), LT + V((-.018, .003, -.004)), .005, 'steel', 14), spring(LT + V((.022, -.006, -.030)), LT + V((.022, -.006, .010)), .005, .0011, 9), *[bolt(LT + V((x, .0015, -.030)), (0, 1, 0), .006, .012) for x in (-.022, .022)])
-zt = K.top_z(0, 2.90) - .026; part('bd_trunk_striker', tube(fillet_path([(-.013, 2.890, zt), (-.013, 2.890, .744), (-.013, 2.952, .738), (-.013, 2.952, .690), (.013, 2.952, .690), (.013, 2.952, .738), (.013, 2.890, .744), (.013, 2.890, zt)], .006), .0042, 'zinc_yellow', 14), plate(round_poly([(-.034, -.018), (.034, -.018), (.034, .018), (-.034, .018)], .008), .003, (0, 2.890, zt), X_, Y_, material='zinc_yellow'), *[bolt((x, 2.890, zt - .0015), (0, 0, -1), .006, .012) for x in (-.025, .025)])
+LT = V((0, 2.936, .690)); part('bd_trunk_latch', plate(round_poly([(-.032, -.040), (.032, -.040), (.032, .034), (.010, .034), (.010, .004), (-.010, .004), (-.010, .034), (-.032, .034)], .004), .003, LT, X_, Z_, material='zinc_yellow'), plate(round_poly([(-.024, -.020), (.018, -.020), (.018, -.012), (-.010, -.006), (-.010, .010), (-.024, .010)], .003), .005, LT - Y_ * .005, X_, Z_, material='steel_dark'), cyl(LT + V((-.018, -.010, -.004)), LT + V((-.018, .003, -.004)), .005, 'steel', 14), spring(LT + V((.022, -.006, -.030)), LT + V((.022, -.006, .010)), .005, .0011, 9), *[cyl(LT + V((x, .0015, -.030)), LT + V((x, .0145, -.030)), .0055, 'zinc_yellow', 16) for x in (-.022, .022)], *[bolt(LT + V((x, -.0015, -.030)), (0, -1, 0), .006, .012) for x in (-.022, .022)])
+zt = .7525; part('bd_trunk_striker', tube(fillet_path([(-.013, 2.936, zt), (-.013, 2.936, .686), (.013, 2.936, .686), (.013, 2.936, zt)], .008), .0042, 'zinc_yellow', 14), plate(round_poly([(-.034, -.013), (.034, -.013), (.034, .010), (-.034, .010)], .006), .003, (0, 2.930, zt), X_, Y_, material='zinc_yellow'), *[bolt((x, 2.929, zt - .0015), (0, 0, -1), .006, .012) for x in (-.025, .025)])
 nk = LKN; pk = LKP - nk * LKD; _u = V((-1, 0, 0)); _u = (_u - nk * nk.dot(_u)).normalized(); _r = Matrix((_u, nk.cross(_u), nk)).transposed()
 part('bd_trunk_lock', cut(cyl(pk - nk * .034, pk + nk * .0012, .0072, 'steel', 40, bevel=.0005), [box(pk + nk * .0012, (.0027, .0104, .0044), 'steel', 0, rot=_r)]), box(pk - nk * .0004, (.0025, .0102, .0012), 'steel_dark', .0002, rot=_r), ring(pk - nk * .0065, nk, .0120, .0073, .0100, 'cast_alu', 40), box(pk - nk * .0350, (.030, .012, .0020), 'zinc_yellow', .0006, rot=_r))
-part('bd_trunk_lock_rod', tube(fillet_path([pk - nk * .044 + V((.010, 0, 0)), pk + V((.030, -.060, .004)), (-.040, 2.944, .668), (-.024, 2.944, .672)], .008), .0018, 'zinc', 10))
-both('bd_trunk_buffer', lathe([(0, .008), (.004, .010), (.012, .0095), (.017, .006), (.0175, 0)], (.445, 2.90, K.top_z(.445, 2.90) - .024), (0, 0, -1), 24, 'rubber'))
+part('bd_trunk_lock_rod', tube(fillet_path([pk - nk * .044 + V((.010, 0, 0)), pk + V((.030, -.060, .004)), (-.040, 2.930, .668), (-.024, 2.930, .672)], .008), .0018, 'zinc', 10))
+both('bd_trunk_buffer', lathe([(0, .008), (.004, .010), (.012, .0095), (.017, .006), (.0175, 0)], (.445, 2.862, K.top_z(.445, 2.862) - .024), (0, 0, -1), 24, 'rubber'))
 
 # ------------------------------------------------------------------ headlight lids: frame; fuel door: pocket, hinge, catch
 both('bd_lid_frame', panel('lid_in', lid_ln, gap=lambda q: np.where(lid_front(q), .0155, .006), roll=.0005, flange=0, sk=PLAIN, step=.007, lift=rib_lift([poly([(.385, -.475), (.560, -.485), (.560, -.262), (.375, -.262)], .02)], .0030, lo=.0012, deep=.9)))
@@ -278,7 +328,7 @@ if YEAR >= 1993: part('bd_badge_nose', plate(EL(.0285, .0225), .003, bo, bu, bv,
 part('bd_badge_miata', *miata_plate(.271, .592, BADGE + .0015))
 def grown(P, k):
     q = A(P); d0 = q - np.roll(q, 1, 0); d1 = np.roll(q, -1, 0) - q; n = lambda d: np.stack([d[:, 1], -d[:, 0]], 1) / np.linalg.norm(d, axis=1)[:, None]; sg = 1 if area(q) > 0 else -1; a, b = n(d0) * sg, n(d1) * sg; m = (a + b) / np.maximum(1 + (a * b).sum(1), .35)[:, None]; return [tuple(v) for v in q + m * k]
-def nose_letters(xc=.429, zc=.4515, h=.0230, gr=.0013):
+def nose_letters(xc=.429, zc=.4435, h=.0230, gr=.0013):
     """1990-92: the maker's name flat on the left of the bumper cover, letters in body colour inside a pale outline."""
     x = -(1.75 + 1.05 + 1.10 + 1.10 + 1.05 + 4 * .11) / 2; o_ = []
     for c in 'mazda':
@@ -289,5 +339,5 @@ def nose_letters(xc=.429, zc=.4515, h=.0230, gr=.0013):
 if YEAR < 1993: part('bd_badge_nose', nose_letters(), smooth=20)
 part('bd_badge_mazda', maker_letters(-.293, .5975, BADGE + .0006))
 TF_, DT_ = K.surf(TF[0], TF[1]), K.surf(DT[0], DT[1]); print('deck seam', TF_.round(3), DT_.round(3)); both('bd_hardtop_striker', *hardtop_plate(DT_, TF_), smooth=40)
-flat_normals_all(('bd_hood_skin', 'bd_lid_l', 'bd_lid_r', 'bd_bumper_cover_f', 'bd_bumper_cover_r', 'bd_wing_f_l', 'bd_wing_f_r', 'bd_door_skin_l', 'bd_door_skin_r', 'bd_quarter_l', 'bd_quarter_r', 'bd_rear_deck', 'bd_trunk_skin', 'bd_fuel_door'))
+flat_normals_all(('bd_hood_skin', 'bd_lid_l', 'bd_lid_r', 'bd_bumper_cover_f', 'bd_bumper_cover_r', 'bd_wing_f_l', 'bd_wing_f_r', 'bd_door_skin_l', 'bd_door_skin_r', 'bd_quarter_l', 'bd_quarter_r', 'bd_rear_deck', 'bd_trunk_skin', 'bd_rear_finisher', 'bd_fuel_door'))
 export('body')

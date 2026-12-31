@@ -1,0 +1,439 @@
+{
+ "parts": {
+  "el_clips_f2": {
+   "name": "Front harness, branch to the ECU: clips",
+   "group": "Harness covers",
+   "what": "Plastic bands with a push-in peg that hold the harness to the body.",
+   "how": "Each peg snaps into a hole in the sheet metal. To take one off, squeeze the peg from behind or lift it with a forked tool.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "fails": "A harness with broken clips hangs into moving or hot parts."
+  },
+  "el_ground_10": {
+   "name": "Ground point 10",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals above the left rear wheel arch.",
+   "how": "The black wires of these pieces end here: fuel pump and level sender, high brake light. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    -0.981,
+    0.0,
+    0.196
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "pump",
+    "fuels",
+    "b_h"
+   ],
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_11": {
+   "name": "Ground point 11",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals in front of the right rear wheel arch, behind the passenger seat.",
+   "how": "Mazda’s wiring manual lists a ground point here. None of the pieces in this model has its black wire on it. The body carries the current back to the battery.",
+   "with": [],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_8": {
+   "name": "Ground point 8",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals at the left end of the dash frame.",
+   "how": "The black wires of these pieces end here: heater panel, lid and hazard buttons, dash light dimmer, instrument cluster, left, instrument cluster, right, window switches, radio, cigarette lighter, interior light, right, cruise main switch, air bag back-up power unit, interior light, left. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "sw_haz",
+    "dimmer",
+    "l_hi",
+    "l_ret",
+    "l_tl",
+    "l_tr",
+    "gauges",
+    "bulbchk",
+    "wlog",
+    "wlcg",
+    "wrog",
+    "wrcg",
+    "radio",
+    "mem",
+    "lighter",
+    "l_crz"
+   ],
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_w_bat_1": {
+   "name": "Battery + wire, black",
+   "group": "Wiring: engine",
+   "what": "Black wire in the engine harness.",
+   "how": "Straight from the battery, without a fuse as far as the starter and the main fuse block. It is live with the key out, so the battery comes off before anybody works on it. In this harness it reaches: main fuse block, starter.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "starter_sw",
+    "f_inj",
+    "f_head",
+    "f_retr",
+    "f_main"
+   ],
+   "net": "BAT",
+   "color": "B",
+   "from": "Main fuse block",
+   "to": "Starter, battery and gearbox harness"
+  },
+  "el_w_bat_2": {
+   "name": "Battery + wire, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wire in the battery and gearbox harness.",
+   "how": "Straight from the battery, without a fuse as far as the starter and the main fuse block. It is live with the key out, so the battery comes off before anybody works on it. In this harness it reaches: battery.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "starter_sw",
+    "f_inj",
+    "f_head",
+    "f_retr",
+    "f_main"
+   ],
+   "net": "BAT",
+   "color": "B",
+   "from": "Battery",
+   "to": "engine harness"
+  },
+  "el_w_g10_1": {
+   "name": "Ground wires to point 10, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the rear harness, cabin.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 10, above the left rear wheel arch. In this harness they reach: fuel pump and level sender.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "pump",
+    "fuels",
+    "b_h"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Fuel pump and level sender",
+   "to": "rear harness, trunk"
+  },
+  "el_w_g10_2": {
+   "name": "Ground wires to point 10, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the rear harness, trunk.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 10, above the left rear wheel arch. Here it only passes through, from the ground point 10 to the high brake light wires on the boot lid.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "wire": [
+    "pump",
+    "fuels",
+    "b_h"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "ground point 10",
+   "to": "rear harness, cabin, high brake light wires on the boot lid"
+  },
+  "el_w_g10_3": {
+   "name": "Ground wires to point 10, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the high brake light wires on the boot lid.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 10, above the left rear wheel arch. In this harness they reach: high brake light.",
+   "with": [
+    "el_loom_lid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "ride": "trunk",
+   "wire": [
+    "pump",
+    "fuels",
+    "b_h"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "High brake light",
+   "to": "rear harness, trunk"
+  },
+  "el_w_g8_1": {
+   "name": "Ground wires to point 8, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the instrument panel harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: dash light dimmer, instrument cluster, left, instrument cluster, right, cruise main switch, air bag back-up power unit.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "sw_haz",
+    "dimmer",
+    "l_hi",
+    "l_ret",
+    "l_tl",
+    "l_tr",
+    "gauges",
+    "bulbchk",
+    "wlog",
+    "wlcg",
+    "wrog",
+    "wrcg",
+    "radio",
+    "mem",
+    "lighter",
+    "l_crz"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Dash light dimmer",
+   "to": "Instrument cluster, left, Instrument cluster, right, Cruise main switch, Air bag back-up power unit, ground point 8, instrument panel harness, console branch"
+  },
+  "el_w_g8_2": {
+   "name": "Ground wires to point 8, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the instrument panel harness, console branch.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: heater panel, lid and hazard buttons, window switches, radio, cigarette lighter, interior light, right, interior light, left.",
+   "with": [
+    "el_loom_con"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "wire": [
+    "sw_haz",
+    "dimmer",
+    "l_hi",
+    "l_ret",
+    "l_tl",
+    "l_tr",
+    "gauges",
+    "bulbchk",
+    "wlog",
+    "wlcg",
+    "wrog",
+    "wrcg",
+    "radio",
+    "mem",
+    "lighter",
+    "l_crz"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Heater panel",
+   "to": "Lid and hazard buttons, Window switches, Radio, Cigarette lighter, Interior light, right, Interior light, left, instrument panel harness"
+  },
+  "el_w_wip_1": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: engine bay",
+   "what": "Blue wire in the front harness, right side of the engine bay.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: A/C relay.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "A/C relay",
+   "to": "front harness, along the firewall, front harness, behind the dash"
+  },
+  "el_w_wip_2": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: engine bay",
+   "what": "Blue wire in the front harness, along the firewall.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: wiper motor.",
+   "with": [
+    "el_loom_fw"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "Wiper motor",
+   "to": "front harness, right side of the engine bay, front harness, behind the dash"
+  },
+  "el_w_wip_4": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the instrument panel harness.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. Here it only passes through, from the front harness, behind the dash to the instrument panel harness, console branch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "front harness, behind the dash",
+   "to": "instrument panel harness, console branch"
+  },
+  "el_w_wip_5": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the instrument panel harness, console branch.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: heater panel.",
+   "with": [
+    "el_loom_con"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "Heater panel",
+   "to": "instrument panel harness"
+  }
+ },
+ "drop": [
+  "el_f_ant",
+  "el_f_defog",
+  "el_p_antenna",
+  "el_p_defh",
+  "el_p_defr",
+  "el_p_sw_def",
+  "el_p_tfb",
+  "el_r_ant",
+  "el_r_ant_arm",
+  "el_r_ant_coil",
+  "el_r_ant_con",
+  "el_r_defr",
+  "el_r_defr_arm",
+  "el_r_defr_coil",
+  "el_r_defr_con",
+  "el_tfb_body",
+  "el_tfb_cover",
+  "el_w_ant_1",
+  "el_w_bat_3",
+  "el_w_def_4",
+  "el_w_defc_1",
+  "el_w_defc_2",
+  "el_w_defc_3",
+  "el_w_defc_4",
+  "el_w_defog_1",
+  "el_w_defog_2",
+  "el_w_g11_1",
+  "el_w_g11_2",
+  "el_w_wip_6",
+  "el_w_wip_7"
+ ],
+ "years": [
+  1990,
+  1991
+ ]
+}

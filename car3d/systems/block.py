@@ -1,4 +1,6 @@
 """System `block`: cylinder block, crank drive, lubrication, flywheel, engine mounts, crank pulley. Traced from the manual's drawings and photos of the 1.8 BP engine."""
+import os, sys
+if int(os.environ.get('CAR_YEAR', 1996)) >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'block_nb.py')).read(), 'block_nb.py', 'exec')); sys.exit(0)          # second generation: block_nb.py
 import time, os
 import hard
 YR = int(os.environ.get('CAR_YEAR', 1996)); B6 = YR < 1994; THIN = YR < 1991          # short crank nose: 1990 and the first 1991 cars, to engine no. 209445

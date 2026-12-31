@@ -1,0 +1,165 @@
+{
+ "parts": {
+  "el_f_cig": {
+   "name": "CIGAR fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The CIGAR fuse in the cabin fuse block.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_cig"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Radio, Cigarette lighter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_loom_dl": {
+   "name": "Left door harness: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness DR1.",
+   "how": "It holds 4 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_l",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_dr": {
+   "name": "Right door harness: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness DR2.",
+   "how": "It holds 4 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_r",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_cig_1": {
+   "name": "Accessory supply wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the front harness, behind the dash.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_cig",
+    "radio",
+    "lighter"
+   ],
+   "net": "CIG",
+   "color": "L/B",
+   "from": "Cabin fuse block",
+   "to": "instrument panel harness"
+  },
+  "el_w_cig_2": {
+   "name": "Accessory supply wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the instrument panel harness.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. Here it only passes through, from the front harness, behind the dash to the instrument panel harness, console branch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "f_cig",
+    "radio",
+    "lighter"
+   ],
+   "net": "CIG",
+   "color": "L/B",
+   "from": "front harness, behind the dash",
+   "to": "instrument panel harness, console branch"
+  },
+  "el_w_cig_3": {
+   "name": "Accessory supply wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the instrument panel harness, console branch.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. In this harness it reaches: radio, cigarette lighter.",
+   "with": [
+    "el_loom_con"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "wire": [
+    "f_cig",
+    "radio",
+    "lighter"
+   ],
+   "net": "CIG",
+   "color": "L/B",
+   "from": "Radio",
+   "to": "Cigarette lighter, instrument panel harness"
+  }
+ },
+ "drop": [
+  "el_branch_dl",
+  "el_branch_dr",
+  "el_p_mirl",
+  "el_p_mirr",
+  "el_p_mirsw",
+  "el_w_mir1_1",
+  "el_w_mir1_2",
+  "el_w_mir1_3",
+  "el_w_mir2_1",
+  "el_w_mir2_2",
+  "el_w_mir2_3",
+  "el_w_mir2_4",
+  "el_w_mir3_1",
+  "el_w_mir3_2",
+  "el_w_mir3_3",
+  "el_w_mir4_1",
+  "el_w_mir4_2",
+  "el_w_mir4_3",
+  "el_w_mir5_1",
+  "el_w_mir5_2",
+  "el_w_mir5_3"
+ ],
+ "years": [
+  1990,
+  1992
+ ]
+}

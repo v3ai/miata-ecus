@@ -4,11 +4,34 @@
   2005
  ],
  "drop": [
+  "br_abs_armature",
+  "br_abs_body",
+  "br_abs_bracket",
   "br_abs_cover",
+  "br_abs_ecu",
+  "br_abs_magnets",
+  "br_abs_motor",
+  "br_abs_pumppistons",
   "br_abs_relay_motor",
   "br_abs_relay_valve",
   "br_abs_relaybase",
-  "br_abs_relaycover"
+  "br_abs_relaycover",
+  "br_abs_valve_1",
+  "br_abs_valve_2",
+  "br_abs_valve_3",
+  "br_abs_valve_4",
+  "br_abs_valve_5",
+  "br_abs_valve_6",
+  "br_absring_fl",
+  "br_absring_fr",
+  "br_absring_rl",
+  "br_absring_rr",
+  "br_abssensor_fl",
+  "br_abssensor_fr",
+  "br_abssensor_rl",
+  "br_abssensor_rr",
+  "br_pipe_abs_in1",
+  "br_pipe_abs_in2"
  ],
  "parts": {
   "br_wheel_fl": {
@@ -428,8 +451,8 @@
     "from": [
      null,
      [
-      0.563,
-      0.095,
+      0.509,
+      0.13,
       0.5
      ]
     ],
@@ -601,8 +624,8 @@
     "from": [
      null,
      [
-      -0.563,
-      0.095,
+      -0.509,
+      0.13,
       0.5
      ]
     ],
@@ -997,10 +1020,42 @@
    ],
    "ride": "su_upright_rr"
   },
+  "br_hosebracket_fl": {
+   "name": "Hose bracket, front left",
+   "group": "Brake lines",
+   "what": "A steel strip that comes down the rear wall of the spring tower, with a small shelf at its foot. The joint of steel pipe and hose sits in the hole of the shelf.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_fl"
+   ]
+  },
+  "br_hosebracket_fr": {
+   "name": "Hose bracket, front right",
+   "group": "Brake lines",
+   "what": "A steel strip that comes down the rear wall of the spring tower, with a small shelf at its foot. The joint of steel pipe and hose sits in the hole of the shelf.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_fr"
+   ]
+  },
   "br_pbv": {
    "name": "Proportioning valve",
    "group": "Master cylinder",
-   "what": "A small casting beside the reservoir with four pipe unions, on a black sheet metal arm that sits under one nut of the master cylinder.",
+   "what": "A small casting beside the reservoir with four pipe unions, on a black sheet metal arm that sits under one nut of the master cylinder. Two pipes come from the cylinder, one goes to the right front wheel and one to the rear.",
    "how": "Under hard braking the weight of the car moves to the front wheels, and the rear ones would lock early. Up to a certain pressure this valve passes the same pressure to front and rear. Above it the rear pressure rises more slowly than the front pressure.",
    "off": [
     -0.992,
@@ -1013,7 +1068,8 @@
     "br_pbv_valve",
     "br_pipe_mc_front",
     "br_pipe_mc_rear",
-    "br_pipe_abs_in1"
+    "br_pipe_fr",
+    "br_pipe_rear"
    ],
    "fails": "If it sticks, the rear wheels lock too early or hardly brake at all.",
    "specs": [
@@ -1029,290 +1085,137 @@
     ]
    ]
   },
-  "br_abs_valve_1": {
-   "name": "ABS solenoid valve, front left, inlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
-   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_valve_2": {
-   "name": "ABS solenoid valve, front right, inlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
-   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_valve_3": {
-   "name": "ABS solenoid valve, rear, inlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
-   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_valve_4": {
-   "name": "ABS solenoid valve, front left, outlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
-   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_valve_5": {
-   "name": "ABS solenoid valve, front right, outlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
-   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_valve_6": {
-   "name": "ABS solenoid valve, rear, outlet",
-   "group": "ABS",
-   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
-   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_body",
-    "br_abs_ecu"
-   ],
-   "wire": [
-    "valves"
-   ]
-  },
-  "br_abs_body": {
-   "name": "ABS hydraulic unit",
-   "group": "ABS",
-   "what": "A bare aluminium block at the right rear of the engine bay, with the pump motor behind it and the ABS computer screwed to its front. Four pipes stand on top of it and one goes out at its side.",
-   "how": "In normal braking the fluid simply passes through. When a wheel is about to lock, valves in the block hold, lower or raise its pressure many times a second. There are three separate ways: front left, front right, and both rear wheels together.",
-   "off": [
-    0.0,
-    -0.287,
-    0.958
-   ],
-   "step": 3,
-   "sure": "photos",
-   "with": [
-    "br_abs_valve_1",
-    "br_abs_motor",
-    "br_abs_pumppistons",
-    "br_abs_ecu",
-    "br_pipe_abs_in1"
-   ],
-   "fails": "A fault switches the ABS off and lights its lamp; the normal brake goes on working. The six valves, the pump and the motor inside are drawn after the unit of 1996.",
-   "specs": [
-    [
-     "Mounting nuts",
-     "18.6–25.5 N·m",
-     "Mazda 2005 workshop manual"
-    ],
-    [
-     "Pipe nuts",
-     "12.8–21.6 N·m",
-     "Mazda 2005 workshop manual"
-    ]
-   ],
-   "wire": [
-    "valves",
-    "absp"
-   ]
-  },
-  "br_abs_ecu": {
-   "name": "ABS control unit",
-   "group": "ABS",
-   "what": "A black plastic box screwed to the front of the hydraulic unit, with one wide connector below.",
-   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes. From 2001 it sits right on the valves: their coils are part of the box, and it switches valves and motor itself, so the two relays and the box inside the car are gone.",
-   "off": [
-    0,
-    -1.0,
-    0
-   ],
-   "step": 4,
-   "sure": "photos",
-   "with": [
-    "br_abs_body",
-    "br_abs_valve_1",
-    "br_abssensor_fl",
-    "br_abssensor_rr"
-   ],
-   "fails": "Broken sensor cables are far more often the cause of a lit ABS lamp. If the box itself fails, it is changed together with the block.",
-   "specs": [
-    [
-     "Place",
-     "on the hydraulic unit, right rear of the engine bay",
-     "Mazda 2005 workshop manual"
-    ]
-   ],
-   "wire": [
-    "absu",
-    "absl"
-   ]
-  },
-  "br_abs_motor": {
-   "name": "ABS pump motor",
-   "group": "ABS",
-   "what": "The round grey motor on the back of the block.",
-   "how": "It runs only while the ABS is regulating, and for a short test. It turns a small eccentric in the block that drives two pump pistons. The driver hears it as a buzz and feels the pedal tremble.",
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "with": [
-    "br_abs_armature",
-    "br_abs_magnets",
-    "br_abs_ecu"
-   ],
-   "fails": "A seized motor shows up in the self test and lights the ABS lamp.",
-   "wire": [
-    "absp"
-   ]
-  },
-  "br_abs_bracket": {
-   "name": "ABS unit bracket",
-   "group": "ABS",
-   "what": "A black sheet metal carrier with two walls and rubber mounts, bolted to the inner wing.",
-   "how": "The rubbers keep the buzz of the pump out of the body. The tray also takes the weight of the unit, so that the pipes carry nothing.",
+  "br_pipe_rear": {
+   "name": "Pipe to the rear brakes",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the proportioning valve along the firewall, down and under the floor to the rear axle.",
+   "how": "It carries the reduced pressure for the rear brakes. One line feeds both rear wheels. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
    "off": [
     0.0,
     0.0,
     -1.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "estimate",
    "with": [
-    "br_abs_body"
-   ],
-   "specs": [
-    [
-     "Nuts and bolts to the unit",
-     "18.6–25.5 N·m",
-     "Mazda 2005 workshop manual"
-    ]
-   ]
-  },
-  "br_pipe_abs_in1": {
-   "name": "Pipe to the ABS unit, front circuit",
-   "group": "Brake lines",
-   "what": "A steel pipe from the proportioning valve along the top of the firewall to the ABS unit on the right.",
-   "how": "It carries the front circuit’s pressure across the car. Because the ABS unit sits on the other side, both feed pipes run side by side in the same clips. The unit then divides this circuit to the two front wheels.",
-   "off": [
-    0,
-    0,
-    1.0
-   ],
-   "step": 4,
-   "sure": "photos",
-   "with": [
     "br_pbv",
-    "br_abs_body",
+    "br_pipe_rearcross",
     "br_pipeclips"
    ],
    "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
    "specs": [
     [
      "Pipe nuts",
-     "13–22 N·m",
-     "Mazda 1990 manual"
+     "12.8–21.5 N·m",
+     "Mazda 1999 workshop manual"
     ]
    ]
   },
-  "br_pipe_abs_in2": {
-   "name": "Pipe to the ABS unit, rear circuit",
-   "group": "Brake lines",
-   "what": "The second steel pipe along the firewall to the ABS unit.",
-   "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one pair of valves for both rear wheels together.",
+  "br_mc_body": {
+   "name": "Brake master cylinder",
+   "group": "Master cylinder",
+   "what": "An aluminium cylinder in front of the booster, with two pistons one behind the other.",
+   "how": "The pistons push fluid into two separate circuits: one for the front brakes, one for the rear brakes. If one circuit leaks, its piston runs on to a stop and the other still works, with a longer pedal way. Small ports to the reservoir are open while the pedal is up, so the fluid can expand when it gets hot.",
    "off": [
-    0,
-    0,
-    1.0
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_mc_piston1",
+    "br_mc_piston2",
+    "br_mc_reservoir",
+    "br_mc_stopbolt",
+    "br_mc_circlip",
+    "br_pipe_fl"
+   ],
+   "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
+   "specs": [
+    [
+     "Bore",
+     "22.22 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Mounting nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_pipe_fl": {
+   "name": "Pipe to the front left brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the front end of the master cylinder in a loop to the left wheel house.",
+   "how": "On the car without ABS this line starts at the cylinder itself and does not pass the proportioning valve. The loop lets it give a little when cylinder and body move against each other. In the wheel house it is screwed to the flexible hose.",
+   "off": [
+    0.0,
+    -0.707,
+    0.707
    ],
    "step": 4,
    "sure": "photos",
    "with": [
+    "br_mc_body",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "12.8–21.5 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "br_pipe_fr": {
+   "name": "Pipe to the front right brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the valve beside the master cylinder along the top of the firewall and down to the right wheel house.",
+   "how": "It belongs to the same circuit as the left front line. It is much longer than that one, but fluid hardly gives, so the pressure reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.707,
+    0.707
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
     "br_pbv",
-    "br_abs_body",
+    "br_hosebracket_fr",
+    "br_hose_fr",
     "br_pipeclips"
    ],
    "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
    "specs": [
     [
      "Pipe nuts",
-     "13–22 N·m",
-     "Mazda 1990 manual"
+     "12.8–21.5 N·m",
+     "Mazda 1999 workshop manual"
     ]
    ]
+  },
+  "br_pipeclips": {
+   "name": "Pipe clips",
+   "group": "Brake lines",
+   "what": "Plastic clips, for one or two pipes, pressed into holes of the body.",
+   "how": "They keep the pipes apart from each other and from the sheet metal. A pipe that rubs or hums along with the engine would wear through or crack. The pipes snap in and can be pulled out without tools.",
+   "off": [
+    0.0,
+    -0.447,
+    -0.894
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pipe_rear",
+    "br_pipe_fr"
+   ],
+   "fails": "Broken clips let the pipe rub."
   }
  }
 }

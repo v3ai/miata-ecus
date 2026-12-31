@@ -1,0 +1,693 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "in_chamber_stay",
+  "in_coil_bracket",
+  "in_hose_vics_can",
+  "in_hose_vics_supply",
+  "in_lead_2",
+  "in_lead_4",
+  "in_vics_can",
+  "in_vics_check",
+  "in_vics_diaphragm",
+  "in_vics_rod",
+  "in_vics_shaft",
+  "in_vics_solenoid",
+  "in_vics_spring",
+  "in_vics_valve"
+ ],
+ "parts": {
+  "in_manifold": {
+   "name": "Intake manifold, lower part",
+   "group": "Intake manifold",
+   "what": "Aluminium casting bolted to the head with one pipe for each cylinder. Close to the head a row of small shutters crosses the pipes.",
+   "how": "Air enters each pipe from the chamber above, runs down round the outside and into the head. The shutters near the head are only for the cold engine. The two pipe lengths of 1999-2000 are gone.",
+   "fails": "A leak lets in air that the airflow meter has not counted: rough, fast idle and a lean mixture.",
+   "specs": [
+    [
+     "Bolts and nuts to the head",
+     "19-25 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_chamber",
+    "in_manifold_gasket",
+    "in_vtcs_valve",
+    "in_egr_valve"
+   ],
+   "off": [
+    -0.995,
+    0,
+    0.1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "in_chamber": {
+   "name": "Intake chamber, upper part",
+   "group": "Intake manifold",
+   "what": "Aluminium casting on top of the lower manifold: a chamber along the engine with four humps where the long pipes begin. The throttle body sits on its front.",
+   "how": "Mazda calls it the dynamic chamber. Air from the throttle fills it, and each cylinder draws its share from it. The four humps on the outside are the first bends of the long pipes. Hoses for the brakes, the crankcase and the fuel vapour also join it.",
+   "fails": "A leaking joint lets in air that was not measured: whistling and a fast, rough idle.",
+   "specs": [
+    [
+     "Bolts and nuts",
+     "19-25 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold",
+    "in_chamber_gasket",
+    "in_tb_body"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_chamber_bolts": {
+   "name": "Chamber bolts and nuts",
+   "group": "Intake manifold",
+   "what": "Three long bolts from above and nuts below, round the edge of the joint.",
+   "how": "They pull the two castings together on the gasket. The manual loosens them before the lower part leaves the head.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_chamber"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_chamber_gasket": {
+   "name": "Chamber gasket",
+   "group": "Intake manifold",
+   "what": "Thin sheet with openings, between the two halves of the manifold.",
+   "how": "It seals the joint of the two castings. It has four arched openings for the pipes and one long one below the chamber. It is changed each time the chamber comes off.",
+   "with": [
+    "in_chamber",
+    "in_manifold"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "in_vtcs_shaft": {
+   "name": "Shutter shaft",
+   "group": "Intake manifold",
+   "what": "Steel shaft across the four pipes, with a lever at its front end.",
+   "how": "It turns all four shutters together. A spring turns them open, the vacuum can shuts them.",
+   "with": [
+    "in_vtcs_valve",
+    "in_vtcs_rod"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_vtcs_valve": {
+   "name": "Tumble shutters",
+   "group": "Intake manifold",
+   "what": "Four thin plates near the head, one in each pipe.",
+   "how": "While the engine is cold and turns slowly they stand up and close the lower part of the pipe. The air squeezes over them, goes in fast at the top and tumbles in the cylinder. So cold fuel mixes better and burns cleaner, and the catalyst heats up sooner. Mazda calls this VTCS, variable tumble control.",
+   "fails": "If they stay shut, the engine has no breath at high speed.",
+   "with": [
+    "in_vtcs_shaft",
+    "in_manifold"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_vtcs_can": {
+   "name": "Vacuum can of the shutters",
+   "group": "Intake manifold",
+   "what": "Flat can low on the front of the manifold, with a rod to the shutter lever.",
+   "how": "Vacuum on one side of the diaphragm inside pulls the rod and turns the shutters. Without vacuum a spring pushes the rod back.",
+   "specs": [
+    [
+     "Bolt",
+     "7.9-10.7 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_vtcs_diaphragm",
+    "in_vtcs_rod",
+    "in_hose_vtcs_can"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_vtcs_diaphragm": {
+   "name": "Diaphragm of the vacuum can",
+   "group": "Intake manifold",
+   "what": "Rubber disc across the can with a steel plate in the middle.",
+   "how": "The difference in pressure between its two sides moves the rod.",
+   "with": [
+    "in_vtcs_can",
+    "in_vtcs_spring"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_vtcs_spring": {
+   "name": "Spring of the vacuum can",
+   "group": "Intake manifold",
+   "what": "Coil spring behind the diaphragm.",
+   "how": "It pushes the diaphragm and the rod back into the rest position when the vacuum goes.",
+   "with": [
+    "in_vtcs_diaphragm"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_vtcs_rod": {
+   "name": "Rod to the shutter lever",
+   "group": "Intake manifold",
+   "what": "Thin steel rod, held on the lever by a small clip.",
+   "how": "It turns the pull of the diaphragm into a turn of the shaft.",
+   "with": [
+    "in_vtcs_can",
+    "in_vtcs_shaft"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_vtcs_solenoid": {
+   "name": "Shutter solenoid valve",
+   "group": "Exhaust gas recirculation",
+   "what": "Electric valve with two thin hoses at the back of the manifold.",
+   "how": "The ECU opens it while the engine is cold. Then vacuum reaches the can and the shutters close.",
+   "with": [
+    "in_hose_vtcs_can",
+    "in_hose_vtcs_supply"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_vtcs_check": {
+   "name": "One-way valve of the shutters",
+   "group": "Exhaust gas recirculation",
+   "what": "Small plastic valve in the thin hose at the back of the chamber.",
+   "how": "It lets air be drawn out but not flow back, so vacuum is kept for the can when the throttle opens.",
+   "with": [
+    "in_hose_vtcs_supply"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_vtcs_delay": {
+   "name": "Delay valve of the shutters",
+   "group": "Exhaust gas recirculation",
+   "what": "Small plastic valve in the hose at the front, before the vacuum can.",
+   "how": "Air passes a tiny hole in it only slowly. So the shutters move gently, and the driver feels no jerk.",
+   "with": [
+    "in_hose_vtcs_can",
+    "in_vtcs_can"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_vtcs_switch": {
+   "name": "Vacuum switch of the shutters",
+   "group": "Exhaust gas recirculation",
+   "what": "Small switch with a two-pin plug on the bracket of the right inner wing.",
+   "how": "It closes when there is vacuum in the hose to the can. In this way the ECU checks that the shutters are really being worked.",
+   "with": [
+    "in_sol_bracket"
+   ],
+   "off": [
+    0.6,
+    0,
+    0.8
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_hose_vtcs_can": {
+   "name": "Hose to the vacuum can",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the solenoid valve through the delay valve to the can.",
+   "how": "It carries the vacuum that shuts the shutters, or lets air back into the can.",
+   "with": [
+    "in_vtcs_solenoid",
+    "in_vtcs_delay",
+    "in_vtcs_can"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_hose_vtcs_supply": {
+   "name": "Vacuum hose to the solenoid valve",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the back of the chamber through the one-way valve to the solenoid valve.",
+   "how": "It brings vacuum from the engine and keeps some of it stored behind the one-way valve.",
+   "with": [
+    "in_vtcs_check",
+    "in_vtcs_solenoid"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_coil_14": {
+   "name": "Ignition coil, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Black coil that sits straight on the spark plug of cylinder 4. A short wire goes from its rear end to the plug of cylinder 1. The three-pin plug is at its front.",
+   "how": "It fires plugs 1 and 4 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. One end of the winding goes down to the plug below, the other through the wire. Of the four plug wires two are left.",
+   "fails": "If it dies, cylinders 1 and 4 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9-10.7 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_lead_1",
+    "in_plug_cap_4"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_coil_14_core": {
+   "name": "Coil core, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Stack of thin steel sheets in a closed frame.",
+   "how": "It leads the magnetic field through both windings. Thin insulated sheets instead of a solid block keep stray currents and heat low.",
+   "with": [
+    "in_coil_14_primary"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_14_primary": {
+   "name": "Primary winding, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Few turns of thick copper wire.",
+   "how": "Battery current flows through it and builds the magnetic field in a few milliseconds. Then the switch opens and the field collapses at once.",
+   "with": [
+    "in_coil_14_secondary",
+    "in_coil_14_igniter"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_14_secondary": {
+   "name": "Secondary winding, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Many thousand turns of hair-thin wire, wound in chambers.",
+   "how": "The collapsing field makes thousands of volts in it, enough to jump the plug gaps. Each end goes to one tower. The chambers keep turns with a great voltage difference apart.",
+   "with": [
+    "in_coil_14_primary"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_coil_14_igniter": {
+   "name": "Igniter, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Electronic switch inside the coil unit.",
+   "how": "The ECU sends it only a weak signal of a few volts. A power transistor in it then switches the coil current of several amperes on, and off again at the moment of the spark.",
+   "with": [
+    "in_coil_14"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_plug_cap_4": {
+   "name": "Plug cap under the coil, cylinder 4",
+   "group": "Ignition coils",
+   "what": "Rubber tube from the coil down to the spark plug.",
+   "how": "It guides the high voltage down the deep plug well and keeps water and oil away from the plug.",
+   "fails": "A cracked cap lets the spark jump to the head: misfire.",
+   "with": [
+    "in_coil_14",
+    "in_plug_spring_4",
+    "hd_spark_plug_4"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_plug_spring_4": {
+   "name": "Contact spring, cylinder 4",
+   "group": "Ignition coils",
+   "what": "Long thin spring inside the plug cap.",
+   "how": "It presses on the coil at the top and on the plug at the bottom, and the current of the spark flows through it.",
+   "with": [
+    "in_plug_cap_4"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_coil_23": {
+   "name": "Ignition coil, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Black coil that sits straight on the spark plug of cylinder 2. A short wire goes from its rear end to the plug of cylinder 3. The three-pin plug is at its front.",
+   "how": "It fires plugs 2 and 3 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. One end of the winding goes down to the plug below, the other through the wire. Of the four plug wires two are left.",
+   "fails": "If it dies, cylinders 2 and 3 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9-10.7 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_lead_3",
+    "in_plug_cap_2"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_coil_23_core": {
+   "name": "Coil core, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Stack of thin steel sheets in a closed frame.",
+   "how": "It leads the magnetic field through both windings. Thin insulated sheets instead of a solid block keep stray currents and heat low.",
+   "with": [
+    "in_coil_23_primary"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_23_primary": {
+   "name": "Primary winding, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Few turns of thick copper wire.",
+   "how": "Battery current flows through it and builds the magnetic field in a few milliseconds. Then the switch opens and the field collapses at once.",
+   "with": [
+    "in_coil_23_secondary",
+    "in_coil_23_igniter"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_23_secondary": {
+   "name": "Secondary winding, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Many thousand turns of hair-thin wire, wound in chambers.",
+   "how": "The collapsing field makes thousands of volts in it, enough to jump the plug gaps. Each end goes to one tower. The chambers keep turns with a great voltage difference apart.",
+   "with": [
+    "in_coil_23_primary"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_coil_23_igniter": {
+   "name": "Igniter, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Electronic switch inside the coil unit.",
+   "how": "The ECU sends it only a weak signal of a few volts. A power transistor in it then switches the coil current of several amperes on, and off again at the moment of the spark.",
+   "with": [
+    "in_coil_23"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_plug_cap_2": {
+   "name": "Plug cap under the coil, cylinder 2",
+   "group": "Ignition coils",
+   "what": "Rubber tube from the coil down to the spark plug.",
+   "how": "It guides the high voltage down the deep plug well and keeps water and oil away from the plug.",
+   "fails": "A cracked cap lets the spark jump to the head: misfire.",
+   "with": [
+    "in_coil_23",
+    "in_plug_spring_2",
+    "hd_spark_plug_2"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_plug_spring_2": {
+   "name": "Contact spring, cylinder 2",
+   "group": "Ignition coils",
+   "what": "Long thin spring inside the plug cap.",
+   "how": "It presses on the coil at the top and on the plug at the bottom, and the current of the spark flows through it.",
+   "with": [
+    "in_plug_cap_2"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_lead_1": {
+   "name": "Plug wire 1",
+   "group": "Ignition coils",
+   "what": "Black high voltage wire from the coil on cylinder 4 to the spark plug of cylinder 1. It lies along the left hump of the cam cover.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "5-13 kΩ",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_1",
+    "in_coil_14"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_lead_3": {
+   "name": "Plug wire 3",
+   "group": "Ignition coils",
+   "what": "Very short high voltage wire from the coil on cylinder 2 to the spark plug of cylinder 3 right behind it.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "1.5-4.0 kΩ",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_3",
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_resonator": {
+   "name": "Resonator",
+   "group": "Air cleaner",
+   "what": "Ribbed plastic box under the air hose, near the throttle.",
+   "how": "The air in the hose hums when the engine draws in gulps. The box swings against it and takes the worst note away.",
+   "with": [
+    "in_xover"
+   ],
+   "off": [
+    0,
+    -0.3,
+    -0.95
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_rail_damper": {
+   "name": "Fuel pressure damper",
+   "group": "Fuel rail",
+   "what": "Small steel can at the rear end of the fuel rail.",
+   "how": "Each time an injector opens or shuts, the pressure in the rail jumps a little. A diaphragm with a spring in the can gives way and evens this out. The hose from the tank ends here.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9-10.7 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_hose_fuel_feed",
+    "in_rail_damper_diaphragm"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  }
+ }
+}

@@ -720,7 +720,27 @@
     0.0
    ],
    "step": 8,
-   "sure": "estimate"
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.545,
+      0.309,
+      0.64
+     ]
+    ],
+    "to": [
+     "gb_cm_piston",
+     [
+      0.545,
+      0.349,
+      0.64
+     ]
+    ],
+    "squash": 1
+   }
   },
   "gb_cm_ring": {
    "name": "Stop ring and washer",
@@ -1093,7 +1113,27 @@
     0.0
    ],
    "step": 7,
-   "sure": "photos"
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.193,
+      0.3133,
+      0.294
+     ]
+    ],
+    "to": [
+     "gb_slave_piston",
+     [
+      -0.193,
+      0.3297,
+      0.294
+     ]
+    ],
+    "squash": 1
+   }
   },
   "gb_slave_rod": {
    "name": "Slave push rod",
@@ -4808,7 +4848,7 @@
    "anim": {
     "k": "spin",
     "of": "output",
-    "ratio": 0.26087,
+    "ratio": -0.26087,
     "axis": [
      1,
      0,

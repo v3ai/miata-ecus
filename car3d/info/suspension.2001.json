@@ -1,0 +1,105 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "su_damper_label_fl": {
+   "name": "Damper label, front left",
+   "group": "Front damper and spring, left",
+   "what": "A light brown paper sticker with the part number, which begins with N066.",
+   "how": "It tells which damper is fitted: the car was sold with the normal kind and with a firmer sports kind. Only the first letters could be read in the photos; the second line is the maker’s general number for a front or rear damper, not read on this one.",
+   "off": [
+    0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number begins with",
+     "N066",
+     "photo of a car of 2001"
+    ]
+   ],
+   "ride": "su_damper_body_fl",
+   "with": [
+    "su_damper_body_fl"
+   ]
+  },
+  "su_damper_label_fr": {
+   "name": "Damper label, front right",
+   "group": "Front damper and spring, right",
+   "what": "A light brown paper sticker with the part number, which begins with N066.",
+   "how": "It tells which damper is fitted: the car was sold with the normal kind and with a firmer sports kind. Only the first letters could be read in the photos; the second line is the maker’s general number for a front or rear damper, not read on this one.",
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number begins with",
+     "N066",
+     "photo of a car of 2001"
+    ]
+   ],
+   "ride": "su_damper_body_fr",
+   "with": [
+    "su_damper_body_fr"
+   ]
+  },
+  "su_damper_label_rl": {
+   "name": "Damper label, rear left",
+   "group": "Rear damper and spring, left",
+   "what": "A light brown paper sticker with the part number, which begins with N066.",
+   "how": "It tells which damper is fitted: the car was sold with the normal kind and with a firmer sports kind. Only the first letters could be read in the photos; the second line is the maker’s general number for a front or rear damper, not read on this one.",
+   "off": [
+    0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number begins with",
+     "N066",
+     "photo of a car of 2001"
+    ]
+   ],
+   "ride": "su_damper_body_rl",
+   "with": [
+    "su_damper_body_rl"
+   ]
+  },
+  "su_damper_label_rr": {
+   "name": "Damper label, rear right",
+   "group": "Rear damper and spring, right",
+   "what": "A light brown paper sticker with the part number, which begins with N066.",
+   "how": "It tells which damper is fitted: the car was sold with the normal kind and with a firmer sports kind. Only the first letters could be read in the photos; the second line is the maker’s general number for a front or rear damper, not read on this one.",
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number begins with",
+     "N066",
+     "photo of a car of 2001"
+    ]
+   ],
+   "ride": "su_damper_body_rr",
+   "with": [
+    "su_damper_body_rr"
+   ]
+  }
+ }
+}

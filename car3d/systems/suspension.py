@@ -10,6 +10,8 @@ reset(); np.random.seed(7); WANT = os.environ.get('SU', 'front,damper,rear,sub,b
 X, Y, Z = V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1))
 F_LINK_LOW = (.502, -.030, .2025)                                                       # eye of the front anti-roll bar link in the lower arm's tab
 R_LINK_LOW = (.4885, 2.3690, .2130)                                                      # the same at the rear, above the square hole of the arm
+NB = YEAR >= 1999; nb_ = -.0025 if NB else 0          # 1999-2005: hub and upright 2.5 mm further in, other links and damper tops (suspension_nb.py)
+if NB: F_LINK_LOW = (.502, -.030, .2051)
 
 # ================================================================ helpers
 def resample(P, step, closed=True):
@@ -209,7 +211,7 @@ if 'front' in WANT:
         wall.append(stamp([(-.044, -.030), (.052, -.034), (.052, -.022), (.030, -.010), (.017, .012), (.008, .0165), (-.008, .0165), (-.017, .012), (-.030, -.010), (-.044, -.016)], [circ(0, 0, .0063, 20)], flat(.0034), plane(dl + Y * s * .0232, X, Z), rings=(.001, .003), grid=.009)); wall.append(ring(dl + Y * s * .0262, Y, .0125, .0063, .0028, 'black_paint', 28))
     wall += [box(dl + V((-.046, 0, -.024)), (.0034, .050, .022), 'black_paint', .001), box(dl + V((.053, 0, -.027)), (.0034, .050, .016), 'black_paint', .001), sheet_plate(round_poly([(-.050, -.036), (.058, -.036), (.058, .036), (-.050, .036)], .008), [circ(.030, 0, .0065, 16)], dl + V((0, 0, -.0315)), X, Y, .0030)]
     wall += [weld([dl + V((-.046, s * .0345, -.0315)), dl + V((.052, s * .0345, -.0325))], .0026) for s in (-1, 1)]
-    ta = V(F_LINK_LOW); tabs = [stamp([(-.013, -.024), (.013, -.024), (.012, .004), (.007, .0105), (-.007, .0105), (-.012, .004)], [circ(0, 0, .0053, 16)], flat(.0030), plane(ta + Y * s, X, Z), rings=(.001,), grid=.009) for s in (-.0150, .0150)] + [box(ta + V((0, 0, -.0235)), (.027, .034, .003), 'black_paint', .001)]     # tab for the anti-roll bar link
+    ta = V(F_LINK_LOW); tabs = [stamp([(-.013, -.024), (.013, -.024), (.012, .004), (.007, .0105), (-.007, .0105), (-.012, .004)], [circ(0, 0, .0053, 16)], flat(.0030), plane(ta + Y * s, X, Z), rings=(.001,), grid=.009) for s in ((.0150,) if NB else (-.0150, .0150))] + [box(ta + V((0, 0, -.0235)), (.027, .034, .003), 'black_paint', .001)]     # tab for the anti-roll bar link
     fe = V((lb.x - .032, lb.y, lb.z + .004)); fork = [box(fe + V((-.008, s * .0365, -.002)), (.044, .0042, .034), 'black_paint', .0015) for s in (-1, 1)] + [box(fe + V((-.012, 0, .0165)), (.038, .074, .0034), 'black_paint', .0012)]
     room = lambda: [bar([lb + V((.030, 0, -.001)), lb + V((-.030, 0, -.001)), lb + V((-.064, 0, .001))], [.0150, .0150, .0125], n=3, seg=16), cyl(lb + V((-.0720, 0, -.0095)), lb + V((-.0720, 0, .0110)), .0136, seg=24)]
     for q in (up, dn): cut(q, room()); saddle(q, (c0, c1))
@@ -229,11 +231,11 @@ if 'front' in WANT:
     # upright with its spindle
     w = V(F_WHEEL); fs = V((F_SHIELD_FACE, 0, w.z)); us = ub - kp * .024; ls = lb + kp * .0350; abs_ = V(F_ABS_SENSOR)
     body = [cyl(fs - X * .020, fs - X * .0005, .0345, seg=40), cyl(fs - X * .017, fs - X * .003, .040, seg=40),
-            cyl(us - kp * .0090, us + kp * .0085, .0170, seg=32), bar([us, us + V((.012, -.001, -.004)), V((.6420, .002, .345)), V((.6500, 0, w.z + .018)), V((.6530, -.002, w.z))], [.0150, .0155, .0175, .0215, .024], n=6, seg=20),
-            bar([V((.6530, -.002, w.z - .005)), V((.6540, -.006, .240)), ls + V((-.001, .001, .004))], [.024, .020, .0165], seg=20), cyl(ls - kp * .0095, ls + kp * .0095, .0195, seg=32),
-            bar([ls + V((0, -.004, .002)), V((.6590, -.050, .2190)), V((.6630, -.086, .2260)), tr + Z * .0320], [.0145, .0125, .0110, .0130], seg=20), cyl(tr + Z * .0235, tr + Z * .0405, .0155, seg=28)]
-    for (x, y, z), h in zip(F_CALIPER_BOLTS, (.318, .262)): body += [cyl((x - .0165, y, z), (x - .0003, y, z), .0135, seg=28), bar([(.6545, .012, h), (.6630, y * .62, z * .5 + h * .5), (x - .0085, y - .004, z)], [.017, .0125, .0100], seg=18)]
-    body += [cyl(V(b) - X * .012, V(b) - X * .0003, .0085, seg=18) for b in F_SHIELD_BOLTS] + [bar([(.6600, abs_.y * .35, w.z + (abs_.z - w.z) * .35), (.6640, abs_.y, abs_.z)], [.012, .013]), cyl((.6590, abs_.y, abs_.z), (.6695, abs_.y, abs_.z), .0135, seg=24)]
+            cyl(us - kp * .0090, us + kp * .0085, .0170, seg=32), bar([us, us + V((.012, -.001, -.004)), V((.6420 + nb_, .002, .345)), V((.6500 + nb_, 0, w.z + .018)), V((.6530 + nb_, -.002, w.z))], [.0150, .0155, .0175, .0215, .024], n=6, seg=20),
+            bar([V((.6530 + nb_, -.002, w.z - .005)), V((.6540 + nb_, -.006, .240)), ls + V((-.001, .001, .004))], [.024, .020, .0165], seg=20), cyl(ls - kp * .0095, ls + kp * .0095, .0195, seg=32),
+            bar([ls + V((0, -.004, .002)), V((.6590 + nb_, -.050, .2190)), V((.6630 + nb_, -.086, .2260)), tr + Z * .0320], [.0145, .0125, .0110, .0130], seg=20), cyl(tr + Z * .0235, tr + Z * .0405, .0155, seg=28)]
+    for (x, y, z), h in zip(F_CALIPER_BOLTS, (.318, .262)): body += [cyl((x - .0165, y, z), (x - .0003, y, z), .0135, seg=28), bar([(.6545 + nb_, .012, h), (.6630 + nb_, y * .62, z * .5 + h * .5), (x - .0085, y - .004, z)], [.017, .0125, .0100], seg=18)]
+    body += [cyl(V(b) - X * .012, V(b) - X * .0003, .0085, seg=18) for b in F_SHIELD_BOLTS] + [bar([(.6600 + nb_, abs_.y * .35, w.z + (abs_.z - w.z) * .35), (.6640 + nb_, abs_.y, abs_.z)], [.012, .013]), cyl((.6590 + nb_, abs_.y, abs_.z), (.6695 + nb_, abs_.y, abs_.z), .0135, seg=24)]
     kn = cast(body, .0024, 6, .24)
     e_ = (X - kp * X.dot(kp)).normalized(); kn = cut(kn, [lathe([(.010, 0), (.010, .0088), (.0178, .0079), (.0325, .0069), (.060, .0069), (.060, 0)], ub, -kp, 24, 'cast_iron'), cyl(ub, ub - kp * .0236, .0270, seg=32), cyl(ub - kp * .0334, ub - kp * .0520, .0135, seg=24),
              lathe([(.010, 0), (.010, .0100), (.0192, .0089), (.0445, .0079), (.050, .0079), (.050, 0)], lb, kp, 24, 'cast_iron'), cyl(lb + kp * .0454, lb + kp * .0690, .0142, seg=24), box(lb + kp * .0571 - e_ * .020, (.0403, .0272, .0221), 'cast_iron', 0, rot=Matrix((e_, kp.cross(e_), kp)).transposed()), lathe([(.0100, 0), (.0100, .0087), (.0170, .0076), (.0410, .0069), (.0600, .0069), (.0600, 0)], tr, Z, 20, 'cast_iron'), cyl((.63, abs_.y, abs_.z), (.69, abs_.y, abs_.z), .0090, seg=24)] + [cyl((x - .03, y, z), (x + .01, y, z), .0062, seg=18) for x, y, z in F_CALIPER_BOLTS] + [cyl((x - .02, y, z), (x + .01, y, z), .0031, seg=12) for x, y, z in F_SHIELD_BOLTS])
@@ -253,6 +255,7 @@ if 'front' in WANT:
     n0 = fs + X * .0875; both('su_hubnut_f', ring(n0 - X * .0015, X, .0190, .0113, .0030, 'zinc_yellow', 36), hexn(n0, X, .0184 / .895, .0105, .0111, 'zinc_yellow'), ring(n0 + X * .0120, X, .0135, .0111, .0040, 'zinc_yellow', 32, .0006))
     both('su_hubcap_f', lathe([(.0344, 0), (.0340, .0165), (.0322, .0205), (.0215, .0235), (.0110, .0232), (-.0010, .0226), (-.0010, .0236), (.0085, .0238), (.0088, .0268), (.0100, .0270), (.0115, .0262), (.0220, .0245), (.0330, .0215), (.0350, .0170), (.0354, 0)], (F_HUB_FACE, 0, w.z), X, 56, 'zinc'))
 
+if NB: _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'suspension_nb.py'); exec(compile(open(_f).read(), _f, 'exec'))
 # ================================================================ dampers and springs
 def pspring(p0, a, L, r, wire, turns, close=.75):
     """Coil spring with closed ends whose coils stand closer at the bottom."""
@@ -272,10 +275,11 @@ def damper(e, lo, hi, seat, top, piston, wire, turns, rm):
     P('damper_basevalve', lat([(.0235, .0172), (.0265, .0186), (.0300, .0186), (.0302, .0149), (.0345, .0149), (.0345, .0040), (.0235, .0040)], 'steel_dark', closed=True), lat([(.0345, .0032), (.0345, .0118), (.0350, .0118), (.0350, .0100), (.0355, .0100), (.0355, .0032)], 'steel_polished', closed=True), cyl(at(.0225), at(.0390), .0036, 'steel', 16, bevel=.0008))
     P('damper_guide', lat([(top - .0190, .0068), (top - .0190, .0148), (top - .0158, .0149), (top - .0156, .0188), (top - .0090, .0186), (top - .0070, .0160), (top - .0070, .0068)], 'steel_dark', closed=True))
     P('damper_seal', lat([(top - .0065, .0160), (top - .0030, .0160), (top - .0030, .0072), (top - .0015, .0064), (top - .0040, .0070), (top - .0050, .0082), (top - .0062, .0064)], 'rubber', 40, True))
-    P('damper_rod', cyl(at(piston - .012), at(T - .012), .0063, 'chrome', 28, bevel=.0008), thread(at(T - .012), at(T + .016), .0050, .00125), ring(at(piston + .038), a, .0095, .0063, .006, 'rubber', 32))
+    P('damper_rod', cyl(at(piston - .012), at(T - .012), .0063, 'chrome', 28, bevel=.0008), thread(at(T - .012), at(T + (.0544 if NB else .016)), .0050, .00125), ring(at(piston + .038), a, .0095, .0063, .006, 'rubber', 32))
     A, u, w = _fr(a); pist = cut(lathe([(-.0060, .0064), (-.0060, .0125), (-.0050, .0143), (.0050, .0143), (.0060, .0125), (.0060, .0064)], at(piston), a, 40, 'steel_dark', closed=True), [cyl(at(piston - .01) + (u * math.cos(t) + w * math.sin(t)) * .0100, at(piston + .01) + (u * math.cos(t) + w * math.sin(t)) * .0100, .0015, seg=10) for t in np.arange(8) * TAU / 8])
     P('damper_piston', pist, ring(at(piston), a, .0149, .0142, .0075, 'natural_plastic', 40, .0003), *[ring(at(piston + s * (.0063 + k * .0005)), a, .0122 - k * .0012, .0064, .00045, 'steel_polished', 36, .0001) for s in (-1, 1) for k in range(4)], hexn(at(piston - .0083), -a, .0095, .0060, .0064, 'steel'))
     s1 = T - .0215; P('spring', pspring(at(seat + .0035), a, s1 - .0035 - seat, rm, wire, turns))
+    if NB: P('springseat', ring(at(seat + .0018), a, rm + .0060, rm - .0060, .0032, 'rubber', 64)); return topmount_nb(P, lat, at, T, hi, a, top, rm)
     P('springrubber', lat([(s1, rm - .010), (s1, rm + .0075), (s1 - .0030, rm + .0085), (s1 + .0060, rm + .0085), (s1 + .0060, rm - .011)], 'rubber', 64, True)); P('springseat', ring(at(seat + .0018), a, rm + .0060, rm - .0060, .0032, 'rubber', 64))
     # top mount: pressed cup and plate with two studs, rubber block between them
     pts = []
@@ -294,7 +298,8 @@ def damper(e, lo, hi, seat, top, piston, wire, turns, rm):
     pr += [(e1 + .005, .0275), (e1, .0275)]; P('damper_boot', boot_rubber(lo, a, pr, 'rubber', .0015, 40))
 if 'damper' in WANT: damper('f', F_DAMPER_LOW, F_DAMPER_TOP, .214, .275, .135, .0108, 5.91, .0469); damper('r', R_DAMPER_LOW, R_DAMPER_TOP, .135, .213, .098, .0101, 7.68, .0466)
 
-if 'damper' in WANT:              # number and date printed on the front dampers
+if 'damper' in WANT and NB: recolour_nb('damper_silver') if TURBO else None; labels_nb()
+elif 'damper' in WANT:              # number and date printed on the front dampers
     for sx, w_ in ((1, 'l'), (-1, 'r')):
         lo, hi = V(F_DAMPER_LOW), V(F_DAMPER_TOP); lo.x *= sx; hi.x *= sx; a = (hi - lo).normalized(); f_ = (X * sx - a * a.dot(X * sx)).normalized(); g_ = a.cross(f_); o = []
         for t_, h_, z_ in (('N018 34 700B', .0100, .1180), ('96      12 24', .0075, .1040)) if YEAR > 1994 else ((('NA53 34 700B' if YEAR > 1993 else 'NA01 34 700'), .0100, .1180),):
@@ -330,7 +335,7 @@ if 'rear' in WANT:
     for s in (-1, 1):
         wall.append(stamp([(-.044, -.018), (.040, -.018), (.040, .004), (.018, .014), (.008, .0165), (-.008, .0165), (-.018, .014), (-.044, .004)], [circ(0, 0, .0063, 20)], flat(.0034), plane(dl + Y * s * .0232, X, Z), rings=(.001, .003), grid=.009)); wall.append(ring(dl + Y * s * .0262, Y, .0125, .0063, .0028, 'black_paint', 28))
     wall += [weld([V((x, y, zz(x) + .0135)) for x, y in D], .0022, closed=True)]
-    lk = V(R_LINK_LOW); wall += [cut(box(lk + V((0, s * .0135, -.006)), (.024, .0028, .034), 'black_paint', .001), [cyl(lk - Y * .05, lk + Y * .05, .0043, seg=16)]) for s in (-1, 1)]
+    lk = V(R_LINK_LOW); wall += [cut(box(lk + V((0, s * .0135, -.006)), (.024, .0028, .034), 'black_paint', .001), [cyl(lk - Y * .05, lk + Y * .05, .0052 if NB else .0043, seg=16)]) for s in ((-1,) if NB else (-1, 1))]
     for q in (up, dn): saddle(q, (i0, i1, o0, o1))
     both('su_arm_lower_r', up, dn, *eyes, *ws, *wall)
     for p, n in ((i0, 'front'), (i1, 'rear')): both(f'su_bush_lower_{n}_r', bush(p, Y, .060, .0216, .0068, .0105)); cb = cam_bolt(p, .0820, .0125, 1 if n == 'front' else -1); both(f'su_cambolt_lower_{n}_r', cb[0]); both(f'su_camnut_lower_{n}_r', cb[1])
@@ -492,8 +497,10 @@ if 'bars' in WANT:
     pts = [(-.02, yb, zb), (.02, yb, zb), (.24, yb, zb), (.330, yb, zb), (.410, yb, zb), (.462, yb + .018, zb), (.4840, yb + .058, zb - .001), (.4860, yb + .110, zb - .003), (bx_.x, he.y - .032, he.z)]
     hp = [V(p) for p in pts]; full = [V((-p.x, p.y, p.z)) for p in hp[::-1][:-2]] + [V((0, yb, zb))] + hp[2:]
     part('su_arb_f', tube(smooth_path(full, 6), F_ARB_D / 2, 'spring_paint', 18), *[arb_end((s * bx_.x, bx_.y, bx_.z), (0, 1, 0), (s, 0, 0), F_ARB_D / 2) for s in (-1, 1)], *[ring((s * (F_ARB_BOX[0][0] - .030), yb, zb), X, .0125, .0095, .006, 'steel_dark', 28) for s in (-1, 1)])
-    link('su_arblink_f', F_LINK_LOW, he - X * .0040, (0, 1, 0), (1, 0, 0), w=.0225); ll = V(F_LINK_LOW)
-    both('su_arblink_bolt_low_f', bolt(ll - Y * .0168, -Y, .010, .044)); both('su_arblink_nut_low_f', freenut(ll + Y * .0168, Y, .010)); both('su_arblink_bolt_up_f', bolt(he + X * .0090, X, .010, .044)); both('su_arblink_nut_up_f', freenut(bx_ - X * .0050, -X, .010))
+    if NB: bars_links_nb()
+    else:
+        link('su_arblink_f', F_LINK_LOW, he - X * .0040, (0, 1, 0), (1, 0, 0), w=.0225); ll = V(F_LINK_LOW)
+        both('su_arblink_bolt_low_f', bolt(ll - Y * .0168, -Y, .010, .044)); both('su_arblink_nut_low_f', freenut(ll + Y * .0168, Y, .010)); both('su_arblink_bolt_up_f', bolt(he + X * .0090, X, .010, .044)); both('su_arblink_nut_up_f', freenut(bx_ - X * .0050, -X, .010))
     bc = V((F_ARB_BOX[0][0], yb, zb)); u0 = bc + Z * .0265
     def saddle(c, up, ax, r, w, hold, m='black_paint', t=.0028):
         """Rubber block round a bar and the pressed clamp over it: `up` points from the bar to the bracket, feet at +-hold."""
@@ -509,10 +516,14 @@ if 'bars' in WANT:
     m = V(R_ARB_MOUNT); he = V((R_LINK_LOW[0] + .0010, 2.3920, .3080)); e_ = he - X * .0170
     pts = [(.24, m.y, m.z), (m.x, m.y, m.z), (.400, m.y, m.z), (.448, m.y - .012, m.z - .002), (.4690, m.y - .046, m.z - .010), (e_.x, e_.y + .034, e_.z + .004)]; hp = [V(p) for p in pts]
     part('su_arb_r', tube(smooth_path([V((-p.x, p.y, p.z)) for p in hp[::-1]] + [V((0, m.y, m.z))] + hp, 6), R_ARB_D / 2, 'spring_paint', 16), *[arb_end((s * e_.x, e_.y, e_.z), (0, -1, -.1), (s, 0, 0), R_ARB_D / 2 + .0015) for s in (-1, 1)])
-    ll = V(R_LINK_LOW); link('su_arblink_r', ll, he - X * .0020, (0, 1, 0), (1, 0, 0), r=.0115, w=.0205); both('su_arblink_bolt_low_r', bolt(ll - Y * .0152, -Y, .008, .040)); both('su_arblink_nut_low_r', freenut(ll + Y * .0152, Y, .008)); both('su_arblink_bolt_up_r', bolt(he + X * .0095, X, .008, .040)); both('su_arblink_nut_up_r', freenut(e_ - X * .0045, -X, .008))
+    if NB: links_rear_nb()
+    else:
+        ll = V(R_LINK_LOW); link('su_arblink_r', ll, he - X * .0020, (0, 1, 0), (1, 0, 0), r=.0115, w=.0205); both('su_arblink_bolt_low_r', bolt(ll - Y * .0152, -Y, .008, .040)); both('su_arblink_nut_low_r', freenut(ll + Y * .0152, Y, .008)); both('su_arblink_bolt_up_r', bolt(he + X * .0095, X, .008, .040)); both('su_arblink_nut_up_r', freenut(e_ - X * .0045, -X, .008))
     rub = cut(loft([[m + V((a, b, k)) for a, b in round_poly([(-.0130, -.0132), (.0130, -.0132), (.0130, .0125), (-.0130, .0125)], .005, 3)] for k in (-.0135, .0135)], 'rubber'), [cyl(m - X * .05, m + X * .05, R_ARB_D / 2 + .0001, seg=24)])
     g = [[m + V((a, b, k)) for k in (-.0100, 0, .0100)] for a, b in [(-.0290, -.0118), (-.0165, -.0118), (-.0146, -.0090), (-.0146, .0090), (-.0120, .0138), (.0120, .0138), (.0146, .0090), (.0146, -.0090), (.0165, -.0118), (.0290, -.0118)]]; cl = cut(sheet(g, .0024, 'black_paint', subdiv=1), [cyl(m + V((s * .0205, -.03, 0)), m + V((s * .0205, .03, 0)), .0043, seg=14) for s in (-1, 1)] + [cyl(m - X * .02, m + X * .02, R_ARB_D / 2 + .0015, seg=20)])
     both('su_arb_rubber_r', rub); both('su_arb_clamp_r', cl, *[bolt(m + V((s * .0205, -.0104, 0)), Y, .008, .018) for s in (-1, 1)])
+
+if NB and YEAR >= 2004 and 'bars' in WANT: tower_brace(silver=TURBO)
 
 # ================================================================ power steering rack
 def bellows(p0, p1, r0, r1, big, n, m='rubber', wall=.0015, seg=40):

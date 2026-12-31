@@ -159,6 +159,7 @@ def emb(o):          # laid on the curved sheet
 extra.append(emb(tube([(a, b, .0002) for a, b in round_poly([(-.024, -.027), (.024, -.027), (.024, .027), (-.024, .027)], .007, 5)], .0013, 'cast_alu', 8, closed=True)))
 extra += [emb(tube([V((a0, b0, .0002)).lerp(V((a1, b1, .0002)), k / 4) for k in range(5)], .0021, 'cast_alu', 8)) for a0, b0, a1, b1 in ((-.0085, -.002, -.0105, .012), (-.0035, .000, -.0040, .018), (.0015, .000, .0020, .0185), (.0062, -.002, .0078, .015), (.0085, -.011, .0165, .000))]
 extra += [emb(tube([(a, -.0165 + .003 * k, .0002) for k in range(6)], .0024, 'cast_alu', 8)) for a in (-.0065, -.0022, .0022, .0065)] + [emb(tube([V((-.019, s_ * .022, .0010)).lerp(V((.019, -s_ * .022, .0010)), k / 8) for k in range(9)], .0013, 'cast_alu', 8)) for s_ in (1, -1)]
+if YEAR >= 2001: extra = [emb(tube([(a, b + .016, .0002) for a, b in round_poly([(-.021, -.0095), (.021, -.0095), (.021, .0095), (-.021, .0095)], .004, 5)], .0011, 'cast_alu', 8, closed=True)), emb(text('BP6F', (0, .0112, .0002), .0125, X, Y, .0016, 'cast_alu')), *[emb(tube([(-.075 + .014 * k, b, .0002) for k in range(11)], .0022, 'cast_alu', 8)) for b in (.036, .046)]]          # the later engine: stamp and two ribs (photo of a used part)
 epart('ex_heat_shield_upper', sh, *extra, *[lathe([(-.003, .0145), (-.0005, .0115), (.0006, .0110), (.0006, .0062), (-.0004, .0062), (-.0040, .0140)], p, n, 24, 'cast_alu', closed=True) for p, n in tg])
 lob = [arch((.178, .214, .457), (.178, .362, .478), .152), arch((.182, .234, .434), (.182, .386, .470), .154), arch((.190, .272, .385), (.190, .431, .438), .170)]
 lob = [[sk(q) for q in r] for r in lob]; ears = []; mtop = [wy(y) for y in (.078, .2115, .345)]
@@ -507,11 +508,12 @@ for k, pid, b, r in (('feed', 'ex_hose_pump_feed', FB, .0072), ('ret', 'ex_hose_
     e, d = ends[k]; part(pid, fuel_hose([e - d * .018, e, lerp(e, b, .55) + d * .006, b + V((.012, .001, .001)), b, b - X * .016], r))
 cl = [plate(round_poly([(-.022, -.018), (.022, -.018), (.022, .018), (-.022, .018)], .010, 5), .010, (-.299, 1.835, .5480), X, Y, [(-.0095, .003, .0034), (.0005, -.006, .0042), (.0105, .003, .0042)], 'rubber', .002)]
 for y in (1.560, 1.36, 1.18, .96): cl += [box((-.3190, y, .1945), (.056, .016, .0050), 'black_plastic', .0012, 2), box((-.3190, y, .1840), (.056, .014, .0016), 'zinc', .0005, 1), *[box((x, y, .1895), (.0024, .014, .0100), 'black_plastic', .0008, 1) for x in (-.3455, -.3315, -.3190, -.2915)], bolt((-.3040, y, .1832), -Z, .006, .010)]
-part('ex_line_clips', *cl, box((-.2110, .5400, .340), (.013, .048, .016), 'black_plastic', .0015, 2), box((-.2030, .5400, .340), (.003, .060, .018), 'zinc', .0008, 1), box((-.344, .230, .554), (.050, .012, .040), 'black_plastic', .0015, 2))
+part('ex_line_clips', *cl, box((-.2110, .5400, .340), (.013, .048, .016), 'black_plastic', .0015, 2), box((-.2030, .5400, .340), (.003, .060, .018), 'zinc', .0008, 1), box((-.34975 if YEAR >= 1999 else -.344, .230, .554), (.0385 if YEAR >= 1999 else .050, .012, .040), 'black_plastic', .0015, 2))
 def bay(k, pts, E, r): a, d = TOP[k]; return fuel_hose([a - d * .018, a] + pts + [E + V((-.020, .003, -.001)), E + X * .002, E + X * .018], r)
 part('ex_hose_rail_supply', bay('supply', [(-.329, .070, .544), (-.344, .020, .557), (-.366, -.004, .582)], FEED_END, .0072)); part('ex_hose_rail_return', bay('return', [(-.365, .125, .562), (-.368, .088, .584)], RET_END, .0066))
 a, d = TOP['evap']; part('ex_hose_evap_front', fuel_hose([a - d * .018, a, (-.351, .158, .592), (-.370, .110, .650), (-.387, .062, .684), (-.394, .030, .690)], .0062))
 _v = 0
 for q in [[rr(*s) for s in lowS + upS]] + [[lobe(k, i) for i in range(6)] for k in (0, 1)]: m_ = corner(loft(q, 'steel')); b = bmesh.new(); b.from_mesh(m_.data); _v += abs(b.calc_volume()) * 1000; b.free(); bpy.data.objects.remove(m_)
 print('tank volume, litres:', round(_v, 1))
+if YEAR >= 1999: _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exhaust_nb.py'); exec(compile(open(_f).read(), _f, 'exec'))          # second generation
 export('exhaust')

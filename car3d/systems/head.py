@@ -1,5 +1,7 @@
 """Cylinder head of the 1996-97 BP: casting, valve train, cam cover, timing belt drive, water pump, thermostat, sensors.
 Local units here: millimetres; x as on the car, y with cylinder 1 at 75, z above the block's deck. P() turns them into car metres, so the engine may move."""
+import os, sys
+if int(os.environ.get('CAR_YEAR', 1996)) >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'head_nb.py')).read(), 'head_nb.py', 'exec')); sys.exit(0)          # second generation: head_nb.py
 from lib import *
 from engine_if import *
 import json

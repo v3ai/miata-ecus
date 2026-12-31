@@ -1,0 +1,655 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [],
+ "parts": {
+  "su_damper_body_fl": {
+   "name": "Front damper body, left",
+   "group": "Front damper and spring, left",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm. The turbo car has its own dampers, painted silver.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "with": [
+    "su_arm_lower_fl",
+    "su_damper_bush_fl",
+    "su_damper_tube_fl",
+    "su_spring_fl",
+    "su_damper_cap_fl"
+   ],
+   "off": [
+    0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fl": {
+   "name": "Front damper upper edge, left",
+   "group": "Front damper and spring, left",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening. The turbo car has its own dampers, painted silver.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "with": [
+    "su_damper_body_fl",
+    "su_damper_seal_fl",
+    "su_damper_guide_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_spring_fl": {
+   "name": "Front coil spring, left",
+   "group": "Front damper and spring, left",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end. The turbo car has springs of its own and sits a little lower; the drawing keeps the height and the wire of the normal car.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.8 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "282.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "5.91",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_fl",
+    "su_springrubber_fl",
+    "su_damper_body_fl",
+    "su_topmount_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_fl",
+     [
+      0.5233,
+      0.012,
+      0.4259
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4937,
+      0.0255,
+      0.6198
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_body_fr": {
+   "name": "Front damper body, right",
+   "group": "Front damper and spring, right",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm. The turbo car has its own dampers, painted silver.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "with": [
+    "su_arm_lower_fr",
+    "su_damper_bush_fr",
+    "su_damper_tube_fr",
+    "su_spring_fr",
+    "su_damper_cap_fr"
+   ],
+   "off": [
+    -0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fr": {
+   "name": "Front damper upper edge, right",
+   "group": "Front damper and spring, right",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening. The turbo car has its own dampers, painted silver.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "with": [
+    "su_damper_body_fr",
+    "su_damper_seal_fr",
+    "su_damper_guide_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_spring_fr": {
+   "name": "Front coil spring, right",
+   "group": "Front damper and spring, right",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end. The turbo car has springs of its own and sits a little lower; the drawing keeps the height and the wire of the normal car.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.8 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "282.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "5.91",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_fr",
+    "su_springrubber_fr",
+    "su_damper_body_fr",
+    "su_topmount_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_fr",
+     [
+      -0.5233,
+      0.012,
+      0.4259
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4937,
+      0.0255,
+      0.6198
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_body_rl": {
+   "name": "Rear damper body, left",
+   "group": "Rear damper and spring, left",
+   "what": "The black outer tube of the rear damper with its eye and the plate the spring stands on. The turbo car has its own dampers, painted silver.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "with": [
+    "su_arm_lower_rl",
+    "su_damper_bush_rl",
+    "su_damper_tube_rl",
+    "su_spring_rl",
+    "su_damper_cap_rl"
+   ],
+   "off": [
+    0.191,
+    0.019,
+    -0.981
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rl",
+     [
+      0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_rl": {
+   "name": "Rear damper upper edge, left",
+   "group": "Rear damper and spring, left",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening. The turbo car has its own dampers, painted silver.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "with": [
+    "su_damper_body_rl",
+    "su_damper_seal_rl",
+    "su_damper_guide_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rl",
+     [
+      0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_spring_rl": {
+   "name": "Rear coil spring, left",
+   "group": "Rear damper and spring, left",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end. The turbo car has springs of its own and sits a little lower; the drawing keeps the height and the wire of the normal car.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "339.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "7.68",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_rl",
+    "su_springrubber_rl",
+    "su_damper_body_rl",
+    "su_topmount_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_rl",
+     [
+      0.5345,
+      2.3153,
+      0.3219
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4961,
+      2.3114,
+      0.5189
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_body_rr": {
+   "name": "Rear damper body, right",
+   "group": "Rear damper and spring, right",
+   "what": "The black outer tube of the rear damper with its eye and the plate the spring stands on. The turbo car has its own dampers, painted silver.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "with": [
+    "su_arm_lower_rr",
+    "su_damper_bush_rr",
+    "su_damper_tube_rr",
+    "su_spring_rr",
+    "su_damper_cap_rr"
+   ],
+   "off": [
+    -0.191,
+    0.019,
+    -0.981
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rr",
+     [
+      -0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_rr": {
+   "name": "Rear damper upper edge, right",
+   "group": "Rear damper and spring, right",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening. The turbo car has its own dampers, painted silver.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown. They are firmer than the normal ones; their inside is not published and is drawn like the normal damper.",
+   "with": [
+    "su_damper_body_rr",
+    "su_damper_seal_rr",
+    "su_damper_guide_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rr",
+     [
+      -0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_spring_rr": {
+   "name": "Rear coil spring, right",
+   "group": "Rear damper and spring, right",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end. The turbo car has springs of its own and sits a little lower; the drawing keeps the height and the wire of the normal car.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "339.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "7.68",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_rr",
+    "su_springrubber_rr",
+    "su_damper_body_rr",
+    "su_topmount_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_rr",
+     [
+      -0.5345,
+      2.3153,
+      0.3219
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4961,
+      2.3114,
+      0.5189
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_tower_brace": {
+   "name": "Tower brace",
+   "group": "Subframes",
+   "what": "A round steel tube across the engine with a pressed channel welded to each end. It joins the tops of the two front spring towers. On the turbo car it is silver.",
+   "how": "In a bend the springs push the two towers sideways, one in and one out. The tube holds them at the same distance, so the wheels keep their angle and the steering answers more exactly. It must be taken off for some work on the engine; the car can be driven without it.",
+   "fails": "A bent tube means the front of the car has been hit.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tube",
+     "about 22 mm across",
+     "measured in photos"
+    ],
+    [
+     "Distance of the tower centres",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Height over the engine",
+     "estimated",
+     "drawn value"
+    ]
+   ],
+   "with": [
+    "su_tower_bracket_l",
+    "su_tower_bracket_r",
+    "su_tower_brace_bolts"
+   ]
+  },
+  "su_tower_bracket_l": {
+   "name": "Tower brace bracket, left",
+   "group": "Subframes",
+   "what": "A pressed steel ring round the damper’s top with a raised shelf towards the engine. On the turbo car it is silver.",
+   "how": "It lies on the spring tower under the same two nuts that hold the damper’s top mount. The shelf carries the end of the tube, so the pull and push go straight into the tower’s strongest place.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_topmount_fl"
+   ]
+  },
+  "su_tower_bracket_r": {
+   "name": "Tower brace bracket, right",
+   "group": "Subframes",
+   "what": "A pressed steel ring round the damper’s top with a raised shelf towards the engine. On the turbo car it is silver.",
+   "how": "It lies on the spring tower under the same two nuts that hold the damper’s top mount. The shelf carries the end of the tube, so the pull and push go straight into the tower’s strongest place.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_topmount_fr"
+   ]
+  },
+  "su_tower_brace_bolts": {
+   "name": "Tower brace bolts",
+   "group": "Subframes",
+   "what": "Four bolts with wide flanges, two on each side.",
+   "how": "They screw the ends of the tube to the two brackets. With these four out, the tube lifts off and the brackets stay on the towers, so the springs need not be touched.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "su_tower_brace",
+    "su_tower_bracket_l",
+    "su_tower_bracket_r"
+   ]
+  }
+ }
+}
