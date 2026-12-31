@@ -53,7 +53,10 @@ input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
 .tabs .t-ctl{display:none}
 .view{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain}
 #car-view svg{display:block;width:100%;height:100%;min-height:340px}
-#car-view{display:grid;grid-template-rows:minmax(0,1fr) auto} .note{padding:8px 16px 12px;font-size:.875rem;color:var(--muted)}
+.pan{position:relative;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;touch-action:pan-x pan-y} .pan.grab{cursor:grab} .pan.drag,.pan.drag .hit{cursor:grabbing;user-select:none} .pan svg text{user-select:none}
+.zoom{display:flex;border:1px solid #000;background:#fff} .zoom button{min-width:40px;min-height:36px;padding:0 10px;text-align:center;font-size:.9375rem} .zoom button+button{border-left:1px solid #000} .zoom button:hover{background:var(--hover)} .zoom button:focus-visible{outline-offset:-5px}
+#car-view .zoom{position:absolute;right:14px;top:12px;z-index:3} .wbar .zoom{margin-left:auto}
+#car-view,#wire-view{display:grid;overflow:hidden} #car-view{grid-template-rows:minmax(0,1fr) auto} #wire-view{grid-template-rows:auto minmax(0,1fr)} .note{padding:8px 16px 12px;font-size:.875rem;color:var(--muted)}
 
 /* drawings */
 svg text{font-family:var(--font);font-variant-numeric:tabular-nums}
@@ -65,7 +68,7 @@ svg text{font-family:var(--font);font-variant-numeric:tabular-nums}
 .volt{font-size:10.5px;fill:#595959} .bad .box{stroke:var(--red);stroke-width:2.4} .bad .amp{fill:var(--red)}
 .hit:focus,.hit:focus-visible{outline:none} .hit:focus-visible .box{stroke-width:3.4}
 .body{fill:#fafafa;stroke:#000;stroke-width:1.6} .thin{fill:none;stroke:#b5b5b5;stroke-width:1.1} .glass{fill:#eef1f3;stroke:#b5b5b5}
-.wbar{position:sticky;top:0;left:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--rule);width:100%} .wbar select{min-height:36px;border:1px solid #000;background:#fff;padding:0 8px;border-radius:0} .wbar label{display:flex;gap:8px;align-items:center;font-size:.9375rem}
+.wbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--rule);width:100%} .wbar select{min-height:36px;border:1px solid #000;background:#fff;padding:0 8px;border-radius:0} .wbar label{display:flex;gap:8px;align-items:center;font-size:.9375rem}
 
 /* ECU */
 .scope{padding:12px 16px 4px} .scope canvas{display:block;width:100%;height:372px;touch-action:pan-y} .scope p{font-size:.875rem;color:var(--muted)} .scope h2,.pins h2,.fz h2{font-size:1rem;margin:0 0 6px}
@@ -92,7 +95,7 @@ tr.none td{color:var(--muted)} tr.none td.v{font-weight:400}
   .ctl{border-bottom:1px solid var(--black)} .ctl .more{display:none} .ctl.all .more{display:block} .key{position:static}
   .tabs{position:sticky;top:0;z-index:5;background:#fff} .tabs [role=tab]{flex:1;padding:0 4px;text-align:center} .tabs [role=tab]:last-of-type{border-right:0}
   .ctl .t-more{display:block} .side{border-top:1px solid var(--black)}
-  #car-view svg{height:auto;min-height:0;aspect-ratio:412/932;max-height:none} #wire-view{max-height:78vh} .seg button,.tog,.mini{min-height:44px}
+  #car-view svg{height:auto;min-height:0;aspect-ratio:412/932;max-height:none} #wsvg{max-height:72vh} .zoom button{min-height:44px;min-width:44px} .seg button,.tog,.mini{min-height:44px}
   .fz li{grid-template-columns:1fr auto auto} .fz .bar{grid-column:1/-1;grid-row:2} .fz li>span{text-align:right}
 }
 @media (min-width:900px){.t-more{display:none}}
@@ -183,7 +186,7 @@ const LAMPS = [
 ];
 function buildCar() {
   const LP = LAMPS.map(l => { const n = [...l]; n[2] = fy(l[2] + l[4] / 2) - l[4] / 2 * SY; n[4] = l[4] * SY; return n; });
-  const up = upright.matches, place = up ? 'matrix(0 1 -1 0 480 0)' : ''; let h = `<svg viewBox="${up ? '34 36 412 932' : '28 28 936 424'}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The car from above, nose to the left. Click a part."><defs><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></linearGradient><filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+  const up = upright.matches, place = up ? 'matrix(0 1 -1 0 480 0)' : ''; let h = `<div class="pan" id="car-pan"><svg viewBox="${up ? '34 36 412 932' : '28 28 936 424'}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The car from above, nose to the left. Click a part."><defs><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></linearGradient><filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
   h += `<g transform="${place} translate(0 ${240 * (1 - SY)}) scale(1 ${SY})"><g id="beams"><path data-b="r" d="M106 132L0 70V210L106 164Z" fill="url(#beam)"/><path data-b="l" d="M106 316L0 270V410L106 348Z" fill="url(#beam)"/></g>`;
   h += `<path class="body" d="M58 240C58 170 66 128 96 108C128 90 170 84 232 84H330C420 92 520 88 640 88C740 86 830 82 892 92C930 100 946 130 948 190V290C946 350 930 380 892 388C830 398 740 394 640 392C520 392 420 388 330 396H232C170 396 128 390 96 372C66 352 58 310 58 240Z"/>
   <path class="thin" d="M96 118C190 128 290 122 384 126M96 362C190 352 290 358 384 354M384 126V354M772 110V370M772 110C830 106 880 112 912 122M772 370C830 374 880 368 912 358"/>
@@ -200,8 +203,9 @@ function buildCar() {
   const hub = (n, t, id, w) => { const [x, y] = at(...HUB[n]); return `<g class="hit" data-id="${id}" tabindex="0" role="button" aria-label="${t}"><rect class="box" x="${x - w / 2}" y="${y - 14}" width="${w}" height="28"/><text class="name" x="${x}" y="${y - 2}" text-anchor="middle" style="font-weight:700">${t}</text><text class="amp" data-h="${n}" x="${x}" y="${y + 10}" text-anchor="middle"></text></g>`; };
   SPOTS.forEach((p, k) => { const w = Math.max(52, p[0].length * 5.9 + 10), [x, y] = at(p[1], p[2]); h += `<g class="hit" data-id="${p[4][0]}" data-s="${k}" tabindex="0" role="button" aria-label="${p[0]}"><rect class="box" x="${x - w / 2}" y="${y - 14}" width="${w}" height="28"/><text class="name" x="${x}" y="${y - 2}" text-anchor="middle">${p[0]}</text><text class="amp" x="${x}" y="${y + 10}" text-anchor="middle"></text></g>`; });
   h += hub('bat', 'Battery', 'f_main', 62) + hub('main', 'Main fuses', 'f_main', 72) + hub('dash', 'Dash fuses', 'k_ig1', 72);
-  $('car-view').innerHTML = h + '</svg><p class="note">Dots move the way the current flows, faster for more amps. Lights glow as bright as their voltage makes them. Where the parts sit is approximate.</p>';
+  $('car-view').innerHTML = h + '</svg></div>' + ZOOM + '<p class="note">Scroll or pinch to zoom, drag to move. Dots move the way the current flows, faster for more amps. Lights glow as bright as their voltage makes them. Where the parts sit is approximate.</p>';
   const q = x => $('car-view').querySelector(x);
+  zoomer('car', $('car-pan'), $('car-view').querySelector('.zoom'));
   car.wires = SPOTS.map((p, k) => [q(`[data-w=s${k}]`), p]); car.main = q('[data-w=main]'); car.dash = q('[data-w=dash]');
   car.spots = SPOTS.map((p, k) => { const g = q(`[data-s="${k}"]`); return [g, g.querySelector('.amp'), p]; });
   car.lamps = LAMPS.map(l => [q(`[data-l=${l[0]}]`), q(`[data-g=${l[0]}]`), l]);
@@ -219,6 +223,34 @@ function drawCar() {
   }
   const H = n => $('car-view').querySelector(`[data-h=${n}]`);
   set(H('bat'), s.batI < -.05 ? 'charging ' + amps(s.batI) : amps(s.batI)); set(H('main'), amps(s.batI + s.altI - s.i.starter)); set(H('dash'), amps(s.i.f_btn + s.i.k_acc + s.i.k_ig1 + s.i.k_ig2 + s.i.k_st));
+}
+
+/* ---------------------------------------------------------------- zoom: the wheel or two fingers zoom at the pointer, dragging moves the drawing */
+const ZOOM = '<div class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>', zooms = {};
+function zoomer(id, box, bar) {
+  let z = 1, base = null; const free = id === 'wire', el = () => box.querySelector('svg');
+  // the wiring has a size of its own, the car fills its box
+  const size = () => { const g = el(); if (!g) return null; if (free) return [g.viewBox.baseVal.width, g.viewBox.baseVal.height]; if (z === 1 || !base) { const r = g.getBoundingClientRect(); base = [r.width, r.height]; } return base; };
+  const fit = () => { const b = size(); return free && b ? Math.min(1, (box.clientWidth - 2) / b[0], (box.clientHeight - 2) / b[1]) : 1; };
+  const lay = () => { const g = el(); if (!g) return; const b = size(); if (!free && z === 1) { g.style.cssText = ''; box.style.height = ''; } else { if (!free) box.style.height = box.clientHeight + 'px'; g.style.cssText = `width:${b[0] * z}px;height:${b[1] * z}px;max-width:none;min-height:0`; } box.classList.add('grab'); };
+  const to = (n, x, y) => {
+    const g = el(); if (!g) return; n = Math.max(free ? Math.min(.25, fit()) : 1, Math.min(6, n)); if (Math.abs(n - 1) < .03) n = 1; if (n === z) return;
+    const R = box.getBoundingClientRect(); x ??= R.left + R.width / 2; y ??= R.top + R.height / 2;
+    const a = g.getBoundingClientRect(), u = (x - a.left) / a.width, v = (y - a.top) / a.height; size(); z = n; lay();
+    const c = g.getBoundingClientRect(); box.scrollLeft += c.left + u * c.width - x; box.scrollTop += c.top + v * c.height - y;
+  };
+  zooms[id] = {to, redo: lay, get z() { return z; }};
+  bar.onclick = e => { const b = e.target.closest('[data-z]'); if (b) { const d = +b.dataset.z; to(d ? z * (d > 0 ? 1.35 : 1 / 1.35) : fit()); if (!d) box.scrollTo(0, 0); } };
+  if (box._z) return; box._z = true;
+  box.addEventListener('wheel', e => { e.preventDefault(); to(z * Math.exp(-Math.max(-120, Math.min(120, e.deltaMode ? e.deltaY * 30 : e.deltaY)) * (e.ctrlKey ? .008 : .0022)), e.clientX, e.clientY); }, {passive: false});
+  let far = 0; const two = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  box.addEventListener('touchstart', e => { if (e.touches.length === 2) far = two(e); }, {passive: true});
+  box.addEventListener('touchmove', e => { if (e.touches.length !== 2) return; e.preventDefault(); const d = two(e); if (far) to(z * d / far, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); far = d; }, {passive: false});
+  let from = null, moved = false;
+  box.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && !e.button) from = [e.clientX, e.clientY, box.scrollLeft, box.scrollTop]; });
+  addEventListener('pointermove', e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; box.classList.add('drag'); box.scrollLeft = from[2] - dx; box.scrollTop = from[3] - dy; });
+  addEventListener('pointerup', () => { from = null; box.classList.remove('drag'); });
+  box.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 }
 
 /* ---------------------------------------------------------------- the wiring diagram, laid out from the circuit itself */
@@ -262,7 +294,7 @@ function buildWiring() {
   $('wsvg').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Wiring">${bus}${out.join('')}</svg>` + (ys.length ? '' : '<p class="note">No current flows anywhere.</p>');
   const m = new Map([...$('wsvg').querySelectorAll('[data-w]')].map(g => [g.dataset.w, g])), hits = new Map([...$('wsvg').querySelectorAll('.hit')].map(g => [g.dataset.id, g]));
   for (const it of items) { const g = hits.get(it.e.id); Object.assign(it, {g, amp: g.querySelector('.amp'), volt: g.querySelectorAll('.volt')[0], a: m.get('a:' + it.e.id), b: m.get('b:' + it.e.id), lever: g.querySelector('[data-k=lever]'), bulb: g.querySelector('[data-k=bulb]'), link: g.querySelector('[data-k=link]'), vs: it.vs.slice(1).map(v => [m.get('v:' + v.c.id), v.rest])}); }
-  items.bus = [m.get('bus'), m.get('bus0')]; items.key = [...want].join(); markSel();
+  items.bus = [m.get('bus'), m.get('bus0')]; items.key = [...want].join(); markSel(); zooms.wire?.redo();
 }
 function drawWiring() {
   if (filter === 'live' && [...shown()].join() !== items.key) buildWiring();
@@ -435,8 +467,9 @@ document.addEventListener('keydown', e => { const g = e.target.closest?.('.hit')
 function show(t) { tab = t; for (const n of ['car', 'wire', 'ecu', 'fuse']) { $(n + '-view').hidden = n !== t; $('tab-' + n).setAttribute('aria-selected', n === t); $('tab-' + n).tabIndex = n === t ? 0 : -1; } if (t === 'wire') buildWiring(); ui(true); }
 for (const n of ['car', 'wire', 'ecu', 'fuse']) $('tab-' + n).onclick = () => show(n);
 document.querySelector('[role=tablist]').addEventListener('keydown', e => { const t = ['car', 'wire', 'ecu', 'fuse'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { show(t[(t.indexOf(tab) + d + 4) % 4]); $('tab-' + tab).focus(); } });
-$('wire-view').innerHTML = `<div class="wbar"><label>Show <select id="wf">${SYSTEMS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}<option value="live">Everything with current now</option><option value="all">The whole car</option></select></label></div><div id="wsvg"></div>`;
-$('wf').onchange = e => { filter = e.target.value; buildWiring(); $('wire-view').scrollTo(0, 0); drawWiring(); };
+$('wire-view').innerHTML = `<div class="wbar"><label>Show <select id="wf">${SYSTEMS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}<option value="live">Everything with current now</option><option value="all">The whole car</option></select></label>${ZOOM}</div><div class="pan" id="wsvg"></div>`;
+zoomer('wire', $('wsvg'), $('wire-view').querySelector('.zoom'));
+$('wf').onchange = e => { filter = e.target.value; buildWiring(); $('wsvg').scrollTo(0, 0); drawWiring(); };
 $('ecu-view').innerHTML = '<div class="scope"><h2>Fast signals</h2><p id="sc-t"></p><canvas id="scope" aria-label="Voltage on the fast ECU pins over two turns of the crank"></canvas><p>Point at the traces to read the voltages. Pulse shapes are simplified: Mazda gives the number of pulses, not their exact width.</p></div><div class="pins" id="pins"></div>';
 $('scope').addEventListener('pointermove', e => { hover = e.offsetX; drawEcu(); }); $('scope').addEventListener('pointerleave', () => { hover = null; });
 function buildAll() { buildPins(); if (tab === 'wire') buildWiring(); buildPick(); $('log')._k = ''; ui(true); }
@@ -446,8 +479,8 @@ function ui() { drawDash(); drawCtl(); drawNow(); drawPick(); ({car: drawCar, wi
 if (framed) $('back').addEventListener('click', e => { e.preventDefault(); parent.postMessage('electrical:close', location.origin); });
 for (const x of $('ecu').children) x.setAttribute('aria-pressed', x.dataset.v === s.ecu);
 
-buildCar(); buildFuses(); upright.addEventListener('change', () => { buildCar(); ui(); }); M.step(s, .05); buildAll();
-fetch('pins.json?v=one-136').then(r => r.json()).then(j => { PINS = j.cars['9697']; buildPins(); }).catch(() => { $('pins').innerHTML = '<p class="note">The pin list did not load.</p>'; });
+buildCar(); buildFuses(); upright.addEventListener('change', () => { buildCar(); ui(); }); addEventListener('resize', () => { if (zooms.car.z !== 1) { buildCar(); drawCar(); } }); M.step(s, .05); buildAll();
+fetch('pins.json?v=one-137').then(r => r.json()).then(j => { PINS = j.cars['9697']; buildPins(); }).catch(() => { $('pins').innerHTML = '<p class="note">The pin list did not load.</p>'; });
 let last = performance.now(), due = 0, drawn = 0;
 function frame(t) {
   requestAnimationFrame(frame);
