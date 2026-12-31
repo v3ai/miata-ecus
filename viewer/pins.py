@@ -125,8 +125,8 @@ CARS = {
 2V|inj|Injectors 2 and 4|Y/B|Battery voltage, dipping to 0 V with each shot|Two injectors on one wire.
 2W|idle|Idle valve|L/O|About 7 V key on, about 9 V at idle
 2X|sol|Fuel vapour purge valve|Y/R|About 12 V key on and at idle
-2Y|nc|Not used|||Reported as injector 3 on some 1993 California cars. Not confirmed.
-2Z|at|Automatic gearbox computer|LG|0 V key on''',
+2Y|inj|Injector 3, 1993 California cars only|||No wire on the other cars. On this board driver Q3 is connected to it through R238.
+2Z|at|Injector 4 on 1993 California cars. Automatic gearbox computer on other automatics|LG|Gearbox computer: 0 V key on|No wire on other manual cars. On this board driver Q4 is connected to it through R239: take R239 off for an automatic that is not a 1993 California car.''',
 
 '9495': f'''
 1A|back|Memory supply|L/R|Battery voltage, always
@@ -268,7 +268,7 @@ CARS = {
 1U|heat|Front oxygen sensor heater|V/Y|Below 1.0 V while heating
 1V|gnd_sw|Neutral switch|V|Below 1.0 V in neutral, battery voltage in gear
 2A|analog|Fuel tank pressure|R/G|About 2.5 V with no pressure in the tank
-2B|ntc|Intake air temperature|P/L|2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|The sensor is inside the airflow sensor.
+2B|ntc|Intake air temperature|P/L|2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|A separate two-wire sensor on the air filter box.
 2C|o2|Front oxygen sensor|L|0 to 1.0 V. 0.5 to 1.0 V accelerating, 0 to 0.5 V slowing down
 2D|speed|Vehicle speed|W/B|About 2.5 V average while driving. Below 1.0 V or about 5.0 V stopped
 2E|ntc|Coolant temperature|R/L|About 3.0 V at 20 °C, about 0.9 V at 80 °C
@@ -372,7 +372,7 @@ CARS = {
 4K|nc|Not used
 4L|v5|5 V sensor supply|LG/R|About 5.0 V
 4M|knock|Knock sensor|W|About 2.4 V with Mazda’s computer
-4N|ntc|Intake air temperature|P/L. 2005 without turbo: B/L|2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|The sensor is inside the airflow sensor. Turbo (Mazdaspeed) cars are wired differently.
+4N|ntc|Intake air temperature|P/L. 2005 without turbo: B/L|2.3 to 2.4 V at 20 °C, 1.9 V at 30 °C|A separate two-wire sensor on the air filter box. Turbo (Mazdaspeed) cars are wired differently.
 4O|sgnd|Ground, sensors|B/R|Below 1.0 V
 4P|ntc|Coolant temperature|R/L|About 3.0 V at 20 °C, about 0.9 V at 80 °C
 4R|sol|Valve timing (VVT) valve, switched side|V/Y||A valve that lets oil pressure turn the intake cam. The ECU pulses it to hold the cam where it wants it. On turbo (Mazdaspeed) cars this wire is a second air temperature sensor.
