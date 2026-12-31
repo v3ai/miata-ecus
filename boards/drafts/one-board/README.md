@@ -43,6 +43,7 @@ between the groups; 70.5 mm before 2026-12-29). It stands in the middle of the b
 - **Spreading copper round the injector clamps D46-D49,** on both outer layers, joined by vias. The first combined boards had lost it.
 - **Wideband heater: wide copper** from Q101 to J2 instead of 0.15 mm tracks, five vias instead of one. **D6:** six more ground vias and wide battery copper.
 - **J102 (SWD of the wideband processor) can be used:** its pads, on the bottom, were under solder mask, because on the soldered module they lay 0.1 mm over the motherboard's copper.
+- One board for 1989-95 again, with three solder bridges on the left edge: planned, on hold ([plan](combine-1989-95.md)). The two boards above are the current design.
 
 ## Changed on 2026-12-30
 From a check of the whole project:
