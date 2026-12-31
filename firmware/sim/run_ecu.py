@@ -561,8 +561,8 @@ def analyse(year, samples, phases, pins, stim, chk):
             want_n = 2 if (y['engine_type'] == 34) else 1
             window = 1000 * cyc / want_n
             if s['injMs'] > 0.95 * window:
-                # the tune asks for more fuel than fits between injections: rusEFI holds the injector open and
-                # warns; a tune limit, not a board one
+                # the tune asks for more fuel than fits between injections: over 96 % for 0.5 s, or 110 % at once, rusEFI
+                # cuts all fuel until the throttle closes (limp_manager.cpp); a tune limit, not a board one
                 chk.add(ph, f'{name} pulses per cycle', 'CHECK',
                         f'fuel demand {s["injMs"]:.2f} ms is {100 * s["injMs"] / window:.0f} % of the {window:.2f} ms '
                         f'injection window at {rpm} rpm (over 95 %)')

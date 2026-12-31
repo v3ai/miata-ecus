@@ -24,6 +24,7 @@
 #include "trigger_central.h"
 #include "engine_math.h"
 #include "malfunction_central.h"
+#include "fuel_math.h"
 
 #include <cmath>
 #include <tuple>
@@ -580,6 +581,9 @@ void checkConfiguration(engine_type_e year) {
 	EXPECT_NEAR(322, engineConfiguration->iat.config.resistance_3, 0.5);
 	EXPECT_EQ(MIATA_FAN, engineConfiguration->fanPin);
 	EXPECT_EQ(MIATA_LS7, engineConfiguration->fan2Pin);
+	// both fans run with the A/C on every year, as on the stock cars
+	EXPECT_EQ(fan_ac_mode_e::Relay, engineConfiguration->fan1AcMode);
+	EXPECT_EQ(fan_ac_mode_e::Relay, engineConfiguration->fan2AcMode);
 	EXPECT_EQ(MIATA_AC, engineConfiguration->acRelayPin);
 	EXPECT_EQ(MIATA_CEL, engineConfiguration->malfunctionIndicatorPin);
 	// 1989-95: harness 2I is the igniter's signal into the ECU (the igniter drives the tachometer), so no tach output
@@ -1011,6 +1015,37 @@ TEST(MiataLimits, CelAfterNbStartWithAndWithoutWarningExpiry) {
 		printf("MIATA|2001-05|cel_after_start|900|warning_expiry=%d|cel=%d\n", expiry, rec.get("cel").last);
 		if (expiry) {
 			EXPECT_EQ(0, rec.get("cel").last) << "CEL must go out once the start-up warning has expired";
+		}
+	}
+}
+
+// rusEFI cuts all fuel at 96 % injector duty for 0.5 s or 110 % at once, and lets go only when the driver lifts. The base
+// tune must not get there on a stock engine: full throttle at sea level, warm engine, cold air, up to the red line.
+TEST(MiataLimits, FullThrottleStaysUnderTheInjectorDutyCut) {
+	for (auto year : {engine_type_e::MAZDA_MIATA_NA6, engine_type_e::MAZDA_MIATA_NA94, engine_type_e::MAZDA_MIATA_NA96,
+			engine_type_e::MAZDA_MIATA_NB1, MIATA_NB2_2001_02, engine_type_e::MAZDA_MIATA_NB2}) {
+		MiataEcu ecu(year);
+		engineConfiguration->fuelAlgorithm = engine_load_mode_e::LM_SPEED_DENSITY;
+		for (float rpm : {4000.0f, 5000.0f, 5500.0f, 6000.0f, 6500.0f, 7000.0f, 7150.0f}) {
+			Sensor::setMockValue(SensorType::Rpm, rpm);
+			Sensor::setMockValue(SensorType::Map, 100);
+			Sensor::setMockValue(SensorType::Iat, 25);
+			Sensor::setMockValue(SensorType::Clt, 90);
+			Sensor::setMockValue(SensorType::BatteryVoltage, 13.8);
+			Sensor::setMockValue(SensorType::Tps1, 100);
+			Sensor::setMockValue(SensorType::DriverThrottleIntent, 100);
+			engine->rpmCalculator.setRpmValue(rpm);
+			for (int i = 0; i < 3; i++) {
+				engine->module<InjectorModelPrimary>().unmock().updateState();
+				engine->engineState.sd.tChargeK = 0;   // skip the charge temperature's rate limit
+				engine->periodicFastCallback();
+			}
+			float duty = getInjectorDutyCycle(rpm);
+			printf("full throttle %s %.0f rpm: duty %.1f %%, VE %.1f %%\n", yearName(year), rpm, duty, (float)engine->engineState.currentVe);
+			EXPECT_LT(duty, 94) << yearName(year) << " at " << rpm << " rpm";
+			if (!isNb(year)) {
+				EXPECT_GT(engine->engineState.currentVe, 95) << yearName(year) << " at " << rpm << " rpm: the trimmed table must stay on the rich side";
+			}
 		}
 	}
 }
