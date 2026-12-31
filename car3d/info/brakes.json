@@ -170,7 +170,7 @@
     0.0,
     0.0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "measured",
    "with": [
     "br_pad_in_fl",
@@ -224,11 +224,11 @@
    "what": "A pressed sheet behind the disc, fixed to the upright.",
    "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
    "off": [
-    -1.0,
+    1.0,
     0.0,
     0.0
    ],
-   "step": 9,
+   "step": 11,
    "sure": "photos",
    "with": [
     "br_disc_fl",
@@ -240,14 +240,14 @@
   "br_bracket_fl": {
    "name": "Caliper bracket, front left",
    "group": "Front brakes",
-   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it.",
    "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
    "off": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "with": [
     "br_caliper_fl",
@@ -268,14 +268,14 @@
   "br_caliper_fl": {
    "name": "Brake caliper, front left",
    "group": "Front brakes",
-   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and two fingers on the outer side.",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side.",
    "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 9,
    "sure": "photos",
    "with": [
     "br_piston_fl",
@@ -303,7 +303,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "measured",
    "with": [
     "br_pistonseal_fl",
@@ -330,7 +330,7 @@
     0.0,
     0.0
    ],
-   "step": 6,
+   "step": 8,
    "sure": "photos",
    "with": [
     "br_piston_fl",
@@ -349,7 +349,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "photos",
    "with": [
     "br_piston_fl",
@@ -377,10 +377,10 @@
    "ride": "su_upright_fl"
   },
   "br_slidepins_fl": {
-   "name": "Slide pins and boots, front left",
+   "name": "Slide pins, front left",
    "group": "Front brakes",
-   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
-   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "what": "The greased steel pins on which the caliper moves sideways, with their bolts.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. Rubber boots on the bracket keep the grease in and water out.",
    "off": [
     -1.0,
     0.0,
@@ -401,8 +401,8 @@
    "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    -1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -433,8 +433,8 @@
    "what": "A thin sheet clipped on the back of the inner pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
    "off": [
-    -1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -451,8 +451,8 @@
    "what": "A steel plate with friction lining on the outer side of the disc.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -483,8 +483,8 @@
    "what": "A thin sheet clipped on the back of the outer pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
    "off": [
-    1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -501,11 +501,11 @@
    "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
    "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
    "off": [
-    0.0,
     1.0,
+    0.0,
     0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "with": [
     "br_bracket_fl",
@@ -570,7 +570,7 @@
     0.0,
     0.0
    ],
-   "step": 10,
+   "step": 12,
    "sure": "estimate",
    "with": [
     "br_abssensor_fl"
@@ -816,7 +816,7 @@
     0.0,
     0.0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "measured",
    "with": [
     "br_pad_in_fr",
@@ -870,11 +870,11 @@
    "what": "A pressed sheet behind the disc, fixed to the upright.",
    "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
    "off": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
-   "step": 9,
+   "step": 11,
    "sure": "photos",
    "with": [
     "br_disc_fr",
@@ -886,14 +886,14 @@
   "br_bracket_fr": {
    "name": "Caliper bracket, front right",
    "group": "Front brakes",
-   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it.",
    "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
    "off": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "with": [
     "br_caliper_fr",
@@ -914,14 +914,14 @@
   "br_caliper_fr": {
    "name": "Brake caliper, front right",
    "group": "Front brakes",
-   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and two fingers on the outer side.",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side.",
    "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 9,
    "sure": "photos",
    "with": [
     "br_piston_fr",
@@ -949,7 +949,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "measured",
    "with": [
     "br_pistonseal_fr",
@@ -976,7 +976,7 @@
     0.0,
     0.0
    ],
-   "step": 6,
+   "step": 8,
    "sure": "photos",
    "with": [
     "br_piston_fr",
@@ -995,7 +995,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "photos",
    "with": [
     "br_piston_fr",
@@ -1023,10 +1023,10 @@
    "ride": "su_upright_fr"
   },
   "br_slidepins_fr": {
-   "name": "Slide pins and boots, front right",
+   "name": "Slide pins, front right",
    "group": "Front brakes",
-   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
-   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "what": "The greased steel pins on which the caliper moves sideways, with their bolts.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. Rubber boots on the bracket keep the grease in and water out.",
    "off": [
     1.0,
     0.0,
@@ -1047,8 +1047,8 @@
    "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -1079,8 +1079,8 @@
    "what": "A thin sheet clipped on the back of the inner pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
    "off": [
-    1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -1097,8 +1097,8 @@
    "what": "A steel plate with friction lining on the outer side of the disc.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    -1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -1129,8 +1129,8 @@
    "what": "A thin sheet clipped on the back of the outer pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
    "off": [
-    -1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 6,
@@ -1147,11 +1147,11 @@
    "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
    "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
    "off": [
+    -1.0,
     0.0,
-    1.0,
     0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "with": [
     "br_bracket_fr",
@@ -1216,7 +1216,7 @@
     0.0,
     0.0
    ],
-   "step": 10,
+   "step": 12,
    "sure": "estimate",
    "with": [
     "br_abssensor_fr"
@@ -1462,7 +1462,7 @@
     0.0,
     0.0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "measured",
    "with": [
     "br_pad_in_rl",
@@ -1516,11 +1516,11 @@
    "what": "A pressed sheet behind the disc, fixed to the upright.",
    "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
    "off": [
-    -1.0,
+    1.0,
     0.0,
     0.0
    ],
-   "step": 9,
+   "step": 11,
    "sure": "photos",
    "with": [
     "br_disc_rl",
@@ -1532,14 +1532,14 @@
   "br_bracket_rl": {
    "name": "Caliper bracket, rear left",
    "group": "Rear brakes",
-   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it.",
    "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "with": [
     "br_caliper_rl",
@@ -1567,7 +1567,7 @@
     -1.0,
     0.0
    ],
-   "step": 4,
+   "step": 9,
    "sure": "photos",
    "with": [
     "br_piston_rl",
@@ -1595,7 +1595,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "measured",
    "with": [
     "br_pistonseal_rl",
@@ -1622,7 +1622,7 @@
     0.0,
     0.0
    ],
-   "step": 6,
+   "step": 8,
    "sure": "photos",
    "with": [
     "br_piston_rl",
@@ -1641,7 +1641,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "photos",
    "with": [
     "br_piston_rl",
@@ -1656,9 +1656,9 @@
    "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
    "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
    "off": [
-    -0.514,
+    -1.0,
     0.0,
-    0.857
+    0.0
    ],
    "step": 3,
    "sure": "photos",
@@ -1669,10 +1669,10 @@
    "ride": "su_upright_rl"
   },
   "br_slidepins_rl": {
-   "name": "Slide pins and boots, rear left",
+   "name": "Slide pins, rear left",
    "group": "Rear brakes",
-   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
-   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "what": "The greased steel pins on which the caliper moves sideways, with bolt and end cap.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. Rubber boots on the bracket keep the grease in and water out.",
    "off": [
     -1.0,
     0.0,
@@ -1693,8 +1693,8 @@
    "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    -1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -1725,8 +1725,8 @@
    "what": "A thin sheet clipped on the back of the inner pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
    "off": [
-    -1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -1743,8 +1743,8 @@
    "what": "A steel plate with friction lining on the outer side of the disc.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -1775,8 +1775,8 @@
    "what": "A thin sheet clipped on the back of the outer pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
    "off": [
-    1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -1794,10 +1794,10 @@
    "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "with": [
     "br_bracket_rl",
@@ -1862,7 +1862,7 @@
     0.0,
     0.0
    ],
-   "step": 10,
+   "step": 12,
    "sure": "estimate",
    "with": [
     "br_abssensor_rl"
@@ -2238,7 +2238,7 @@
     0.0,
     0.0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "measured",
    "with": [
     "br_pad_in_rr",
@@ -2292,11 +2292,11 @@
    "what": "A pressed sheet behind the disc, fixed to the upright.",
    "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
    "off": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
-   "step": 9,
+   "step": 11,
    "sure": "photos",
    "with": [
     "br_disc_rr",
@@ -2308,14 +2308,14 @@
   "br_bracket_rr": {
    "name": "Caliper bracket, rear right",
    "group": "Rear brakes",
-   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it.",
    "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "with": [
     "br_caliper_rr",
@@ -2343,7 +2343,7 @@
     -1.0,
     0.0
    ],
-   "step": 4,
+   "step": 9,
    "sure": "photos",
    "with": [
     "br_piston_rr",
@@ -2371,7 +2371,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "measured",
    "with": [
     "br_pistonseal_rr",
@@ -2398,7 +2398,7 @@
     0.0,
     0.0
    ],
-   "step": 6,
+   "step": 8,
    "sure": "photos",
    "with": [
     "br_piston_rr",
@@ -2417,7 +2417,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 7,
    "sure": "photos",
    "with": [
     "br_piston_rr",
@@ -2432,9 +2432,9 @@
    "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
    "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
    "off": [
-    0.514,
+    1.0,
     0.0,
-    0.857
+    0.0
    ],
    "step": 3,
    "sure": "photos",
@@ -2445,10 +2445,10 @@
    "ride": "su_upright_rr"
   },
   "br_slidepins_rr": {
-   "name": "Slide pins and boots, rear right",
+   "name": "Slide pins, rear right",
    "group": "Rear brakes",
-   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
-   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "what": "The greased steel pins on which the caliper moves sideways, with bolt and end cap.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. Rubber boots on the bracket keep the grease in and water out.",
    "off": [
     1.0,
     0.0,
@@ -2469,8 +2469,8 @@
    "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -2501,8 +2501,8 @@
    "what": "A thin sheet clipped on the back of the inner pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
    "off": [
-    1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -2519,8 +2519,8 @@
    "what": "A steel plate with friction lining on the outer side of the disc.",
    "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
    "off": [
-    -1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -2551,8 +2551,8 @@
    "what": "A thin sheet clipped on the back of the outer pad.",
    "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
    "off": [
-    -1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -2570,10 +2570,10 @@
    "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "with": [
     "br_bracket_rr",
@@ -2638,7 +2638,7 @@
     0.0,
     0.0
    ],
-   "step": 10,
+   "step": 12,
    "sure": "estimate",
    "with": [
     "br_abssensor_rr"
@@ -2944,7 +2944,7 @@
    "how": "Channels in it join the front and the rear chamber while the pedal is up. It carries the control valve in its middle, and it hands the force of the diaphragm on to the push rod through a rubber disc. That disc also passes a part of the braking force back to the foot, so the driver feels how hard the car brakes.",
    "off": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "step": 8,
@@ -3105,13 +3105,15 @@
     -1.0,
     0.0
    ],
-   "step": 3,
+   "step": 8,
    "sure": "photos",
    "with": [
     "br_booster_front",
     "br_mc_piston1",
     "br_mc_piston2",
-    "br_mc_reservoir"
+    "br_mc_reservoir",
+    "br_mc_stopbolt",
+    "br_mc_circlip"
    ],
    "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
    "specs": [
@@ -3126,6 +3128,40 @@
      "Mazda 1996 manual"
     ]
    ]
+  },
+  "br_mc_stopbolt": {
+   "name": "Stop bolt of the front piston",
+   "group": "Master cylinder",
+   "what": "Small bolt screwed into the master cylinder from below. Its tip reaches into the bore, behind the front piston.",
+   "how": "It stops the front piston on its way back, so that both pistons rest at the right place and the holes to the tank stay open.",
+   "with": [
+    "br_mc_body",
+    "br_mc_piston2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "br_mc_circlip": {
+   "name": "Circlip of the master cylinder",
+   "group": "Master cylinder",
+   "what": "Spring steel ring in a groove at the open end of the bore.",
+   "how": "It keeps the pistons and their springs in the cylinder when the cylinder is off the car.",
+   "with": [
+    "br_mc_body",
+    "br_mc_piston1"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
   },
   "br_mc_piston1": {
    "name": "Rear (first) piston",
@@ -3162,7 +3198,7 @@
    "how": "No rod touches it: the fluid pressure behind it pushes it forward until the pressure on both sides is equal. So both brake circuits get the same pressure. If the rear chamber is empty, the first piston pushes it directly.",
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
    "step": 6,
@@ -3329,8 +3365,8 @@
    "what": "A small casting beside the reservoir with four pipe unions.",
    "how": "Under hard braking the weight of the car moves to the front wheels, and the rear ones would lock early. Up to a certain pressure this valve passes the same pressure to front and rear. Above it the rear pressure rises more slowly than the front pressure.",
    "off": [
-    -0.958,
-    -0.287,
+    -0.992,
+    -0.122,
     0.0
    ],
    "step": 3,
@@ -3428,8 +3464,8 @@
    "how": "It carries the front circuit’s pressure across the car. Because the ABS unit sits on the other side, both feed pipes run side by side in the same clips. The unit then divides this circuit to the two front wheels.",
    "off": [
     0.0,
-    -0.371,
-    0.928
+    -1.0,
+    0.0
    ],
    "step": 4,
    "sure": "photos",
@@ -3454,8 +3490,8 @@
    "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one pair of valves for both rear wheels together.",
    "off": [
     0.0,
-    -0.371,
-    0.928
+    -1.0,
+    0.0
    ],
    "step": 4,
    "sure": "photos",
@@ -3558,8 +3594,8 @@
    "how": "The block has three threads: feed, right wheel and this pipe. The pipe runs across the car in front of the rear suspension. Both rear wheels always get the same pressure this way.",
    "off": [
     0.0,
-    -0.707,
-    -0.707
+    -1.0,
+    0.0
    ],
    "step": 5,
    "sure": "estimate",
@@ -4056,7 +4092,7 @@
    "name": "Brake pedal bracket",
    "group": "Pedals",
    "what": "A welded sheet metal frame behind the firewall, held by the four studs of the booster.",
-   "how": "It carries the pivot of the brake pedal and the brake light switch. The booster pulls and the pedal pushes on the same frame, so the thin firewall hardly bends. Its two arms below hold the lower end of the steering column.",
+   "how": "It carries the pivot of the brake pedal and the brake light switch. The booster pulls and the pedal pushes on the same frame, so the thin firewall hardly bends. An arm and a strap below hold the lower end of the steering column.",
    "off": [
     0.0,
     1.0,
@@ -4072,15 +4108,33 @@
    ],
    "fails": "A cracked bracket creaks and makes the pedal feel soft."
   },
+  "br_pedal_pivot_brake": {
+   "name": "Brake pedal pivot bolt",
+   "group": "Pedals",
+   "what": "Long bolt across the bracket, held by a nut on the other side.",
+   "how": "The pedal swings on it. A steel sleeve is clamped between the two sides of the bracket and stays still, two plastic bushes in the pedal turn on the sleeve.",
+   "fails": "Dry or worn bushes make the pedal squeak and wobble sideways.",
+   "with": [
+    "br_pedal_bracket",
+    "br_pedal_brake"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
   "br_pedal_brake": {
    "name": "Brake pedal",
    "group": "Pedals",
-   "what": "The steel arm with its pivot tube, hanging from the bracket.",
+   "what": "The steel arm with its pivot tube, hanging from the bracket. A bent steel plate at its lower end carries the rubber.",
    "how": "It is a lever: the foot moves a long way with little force, and the rod near the pivot moves a short way with about four times that force. Then the booster adds its own help. A rubber stop on the arm rests against the brake light switch while the pedal is up.",
    "off": [
     0.0,
-    1.0,
-    0.0
+    0.0,
+    -1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -4088,7 +4142,8 @@
     "br_booster_inrod",
     "br_pedal_brake_pad",
     "br_pedal_brake_spring",
-    "br_switch_stop"
+    "br_switch_stop",
+    "br_pedal_pivot_brake"
    ],
    "fails": "Worn plastic bushes let it wobble sideways.",
    "specs": [
@@ -4125,8 +4180,8 @@
   "br_pedal_brake_pad": {
    "name": "Brake pedal rubber",
    "group": "Pedals",
-   "what": "The ribbed rubber cover on the brake pedal.",
-   "how": "It is stretched over the steel plate like a sock. The ribs give a wet shoe a grip.",
+   "what": "The rubber cover on the brake pedal, taller than wide and bent like the plate below it, with a tread of small roof-shaped bars.",
+   "how": "It is pulled over the edge of the steel plate like a sock and holds by its lip behind it. The bars and the grooves between them give a wet shoe a grip.",
    "off": [
     0.0,
     1.0,
@@ -4147,8 +4202,8 @@
    "how": "It pulls the pedal back against its stop, so that the brake light goes out and the booster’s valve is at rest. The booster has its own spring as well.",
    "off": [
     0.0,
-    1.0,
-    0.0
+    0.0,
+    -1.0
    ],
    "step": 5,
    "sure": "estimate",
@@ -4217,6 +4272,24 @@
     "br_switch_interlock"
    ]
   },
+  "br_pedal_pivot_clutch": {
+   "name": "Clutch pedal pivot bolt",
+   "group": "Pedals",
+   "what": "Long bolt across the bracket, held by a nut on the other side.",
+   "how": "The pedal swings on it. A steel sleeve is clamped between the two sides of the bracket and stays still, two plastic bushes in the pedal turn on the sleeve.",
+   "fails": "Dry or worn bushes make the pedal squeak and wobble sideways.",
+   "with": [
+    "br_pedal_bracket_clutch",
+    "br_pedal_clutch"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
   "br_pedal_clutch": {
    "name": "Clutch pedal",
    "group": "Pedals",
@@ -4224,8 +4297,8 @@
    "how": "Its short upper part pushes the rod of the clutch master cylinder, with about six times the force of the foot. The fluid carries this to the clutch at the gearbox. The first few millimetres are free play and do nothing.",
    "off": [
     0.0,
-    1.0,
-    0.0
+    0.0,
+    -1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -4233,7 +4306,8 @@
     "br_pedal_clutch_pad",
     "br_pedal_clutch_spring",
     "br_switch_clutch",
-    "gb_cm_rod"
+    "gb_cm_rod",
+    "br_pedal_pivot_clutch"
    ],
    "fails": "If it sinks to the floor or stays down, look for a leak in the clutch cylinders.",
    "specs": [
@@ -4275,8 +4349,8 @@
   "br_pedal_clutch_pad": {
    "name": "Clutch pedal rubber",
    "group": "Pedals",
-   "what": "The ribbed rubber cover on the clutch pedal, the same as on the brake.",
-   "how": "It is stretched over the steel plate and gives the shoe a grip. It can be changed in a minute without tools.",
+   "what": "The rubber cover on the clutch pedal. It is the same piece as on the brake pedal.",
+   "how": "It is pulled over the edge of the steel plate and holds by its lip behind it. It can be changed in a minute without tools.",
    "off": [
     0.0,
     1.0,
@@ -4296,9 +4370,9 @@
    "what": "A wire spring wound round the pivot, with one leg on the bracket and one on the pedal.",
    "how": "It keeps the pedal up against its stop. So the clutch master cylinder’s piston goes fully back and the port to its reservoir opens.",
    "off": [
-    1.0,
     0.0,
-    0.0
+    0.0,
+    -1.0
    ],
    "step": 5,
    "sure": "estimate",
@@ -4341,8 +4415,8 @@
    "what": "A second switch on the clutch pedal, near the firewall.",
    "how": "It closes only when the clutch pedal is pressed right down. The current for the starter’s solenoid runs through it, so the engine cannot be started in gear with the clutch engaged.",
    "off": [
-    0.0,
     1.0,
+    0.0,
     0.0
    ],
    "step": 4,
@@ -4359,18 +4433,20 @@
   "br_pedal_throttle": {
    "name": "Accelerator pedal",
    "group": "Pedals",
-   "what": "A bent steel rod in a plastic bearing on the firewall.",
+   "what": "A round steel rod, painted black, with a pivot pin welded across it. Its upper end is flattened to an eye for the cable, the pressed pad is welded to its lower end.",
    "how": "The foot pushes its lower end forward, the upper end swings back and pulls the throttle cable. The cable opens the throttle plate at the intake manifold. No electronics lie between foot and engine in this car.",
    "off": [
+    -1.0,
     0.0,
-    1.0,
     0.0
    ],
    "step": 5,
    "sure": "photos",
    "with": [
     "br_pedal_throttle_pad",
-    "br_pedal_throttle_mount"
+    "br_pedal_throttle_mount",
+    "br_pedal_throttle_spring",
+    "br_throttle_cable_end"
    ],
    "anim": {
     "k": "swing",
@@ -4381,21 +4457,21 @@
      0
     ],
     "at": [
-     0.245,
+     0.281,
      0.435,
      0.6
     ],
     "deg": [
      0,
-     12
+     14
     ]
    }
   },
   "br_pedal_throttle_pad": {
    "name": "Accelerator pedal pad",
    "group": "Pedals",
-   "what": "The flat pad with cross ribs, hinged on the lower end of the rod.",
-   "how": "It can tilt on the rod and so stays flat under the shoe while the pedal moves. It sits a little lower than the brake pedal, so the foot cannot catch both by mistake.",
+   "what": "A long pad of pressed steel, painted black, with its edge turned down and two rows of seven holes with raised rims.",
+   "how": "The raised rims of the holes grip the sole, and water and grit fall through them. The pad stands lower than the brake pedal, so the foot can roll from one to the other but does not catch both by mistake.",
    "off": [
     0.0,
     1.0,
@@ -4406,36 +4482,38 @@
    "with": [
     "br_pedal_throttle"
    ],
-   "ride": "br_pedal_throttle"
+   "ride": "br_pedal_throttle",
+   "fails": "Paint worn to bare steel shows where the driver’s foot rests."
   },
   "br_pedal_throttle_mount": {
-   "name": "Accelerator pedal bearing and spring",
+   "name": "Accelerator pedal bracket",
    "group": "Pedals",
-   "what": "The plastic bearing block on the firewall with a wire spring.",
-   "how": "The rod turns in two plastic eyes that need no grease. The spring brings the pedal back; the stronger spring at the throttle itself does the same, so there are two if one breaks.",
+   "what": "A zinc-plated steel bracket with two ears, bolted to the bulkhead right of the steering column. Two plastic bushes in the ears carry the pedal’s pin.",
+   "how": "The pin turns in the plastic bushes without any grease, and a clip on its end keeps it in.",
    "off": [
     0.0,
-    1.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 6,
-   "sure": "estimate",
+   "sure": "photos",
    "with": [
-    "br_pedal_throttle"
+    "br_pedal_throttle",
+    "br_pedal_throttle_spring"
    ]
   },
   "br_footrest": {
    "name": "Foot rest",
    "group": "Pedals",
-   "what": "A ribbed plastic rest for the left foot beside the clutch pedal.",
-   "how": "The driver braces against it in bends instead of hanging on the steering wheel. It also keeps the foot off the clutch, which would otherwise slip and wear.",
+   "what": "A tall hollow plastic block left of the clutch pedal, with the same tread as the pedals. A foot on its right side is held to the toe board by two cap nuts.",
+   "how": "The driver braces the left foot on it in bends instead of hanging on the steering wheel. It also keeps the foot off the clutch pedal, which would otherwise slip and wear the clutch.",
    "off": [
     0.0,
     1.0,
     0.0
    ],
    "step": 2,
-   "sure": "estimate",
+   "sure": "photos",
    "with": [
     "br_pedal_clutch"
    ]
@@ -4491,9 +4569,9 @@
    "what": "The black grip on the front end of the lever.",
    "how": "It is pushed on the steel tube and glued by its own tight fit. A narrow gap behind it shows where the plastic cover of the arm begins.",
    "off": [
-    0.0,
-    -0.928,
-    0.371
+    -0.168,
+    -0.915,
+    0.366
    ],
    "step": 2,
    "sure": "measured",
@@ -4509,9 +4587,9 @@
    "what": "The button in the end of the grip, with its spring and the long rod inside the lever.",
    "how": "Pressing the button moves the rod and lifts the pawl out of the teeth, so the lever can go down. The spring brings the button back. Pull the lever up a touch first: this takes the load off the teeth.",
    "off": [
-    0.857,
     0.0,
-    0.514
+    0.0,
+    1.0
    ],
    "step": 3,
    "sure": "photos",
@@ -4564,9 +4642,9 @@
    "what": "A plated steel plate on the side of the tunnel, with the pivot bolt and a row of teeth.",
    "how": "It carries the lever’s pivot and takes the whole pull of the cable. The teeth lie on a circle round the pivot, so the pawl meets them the same way at every height.",
    "off": [
-    1.0,
     0.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 6,
    "sure": "estimate",
@@ -4582,9 +4660,9 @@
    "what": "A small push switch on the bracket, in front of the teeth.",
    "how": "With the lever down its pin is pressed in and the contact is open. At the first notch the pin comes out and the contact lights the brake warning lamp. The low fluid level switch lights the same lamp.",
    "off": [
-    0.958,
     0.0,
-    0.287
+    -1.0,
+    0.0
    ],
    "step": 5,
    "sure": "photos",
@@ -4733,7 +4811,7 @@
   "br_pb_cable_rl": {
    "name": "Rear parking brake cable, left",
    "group": "Parking brake",
-   "what": "The grey cable from the equaliser to the left rear caliper.",
+   "what": "The black cable from the equaliser to the left rear caliper.",
    "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
    "off": [
     0.0,
@@ -4759,7 +4837,7 @@
   "br_pb_cable_rr": {
    "name": "Rear parking brake cable, right",
    "group": "Parking brake",
-   "what": "The grey cable from the equaliser to the right rear caliper.",
+   "what": "The black cable from the equaliser to the right rear caliper.",
    "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
    "off": [
     0.0,
@@ -4781,6 +4859,51 @@
      "Mazda 1990 manual"
     ]
    ]
+  },
+  "br_pedal_throttle_spring": {
+   "name": "Accelerator pedal spring",
+   "group": "Pedals",
+   "what": "A closely wound wire spring round the pivot pin, between the two ears of the bracket.",
+   "how": "One end leans on the bracket, the other hooks behind the pedal’s rod and turns it back up. The stronger spring at the throttle itself does the same, so the engine still drops to idle if one of them breaks.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pedal_throttle",
+    "br_pedal_throttle_mount"
+   ],
+   "fails": "With a broken spring the pedal hangs loose, but the throttle still closes."
+  },
+  "br_throttle_cable_end": {
+   "name": "Throttle cable end",
+   "group": "Pedals",
+   "what": "The inner wire of the throttle cable with the small nipple pressed on its end, hooked into the pedal’s upper eye.",
+   "how": "The wire runs in its sleeve through the bulkhead to the throttle on the intake. The nipple can turn in the eye, so the wire is not bent when the pedal swings.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_pedal_throttle",
+    "in_cable_inner"
+   ],
+   "fails": "The wire frays just at the nipple; a stiff pedal is the first sign.",
+   "anim": {
+    "k": "slide",
+    "on": "throttle",
+    "by": [
+     0,
+     0.0296,
+     0
+    ]
+   }
   }
  }
 }

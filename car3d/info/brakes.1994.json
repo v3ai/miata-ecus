@@ -1,0 +1,452 @@
+{
+ "years": [
+  1994,
+  1994
+ ],
+ "drop": [
+  "br_abs_cover",
+  "br_abs_valve_4",
+  "br_abs_valve_5",
+  "br_abs_valve_6"
+ ],
+ "parts": {
+  "br_abs_body": {
+   "name": "ABS hydraulic unit",
+   "group": "ABS",
+   "what": "The first kind of ABS unit, 1991 to 1994: a stepped block, plated yellow, with three pipe unions in a row on top, and a second block under it with the two feed pipes and the pump. From 1995 a smaller unit of another build takes its place.",
+   "how": "In normal braking the fluid simply passes through. When a wheel is about to lock, the three valves between the two blocks hold or lower its pressure many times a second. There are three separate ways: front left, front right, and both rear wheels together.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_abs_valve_1",
+    "br_abs_motor",
+    "br_abs_pumppistons",
+    "br_abs_relaybase",
+    "br_abs_unions",
+    "br_pipe_abs_in1"
+   ],
+   "fails": "A fault switches the ABS off and lights its lamp; the normal brake goes on working.",
+   "specs": [
+    [
+     "Part number",
+     "NA23-43-7A0C",
+     "body shop parts guide 1990–97"
+    ],
+    [
+     "Inside",
+     "not to be opened: Mazda replaces the whole unit",
+     "Mazda 1994 manual"
+    ]
+   ],
+   "wire": [
+    "valves",
+    "absp"
+   ]
+  },
+  "br_abs_unions": {
+   "name": "ABS pipe unions",
+   "group": "ABS",
+   "what": "Three ring unions with hollow bolts on top of the block, each with copper washers above and below the ring.",
+   "how": "The pipe ends in a ring that lies flat on the block. The hollow bolt goes through it, and the fluid flows from the block through the bolt and its cross hole into the ring. Two soft copper washers seal each joint, and they are renewed whenever it is undone.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_pipe_fl",
+    "br_pipe_fr",
+    "br_pipe_rear"
+   ],
+   "fails": "A wet ring: the copper washer has hardened or was used twice."
+  },
+  "br_abs_valve_1": {
+   "name": "ABS solenoid valve, rear wheels",
+   "group": "ABS",
+   "what": "A plated can with a coil and a steel plunger, standing between the upper and the lower block. This unit has three of them, one for each way.",
+   "how": "Without current the way from the master cylinder to the wheel is open. The computer can send two strengths of current: with the smaller one the plunger shuts the way and the pressure holds, with the full one it also opens the return and the pressure drops. The later unit needs two valves for this job.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_plug",
+    "br_abs_ecu"
+   ],
+   "specs": [
+    [
+     "Resistance",
+     "1 to 1.2 Ω",
+     "Mazda 1994 manual"
+    ]
+   ],
+   "wire": [
+    "valves"
+   ],
+   "fails": "A coil outside its resistance lights the ABS lamp; the car then brakes as one without ABS."
+  },
+  "br_abs_valve_2": {
+   "name": "ABS solenoid valve, front right wheel",
+   "group": "ABS",
+   "what": "A plated can with a coil and a steel plunger, standing between the upper and the lower block. This unit has three of them, one for each way.",
+   "how": "Without current the way from the master cylinder to the wheel is open. The computer can send two strengths of current: with the smaller one the plunger shuts the way and the pressure holds, with the full one it also opens the return and the pressure drops. The later unit needs two valves for this job.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_plug",
+    "br_abs_ecu"
+   ],
+   "specs": [
+    [
+     "Resistance",
+     "1 to 1.2 Ω",
+     "Mazda 1994 manual"
+    ]
+   ],
+   "wire": [
+    "valves"
+   ],
+   "fails": "A coil outside its resistance lights the ABS lamp; the car then brakes as one without ABS."
+  },
+  "br_abs_valve_3": {
+   "name": "ABS solenoid valve, front left wheel",
+   "group": "ABS",
+   "what": "A plated can with a coil and a steel plunger, standing between the upper and the lower block. This unit has three of them, one for each way.",
+   "how": "Without current the way from the master cylinder to the wheel is open. The computer can send two strengths of current: with the smaller one the plunger shuts the way and the pressure holds, with the full one it also opens the return and the pressure drops. The later unit needs two valves for this job.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_plug",
+    "br_abs_ecu"
+   ],
+   "specs": [
+    [
+     "Resistance",
+     "1 to 1.2 Ω",
+     "Mazda 1994 manual"
+    ]
+   ],
+   "wire": [
+    "valves"
+   ],
+   "fails": "A coil outside its resistance lights the ABS lamp; the car then brakes as one without ABS."
+  },
+  "br_abs_plug": {
+   "name": "Connector of the ABS unit",
+   "group": "ABS",
+   "what": "The grey plug on a short tail of wires, with places for fifteen wires, ten of them used.",
+   "how": "Through it the unit gets the current for the valves and the relays, and the computer’s switching wires. A diode for the warning lamp is built into the unit too, so the lamp lights up as long as the valve relay is off.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_abs_valve_1"
+   ],
+   "wire": [
+    "valves"
+   ],
+   "fails": "Water in the plug gives green contacts and an ABS fault."
+  },
+  "br_abs_motor": {
+   "name": "ABS pump motor",
+   "group": "ABS",
+   "what": "The round black motor behind the lower block, under the relay box.",
+   "how": "It runs only while the ABS is regulating, and for a short test. It turns a small eccentric in the block that drives two pump pistons. The driver hears it as a buzz and feels the pedal tremble. A 60 ampere fuse protects it.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_armature",
+    "br_abs_magnets",
+    "br_abs_relay_motor"
+   ],
+   "fails": "A seized motor shows up in the self test and lights the ABS lamp.",
+   "wire": [
+    "absp"
+   ]
+  },
+  "br_abs_relaycover": {
+   "name": "ABS relay cover",
+   "group": "ABS",
+   "what": "The black cover over the two relays, in two steps: high over the motor relay, low over the valve relay.",
+   "how": "It keeps water off the two relays. Two clips on its sides hold it, and it lifts off without tools.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_abs_relay_motor",
+    "br_abs_relay_valve",
+    "br_abs_relaybase"
+   ]
+  },
+  "br_abs_relaybase": {
+   "name": "ABS relay socket",
+   "group": "ABS",
+   "what": "The open black box over the motor, with the contacts for the two relays in its floor.",
+   "how": "The relays plug into it from above. Thick wires bring battery current through their own fuses, and thin wires come from the ABS computer, which switches the relays.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "br_abs_relay_motor",
+    "br_abs_relay_valve"
+   ],
+   "wire": [
+    "abs_v",
+    "abs_p"
+   ]
+  },
+  "br_abs_relay_motor": {
+   "name": "ABS motor relay",
+   "group": "ABS",
+   "what": "The large relay for the pump motor, under the high part of the cover. It has four contacts.",
+   "how": "The motor needs far more current than the computer can switch. The computer sends a small current through the relay’s coil, and the relay’s contact joins the motor to the battery.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_abs_relaybase",
+    "br_abs_motor"
+   ],
+   "fails": "A burnt contact leaves the pump dead, or lets it run on and drain the battery.",
+   "wire": [
+    "abs_p"
+   ],
+   "specs": [
+    [
+     "Fuse",
+     "60 A",
+     "Mazda 1994 manual"
+    ]
+   ]
+  },
+  "br_abs_relay_valve": {
+   "name": "ABS valve relay",
+   "group": "ABS",
+   "what": "The small relay that feeds the three valves, beside the motor relay. It has five contacts.",
+   "how": "After switching on the ignition the computer tests itself and then closes this relay. If it finds a fault it opens the relay, all valves lose their supply and rest in the normal position. The car then brakes like one without ABS.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_abs_relaybase",
+    "br_abs_valve_1"
+   ],
+   "fails": "No contact: the ABS lamp stays on.",
+   "wire": [
+    "abs_v"
+   ]
+  },
+  "br_abs_bracket": {
+   "name": "ABS unit bracket",
+   "group": "ABS",
+   "what": "A black sheet metal holder of its own shape for this unit, with rubber mounts; one of them is seen at the front under the block.",
+   "how": "The rubbers keep the buzz of the pump out of the body. The tray also takes the weight of the unit, so that the pipes carry nothing.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA23-43-310B",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "br_abs_ecu": {
+   "name": "ABS control unit",
+   "group": "ABS",
+   "what": "A metal box with a wide connector in the passenger’s footwell, under the carpet and a cover plate at the front wall, beside the engine computer.",
+   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes.",
+   "off": [
+    0.0,
+    0.707,
+    0.707
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fl",
+    "br_abssensor_rr",
+    "br_abs_body"
+   ],
+   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The drawing shows it behind the passenger seat; the exact spot, its size and its feet are estimated here.",
+   "specs": [
+    [
+     "Place",
+     "passenger’s footwell: roll back the carpet and take off the cover plate",
+     "Mazda 1994 manual"
+    ],
+    [
+     "Part number",
+     "NA17-67-650A",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "wire": [
+    "absu",
+    "absl"
+   ]
+  },
+  "br_pipe_fl": {
+   "name": "Pipe to the front left brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the ABS unit back across the firewall to the left wheel house.",
+   "how": "It is the longest front line, since the ABS unit sits on the right. In the wheel house it is screwed to the flexible hose. The pressure still reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_unions",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fr": {
+   "name": "Pipe to the front right brake",
+   "group": "Brake lines",
+   "what": "A short steel pipe from the ABS unit to the right wheel house.",
+   "how": "It leads the pressure from the valve of this wheel to its hose. If the ABS computer sees this wheel locking, only the pressure in this pipe is lowered.",
+   "off": [
+    -0.811,
+    -0.324,
+    0.487
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_unions",
+    "br_hosebracket_fr",
+    "br_hose_fr"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_rear": {
+   "name": "Pipe to the rear brakes",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the ABS unit down the firewall and under the floor to the rear axle.",
+   "how": "One line feeds both rear brakes, so the ABS can only change the pressure of both together. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
+   "off": [
+    -0.171,
+    0.0,
+    -0.985
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_pipe_rearcross",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_abs_in2": {
+   "name": "Pipe to the ABS unit, rear circuit",
+   "group": "Brake lines",
+   "what": "The second steel pipe along the firewall to the ABS unit.",
+   "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one valve for both rear wheels together.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "br_abs_body",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  }
+ }
+}

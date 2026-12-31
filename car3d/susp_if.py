@@ -2,7 +2,7 @@
 LEFT side is given; the right side is the mirror (x -> -x) unless a name says otherwise. Use:  from susp_if import *
 Published: bolt patterns and damper tops (Mazda workshop manual, underbody dimensions; y = station - 0.621 from the side elevation, z = height + 0.104 worked out), angles, springs, rack stroke.
 Traced: arm lengths and pivots, from the manual's plan views and exploded drawings, fitted to its camber and caster tables, checked on the maker's side elevation of the 1.8 car; about +-5 mm. Everything at normal ride height, wheels straight."""
-import math
+import math, os
 from hard import TRACK_F, TRACK_R, WHEELBASE, WHEEL_Z, WHEEL_OFFSET, STEER, COLUMN_TILT
 
 # ---- front corner ----------------------------------------------------------------------------------------------------
@@ -53,10 +53,10 @@ R_SUB_CLEAR = dict(x=.225, y=(2.12, 2.42), z=.375)       # room for the differen
 R_BEAM_Y = (2.085, 2.445)                                # middle of front and rear cross beam, each 60 mm deep, z .365 to .420
 # ---- anti-roll bars -----------------------------------------------------------------------------------------------------
 F_ARB_BOX = ((.370, -.301, .378), (.370, -.245, .378))   # two M8 weld nuts under the bracket below each front rail (published first one); bracket is ours, bolted to the rail's side at z .43
-F_ARB_Y = -.273; F_ARB_D = .019; R_ARB_D = .011
+F_ARB_Y = -.273; F_ARB_D = .019; R_ARB_D = .012 if int(os.environ.get('CAR_YEAR', 1996)) < 1994 else .011          # rear bar 12 mm to 1993 (1990 manual), 11 mm after
 R_ARB_MOUNT = (.330, 2.492, .335)                        # clamp of the rear bar on the rear beam's back
 # ---- steering --------------------------------------------------------------------------------------------------------------
-RACK = dict(y=-.056, z=.200, x_clamp=(-.160, .160), r=.0225)    # rack housing axis along x, in front of the beam, below the crank pulley
+RACK = dict(y=-.056, z=.200, x_clamp=(-.192, .131), r=.0225)    # rack housing axis along x, in front of the beam, below the crank pulley
 RACK_STROKE = .1210; RACK_BALL_X = .306                  # stroke lock to lock (published); inner tie rod ball at rest
 PINION = ((.215, -.0445, .1912), (.2560, .0345, .2932))  # pinion axis: beside the rack bar, top of the splined end
 JOINT_LOW = (.2710, .0640, .3310)                        # centre of the lower joint of the intermediate shaft
@@ -69,3 +69,29 @@ COLUMN_BRACKET = _on(.372)                               # upper bracket: two sl
 COLUMN_LOWER_BRACKET = _on(.610)                         # lower bracket: two ears 0.055 left and right, bolted to the pedal bracket / bulkhead
 COLUMN_TUBE_R = .0230; LOCK_AT = _on(.170)               # column tube; where the ignition lock housing clamps on
 HOSE_PORTS = dict(pressure=(.2130, .0020, .2660), back=(.2520, -.0170, .2460))  # power steering unions on the valve housing (hoses belong to `cooling` up to here)
+
+# ---- boolean with a check, for the two systems that build on this file (from susp_if import _cut) --------------------------------
+def _volume(me):
+    import numpy as np
+    if not len(me.polygons): return 0.
+    me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); v = v - v.mean(0)
+    t = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get('vertices', t); a, b, c = v[t.reshape(-1, 3)].transpose(1, 0, 2); return float((a * np.cross(b, c)).sum() / 6)
+def _cracks(me):
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); n = sum(len(e.link_faces) & 1 for e in bm.edges); bm.free(); return n
+def _cut(o, tools, op='DIFFERENCE', keep=False):
+    """lib.cut, but the volume must come out possible: the exact solver now and then drops a whole piece, or leaves a crack, without a word. Then the other solver is asked; if that fails too it is printed."""
+    import bpy, lib
+    tools = tools if isinstance(tools, (list, tuple)) else [tools]; lib.apply(o)
+    for t in tools:
+        lib.apply(t); a, b = _volume(o.data), _volume(t.data)
+        if b < 0: t.data = t.data.copy(); t.data.flip_normals(); b = -b          # a tool turned inside out
+        e = 2e-3 * max(abs(a), abs(b)); me = o.data.copy(); n = _cracks(me); lo, hi = (max(a, b), a + b) if op == 'UNION' else (a - b, a); first = None
+        for solver in ('EXACT', 'MANIFOLD'):
+            o.data = me.copy(); lib.mod(o, 'BOOLEAN', operation=op, object=t, solver=solver); lib.apply(o); v = _volume(o.data)
+            if lo - e <= v <= hi + e and _cracks(o.data) <= n: break
+            first = first or o.data
+        else: o.data = first; print('BOOLEAN DOUBTFUL', o.name, t.name, op, 'cm3: %.3f with %.3f gives %.3f' % (a * 1e6, b * 1e6, v * 1e6)); continue
+        if solver != 'EXACT': print('boolean: other solver used for', o.name, [round(q, 3) for q in o.data.vertices[0].co], op, '%.3f with %.3f cm3 gives %.3f' % (a * 1e6, b * 1e6, v * 1e6))
+    if not keep: [bpy.data.objects.remove(t) for t in tools]
+    return o

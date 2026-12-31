@@ -1,0 +1,35 @@
+{
+ "years": [
+  1994,
+  1994
+ ],
+ "drop": [
+  "bk_oil_switch"
+ ],
+ "parts": {
+  "bk_oil_sender": {
+   "name": "Oil pressure sender",
+   "group": "Oil filter and cooler",
+   "what": "Round metal can screwed into the oil gallery on the right side of the block, with one terminal.",
+   "how": "A real pressure sender: a membrane moves a slider on a resistance wire, so the needle in the dashboard shows the true pressure. From 1995 a plain switch takes its place and the needle only stands in the middle.",
+   "fails": "It often starts to seep oil, or the needle drops to zero although the pressure is good.",
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual (1.6)"
+    ]
+   ],
+   "with": [
+    "bk_block"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

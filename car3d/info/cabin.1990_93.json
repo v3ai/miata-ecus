@@ -1,0 +1,770 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "ca_airbag_pass_door",
+  "ca_airbag_pass_can",
+  "ca_airbag_pass_inflator",
+  "ca_airbag_pass_bag",
+  "ca_airbag_pass_bolts",
+  "ca_cup_holder"
+ ],
+ "parts": {
+  "ca_dash_pad": {
+   "name": "Dashboard, top pad",
+   "group": "Dashboard",
+   "what": "The soft black top from the windscreen back to a straight seam above the padded face, from door to door.",
+   "how": "Foam and a grained skin over a hard carrier. Its rear edge is rolled down over the top of the face, so the joint shows as a dark line right across the car. The slots along the windscreen and the slanted nozzles at both ends blow air at the glass. It stays black in cars with a tan or red interior.",
+   "fails": "The skin shrinks in the sun and cracks near the windscreen or lifts beside the defroster slots.",
+   "specs": [
+    [
+     "Dashboard bolts, top and ends",
+     "7.8–12 N·m",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Dashboard bolts, centre bracket",
+     "36–54 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "ca_dash_face",
+    "ca_dash_face_l",
+    "ca_dash_frame",
+    "ca_meter_hood",
+    "ca_demister_l",
+    "ca_demister_r",
+    "ca_dash_bolts"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "notes": "Seam and height come from three photos of 1990 and 1991 cars solved together, within about 5 mm."
+  },
+  "ca_dash_face": {
+   "name": "Dashboard face, long pad",
+   "group": "Dashboard",
+   "what": "Padded panel below the top pad: from the instrument hood over the centre panel to the right door, with the hole for the right vent.",
+   "how": "The passenger’s side of the first dashboard: a smooth cushion where the later cars carry the air bag. It is a part of its own with its own number and is screwed to a steel rail along its lower edge. In tan cars it is tan like the panels below, in the 1993 Limited Edition red.",
+   "with": [
+    "ca_dash_pad",
+    "ca_dash_face_rail",
+    "ca_vent_r",
+    "ca_centre_panel",
+    "ca_meter_hood"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "notes": "Listed as a crush pad in Mazda’s parts catalogue. The shape comes from three photos solved together; the thickness is an estimate."
+  },
+  "ca_dash_face_l": {
+   "name": "Dashboard face, left pad",
+   "group": "Dashboard",
+   "what": "Small padded panel between the instrument hood and the left door, with the hole for the driver’s vent.",
+   "how": "It carries on the line of the long pad on the other side of the hood. The vent sits deeper than the edge beside the door, so an elbow does not turn it by accident. It is a separate part from the long pad.",
+   "with": [
+    "ca_dash_pad",
+    "ca_vent_l",
+    "ca_meter_hood",
+    "ca_dash_lower_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "ca_dash_face_rail": {
+   "name": "Rail behind the dashboard face",
+   "group": "Dashboard",
+   "what": "Thin steel strip with three screws along the lower edge of the long pad, above the glove box.",
+   "how": "It stiffens the soft pad where a knee or a hand would push it in and gives its screws a hold. With the glove box taken out the screws can be reached from below.",
+   "with": [
+    "ca_dash_face",
+    "ca_glove_box",
+    "ca_dash_frame"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "notes": "Mazda’s parts catalogue lists the rail; its exact shape and the number of screws are estimates."
+  },
+  "ca_dash_frame": {
+   "name": "Dashboard frame",
+   "group": "Dashboard",
+   "what": "Bent steel tube across the car with end plates, a centre bracket down to the tunnel and brackets for the column.",
+   "how": "It holds the dashboard to the body at both door pillars and on the tunnel and carries the weight of the steering column. The two straps on the passenger’s side are there already in the drawings of 1990; the air bag they later carry came with the 1994 cars.",
+   "specs": [
+    [
+     "Column to frame",
+     "8.8–14 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "ca_dash_pad",
+    "ca_dash_face_rail",
+    "ca_dash_bolts"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate"
+  },
+  "ca_dash_bolts": {
+   "name": "Dashboard bolts",
+   "group": "Dashboard",
+   "what": "The bolts at both ends, at the top in the middle and at the foot of the centre bracket.",
+   "how": "They fix frame and dashboard to the body. The end ones sit behind the small square covers that show when the door is open, the lower ones behind the sides of the console.",
+   "specs": [
+    [
+     "Top and ends",
+     "7.8–12 N·m",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Centre, lower",
+     "36–54 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "ca_dash_frame",
+    "ca_dash_side_cover_l1",
+    "ca_dash_side_cover_r1",
+    "ca_dash_hole_cover"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_dash_end_l": {
+   "name": "Dashboard end panel, left",
+   "group": "Dashboard",
+   "what": "Hard panel that closes the left end of the dashboard, seen when the door is open.",
+   "how": "It clips to the end plate of the frame. Two small covers in it lead to the end bolts of the dashboard, so the bolts can be undone without taking the panel off.",
+   "with": [
+    "ca_dash_pad",
+    "ca_dash_face_l",
+    "ca_dash_frame",
+    "ca_dash_side_cover_l1",
+    "ca_dash_side_cover_l2"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ca_vent_l": {
+   "name": "Air vent, left",
+   "group": "Vents and ducts",
+   "what": "Round eyeball vent, left, in the padded face near the door.",
+   "how": "The round grille turns in its ring like an eyeball, so the driver aims the air by turning and tilting it. Turned across, its blades shut the air off. The air comes from the blower through the heater unit when the mode lever stands on face or on face and feet.",
+   "fails": "The grille gets loose with age and no longer stays where it is set.",
+   "with": [
+    "ca_duct_l",
+    "ca_dash_face_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_demister_l": {
+   "name": "Side window grille, left",
+   "group": "Vents and ducts",
+   "what": "Long slanted nozzle with six bars at the left end of the top pad.",
+   "how": "It blows dry air at the side window where the driver looks at the door mirror. It is longer and narrower than the one of the 1994-97 cars and lies the long way fore and aft. Its air comes from the end of the defroster nozzle, so it works when the mode lever is on defrost.",
+   "with": [
+    "ca_duct_demist_l",
+    "ca_dash_pad"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_dash_end_r": {
+   "name": "Dashboard end panel, right",
+   "group": "Dashboard",
+   "what": "Hard panel that closes the right end of the dashboard, seen when the door is open.",
+   "how": "It clips to the end plate of the frame. Two small covers in it lead to the end bolts of the dashboard, so the bolts can be undone without taking the panel off.",
+   "with": [
+    "ca_dash_pad",
+    "ca_dash_face",
+    "ca_dash_frame",
+    "ca_dash_side_cover_r1",
+    "ca_dash_side_cover_r2"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ca_vent_r": {
+   "name": "Air vent, right",
+   "group": "Vents and ducts",
+   "what": "Round eyeball vent, right, in the padded face near the door.",
+   "how": "The round grille turns in its ring like an eyeball, so the driver aims the air by turning and tilting it. Turned across, its blades shut the air off. The air comes from the blower through the heater unit when the mode lever stands on face or on face and feet.",
+   "fails": "The grille gets loose with age and no longer stays where it is set.",
+   "with": [
+    "ca_duct_r",
+    "ca_dash_face"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_demister_r": {
+   "name": "Side window grille, right",
+   "group": "Vents and ducts",
+   "what": "Long slanted nozzle with six bars at the right end of the top pad.",
+   "how": "It blows dry air at the side window where the driver looks at the door mirror. It is longer and narrower than the one of the 1994-97 cars and lies the long way fore and aft. Its air comes from the end of the defroster nozzle, so it works when the mode lever is on defrost.",
+   "with": [
+    "ca_duct_demist_r",
+    "ca_dash_pad"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_duct_r": {
+   "name": "Air duct to the right vent",
+   "group": "Vents and ducts",
+   "what": "Flat blown plastic duct behind the dashboard from the centre duct to the right vent.",
+   "how": "It takes air from the side neck of the centre duct and leads it over the cooling unit and behind the padded face to the door side. It is pushed on at both ends, with no clamps.",
+   "with": [
+    "ca_duct_centre",
+    "ca_vent_r"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "ca_centre_panel": {
+   "name": "Centre panel",
+   "group": "Centre panel",
+   "what": "The arched panel in the middle with two vents, two buttons, heater control and radio slots. It is a little narrower than on the 1994-97 cars and its top lies lower, so a strip of the padded face shows above it.",
+   "how": "Two screws behind the vents, two at its foot and clips hold it. With the vents drawn out it can be pulled to the rear; then the heater control and the radio are free.",
+   "with": [
+    "ca_vent_cl",
+    "ca_vent_cr",
+    "ca_heater_panel",
+    "ca_radio",
+    "ca_cd_player",
+    "ca_switch_pair",
+    "ca_centre_panel_screws"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_dash_lower_e": {
+   "name": "Lower corner panel, right",
+   "group": "Dashboard",
+   "what": "Panel at the right end below the padded face; a narrow strip of it runs on above the glove box lid.",
+   "how": "It fills the corner between glove box and door and hides the blower and its plugs. A screw at its lower edge and clips hold it.",
+   "with": [
+    "ca_glove_box",
+    "ca_dash_end_r",
+    "co_blower_scroll"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    -0.287
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ca_glove_box": {
+   "name": "Glove box",
+   "group": "Glove box",
+   "what": "Lid and bin in one piece, below the padded face. The lid is straight at the top and slants inwards at the right.",
+   "how": "It swings down and to the rear on two hinges at its lower edge, and the bin comes out with it. Behind it are the cooling unit and the blower.",
+   "with": [
+    "ca_glove_latch",
+    "ca_glove_striker",
+    "ca_glove_screws",
+    "ca_dash_lower_r",
+    "ca_dash_lower_e"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_glove_latch": {
+   "name": "Glove box lock",
+   "group": "Glove box",
+   "what": "Scoop with a catch plate in the lid and a small lock cylinder to the left of it.",
+   "how": "Two fingers reach into the scoop and pull the plate, which draws the catch down from the striker. Turning the key in the cylinder beside it blocks the plate.",
+   "with": [
+    "ca_glove_box",
+    "ca_glove_striker"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_glove_striker": {
+   "name": "Glove box striker",
+   "group": "Glove box",
+   "what": "Small steel loop in the dashboard above the lid.",
+   "how": "The catch of the lock snaps behind it. If the lid rattles, it can be moved a little in its slotted holes.",
+   "with": [
+    "ca_glove_latch"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ca_glove_screws": {
+   "name": "Glove box hinge screws",
+   "group": "Glove box",
+   "what": "Four screws at the lower edge.",
+   "how": "With them out the whole glove box can be taken away, which is the first step for work at the cooling unit or behind the padded face.",
+   "with": [
+    "ca_glove_box"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_map_lamp_l": {
+   "name": "Map lamp, driver’s side",
+   "group": "Map lamps",
+   "what": "Small lamp with its own slide switch in the side panel, below the lighter.",
+   "how": "The first cars light the cabin from the dashboard: one lamp on each side, each with a slide switch in the upper half and a clear window below. It shines on knees and maps and does not blind the other person.",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 5 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "with": [
+    "ca_map_lens_l",
+    "ca_map_bulb_l",
+    "ca_dash_lower_c"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_map_lens_l": {
+   "name": "Map lamp window, driver’s side",
+   "group": "Map lamps",
+   "what": "Clear window with fine ribs in the lower half of the lamp.",
+   "how": "The ribs spread the light downwards into the footwell. The window snaps out of the housing, and the bulb behind it can then be changed from the front.",
+   "with": [
+    "ca_map_lamp_l",
+    "ca_map_bulb_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ca_map_bulb_l": {
+   "name": "Map lamp bulb, driver’s side",
+   "group": "Map lamps",
+   "what": "Small tube shaped bulb with a cap at each end.",
+   "how": "It is held between two brass springs that also bring the current. A tired spring is the usual reason for a lamp that flickers on rough roads.",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 5 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "with": [
+    "ca_map_lamp_l",
+    "ca_map_lens_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_radio": {
+   "name": "Radio with cassette player",
+   "group": "Radio",
+   "what": "Radio of the first type, one unit with a cassette flap, two knobs and square keys.",
+   "how": "It has a constant feed for clock and stations and a switched one from the key. It sends the sound to the speakers in the doors, and a wire raises the power antenna when the set is switched on. The words ANTI-THEFT SYSTEM are no empty threat: after a loss of battery power it asks for its code. It was an extra in the first years.",
+   "with": [
+    "ca_radio_knob",
+    "ca_radio_buttons",
+    "ca_radio_display",
+    "ca_cd_player",
+    "ca_centre_panel"
+   ],
+   "wire": [
+    "radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "notes": "The face follows the picture in the US brochure of July 1989 and the drawing in Mazda’s 1990 manual; the depth of the housing is an estimate."
+  },
+  "ca_radio_display": {
+   "name": "Radio display",
+   "group": "Radio",
+   "what": "Liquid crystal field in the middle: station or time, in digits of the simplest kind.",
+   "how": "CLOCK changes between station and time; with the clock shown, the TUNE rocker sets hours and minutes. Small signs around the digits show band, tape direction and the noise filter.",
+   "with": [
+    "ca_radio"
+   ],
+   "wire": [
+    "radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "ca_radio_knob": {
+   "name": "Radio knobs",
+   "group": "Radio",
+   "what": "Two ribbed knobs at the lower left: volume, and beside it tone.",
+   "how": "The left one switches the set on and sets the volume. The right one sets the bass, pulled out the treble, and pushed it dims the lighting of the set. A ring behind each serves the head-restraint speakers and the balance.",
+   "with": [
+    "ca_radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "ca_radio_buttons": {
+   "name": "Radio buttons",
+   "group": "Radio",
+   "what": "The square keys: six stations on three rockers, band, search, clock and the tape keys.",
+   "how": "Stations 1 to 3 sit above 4 to 6 on the same rockers. REW, STOP EJECT, FF and PLAY work the tape, APC finds the next song by the pause before it, SCAN plays each station for a moment.",
+   "with": [
+    "ca_radio",
+    "ca_cd_player"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "ca_cd_player": {
+   "name": "CD player",
+   "group": "Radio",
+   "what": "Separate player for one disc, an extra; the slot in a flat funnel at the top, five pairs of keys and a display for track, minute and second.",
+   "how": "It has no volume knob: the sound goes through a plug at the back to the radio, which works as its amplifier. In cars without it the radio sits here and a plain plate or a pocket below it.",
+   "with": [
+    "ca_radio",
+    "ca_centre_panel"
+   ],
+   "wire": [
+    "radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "notes": "The face follows the picture in the US brochure of July 1989 and the drawing in Mazda’s 1990 manual; the depth of the housing is an estimate."
+  },
+  "ca_airbag_driver": {
+   "name": "Driver's air bag, cover",
+   "group": "Steering wheel",
+   "what": "The square pad in the middle of the wheel, marked mazda.",
+   "how": "US cars had the driver’s air bag from the first day. Its skin has a thin line on the back. When the bag fills, the skin tears there and opens like two doors. It is one part with the bag and is never repaired. The words SRS AIRBAG came with the 1994 cars.",
+   "with": [
+    "ca_airbag_driver_inflator",
+    "ca_airbag_driver_bag",
+    "ca_horn_button_l"
+   ],
+   "wire": [
+    "bag"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "ca_wheel"
+  },
+  "ca_lamp_hold": {
+   "name": "Overdrive lamp",
+   "group": "Warning lamps",
+   "what": "Bulb and sign in the lower part of the tachometer, the words O/D OFF.",
+   "how": "It belongs to the automatic gearbox, where it shows that the top gear is switched off. The dial is the same on all cars; with the five-speed box the lamp has no wire.",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 1.4 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "with": [
+    "ca_cluster_case",
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_console": {
+   "name": "Centre console",
+   "group": "Console",
+   "what": "One long part from the centre panel to the arm rest: opening for the gear lever, well for the ash tray, sloping place for the window switches, box under the arm rest. On the driver's side it is cut in for the parking brake.",
+   "how": "One screw in the bottom of the well, two in the bottom of the box and one at each side of the front hold it. The gear knob is unscrewed first, then the console is lifted at the rear and the plug of the window switches is pulled.",
+   "specs": [
+    [
+     "Height of its top",
+     "about 0.50 m beside the ash tray, 0.547 m at the arm rest",
+     "four photos solved together, Mazda side elevation"
+    ]
+   ],
+   "with": [
+    "ca_console_screws",
+    "ca_console_lid",
+    "ca_console_tray",
+    "ca_shift_plate"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "measured"
+  },
+  "ca_console_tray": {
+   "name": "Ash tray, housing",
+   "group": "Console",
+   "what": "Black insert that fills the well behind the gear lever: the ash tray in its front half, a plain top behind.",
+   "how": "It stands in the well on two spring clips and lifts out by hand. The two-cup insert that many of these cars wear today takes the same place; it was standard only from 1994.",
+   "with": [
+    "ca_ash_tray_lid",
+    "ca_ash_tray",
+    "ca_ash_tray_bulb",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "notes": "Outline and height come from photos, within about 4 mm; the inside is an estimate."
+  },
+  "ca_ash_tray_lid": {
+   "name": "Ash tray lid",
+   "group": "Console",
+   "what": "Flat lid with a raised bar at its front edge, set into the housing.",
+   "how": "A finger behind the bar lifts it. It turns on two short pins at its rear edge and lies flush when it is shut, so the elbow or a map does not catch on it.",
+   "with": [
+    "ca_console_tray",
+    "ca_ash_tray"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ca_ash_tray": {
+   "name": "Ash tray bowl",
+   "group": "Console",
+   "what": "Small metal bowl under the lid with a rest for a cigarette.",
+   "how": "It is loose, so it can be taken out and emptied without the housing. Metal does not mind the glow of a cigarette end, the plastic round it would.",
+   "with": [
+    "ca_ash_tray_lid",
+    "ca_console_tray"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ca_ash_tray_bulb": {
+   "name": "Bulb for the ash tray",
+   "group": "Console",
+   "what": "Small bulb in a clip under the console, in front of the well.",
+   "how": "It lights the ash tray through a slot in the wall of the well when the parking lamps are on, so the tray is found in the dark.",
+   "with": [
+    "ca_console_tray",
+    "ca_console"
+   ],
+   "wire": [
+    "ill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 1.4 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ]
+  },
+  "ca_shift_knob": {
+   "name": "Gear knob",
+   "group": "Console",
+   "what": "Pear-shaped knob covered with leather; the pattern of five gears and reverse is printed on its top.",
+   "how": "It is screwed on the lever. Left forward is first; reverse is at the right rear, and a stop keeps the lever from going straight from fifth into reverse.",
+   "with": [
+    "ca_shift_boot",
+    "gb_lever"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "gb_lever",
+   "notes": "Two special models have another knob on the same thread: wood on the 1991 Special Edition, leather by Nardi on the 1993 Limited Edition."
+  },
+  "ca_tach": {
+   "name": "Tachometer",
+   "group": "Instrument cluster",
+   "what": "The large left dial, 0 to 8 (times 1000 rpm), in a bright ring. The red begins at 6500 as fine stripes and becomes solid blocks from 7000 to 8000.",
+   "how": "It counts the ignition pulses that come from the igniter and shows them as engine speed. Two crossed coils turn the needle. No strong spring pulls it back, so it may stop a little above zero with the key off. The air bag and headlight lid signs are in the lower part of its face, on automatics O/D OFF as well.",
+   "specs": [
+    [
+     "Red stripes",
+     "6500–7000 rpm",
+     "dials of a 1990 and a 1992 car, photos"
+    ],
+    [
+     "Red zone",
+     "7000–8000 rpm",
+     "dials of a 1990 and a 1992 car, photos"
+    ]
+   ],
+   "with": [
+    "ca_tach_needle",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "gauges"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  }
+ }
+}

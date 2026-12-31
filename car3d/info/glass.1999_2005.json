@@ -1,0 +1,285 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "gl_top_window_border_upper",
+  "gl_top_window_upper",
+  "gl_top_zip_slider",
+  "gl_top_zip_tapes",
+  "gl_top_zip_tapes_upper",
+  "gl_top_zip_teeth",
+  "gl_top_zip_teeth_upper"
+ ],
+ "parts": {
+  "gl_top_window": {
+   "name": "Rear window",
+   "group": "Soft top cloth",
+   "what": "One pane of tinted safety glass, about 90 cm wide, with a dotted black edge and ten heater wires.",
+   "how": "It is bonded into the cloth and cannot be opened by itself. It does not bend: when the roof goes down the whole pane lies down flat on the shelf behind the seats. It stays clear, where the older plastic window goes yellow.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window_border",
+    "gl_top_window_wires"
+   ],
+   "fails": "The bond between glass and cloth lets go at the edge, and water comes in.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
+  },
+  "gl_top_window_border": {
+   "name": "Rear window border",
+   "group": "Soft top cloth",
+   "what": "The rubber frame around the pane and the cloth sewn to it.",
+   "how": "The glass is glued into the frame, and the frame holds it in the cloth all round. There is no zip: along the bottom the cloth works as a hinge when the roof is folded.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window",
+    "gl_top_cloth_rear"
+   ],
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
+  },
+  "gl_top_window_wires": {
+   "name": "Rear window heater wires",
+   "group": "Soft top cloth",
+   "what": "Ten thin printed wires across the inner face of the pane, joined at each side by a wide strip with a plug contact.",
+   "how": "Current from one side strip to the other warms the wires, and they clear mist and ice from the glass. Each wire works by itself, so a scratch stops only one line.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window"
+   ],
+   "fails": "A scratched wire leaves a strip of mist; the plug contact can break off the glass.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
+  },
+  "gl_top_cloth_rear": {
+   "name": "Soft top cloth, strip above the window",
+   "group": "Soft top cloth",
+   "what": "The narrow strip between the rear bow and the frame of the rear window. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Its lower edge is clamped to the body together with the rain rail. The rear bow stretches it when the roof is latched.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid_2",
+    "gl_top_window_border"
+   ],
+   "fails": "Tears at the clamp when the roof is latched with stiff, shrunken cloth in the cold.",
+   "ride": "gl_top_cloth_mid_2"
+  },
+  "gl_mirror_housing_l": {
+   "name": "Door mirror housing, left",
+   "group": "Door mirrors",
+   "what": "The body-coloured shell of the outside mirror. Shell and neck are one drop-shaped piece.",
+   "how": "It shields the glass and its drive from wind and rain. The whole mirror can be turned forward on its foot, and it gives way if something strikes it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_base_l",
+    "gl_mirror_glass_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_base_l": {
+   "name": "Door mirror foot, left",
+   "group": "Door mirrors",
+   "what": "The black foot of the mirror on the top of the door, with its rubber pad and fixing bolts.",
+   "how": "Two studs go through the door skin and are tightened from inside. The rubber pad seals the hole. The wires for the mirror drive run down through the hollow neck.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_housing_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_housing_r": {
+   "name": "Door mirror housing, right",
+   "group": "Door mirrors",
+   "what": "The body-coloured shell of the outside mirror. Shell and neck are one drop-shaped piece.",
+   "how": "It shields the glass and its drive from wind and rain. The whole mirror can be turned forward on its foot, and it gives way if something strikes it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_base_r",
+    "gl_mirror_glass_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_mirror_base_r": {
+   "name": "Door mirror foot, right",
+   "group": "Door mirrors",
+   "what": "The black foot of the mirror on the top of the door, with its rubber pad and fixing bolts.",
+   "how": "Two studs go through the door skin and are tightened from inside. The rubber pad seals the hole. The wires for the mirror drive run down through the hollow neck.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_housing_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_licence_plate": {
+   "name": "Licence plate",
+   "group": "Tow hooks and plate",
+   "what": "An American-size plate in the recess of the rear bumper cover, between the rear lamps; the lettering is made up.",
+   "how": "Aluminium sheet with pressed letters. Two lamps in the lower edge of the boot lid light it from above whenever the tail lamps are on.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_licence_plate_screws"
+   ]
+  }
+ }
+}

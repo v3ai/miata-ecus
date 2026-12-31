@@ -13,17 +13,17 @@ CAM_X = (-0.0735, 0.0735); CAM_Z = DECK_Z + 0.1255                              
 VALVE_TILT = 25                                                                    # est degrees from upright
 # gearbox and driveline
 GBOX_Y = (0.305, 1.066); MAIN_Z = 0.345; COUNTER = (0.0, 0.2765); SHIFT = (0.0, 1.088, 0.62)       # est: input/main shaft height, countershaft (x, z), top of the lever's turret
-SHAFT_Y = (1.090, 2.025); DIFF = (0.0, 2.265, 0.300); DIFF_FLANGE = (0.0, 2.025, 0.272)          # est; flange scaled from the side view in Mazda's manual
+SHAFT_Y = (1.090, 2.025); DIFF = (0.0, 2.265, 0.300); DIFF_FLANGE = (0.0, 2.025, 0.272)          # est; flange scaled from the side view in Mazda's manual; both are the 1.6 car's (1990-93): from 1994 on the flange face is at y 1.977, driveline.py takes the 48 mm off
 PPF_X = -0.110                                                                      # est; power plant frame runs right of the shaft
 # body
 FIREWALL_Y = 0.395; TOE_Y = 0.560;      # upper firewall (z 0.55 to 0.85, from the 1995 bay photo and Mazda's drawing, +-0.03); the toe board slopes back to TOE_Y at the floor
 COWL_Y = 0.560; WS_BASE = (0.0, 0.500, 0.860); WS_TOP = (0.0, 1.080, 1.190)   # glass, from Mazda's side elevation, centre line; base corners about (0.66, 0.74); skin.py decides
-FLOOR_Z = 0.205; RAIL_Z = 0.160; TUNNEL_TOP_Z = 0.480; TUNNEL_HW = 0.150; SILL_X = (0.640, 0.790); SILL_Z = (0.150, 0.420)  # est
+FLOOR_Z = 0.205; RAIL_Z = 0.160; TUNNEL_TOP_Z = 0.450; TUNNEL_HW = 0.150; SILL_X = (0.640, 0.790); SILL_Z = (0.150, 0.334)  # roof beside the lever and cup holder, from two photos solved together, +-0.008 (0.480 under the arm rest box); sill flange, side photos, +-0.010
 RADIATOR_Y = -0.420; TOWER_F = (0.4905, 0.027, 0.641); TOWER_R = (0.492, 2.311, 0.540)          # tops of the spring towers, left: x and spacing published (Mazda 1990 manual, underbody dimensions); front z +-0.015, rear z +-0.02 from Mazda's side photo
 HEATER_PIPES = [(0.130, 0.632), (0.190, 0.632)]      # est from photos: (x, z) where the two heater pipes pass the firewall, 34 mm holes
 DOOR_Y = (0.610, 1.765); SEAT_L = (0.350, 1.500, 0.250); SEAT_R = (-0.350, 1.500, 0.250); HEADREST = (1.835, 0.850, 1.010)            # doors from side photos (seams at mid height, +-0.02); seat est
 STEER = (0.350, 1.077, 0.771); STEER_R = 0.185; COLUMN_TILT = 19                                    # est wheel centre
-BULKHEAD_Y = 1.823; BULKHEAD = ((1.677, 0.205), (1.823, 0.548)); SEAT_BOLTS = [(0.212, 1.107, 0.250), (0.532, 1.107, 0.250), (0.212, 1.527, 0.243), (0.575, 1.527, 0.243)]; TRUNK_FLOOR_Z = 0.420; TANK = (0.0, 2.040, 0.455); TANK_FLANGE = ((1.773, 0.344), (2.263, 0.468)); TANK_TOP = ((1.930, 0.573), (2.200, 0.625)); TANK_LOW = (1.855, 0.259); FILLER = (2.475, 0.805); BATTERY = ((2.58, 0.54), (2.77, 0.74)); SPARE = ((2.20, 0.555), (2.72, 0.685))                                # est
+BULKHEAD_Y = 1.823; BULKHEAD = ((1.677, 0.205), (1.823, 0.548)); SEAT_BOLTS = [(0.205, 1.128, 0.250), (0.532, 1.128, 0.250), (0.212, 1.527, 0.243), (0.575, 1.527, 0.243)]; TRUNK_FLOOR_Z = 0.420; TANK = (0.0, 2.040, 0.455); TANK_FLANGE = ((1.773, 0.344), (2.263, 0.468)); TANK_TOP = ((1.930, 0.573), (2.200, 0.625)); TANK_LOW = (1.855, 0.259); FILLER = (2.475, 0.805); BATTERY = ((2.58, 0.54), (2.77, 0.74)); SPARE = ((2.112, 0.569), (2.628, 0.684))                                # est
 # rough outer skin until body.glb is there: y, top z on the centre line, half width, z of the widest line
 SKIN = [(-0.79, .50, .30, .42), (-0.70, .625, .58, .45), (-0.55, .675, .69, .48), (-0.30, .735, .775, .52), (0.0, .790, .825, .56), (0.30, .840, .820, .56), (0.50, .880, .815, .55),
         (1.0, .885, .820, .55), (1.56, .890, .830, .55), (2.0, .890, .835, .57), (2.265, .880, .8375, .58), (2.60, .850, .800, .58), (2.90, .800, .720, .57), (3.05, .740, .620, .55), (3.157, .50, .45, .45)]

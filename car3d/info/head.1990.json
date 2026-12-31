@@ -1,0 +1,6903 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [],
+ "parts": {
+  "hd_head": {
+   "name": "Cylinder head",
+   "group": "Cylinder head",
+   "what": "Aluminium casting that closes the four cylinders from above. It holds the valves, both camshafts and the spark plugs.",
+   "how": "Each cylinder has a pent-roof combustion chamber with two intake valves on the car's right, two exhaust valves on the left and the plug in the middle. The mixture enters by the ports on the right and the burnt gas leaves by the ports on the left, straight across the chamber. Coolant rises from the block into the hollow jacket round the chambers, plug wells and exhaust ports. Oil comes up through one small orifice, runs along to the cam bearings and lifters and falls back through the drain holes.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "hd_head_gasket",
+    "hd_cam_in",
+    "hd_cam_ex",
+    "hd_spark_plug_1"
+   ],
+   "fails": "Overheating warps the lower face or cracks the webs between the valve seats; then coolant is lost, or compression leaks into the coolant.",
+   "specs": [
+    [
+     "Height",
+     "133.8 to 134.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.4 : 1",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression pressure",
+     "1324 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B61P-10-100A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "hd_head_bolt_1": {
+   "name": "Head bolt 1",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands before cylinder 1 on the intake side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_1",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Thread",
+     "11 mm",
+     "measured on drawings"
+    ]
+   ]
+  },
+  "hd_head_bolt_2": {
+   "name": "Head bolt 2",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands before cylinder 1 on the exhaust side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_2",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_3": {
+   "name": "Head bolt 3",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 1 and 2 on the intake side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_3",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_4": {
+   "name": "Head bolt 4",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 1 and 2 on the exhaust side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_4",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_5": {
+   "name": "Head bolt 5",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 2 and 3 on the intake side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_5",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_6": {
+   "name": "Head bolt 6",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 2 and 3 on the exhaust side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_6",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_7": {
+   "name": "Head bolt 7",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 3 and 4 on the intake side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_7",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_8": {
+   "name": "Head bolt 8",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands between cylinders 3 and 4 on the exhaust side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_8",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_9": {
+   "name": "Head bolt 9",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands behind cylinder 4 on the intake side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_9",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_head_bolt_10": {
+   "name": "Head bolt 10",
+   "group": "Cylinder head",
+   "what": "One of ten long bolts that press the head onto the block; this one stands behind cylinder 4 on the exhaust side.",
+   "how": "It passes through the head and screws deep into the block, so that its long shank stretches a little like a stiff spring. That stretch keeps the gasket squeezed while the engine warms up and the aluminium head grows more than the iron block. The bolts are tightened in several steps from the middle outwards, so that the head lies flat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_head_washer_10",
+    "hd_head_gasket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "76 to 81 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_valve_in_1a": {
+   "name": "Intake valve (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 1: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_1a",
+    "hd_guide_in_1a",
+    "hd_spring_in_1a",
+    "hd_lifter_in_1a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_1a": {
+   "name": "Intake valve seat (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_1a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_1a": {
+   "name": "Intake valve guide (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_1a",
+    "hd_seal_in_1a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_1a": {
+   "name": "Valve spring (intake, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_1a",
+    "hd_spring_seat_in_1a",
+    "hd_valve_in_1a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_1b": {
+   "name": "Intake valve (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 1: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_1b",
+    "hd_guide_in_1b",
+    "hd_spring_in_1b",
+    "hd_lifter_in_1b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_1b": {
+   "name": "Intake valve seat (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_1b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_1b": {
+   "name": "Intake valve guide (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_1b",
+    "hd_seal_in_1b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_1b": {
+   "name": "Valve spring (intake, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_1b",
+    "hd_spring_seat_in_1b",
+    "hd_valve_in_1b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_2a": {
+   "name": "Intake valve (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 2: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_2a",
+    "hd_guide_in_2a",
+    "hd_spring_in_2a",
+    "hd_lifter_in_2a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_2a": {
+   "name": "Intake valve seat (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_2a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_2a": {
+   "name": "Intake valve guide (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_2a",
+    "hd_seal_in_2a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_2a": {
+   "name": "Valve spring (intake, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_2a",
+    "hd_spring_seat_in_2a",
+    "hd_valve_in_2a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_2b": {
+   "name": "Intake valve (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 2: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_2b",
+    "hd_guide_in_2b",
+    "hd_spring_in_2b",
+    "hd_lifter_in_2b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_2b": {
+   "name": "Intake valve seat (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_2b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_2b": {
+   "name": "Intake valve guide (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_2b",
+    "hd_seal_in_2b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_2b": {
+   "name": "Valve spring (intake, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_2b",
+    "hd_spring_seat_in_2b",
+    "hd_valve_in_2b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_3a": {
+   "name": "Intake valve (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 3: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_3a",
+    "hd_guide_in_3a",
+    "hd_spring_in_3a",
+    "hd_lifter_in_3a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_3a": {
+   "name": "Intake valve seat (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_3a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_3a": {
+   "name": "Intake valve guide (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_3a",
+    "hd_seal_in_3a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_3a": {
+   "name": "Valve spring (intake, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_3a",
+    "hd_spring_seat_in_3a",
+    "hd_valve_in_3a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_3b": {
+   "name": "Intake valve (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 3: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_3b",
+    "hd_guide_in_3b",
+    "hd_spring_in_3b",
+    "hd_lifter_in_3b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_3b": {
+   "name": "Intake valve seat (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_3b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_3b": {
+   "name": "Intake valve guide (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_3b",
+    "hd_seal_in_3b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_3b": {
+   "name": "Valve spring (intake, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_3b",
+    "hd_spring_seat_in_3b",
+    "hd_valve_in_3b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_4a": {
+   "name": "Intake valve (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 4: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_4a",
+    "hd_guide_in_4a",
+    "hd_spring_in_4a",
+    "hd_lifter_in_4a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_4a": {
+   "name": "Intake valve seat (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_4a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_4a": {
+   "name": "Intake valve guide (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_4a",
+    "hd_seal_in_4a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_4a": {
+   "name": "Valve spring (intake, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_4a",
+    "hd_spring_seat_in_4a",
+    "hd_valve_in_4a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_in_4b": {
+   "name": "Intake valve (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 4: a steel stem with a 31 mm head.",
+   "how": "When the intake cam presses on its lifter, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_4b",
+    "hd_guide_in_4b",
+    "hd_spring_in_4b",
+    "hd_lifter_in_4b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "30.9 to 31.1 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.29 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_in_4b": {
+   "name": "Intake valve seat (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the intake port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_4b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_in_4b": {
+   "name": "Intake valve guide (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_in_4b",
+    "hd_seal_in_4b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_in_4b": {
+   "name": "Valve spring (intake, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_in_4b",
+    "hd_spring_seat_in_4b",
+    "hd_valve_in_4b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "217 to 246 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_cam_in": {
+   "name": "Intake camshaft",
+   "group": "Valve train",
+   "what": "Shaft with eight lobes over the intake valves, on the car's right. It turns in five bearings of the head.",
+   "how": "The timing belt turns it once for every two turns of the crankshaft. Each lobe presses its lifter down and opens one valve; the two lobes of a cylinder stand side by side and work together. The order of the lobes follows the firing order 1-3-4-2. The hexagon between cylinders 1 and 2 takes a spanner while its pulley bolt is loosened. A slot in its rear end turns the cam angle sensor, by which the ECU knows which cylinder is next. On the 1.8 the exhaust camshaft does this.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "hd_cam_pulley_in",
+    "hd_cam_cap_in_1",
+    "hd_lifter_in_1a",
+    "hd_cas_drive"
+   ],
+   "fails": "Dirty oil scores lobes and bearings; a worn lobe opens its valve less and the engine loses power.",
+   "specs": [
+    [
+     "Lobe height",
+     "40.888 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Journal diameter",
+     "25.940 to 25.965 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "End play",
+     "0.07 to 0.19 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Valve timing",
+     "opens 5 before, shuts 51 after the dead centres",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.0735,
+     -0.045,
+     0.692
+    ]
+   },
+   "lift": [
+    [
+     -66,
+     0
+    ],
+    [
+     -64,
+     0
+    ],
+    [
+     -62,
+     0
+    ],
+    [
+     -60,
+     0
+    ],
+    [
+     -58,
+     0.007
+    ],
+    [
+     -56,
+     0.063
+    ],
+    [
+     -54,
+     0.175
+    ],
+    [
+     -52,
+     0.343
+    ],
+    [
+     -50,
+     0.567
+    ],
+    [
+     -48,
+     0.847
+    ],
+    [
+     -46,
+     1.183
+    ],
+    [
+     -44,
+     1.575
+    ],
+    [
+     -42,
+     2.023
+    ],
+    [
+     -40,
+     2.527
+    ],
+    [
+     -38,
+     3.049
+    ],
+    [
+     -36,
+     3.545
+    ],
+    [
+     -34,
+     4.014
+    ],
+    [
+     -32,
+     4.457
+    ],
+    [
+     -30,
+     4.872
+    ],
+    [
+     -28,
+     5.261
+    ],
+    [
+     -26,
+     5.623
+    ],
+    [
+     -24,
+     5.958
+    ],
+    [
+     -22,
+     6.266
+    ],
+    [
+     -20,
+     6.548
+    ],
+    [
+     -18,
+     6.802
+    ],
+    [
+     -16,
+     7.03
+    ],
+    [
+     -14,
+     7.231
+    ],
+    [
+     -12,
+     7.405
+    ],
+    [
+     -10,
+     7.553
+    ],
+    [
+     -8,
+     7.674
+    ],
+    [
+     -6,
+     7.767
+    ],
+    [
+     -4,
+     7.834
+    ],
+    [
+     -2,
+     7.875
+    ],
+    [
+     0,
+     7.888
+    ],
+    [
+     2,
+     7.875
+    ],
+    [
+     4,
+     7.834
+    ],
+    [
+     6,
+     7.767
+    ],
+    [
+     8,
+     7.674
+    ],
+    [
+     10,
+     7.553
+    ],
+    [
+     12,
+     7.405
+    ],
+    [
+     14,
+     7.231
+    ],
+    [
+     16,
+     7.03
+    ],
+    [
+     18,
+     6.802
+    ],
+    [
+     20,
+     6.548
+    ],
+    [
+     22,
+     6.266
+    ],
+    [
+     24,
+     5.958
+    ],
+    [
+     26,
+     5.623
+    ],
+    [
+     28,
+     5.261
+    ],
+    [
+     30,
+     4.872
+    ],
+    [
+     32,
+     4.457
+    ],
+    [
+     34,
+     4.014
+    ],
+    [
+     36,
+     3.545
+    ],
+    [
+     38,
+     3.049
+    ],
+    [
+     40,
+     2.527
+    ],
+    [
+     42,
+     2.023
+    ],
+    [
+     44,
+     1.575
+    ],
+    [
+     46,
+     1.183
+    ],
+    [
+     48,
+     0.847
+    ],
+    [
+     50,
+     0.567
+    ],
+    [
+     52,
+     0.343
+    ],
+    [
+     54,
+     0.175
+    ],
+    [
+     56,
+     0.063
+    ],
+    [
+     58,
+     0.007
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     66,
+     0
+    ]
+   ],
+   "full_at": {
+    "1": 473.0,
+    "3": 653.0,
+    "4": 113.0,
+    "2": 293.0
+   },
+   "lift_note": "Table: cam angle in degrees from the lobe's nose standing on the lifter, lift in mm. For cylinder n the cam angle is (crank angle - full_at[n]) / 2, taken into -180 to 180; crank angle 0 is cylinder 1 at the dead centre where it fires, 720 is one full cycle. Opens 5 degrees before and shuts 51 degrees after the dead centres."
+  },
+  "hd_cam_seal_in": {
+   "name": "Intake camshaft oil seal",
+   "group": "Valve train",
+   "what": "Rubber ring with a sealing lip at the front end of the camshaft.",
+   "how": "Its lip runs on the polished nose of the turning cam and keeps the oil inside the head. It sits half in the head and half in the front cap. The timing belt runs right in front of it and must stay dry.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_cam_cap_in_1"
+   ],
+   "fails": "A leaking seal soaks the timing belt in oil and shortens its life.",
+   "specs": [
+    [
+     "Outer diameter",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inner diameter",
+     "34.2 mm",
+     "Mazda 1997 service manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_1_l": {
+   "name": "Cam cap bolt (intake cap 1, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 1.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_1_r": {
+   "name": "Cam cap bolt (intake cap 1, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 1.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_2_l": {
+   "name": "Cam cap bolt (intake cap 2, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 2.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_2_r": {
+   "name": "Cam cap bolt (intake cap 2, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 2.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_3_l": {
+   "name": "Cam cap bolt (intake cap 3, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 3.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_3_r": {
+   "name": "Cam cap bolt (intake cap 3, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 3.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_4_l": {
+   "name": "Cam cap bolt (intake cap 4, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 4.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_4_r": {
+   "name": "Cam cap bolt (intake cap 4, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 4.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_5_l": {
+   "name": "Cam cap bolt (intake cap 5, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 5.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_5"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_in_5_r": {
+   "name": "Cam cap bolt (intake cap 5, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of intake cam bearing cap 5.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_5"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_pulley_bolt_in": {
+   "name": "Intake cam pulley bolt",
+   "group": "Timing belt drive",
+   "what": "Bolt with a large washer in the middle of the cam pulley.",
+   "how": "It clamps the pulley onto the nose of the camshaft; the pin only sets the angle. To loosen it one holds the hexagon of the camshaft with a spanner. It turns with the cam.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_cam_pulley_in"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "49 to 61 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "hd_cam_in"
+  },
+  "hd_valve_ex_1a": {
+   "name": "Exhaust valve (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 1: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_1a",
+    "hd_guide_ex_1a",
+    "hd_spring_ex_1a",
+    "hd_lifter_ex_1a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_1a": {
+   "name": "Exhaust valve seat (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_1a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_1a": {
+   "name": "Exhaust valve guide (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_1a",
+    "hd_seal_ex_1a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_1a": {
+   "name": "Valve spring (exhaust, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_1a",
+    "hd_spring_seat_ex_1a",
+    "hd_valve_ex_1a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_1b": {
+   "name": "Exhaust valve (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 1: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_1b",
+    "hd_guide_ex_1b",
+    "hd_spring_ex_1b",
+    "hd_lifter_ex_1b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_1b": {
+   "name": "Exhaust valve seat (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_1b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_1b": {
+   "name": "Exhaust valve guide (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_1b",
+    "hd_seal_ex_1b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_1b": {
+   "name": "Valve spring (exhaust, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_1b",
+    "hd_spring_seat_ex_1b",
+    "hd_valve_ex_1b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_2a": {
+   "name": "Exhaust valve (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 2: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_2a",
+    "hd_guide_ex_2a",
+    "hd_spring_ex_2a",
+    "hd_lifter_ex_2a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_2a": {
+   "name": "Exhaust valve seat (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_2a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_2a": {
+   "name": "Exhaust valve guide (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_2a",
+    "hd_seal_ex_2a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_2a": {
+   "name": "Valve spring (exhaust, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_2a",
+    "hd_spring_seat_ex_2a",
+    "hd_valve_ex_2a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_2b": {
+   "name": "Exhaust valve (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 2: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_2b",
+    "hd_guide_ex_2b",
+    "hd_spring_ex_2b",
+    "hd_lifter_ex_2b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_2b": {
+   "name": "Exhaust valve seat (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_2b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_2b": {
+   "name": "Exhaust valve guide (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_2b",
+    "hd_seal_ex_2b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_2b": {
+   "name": "Valve spring (exhaust, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_2b",
+    "hd_spring_seat_ex_2b",
+    "hd_valve_ex_2b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_3a": {
+   "name": "Exhaust valve (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 3: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_3a",
+    "hd_guide_ex_3a",
+    "hd_spring_ex_3a",
+    "hd_lifter_ex_3a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_3a": {
+   "name": "Exhaust valve seat (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_3a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_3a": {
+   "name": "Exhaust valve guide (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_3a",
+    "hd_seal_ex_3a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_3a": {
+   "name": "Valve spring (exhaust, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_3a",
+    "hd_spring_seat_ex_3a",
+    "hd_valve_ex_3a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_3b": {
+   "name": "Exhaust valve (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 3: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_3b",
+    "hd_guide_ex_3b",
+    "hd_spring_ex_3b",
+    "hd_lifter_ex_3b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_3b": {
+   "name": "Exhaust valve seat (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_3b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_3b": {
+   "name": "Exhaust valve guide (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_3b",
+    "hd_seal_ex_3b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_3b": {
+   "name": "Valve spring (exhaust, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_3b",
+    "hd_spring_seat_ex_3b",
+    "hd_valve_ex_3b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_4a": {
+   "name": "Exhaust valve (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 4: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_4a",
+    "hd_guide_ex_4a",
+    "hd_spring_ex_4a",
+    "hd_lifter_ex_4a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_4a": {
+   "name": "Exhaust valve seat (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_4a",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_4a": {
+   "name": "Exhaust valve guide (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_4a",
+    "hd_seal_ex_4a",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_4a": {
+   "name": "Valve spring (exhaust, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_4a",
+    "hd_spring_seat_ex_4a",
+    "hd_valve_ex_4a"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_valve_ex_4b": {
+   "name": "Exhaust valve (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 4: a steel stem with a 26 mm head.",
+   "how": "When the exhaust cam presses on its lifter, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_4b",
+    "hd_guide_ex_4b",
+    "hd_spring_ex_4b",
+    "hd_lifter_ex_4b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "26.1 to 26.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Length",
+     "105.39 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_seat_ex_4b": {
+   "name": "Exhaust valve seat (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Ring of hard sintered metal pressed into the head round the exhaust port.",
+   "how": "The valve's 45 degree face closes on the narrow matching band of this ring and makes the chamber gas-tight. The aluminium of the head would be beaten flat in a short time, so the hard ring takes the blows. It also carries the heat of the valve head away into the cooled casting.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 21,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_4b",
+    "hd_head"
+   ],
+   "fails": "A worn or pitted seat leaks and is ground again together with the valve.",
+   "specs": [
+    [
+     "Seat width",
+     "0.8 to 1.4 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Seat angle",
+     "45 degrees",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_guide_ex_4b": {
+   "name": "Exhaust valve guide (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Sleeve pressed into the head in which the valve stem slides.",
+   "how": "It keeps the valve exactly in line with its seat while it moves up and down, at full speed more than fifty times a second. A little oil passes the seal above and greases the stem. Part of the valve's heat leaves through it into the head.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 19,
+   "sure": "measured",
+   "with": [
+    "hd_valve_ex_4b",
+    "hd_seal_ex_4b",
+    "hd_head"
+   ],
+   "fails": "Too much play lets oil run down the stem (blue smoke after a long downhill run) and makes the valve seat badly.",
+   "specs": [
+    [
+     "Inner diameter",
+     "6.01 to 6.03 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stands out of the head",
+     "16.8 to 17.4 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spring_ex_4b": {
+   "name": "Valve spring (exhaust, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Steel coil spring that shuts the valve; its coils lie closer together at the lower end.",
+   "how": "It is always under tension between its seat on the head and the retainer on the valve stem. When the cam lets go, it pushes the valve shut and keeps the lifter in touch with the cam lobe. The uneven pitch hinders the coils from swinging in step with the cam at high engine speed.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 15,
+   "sure": "measured",
+   "with": [
+    "hd_retainer_ex_4b",
+    "hd_spring_seat_ex_4b",
+    "hd_valve_ex_4b"
+   ],
+   "fails": "A tired or broken spring lets the valve float at high speed; the engine misfires and the valve can touch the piston.",
+   "specs": [
+    [
+     "Free length",
+     "48.3 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Force at 40.0 mm",
+     "174 to 196 N",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ],
+    "squash": 1
+   }
+  },
+  "hd_cam_ex": {
+   "name": "Exhaust camshaft",
+   "group": "Valve train",
+   "what": "Shaft with eight lobes over the exhaust valves, on the car's left. It turns in five bearings of the head.",
+   "how": "The timing belt turns it once for every two turns of the crankshaft. Each lobe presses its lifter down and opens one valve; the two lobes of a cylinder stand side by side and work together. The order of the lobes follows the firing order 1-3-4-2.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "hd_cam_pulley_ex",
+    "hd_cam_cap_ex_1",
+    "hd_lifter_ex_1a"
+   ],
+   "fails": "Dirty oil scores lobes and bearings; a worn lobe opens its valve less and the engine loses power.",
+   "specs": [
+    [
+     "Lobe height",
+     "40.889 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Journal diameter",
+     "25.940 to 25.965 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "End play",
+     "0.07 to 0.19 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Valve timing",
+     "opens 53 before, shuts 15 after the dead centres",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0735,
+     -0.045,
+     0.692
+    ]
+   },
+   "lift": [
+    [
+     -66,
+     0
+    ],
+    [
+     -64,
+     0
+    ],
+    [
+     -62,
+     0
+    ],
+    [
+     -60,
+     0.023
+    ],
+    [
+     -58,
+     0.092
+    ],
+    [
+     -56,
+     0.206
+    ],
+    [
+     -54,
+     0.367
+    ],
+    [
+     -52,
+     0.573
+    ],
+    [
+     -50,
+     0.825
+    ],
+    [
+     -48,
+     1.122
+    ],
+    [
+     -46,
+     1.466
+    ],
+    [
+     -44,
+     1.856
+    ],
+    [
+     -42,
+     2.291
+    ],
+    [
+     -40,
+     2.772
+    ],
+    [
+     -38,
+     3.27
+    ],
+    [
+     -36,
+     3.744
+    ],
+    [
+     -34,
+     4.192
+    ],
+    [
+     -32,
+     4.614
+    ],
+    [
+     -30,
+     5.01
+    ],
+    [
+     -28,
+     5.381
+    ],
+    [
+     -26,
+     5.727
+    ],
+    [
+     -24,
+     6.047
+    ],
+    [
+     -22,
+     6.341
+    ],
+    [
+     -20,
+     6.61
+    ],
+    [
+     -18,
+     6.853
+    ],
+    [
+     -16,
+     7.07
+    ],
+    [
+     -14,
+     7.262
+    ],
+    [
+     -12,
+     7.428
+    ],
+    [
+     -10,
+     7.569
+    ],
+    [
+     -8,
+     7.684
+    ],
+    [
+     -6,
+     7.774
+    ],
+    [
+     -4,
+     7.838
+    ],
+    [
+     -2,
+     7.876
+    ],
+    [
+     0,
+     7.889
+    ],
+    [
+     2,
+     7.876
+    ],
+    [
+     4,
+     7.838
+    ],
+    [
+     6,
+     7.774
+    ],
+    [
+     8,
+     7.684
+    ],
+    [
+     10,
+     7.569
+    ],
+    [
+     12,
+     7.428
+    ],
+    [
+     14,
+     7.262
+    ],
+    [
+     16,
+     7.07
+    ],
+    [
+     18,
+     6.853
+    ],
+    [
+     20,
+     6.61
+    ],
+    [
+     22,
+     6.341
+    ],
+    [
+     24,
+     6.047
+    ],
+    [
+     26,
+     5.727
+    ],
+    [
+     28,
+     5.381
+    ],
+    [
+     30,
+     5.01
+    ],
+    [
+     32,
+     4.614
+    ],
+    [
+     34,
+     4.192
+    ],
+    [
+     36,
+     3.744
+    ],
+    [
+     38,
+     3.27
+    ],
+    [
+     40,
+     2.772
+    ],
+    [
+     42,
+     2.291
+    ],
+    [
+     44,
+     1.856
+    ],
+    [
+     46,
+     1.466
+    ],
+    [
+     48,
+     1.122
+    ],
+    [
+     50,
+     0.825
+    ],
+    [
+     52,
+     0.573
+    ],
+    [
+     54,
+     0.367
+    ],
+    [
+     56,
+     0.206
+    ],
+    [
+     58,
+     0.092
+    ],
+    [
+     60,
+     0.023
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     64,
+     0
+    ],
+    [
+     66,
+     0
+    ]
+   ],
+   "full_at": {
+    "1": 251.0,
+    "3": 431.0,
+    "4": 611.0,
+    "2": 71.0
+   },
+   "lift_note": "Table: cam angle in degrees from the lobe's nose standing on the lifter, lift in mm. For cylinder n the cam angle is (crank angle - full_at[n]) / 2, taken into -180 to 180; crank angle 0 is cylinder 1 at the dead centre where it fires, 720 is one full cycle. Opens 53 degrees before and shuts 15 degrees after the dead centres."
+  },
+  "hd_cam_seal_ex": {
+   "name": "Exhaust camshaft oil seal",
+   "group": "Valve train",
+   "what": "Rubber ring with a sealing lip at the front end of the camshaft.",
+   "how": "Its lip runs on the polished nose of the turning cam and keeps the oil inside the head. It sits half in the head and half in the front cap. The timing belt runs right in front of it and must stay dry.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_cam_cap_ex_1"
+   ],
+   "fails": "A leaking seal soaks the timing belt in oil and shortens its life.",
+   "specs": [
+    [
+     "Outer diameter",
+     "48.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inner diameter",
+     "34.2 mm",
+     "Mazda 1997 service manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_1_l": {
+   "name": "Cam cap bolt (exhaust cap 1, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 1.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_1_r": {
+   "name": "Cam cap bolt (exhaust cap 1, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 1.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_2_l": {
+   "name": "Cam cap bolt (exhaust cap 2, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 2.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_2_r": {
+   "name": "Cam cap bolt (exhaust cap 2, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 2.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_3_l": {
+   "name": "Cam cap bolt (exhaust cap 3, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 3.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_3_r": {
+   "name": "Cam cap bolt (exhaust cap 3, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 3.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_4_l": {
+   "name": "Cam cap bolt (exhaust cap 4, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 4.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_4_r": {
+   "name": "Cam cap bolt (exhaust cap 4, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 4.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_5_l": {
+   "name": "Cam cap bolt (exhaust cap 5, left)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 5.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_5"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cap_bolt_ex_5_r": {
+   "name": "Cam cap bolt (exhaust cap 5, right)",
+   "group": "Valve train",
+   "what": "One of the two bolts of exhaust cam bearing cap 5.",
+   "how": "It screws into the head and holds the bearing cap down against the push of the valve springs. All twenty are loosened and tightened a little at a time in a set order. If one side were pulled down first the camshaft could bend or break.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_ex_5"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "11.3 to 14.2 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_pulley_bolt_ex": {
+   "name": "Exhaust cam pulley bolt",
+   "group": "Timing belt drive",
+   "what": "Bolt with a large washer in the middle of the cam pulley.",
+   "how": "It clamps the pulley onto the nose of the camshaft; the pin only sets the angle. To loosen it one holds the hexagon of the camshaft with a spanner. It turns with the cam.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_cam_pulley_ex"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "49 to 61 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "hd_cam_ex"
+  },
+  "hd_cas_cap": {
+   "name": "Cam angle sensor cap",
+   "group": "Cylinder head",
+   "what": "Aluminium cap at the rear of the intake cam, bolted on the head.",
+   "how": "Together with the head it forms the round seat in which the front spigot of the cam angle sensor sits. An O-ring in that seat keeps the oil in. The cam cover closes against the outside of this cap.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "hd_cas",
+    "hd_cas_cap_bolt_l",
+    "hd_head"
+   ]
+  },
+  "hd_timing_belt": {
+   "name": "Timing belt",
+   "group": "Timing belt drive",
+   "what": "Toothed rubber belt that ties both camshafts to the crankshaft.",
+   "how": "The crankshaft's wheel pulls it, and both cam pulleys turn at half the crank's speed. Its teeth cannot slip, so the valves always open at the right place of the piston's stroke. The spring-loaded tensioner sets its tension on the slack side; the idler guides it on the other side. When the marks of all three wheels line up, cylinder 1 is at its dead centre.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "measured",
+   "with": [
+    "hd_cam_pulley_in",
+    "hd_cam_pulley_ex",
+    "hd_tensioner_roller",
+    "hd_idler_roller"
+   ],
+   "fails": "It ages by time and miles; if it breaks the engine stops at once.",
+   "specs": [
+    [
+     "Teeth",
+     "145",
+     "parts makers' listings"
+    ],
+    [
+     "Tooth pitch",
+     "8 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Width",
+     "22 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Deflection at 98 N",
+     "9.0 to 11.5 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "belt": {
+    "note": "Closed line of the belt (x, z) in the plane y; the belt runs along the points in the given order when the crank turns forward: advance metres per crank turn. The picture repeats every pitch, so moving each tooth by (crank turns x advance) modulo pitch along the line is enough.",
+    "path": [
+     [
+      0.0292,
+      0.34276
+     ],
+     [
+      0.0295,
+      0.34675
+     ],
+     [
+      0.02981,
+      0.35074
+     ],
+     [
+      0.03012,
+      0.35473
+     ],
+     [
+      0.03042,
+      0.35871
+     ],
+     [
+      0.03073,
+      0.3627
+     ],
+     [
+      0.03103,
+      0.36669
+     ],
+     [
+      0.03134,
+      0.37068
+     ],
+     [
+      0.03164,
+      0.37467
+     ],
+     [
+      0.03195,
+      0.37865
+     ],
+     [
+      0.03226,
+      0.38264
+     ],
+     [
+      0.03256,
+      0.38663
+     ],
+     [
+      0.03287,
+      0.39062
+     ],
+     [
+      0.03317,
+      0.39461
+     ],
+     [
+      0.03348,
+      0.39859
+     ],
+     [
+      0.03378,
+      0.40258
+     ],
+     [
+      0.03409,
+      0.40657
+     ],
+     [
+      0.0344,
+      0.41056
+     ],
+     [
+      0.0347,
+      0.41455
+     ],
+     [
+      0.03501,
+      0.41853
+     ],
+     [
+      0.03531,
+      0.42252
+     ],
+     [
+      0.03562,
+      0.42651
+     ],
+     [
+      0.03592,
+      0.4305
+     ],
+     [
+      0.03623,
+      0.43449
+     ],
+     [
+      0.03654,
+      0.43847
+     ],
+     [
+      0.03684,
+      0.44246
+     ],
+     [
+      0.03715,
+      0.44645
+     ],
+     [
+      0.03745,
+      0.45044
+     ],
+     [
+      0.03776,
+      0.45443
+     ],
+     [
+      0.03806,
+      0.45841
+     ],
+     [
+      0.03837,
+      0.4624
+     ],
+     [
+      0.03868,
+      0.46639
+     ],
+     [
+      0.03898,
+      0.47038
+     ],
+     [
+      0.03929,
+      0.47437
+     ],
+     [
+      0.03959,
+      0.47836
+     ],
+     [
+      0.0399,
+      0.48234
+     ],
+     [
+      0.0402,
+      0.48633
+     ],
+     [
+      0.04051,
+      0.49032
+     ],
+     [
+      0.04082,
+      0.49431
+     ],
+     [
+      0.04112,
+      0.4983
+     ],
+     [
+      0.04143,
+      0.50228
+     ],
+     [
+      0.04173,
+      0.50627
+     ],
+     [
+      0.04204,
+      0.51026
+     ],
+     [
+      0.04234,
+      0.51425
+     ],
+     [
+      0.04265,
+      0.51824
+     ],
+     [
+      0.04296,
+      0.52222
+     ],
+     [
+      0.04328,
+      0.52621
+     ],
+     [
+      0.044,
+      0.53014
+     ],
+     [
+      0.04525,
+      0.53394
+     ],
+     [
+      0.04701,
+      0.53752
+     ],
+     [
+      0.04911,
+      0.54093
+     ],
+     [
+      0.05121,
+      0.54434
+     ],
+     [
+      0.05331,
+      0.54774
+     ],
+     [
+      0.05541,
+      0.55114
+     ],
+     [
+      0.05751,
+      0.55455
+     ],
+     [
+      0.05961,
+      0.55795
+     ],
+     [
+      0.06171,
+      0.56135
+     ],
+     [
+      0.06381,
+      0.56476
+     ],
+     [
+      0.06591,
+      0.56816
+     ],
+     [
+      0.06801,
+      0.57157
+     ],
+     [
+      0.07011,
+      0.57497
+     ],
+     [
+      0.07221,
+      0.57837
+     ],
+     [
+      0.07431,
+      0.58178
+     ],
+     [
+      0.07641,
+      0.58518
+     ],
+     [
+      0.07851,
+      0.58859
+     ],
+     [
+      0.08061,
+      0.59199
+     ],
+     [
+      0.08271,
+      0.59539
+     ],
+     [
+      0.08481,
+      0.5988
+     ],
+     [
+      0.08691,
+      0.6022
+     ],
+     [
+      0.08901,
+      0.60561
+     ],
+     [
+      0.09111,
+      0.60901
+     ],
+     [
+      0.09321,
+      0.61241
+     ],
+     [
+      0.09531,
+      0.61582
+     ],
+     [
+      0.09741,
+      0.61922
+     ],
+     [
+      0.09951,
+      0.62262
+     ],
+     [
+      0.10161,
+      0.62603
+     ],
+     [
+      0.10371,
+      0.62943
+     ],
+     [
+      0.10582,
+      0.63284
+     ],
+     [
+      0.10792,
+      0.63624
+     ],
+     [
+      0.11002,
+      0.63964
+     ],
+     [
+      0.11212,
+      0.64305
+     ],
+     [
+      0.11422,
+      0.64645
+     ],
+     [
+      0.11632,
+      0.64986
+     ],
+     [
+      0.11842,
+      0.65326
+     ],
+     [
+      0.12052,
+      0.65666
+     ],
+     [
+      0.12262,
+      0.66007
+     ],
+     [
+      0.12467,
+      0.6635
+     ],
+     [
+      0.12649,
+      0.66706
+     ],
+     [
+      0.12807,
+      0.67073
+     ],
+     [
+      0.1294,
+      0.67451
+     ],
+     [
+      0.13046,
+      0.67836
+     ],
+     [
+      0.13126,
+      0.68228
+     ],
+     [
+      0.13179,
+      0.68624
+     ],
+     [
+      0.13204,
+      0.69024
+     ],
+     [
+      0.13203,
+      0.69423
+     ],
+     [
+      0.13174,
+      0.69822
+     ],
+     [
+      0.13118,
+      0.70218
+     ],
+     [
+      0.13035,
+      0.70609
+     ],
+     [
+      0.12925,
+      0.70994
+     ],
+     [
+      0.1279,
+      0.7137
+     ],
+     [
+      0.12629,
+      0.71736
+     ],
+     [
+      0.12444,
+      0.72091
+     ],
+     [
+      0.12235,
+      0.72432
+     ],
+     [
+      0.12003,
+      0.72757
+     ],
+     [
+      0.11749,
+      0.73067
+     ],
+     [
+      0.11475,
+      0.73358
+     ],
+     [
+      0.11182,
+      0.7363
+     ],
+     [
+      0.1087,
+      0.73881
+     ],
+     [
+      0.10543,
+      0.7411
+     ],
+     [
+      0.102,
+      0.74317
+     ],
+     [
+      0.09845,
+      0.74499
+     ],
+     [
+      0.09477,
+      0.74657
+     ],
+     [
+      0.091,
+      0.74789
+     ],
+     [
+      0.08714,
+      0.74896
+     ],
+     [
+      0.08323,
+      0.74976
+     ],
+     [
+      0.07926,
+      0.75028
+     ],
+     [
+      0.07527,
+      0.75054
+     ],
+     [
+      0.07127,
+      0.75057
+     ],
+     [
+      0.06727,
+      0.75057
+     ],
+     [
+      0.06327,
+      0.75057
+     ],
+     [
+      0.05927,
+      0.75057
+     ],
+     [
+      0.05527,
+      0.75057
+     ],
+     [
+      0.05127,
+      0.75057
+     ],
+     [
+      0.04727,
+      0.75057
+     ],
+     [
+      0.04327,
+      0.75057
+     ],
+     [
+      0.03927,
+      0.75057
+     ],
+     [
+      0.03527,
+      0.75057
+     ],
+     [
+      0.03127,
+      0.75057
+     ],
+     [
+      0.02727,
+      0.75057
+     ],
+     [
+      0.02327,
+      0.75057
+     ],
+     [
+      0.01927,
+      0.75057
+     ],
+     [
+      0.01527,
+      0.75057
+     ],
+     [
+      0.01128,
+      0.75057
+     ],
+     [
+      0.00728,
+      0.75057
+     ],
+     [
+      0.00328,
+      0.75057
+     ],
+     [
+      -0.00072,
+      0.75057
+     ],
+     [
+      -0.00472,
+      0.75057
+     ],
+     [
+      -0.00872,
+      0.75057
+     ],
+     [
+      -0.01272,
+      0.75057
+     ],
+     [
+      -0.01672,
+      0.75057
+     ],
+     [
+      -0.02072,
+      0.75057
+     ],
+     [
+      -0.02472,
+      0.75057
+     ],
+     [
+      -0.02872,
+      0.75057
+     ],
+     [
+      -0.03272,
+      0.75057
+     ],
+     [
+      -0.03672,
+      0.75057
+     ],
+     [
+      -0.04072,
+      0.75057
+     ],
+     [
+      -0.04472,
+      0.75057
+     ],
+     [
+      -0.04872,
+      0.75057
+     ],
+     [
+      -0.05272,
+      0.75057
+     ],
+     [
+      -0.05672,
+      0.75057
+     ],
+     [
+      -0.06072,
+      0.75057
+     ],
+     [
+      -0.06472,
+      0.75057
+     ],
+     [
+      -0.06872,
+      0.75057
+     ],
+     [
+      -0.07272,
+      0.75057
+     ],
+     [
+      -0.07672,
+      0.75048
+     ],
+     [
+      -0.0807,
+      0.75012
+     ],
+     [
+      -0.08465,
+      0.7495
+     ],
+     [
+      -0.08855,
+      0.7486
+     ],
+     [
+      -0.09238,
+      0.74744
+     ],
+     [
+      -0.09611,
+      0.74603
+     ],
+     [
+      -0.09975,
+      0.74436
+     ],
+     [
+      -0.10326,
+      0.74244
+     ],
+     [
+      -0.10663,
+      0.7403
+     ],
+     [
+      -0.10985,
+      0.73792
+     ],
+     [
+      -0.1129,
+      0.73534
+     ],
+     [
+      -0.11577,
+      0.73255
+     ],
+     [
+      -0.11843,
+      0.72957
+     ],
+     [
+      -0.12089,
+      0.72641
+     ],
+     [
+      -0.12313,
+      0.7231
+     ],
+     [
+      -0.12514,
+      0.71964
+     ],
+     [
+      -0.1269,
+      0.71605
+     ],
+     [
+      -0.12842,
+      0.71235
+     ],
+     [
+      -0.12968,
+      0.70856
+     ],
+     [
+      -0.13068,
+      0.70468
+     ],
+     [
+      -0.13141,
+      0.70075
+     ],
+     [
+      -0.13187,
+      0.69678
+     ],
+     [
+      -0.13206,
+      0.69279
+     ],
+     [
+      -0.13198,
+      0.68879
+     ],
+     [
+      -0.13163,
+      0.68481
+     ],
+     [
+      -0.131,
+      0.68086
+     ],
+     [
+      -0.1301,
+      0.67696
+     ],
+     [
+      -0.12895,
+      0.67313
+     ],
+     [
+      -0.12753,
+      0.66939
+     ],
+     [
+      -0.12587,
+      0.66575
+     ],
+     [
+      -0.12415,
+      0.66214
+     ],
+     [
+      -0.12243,
+      0.65853
+     ],
+     [
+      -0.12071,
+      0.65492
+     ],
+     [
+      -0.11899,
+      0.65131
+     ],
+     [
+      -0.11727,
+      0.6477
+     ],
+     [
+      -0.11555,
+      0.64409
+     ],
+     [
+      -0.11383,
+      0.64048
+     ],
+     [
+      -0.11211,
+      0.63687
+     ],
+     [
+      -0.11039,
+      0.63326
+     ],
+     [
+      -0.10866,
+      0.62964
+     ],
+     [
+      -0.10694,
+      0.62603
+     ],
+     [
+      -0.10522,
+      0.62242
+     ],
+     [
+      -0.1035,
+      0.61881
+     ],
+     [
+      -0.10178,
+      0.6152
+     ],
+     [
+      -0.10006,
+      0.61159
+     ],
+     [
+      -0.09834,
+      0.60798
+     ],
+     [
+      -0.09662,
+      0.60437
+     ],
+     [
+      -0.0949,
+      0.60076
+     ],
+     [
+      -0.09318,
+      0.59715
+     ],
+     [
+      -0.09146,
+      0.59354
+     ],
+     [
+      -0.08974,
+      0.58993
+     ],
+     [
+      -0.08802,
+      0.58632
+     ],
+     [
+      -0.0863,
+      0.58271
+     ],
+     [
+      -0.08458,
+      0.57909
+     ],
+     [
+      -0.08286,
+      0.57548
+     ],
+     [
+      -0.08113,
+      0.57187
+     ],
+     [
+      -0.07941,
+      0.56826
+     ],
+     [
+      -0.07769,
+      0.56465
+     ],
+     [
+      -0.07597,
+      0.56104
+     ],
+     [
+      -0.07425,
+      0.55743
+     ],
+     [
+      -0.07253,
+      0.55382
+     ],
+     [
+      -0.07081,
+      0.55021
+     ],
+     [
+      -0.06909,
+      0.5466
+     ],
+     [
+      -0.06737,
+      0.54299
+     ],
+     [
+      -0.06565,
+      0.53938
+     ],
+     [
+      -0.06393,
+      0.53577
+     ],
+     [
+      -0.06221,
+      0.53215
+     ],
+     [
+      -0.0605,
+      0.52854
+     ],
+     [
+      -0.05916,
+      0.52477
+     ],
+     [
+      -0.05835,
+      0.52086
+     ],
+     [
+      -0.0577,
+      0.51691
+     ],
+     [
+      -0.05706,
+      0.51296
+     ],
+     [
+      -0.05642,
+      0.50902
+     ],
+     [
+      -0.05577,
+      0.50507
+     ],
+     [
+      -0.05513,
+      0.50112
+     ],
+     [
+      -0.05449,
+      0.49717
+     ],
+     [
+      -0.05384,
+      0.49323
+     ],
+     [
+      -0.0532,
+      0.48928
+     ],
+     [
+      -0.05255,
+      0.48533
+     ],
+     [
+      -0.05191,
+      0.48138
+     ],
+     [
+      -0.05127,
+      0.47743
+     ],
+     [
+      -0.05062,
+      0.47349
+     ],
+     [
+      -0.04998,
+      0.46954
+     ],
+     [
+      -0.04934,
+      0.46559
+     ],
+     [
+      -0.04869,
+      0.46164
+     ],
+     [
+      -0.04805,
+      0.4577
+     ],
+     [
+      -0.0474,
+      0.45375
+     ],
+     [
+      -0.04676,
+      0.4498
+     ],
+     [
+      -0.04612,
+      0.44585
+     ],
+     [
+      -0.04547,
+      0.44191
+     ],
+     [
+      -0.04483,
+      0.43796
+     ],
+     [
+      -0.04419,
+      0.43401
+     ],
+     [
+      -0.04354,
+      0.43006
+     ],
+     [
+      -0.0429,
+      0.42612
+     ],
+     [
+      -0.04225,
+      0.42217
+     ],
+     [
+      -0.04161,
+      0.41822
+     ],
+     [
+      -0.04097,
+      0.41427
+     ],
+     [
+      -0.04032,
+      0.41033
+     ],
+     [
+      -0.03968,
+      0.40638
+     ],
+     [
+      -0.03904,
+      0.40243
+     ],
+     [
+      -0.03839,
+      0.39848
+     ],
+     [
+      -0.03775,
+      0.39454
+     ],
+     [
+      -0.03711,
+      0.39059
+     ],
+     [
+      -0.03646,
+      0.38664
+     ],
+     [
+      -0.03582,
+      0.38269
+     ],
+     [
+      -0.03517,
+      0.37874
+     ],
+     [
+      -0.03453,
+      0.3748
+     ],
+     [
+      -0.03389,
+      0.37085
+     ],
+     [
+      -0.03324,
+      0.3669
+     ],
+     [
+      -0.0326,
+      0.36295
+     ],
+     [
+      -0.03196,
+      0.35901
+     ],
+     [
+      -0.03131,
+      0.35506
+     ],
+     [
+      -0.03067,
+      0.35111
+     ],
+     [
+      -0.03002,
+      0.34716
+     ],
+     [
+      -0.02938,
+      0.34322
+     ],
+     [
+      -0.02872,
+      0.33927
+     ],
+     [
+      -0.02767,
+      0.33542
+     ],
+     [
+      -0.02611,
+      0.33174
+     ],
+     [
+      -0.02406,
+      0.32831
+     ],
+     [
+      -0.02156,
+      0.32518
+     ],
+     [
+      -0.01866,
+      0.32243
+     ],
+     [
+      -0.01542,
+      0.3201
+     ],
+     [
+      -0.01188,
+      0.31824
+     ],
+     [
+      -0.00813,
+      0.31687
+     ],
+     [
+      -0.00422,
+      0.31602
+     ],
+     [
+      -0.00024,
+      0.31572
+     ],
+     [
+      0.00375,
+      0.31596
+     ],
+     [
+      0.00767,
+      0.31674
+     ],
+     [
+      0.01145,
+      0.31805
+     ],
+     [
+      0.01501,
+      0.31986
+     ],
+     [
+      0.0183,
+      0.32213
+     ],
+     [
+      0.02124,
+      0.32484
+     ],
+     [
+      0.02379,
+      0.32792
+     ],
+     [
+      0.02589,
+      0.33131
+     ],
+     [
+      0.02751,
+      0.33497
+     ],
+     [
+      0.02862,
+      0.33881
+     ]
+    ],
+    "y": -0.1365,
+    "pitch": 0.008,
+    "teeth": 145,
+    "advance": 0.184,
+    "tensioner": [
+     -0.087,
+     0.517
+    ]
+   }
+  },
+  "hd_idler_bolt": {
+   "name": "Idler bolt",
+   "group": "Timing belt drive",
+   "what": "Bolt through the middle of the idler.",
+   "how": "It screws into a boss of the water pump and holds the inner race of the roller's bearing still. The roller itself turns freely round it. The idler has no adjustment.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_idler_hub",
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "37 to 52 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_tensioner_bolt": {
+   "name": "Tensioner lock bolt",
+   "group": "Timing belt drive",
+   "what": "Bolt through the slot in the tensioner's middle.",
+   "how": "Loose, it lets the spring set the tension of a new belt. Tight, it clamps the tensioner to the water pump, so the setting stays the same while the engine runs. The slot gives the roller a few millimetres of way.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_tensioner_arm",
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "37 to 52 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_seal_plate": {
+   "name": "Seal plate",
+   "group": "Timing belt drive",
+   "what": "Pressed steel plate between the cylinder head and the cam pulleys.",
+   "how": "It closes the space behind the belt against dirt and oil from the engine. The letters E and I on it are the marks for the cam pulleys. Its opening in the middle lets the water outlet of the head pass to the front.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_seal_plate_bolt_1",
+    "hd_cam_pulley_in",
+    "hd_cam_pulley_ex",
+    "hd_timing_cover_upper"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_seal_plate_bolt_1": {
+   "name": "Seal plate bolt 1",
+   "group": "Timing belt drive",
+   "what": "Small bolt that holds the seal plate on the front of the head.",
+   "how": "It screws into the head and keeps the thin plate from rattling. The plate must lie flat because the cam pulleys turn a few millimetres in front of it. It can be reached only with the cam pulleys off.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_seal_plate"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_seal_plate_bolt_2": {
+   "name": "Seal plate bolt 2",
+   "group": "Timing belt drive",
+   "what": "Small bolt that holds the seal plate on the front of the head.",
+   "how": "It screws into the head and keeps the thin plate from rattling. The plate must lie flat because the cam pulleys turn a few millimetres in front of it. It can be reached only with the cam pulleys off.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_seal_plate"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_seal_plate_bolt_3": {
+   "name": "Seal plate bolt 3",
+   "group": "Timing belt drive",
+   "what": "Small bolt that holds the seal plate on the front of the head.",
+   "how": "It screws into the head and keeps the thin plate from rattling. The plate must lie flat because the cam pulleys turn a few millimetres in front of it. It can be reached only with the cam pulleys off.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_seal_plate"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_seal_plate_bolt_4": {
+   "name": "Seal plate bolt 4",
+   "group": "Timing belt drive",
+   "what": "Small bolt that holds the seal plate on the front of the head.",
+   "how": "It screws into the head and keeps the thin plate from rattling. The plate must lie flat because the cam pulleys turn a few millimetres in front of it. It can be reached only with the cam pulleys off.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_seal_plate"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_upper": {
+   "name": "Upper timing belt cover",
+   "group": "Timing belt drive",
+   "what": "Black plastic cover round both cam pulleys, below the cam cover.",
+   "how": "It keeps stones, water and fingers away from the timing belt. The three covers overlap and seal with thin rubber strips. With it off, the marks of the cam pulleys can be seen.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_timing_belt",
+    "hd_timing_cover_gasket_upper"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_middle": {
+   "name": "Middle timing belt cover",
+   "group": "Timing belt drive",
+   "what": "Black plastic cover round the shaft of the water pump.",
+   "how": "It keeps stones, water and fingers away from the timing belt. The three covers overlap and seal with thin rubber strips. It comes off after the water pump's pulley.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_timing_belt",
+    "hd_timing_cover_gasket_middle"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_lower": {
+   "name": "Lower timing belt cover",
+   "group": "Timing belt drive",
+   "what": "Black plastic cover round the crankshaft, behind the belt pulleys.",
+   "how": "It keeps stones, water and fingers away from the timing belt. The three covers overlap and seal with thin rubber strips. The marks for the ignition timing are moulded on it: the notch of the crank pulley passes them.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "hd_timing_belt",
+    "hd_timing_cover_gasket_lower"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_1": {
+   "name": "Timing cover bolt 1",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the upper timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_upper"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_2": {
+   "name": "Timing cover bolt 2",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the upper timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_upper"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_3": {
+   "name": "Timing cover bolt 3",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the upper timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_upper"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_4": {
+   "name": "Timing cover bolt 4",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the upper timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_upper"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_5": {
+   "name": "Timing cover bolt 5",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the middle timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_middle"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_6": {
+   "name": "Timing cover bolt 6",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the middle timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_middle"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_7": {
+   "name": "Timing cover bolt 7",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the lower timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_lower"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_8": {
+   "name": "Timing cover bolt 8",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the lower timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_lower"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_timing_cover_bolt_9": {
+   "name": "Timing cover bolt 9",
+   "group": "Timing belt drive",
+   "what": "Small bolt of the lower timing belt cover.",
+   "how": "It goes through the plastic cover into the engine and only needs to be snug. A metal sleeve in the cover takes its force, so that the plastic is not crushed. All cover bolts have the same small thread.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_timing_cover_lower"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cam_cover": {
+   "name": "Cam cover",
+   "group": "Cam cover",
+   "what": "Cast aluminium cover over both camshafts, with DOHC 16-VALVE and the maker's name in raised letters.",
+   "how": "It keeps the oil that is thrown about by the cams inside the engine. The high box at its front also covers the tops of the cam pulleys. In the valley between its two humps the four spark plugs stand in deep wells, sealed from the oil; the flat discs of the plug boots shut the wells. Hoses at both sides draw the blow-by gas out from under it.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_cover_gasket",
+    "hd_cover_bolt_1",
+    "hd_oil_cap",
+    "hd_pcv_valve"
+   ],
+   "fails": "Oil in the plug wells or smoke at the exhaust side means that its gasket leaks.",
+   "specs": [
+    [
+     "Bolt torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B61P-10-210B",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "hd_cover_bolt_1": {
+   "name": "Cam cover bolt 1",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_2": {
+   "name": "Cam cover bolt 2",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_3": {
+   "name": "Cam cover bolt 3",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_4": {
+   "name": "Cam cover bolt 4",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_5": {
+   "name": "Cam cover bolt 5",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_6": {
+   "name": "Cam cover bolt 6",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_7": {
+   "name": "Cam cover bolt 7",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_8": {
+   "name": "Cam cover bolt 8",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_9": {
+   "name": "Cam cover bolt 9",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_10": {
+   "name": "Cam cover bolt 10",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cover_bolt_11": {
+   "name": "Cam cover bolt 11",
+   "group": "Cam cover",
+   "what": "Flange bolt that holds the cam cover: four on each side and three in the valley.",
+   "how": "It is tightened only lightly, since the soft gasket does the sealing. Too much force would press the rubber out or crack the cover. A shoulder stops it when the gasket has the right squeeze.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "4.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_wire_comb_1": {
+   "name": "Plug wire holder 1",
+   "group": "Cam cover",
+   "what": "Black plastic comb that stands across the valley of the cam cover, with five fingers and four slots. Between plugs 2 and 3. Wire 2 lies in its second slot and wire 1 in its third, counted from the engine's right; the other two are empty.",
+   "how": "The wires are pressed in from above and snap in behind the round tips of the fingers. It keeps them apart: wires that lie against each other can pass on their voltage and fire the wrong cylinder. A foot at its front is screwed to the cover.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover",
+    "hd_wire_comb_screw_1",
+    "in_lead_1",
+    "in_lead_2"
+   ]
+  },
+  "hd_spark_plug_1": {
+   "name": "Spark plug, cylinder 1",
+   "group": "Ignition",
+   "what": "Screwed into the middle of the combustion chamber of cylinder 1, at the bottom of a deep well.",
+   "how": "The ignition coil sends many thousand volts through the wire to its centre electrode. The spark jumps over the small gap to the bent side electrode and lights the mixture just before the piston reaches the top. Plugs 1 and 4 fire together from one coil; one of the two sparks falls into the exhaust stroke and does nothing.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "hd_head",
+    "hd_spark_plug_gasket_1"
+   ],
+   "fails": "A worn gap or a wet, oily well makes the engine misfire under load.",
+   "specs": [
+    [
+     "Type",
+     "NGK BKR6E-11 or Denso K20PR-U11",
+     "parts catalogue"
+    ],
+    [
+     "Tightening torque",
+     "15 to 23 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spark_plug_2": {
+   "name": "Spark plug, cylinder 2",
+   "group": "Ignition",
+   "what": "Screwed into the middle of the combustion chamber of cylinder 2, at the bottom of a deep well.",
+   "how": "The ignition coil sends many thousand volts through the wire to its centre electrode. The spark jumps over the small gap to the bent side electrode and lights the mixture just before the piston reaches the top. Plugs 2 and 3 fire together from one coil; one of the two sparks falls into the exhaust stroke and does nothing.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "hd_head",
+    "hd_spark_plug_gasket_2"
+   ],
+   "fails": "A worn gap or a wet, oily well makes the engine misfire under load.",
+   "specs": [
+    [
+     "Type",
+     "NGK BKR6E-11 or Denso K20PR-U11",
+     "parts catalogue"
+    ],
+    [
+     "Tightening torque",
+     "15 to 23 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spark_plug_3": {
+   "name": "Spark plug, cylinder 3",
+   "group": "Ignition",
+   "what": "Screwed into the middle of the combustion chamber of cylinder 3, at the bottom of a deep well.",
+   "how": "The ignition coil sends many thousand volts through the wire to its centre electrode. The spark jumps over the small gap to the bent side electrode and lights the mixture just before the piston reaches the top. Plugs 2 and 3 fire together from one coil; one of the two sparks falls into the exhaust stroke and does nothing.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "hd_head",
+    "hd_spark_plug_gasket_3"
+   ],
+   "fails": "A worn gap or a wet, oily well makes the engine misfire under load.",
+   "specs": [
+    [
+     "Type",
+     "NGK BKR6E-11 or Denso K20PR-U11",
+     "parts catalogue"
+    ],
+    [
+     "Tightening torque",
+     "15 to 23 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_spark_plug_4": {
+   "name": "Spark plug, cylinder 4",
+   "group": "Ignition",
+   "what": "Screwed into the middle of the combustion chamber of cylinder 4, at the bottom of a deep well.",
+   "how": "The ignition coil sends many thousand volts through the wire to its centre electrode. The spark jumps over the small gap to the bent side electrode and lights the mixture just before the piston reaches the top. Plugs 1 and 4 fire together from one coil; one of the two sparks falls into the exhaust stroke and does nothing.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "hd_head",
+    "hd_spark_plug_gasket_4"
+   ],
+   "fails": "A worn gap or a wet, oily well makes the engine misfire under load.",
+   "specs": [
+    [
+     "Type",
+     "NGK BKR6E-11 or Denso K20PR-U11",
+     "parts catalogue"
+    ],
+    [
+     "Tightening torque",
+     "15 to 23 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_pump": {
+   "name": "Water pump body",
+   "group": "Cooling",
+   "what": "Aluminium housing on the front of the block, below the cylinder head.",
+   "how": "The impeller in it draws the cooled water from the radiator through the inlet pipe and pushes it into the block. The body also carries the timing belt's tensioner and idler. That is why the pump is usually renewed together with the belt.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump_gasket",
+    "hd_water_pump_impeller",
+    "hd_tensioner_bolt",
+    "hd_idler_bolt",
+    "hd_water_inlet"
+   ],
+   "fails": "Coolant at the small drain hole or a rumble means that the shaft's seal or bearing is worn.",
+   "specs": [
+    [
+     "Bolt torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_pump_impeller": {
+   "name": "Water pump impeller",
+   "group": "Cooling",
+   "what": "Wheel with six blades at the rear end of the pump's shaft.",
+   "how": "It spins in the round chamber of the block and throws the water outwards by its blades. New water flows in at its middle from the inlet pipe. The faster the engine turns, the more water it moves.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate",
+   "with": [
+    "hd_water_pump",
+    "hd_water_pump_hub",
+    "hd_water_pump_pulley",
+    "hd_water_pump_shaft"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "75 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Blades",
+     "6",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Turns for one of the crank",
+     "1.05",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.05,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     -0.157,
+     0.503
+    ]
+   }
+  },
+  "hd_water_pump_shaft": {
+   "name": "Water pump shaft",
+   "group": "Cooling",
+   "what": "Hardened steel shaft from the pulley's hub to the impeller.",
+   "how": "It carries the turn of the outer belt into the wet side of the pump. The hub is pressed on at the front and the impeller at the rear. A sealed double bearing holds it in the body.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_water_pump",
+    "hd_water_pump_hub",
+    "hd_water_pump_pulley"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.05,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     -0.157,
+     0.503
+    ]
+   }
+  },
+  "hd_water_pump_hub": {
+   "name": "Water pump hub",
+   "group": "Cooling",
+   "what": "Three-armed steel flange pressed on the front of the pump's shaft.",
+   "how": "Three bolts fasten the pulley to it. It hands the pull of the belt on to the shaft. The middle timing cover has a round opening for it.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump",
+    "hd_water_pump_pulley",
+    "hd_water_pump_shaft"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.05,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     -0.157,
+     0.503
+    ]
+   }
+  },
+  "hd_water_pump_pulley": {
+   "name": "Water pump pulley",
+   "group": "Cooling",
+   "what": "Sheet steel pulley with one deep groove in front of the timing covers.",
+   "how": "The same V belt that drives the alternator turns it from the crank pulley. It runs nearly as fast as the engine. It must come off before the timing covers can.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump",
+    "hd_water_pump_hub",
+    "hd_water_pump_shaft"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.05,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     -0.157,
+     0.503
+    ]
+   },
+   "specs": [
+    [
+     "Number",
+     "B366-15-131A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "hd_water_pump_pulley_bolt_1": {
+   "name": "Water pump pulley bolt 1",
+   "group": "Cooling",
+   "what": "One of three small bolts that hold the pulley on the pump's hub.",
+   "how": "It clamps the pulley to the flange, so that friction takes the drive. It is loosened while the belt is still tight, because the belt then holds the pulley. It turns with the pump.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump_pulley"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "hd_water_pump_pulley"
+  },
+  "hd_water_pump_pulley_bolt_2": {
+   "name": "Water pump pulley bolt 2",
+   "group": "Cooling",
+   "what": "One of three small bolts that hold the pulley on the pump's hub.",
+   "how": "It clamps the pulley to the flange, so that friction takes the drive. It is loosened while the belt is still tight, because the belt then holds the pulley. It turns with the pump.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump_pulley"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "hd_water_pump_pulley"
+  },
+  "hd_water_pump_pulley_bolt_3": {
+   "name": "Water pump pulley bolt 3",
+   "group": "Cooling",
+   "what": "One of three small bolts that hold the pulley on the pump's hub.",
+   "how": "It clamps the pulley to the flange, so that friction takes the drive. It is loosened while the belt is still tight, because the belt then holds the pulley. It turns with the pump.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump_pulley"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "hd_water_pump_pulley"
+  },
+  "hd_water_pump_bolt_1": {
+   "name": "Water pump bolt 1",
+   "group": "Cooling",
+   "what": "One of four bolts that fasten the water pump to the block.",
+   "how": "It presses the pump and its gasket onto the block. Because tensioner and idler hang on the pump, these bolts also take the pull of the timing belt. They sit behind the belt covers.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_pump_bolt_2": {
+   "name": "Water pump bolt 2",
+   "group": "Cooling",
+   "what": "One of four bolts that fasten the water pump to the block.",
+   "how": "It presses the pump and its gasket onto the block. Because tensioner and idler hang on the pump, these bolts also take the pull of the timing belt. They sit behind the belt covers.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_pump_bolt_3": {
+   "name": "Water pump bolt 3",
+   "group": "Cooling",
+   "what": "One of four bolts that fasten the water pump to the block.",
+   "how": "It presses the pump and its gasket onto the block. Because tensioner and idler hang on the pump, these bolts also take the pull of the timing belt. They sit behind the belt covers.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_pump_bolt_4": {
+   "name": "Water pump bolt 4",
+   "group": "Cooling",
+   "what": "One of four bolts that fasten the water pump to the block.",
+   "how": "It presses the pump and its gasket onto the block. Because tensioner and idler hang on the pump, these bolts also take the pull of the timing belt. They sit behind the belt covers.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_inlet": {
+   "name": "Water inlet pipe",
+   "group": "Cooling",
+   "what": "Cast pipe from the water pump to the left, ending in the neck for the lower radiator hose.",
+   "how": "The cooled water from the bottom of the radiator comes back through it to the pump. In its side sits a socket for the steel pipe that brings the water back from the heater. So the pump always gets water, even while the thermostat is shut.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_water_pump",
+    "hd_water_inlet_gasket",
+    "hd_water_inlet_bolt_1",
+    "hd_water_inlet_oring"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_inlet_bolt_1": {
+   "name": "Inlet pipe bolt 1",
+   "group": "Cooling",
+   "what": "One of two bolts that hold the inlet pipe on the pump.",
+   "how": "Both bolts pull the flange evenly onto its gasket. They sit on the left side of the pump, behind the steering pump. Uneven tightening would warp the flange and let coolant out.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_water_inlet"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_water_inlet_bolt_2": {
+   "name": "Inlet pipe bolt 2",
+   "group": "Cooling",
+   "what": "One of two bolts that hold the inlet pipe on the pump.",
+   "how": "Both bolts pull the flange evenly onto its gasket. They sit on the left side of the pump, behind the steering pump. Uneven tightening would warp the flange and let coolant out.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_water_inlet"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_thermostat_housing": {
+   "name": "Thermostat housing",
+   "group": "Cooling",
+   "what": "Tall cast piece on the front of the head, in the middle under the cam cover, with a plug on its top for the fan switch.",
+   "how": "All the hot water of the engine gathers here on its way out of the head. While the engine is cold the thermostat inside is shut and only a little water leaves by the small pipe. Once it is warm the way to the radiator opens.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_thermostat",
+    "hd_thermostat_cover",
+    "hd_thermostat_oring",
+    "hd_fan_switch"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_thermostat": {
+   "name": "Thermostat",
+   "group": "Cooling",
+   "what": "Valve with a wax capsule in the hot water outlet at the front of the head.",
+   "how": "The wax in its brass capsule melts when the water is warm, swells and pushes the valve open against a spring. Then hot water flows to the radiator. When the water gets cooler the spring shuts the valve a little, and so the temperature stays nearly the same. A small jiggle pin at the top lets air out while the system is filled.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_thermostat_housing",
+    "hd_thermostat_cover"
+   ],
+   "fails": "Stuck open the engine warms up slowly and the heater stays weak; stuck shut it overheats within minutes.",
+   "specs": [
+    [
+     "Starts to open",
+     "86.5 to 89.5 °C",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Fully open",
+     "100 °C, 8.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_thermostat_cover": {
+   "name": "Thermostat cover",
+   "group": "Cooling",
+   "what": "Cast piece with the neck for the upper radiator hose, held by bolts at the front of the housing.",
+   "how": "It closes the thermostat's housing and holds the thermostat in place. The hot water leaves through its neck into the upper radiator hose. The neck points forward and right, where the hose passes the front of the engine.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_thermostat",
+    "hd_thermostat_gasket",
+    "hd_thermostat_cover_bolt_1"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_thermostat_cover_bolt_1": {
+   "name": "Thermostat cover bolt 1",
+   "group": "Cooling",
+   "what": "One of the two bolts of the thermostat cover.",
+   "how": "It pulls the flange onto its seal. The two bolts sit across from each other, so the pressure on the seal stays even. They go into aluminium and strip easily when they are pulled too hard.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_thermostat_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_thermostat_cover_bolt_2": {
+   "name": "Thermostat cover bolt 2",
+   "group": "Cooling",
+   "what": "One of the two bolts of the thermostat cover.",
+   "how": "It pulls the flange onto its seal. The two bolts sit across from each other, so the pressure on the seal stays even. They go into aluminium and strip easily when they are pulled too hard.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_thermostat_cover"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_ect_sensor": {
+   "name": "Coolant temperature sensor (ECU)",
+   "group": "Sensors",
+   "what": "Brass sensor with two pins at the rear of the head.",
+   "how": "The tip in the water holds a resistor whose resistance falls when it gets hotter. The ECU reads it to give more fuel and a faster idle while the engine is cold. The radiator fan has its own switch on the 1.6.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_ect_washer"
+   ],
+   "fails": "A wrong reading makes the engine hard to start or thirsty.",
+   "specs": [
+    [
+     "Tightening torque",
+     "25 to 29 Nm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Resistance at 20 °C",
+     "2.2 to 2.7 kΩ",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_cas": {
+   "name": "Cam angle sensor",
+   "group": "Sensors",
+   "what": "Round aluminium housing at the rear end of the intake cam, with a four-pin plug.",
+   "how": "A slotted disc inside turns with the cam and passes light barriers. One row of slots gives four pulses for every two turns of the crank, the other marks where cylinder 1 is. From both the ECU works out engine speed and the moment for spark and fuel. Turning the housing in its slot shifts the ignition timing.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_cas_drive",
+    "hd_cas_bolt",
+    "hd_cas_oring",
+    "hd_cam_in"
+   ],
+   "fails": "Without its signal there is neither spark nor fuel. Its O-ring hardens and drips oil on the heater hoses.",
+   "specs": [
+    [
+     "Bolt torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "cas"
+   ]
+  },
+  "hd_cas_drive": {
+   "name": "Cam angle sensor drive dog",
+   "group": "Sensors",
+   "what": "Coupling with an offset blade on the front of the sensor's shaft.",
+   "how": "The blade fits into the slot at the rear end of the intake cam. So the shaft of the sensor turns with the cam, once for every two turns of the crank. The blade stands off centre, so the sensor cannot be fitted half a turn wrong.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_cas",
+    "hd_cam_in"
+   ],
+   "ride": "hd_cam_in"
+  },
+  "hd_cas_bolt": {
+   "name": "Cam angle sensor bolt",
+   "group": "Sensors",
+   "what": "Bolt with a washer in the slotted ear of the sensor.",
+   "how": "Loose, it lets the sensor be turned to set the ignition timing. Tight, it holds the sensor where it is. The slot gives a few degrees either way.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_cas"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_hanger_bolt_front": {
+   "name": "Lifting eye bolt, front",
+   "group": "Cylinder head",
+   "what": "Strong bolt that fastens the engine lifting eye.",
+   "how": "It must carry about half the engine's weight on the hook. For that reason it is thicker than the bolts near it. It goes into the rail of the cylinder head.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_hanger_front"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "37 to 52 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_hanger_bolt_rear": {
+   "name": "Lifting eye bolt, rear",
+   "group": "Cylinder head",
+   "what": "Strong bolt that fastens the engine lifting eye.",
+   "how": "It must carry about half the engine's weight on the hook. For that reason it is thicker than the bolts near it. It goes into the rail of the cylinder head.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_hanger_rear"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "37 to 52 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "hd_fan_switch": {
+   "name": "Fan switch",
+   "group": "Cooling",
+   "what": "Switch with a brass hexagon screwed into the top of the thermostat housing.",
+   "how": "A capsule in the hot water closes the contact and the radiator fan starts. On the later cars the ECU decides this with its own temperature sensor.",
+   "fails": "Broken, the fan never starts, and the engine gets too hot in slow traffic.",
+   "specs": [
+    [
+     "Closes",
+     "97 °C",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Opens",
+     "below 90 °C",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Tightening torque",
+     "5.9 to 8.8 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "hd_thermostat_housing",
+    "hd_fan_switch_oring"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "hd_fan_switch_oring": {
+   "name": "O-ring of the fan switch",
+   "group": "Cooling",
+   "what": "Rubber ring under the hexagon of the switch.",
+   "how": "It seals the thread of the switch against the water in the housing. A new one is used each time.",
+   "with": [
+    "hd_fan_switch"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "hd_rear_nipple": {
+   "name": "Water nipple at the rear",
+   "group": "Cooling",
+   "what": "Small steel pipe in the rear outlet of the head.",
+   "how": "A second small way out for warm water. The US car has no hose on it: a rubber cap closes it.",
+   "with": [
+    "hd_rear_cap"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "hd_rear_cap": {
+   "name": "Cap of the water nipple",
+   "group": "Cooling",
+   "what": "Rubber cap with a spring clip on the small pipe at the rear of the head.",
+   "how": "It closes the unused pipe, so that no water runs out behind the engine.",
+   "fails": "The rubber gets hard and splits. Then the engine loses water at the firewall, where nobody sees it.",
+   "with": [
+    "hd_rear_nipple"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

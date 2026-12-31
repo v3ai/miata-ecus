@@ -1,0 +1,95 @@
+{
+ "years": [
+  1990,
+  1994
+ ],
+ "drop": [],
+ "parts": {
+  "ca_oil_gauge": {
+   "name": "Oil pressure gauge",
+   "group": "Instrument cluster",
+   "what": "The small dial at the top in the middle, 0 to 90 pounds per square inch.",
+   "how": "Until 1994 the gauge really measures: the sender at the oil filter changes its resistance with the pressure, and the needle moves with every change of engine speed. From 1995 on a plain switch took its place and the dial shows only L and H.",
+   "specs": [
+    [
+     "Scale",
+     "0, 30, 60, 90 lb/in²",
+     "US brochures of December 1990 and August 1993"
+    ]
+   ],
+   "with": [
+    "ca_oil_needle",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "g_oil"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "notes": "Forums name 1995 as the year of the change, one owner 1994; the brochure for 1994 still shows numbers."
+  },
+  "ca_oil_needle": {
+   "name": "Oil pressure needle",
+   "group": "Instrument cluster",
+   "what": "White needle of the oil pressure gauge.",
+   "how": "It follows the real pressure: high just after a cold start, lower with hot oil at idle, up again with the engine speed. Here it stands near the middle of the scale while the engine runs.",
+   "with": [
+    "ca_oil_gauge"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "ride": "ca_oil_gauge",
+   "anim": {
+    "k": "swing",
+    "on": "oil",
+    "axis": [
+     0.0,
+     0.94,
+     0.342
+    ],
+    "at": [
+     0.3495,
+     0.82001,
+     0.80601
+    ],
+    "deg": [
+     0,
+     -40
+    ]
+   },
+   "needle": {
+    "gauge": "oil",
+    "axis": [
+     0.0,
+     0.94,
+     0.342
+    ],
+    "at": [
+     0.3495,
+     0.82001,
+     0.80601
+    ],
+    "table": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -40
+     ]
+    ]
+   }
+  }
+ }
+}

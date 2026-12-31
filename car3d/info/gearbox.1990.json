@@ -1,0 +1,236 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "gb_ring2_cone",
+  "gb_ring2_inner"
+ ],
+ "parts": {
+  "gb_disc_lining_f": {
+   "name": "Clutch lining, flywheel side",
+   "group": "Clutch",
+   "what": "The front friction ring of the clutch disc, with radial grooves, riveted to the wavy cushion springs.",
+   "how": "It is pressed against the flywheel and passes on half of the engine torque by friction. The grooves let dust and heat out and stop the ring from sticking to the metal.",
+   "fails": "Worn down to the rivets it scores the flywheel. Mazda allows it to wear until the rivets lie 0.3 mm below the surface.",
+   "specs": [
+    [
+     "Outer diameter",
+     "200 mm",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Inner diameter of the lining",
+     "130 mm",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Thickness",
+     "3.5 mm",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Least depth above the rivets",
+     "0.3 mm",
+     "Mazda manual 1997"
+    ]
+   ],
+   "with": [
+    "gb_disc_plate",
+    "bk_flywheel"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "measured",
+   "ride": "gb_disc_hub"
+  },
+  "gb_disc_lining_r": {
+   "name": "Clutch lining, pressure plate side",
+   "group": "Clutch",
+   "what": "The rear friction ring of the clutch disc.",
+   "how": "The pressure plate squeezes it. Together with the front ring it grips as long as the pedal is up; while the car pulls away both slip for a moment and take up the difference in speed as heat.",
+   "fails": "Oil from a leaking engine or gearbox seal makes it slip or grab.",
+   "specs": [
+    [
+     "Outer diameter",
+     "200 mm",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Inner diameter of the lining",
+     "130 mm",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Thickness",
+     "3.5 mm",
+     "Mazda 1990 workshop manual"
+    ]
+   ],
+   "with": [
+    "gb_disc_plate",
+    "gb_pressure_plate"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "measured",
+   "ride": "gb_disc_hub"
+  },
+  "gb_diaphragm": {
+   "name": "Diaphragm spring",
+   "group": "Clutch",
+   "what": "A dished spring steel disc with fingers pointing to the middle, held in the clutch cover between two wire rings.",
+   "how": "Its outer edge presses on the pressure plate. When the release bearing pushes the fingers forward, the spring rocks on the wire rings like a seesaw: the outer edge moves back and the clutch opens. The model shows it in its resting shape only.",
+   "fails": "Fingers worn by the release bearing give a rough or noisy pedal.",
+   "with": [
+    "gb_clutch_cover",
+    "gb_pressure_plate",
+    "gb_fulcrum_rings",
+    "gb_release_race"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "bk_flywheel",
+   "specs": [
+    [
+     "Set load",
+     "4,022 N",
+     "Mazda 1990 workshop manual"
+    ]
+   ]
+  },
+  "gb_clutch_cover": {
+   "name": "Clutch cover",
+   "group": "Clutch",
+   "what": "The stamped steel housing of the clutch, bolted to the flywheel. It carries the diaphragm spring and the pressure plate.",
+   "how": "The cover turns with the engine all the time. The diaphragm spring leans against it and presses the pressure plate towards the flywheel, so the disc is clamped between the two. When the spring is pushed in the middle, it tilts on the cover and lets go. It is smaller than the cover of the 1.8 cars and fits only its own flywheel.",
+   "fails": "Worn or overheated covers clamp weakly: the engine speeds up in a high gear without the car going faster.",
+   "specs": [
+    [
+     "Cover bolts, torque",
+     "18-26 Nm",
+     "Mazda manual 1997"
+    ]
+   ],
+   "with": [
+    "gb_diaphragm",
+    "gb_pressure_plate",
+    "gb_clutch_bolts",
+    "gb_clutch_straps",
+    "bk_flywheel"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "bk_flywheel"
+  },
+  "gb_gear2": {
+   "name": "Second gear",
+   "group": "Gears",
+   "what": "The second gear on the main shaft, with its dog teeth and synchro cone.",
+   "how": "It is always in mesh with the countershaft and turns free on needles, so without the sleeve it does nothing. When the sleeve slides over its dog teeth it is locked to the shaft and the car drives in second. Its synchroniser has one brass ring like the other gears; the 1.8 cars from 1994 on have a double cone here.",
+   "fails": "Dog teeth rounded off by hurried shifts let the gear jump out.",
+   "specs": [
+    [
+     "Ratio",
+     "1.888",
+     "Mazda manual 1997"
+    ],
+    [
+     "Teeth, gear : countershaft",
+     "24 : 23",
+     "counted on gear photos and fitted to the ratios, estimate"
+    ],
+    [
+     "End play",
+     "0.15 mm at most",
+     "Mazda manual 1997"
+    ]
+   ],
+   "with": [
+    "gb_countershaft",
+    "gb_needles2",
+    "gb_ring2",
+    "gb_sleeve_12"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "g2",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "gb_ring2": {
+   "name": "Second gear synchro ring",
+   "group": "Synchronisers",
+   "what": "A brass ring with a cone inside and pointed teeth outside, between the gear and the hub.",
+   "how": "It is a small brake. The sleeve pushes it on the cone of the gear, and the friction brings the gear to the speed of the shaft. Until that is done the ring stands slightly turned and its teeth bar the way; then they line up and let the sleeve through. Second gear is hurried most of all; from 1994 on it has three rings for that reason.",
+   "fails": "When the brass is worn the ring no longer brakes: the gear crunches, most of all when cold.",
+   "specs": [
+    [
+     "Gap between ring and gear, new",
+     "1.5 mm",
+     "Mazda manual 1997"
+    ],
+    [
+     "Gap at the limit",
+     "0.8 mm",
+     "Mazda manual 1997"
+    ],
+    [
+     "Rings on second gear",
+     "1",
+     "Mazda 1990 workshop manual; Mazda US parts catalogue, February 1992"
+    ]
+   ],
+   "with": [
+    "gb_gear2",
+    "gb_hub_12",
+    "gb_keys_12",
+    "gb_sleeve_12"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "photos",
+   "ride": "gb_mainshaft"
+  }
+ }
+}

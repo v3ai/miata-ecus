@@ -1,0 +1,112 @@
+{
+ "years": [
+  1990,
+  1995
+ ],
+ "drop": [],
+ "parts": {
+  "ca_cluster_mask": {
+   "name": "Cluster front plate",
+   "group": "Instrument cluster",
+   "what": "Black plate with the openings for the five dials and the warning lamps.",
+   "how": "Each dial sits at the bottom of a short funnel. The two big dials have a thin bright ring round them, which the 1996-97 cars lost. The plate hides the gaps between the instruments.",
+   "with": [
+    "ca_cluster_lens",
+    "ca_cluster_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "ca_map_lamp_r": {
+   "name": "Map lamp, passenger’s side",
+   "group": "Map lamps",
+   "what": "Small lamp with its own slide switch in the side panel, between centre panel and glove box.",
+   "how": "The slide switch sits in the upper half, a clear window below. It lights the passenger’s knees and a map without blinding the driver. The 1996-97 cars have an open pocket in this place.",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 5 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "with": [
+    "ca_map_lens_r",
+    "ca_map_bulb_r",
+    "ca_dash_lower_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_map_lens_r": {
+   "name": "Map lamp window, passenger’s side",
+   "group": "Map lamps",
+   "what": "Clear window with fine ribs in the lower half of the lamp.",
+   "how": "The ribs spread the light downwards into the footwell. The window snaps out of the housing, and the bulb behind it can then be changed from the front.",
+   "with": [
+    "ca_map_lamp_r",
+    "ca_map_bulb_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ca_map_bulb_r": {
+   "name": "Map lamp bulb, passenger’s side",
+   "group": "Map lamps",
+   "what": "Small tube shaped bulb with a cap at each end.",
+   "how": "It is held between two brass springs that also bring the current. A tired spring is the usual reason for a lamp that flickers on rough roads.",
+   "specs": [
+    [
+     "Bulb",
+     "12 V 5 W",
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "with": [
+    "ca_map_lamp_r",
+    "ca_map_lens_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_dash_lower_r": {
+   "name": "Side panel, passenger's side",
+   "group": "Dashboard",
+   "what": "Large panel beside the centre panel: a map lamp at its top, then it sweeps down to the tunnel.",
+   "how": "It closes the side of the dashboard towards the passenger’s feet. Behind the panel run the harness and the heater’s right side. A small cover near its foot hides a bolt of the centre bracket.",
+   "with": [
+    "ca_glove_box",
+    "ca_centre_panel",
+    "ca_console",
+    "ca_dash_bolts",
+    "ca_map_lamp_r"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  }
+ }
+}

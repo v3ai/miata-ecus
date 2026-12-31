@@ -1,0 +1,1675 @@
+{
+ "years": [
+  1991,
+  1993
+ ],
+ "drop": [
+  "br_abs_armature",
+  "br_abs_body",
+  "br_abs_bracket",
+  "br_abs_cover",
+  "br_abs_ecu",
+  "br_abs_magnets",
+  "br_abs_motor",
+  "br_abs_pumppistons",
+  "br_abs_relay_motor",
+  "br_abs_relay_valve",
+  "br_abs_relaybase",
+  "br_abs_relaycover",
+  "br_abs_valve_1",
+  "br_abs_valve_2",
+  "br_abs_valve_3",
+  "br_abs_valve_4",
+  "br_abs_valve_5",
+  "br_abs_valve_6",
+  "br_absring_fl",
+  "br_absring_fr",
+  "br_absring_rl",
+  "br_absring_rr",
+  "br_abssensor_fl",
+  "br_abssensor_fr",
+  "br_abssensor_rl",
+  "br_abssensor_rr",
+  "br_pipe_abs_in1",
+  "br_pipe_abs_in2",
+  "br_vacuum_hose2"
+ ],
+ "parts": {
+  "br_wheel_fl": {
+   "name": "Alloy road wheel, front left",
+   "group": "Road wheels",
+   "what": "The first light alloy wheel of this car, 1990 to 1993: seven broad, rounded spokes like the petals of a flower. It is clamped to the hub by four nuts, which hide under the centre cap.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fl",
+    "br_lugnuts_fl",
+    "br_disc_fl",
+    "su_hub_fl",
+    "br_cap_fl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_cap_fl": {
+   "name": "Centre cap, front left",
+   "group": "Road wheels",
+   "what": "A wide, nearly flat cap over the whole middle of the wheel, with the four nuts under it. To 1992 it carries the maker’s name, in 1993 a round sign.",
+   "how": "Small tongues on its back hold it in a step of the wheel’s hub. It keeps dirt off the nuts and the end of the hub. It comes off first: the nuts can only be reached without it. The later wheel has a small cap and open nuts.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fl",
+   "specs": [
+    [
+     "Part number, to 1992",
+     "NA01-37-190A",
+     "body shop parts guide 1990–97"
+    ],
+    [
+     "Part number, 1993",
+     "NA52-37-190A",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "br_lugnuts_fl": {
+   "name": "Lug nuts, front left",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl",
+    "su_studs_fl",
+    "br_cap_fl"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fl"
+  },
+  "br_disc_fl": {
+   "name": "Brake disc, front left",
+   "group": "Front brakes",
+   "what": "The cast iron disc that turns with the wheel. It is vented: two rings with ribs between them. It is 20 mm smaller across than on the 1.8 cars.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The ribs between the two rings work as a fan: they throw air outwards, and cool air follows from the middle. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_fl",
+    "br_pad_out_fl",
+    "su_hub_fl",
+    "br_wheel_fl"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "235 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Thickness, new",
+     "18 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_bracket_fl": {
+   "name": "Caliper bracket, front left",
+   "group": "Front brakes",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it. It is shorter than the one of the 1.8 car, because the disc is smaller; it sits on the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_slidepins_fl",
+    "br_padclips_fl",
+    "su_upright_fl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_caliper_fl": {
+   "name": "Brake caliper, front left",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side. It is the same kind as on the 1.8 car and sits 10 mm nearer to the hub.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_fl",
+    "br_bracket_fl",
+    "br_slidepins_fl",
+    "br_hose_fl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_piston_fl": {
+   "name": "Caliper piston, front left",
+   "group": "Front brakes",
+   "what": "A hollow steel cup with a hard, smooth skin, open towards the pad.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Being hollow, it passes little heat to the fluid.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_fl",
+    "br_dustseal_fl",
+    "br_caliper_fl"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "51.1 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_pad_in_fl": {
+   "name": "Inner brake pad, front left",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator. The lining is less high than on the 1.8 cars.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fl",
+    "br_shim_in_fl",
+    "br_padclips_fl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "9.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining area, all four",
+     "144 cm² (1.8 car: 172 cm²)",
+     "European brochure"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_pad_out_fl": {
+   "name": "Outer brake pad, front left",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc. The lining is less high than on the 1.8 cars.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fl",
+    "br_shim_out_fl",
+    "br_padclips_fl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "9.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining area, all four",
+     "144 cm² (1.8 car: 172 cm²)",
+     "European brochure"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_hose_fl": {
+   "name": "Brake hose, front left",
+   "group": "Front brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down and steers, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_hosebracket_fl"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.563,
+      0.095,
+      0.5
+     ]
+    ],
+    "to": [
+     "br_caliper_fl",
+     [
+      0.65,
+      0.129,
+      0.288
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_wheel_fr": {
+   "name": "Alloy road wheel, front right",
+   "group": "Road wheels",
+   "what": "The first light alloy wheel of this car, 1990 to 1993: seven broad, rounded spokes like the petals of a flower. It is clamped to the hub by four nuts, which hide under the centre cap.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fr",
+    "br_lugnuts_fr",
+    "br_disc_fr",
+    "su_hub_fr",
+    "br_cap_fr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_cap_fr": {
+   "name": "Centre cap, front right",
+   "group": "Road wheels",
+   "what": "A wide, nearly flat cap over the whole middle of the wheel, with the four nuts under it. To 1992 it carries the maker’s name, in 1993 a round sign.",
+   "how": "Small tongues on its back hold it in a step of the wheel’s hub. It keeps dirt off the nuts and the end of the hub. It comes off first: the nuts can only be reached without it. The later wheel has a small cap and open nuts.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fr",
+   "specs": [
+    [
+     "Part number, to 1992",
+     "NA01-37-190A",
+     "body shop parts guide 1990–97"
+    ],
+    [
+     "Part number, 1993",
+     "NA52-37-190A",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "br_lugnuts_fr": {
+   "name": "Lug nuts, front right",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr",
+    "su_studs_fr",
+    "br_cap_fr"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fr"
+  },
+  "br_disc_fr": {
+   "name": "Brake disc, front right",
+   "group": "Front brakes",
+   "what": "The cast iron disc that turns with the wheel. It is vented: two rings with ribs between them. It is 20 mm smaller across than on the 1.8 cars.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The ribs between the two rings work as a fan: they throw air outwards, and cool air follows from the middle. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_fr",
+    "br_pad_out_fr",
+    "su_hub_fr",
+    "br_wheel_fr"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "235 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Thickness, new",
+     "18 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_bracket_fr": {
+   "name": "Caliper bracket, front right",
+   "group": "Front brakes",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it. It is shorter than the one of the 1.8 car, because the disc is smaller; it sits on the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_slidepins_fr",
+    "br_padclips_fr",
+    "su_upright_fr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_caliper_fr": {
+   "name": "Brake caliper, front right",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side. It is the same kind as on the 1.8 car and sits 10 mm nearer to the hub.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_fr",
+    "br_bracket_fr",
+    "br_slidepins_fr",
+    "br_hose_fr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_piston_fr": {
+   "name": "Caliper piston, front right",
+   "group": "Front brakes",
+   "what": "A hollow steel cup with a hard, smooth skin, open towards the pad.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Being hollow, it passes little heat to the fluid.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_fr",
+    "br_dustseal_fr",
+    "br_caliper_fr"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "51.1 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_pad_in_fr": {
+   "name": "Inner brake pad, front right",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator. The lining is less high than on the 1.8 cars.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fr",
+    "br_shim_in_fr",
+    "br_padclips_fr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "9.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining area, all four",
+     "144 cm² (1.8 car: 172 cm²)",
+     "European brochure"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_pad_out_fr": {
+   "name": "Outer brake pad, front right",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc. The lining is less high than on the 1.8 cars.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fr",
+    "br_shim_out_fr",
+    "br_padclips_fr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "9.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining area, all four",
+     "144 cm² (1.8 car: 172 cm²)",
+     "European brochure"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_hose_fr": {
+   "name": "Brake hose, front right",
+   "group": "Front brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down and steers, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_hosebracket_fr"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.563,
+      0.095,
+      0.5
+     ]
+    ],
+    "to": [
+     "br_caliper_fr",
+     [
+      -0.65,
+      0.129,
+      0.288
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_wheel_rl": {
+   "name": "Alloy road wheel, rear left",
+   "group": "Road wheels",
+   "what": "The first light alloy wheel of this car, 1990 to 1993: seven broad, rounded spokes like the petals of a flower. It is clamped to the hub by four nuts, which hide under the centre cap.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rl",
+    "br_lugnuts_rl",
+    "br_disc_rl",
+    "su_hub_rl",
+    "br_cap_rl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_cap_rl": {
+   "name": "Centre cap, rear left",
+   "group": "Road wheels",
+   "what": "A wide, nearly flat cap over the whole middle of the wheel, with the four nuts under it. To 1992 it carries the maker’s name, in 1993 a round sign.",
+   "how": "Small tongues on its back hold it in a step of the wheel’s hub. It keeps dirt off the nuts and the end of the hub. It comes off first: the nuts can only be reached without it. The later wheel has a small cap and open nuts.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rl",
+   "specs": [
+    [
+     "Part number, to 1992",
+     "NA01-37-190A",
+     "body shop parts guide 1990–97"
+    ],
+    [
+     "Part number, 1993",
+     "NA52-37-190A",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "br_lugnuts_rl": {
+   "name": "Lug nuts, rear left",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl",
+    "su_studs_rl",
+    "br_cap_rl"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rl"
+  },
+  "br_disc_rl": {
+   "name": "Brake disc, rear left",
+   "group": "Rear brakes",
+   "what": "The cast iron disc that turns with the wheel. It is a solid, thin disc. It is 20 mm smaller across than on the 1.8 cars.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The rear wheels are unloaded while braking and do less of the work, so a solid disc sheds enough heat. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_rl",
+    "br_pad_out_rl",
+    "su_hub_rl",
+    "br_wheel_rl"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "231 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Thickness, new",
+     "9.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Smallest thickness",
+     "7.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_bracket_rl": {
+   "name": "Caliper bracket, rear left",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it. It is shorter than the one of the 1.8 car, because the disc is smaller; it sits on the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_slidepins_rl",
+    "br_padclips_rl",
+    "su_upright_rl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_caliper_rl": {
+   "name": "Brake caliper, rear left",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side. It is the same kind as on the 1.8 car and sits 10 mm nearer to the hub.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_bracket_rl",
+    "br_slidepins_rl",
+    "br_hose_rl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_piston_rl": {
+   "name": "Caliper piston, rear left",
+   "group": "Rear brakes",
+   "what": "A steel cup with a hard, smooth skin. A spindle for the parking brake sits inside it.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Notches in its face hold a pin of the pad, so that the piston cannot turn with the spindle.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_rl",
+    "br_dustseal_rl",
+    "br_caliper_rl"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "31.75 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_pad_in_rl": {
+   "name": "Inner brake pad, rear left",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rl",
+    "br_shim_in_rl",
+    "br_padclips_rl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_pad_out_rl": {
+   "name": "Outer brake pad, rear left",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rl",
+    "br_shim_out_rl",
+    "br_padclips_rl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_hose_rl": {
+   "name": "Brake hose, rear left",
+   "group": "Rear brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_hosebracket_rl"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.49,
+      2.088,
+      0.465
+     ]
+    ],
+    "to": [
+     "br_caliper_rl",
+     [
+      0.662,
+      2.1382,
+      0.2729
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_wheel_rr": {
+   "name": "Alloy road wheel, rear right",
+   "group": "Road wheels",
+   "what": "The first light alloy wheel of this car, 1990 to 1993: seven broad, rounded spokes like the petals of a flower. It is clamped to the hub by four nuts, which hide under the centre cap.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rr",
+    "br_lugnuts_rr",
+    "br_disc_rr",
+    "su_hub_rr",
+    "br_cap_rr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_cap_rr": {
+   "name": "Centre cap, rear right",
+   "group": "Road wheels",
+   "what": "A wide, nearly flat cap over the whole middle of the wheel, with the four nuts under it. To 1992 it carries the maker’s name, in 1993 a round sign.",
+   "how": "Small tongues on its back hold it in a step of the wheel’s hub. It keeps dirt off the nuts and the end of the hub. It comes off first: the nuts can only be reached without it. The later wheel has a small cap and open nuts.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rr",
+   "specs": [
+    [
+     "Part number, to 1992",
+     "NA01-37-190A",
+     "body shop parts guide 1990–97"
+    ],
+    [
+     "Part number, 1993",
+     "NA52-37-190A",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "br_lugnuts_rr": {
+   "name": "Lug nuts, rear right",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr",
+    "su_studs_rr",
+    "br_cap_rr"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rr"
+  },
+  "br_disc_rr": {
+   "name": "Brake disc, rear right",
+   "group": "Rear brakes",
+   "what": "The cast iron disc that turns with the wheel. It is a solid, thin disc. It is 20 mm smaller across than on the 1.8 cars.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The rear wheels are unloaded while braking and do less of the work, so a solid disc sheds enough heat. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_rr",
+    "br_pad_out_rr",
+    "su_hub_rr",
+    "br_wheel_rr"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "231 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Thickness, new",
+     "9.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Smallest thickness",
+     "7.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_bracket_rr": {
+   "name": "Caliper bracket, rear right",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it. It is shorter than the one of the 1.8 car, because the disc is smaller; it sits on the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_slidepins_rr",
+    "br_padclips_rr",
+    "su_upright_rr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_caliper_rr": {
+   "name": "Brake caliper, rear right",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side. It is the same kind as on the 1.8 car and sits 10 mm nearer to the hub.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_bracket_rr",
+    "br_slidepins_rr",
+    "br_hose_rr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_piston_rr": {
+   "name": "Caliper piston, rear right",
+   "group": "Rear brakes",
+   "what": "A steel cup with a hard, smooth skin. A spindle for the parking brake sits inside it.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Notches in its face hold a pin of the pad, so that the piston cannot turn with the spindle.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_rr",
+    "br_dustseal_rr",
+    "br_caliper_rr"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "31.75 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_pad_in_rr": {
+   "name": "Inner brake pad, rear right",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rr",
+    "br_shim_in_rr",
+    "br_padclips_rr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_pad_out_rr": {
+   "name": "Outer brake pad, rear right",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rr",
+    "br_shim_out_rr",
+    "br_padclips_rr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_hose_rr": {
+   "name": "Brake hose, rear right",
+   "group": "Rear brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_hosebracket_rr"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.49,
+      2.088,
+      0.465
+     ]
+    ],
+    "to": [
+     "br_caliper_rr",
+     [
+      -0.662,
+      2.1382,
+      0.2729
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_vacuum_pipe": {
+   "name": "Vacuum pipe",
+   "group": "Vacuum supply",
+   "what": "A plated steel pipe along the top of the firewall, held by two brackets.",
+   "how": "It bridges the way from the intake side of the engine to the booster on the other side. A steel pipe cannot collapse under vacuum and stands the engine’s heat better than a long hose.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_vacuum_hose1",
+    "in_hose_booster"
+   ]
+  },
+  "br_pbv": {
+   "name": "Proportioning valve",
+   "group": "Master cylinder",
+   "what": "A small casting beside the reservoir with four pipe unions: two pipes come from the master cylinder, one goes to the right front wheel and one to the rear.",
+   "how": "Under hard braking the weight of the car moves to the front wheels, and the rear ones would lock early. Up to a certain pressure this valve passes the same pressure to front and rear. Above it the rear pressure rises more slowly than the front pressure.",
+   "off": [
+    -0.992,
+    -0.122,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pbv_valve",
+    "br_pipe_mc_front",
+    "br_pipe_mc_rear",
+    "br_pipe_fr",
+    "br_pipe_rear"
+   ],
+   "fails": "If it sticks, the rear wheels lock too early or hardly brake at all.",
+   "specs": [
+    [
+     "Front 2,943 kPa",
+     "rear 2,943 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Front 6,867 kPa",
+     "rear 4,120 kPa",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_mc_body": {
+   "name": "Brake master cylinder",
+   "group": "Master cylinder",
+   "what": "An aluminium cylinder in front of the booster, with two pistons one behind the other.",
+   "how": "The pistons push fluid into two separate circuits: one for the front brakes, one for the rear brakes. If one circuit leaks, its piston runs on to a stop and the other still works, with a longer pedal way. Small ports to the reservoir are open while the pedal is up, so the fluid can expand when it gets hot.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_mc_piston1",
+    "br_mc_piston2",
+    "br_mc_reservoir",
+    "br_mc_stopbolt",
+    "br_mc_circlip",
+    "br_pipe_fl"
+   ],
+   "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
+   "specs": [
+    [
+     "Bore",
+     "22.22 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Mounting nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_pipe_fl": {
+   "name": "Pipe to the front left brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the front end of the master cylinder in a loop to the left wheel house.",
+   "how": "On the car without ABS this line starts at the cylinder itself and does not pass the proportioning valve. The loop lets it give a little when cylinder and body move against each other. In the wheel house it is screwed to the flexible hose.",
+   "off": [
+    0.0,
+    -0.707,
+    0.707
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_mc_body",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fr": {
+   "name": "Pipe to the front right brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the valve beside the master cylinder along the top of the firewall and down to the right wheel house.",
+   "how": "It belongs to the same circuit as the left front line. It is much longer than that one, but fluid hardly gives, so the pressure reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.707,
+    0.707
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "br_pbv",
+    "br_hosebracket_fr",
+    "br_hose_fr",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_rear": {
+   "name": "Pipe to the rear brakes",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the proportioning valve along the firewall, down and under the floor to the rear axle.",
+   "how": "It carries the reduced pressure for the rear brakes. One line feeds both rear wheels. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_pbv",
+    "br_pipe_rearcross",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipeclips": {
+   "name": "Pipe clips",
+   "group": "Brake lines",
+   "what": "Plastic clips, for one or two pipes, pressed into holes of the body.",
+   "how": "They keep the pipes apart from each other and from the sheet metal. A pipe that rubs or hums along with the engine would wear through or crack. The pipes snap in and can be pulled out without tools.",
+   "off": [
+    0.0,
+    -0.447,
+    -0.894
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pipe_rear",
+    "br_pipe_fr"
+   ],
+   "fails": "Broken clips let the pipe rub."
+  }
+ }
+}

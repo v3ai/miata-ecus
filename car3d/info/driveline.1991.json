@@ -1,0 +1,41 @@
+{
+ "years": [
+  1991,
+  1993
+ ],
+ "parts": {
+  "dr_diff_housing": {
+   "name": "Differential housing",
+   "group": "Differential: housing",
+   "what": "The aluminium rear half of the differential, with a round, finned rear and two long arms.",
+   "how": "It holds the oil and hangs the whole unit from the rear subframe by the two rubber mounts at the ends of its arms. It is a good deal smaller than the one of the later 1.8 cars: 38 mm narrower over the flanges for the half shafts, and it holds a third less oil. The upright fins give off the heat of the gears to the air; the first cars of 1990 had a smooth rear instead. The arms arch over the turning flanges.",
+   "fails": "An arm can crack at its mount after a crash or a very hard launch.",
+   "specs": [
+    [
+     "Oil",
+     "0.65 litre",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Kind of oil",
+     "GL-5, SAE 90 above −18 °C, 80W below",
+     "Mazda 1996 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_diff_carrier",
+    "dr_diff_mount_l",
+    "dr_diff_mount_r",
+    "dr_diff_drain_plug",
+    "dr_diff_fill_plug"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  }
+ }
+}

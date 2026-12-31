@@ -1,0 +1,1017 @@
+{
+ "years": [
+  1994,
+  1995
+ ],
+ "parts": {
+  "dr_inner_housing_l": {
+   "name": "Inner joint housing, left",
+   "group": "Half shafts",
+   "what": "A deep steel cup with six straight grooves and a flange with four holes.",
+   "how": "The flange is bolted to the output shaft of the differential, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin steel lid at the flange end keeps the grease in. From about March 1995 on, cup and output shaft are one piece without a flange.",
+   "fails": "With the four nuts off, the whole half shaft comes away and the oil stays in the differential.",
+   "specs": [
+    [
+     "Balls",
+     "6",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Flange",
+     "four bolts on a circle of 110 mm",
+     "a specialist's interchange guide, one source"
+    ],
+    [
+     "Grease",
+     "75 to 95 g",
+     "Mazda 1990 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_output_flange_l",
+    "dr_shaft_bolts_l",
+    "dr_shaft_nuts_l",
+    "dr_inner_balls_l"
+   ],
+   "off": [
+    -0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_output_flange_l": {
+   "name": "Output shaft with flange, left",
+   "group": "Half shafts",
+   "what": "A short splined shaft that sticks out of the differential and ends in a flange with four ears.",
+   "how": "The side gear turns it by the splines, and the half shaft is bolted to its flange. The smooth neck runs in the oil seal. A thin spring clip in a groove at its inner end holds it in the differential. It stays in place when the half shaft comes off.",
+   "fails": "A groove worn by the seal makes even a new seal leak.",
+   "specs": [
+    [
+     "Bolt circle",
+     "110 mm",
+     "a specialist's interchange guide, one source"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate from the manual's drawings"
+    ]
+   ],
+   "with": [
+    "dr_side_gear_l",
+    "dr_stub_clip_l",
+    "dr_output_seal_l",
+    "dr_shaft_bolts_l"
+   ],
+   "off": [
+    -0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_shaft_bolts_l": {
+   "name": "Bolts of the left half shaft",
+   "group": "Half shafts",
+   "what": "Four 10 mm bolts that stand in the flange of the output shaft.",
+   "how": "Their heads sit behind the flange, on the side of the differential, and their threads point to the wheel. They pull the two flanges together so hard that friction carries the turning force.",
+   "specs": [
+    [
+     "Thread",
+     "M10",
+     "Mazda US parts catalogue, February 1992 (washers for 10 mm)"
+    ]
+   ],
+   "with": [
+    "dr_shaft_nuts_l",
+    "dr_output_flange_l",
+    "dr_inner_housing_l"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_shaft_nuts_l": {
+   "name": "Nuts and washers of the left half shaft",
+   "group": "Half shafts",
+   "what": "Four nuts with spring washers on the side of the wheel.",
+   "how": "Turn the wheel to bring each nut to a place where the spanner fits, and hold the shaft with the brake. Mark the two flanges before you take them apart, so that they go back in the same place.",
+   "fails": "Loose nuts give a knock when you pull away and soon wear the holes oval.",
+   "specs": [
+    [
+     "Tightening",
+     "54 to 64 N·m",
+     "Mazda 1994 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_shaft_bolts_l",
+    "dr_inner_housing_l"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_stub_clip_l": {
+   "name": "Clip of the left output shaft",
+   "group": "Half shafts",
+   "what": "A thin open spring ring in a groove at the end of the output shaft.",
+   "how": "It is squeezed together when the shaft is pushed through the side gear and springs open behind it. That is the only thing that holds the output shaft in the differential. A new one is fitted each time the shaft has been out.",
+   "fails": "Without a click the shaft is not home and can slide out while driving.",
+   "with": [
+    "dr_output_flange_l",
+    "dr_side_gear_l"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_output_seal_l": {
+   "name": "Left output seal",
+   "group": "Differential: housing",
+   "what": "A rubber lip seal where the left output shaft enters the differential.",
+   "how": "The lip runs on the smooth neck of the output shaft and keeps the oil in. The half shaft and then the output shaft must come out to replace it. Take care when the shaft goes back in: its splines can cut the lip.",
+   "fails": "Oil on the inside of the flange, or thrown in a ring round it, comes from here.",
+   "with": [
+    "dr_output_flange_l",
+    "dr_diff_housing"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "dr_side_gear_l": {
+   "name": "Left side gear",
+   "group": "Differential: gears in the case",
+   "what": "A bevel gear with a splined hole that takes the end of the left output shaft.",
+   "how": "The two small gears of the case turn it. When you drive straight it stands still inside the case and simply goes round with it. In a bend it turns slowly inside the case, one side forwards and the other side backwards.",
+   "fails": "Worn teeth or washers give a clunk when you go from pulling to slowing down.",
+   "specs": [
+    [
+     "Teeth",
+     "14",
+     "this model; estimate from the manual's drawings"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate from the manual's drawings"
+    ],
+    [
+     "Play to the small gears",
+     "0 to 0.1 mm",
+     "Mazda 1996 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_side_gear_washer_l",
+    "dr_output_flange_l"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_halfshaft_l": {
+   "name": "Left half shaft",
+   "group": "Half shafts",
+   "what": "The steel bar that drives the rear wheel, with splines at both ends.",
+   "how": "It carries the force from the differential to the wheel while the wheel moves up and down. The joints at its ends allow the angle, and the inner joint also lets the shaft slide in and out. It twists a little under full power, like a spring, which softens the blow on the gears.",
+   "fails": "Bars rarely break; torn boots and dry joints end their life.",
+   "specs": [
+    [
+     "Length with joints, flange to end",
+     "623.7 to 658.8 mm; at rest about 641 mm",
+     "Mazda 1994 workshop manual; a specialist's interchange guide"
+    ],
+    [
+     "Splines",
+     "26 teeth at each end",
+     "this model; estimate from the manual's drawings"
+    ]
+   ],
+   "with": [
+    "dr_inner_race_l",
+    "dr_outer_race_l",
+    "dr_boot_inner_l",
+    "dr_boot_outer_l"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "wheel",
+     "ratio": 1,
+     "axis": [
+      0.9991,
+      0,
+      -0.04233
+     ],
+     "at": [
+      0.1755,
+      2.265,
+      0.3
+     ]
+    },
+    {
+     "k": "link",
+     "from": [
+      null,
+      [
+       0.1755,
+       2.265,
+       0.3
+      ]
+     ],
+     "to": [
+      "su_hub_rl",
+      [
+       0.624,
+       2.265,
+       0.281
+      ]
+     ]
+    }
+   ]
+  },
+  "dr_inner_housing_r": {
+   "name": "Inner joint housing, right",
+   "group": "Half shafts",
+   "what": "A deep steel cup with six straight grooves and a flange with four holes.",
+   "how": "The flange is bolted to the output shaft of the differential, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin steel lid at the flange end keeps the grease in. From about March 1995 on, cup and output shaft are one piece without a flange.",
+   "fails": "With the four nuts off, the whole half shaft comes away and the oil stays in the differential.",
+   "specs": [
+    [
+     "Balls",
+     "6",
+     "Mazda 1990 workshop manual"
+    ],
+    [
+     "Flange",
+     "four bolts on a circle of 110 mm",
+     "a specialist's interchange guide, one source"
+    ],
+    [
+     "Grease",
+     "75 to 95 g",
+     "Mazda 1990 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_output_flange_r",
+    "dr_shaft_bolts_r",
+    "dr_shaft_nuts_r",
+    "dr_inner_balls_r"
+   ],
+   "off": [
+    0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_output_flange_r": {
+   "name": "Output shaft with flange, right",
+   "group": "Half shafts",
+   "what": "A short splined shaft that sticks out of the differential and ends in a flange with four ears.",
+   "how": "The side gear turns it by the splines, and the half shaft is bolted to its flange. The smooth neck runs in the oil seal. A thin spring clip in a groove at its inner end holds it in the differential. It stays in place when the half shaft comes off.",
+   "fails": "A groove worn by the seal makes even a new seal leak.",
+   "specs": [
+    [
+     "Bolt circle",
+     "110 mm",
+     "a specialist's interchange guide, one source"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate from the manual's drawings"
+    ]
+   ],
+   "with": [
+    "dr_side_gear_r",
+    "dr_stub_clip_r",
+    "dr_output_seal_r",
+    "dr_shaft_bolts_r"
+   ],
+   "off": [
+    0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_shaft_bolts_r": {
+   "name": "Bolts of the right half shaft",
+   "group": "Half shafts",
+   "what": "Four 10 mm bolts that stand in the flange of the output shaft.",
+   "how": "Their heads sit behind the flange, on the side of the differential, and their threads point to the wheel. They pull the two flanges together so hard that friction carries the turning force.",
+   "specs": [
+    [
+     "Thread",
+     "M10",
+     "Mazda US parts catalogue, February 1992 (washers for 10 mm)"
+    ]
+   ],
+   "with": [
+    "dr_shaft_nuts_r",
+    "dr_output_flange_r",
+    "dr_inner_housing_r"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_shaft_nuts_r": {
+   "name": "Nuts and washers of the right half shaft",
+   "group": "Half shafts",
+   "what": "Four nuts with spring washers on the side of the wheel.",
+   "how": "Turn the wheel to bring each nut to a place where the spanner fits, and hold the shaft with the brake. Mark the two flanges before you take them apart, so that they go back in the same place.",
+   "fails": "Loose nuts give a knock when you pull away and soon wear the holes oval.",
+   "specs": [
+    [
+     "Tightening",
+     "54 to 64 N·m",
+     "Mazda 1994 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_shaft_bolts_r",
+    "dr_inner_housing_r"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_stub_clip_r": {
+   "name": "Clip of the right output shaft",
+   "group": "Half shafts",
+   "what": "A thin open spring ring in a groove at the end of the output shaft.",
+   "how": "It is squeezed together when the shaft is pushed through the side gear and springs open behind it. That is the only thing that holds the output shaft in the differential. A new one is fitted each time the shaft has been out.",
+   "fails": "Without a click the shaft is not home and can slide out while driving.",
+   "with": [
+    "dr_output_flange_r",
+    "dr_side_gear_r"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_output_seal_r": {
+   "name": "Right output seal",
+   "group": "Differential: housing",
+   "what": "A rubber lip seal where the right output shaft enters the differential.",
+   "how": "The lip runs on the smooth neck of the output shaft and keeps the oil in. The half shaft and then the output shaft must come out to replace it. Take care when the shaft goes back in: its splines can cut the lip.",
+   "fails": "Oil on the inside of the flange, or thrown in a ring round it, comes from here.",
+   "with": [
+    "dr_output_flange_r",
+    "dr_diff_housing"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "dr_side_gear_r": {
+   "name": "Right side gear",
+   "group": "Differential: gears in the case",
+   "what": "A bevel gear with a splined hole that takes the end of the right output shaft.",
+   "how": "The two small gears of the case turn it. When you drive straight it stands still inside the case and simply goes round with it. In a bend it turns slowly inside the case, one side forwards and the other side backwards.",
+   "fails": "Worn teeth or washers give a clunk when you go from pulling to slowing down.",
+   "specs": [
+    [
+     "Teeth",
+     "14",
+     "this model; estimate from the manual's drawings"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate from the manual's drawings"
+    ],
+    [
+     "Play to the small gears",
+     "0 to 0.1 mm",
+     "Mazda 1996 workshop manual"
+    ]
+   ],
+   "with": [
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_side_gear_washer_r",
+    "dr_output_flange_r"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_halfshaft_r": {
+   "name": "Right half shaft",
+   "group": "Half shafts",
+   "what": "The steel bar that drives the rear wheel, with splines at both ends.",
+   "how": "It carries the force from the differential to the wheel while the wheel moves up and down. The joints at its ends allow the angle, and the inner joint also lets the shaft slide in and out. It twists a little under full power, like a spring, which softens the blow on the gears.",
+   "fails": "Bars rarely break; torn boots and dry joints end their life.",
+   "specs": [
+    [
+     "Length with joints, flange to end",
+     "623.7 to 658.8 mm; at rest about 641 mm",
+     "Mazda 1994 workshop manual; a specialist's interchange guide"
+    ],
+    [
+     "Splines",
+     "26 teeth at each end",
+     "this model; estimate from the manual's drawings"
+    ]
+   ],
+   "with": [
+    "dr_inner_race_r",
+    "dr_outer_race_r",
+    "dr_boot_inner_r",
+    "dr_boot_outer_r"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "wheel",
+     "ratio": 1,
+     "axis": [
+      0.9991,
+      0,
+      0.04233
+     ],
+     "at": [
+      -0.1755,
+      2.265,
+      0.3
+     ]
+    },
+    {
+     "k": "link",
+     "from": [
+      null,
+      [
+       -0.1755,
+       2.265,
+       0.3
+      ]
+     ],
+     "to": [
+      "su_hub_rr",
+      [
+       -0.624,
+       2.265,
+       0.281
+      ]
+     ]
+    }
+   ]
+  },
+  "op_torsen_case": {
+   "name": "Torsen unit: case",
+   "group": "Limited slip (option)",
+   "what": "Option on cars with the manual gearbox: a steel case with three windows in place of the open one.",
+   "how": "It is bolted to the ring gear and pushes on six cross gears through their pins. In a bend the cross gears let the outer wheel run faster. When one wheel starts to slip, the slanted teeth press so hard against each other and against the case that friction holds the two sides together, and most of the force goes to the wheel that grips. No plates, no fluid other than the axle oil. The outside follows a photo by Mazda, the measures are an estimate.",
+   "fails": "It hardly wears. If one wheel hangs in the air it helps little, because there must be some grip on both sides.",
+   "specs": [
+    [
+     "Fitted",
+     "1994 and until about March 1995; then a type with gears parallel to the shafts",
+     "one specialist's differential guide; Mazda's 1996 manual calls the later one type B"
+    ],
+    [
+     "Offered",
+     "with option packages A, B, C and R, manual gearbox",
+     "Mazda US brochure, August 1993"
+    ]
+   ],
+   "with": [
+    "dr_ring_gear",
+    "dr_ring_gear_bolts",
+    "op_torsen_cap",
+    "op_torsen_pins"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_cap": {
+   "name": "Torsen unit: end cap",
+   "group": "Limited slip (option)",
+   "what": "The cover of the case on the side away from the ring gear, with the seat of the right bearing.",
+   "how": "It closes the case once the two worm gears are in and carries the bearing of that side. Three screws sunk into its face hold it. Its outline follows a photo by Mazda, the measures are an estimate.",
+   "fails": "If its bearing seat is worn, the bearing creeps on it and the ring gear no longer runs true.",
+   "specs": [
+    [
+     "Fitted",
+     "1994 and until about March 1995; then a type with gears parallel to the shafts",
+     "one specialist's differential guide; Mazda's 1996 manual calls the later one type B"
+    ]
+   ],
+   "with": [
+    "op_torsen_case",
+    "op_torsen_cap_screws",
+    "dr_side_bearing_r"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_cap_screws": {
+   "name": "Torsen unit: cap screws",
+   "group": "Limited slip (option)",
+   "what": "Three screws with sunken heads that hold the end cap.",
+   "how": "They only hold the cap on the case; the force of the engine goes in at the ring gear on the other side. Number and size are an estimate from the photo, where two of them can be seen.",
+   "fails": "A loose screw could touch the housing and leave metal in the oil.",
+   "specs": [
+    [
+     "Seen",
+     "two in the photo, the third is assumed",
+     "photo of the opened unit in Mazda's brochure for Japan, June 1995"
+    ]
+   ],
+   "with": [
+    "op_torsen_cap"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_worm_l": {
+   "name": "Torsen unit: left worm gear",
+   "group": "Limited slip (option)",
+   "what": "A steel gear with slanted teeth on the end of the left output shaft.",
+   "how": "Its bore has teeth for the output shaft. Three cross gears sit round it. The worm can turn them easily, but they can hardly turn the worm: that is what locks the unit when one wheel slips. Number and angle of its teeth are an estimate, chosen so that they mesh.",
+   "fails": "Worn thrust washers beside it make the unit lock less.",
+   "specs": [
+    [
+     "Fitted",
+     "1994 and until about March 1995; then a type with gears parallel to the shafts",
+     "one specialist's differential guide; Mazda's 1996 manual calls the later one type B"
+    ]
+   ],
+   "with": [
+    "op_torsen_gears",
+    "op_torsen_washers",
+    "dr_output_flange_l"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_worm_r": {
+   "name": "Torsen unit: right worm gear",
+   "group": "Limited slip (option)",
+   "what": "A steel gear with slanted teeth on the end of the right output shaft.",
+   "how": "Its bore has teeth for the output shaft. Three cross gears sit round it. The worm can turn them easily, but they can hardly turn the worm: that is what locks the unit when one wheel slips. Number and angle of its teeth are an estimate, chosen so that they mesh.",
+   "fails": "Worn thrust washers beside it make the unit lock less.",
+   "specs": [
+    [
+     "Fitted",
+     "1994 and until about March 1995; then a type with gears parallel to the shafts",
+     "one specialist's differential guide; Mazda's 1996 manual calls the later one type B"
+    ]
+   ],
+   "with": [
+    "op_torsen_gears",
+    "op_torsen_washers",
+    "dr_output_flange_r"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_washers": {
+   "name": "Torsen unit: thrust washers",
+   "group": "Limited slip (option)",
+   "what": "Thin rings between and beside the two worm gears.",
+   "how": "The slanted teeth push the worm gears sideways against these washers. The friction there is part of the locking effect, so their thickness and finish matter. Their size here is an estimate.",
+   "fails": "Worn washers let the worm gears wander and weaken the lock.",
+   "specs": [
+    [
+     "Size",
+     "not known, drawn to fit",
+     "estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen_worm_l",
+    "op_torsen_worm_r"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_gears": {
+   "name": "Torsen unit: cross gears",
+   "group": "Limited slip (option)",
+   "what": "Three pairs of small gears that lie across the shafts, one pair in each window.",
+   "how": "The slanted teeth in the middle of each one mesh with the worm gear of one wheel, the straight teeth at both ends mesh with its partner in the pair. If one wheel wants to run faster, the other must run slower by the same amount, as in the open type. The layout follows the photo of the opened unit; numbers of teeth are an estimate.",
+   "fails": "Chipped teeth make a knock once a turn in bends.",
+   "specs": [
+    [
+     "Layout",
+     "pairs of gears with slanted teeth in the middle, straight ones at the ends",
+     "photo of the opened unit in Mazda's brochure for Japan, June 1995"
+    ]
+   ],
+   "with": [
+    "op_torsen_pins",
+    "op_torsen_worm_l",
+    "op_torsen_worm_r",
+    "op_torsen_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen_pins": {
+   "name": "Torsen unit: pins of the cross gears",
+   "group": "Limited slip (option)",
+   "what": "Six polished pins on which the cross gears turn.",
+   "how": "Each goes through the solid part of the case beside a window, through one cross gear and into the case again. Through them the case drives the gears. Their ends can be seen in the photo as pairs of holes in the case; the thickness is an estimate.",
+   "fails": "A worn pin lets its gear tilt, and the teeth then wear on one side.",
+   "specs": [
+    [
+     "Seen",
+     "two holes side by side next to each window",
+     "photo of the opened unit in Mazda's brochure for Japan, June 1995"
+    ]
+   ],
+   "with": [
+    "op_torsen_gears",
+    "op_torsen_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "dr_diff_case": {
+   "name": "Differential case",
+   "group": "Differential: gears in the case",
+   "what": "The hollow iron cage that is bolted to the ring gear and turns with it.",
+   "how": "It carries the shaft with the two small gears, which push on the two side gears. When you drive straight, all of it turns as one lump. In a bend the small gears start to roll, so the outer wheel can run faster by as much as the inner one runs slower. The windows let you put the gears in and let oil reach them. This is the open type; as an extra, cars with the manual gearbox could have a Torsen, whose slanted gears hold the two wheels together when one starts to slip.",
+   "fails": "With the open type a rear wheel that lifts or stands on ice spins and the other one gets no force.",
+   "specs": [
+    [
+     "Limited slip option",
+     "Torsen",
+     "Mazda US brochure, August 1993"
+    ]
+   ],
+   "with": [
+    "dr_ring_gear",
+    "dr_spider_shaft",
+    "dr_side_bearing_l",
+    "dr_side_bearing_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   }
+  }
+ }
+}

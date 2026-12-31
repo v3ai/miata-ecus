@@ -11,7 +11,15 @@ Places in the bay are taken from Mazda's photo of the 1995 car from above, scale
 Everything on the engine is written in the engine's own y, with cylinder 1 at 0.075, and moved as a whole at the end (EY); body-mounted pieces are written in car axes.
 """
 from lib import *
+from engine_if import COMB, VALLEY_Z, DECK_Z
+import os
 reset()
+_lathe = lathe
+def lathe(profile, *a, closed=False, **k):
+    """Turned piece; a profile that does not start or end on the axis gets a flat end there, so that every piece is a closed solid."""
+    p = list(profile)
+    if not closed: p = ([(p[0][0], 0)] if p[0][1] > 1e-7 else []) + p + ([(p[-1][0], 0)] if p[-1][1] > 1e-7 else [])
+    return _lathe(p, *a, closed=closed, **k)
 PX, PZ = -.084, .6045
 EY = CYL_Y[0] - .075; CYL_Y = [y - EY for y in CYL_Y]                      # engine's own y
 X, Y, Z = V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1))
@@ -54,12 +62,12 @@ def clip(c, axis, r, ear, w=.008):
 def rbox(c, size, M, material, bev=.0005):
     """Box with its edges along the columns of M (three unit vectors)."""
     R = Matrix([V(m) for m in M]).transposed(); return box(c, size, material, bev, 1, rot=R)
-def screwclamp(c, axis, r, ear, w=.012):
+def screwclamp(c, axis, r, ear, w=.012, q='zinc'):
     """Wide band clamp with a cross screw and its nut, on the big air hoses."""
     a = V(axis).normalized(); e = V(ear); e = (e - a * e.dot(a)).normalized(); s = a.cross(e); c = V(c)
-    o = [ring(c, a, r + .0012, r - .0003, w, 'zinc', 48, .0003)] + [ring(c + a * w * k, a, r + .0018, r, .0014, 'zinc', 48, .0003) for k in (-.32, .32)]
-    for k in (-1, 1): o.append(pri(w * .9, .013, .002, c + e * (r + .0055) + s * k * .0065, .0016, s, a, 'zinc', .0003))
-    q = c + e * (r + .0065); return join(o + [cyl(q - s * .016, q + s * .013, .0021, 'zinc', 10), cyl(q + s * .013, q + s * .017, .0045, 'zinc', 14, bevel=.0008), rbox(q - s * .0095, (.004, .007, .007), (s, a, e), 'zinc')])
+    o = [ring(c, a, r + .0012, r - .0003, w, q, 48, .0003)] + [ring(c + a * w * k, a, r + .0018, r, .0014, q, 48, .0003) for k in (-.32, .32)]
+    for k in (-1, 1): o.append(pri(w * .9, .013, .002, c + e * (r + .0055) + s * k * .0065, .0016, s, a, q, .0003))
+    h = c + e * (r + .0065); return join(o + [cyl(h - s * .016, h + s * .013, .0021, q, 10), cyl(h + s * .013, h + s * .017, .0045, q, 14, bevel=.0008), rbox(h - s * .0095, (.004, .007, .007), (s, a, e), q)])
 def sock(at, out, up, pins=2, w=None, h=.0125, d=.019, material='black_plastic', latch=True):
     """Fixed half of a sealed plug: shroud, floor, pins, catch."""
     out, up = V(out).normalized(), V(up); up = (up - out * up.dot(out)).normalized(); u = up.cross(out); at = V(at); w = w or .0085 + .0048 * pins
@@ -90,14 +98,78 @@ def screw(at, axis, d=.005, L=.012, material='zinc_yellow'):
     a, u, w = _fr(V(axis).normalized()); at = V(at); o = [lathe([(0, 0), (0, d * .95), (d * .35, d * .9), (d * .6, d * .6), (d * .65, 0)], at, a, 16, material), cyl(at - a * L, at + a * .0004, d / 2, material, 10)]
     return join(o + [rbox(at + a * d * .60, (d * A, d * B, d * .14), (u, w, a), 'steel_dark', 0) for A, B in ((1, .16), (.16, 1))])
 
+WR = .0035                                          # plug leads: the wire is 7 mm thick
+def printed(P, s0, words, size, col='zinc_yellow', up=(0, 0, 1), r=WR):
+    """Print along the top of a wire: the letters are bent round the wire and follow its path from the length s0 on."""
+    o = text(words, (0, 0, 0), size, (1, 0, 0), (0, 1, 0), .00008, col, align='LEFT'); d = [0]; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
+    for h in (-.0009, 0, .0009): bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, h, 0), plane_no=(0, 1, 0))          # so that long strokes follow the round of the wire
+    bm.to_mesh(o.data); bm.free(); P = P[::-1]
+    for a, b in zip(P, P[1:]): d.append(d[-1] + (b - a).length)
+    for v in o.data.vertices:
+        q = max(0, min(d[-1] - 1e-6, s0 + v.co.x)); i = max(k for k in range(len(d)) if d[k] <= q); i = min(i, len(P) - 2); t = (P[i + 1] - P[i]).normalized(); c = P[i].lerp(P[i + 1], (q - d[i]) / (d[i + 1] - d[i])); w = V(up).cross(t).normalized(); n = t.cross(w)
+        an = v.co.y / r; v.co = c + (n * math.cos(an) + w * math.sin(an)) * (r + .00006 + v.co.z)
+    return o
+def dome(r, z0, k=7): return [(z0 + r * math.sin(math.pi / 2 * i / k), r * math.cos(math.pi / 2 * i / k) if i < k else 0) for i in range(k + 1)]
+def lead(n, y, F, d, T, e, mid, sleeve):
+    """Plug lead n: boot on the plug at y with its neck along d, boot on the coil tower T (top) with its neck along e, wire over the points mid. F: height of the cover's valley."""
+    c = V((0, y, F + .0098)); d, T, e = V(d).normalized(), V(T), V(e).normalized()
+    # plug boot: one rubber moulding; its flat disc lies on the cover and shuts the well, the plug's neck of porcelain sits in its lower end
+    b = lathe([(.6192, 0), (.6192, .0084), (.6205, .0094), (.6300, .0098), (.6700, .0092), (.7000, .0092), (.7035, .0100), (.7040, .0128), (.7060, .0130), (.7070, .0122), (.7090, .0122), (.7100, .0130), (.7120, .0130), (F - .0008, .0122), (F + .0001, .0124), (F + .0001, .0183), (F + .0006, .01875), (F + .0024, .01875), (F + .0030, .0182), (F + .0030, .0150), (F + .0046, .0147), (F + .0048, .0126), (F + .0062, .0123), (F + .0064, .0114)] + dome(.0114, F + .0070, 7), (0, y, 0), Z, 40, 'rubber')
+    union(b, lathe([(0, 0), (0, .0088), (.0175, .0088), (.0185, .0084), (.0187, .0072), (.0275, .0068), (.0285, .0060), (.0285, 0)], c, d, 24, 'rubber'))
+    cut(b, [lathe([(.6100, 0), (.6100, .0060), (.6200, .0058), (.6420, .0053), (.6440, .0042), (.6560, .0042), (.6570, .0021), (.7250, .0021), (.7265, 0)], (0, y, 0), Z, 20, 'rubber'), lathe([(-.0005, 0), (-.0005, .0016), (.0098, .0016), (.0100, WR + .00005), (.0300, WR + .00005), (.0300, 0)], c, d, 20, 'rubber')])
+    rod_ = [lathe([(.6432, .0032), (.6432, .0040), (.6558, .0040), (.6558, 0), (.6528, 0), (.6528, .0032)], (0, y, 0), Z, 16, 'brass', closed=True), cyl((0, y, .6557), (0, y, F + .0090), .0019, 'steel', 12)]        # clip on the plug's terminal and the rod up to the wire
+    mk = [text(str(n), (.0166 if n != 3 else .0163, y + .0010, F + .0030), .0036, (0, 1, 0), (-1, 0, 0), .0002, 'rubber'), box((0, y, F + .01835), (.0100, .0006, .0004), 'rubber', 0), cyl((0, y - .0108, F + .0075), (0, y - .0125, F + .0075), .0013, 'rubber', 10, bevel=.0003)]
+    # coil boot: skirt over the tower, round cap, neck with a step
+    k = lathe([(-.0285, 0), (-.0285, .0119), (-.0275, .0122), (-.0060, .0116), (0, .0114)] + dome(.0114, .0006, 7), T, Z, 32, 'rubber')
+    union(k, lathe([(0, 0), (0, .0092), (.0190, .0088), (.0194, .0095), (.0208, .0095), (.0212, .0084), (.0372, .0070), (.0380, .0064), (.0380, 0)], T, e, 24, 'rubber'))
+    cut(k, [lathe([(-.0300, 0), (-.0300, .0088), (-.0150, .0088), (-.0148, .0032), (-.0010, .0032), (-.0010, 0)], T, Z, 24, 'rubber'), lathe([(-.0020, 0), (-.0020, .0016), (.0148, .0016), (.0150, WR + .00005), (.0400, WR + .00005), (.0400, 0)], T, e, 20, 'rubber')])
+    kc = [cyl(T + V((0, 0, -.0240)), T + V((0, 0, -.0012)), .0020, 'brass', 12)]; w_ = V((-e.y, e.x, 0)).normalized(); u_ = -w_ if w_.x < 0 else w_; up = u_.cross(-e) if u_.cross(-e).z > 0 else -u_.cross(-e); v_ = Z.cross(u_).normalized()
+    kc.append(text(str(n), T + e * .0125 + up * .0091, .0085, u_, v_ - Z * v_.dot(up) / max(.2, up.z), .0002, 'rubber'))
+    # the wire: thick jacket, thin resistance core
+    P = smooth_path([c + d * .0102, c + d * .0200, c + d * .0290] + [V(q) for q in mid] + [T + e * .0400, T + e * .0260, T + e * .0152], 8); core = [c + d * .0004] + P + [T + e * .0004]
+    o = [b, *rod_, *mk, k, *kc, tube(P, WR, 'rubber', 16, wall=WR - .0010), tube(core, .00095, 'steel_dark', 8)]
+    if not sleeve:
+        L = sum((q - p).length for p, q in zip(P, P[1:])); s_ = .034
+        while s_ + .050 < L - .034: o.append(printed(P, s_, f'{n}   R-16-AIRP-8  -W-', .0036)); s_ += .088
+    else:       # split corrugated sleeve where the wire lies on the end of the cover
+        Q = P[P.index(next(p for p in P if (p - c).length > .0290)):]; Q = [p for p in Q if (p - T).length > .0385]; D = [0]
+        for p, q in zip(Q, Q[1:]): D.append(D[-1] + (q - p).length)
+        m = int(D[-1] / .00055); R = []
+        for i in range(m + 1):
+            g = D[-1] * i / m; j = max(0, min(len(Q) - 2, sum(1 for h in D if h <= g) - 1)); R.append(Q[j].lerp(Q[j + 1], (g - D[j]) / (D[j + 1] - D[j])))
+        o.append(tube(R, [(.0058, .0058, .0048, .0048)[i % 4] for i in range(m + 1)], 'black_plastic', 14, wall=.0008))
+    part(f'in_lead_{n}', *o)
+def solenoid(name, at, up, out, nip, size=1.0, brk=None):
+    """Small vacuum solenoid: steel yoke, moulded coil body, head with two pipes, two-pin plug. nip: directions of the two pipes."""
+    up, out = V(up).normalized(), V(out).normalized(); s = up.cross(out); at = V(at); q = 'black_plastic'; k = size
+    o = [cyl(at - up * .015 * k, at + up * .013 * k, .0098 * k, q, 24, bevel=.0008)] + [plate(rr(.024 * k, .021 * k, .002), .0016, at + up * z * k, s, out, (), 'zinc', .0003) for z in (-.0158, .0138)] + [plate(rr(.021 * k, .031 * k, .001), .0016, at - out * .0112 * k - up * .001 * k, s, up, (), 'zinc', .0003)]
+    o += [cyl(at + up * .0145 * k, at + up * .0235 * k, .0080 * k, q, 22, bevel=.0010), cyl(at - up * .0165 * k, at - up * .0205 * k, .0060 * k, q, 18, bevel=.0010), box(at + out * .010 * k, [abs(out[i]) * .009 + abs(up[i]) * .016 + abs(s[i]) * .014 for i in range(3)], q, .0010), sock(at + out * .0130 * k - up * .002, out, up, 2, .0165, .0120, .0165)]
+    tips = []
+    for d, h in zip(nip, (.0200, .0240)):
+        d = V(d).normalized(); p = at + up * h * k; o.append(barb(p + d * .0060 * k, d, .0029, .0165, q)); tips.append(p + d * .019)
+    part(name, *o, *(brk or [])); return tips
+def inj(i):
+    M = frame(ip(CYL_Y[i], 0), AX, AP); L = lambda pr, m, seg=32, c=True: xf(lathe(pr, (0, 0, 0), Z, seg, m, closed=c), M)
+    body = [L([(.0025, .0022), (.0025, .0050), (.0035, .0054), (.0110, .0054), (.0125, .0064), (.021, .0064), (.022, .0085), (.026, .0088), (.027, .0104), (.0275, .0107), (.0445, .0107), (.046, .0103), (.046, .0050), (.044, .0050), (.044, .0096), (.0285, .0096), (.0285, .0050), (.014, .0046), (.004, .0034)], 'steel', 40), L([(-.006, .0018), (-.006, .0040), (-.005, .0044), (.0035, .0044), (.0035, .0018)], 'steel_dark'), L([(-.0075, .0026), (-.0075, .0046), (-.0035, .0050), (-.0035, .0044), (-.006, .0044)], 'wire_Y', 24),
+            L([(.046, .0050), (.046, .0098), (.0475, .0102), (.052, .0102), (.0535, .0080), (.0535, .0050)], 'leather_tan'), L([(.044, .0034), (.044, .0050), (.0585, .0050), (.0590, .0062), (.0605, .0062), (.0605, .0048), (.0640, .0048), (.0640, .0062), (.0655, .0062), (.0670, .0050), (.0670, .0034)], 'steel', 28), L([(.0355, .0010), (.0355, .0048), (.044, .0048), (.044, .0024), (.058, .0024), (.058, .0010)], 'steel')]
+    body += [xf(sock((.0080, 0, .0495), (1, 0, .28), (-.28, 0, 1), 2, .0165, .0110, .0170, 'leather_tan'), M)] + [xf(box((0, k * .0080, .0245), (.004, .0025, .004), 'steel', .0005), M) for k in (-1, 1)]
+    part(f'in_inj_{i + 1}', *body)
+    part(f'in_inj_seal_{i + 1}', L([(.0036, .0052), (.0036, .0063), (.0050, .0069), (.0085, .0069), (.0100, .0063), (.0100, .0052)], 'rubber', 28), xf(ring((0, 0, .0622), Z, .0066, .0047, .0024, 'rubber', 28, .0008), M))
+    part(f'in_inj_coil_{i + 1}', xf(ring((0, 0, .0365), Z, .0092, .0064, .0125, 'copper', 36, .0008), M), *[xf(ring((0, 0, z), Z, .0094, .0055, .0014, 'natural_plastic', 36, .0003), M) for z in (.0294, .0434)], xf(ring((0, 0, .0365), Z, .0064, .0055, .0140, 'natural_plastic', 28, .0002), M))
+    part(f'in_inj_needle_{i + 1}', L([(-.0085, 0), (-.0085, .0009), (-.0064, .0009), (-.0054, .0016), (-.0038, .0017), (.0000, .0013), (.0180, .0013), (.0185, .0017), (.0220, .0017), (.0225, .0013), (.0290, .0013), (.0292, .0046), (.0350, .0046), (.0352, .0030), (.0352, 0)], 'steel_polished', 20, False))
+    part(f'in_inj_spring_{i + 1}', xf(spring((0, 0, .0354), (0, 0, .0460), .0017, .0005, 7, 'steel', 6), M))
+
+if YEAR < 1994:                                     # the 1.6 has another intake from the air box to the ports; it is built there out of the same helpers
+    f90 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intake_1990.py'); exec(compile(open(f90).read(), f90, 'exec')); raise SystemExit
+
 # ------------------------------------------------------------------------------------------------ intake manifold
 YE = [.045, .120, .198, .272]                       # where the runners leave the plenum
-RL = [(-.084, .6045, 0), (-.122, .599, 0), (-.175, .582, .10), (-.228, .573, .28), (-.270, .590, .48), (-.290, .632, .68), (-.285, .680, .86), (-.260, .710, 1), (-.225, .715, 1)]
+RL = [(-.084, .6045, 0), (-.122, .6036, 0), (-.175, .584, .10), (-.228, .573, .28), (-.272, .590, .48), (-.295, .628, .68), (-.291, .667, .86), (-.264, .691, 1), (-.228, .695, 1)]
 def rpath(i, ext=0):
     a, b = CYL_Y[i], YE[i]; p = [(x, a + (b - a) * f, z) for x, z, f in RL]
     if ext: p = [(PX + ext, a, PZ)] + p
     return smooth_path(p, 5)
-def rshape(wall): return lambda t: (.0295 - .0055 * min(1, t / .45) - wall, .0195 + .0045 * min(1, t / .45) - wall, 2.6 - .6 * min(1, t / .4))
+def rshape(wall): return lambda t: (.0295 - .0055 * min(1, t / .45) + .0036 * min(1, max(0, (t - .5) / .35)) - wall, .0195 + .0045 * min(1, t / .45) + .0030 * min(1, max(0, (t - .5) / .35)) - wall, 2.6 - .6 * min(1, t / .4))
 PLC = (-.238, .690)
 def dsec(y, hw, hh, e=2.8, cx=PLC[0], cz=PLC[1], n=40):
     q = 2 / e; return [(cx + hw * math.copysign(abs(math.cos(TAU * k / n)) ** q, math.cos(TAU * k / n)), y, cz + hh * math.copysign(abs(math.sin(TAU * k / n)) ** q, math.sin(TAU * k / n))) for k in range(n)]
@@ -144,9 +216,9 @@ def b_manifold():
     tools = [inn, big_((PX + .099, .21, .64), (.2, .6, .4)), big_((TX, TF - .05, TZ), (.2, .1, .2)), cyl((TX, TF - .015, TZ), (TX, TF + .035, TZ), .0290, seg=48), big_((TX - .038, TF + .005, TZ), (.009, .05, .022)),
              big_((EGRP[0], EGRP[1] + .01, EGRP[2]), (.075, .02, .060)), cyl((EGRP[0] - .010, .31, EGRP[2]), (EGRP[0] - .014, .262, EGRP[2] + .004), .009, seg=24), tube(smooth_path([(EGRP[0] + .014, .315, .674)] + EGC + [(GASP[0], .41, .584)], 4), .0075, seg=14),
              big_((GASP[0], GASP[1] + .01, GASP[2]), (.08, .02, .08))]
-    tools += [cyl((PX - .03, y, z), (PX + .01, y, z), .0044, seg=16) for y, z in FB] + [cyl((x, y, z - .015), (x, y, z + .013), .005, seg=16) for x, y, z in FEET] + [big_((-.262, .218, .533), (.05, .08, .030))] + [cyl((x, y, z - .010), (x, y, z + .010), .0033, seg=12) for x, y, z in POST] + [cyl((PX - .0147, y, z), (PX - .026, y, z), .0085, seg=20) for y, z in FB]
+    tools += [cyl((PX - .03, y, z), (PX + .01, y, z), .0044, seg=16) for y, z in FB] + [cyl((x, y, z - .015), (x, y, z + .013), .005, seg=16) for x, y, z in FEET] + [big_((-.262, .218, .533), (.05, .08, .030))] + [cyl((x, y, z - .010), (x, y, z + .010), .0033, seg=12) for x, y, z in POST] + [cyl((PX - .0147, y, z), (PX - (.026 if z > PZ else .0245), y, z), .0085 if z > PZ else .0081, seg=20) for y, z in FB] + [cyl(V((-.080, y, .620)) - V((-.53, 0, .85)) * .006, V((-.080, y, .620)) + V((-.53, 0, .85)) * .034, .0083, seg=24) for y in CYL_Y]
     cut(m, tools)
-    part('in_manifold', m, barb((-.196, .235, .738), (.75, 0, .66), .0085, .026, 'zinc'), barb((-.200, .281, .734), (.35, 1, .12), .0062, .034, 'zinc'), barb((-.193, .186, .717), (.9, 0, .45), .0030, .016), barb((-.198, .032, .712), (.9, 0, .43), .0030, .016), barb((-.198, .050, .712), (.9, 0, .43), .0030, .016), barb((-.255, .297, .705), Y, .0030, .018),
+    part('in_manifold', m, barb((-.196, .235, .738), (.75, 0, .66), .0058, .026, 'zinc'), barb((-.200, .281, .734), (.35, 1, .12), .0062, .034, 'zinc'), barb((-.193, .186, .717), (.9, 0, .45), .0030, .016), barb((-.198, .032, .712), (.9, 0, .43), .0030, .016), barb((-.198, .050, .712), (.9, 0, .43), .0030, .016), barb((-.255, .297, .705), Y, .0030, .018),
          cyl((-.190, .150, .655), (-.1865, .150, .655), .0105, 'steel', 24, bevel=.0006))
 b_manifold()
 part('in_manifold_gasket', plate(flange_outline(-.0008), .0011, (PX - .00055, 0, 0), Y, Z, [port_oval(y, .0262, .0162) for y in CYL_Y] + [(y, z, .0045) for y, z in FB] + [round_poly([((a + b) / 2 - .009, PZ - .009), ((a + b) / 2 + .009, PZ - .009), ((a + b) / 2 + .009, PZ + .004), ((a + b) / 2 - .009, PZ + .004)], .003) for a, b in zip(CYL_Y, CYL_Y[1:])], 'gasket', .0001))
@@ -165,16 +237,19 @@ b_brace()
 TM, TF = TF, -.035; SY = -.070; BR = .0275; YF = -.107                                            # shaft y, bore radius (55 mm), front lip
 TB_B = [(TX + a, TZ + b) for a, b in ((-.039, .037), (.039, .037), (-.039, -.037), (.039, -.037))]
 def b_throttle():
-    s = [cyl((TX, YF + .020, TZ), (TX, TF - .004, TZ), .0355, seg=48), plate(TBO, .013, (0, TF - .0065, 0), X, Z), cyl((TX - .054, SY, TZ), (TX + .050, SY, TZ), .0125, seg=24), cyl((TX + .038, SY, TZ), (TX + .050, SY, TZ), .021, seg=32), box((TX + .003, -.066, TZ - .041), (.092, .046, .012), bevel=.003), box((TX, -.062, TZ + .038), (.066, .022, .010), bevel=.003),
-         cyl((TX - .008, -.078, TZ + .041), (TX + .012, -.078, TZ + .041), .0075), cyl((TX - .046, -.050, TZ + .034), (TX - .022, -.050, TZ + .034), .0065), box((TX - .044, -.060, TZ + .010), (.014, .030, .008), bevel=.002)]
-    s += [cyl((x, -.094 if z > TZ else -.060, z), (x, -.04, z), .0088, seg=20) for x, z in TB_B]
+    s = [cyl((TX, YF + .020, TZ), (TX, TF - .004, TZ), .0350, seg=48), plate(TBO, .013, (0, TF - .0065, 0), X, Z), cyl((TX - .054, SY, TZ), (TX + .050, SY, TZ), .0125, seg=24), cyl((TX + .038, SY, TZ), (TX + .050, SY, TZ), .021, seg=32), box((TX + .003, -.066, TZ - .041), (.092, .046, .012), bevel=.003)]
+    s += [cyl((x, (-.0605 if z < TZ else -.0635), z), (x, -.04, z), .0098, seg=24) for x, z in TB_B]                                          # pads under the four nuts
+    s += [box((TX + .017, -.0500, TZ + .0405), (.056, .026, .0145), bevel=.004), cyl((TX - .060, -.0500, TZ + .0475), (TX - .006, -.0500, TZ + .0475), .0100, seg=28), cyl((TX - .002, -.072, TZ + .0395), (TX - .002, -.038, TZ + .0445), .0080, seg=20),       # flat top, cross boss with its plugged hole, hump over the bore
+          plate([(-.090, TZ + .031), (-.044, TZ + .046), (-.044, TZ + .028), (-.090, TZ + .024)], .0055, (TX - .018, 0, 0), Y, Z, bevel=.001), plate([(-.086, TZ + .030), (-.044, TZ + .040), (-.044, TZ + .026), (-.086, TZ + .024)], .0050, (TX + .022, 0, 0), Y, Z, bevel=.001),      # ribs to the front collar
+          cyl((TX - .060, -.0800, TZ + .0235), (TX - .022, -.0800, TZ + .0235), .0056, seg=18), box((TX - .036, -.066, TZ + .016), (.010, .030, .018), bevel=.003), box((TX - .0375, -.0500, TZ - .004), (.021, .030, .040), bevel=.004),                                                              # boss that holds the end of the return spring
+          plate([(TX - .026, -.052), (TX - .026, -.0985), (TX - .058, -.0985), (TX - .0615, -.0940), (TX - .0600, -.0830), (TX - .046, -.052)], .0070, (0, 0, TZ - .0130), X, Y, bevel=.0012), cyl((TX - .0530, -.0905, TZ - .018), (TX - .0530, -.0905, TZ - .0065), .0068, seg=20)]          # lug of the stop screw
     b = cast(s, .0017, 4, 24000)
     lip = lathe([(0, .0315), (0, .0325), (.0015, .0338), (.003, .0338), (.0045, .0325), (.024, .0325), (.024, .029), (0, .029)], (TX, YF, TZ), Y, 64, 'mach_alu', closed=True)
     t = [cyl((TX, YF - .01, TZ), (TX, TF + .01, TZ), BR, seg=96), box((TX, TF + .02, TZ), (.2, .04, .2), bevel=0), cyl((TX - .07, SY, TZ), (TX + .07, SY, TZ), .0048, seg=24), cyl((TX + .046, SY, TZ), (TX + .07, SY, TZ), .0145, seg=32),
          box((TX - .038, -.040, TZ), (.009, .03, .022), bevel=.002), box((TX - .038, -.048, TZ - .028), (.009, .012, .060), bevel=.002),     # idle air on its way back to the manifold
          tube([(TX + .012, -.092, TZ - .020), (TX + .012, -.088, TZ - .055)], .006, seg=16)]                                                    # idle air taken off in front of the plate
-    cut(b, t + [cyl((x, -.12, z), (x, .0, z), .0044, seg=16) for x, z in TB_B])
-    part('in_tb_body', b, lip, barb((TX - .052, -.050, TZ + .034), -X, .0032, .016, 'cast_alu'))
+    cut(b, t + [cyl((x, -.12, z), (x, .0, z), .0044, seg=16) for x, z in TB_B] + [cyl((TX - .07, -.0500, TZ + .0475), (TX - .046, -.0500, TZ + .0475), .0062, seg=20), cyl((TX - .0530, -.0905, TZ - .03), (TX - .0530, -.0905, TZ), .0021, seg=12)])
+    part('in_tb_body', b, lip, cyl((TX - .0555, -.0500, TZ + .0475), (TX - .0500, -.0500, TZ + .0475), .0063, 'steel_dark', 20, bevel=.0008), cyl((TX - .0640, -.0800, TZ + .0235), (TX - .0560, -.0800, TZ + .0235), .0022, 'steel', 12, bevel=.0003), text('R5', (TX - .0385, -.0890, TZ - .00955), .0060, X, Y, .0003, 'cast_alu'))
 b_throttle()
 shaft = cyl((TX - .076, SY, TZ), (TX + .058, SY, TZ), .0045, 'steel', 24, bevel=.0005); cut(shaft, [box((TX, SY - .0040, TZ), (.0545, .0075, .02), bevel=0)])
 part('in_tb_shaft', shaft, box((TX + .057, SY, TZ), (.010, .0072, .0036), 'steel', .0004), box((TX - .075, SY, TZ), (.004, .0072, .0072), 'steel', .0004))
@@ -182,7 +257,7 @@ PA = math.radians(6); PN = V((0, -math.cos(PA), math.sin(PA))); PW = PN.cross(X)
 part('in_tb_plate', loft([[V((TX, SY, TZ)) + PN * d + X * math.cos(TAU * k / 72) * (BR - .00025) + PW * math.sin(TAU * k / 72) * (BR / math.cos(PA) - .0003) for k in range(72)] for d in (.0001, .0019)], 'brass'))
 part('in_tb_plate_screws', *[xf(screw((0, 0, 0), Z, .0036, .0065), frame(V((TX + k * .012, SY, TZ)) + PN * .0019, PN, X)) for k in (-1, 1)])
 part('in_tb_bearings', *[ring((TX + x, SY, TZ), X, .0075, .0046, w, m, 24, .0003) for x, w, m in ((-.050, .007, 'steel'), (-.0555, .003, 'rubber'), (.041, .007, 'steel'), (.0455, .0025, 'rubber'))])
-part('in_tb_spring', spring((TX - .056, SY, TZ), (TX - .071, SY, TZ), .0105, .0016, 6.5, 'steel_dark', 8, ends=.5), tube([(TX - .057, SY, TZ - .0105), (TX - .056, SY + .012, TZ - .013), (TX - .054, SY + .016, TZ - .008)], .0008, 'steel_dark', 8), cyl((TX - .056, SY, TZ), (TX - .070, SY, TZ), .0075, 'black_plastic', 24))
+part('in_tb_spring', spring((TX - .0545, SY, TZ), (TX - .0672, SY, TZ), .0118, .0014, 8, 'steel', 8, ends=.5), tube([(TX - .0585, SY - .0060, TZ + .0102), (TX - .0600, -.0772, TZ + .0200), (TX - .0600, -.0772, TZ + .0300)], .00075, 'steel', 8), cyl((TX - .056, SY, TZ), (TX - .070, SY, TZ), .0075, 'black_plastic', 24))
 def b_cam():
     c = (TX - .0745, SY, TZ); q = lambda r, d: (r * math.cos(math.radians(d)), r * math.sin(math.radians(d)))     # in the y-z plane, 0 = +y (rear)
     out = [q(.026, d) for d in range(-35, 126, 7)] + [q(.024, 134), q(.014, 160), q(.011, 200), q(.012, 245), q(.013, 290)]
@@ -190,11 +265,11 @@ def b_cam():
     o = [plate(out, .0018, (c[0] + dx, c[1], c[2]), Y, Z, [win, (0, 0, .0036)], 'zinc_yellow', .0004) for dx in (-.0028, .0028)]
     o.append(plate([q(.0225, d) for d in range(-33, 124, 7)] + [q(.012, 160), q(.010, 245)], .0042, c, Y, Z, [win, (0, 0, .0036)], 'zinc_yellow', .0002))
     e = q(.0215, 128); o.append(cyl((c[0] - .005, c[1] + e[0], c[2] + e[1]), (c[0] + .005, c[1] + e[0], c[2] + e[1]), .0035, 'zinc', 16, bevel=.0004))
-    return join(o + [nut((TX - .0785, SY, TZ), -X, .006), box((TX - .068, SY - .004, TZ - .016), (.010, .008, .0025), 'zinc_yellow', .0005), box((TX - .0665, SY - .004, TZ - .021), (.0022, .008, .012), 'zinc_yellow', .0005)])
+    return join(o + [nut((TX - .0785, SY, TZ), -X, .006), box((TX - .0688, -.0830, TZ + .0055), (.0020, .0270, .0085), 'zinc_yellow', .0004), box((TX - .0605, -.0905, TZ + .0086), (.0180, .0085, .0020), 'zinc_yellow', .0004)])
 part('in_tb_cam', b_cam())
-part('in_tb_stop', bolt((TX - .058, SY - .014, TZ - .0225), -Y, .0045, .016, 'zinc', False), nut((TX - .058, SY - .0135, TZ - .0225), Y, .0045, 'zinc'), box((TX - .053, SY - .009, TZ - .021), (.018, .007, .010), 'cast_alu', .0015))
+part('in_tb_stop', bolt((TX - .0530, -.0905, TZ + .0030), Z, .004, .030, 'zinc_yellow', False), nut((TX - .0530, -.0905, TZ - .0062), Z, .004, 'zinc_yellow'))
 part('in_tb_gasket', plate(TBO, .0008, (0, TF + .0004, 0), X, Z, [(TX, TZ, .0288), [(TX - .0435, TZ - .011), (TX - .0335, TZ - .011), (TX - .0335, TZ + .011), (TX - .0435, TZ + .011)]] + [(x, z, .0047) for x, z in TB_B], 'gasket', .0001))
-part('in_tb_bolts', *[bolt((x, -.0945, z), -Y, .008, .078) for x, z in TB_B[:2]], *[o for x, z in TB_B[2:] for o in (nut((x, -.0605, z), -Y, .008), cyl((x, -.076, z), (x, -.018, z), .004, 'zinc_yellow', 12))])
+part('in_tb_bolts', *[o for x, z in TB_B for y in [-.0637 if z > TZ else -.0607] for o in (nut((x, y, z), -Y, .008), ring((x, y - .0008, z), Y, .0092, .0042, .0014, 'zinc_yellow', 24, .0002), cyl((x, y - .0125, z), (x, -.018, z), .004, 'zinc_yellow', 14, bevel=.0005))])
 def b_tps():        # throttle sensor: housing with cap, wiper on the shaft, track
     x0 = TX + .0502
     h = join([cyl((x0, SY, TZ), (x0 + .016, SY, TZ), .0205, 'black_plastic', 48, bevel=.0012), plate(round_poly([(SY - .031, TZ - .007), (SY - .024, TZ - .010), (SY + .024, TZ - .004), (SY + .031, TZ + .001), (SY + .031, TZ + .007), (SY + .024, TZ + .010), (SY - .024, TZ + .004), (SY - .031, TZ + .001)], .004), .005, (x0 + .0025, 0, 0), Y, Z, (), 'black_plastic')])
@@ -219,8 +294,9 @@ def b_bac():
     part('in_bac_gasket', plate(rr(.094, .044, .004), .0007, (TX + .004, -.066, TZ - .0469), X, Y, [[(-.044, .006), (-.024, .006), (-.024, .016), (-.044, .016)], (.008, -.021, .0065)], 'rubber', .0001))
     part('in_bac_screws', *[screw((x, y, IZ + .003), -Z, .0055, .020, 'zinc') for x, y in bs])
     c = V((IX - .030, IY - .004, IZ))
-    can = lathe([(0, .0125), (0, .0192), (.002, .0200), (.036, .0200), (.040, .0185), (.041, .010), (.044, .0095), (.044, 0), (.042, 0), (.0395, .0085), (.0385, .017), (.036, .0187), (.003, .0187), (.003, .0125)], c, -X, 48, 'black_paint')
-    part('in_bac_case', can, sock(c + V((-.016, -.0085, -.0185)), (0, -.45, -.9), X, 2, .019, .015, .020), plate(rr(.012, .009, .001), .0004, c + V((-.030, 0, 0)) + V((0, -.96, .28)) * .0201, X, V((0, .28, .96)), (), 'label_white', .0001), box(c + V((-.016, -.006, -.016)), (.018, .014, .012), 'black_plastic', .002))
+    can = lathe([(0, .0125), (0, .0192), (.002, .0200), (.036, .0200), (.040, .0185), (.041, .010), (.044, .0095), (.044, 0), (.042, 0), (.0395, .0085), (.0385, .017), (.036, .0187), (.003, .0187), (.003, .0125)], c, -X, 48, 'black_paint', closed=True)
+    plugfoot = box(c + V((-.016, -.006, -.016)), (.018, .014, .012), 'black_plastic', .002); cut(plugfoot, cyl(c + X * .010, c - X * .050, .0192, seg=48))          # ends in the can's wall
+    part('in_bac_case', can, sock(c + V((-.016, -.0085, -.0185)), (0, -.45, -.9), X, 2, .019, .015, .020), plate(rr(.012, .009, .001), .0004, c + V((-.030, 0, 0)) + V((0, -.96, .28)) * .0201, X, V((0, .28, .96)), (), 'label_white', .0001), plugfoot)
     part('in_bac_coil', ring(c - X * .018, X, .0165, .0082, .024, 'copper', 40, .001), ring(c - X * .0055, X, .0178, .0072, .0018, 'natural_plastic', 40, .0003), ring(c - X * .0305, X, .0178, .0072, .0018, 'natural_plastic', 40, .0003), ring(c - X * .018, X, .0082, .0070, .026, 'natural_plastic', 32, .0002))
     part('in_bac_plunger', lathe([(-.028, 0), (-.028, .0062), (-.004, .0062), (-.003, .0022), (.014, .0022), (.015, .0075), (.0225, .0075), (.026, .0045), (.026, 0)], c, X, 32, 'steel'), ring(c + X * .0205, X, .0082, .007, .0014, 'rubber', 28, .0004))
     part('in_bac_spring', spring(c + X * .0265, c + X * .040, .0055, .0009, 5, 'steel', 8))
@@ -230,9 +306,9 @@ b_bac()
 group(['in_tb_', 'in_tps', 'in_bac_'], (0, TM - TF, 0)); SY += TM - TF; TF = TM; IY += .038
 
 # throttle cable: bracket on runner 1, outer cable to the firewall, inner cable to the cam
-part('in_cable_bracket', plate(round_poly([(-.013, -.030), (.013, -.030), (.013, .012), (.006, .018), (-.006, .018), (-.013, .012)], .003), .0028, CB + V((-.002, .012, 0)), X, Z, [[(-.0055, -.004), (.0055, -.004), (.0055, .0125), (-.0055, .0125)]], 'steel_dark', .0004), plate(rr(.026, .026, .004), .0028, CB + V((-.002, .000, -.0288)), X, Y, (), 'steel_dark', .0004), bolt(CB + V((.004, -.002, -.0274)), Z, .006, .020), box(CB + V((-.013, .003, -.019)), (.0025, .018, .020), 'steel_dark', .0005))
-co = smooth_path([CB + V((-.002, .030, .004)), (-.306, .165, .722), (-.301, .240, .742), (-.280, .330, .768), (-.225, .420, .800), (-.140, .470, .802), (.000, .480, .802), (.110, .480, .800), (.210, .480, .790), (.262, .500, .772), (.285, .522, .745)], 8)
-part('in_cable_outer', tube(co, .0032, 'hose', 12), cyl(CB + V((-.002, -.010, .0035)), CB + V((-.002, .032, .0042)), .0044, 'zinc', 16, bevel=.0005), *[nut(CB + V((-.002, y, .0038)), s * Y, .0078, 'zinc') for y, s in ((.0105, -1), (.0135, 1))], ring(co[-1], (.05, .09, -.06), .010, .003, .008, 'rubber', 24, .001), cyl(CB + V((-.002, -.018, .0032)), CB + V((-.002, -.009, .0035)), .0048, 'rubber', 16, r2=.0036))
+part('in_cable_bracket', plate(round_poly([(-.013, -.030), (.013, -.030), (.013, .012), (.006, .018), (-.006, .018), (-.013, .012)], .003), .0028, CB + V((-.002, .012, 0)), X, Z, [[(-.0055, -.004), (.0055, -.004), (.0055, .0125), (-.0055, .0125)]], 'zinc', .0004), plate(rr(.026, .026, .004), .0028, CB + V((-.002, .000, -.0288)), X, Y, (), 'zinc', .0004), bolt(CB + V((.004, -.002, -.0274)), Z, .006, .020), box(CB + V((-.013, .003, -.019)), (.0025, .018, .020), 'zinc', .0005))
+co = smooth_path([CB + V((-.002, .030, .004)), (-.306, .165, .722), (-.301, .240, .742), (-.280, .330, .768), (-.225, .420, .800), (-.140, .470, .802), (.000, .480, .802), (.110, .480, .800), (.205, .480, .790), (.242, .487, .762), (.264, .4995, .737), (.278, .511, .722), (.2875, .519, .7115)], 8)
+part('in_cable_outer', tube(co, .0032, 'hose', 12), cyl(CB + V((-.002, -.010, .0035)), CB + V((-.002, .032, .0042)), .0044, 'zinc', 16, bevel=.0005), *[nut(CB + V((-.002, y, .0038)), s * Y, .0078, 'zinc') for y, s in ((.0105, -1), (.0135, 1))], ring((.278, .511, .722), (.024, .020, -.026), .0125, .0034, .003, 'rubber', 24, .0008), ring((.278, .511, .722), (.024, .020, -.026), .0092, .0034, .009, 'rubber', 24, .0008), cyl(CB + V((-.002, -.018, .0032)), CB + V((-.002, -.009, .0035)), .0048, 'rubber', 16, r2=.0036))
 ca = V((TX - .0745, SY, TZ)); on = lambda d, r=.0229: ca + V((0, r * math.cos(math.radians(d)), r * math.sin(math.radians(d))))
 part('in_cable_inner', tube([CB + V((-.002, -.016, .0032)), on(76)] + [on(d) for d in range(84, 129, 8)], .0009, 'steel', 8))
 # ------------------------------------------------------------------------------------------------ fuel rail, injectors, regulator (engine's own y)
@@ -251,45 +327,26 @@ def b_rail():
     part('in_rail', *o)
     part('in_rail_bolts', *[bolt((x, y, z + .0072), Z, .0065, .018, 'zinc') for x, y, z in POST])
 b_rail()
-def inj(i):
-    M = frame(ip(CYL_Y[i], 0), AX, AP); L = lambda pr, m, seg=32, c=True: xf(lathe(pr, (0, 0, 0), Z, seg, m, closed=c), M)
-    body = [L([(.0025, .0022), (.0025, .0050), (.0035, .0054), (.0110, .0054), (.0125, .0064), (.021, .0064), (.022, .0085), (.026, .0088), (.027, .0104), (.0275, .0107), (.0445, .0107), (.046, .0103), (.046, .0050), (.044, .0050), (.044, .0096), (.0285, .0096), (.0285, .0050), (.014, .0046), (.004, .0034)], 'steel', 40), L([(-.006, .0018), (-.006, .0040), (-.005, .0044), (.0035, .0044), (.0035, .0018)], 'steel_dark'), L([(-.0075, .0026), (-.0075, .0046), (-.0035, .0050), (-.0035, .0044), (-.006, .0044)], 'wire_Y', 24),
-            L([(.046, .0050), (.046, .0098), (.0475, .0102), (.052, .0102), (.0535, .0080), (.0535, .0050)], 'leather_tan'), L([(.044, .0034), (.044, .0050), (.0585, .0050), (.0590, .0062), (.0605, .0062), (.0605, .0048), (.0640, .0048), (.0640, .0062), (.0655, .0062), (.0670, .0050), (.0670, .0034)], 'steel', 28), L([(.0355, .0010), (.0355, .0048), (.044, .0048), (.044, .0024), (.058, .0024), (.058, .0010)], 'steel')]
-    body += [xf(sock((.0080, 0, .0495), (1, 0, .28), (-.28, 0, 1), 2, .0165, .0110, .0170, 'leather_tan'), M)] + [xf(box((0, k * .0080, .0245), (.004, .0025, .004), 'steel', .0005), M) for k in (-1, 1)]
-    part(f'in_inj_{i + 1}', *body)
-    part(f'in_inj_seal_{i + 1}', L([(.0036, .0052), (.0036, .0063), (.0050, .0069), (.0085, .0069), (.0100, .0063), (.0100, .0052)], 'rubber', 28), xf(ring((0, 0, .0622), Z, .0066, .0047, .0024, 'rubber', 28, .0008), M))
-    part(f'in_inj_coil_{i + 1}', xf(ring((0, 0, .0365), Z, .0092, .0064, .0125, 'copper', 36, .0008), M), *[xf(ring((0, 0, z), Z, .0094, .0055, .0014, 'natural_plastic', 36, .0003), M) for z in (.0294, .0434)], xf(ring((0, 0, .0365), Z, .0064, .0055, .0140, 'natural_plastic', 28, .0002), M))
-    part(f'in_inj_needle_{i + 1}', L([(-.0085, 0), (-.0085, .0009), (-.0064, .0009), (-.0054, .0016), (-.0038, .0017), (.0000, .0013), (.0180, .0013), (.0185, .0017), (.0220, .0017), (.0225, .0013), (.0290, .0013), (.0292, .0046), (.0350, .0046), (.0352, .0030), (.0352, 0)], 'steel_polished', 20, False))
-    part(f'in_inj_spring_{i + 1}', xf(spring((0, 0, .0354), (0, 0, .0460), .0017, .0005, 7, 'steel', 6), M))
 inj(0)
 for i in (1, 2, 3):
     for k in ('', 'seal_', 'coil_', 'needle_', 'spring_'): same(f'in_inj_{k}{i + 1}', f'in_inj_{k}1', Matrix.Translation((0, CYL_Y[i] - CYL_Y[0], 0)))
 def b_fpr():
     c = V((-.140, 0, .7085)); q = 'steel_dark'
-    part('in_fpr', lathe([(.318, .0028), (.318, .0038), (.321, .0045), (.324, .0045), (.326, .0038), (.338, .0038), (.339, .0110), (.341, .0125), (.372, .0125), (.374, .0195), (.3755, .0208), (.3805, .0208), (.382, .0195), (.3835, .0160), (.4000, .0155), (.4025, .0135), (.4030, 0), (.4015, 0), (.4010, .0130), (.3990, .0145), (.3835, .0148), (.3805, .0185), (.3745, .0185), (.3725, .0112), (.342, .0112), (.340, .0028)], c, Y, 44, q),
+    part('in_fpr', lathe([(.318, .0028), (.318, .0038), (.321, .0045), (.324, .0045), (.326, .0038), (.338, .0038), (.339, .0110), (.341, .0125), (.372, .0125), (.374, .0195), (.3755, .0208), (.3805, .0208), (.382, .0195), (.3835, .0160), (.4000, .0155), (.4025, .0135), (.4030, 0), (.4015, 0), (.4010, .0130), (.3990, .0145), (.3835, .0148), (.3805, .0185), (.3745, .0185), (.3725, .0112), (.342, .0112), (.340, .0028)], c, Y, 44, q, closed=True),
          plate(round_poly([(-.024, -.0035), (-.012, -.012), (.012, -.012), (.024, -.0035), (.024, .0035), (.012, .012), (-.012, .012), (-.024, .0035)], .004), .0032, (c.x, .352, .6970), X, Y, (), q, .0006), ring(c + Y * .3565, Y, .01262, .0123, .013, 'wire_L', 44, .0001), barb(c + V((-.0135, .392, .004)), (-1, 0, .30), .0028, .020, q), *[bolt((c.x + k * .0180, .352, .6986), Z, .006, .012, 'zinc') for k in (-1, 1)])
     part('in_fpr_diaphragm', lathe([(.3765, .0040), (.3765, .0110), (.3750, .0140), (.3765, .0182), (.3773, .0182), (.3758, .0140), (.3773, .0110), (.3773, .0040)], c, Y, 40, 'rubber', closed=True), cyl(c + Y * .3773, c + Y * .3788, .0100, 'steel', 32, bevel=.0004), cyl(c + Y * .3750, c + Y * .3765, .0085, 'steel', 32, bevel=.0004))
     part('in_fpr_valve', cyl(c + Y * .3695, c + Y * .3752, .0034, 'steel_polished', 24, bevel=.0006), ring(c + Y * .3650, Y, .0045, .0024, .0085, 'brass', 24, .0004), ring(c + Y * .3520, Y, .0042, .0026, .0230, q, 20, .0003))
     part('in_fpr_spring', spring(c + Y * .3788, c + Y * .4012, .0072, .0017, 5, 'steel', 8))
 b_fpr()
-def solenoid(name, at, up, out, nip, size=1.0, brk=None):
-    """Small vacuum solenoid: steel yoke, moulded coil body, head with two pipes, two-pin plug. nip: directions of the two pipes."""
-    up, out = V(up).normalized(), V(out).normalized(); s = up.cross(out); at = V(at); q = 'black_plastic'; k = size
-    o = [cyl(at - up * .015 * k, at + up * .013 * k, .0098 * k, q, 24, bevel=.0008)] + [plate(rr(.024 * k, .021 * k, .002), .0016, at + up * z * k, s, out, (), 'zinc', .0003) for z in (-.0158, .0138)] + [plate(rr(.021 * k, .031 * k, .001), .0016, at - out * .0112 * k - up * .001 * k, s, up, (), 'zinc', .0003)]
-    o += [cyl(at + up * .0145 * k, at + up * .0235 * k, .0080 * k, q, 22, bevel=.0010), cyl(at - up * .0165 * k, at - up * .0205 * k, .0060 * k, q, 18, bevel=.0010), box(at + out * .010 * k, [abs(out[i]) * .009 + abs(up[i]) * .016 + abs(s[i]) * .014 for i in range(3)], q, .0010), sock(at + out * .0130 * k - up * .002, out, up, 2, .0165, .0120, .0165)]
-    tips = []
-    for d, h in zip(nip, (.0200, .0240)):
-        d = V(d).normalized(); p = at + up * h * k; o.append(barb(p + d * .0060 * k, d, .0029, .0165, q)); tips.append(p + d * .019)
-    part(name, *o, *(brk or [])); return tips
 pr = V((-.160, .088, .724)); PRC = solenoid('in_prc', pr, Y, Z * .5 + X * -.87, [(0, .55, -1), (0, 1, .15)], 1.0, [plate(rr(.030, .022, .003), .0018, (-.1795, .086, .7100), X, Y, (), 'steel_dark', .0004), box((-.1700, .086, .7185), (.0018, .022, .017), 'steel_dark', .0004), bolt((-.1865, .086, .7108), Z, .005, .014, 'zinc'), cyl((-.1865, .086, .6990), (-.1865, .086, .7095), .0060, 'cast_alu', 18)])
 
 # ------------------------------------------------------------------------------------------------ coils behind the head and the plug leads
 CX, CP = -.052, .4620                                                        # middle of the bracket (x), its plane (y)
 def b_coils():
-    q = 'steel_dark'; ol = round_poly([(CX - .060, .655), (CX - .018, .655), (CX - .018, .632), (CX + .018, .632), (CX + .018, .655), (CX + .060, .655), (CX + .060, .750), (CX - .060, .750)], [.007, .003, .010, .010, .003, .007, .007, .007])
+    q = 'zinc'; ol = round_poly([(CX - .060, .655), (CX - .018, .655), (CX - .018, .632), (CX + .018, .632), (CX + .018, .655), (CX + .060, .655), (CX + .060, .750), (CX - .060, .750)], [.007, .003, .010, .010, .003, .007, .007, .007])
     win = [[(CX + k * .029 + a, b) for a, b in ((-.0165, .668), (.0165, .668), (.0165, .724), (-.0165, .724))] for k in (-1, 1)]
     o = [plate(ol, .0022, (0, CP, 0), X, Z, win + [(CX, .6430, .0052), (CX, .7000, .0032)], q, .0005)]
-    o += [box((CX + k * .0605, CP - .004, .702), (.0022, .010, .090), q, .0006) for k in (-1, 1)] + [box((CX, CP - .004, .7505), (.118, .010, .0022), q, .0006), ring((CX, CP, .643), Y, .0098, .0050, .006, 'rubber', 24, .0008), cyl((CX, CP + .001, .700), (CX, CP + .024, .700), .0048, q, 16, bevel=.0008)]
+    o += [box((CX + k * .0605, CP - .004, .702), (.0022, .010, .090), q, .0006) for k in (-1, 1)] + [box((CX, CP - .0022, .7505), (.118, .0060, .0022), q, .0006), ring((CX, CP, .643), Y, .0098, .0050, .006, 'rubber', 24, .0008), cyl((CX, CP + .001, .700), (CX, CP + .024, .700), .0048, q, 16, bevel=.0008)]
     for k in (-1, 1):
         o += [box((CX + k * .0610, CP - .013, .737), (.0024, .028, .026), q, .0006), plate(rr(.020, .026, .004), .0024, (CX + k * .0705, CP - .026, .737), X, Z, [(k * .002, 0, .0044)], q, .0005), bolt((CX + k * .0725, CP - .0247, .737), Y, .008, .026)]
     part('in_coil_bracket', *o, bolt((CX, CP + .003, .643), Y, .008, .044))
@@ -299,20 +356,22 @@ def b_coils():
         cut(s, [box((x, f - .0150, .688), (.036, .022, .056), bevel=.002)] + [cyl((x + j * .0125, f - .0165, .735), (x + j * .0125, f - .0165, .77), .0058, seg=20) for j in (-1, 1)])
         e = [cyl((x + j * .0125, f - .0165, .7348), (x + j * .0125, f - .0165, .7480), .0024, 'brass', 12, bevel=.0005) for j in (-1, 1)] + [bolt((x, CP + .0012, z), Y, .005, .012, 'zinc') for z in (.6600, .7340)] + [text(n, (x - j * .0125, CP + .0014, .7430), .007, (-1, 0, 0), Z, .0003, 'label_white') for n, j in zip(num, (-1, 1))]
         ig = cast([box((x, CP + .0060, .694), (.034, .020, .058), bevel=.004), box((x, CP + .0165, .680), (.030, .022, .034), bevel=.004)], .0016, 3, 5000, b); cut(ig, [box((x, CP + .0085, .688), (.027, .024, .030), bevel=.002)])
-        part(name, s, *e, ig, sock((x, CP + .0170, .694), (0, .15, 1), Y, 3, .0235, .0135, .020), *[box((x + d, CP + .0268, .679), (.002, .003, .026), b, .0005) for d in (-.009, 0, .009)])
+        part(name, s, *e, ig, sock((x, CP + .0170, .694), (0, .15, 1), Y, *((3, .0235) if YEAR > 1995 else (4, .0290)), .0135, .020), *[box((x + d, CP + .0268, .679), (.002, .003, .026), b, .0005) for d in (-.009, 0, .009)])
         yc = f - .0150; lam = [plate([(-.0165, -.0265), (.0165, -.0265), (.0165, .0265), (-.0165, .0265)], .0011, (x, yc - .0060 + n * .00135, .688), X, Z, [[(-.0115, -.0215), (-.0040, -.0215), (-.0040, .0215), (-.0115, .0215)], [(.0040, -.0215), (.0115, -.0215), (.0115, .0215), (.0040, .0215)]], 'steel', .0001, seg=1) for n in range(9)]
         part(name + '_core', *lam); wd = lambda w, d, h, z, m, inn: plate(rr(w, d, .002), h, (x, yc, z), X, Y, [rr(*inn, .001)], m, .0004)
         part(name + '_primary', wd(.0140, .0170, .040, .688, 'copper', (.0086, .0140))); part(name + '_secondary', *[wd(.0216, .0212, .0062, .6712 + n * .0084, 'copper', (.0148, .0178)) for n in range(5)], *[wd(.0222, .0216, .0012, .6670 + n * .0084, 'natural_plastic', (.0146, .0174)) for n in range(6)], *[tube([(x + j * .0085, f - .0165, .7080), (x + j * .0125, f - .0165, .7200), (x + j * .0125, f - .0165, .7355)], .0008, 'copper', 8) for j in (-1, 1)])
         part(name + '_igniter', box((x, CP + .0060, .688), (.022, .0020, .024), 'pcb', .0002, 1), box((x - .004, CP + .0085, .690), (.010, .0032, .012), b, .0004, 1), box((x - .004, CP + .0074, .6985), (.010, .0012, .006), 'zinc', .0002, 1), *[box((x + .006, CP + .0077, .680 + n * .006), (.005, .0016, .0026), m, .0002, 1) for n, m in enumerate(('natural_plastic', 'black_plastic', 'white_plastic'))], *[box((x - .0065 + n * .0025, CP + .0076, .6815), (.0009, .0012, .006), 'zinc', 0) for n in range(3)])
 b_coils()
-TW = {3: CX + .0415, 2: CX + .0165, 1: CX - .0165, 4: CX - .0415}; TY = CP - .019
-LANE = {1: (-.0065, .7590), 2: (-.0125, .7590), 3: (-.0095, .7655), 4: (-.0035, .7655)}; LEAD = 'rubber'
-for n in (1, 2, 3, 4):
-    y = CYL_Y[n - 1]; x, z = LANE[n]; t = V((TW[n], TY, 0))
-    boot = lathe([(.650, .0060), (.650, .0098), (.655, .0104), (.668, .0104), (.670, .0112), (.674, .0112), (.676, .0098), (.725, .0098), (.735, .0108), (.7385, .0140), (.7405, .0150), (.7435, .0150), (.7460, .0125), (.7500, .0085), (.7510, 0), (.735, 0), (.735, .0045), (.672, .0045), (.670, .0060)], (0, y, 0), Z, 32, 'rubber')
-    P = smooth_path([(0, y + .004, .7475), (-.0005 + x * .1, y + .013, .7535), (x * .6, y + .026, .7575), (x, y + .045, z)] + [(x, q, z) for q in (y + .075, .300) if q < .33 and q > y + .05] + [(x * 1.0, .345, z + .002), (x * .8 + TW[n] * .2, .382, z + .012), (x * .2 + TW[n] * .8, .415, .793), (TW[n], TY + .001, .797), (TW[n], TY + .002, .780), (TW[n], TY, .755)], 7)
-    part(f'in_lead_{n}', boot, tube(P, .0036, LEAD, 12), cyl((0, y + .002, .7465), (0, y + .016, .7545), .0062, 'rubber', 18, r2=.0046, bevel=.0008), lathe([(.7300, .0040), (.7300, .0056), (.7565, .0056), (.7570, .0104), (.7640, .0104), (.7760, .0070), (.7900, .0050), (.7900, .0034)], (TW[n], TY, 0), Z, 24, 'rubber', closed=True), cyl((0, y, .652), (0, y, .700), .0035, 'steel', 14))
-part('in_lead_clips', *[o for y in (.215, .300) for o in [box((-.0080, y, .7622), (.0200, .0060, .0020), LEAD, .0005)] + [box((q, y, .7622), (.0016, .0060, .0120), LEAD, .0005) for q in (-.0170, -.0002)] + [box((-.0080, y, w), (.0190, .0060, .0014), LEAD, .0004) for w in (.7550, .7698)]])
+TW = {4: CX - .0415, 1: CX - .0165, 2: CX + .0165, 3: CX + .0415}; TY = CP - .019                         # towers from the engine's right to its left: 4, 1, 2, 3
+def b_leads():
+    F = VALLEY_Z; ya, yb = [q - EY for q in COMB['y']]; zc = COMB['z']; sl = [(k - 1.5) * COMB['pitch'] for k in range(4)]       # slots A B C D from the engine's right
+    nz = {1: (-.05, .97, .19), 2: (-.08, .97, .19), 3: (.26, .94, .18), 4: (-.52, .80, .26)}                                     # where the neck of the plug boot points
+    cn = {1: (.47, -.88, -.07), 2: (.35, -.93, -.07), 3: (.385, -.92, -.072), 4: (.44, -.89, -.10)}                                # where the neck of the coil boot points
+    mid = {1: [(-.0062, .130, .7362), (-.0112, .166, .7382), (-.0135, .200, .7355), (sl[0], ya, zc), (-.0204, .257, .7368), (-.0150, .300, .7350), (sl[0], yb, zc), (-.0200, .345, .7450), (-.0285, .371, .7615)],
+           2: [(sl[1], ya, zc), (-.0126, .257, .7352), (-.0060, .300, .7348), (sl[1], yb, zc), (-.0117, .346, .7430), (-.0160, .374, .7580)],
+           3: [(sl[3], yb, zc), (.0132, .350, .7430), (.0085, .382, .7600)], 4: [(-.0245, .3765, .7455), (-.0400, .3835, .7600), (-.0600, .3950, .7680)]}
+    for n in (1, 2, 3, 4): lead(n, CYL_Y[n - 1], F, nz[n], (TW[n], TY, .7715), cn[n], mid[n], n == 4)
+b_leads()
 
 # ------------------------------------------------------------------------------------------------ exhaust gas recirculation (engine's own y)
 EB = V((EGRP[0], .3215, EGRP[2])); EA = V((-.42, .12, .90)).normalized()
@@ -343,12 +402,12 @@ b_egrpipe()
 
 # ------------------------------------------------------------------------------------------------ hoses on the engine
 H = 'hose'
-PV = V((-.104, .070 - EY, .735))
-part('in_hose_pcv', big([V((-.196, .235, .738)) + V((.75, 0, .66)).normalized() * .008, (-.180, .235, .752), (-.166, .235, .756), (-.140, .235, .747), PV + V((-.014, 0, .003)), PV], .0110), clip((-.186, .235, .7470), (.75, 0, .5), .0110, (0, 0, 1)), clip(PV + V((-.012, 0, .0026)), (1, 0, -.2), .0110, (0, 0, 1)))
+PV, PA = V((-.0946, .115 - EY, DECK_Z + .1742)), V((-.80, 0, .60)); hz = V((.75, 0, .66)).normalized()          # PCV valve on the cam cover's slope: its hose makes a tight bend there
+part('in_hose_pcv', big([V((-.196, .235, .738)) + hz * .008, V((-.196, .235, .738)) + hz * .024, (-.166, .235, .7615), (-.148, .235, .7690), PV + PA * .0400 + V((-.004, 0, -.0005)), PV + PA * .0270, PV + PA * .0136], .0094, 6), clip(PV + PA * .0185, PA, .0094, (0, 1, .2)))
 part('in_hose_fuel_return', big([(-.140, .342, .7085), (-.140, .325, .7085), (-.1405, .290, .7078), (-.142, .262, .706), (-.142, .250, .7055)], .0068, wall=.0028), clip((-.140, .330, .7085), Y, .0068, Z), clip((-.142, .256, .7058), Y, .0068, Z))
 part('in_hose_prc_manifold', vh([V((-.193, .186, .717)) + V((.9, 0, .45)).normalized() * .004, (-.180, .184, .7225), (-.170, .168, .7230), (-.163, .140, .715), PRC[0] - V((0, .55, -1)).normalized() * .009], .0040))
 part('in_hose_fpr', vh([V((-.1535, .392, .7125)) + V((-1, 0, .30)).normalized() * .004, (-.172, .390, .7170), (-.180, .370, .7220), (-.176, .320, .7300), (-.166, .250, .7360), (-.160, .190, .7340), (-.160, .150, .7300), PRC[1] - V((0, 1, .15)).normalized() * .009], .0040))
-part('in_hose_water_out', big([(-.170, .013, .6155), (-.170, .027, .604), (-.168, .038, .590), (-.158, .066, .568), (-.136, .122, .552), (-.114, .176, .5495), (-.1050, .1995, .5400), (-.1045, .2015, .5180), (-.1045, .1950, .4985)], .0088), clip((-.1702, .024, .607), (0, 1, -.8), .0088, (-1, 0, 0)), clip((-.1045, .1990, .5080), (0, .41, .91), .0088, (-1, 0, 0)))
+part('in_hose_water_out', big([(-.170, .013, .6155), (-.170, .0245, .602), (-.1705, .0320, .583), (-.1670, .0430, .5610), (-.1560, .0680, .5515), (-.136, .122, .5495), (-.114, .176, .5495), (-.1050, .1995, .5400), (-.1045, .2015, .5180), (-.1045, .1950, .4985)], .0088), clip((-.1702, .024, .607), (0, 1, -.8), .0088, (-1, 0, 0)), clip((-.1045, .1990, .5080), (0, .41, .91), .0088, (-1, 0, 0)))
 part('in_hose_water_in', big([(-.170, -.038, .616), (-.169, -.055, .6155), (-.158, -.072, .604), (-.142, -.062, .590), (-.142, -.024, .574), (-.114, .060, .5560), (-.096, .150, .5495), (-.096, .300, .5495), (-.097, .385, .5590), (-.095, .428, .5740), (-.084, .4500, .5870), (-.070, .4500, .5900), (-.066, .4400, .5900), (-.066, .4320, .5900)], .0076), clip((-.1698, -.045, .6158), Y, .0076, (-1, 0, 0)), clip((-.066, .4365, .590), Y, .0076, Z), cyl((-.066, .4240, .590), (-.066, .4440, .590), .0046, 'cast_alu', 16, bevel=.0006), cyl((-.066, .4240, .590), (-.066, .4285, .590), .0085, 'cast_alu', 6, bevel=.0006))
 ALLENG = list(PARTS); group(ALLENG, (0, EY, 0)); EVT, ESN = EVT + Y * EY, ESN + Y * EY; EN = lambda x, y, z: V((x, y + EY, z)); LIP = -.107 + .038 + EY      # from here on: car axes. LIP = front edge of the throttle body
 BD = TOWER_F[1] - .010; ED = EY + .165                                       # the photo was scaled with the towers at y 0.010 and cylinder 1 at -0.090: body pieces move by BD, engine pieces by ED
@@ -427,14 +486,17 @@ def b_xover():
         k = min(1, max(0, (t - .68) / .28)); k = k * k * (3 - 2 * k); r = .0415; c = .0034 * (1 - math.cos((t - .45) / .28 * TAU * 8)) * .5 if .45 < t < .73 else 0
         return (r - .0105 * k + c, r + .0035 * k + c, 2 + 1.0 * k)
     a = sweep(A, sh, Z, q, .0028, 32); LY = LIP
-    body = lambda d: [sweep([(x, CY, CZ + z) for x, z in ((.137, 0), (.05, 0), (-.05, 0), (-.15, .0015), (-.240 + d * 1.5, .0025), (-.258 + d * 1.5, .0025), (-.266 + d * 1.5, .0025))], lambda t: (.0310 - .0030 * min(1, t * 1.6) - d - max(0, t - .92) * .06, .0450 - d - max(0, t - .92) * .09, 3.0), Z, q, 0, 48), cyl((TX, CY, CZ - .002), (TX, CY + .060, TZ), .0365 - d, r2=.0372 - d, seg=48), cyl((TX, CY + .052, TZ), (TX, LY + .0235, TZ), .0374 - d, seg=48)]
-    el = smooth_path([(-.248, CY, .690), (-.277, CY, .689), (-.295, CY, .681), (-.300, CY, .664), (-.300, CY, .640)], 6)
-    m = cast(body(0) + [tube(el, .0118, seg=20), cyl((-.216, NY, .706), (-.176, NY, .706), .0088, seg=20), cyl((-.230, NY, .704), (-.196, NY, .706), .0125, seg=20)], .0022, 7, 17000, q)
+    BP_ = smooth_path([(.137, CY, CZ), (.050, CY, CZ), (-.050, CY, CZ), (-.120, CY + .0005, CZ), (-.168, CY + .006, CZ - .001), (-.206, CY + .024, TZ + .003), (-.2295, CY + .050, TZ + .001), (TX, CY + .078, TZ), (TX, LY + .0235, TZ)], 8)
+    def bs(t, d):
+        k = min(1, max(0, (t - .45) / .40)); k = k * k * (3 - 2 * k); return (.0322 + .0052 * k - d, .0445 - .0071 * k - d, 2.5 - .5 * k)
+    body = lambda d: [sweep(BP_, lambda t: bs(t, d), Z, q, 0, 48)]
+    el = smooth_path([(-.200, CY + .008, .690), (-.232, CY + .001, .690), (-.268, CY, .689), (-.292, CY, .681), (-.300, CY, .664), (-.300, CY, .640)], 6)
+    m = cast(body(0) + [tube(el, .0118, seg=20), cyl((-.216, NY, .706), (-.160, NY, .706), .0088, seg=20), cyl((-.230, NY, .702), (-.180, NY, .706), .0135, r2=.0118, seg=20)], .0022, 7, 17000, q)
     inn = cast(body(.0028), .003, 5, 8000, q)
-    cut(m, [inn, box((.147, CY, CZ), (.02, .2, .2), bevel=0), cyl((TX, CY, TZ), (TX, LIP + .05, TZ), .0336, seg=48), box((TX, LY + .0335, TZ), (.1, .02, .1), bevel=0), tube(el + [V((-.300, CY, .60))], .0092, seg=16), box((-.300, CY, .632), (.04, .04, .02), bevel=0), cyl((-.236, NY, .706), (-.166, NY, .706), .0060, seg=16)])
+    cut(m, [inn, box((.147, CY, CZ), (.02, .2, .2), bevel=0), cyl((TX, CY + .076, TZ), (TX, LIP + .05, TZ), .0336, seg=48), box((TX, LY + .0335, TZ), (.1, .02, .1), bevel=0), tube(el + [V((-.300, CY, .60))], .0092, seg=16), box((-.300, CY, .632), (.04, .04, .02), bevel=0), cyl((-.236, NY, .706), (-.150, NY, .706), .0060, seg=16)])
     e = [plate(rr(.012, .018, .002), .0025, (x, CY + .046, CZ - .004), X, Z, (), q, .0004) for x in (.07, -.060)] + [ring((TX, LY + .0215, TZ), Y, .0390, .0370, .003, q, 48)]
     part('in_xover', a, m, *e)
-    part('in_xover_clamp_maf', screwclamp((MX, MY + .021, .680), Y, .0418, (-.9, 0, -.25), .013)); part('in_xover_clamp_tb', screwclamp((TX, LY + .0125, TZ), Y, .0376, (.35, 0, .95), .011))
+    part('in_xover_clamp_maf', screwclamp((MX, MY + .021, .680), Y, .0418, (-.9, 0, -.25), .013)); part('in_xover_clamp_tb', screwclamp((TX, LY + .0125, TZ), Y, .0376, (.35, 0, .95), .011, 'steel_dark'))
     o = cast([box((.052, CY + .046, .604), (.104, .046, .074), bevel=.011), box((.044, CY + .034, .642), (.044, .044, .040), bevel=.010), box((.090, CY + .036, .630), (.040, .030, .036), bevel=.008)], .0022, 6, 7000, q); cut(o, [box((.052, CY + .046, .604), (.098, .040, .068), bevel=.009), box((.044, CY + .034, .652), (.037, .037, .060), bevel=.007)])
     part('in_resonator', o, *[box((x, CY + .030, .645), (.006, .012, .026), q, .002) for x in (.014, .092)])
 b_xover()
@@ -443,7 +505,7 @@ part('in_hose_bac', big([(-.300, CY, .668), (-.300, CY, .640), (-.299, CY, .605)
 w = lambda x, y, z: V((x, y + ED, z))
 bp = fillet_path([w(.151, -.108, .736), w(.151, -.200, .729), w(.140, -.238, .724), w(-.020, -.238, .718), w(-.060, -.250, .714)], .018)
 part('in_breather_pipe', tube(bp, .0062, 'black_paint', 16, wall=.001), *[o for x in (.006, .108) for o in (ring(w(x, -.238, .7185 + x * .038), X, .0078, .0060, .012, 'black_paint', 20, .0003), plate(rr(.014, .030, .003), .0018, w(x, -.2305, .734), X, Z, [(0, .006, .0034)], 'black_paint', .0004), bolt(w(x, -.2316, .740), -Y, .006, .012, 'zinc'))])
-part('in_hose_breather', big([w(.110, -.073, .738), w(.130, -.0735, .738), w(.146, -.081, .737), w(.151, -.100, .7365), w(.151, -.124, .735)], .0092), clip(w(.120, -.073, .738), X, .0092, Z), clip(w(.151, -.114, .7358), Y, .0092, Z), big([w(-.046, -.246, .715), w(-.062, -.251, .714), (-.105, -.270 + (BD + ED) / 2, .711), (-.150, NY + .006, .707), (-.180, NY, .706), (-.198, NY, .706)], .0100), clip(w(-.054, -.2485, .7145), (1, .3, 0), .0100, Z), clip((-.185, NY, .706), X, .0100, Z))
+part('in_hose_breather', big([w(.110, -.073, .738), w(.130, -.0735, .738), w(.146, -.081, .737), w(.151, -.100, .7365), w(.151, -.124, .735)], .0092), clip(w(.120, -.073, .738), X, .0092, Z), clip(w(.151, -.114, .7358), Y, .0092, Z), big([w(-.046, -.246, .715), w(-.062, -.251, .714), (-.105, -.270 + (BD + ED) / 2, .711), (-.138, NY + .005, .707), (-.158, NY, .706), (-.178, NY, .706)], .0100), clip(w(-.054, -.2485, .7145), (1, .3, 0), .0100, Z), clip((-.169, NY, .706), X, .0100, Z))
 
 # ------------------------------------------------------------------------------------------------ solenoids, boost sensor and canister on the right inner wing
 part('in_sol_bracket', plate(round_poly([(-.622, -.050), (-.545, -.050), (-.545, .070), (-.622, .070)], .008), .0020, (0, BD, .6500), X, Y, [(-.575, -.036, .0035)], 'zinc', .0004), box((-.621, .010 + BD, .6700), (.0020, .116, .038), 'zinc', .0006), box((-.5455, .052 + BD, .6285), (.0020, .026, .044), 'zinc', .0005), box((-.5555, .052 + BD, .6070), (.022, .026, .0020), 'zinc', .0005), bolt((-.5565, .052 + BD, .6080), Z, .006, .004), *[bolt((-.555, y + BD, .6510), Z, .005, .006, 'zinc') for y in (-.036, .058)], *[bolt((-.6200, y + BD, .682), X, .005, .010, 'zinc') for y in (-.044, -.012)])
@@ -451,11 +513,12 @@ S1 = solenoid('in_egr_sol_vac', (-.606, -.012 + BD, .672), Z, X, [(0, 1, .25), (
 part('in_egr_filter', lathe([(0, .0029), (.004, .0029), (.004, .0115), (.0055, .0130), (.0200, .0130), (.0215, .0115), (.0215, 0)], (-.606, -.0800 + BD, .690), -Y, 28, 'black_plastic'), *[cyl((-.606 + .0128 * math.cos(a), -.0875 + BD, .690 + .0128 * math.sin(a)), (-.606 + .0128 * math.cos(a), -.0985 + BD, .690 + .0128 * math.sin(a)), .0009, 'black_plastic', 6) for a in [TAU * k / 14 for k in range(14)]], vh([S2[0] - V((0, -1, .25)).normalized() * .010, (-.606, -.074 + BD, .6945), (-.606, -.084 + BD, .690)], .0040))
 def b_boost():
     c = V((-.604, .044 + BD, .700)); q = 'black_plastic'
-    part('in_boost_sensor', box(c, (.022, .046, .022), q, .003), box(c - Z * .0100, (.026, .050, .005), q, .0015), box(c + Z * .0125 + X * .002, (.016, .018, .008), q, .002), plate(rr(.018, .010, .0008), .0003, c + X * .0112 + Z * .002, Y, Z, (), 'zinc', .0001), cyl(c + V((0, -.014, -.010)), c + V((0, -.014, -.022)), .0085, q, 20, bevel=.001), barb(c + V((0, -.014, -.021)), -Z, .0026, .0150, q), sock(c + V((0, .012, -.011)), -Z, X, 3, .0205, .0145, .022), plate(rr(.018, .040, .003), .0020, c + V((-.0125, 0, -.022)), Y, Z, [(0, .026, .003)], 'zinc', .0004), box(c + V((-.019, 0, -.040)), (.016, .018, .0022), 'zinc', .0005), bolt(c + V((-.0110, .000, .0065)), X, .004, .006, 'zinc'))
+    if YEAR > 1995: part('in_boost_sensor', box(c, (.022, .046, .022), q, .003), box(c - Z * .0100, (.026, .050, .005), q, .0015), box(c + Z * .0125 + X * .002, (.016, .018, .008), q, .002), plate(rr(.018, .010, .0008), .0003, c + X * .0112 + Z * .002, Y, Z, (), 'zinc', .0001), cyl(c + V((0, -.014, -.010)), c + V((0, -.014, -.022)), .0085, q, 20, bevel=.001), barb(c + V((0, -.014, -.021)), -Z, .0026, .0150, q), sock(c + V((0, .012, -.011)), -Z, X, 3, .0205, .0145, .022), plate(rr(.018, .040, .003), .0020, c + V((-.0125, 0, -.022)), Y, Z, [(0, .026, .003)], 'zinc', .0004), box(c + V((-.019, 0, -.040)), (.016, .018, .0022), 'zinc', .0005), bolt(c + V((-.0110, .000, .0065)), X, .004, .006, 'zinc'))
     return c + V((0, -.014, -.032))
 BT = b_boost(); WD = V((.066, 0, .038)); group(['in_sol_', 'in_egr_sol_', 'in_egr_filter', 'in_boost'], WD); S1, S2, BT = [p + WD for p in S1], [p + WD for p in S2], BT + WD
 # protector sleeve with the hoses between the manifold's rear and the wing
 SL = smooth_path([(-.292, .196 + ED, .716), (-.345, .172 + ED, .722), (-.405, .150 + BD, .740), (-.460, .112 + BD, .752), (-.493, .070 + BD, .744)], 6)
+if YEAR == 1994: SL = smooth_path([(-.290, .240, .715), (-.303, .200, .722), (-.306, .150, .722), (-.318, .108, .704), (-.360, .084, .702), (-.420, .076, .704), (-.465, .070, .712), (-.490, .064, .728)], 5)     # below the throttle cable, in front of the first ABS unit (photo of a 1994 car)
 def in_sleeve(off, a, b):
     """A hose that comes from a, runs inside the sleeve at the given offset (across, up) and ends at b."""
     m = [P + V((off[0] * .4, off[0], off[1])) for P in SL[1:-1:5]]; return vh(a + m + b, .0034)
@@ -464,11 +527,11 @@ er = EN(-.255, .297, .705)
 part('in_hose_egr_source', in_sleeve((.0045, -.004), [er + Y * .006, er + Y * .024, V((-.262, .190 + ED, .708))], [WD + V((-.565, .048 + BD, .704)), WD + V((-.578, .022 + BD, .698)), S1[1] - V((1, .3, .5)).normalized() * .010]))
 part('in_hose_egr_signal', in_sleeve((-.0045, -.004), [EVT - (EVT - EB - Y * EY).normalized() * .012, EVT + V((-.010, .012, .004))], [WD + V((-.560, .040 + BD, .706)), WD + V((-.572, .018 + BD, .710)), WD + V((-.590, .020 + BD, .704)), S1[0] - V((0, 1, .25)).normalized() * .010]))
 part('in_hose_egr_link', vh([S1[1] - V((1, .3, .5)).normalized() * .001 + V((.002, 0, .004)), S1[1] + V((.012, -.006, .012)), S2[1] + V((.014, .006, .012)), S2[1] - V((1, -.1, .5)).normalized() * .010], .0034), cyl(S1[1] - V((1, .3, .5)).normalized() * .003, S1[1] + V((1, .3, .5)).normalized() * .010, .0044, 'black_plastic', 12, bevel=.0008))
-part('in_hose_boost', in_sleeve((.000, .005), [ESN - V((.0, .010, .002)), ESN + V((-.012, .008, .004)), V((-.268, .204 + ED, .716))], [WD + V((-.556, .058 + BD, .692)), WD + V((-.572, .048 + BD, .672)), WD + V((-.592, .034 + BD, .662)), BT + Z * .008]))
+if YEAR > 1995: part('in_hose_boost', in_sleeve((.000, .005), [ESN - V((.0, .010, .002)), ESN + V((-.012, .008, .004)), V((-.268, .204 + ED, .716))], [WD + V((-.556, .058 + BD, .692)), WD + V((-.572, .048 + BD, .672)), WD + V((-.592, .034 + BD, .662)), BT + Z * .008]))
 CN = V((-.388, -.141 + BD, .0520))
 def b_can():
-    prof = [(.492, 0), (.492, .0420), (.4945, .0470), (.500, .0490), (.503, .0490), (.505, .0470), (.632, .0470), (.634, .0480), (.637, .0480), (.639, .0470), (.662, .0465), (.671, .0420), (.675, .0330), (.676, 0), (.6748, 0), (.6738, .0325), (.670, .0410), (.6615, .0454), (.505, .0458), (.4935, .0410), (.4932, 0)]
-    part('in_canister', lathe(prof, CN, Z, 64, 'black_plastic_gloss'), lathe([(.670, .0060), (.688, .0060), (.690, .0070), (.693, .0060), (.697, .0055), (.697, .0040), (.670, .0040)], CN + V((.006, .004, 0)), Z, 20, 'black_plastic', closed=True), lathe([(.670, .0030), (.695, .0030), (.695, .0018), (.670, .0018)], CN + V((-.014, -.026, 0)), Z, 14, 'black_plastic', closed=True), lathe([(.494, .0060), (.486, .0060), (.4845, .0050), (.4845, .0038), (.494, .0038)], CN, Z, 20, 'black_plastic', closed=True), *[box(CN + V((.018 * math.cos(a), .004 + .018 * math.sin(a), .6755)), (.005, .005, .0014), 'black_plastic', .0004) for a in [TAU * k / 8 for k in range(8)]], *[box(CN + V((-.0480, k * .012, .575)), (.006, .004, .070), 'black_plastic', .001) for k in (-1, 1)])
+    prof = [(.492, .0036), (.492, .0420), (.4945, .0470), (.500, .0490), (.503, .0490), (.505, .0470), (.632, .0470), (.634, .0480), (.637, .0480), (.639, .0470), (.662, .0465), (.671, .0420), (.675, .0330), (.676, 0), (.6748, 0), (.6738, .0325), (.670, .0410), (.6615, .0454), (.505, .0458), (.4935, .0410), (.4932, .0036)]
+    part('in_canister', lathe(prof, CN, Z, 64, 'black_plastic_gloss', closed=True), lathe([(.670, .0060), (.688, .0060), (.690, .0070), (.693, .0060), (.697, .0055), (.697, .0040), (.670, .0040)], CN + V((.006, .004, 0)), Z, 20, 'black_plastic', closed=True), lathe([(.670, .0030), (.695, .0030), (.695, .0018), (.670, .0018)], CN + V((-.014, -.026, 0)), Z, 14, 'black_plastic', closed=True), lathe([(.494, .0060), (.486, .0060), (.4845, .0050), (.4845, .0038), (.494, .0038)], CN, Z, 20, 'black_plastic', closed=True), *[box(CN + V((.018 * math.cos(a), .004 + .018 * math.sin(a), .6755)), (.005, .005, .0014), 'black_plastic', .0004) for a in [TAU * k / 8 for k in range(8)]], *[box(CN + V((-.0480, k * .012, .575)), (.006, .004, .070), 'black_plastic', .001) for k in (-1, 1)])
     part('in_canister_charcoal', cyl(CN + Z * .5130, CN + Z * .6520, .0450, 'black_paint', 48, bevel=.001)); part('in_canister_filters', *[cyl(CN + Z * a, CN + Z * b, .0448, m, 48, bevel=.0006) for a, b, m in ((.5085, .5130, 'cloth_seat'), (.6520, .6565, 'cloth_seat'), (.5070, .5085, 'black_plastic'))], spring(CN + Z * .4945, CN + Z * .5070, .030, .0018, 2.5, 'steel', 8))
     part('in_canister_bracket', plate(rr(.080, .044, .005), .0022, CN + V((-.0508, -.002, .575)), Y, Z, (), 'steel_dark', .0005), *[bolt(CN + V((-.0497, .0310, .575 + k * .012)), X, .006, .016) for k in (-1, 1)], ring(CN + Z * .575, Z, .0486, .0470, .014, 'steel_dark', 48, .0003))
 b_can()

@@ -1,0 +1,112 @@
+{
+ "years": [
+  1994,
+  1995
+ ],
+ "drop": [
+  "in_boost_sensor",
+  "in_hose_boost"
+ ],
+ "parts": {
+  "in_sol_bracket": {
+   "name": "Solenoid bracket",
+   "group": "Exhaust gas recirculation",
+   "what": "Plated steel bracket on the right inner wing.",
+   "how": "It carries the two EGR solenoids and the filter, away from the heat and shaking of the engine. The sensor that checks the EGR came with the on-board diagnosis of 1996.",
+   "with": [
+    "in_egr_sol_vac"
+   ],
+   "off": [
+    0.6,
+    0.0,
+    0.8
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_hose_sleeve": {
+   "name": "Hose sleeve",
+   "group": "Hoses and pipes",
+   "what": "Rubber sleeve round the hoses that cross from the engine to the right wing.",
+   "how": "It keeps the thin vacuum hoses together and protects them from rubbing.",
+   "with": [
+    "in_hose_egr_source"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "in_coil_14": {
+   "name": "Ignition coil, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "The right one of the two coil packs. It has two towers, one for each plug wire, and its own power switch. Its plug has four pins: the extra wire gives the tachometer a pulse for each spark.",
+   "how": "It fires plugs 1 and 4 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. So no distributor is needed. The current runs out through one plug and back through the other.",
+   "fails": "If it dies, cylinders 1 and 4 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Secondary resistance at 20 °C",
+     "8.7-12.9 kΩ",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Number of the unit",
+     "BPE8-18-10XA, up to about March 1995",
+     "Mitchell parts guide 1990-97"
+    ]
+   ],
+   "with": [
+    "in_lead_1",
+    "in_lead_4",
+    "in_coil_bracket"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_coil_23": {
+   "name": "Ignition coil, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "The left one of the two coil packs. It has two towers, one for each plug wire, and its own power switch. Its plug has four pins: the extra wire gives the tachometer a pulse for each spark.",
+   "how": "It fires plugs 2 and 3 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. So no distributor is needed. The current runs out through one plug and back through the other.",
+   "fails": "If it dies, cylinders 2 and 3 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Secondary resistance at 20 °C",
+     "8.7-12.9 kΩ",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Number of the unit",
+     "BPE8-18-10XA, up to about March 1995",
+     "Mitchell parts guide 1990-97"
+    ]
+   ],
+   "with": [
+    "in_lead_2",
+    "in_lead_3",
+    "in_coil_bracket"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  }
+ }
+}

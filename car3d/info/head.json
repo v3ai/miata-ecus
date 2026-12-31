@@ -8783,7 +8783,7 @@
 "name": "Cam cover",
 "group": "Cam cover",
 "what": "Cast aluminium cover over both camshafts, with DOHC 16-VALVE and the maker's name in raised letters.",
-"how": "It keeps the oil that is thrown about by the cams inside the engine. The high box at its front also covers the tops of the cam pulleys. In the valley between its two humps the four spark plugs are reached through open wells, sealed from the oil. Hoses at both sides draw the blow-by gas out from under it.",
+"how": "It keeps the oil that is thrown about by the cams inside the engine. The high box at its front also covers the tops of the cam pulleys. In the valley between its two humps the four spark plugs stand in deep wells, sealed from the oil; the flat discs of the plug boots shut the wells. Hoses at both sides draw the blow-by gas out from under it.",
 "off": [
 0.0,
 0.0,
@@ -9182,12 +9182,12 @@
 "hd_pcv_valve": {
 "name": "PCV valve",
 "group": "Cam cover",
-"what": "Small spring-loaded valve in the right side of the cam cover, with a hose to the intake manifold.",
+"what": "Small spring-loaded valve on the right slope of the cam cover, with a hose to the intake manifold.",
 "how": "Some burnt gas always passes the piston rings into the crankcase. The vacuum of the intake manifold draws it through this valve, and the engine burns it. At idle the strong vacuum pulls the plunger nearly shut so that little gas passes; with more throttle it opens further. A backfire pushes it shut.",
 "off": [
--0.9874,
+-0.8,
 0.0,
-0.158
+0.6
 ],
 "step": 1,
 "sure": "photos",
@@ -9203,9 +9203,9 @@
 "what": "Rubber ring in the cam cover that holds the PCV valve.",
 "how": "The valve is simply pushed into it. It seals the hole so that no air passes beside the valve. It also keeps the metal valve from rattling in the cast cover.",
 "off": [
--0.9874,
+-0.8,
 0.0,
-0.158
+0.6
 ],
 "step": 2,
 "sure": "photos",
@@ -9217,24 +9217,26 @@
 "hd_wire_comb_1": {
 "name": "Plug wire holder 1",
 "group": "Cam cover",
-"what": "Black plastic comb in the valley of the cam cover.",
-"how": "Its slots hold the plug wires apart and away from the hot parts. Wires that lie against each other can pass on their high voltage and fire the wrong cylinder. The wires clip in from above.",
+"what": "Black plastic comb that stands across the valley of the cam cover, with five fingers and four slots. Between plugs 2 and 3. Wires 1 and 2 lie in its two slots on the engine's right; the other two are empty.",
+"how": "The wires are pressed in from above and snap in behind the round tips of the fingers. It keeps them apart: wires that lie against each other can pass on their voltage and fire the wrong cylinder. A foot at its front is screwed to the cover.",
 "off": [
 0.0,
 0.0,
 1.0
 ],
-"step": 1,
+"step": 2,
 "sure": "photos",
 "with": [
 "hd_cam_cover",
-"hd_wire_comb_screw_1"
+"hd_wire_comb_screw_1",
+"in_lead_1",
+"in_lead_2"
 ]
 },
 "hd_wire_comb_screw_1": {
 "name": "Wire holder screw 1",
 "group": "Cam cover",
-"what": "Cross-head screw that fastens the plug wire holder.",
+"what": "Small screw with a six-sided head and a cross slot. It fastens the foot of the plug wire holder to the cam cover.",
 "how": "It goes into a small boss of the cam cover. The holder must sit firmly, because the wires pull on it whenever a plug boot is taken off. It needs only a light turn.",
 "off": [
 0.0,
@@ -9250,24 +9252,27 @@
 "hd_wire_comb_2": {
 "name": "Plug wire holder 2",
 "group": "Cam cover",
-"what": "Black plastic comb in the valley of the cam cover.",
-"how": "Its slots hold the plug wires apart and away from the hot parts. Wires that lie against each other can pass on their high voltage and fire the wrong cylinder. The wires clip in from above.",
+"what": "Black plastic comb that stands across the valley of the cam cover, with five fingers and four slots. Between plugs 3 and 4. Wires 1, 2 and 3 lie in it; one slot is empty, because wire 4 starts behind it.",
+"how": "The wires are pressed in from above and snap in behind the round tips of the fingers. It keeps them apart: wires that lie against each other can pass on their voltage and fire the wrong cylinder. A foot at its front is screwed to the cover.",
 "off": [
 0.0,
 0.0,
 1.0
 ],
-"step": 1,
+"step": 2,
 "sure": "photos",
 "with": [
 "hd_cam_cover",
-"hd_wire_comb_screw_2"
+"hd_wire_comb_screw_2",
+"in_lead_1",
+"in_lead_2",
+"in_lead_3"
 ]
 },
 "hd_wire_comb_screw_2": {
 "name": "Wire holder screw 2",
 "group": "Cam cover",
-"what": "Cross-head screw that fastens the plug wire holder.",
+"what": "Small screw with a six-sided head and a cross slot. It fastens the foot of the plug wire holder to the cam cover.",
 "how": "It goes into a small boss of the cam cover. The holder must sit firmly, because the wires pull on it whenever a plug boot is taken off. It needs only a light turn.",
 "off": [
 0.0,

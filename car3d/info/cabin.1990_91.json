@@ -1,0 +1,65 @@
+{
+ "years": [
+  1990,
+  1991
+ ],
+ "drop": [
+  "ca_release_trunk"
+ ],
+ "parts": {
+  "ca_release_fuel": {
+   "name": "Fuel door release",
+   "group": "Console",
+   "what": "The only lever here, with a pump sign.",
+   "how": "It pulls the catch of the fuel door on the left rear wing, which then springs open a little. The trunk of these years opens with the key alone.",
+   "with": [
+    "ca_release_cover",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "notes": "The cable is modelled as far as the bulkhead."
+  },
+  "ca_release_cover": {
+   "name": "Cover of the release levers",
+   "group": "Console",
+   "what": "Small glossy moulding at the rear of the box, sloping up to the rear.",
+   "how": "It hides the pivot of the lever and the end of its cable. The place beside it is empty until 1992, when the lever for the trunk was added.",
+   "with": [
+    "ca_release_fuel",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_console_lid": {
+   "name": "Arm rest lid",
+   "group": "Console",
+   "what": "Hard lid of the box between the seats, with pressed ribs on its inner side.",
+   "how": "It turns up towards the passenger. A steel catch on the driver’s side holds it shut and a white tongue at the rear is gripped by the lock. Closed and locked it also guards the release lever for the fuel door.",
+   "with": [
+    "ca_console_hinges",
+    "ca_console_lock",
+    "ca_console_stay",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

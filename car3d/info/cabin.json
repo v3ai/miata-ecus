@@ -137,7 +137,7 @@
   "ca_lower_panel": {
    "name": "Knee panel below the column",
    "group": "Dashboard",
-   "what": "Wide panel under the steering column with a cut-out for the column cover and three ribs.",
+   "what": "Wide smooth panel under the steering column with a deep bay for the column cover and a thin steel strip along its lower edge.",
    "how": "Two screws at the lower edge and clips at the top hold it. It guards the driver's knees from the column bolts and must come off for any work at the column, the ignition switch or the pedals.",
    "with": [
     "ca_column_cover_l",
@@ -153,37 +153,41 @@
    "sure": "photos"
   },
   "ca_dash_lower_c": {
-   "name": "Panel right of the column",
+   "name": "Side panel, driver's side",
    "group": "Dashboard",
-   "what": "Small panel between the column and the centre panel, with the mirror switch and the lighter.",
-   "how": "It is a hard plastic part clipped under the padded dashboard. The mirror switch snaps into it from the front, the lighter socket is held by a ring from behind.",
+   "what": "Large panel beside the centre panel: mirror switch and lighter at its top, then it sweeps down to the tunnel.",
+   "how": "It guards the driver's knee from the side of the radio and the heater. The mirror switch snaps into it from the front, the lighter socket is held by a ring from behind. A small cover near its foot hides a bolt of the centre bracket.",
    "with": [
     "ca_switch_mirror",
     "ca_lighter_socket",
     "ca_lower_panel",
-    "ca_centre_panel"
+    "ca_centre_panel",
+    "ca_console",
+    "ca_dash_bolts"
    ],
    "off": [
-    0.0,
-    0.958,
-    -0.287
+    0.6,
+    0.8,
+    0.0
    ],
    "step": 4,
    "sure": "photos"
   },
   "ca_dash_lower_r": {
-   "name": "Side panel with pocket",
+   "name": "Side panel, passenger's side",
    "group": "Dashboard",
-   "what": "Narrow panel between the centre panel and the glove box, with a small open pocket.",
-   "how": "It closes the side of the dashboard towards the passenger's feet. The pocket takes coins or a card; behind the panel run the harness and the heater's right side.",
+   "what": "Large panel beside the centre panel: a small open pocket at its top, then it sweeps down to the tunnel.",
+   "how": "It closes the side of the dashboard towards the passenger's feet. The pocket takes coins or a card; behind the panel run the harness and the heater's right side. A small cover near its foot hides a bolt of the centre bracket.",
    "with": [
     "ca_glove_box",
-    "ca_centre_panel"
+    "ca_centre_panel",
+    "ca_console",
+    "ca_dash_bolts"
    ],
    "off": [
-    0.0,
-    0.958,
-    -0.287
+    -0.6,
+    0.8,
+    0.0
    ],
    "step": 4,
    "sure": "photos"
@@ -259,24 +263,6 @@
    "step": 2,
    "sure": "photos"
   },
-  "ca_centre_side_l": {
-   "name": "Side panel under the centre panel, left",
-   "group": "Dashboard",
-   "what": "Trim plate at the left side below the centre panel, down to the console.",
-   "how": "It covers the centre bracket and the back of the radio towards the footwell. A small cover in it gives access to the lower dashboard bolt on this side.",
-   "with": [
-    "ca_centre_panel",
-    "ca_console",
-    "ca_dash_bolts"
-   ],
-   "off": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "step": 4,
-   "sure": "photos"
-  },
   "ca_dash_end_r": {
    "name": "Dashboard end panel, right",
    "group": "Dashboard",
@@ -328,24 +314,6 @@
     0.0
    ],
    "step": 2,
-   "sure": "photos"
-  },
-  "ca_centre_side_r": {
-   "name": "Side panel under the centre panel, right",
-   "group": "Dashboard",
-   "what": "Trim plate at the right side below the centre panel, down to the console.",
-   "how": "It covers the centre bracket and the back of the radio towards the footwell. A small cover in it gives access to the lower dashboard bolt on this side.",
-   "with": [
-    "ca_centre_panel",
-    "ca_console",
-    "ca_dash_bolts"
-   ],
-   "off": [
-    -1.0,
-    0.0,
-    0.0
-   ],
-   "step": 4,
    "sure": "photos"
   },
   "ca_vent_l": {
@@ -1725,14 +1693,14 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos"
   },
   "ca_centre_panel_screws": {
    "name": "Screws of the centre panel",
    "group": "Centre panel",
-   "what": "Two screws hidden behind the middle vents and two at the foot.",
-   "how": "The upper ones can only be seen after the vents are out. Many panels are cracked because someone pulled without knowing them.",
+   "what": "Two screws hidden behind the middle vents and two at the foot, under the front edge of the console.",
+   "how": "The upper ones can only be seen after the vents are out, the lower ones after the console is off. Many panels are cracked because someone pulled without knowing them.",
    "with": [
     "ca_centre_panel",
     "ca_vent_cl",
@@ -1743,7 +1711,7 @@
     1.0,
     0.0
    ],
-   "step": 3,
+   "step": 7,
    "sure": "photos"
   },
   "ca_switch_pair": {
@@ -1761,7 +1729,7 @@
     1.0,
     0.0
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos"
   },
   "ca_switch_hazard": {
@@ -1780,7 +1748,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "press": {
@@ -1811,7 +1779,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "press": {
@@ -1842,7 +1810,7 @@
     1.0,
     0.0
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos"
   },
   "ca_heater_body": {
@@ -1869,7 +1837,7 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 10,
    "sure": "photos"
   },
   "ca_fan_knob": {
@@ -1886,7 +1854,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "turn": {
@@ -1923,7 +1891,7 @@
     1.0,
     0.0
    ],
-   "step": 3,
+   "step": 7,
    "sure": "photos",
    "notes": {
     "press": {
@@ -1960,7 +1928,7 @@
     1.0,
     0.0
    ],
-   "step": 7,
+   "step": 11,
    "sure": "photos"
   },
   "ca_heater_bulb": {
@@ -1979,7 +1947,7 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 10,
    "sure": "estimate"
   },
   "ca_lever_temp": {
@@ -1996,7 +1964,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "slide": {
@@ -2022,7 +1990,7 @@
     1.0,
     0.0
    ],
-   "step": 8,
+   "step": 12,
    "sure": "estimate"
   },
   "ca_lever_recirc": {
@@ -2039,7 +2007,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "slide": {
@@ -2065,7 +2033,7 @@
     1.0,
     0.0
    ],
-   "step": 8,
+   "step": 12,
    "sure": "estimate"
   },
   "ca_lever_mode": {
@@ -2082,7 +2050,7 @@
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos",
    "notes": {
     "slide": {
@@ -2108,13 +2076,13 @@
     1.0,
     0.0
    ],
-   "step": 8,
+   "step": 12,
    "sure": "estimate"
   },
   "ca_radio": {
    "name": "Radio with cassette player",
    "group": "Radio",
-   "what": "Upper unit in the double slot of the centre panel.",
+   "what": "Lower unit in the double slot of the centre panel.",
    "how": "It has a constant feed for clock and stations and a switched one from the key. It sends the sound to the speakers in the doors, and a wire raises the power antenna when the set is switched on.",
    "with": [
     "ca_radio_knob",
@@ -2131,7 +2099,7 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 10,
    "sure": "photos"
   },
   "ca_radio_display": {
@@ -2150,7 +2118,7 @@
     1.0,
     0.0
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos"
   },
   "ca_radio_knob": {
@@ -2166,7 +2134,7 @@
     1.0,
     0.0
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos",
    "notes": {
     "turn": {
@@ -2192,13 +2160,13 @@
     1.0,
     0.0
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos"
   },
   "ca_cd_player": {
    "name": "CD player",
    "group": "Radio",
-   "what": "Lower unit in the double slot, with one disc slot and an eject button.",
+   "what": "Upper unit in the double slot, with one disc slot and an eject button.",
    "how": "It has no knobs of its own for sound: it sends the music to the radio through a plug at the back and is worked from the radio's keys.",
    "with": [
     "ca_radio",
@@ -2212,9 +2180,9 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 10,
    "sure": "photos",
-   "notes": "The front is made after photos; the depth of the housing, about 140 mm, is an estimate. Many 1996-97 cars left the factory with the cassette radio alone and a pocket in this place."
+   "notes": "The front is made after photos; the depth of the housing, about 140 mm, is an estimate. Many 1996-97 cars left the factory with the cassette radio alone: then the radio sits here and an open pocket below it."
   },
   "ca_switch_cruise": {
    "name": "Cruise control main switch",
@@ -2449,10 +2417,11 @@
   "ca_column_cover_l": {
    "name": "Column cover, lower half",
    "group": "Steering column switches",
-   "what": "Lower shell with a bulge for the key lock on the right.",
-   "how": "Three screws from below hold it. With it off, the ignition switch, the lock and all column plugs can be reached.",
+   "what": "Lower shell. It is wider on the right, where a round hollow with a flat apron below leaves room for the key lock.",
+   "how": "Three screws in deep holes from below hold it. With it off, the ignition switch, the lock and all column plugs can be reached.",
    "with": [
     "ca_column_cover_u",
+    "ca_column_screws",
     "ca_key_plate"
    ],
    "off": [
@@ -2461,6 +2430,23 @@
     -1.0
    ],
    "step": 5,
+   "sure": "measured"
+  },
+  "ca_column_screws": {
+   "name": "Screws of the column cover",
+   "group": "Steering column switches",
+   "what": "Three screws from below.",
+   "how": "They pass through the lower shell and pull the upper one down.",
+   "with": [
+    "ca_column_cover_l",
+    "ca_column_cover_u"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
    "sure": "photos"
   },
   "ca_combo_body": {
@@ -2756,26 +2742,33 @@
    "ride": "ca_wheel"
   },
   "ca_key_plate": {
-   "name": "Key ring plate",
+   "name": "Lock plate",
    "group": "Steering column switches",
-   "what": "Round plate at the lower right of the column with LOCK, ACC, ON and START.",
-   "how": "It marks the four places of the key. To reach LOCK the key must be pushed in, so the wheel cannot lock by accident while driving.",
+   "what": "Satin metal plate round the key slot with the sunk words LOCK 0, ACC I, ON II, START III and PUSH.",
+   "how": "It marks the four places of the key. To get back to LOCK the key must be pushed in at ACC, so the wheel cannot lock by accident while driving.",
    "with": [
     "ca_key_barrel",
     "ca_column_cover_l"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    -0.633,
+    0.755,
+    0.173
    ],
    "step": 5,
-   "sure": "photos"
+   "sure": "measured",
+   "specs": [
+    [
+     "Direction",
+     "turned about 40 degrees towards the middle of the car",
+     "three photos of one car"
+    ]
+   ]
   },
   "ca_ignition_lock": {
    "name": "Steering lock",
    "group": "Steering column switches",
-   "what": "Cast housing clamped on the column with the key lock in it.",
+   "what": "Cast housing that grips the column from below right, with the key lock in it.",
    "how": "In LOCK with the key drawn out, a steel bolt springs into a notch of the steering shaft and blocks the wheel. It is clamped with bolts whose heads were broken off at the works, so it cannot be unscrewed.",
    "with": [
     "ca_key_barrel",
@@ -2793,7 +2786,7 @@
   "ca_key_barrel": {
    "name": "Lock cylinder",
    "group": "Steering column switches",
-   "what": "The turning core of the key lock.",
+   "what": "The turning core of the key lock with the slot. The slot lies flat when the key can be drawn out.",
    "how": "The right key lifts its pins level with the core, only then it turns. A bar behind it turns the electric switch at the far end of the housing.",
    "with": [
     "ca_key",
@@ -2801,44 +2794,44 @@
     "ca_ignition_switch"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    -0.633,
+    0.755,
+    0.173
    ],
    "step": 6,
-   "sure": "photos",
+   "sure": "measured",
    "anim": {
     "k": "swing",
     "on": "key",
     "axis": [
-     0.0,
-     0.97,
-     0.242
+     -0.633,
+     0.755,
+     0.173
     ],
     "at": [
-     0.292,
-     1.02436,
-     0.72115
+     0.265,
+     0.95497,
+     0.67081
     ],
     "deg": [
      0,
-     -132
+     -137
     ]
    },
-   "notes": "0 = LOCK, about 0.36 = ACC, 0.67 = ON, 1 = START (springs back to ON)."
+   "notes": "0 = LOCK, about 0.34 = ACC, 0.64 = ON, 1 = START (springs back to ON). The stop at ACC on the way back is not shown."
   },
   "ca_key": {
    "name": "Key",
    "group": "Steering column switches",
-   "what": "The car key with a black head and a ring.",
-   "how": "It works doors, trunk and ignition. The model shows it in the lock at LOCK.",
+   "what": "The car key: round black head with an oval in relief, a steel eye at its edge with the ring, and a double-edged steel blade.",
+   "how": "It works doors, trunk, arm rest box, glove box and ignition. The model shows it in the lock at LOCK.",
    "with": [
     "ca_key_barrel"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    -0.633,
+    0.755,
+    0.173
    ],
    "step": 1,
    "sure": "photos",
@@ -2847,7 +2840,7 @@
   "ca_ignition_switch": {
    "name": "Ignition switch",
    "group": "Steering column switches",
-   "what": "Electric switch at the front end of the steering lock.",
+   "what": "Electric switch at the inner end of the steering lock.",
    "how": "It joins the main feed with four outputs: accessories, two ignition circuits and the starter. In START the accessories are cut so that the starter gets all the current.",
    "fails": "Worn contacts: the engine dies when the key is touched, or accessories fail with the key at ON.",
    "with": [
@@ -2861,9 +2854,9 @@
     "k_st"
    ],
    "off": [
-    0.0,
-    -1.0,
-    0.0
+    0.633,
+    -0.755,
+    -0.173
    ],
    "step": 7,
    "sure": "photos"
@@ -3328,35 +3321,34 @@
   "ca_console": {
    "name": "Centre console",
    "group": "Console",
-   "what": "One long part from the centre panel to the arm rest, with openings for gear lever, tray and window switches.",
-   "how": "Screws in the box, in the tray and at both sides of the front hold it. The gear knob is unscrewed first, then the console is lifted at the rear and the plug of the window switches is pulled.",
+   "what": "One long part from the centre panel to the arm rest: opening for the gear lever, well for the cup holder, sloping place for the window switches, box under the arm rest. On the driver's side it is cut in for the parking brake.",
+   "how": "One screw in the bottom of the well, two in the bottom of the box and one at each side of the front hold it. The gear knob is unscrewed first, then the console is lifted at the rear and the plug of the window switches is pulled.",
    "specs": [
     [
      "Height of its top",
-     "about 0.50 m beside the brake lever, 0.535 m at the arm rest",
-     "Mazda side elevation of the 1.8 car"
+     "about 0.50 m beside the cup holder, 0.547 m at the arm rest",
+     "four photos solved together, Mazda side elevation"
     ]
    ],
    "with": [
     "ca_console_screws",
     "ca_console_lid",
-    "ca_ash_tray",
-    "ca_shift_plate",
-    "ca_brake_surround"
+    "ca_cup_holder",
+    "ca_shift_plate"
    ],
    "off": [
     0.0,
     0.0,
     1.0
    ],
-   "step": 5,
-   "sure": "photos"
+   "step": 6,
+   "sure": "measured"
   },
   "ca_console_screws": {
    "name": "Console screws",
    "group": "Console",
-   "what": "Three screws in the bottom of tray and box, two at the front sides.",
-   "how": "They go into the tunnel and the small front bracket. The one in the front tray is hidden under the ash tray.",
+   "what": "One screw in the bottom of the well, two in the box, one at each side of the front.",
+   "how": "The three from above go into the tunnel; the one in the well is hidden under the cup holder. The two brass coloured ones at the front sides go into a small bracket.",
    "with": [
     "ca_console",
     "ca_console_bracket"
@@ -3366,8 +3358,37 @@
     0.0,
     1.0
    ],
-   "step": 4,
+   "step": 5,
    "sure": "photos"
+  },
+  "ca_cup_holder": {
+   "name": "Cup holder",
+   "group": "Console",
+   "what": "Loose black insert with two round openings one behind the other, in the well between gear lever and window switches.",
+   "how": "It stands in the place of the ash tray and lifts out at the two notches in its sides. Raised letters in its floor warn not to drink and drive and not to use it as an ash tray. The ash tray that belongs in the same well is a separate part and is not shown.",
+   "specs": [
+    [
+     "Openings",
+     "about 75 mm wide, 80 mm from middle to middle",
+     "photos, +-3 mm"
+    ],
+    [
+     "Insert",
+     "about 175 x 89 mm",
+     "photos, +-3 mm"
+    ]
+   ],
+   "with": [
+    "ca_console",
+    "ca_ash_tray_bulb"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "measured"
   },
   "ca_console_bracket": {
    "name": "Console bracket",
@@ -3389,11 +3410,12 @@
   "ca_console_lid": {
    "name": "Arm rest lid",
    "group": "Console",
-   "what": "Lid of the box between the seats.",
-   "how": "It hinges on the side of the passenger. Closed and locked it also guards the two release levers for trunk and fuel door, so the car can be left open without giving access to the trunk.",
+   "what": "Hard lid of the box between the seats, with pressed ribs on its inner side.",
+   "how": "It turns up towards the passenger. A steel catch on the driver's side holds it shut and a white tongue at the rear is gripped by the lock. Closed and locked it also guards the two release levers for trunk and fuel door, so the car can be left open without giving access to the trunk.",
    "with": [
     "ca_console_hinges",
     "ca_console_lock",
+    "ca_console_stay",
     "ca_console"
    ],
    "off": [
@@ -3404,11 +3426,11 @@
    "step": 2,
    "sure": "photos"
   },
-  "ca_console_hinges": {
-   "name": "Lid hinges",
+  "ca_console_stay": {
+   "name": "Lid strap",
    "group": "Console",
-   "what": "Two small hinges on the right edge of the box.",
-   "how": "A pin and two leaves each; screws hold them to box and lid. They wear oval when people lean on the open lid.",
+   "what": "Flat plastic strap between lid and box.",
+   "how": "One end is screwed to the lid, the other hooks into the box. It stops the open lid before the hinges are strained.",
    "with": [
     "ca_console_lid",
     "ca_console"
@@ -3419,30 +3441,88 @@
     1.0
    ],
    "step": 3,
-   "sure": "estimate"
+   "sure": "photos"
   },
-  "ca_console_lock": {
-   "name": "Console lock",
+  "ca_console_hinges": {
+   "name": "Lid hinges",
    "group": "Console",
-   "what": "Key lock at the rear of the lid.",
-   "how": "A turn of the key swings a flat tongue under the edge of the box. It takes the same key as the doors.",
+   "what": "Two small steel hinges in pockets on the passenger's side of the box.",
+   "how": "Two screws each hold them in the box, one in the lid. They bend when people lean on the open lid.",
    "with": [
-    "ca_console_lid"
+    "ca_console_lid",
+    "ca_console"
    ],
    "off": [
     0.0,
     0.0,
     1.0
    ],
-   "step": 1,
+   "step": 4,
+   "sure": "photos"
+  },
+  "ca_console_lock": {
+   "name": "Console lock",
+   "group": "Console",
+   "what": "Key lock in the sloping rear end of the console.",
+   "how": "A turn of the key moves a flat bar that grips the tongue of the lid from below. It takes the same key as the doors.",
+   "with": [
+    "ca_console_lid",
+    "ca_console",
+    "ca_key"
+   ],
+   "off": [
+    0.0,
+    0.7,
+    0.7
+   ],
+   "step": 3,
    "sure": "photos"
   },
   "ca_release_trunk": {
    "name": "Trunk release",
    "group": "Console",
-   "what": "Lever in the box between the seats with a car sign.",
+   "what": "Lever with a square knob and a car sign in the box between the seats.",
    "how": "It pulls a cable that opens the trunk lock. As the box can be locked, the trunk is safe with the top down.",
    "with": [
+    "ca_release_fuel",
+    "ca_release_cover",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "notes": "The cable is modelled as far as the bulkhead."
+  },
+  "ca_release_fuel": {
+   "name": "Fuel door release",
+   "group": "Console",
+   "what": "Second lever, shorter, with a pump sign.",
+   "how": "It pulls the catch of the fuel door on the left rear wing, which then springs open a little.",
+   "with": [
+    "ca_release_trunk",
+    "ca_release_cover",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "notes": "The cable is modelled as far as the bulkhead."
+  },
+  "ca_release_cover": {
+   "name": "Cover of the release levers",
+   "group": "Console",
+   "what": "Small glossy moulding at the rear of the box, sloping up to the rear.",
+   "how": "It hides the pivots of the two levers and the ends of their cables. The levers come out through one long slot.",
+   "with": [
+    "ca_release_trunk",
     "ca_release_fuel",
     "ca_console"
    ],
@@ -3452,69 +3532,16 @@
     1.0
    ],
    "step": 3,
-   "sure": "photos",
-   "notes": "The cable is modelled as far as the bulkhead."
-  },
-  "ca_release_fuel": {
-   "name": "Fuel door release",
-   "group": "Console",
-   "what": "Second lever in the box with a pump sign.",
-   "how": "It pulls the catch of the fuel door on the left rear wing, which then springs open a little.",
-   "with": [
-    "ca_release_trunk",
-    "ca_console"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "notes": "The cable is modelled as far as the bulkhead."
-  },
-  "ca_ash_tray": {
-   "name": "Ash tray",
-   "group": "Console",
-   "what": "Insert in the well in front of the arm rest.",
-   "how": "It lifts out for cleaning. Many cars have a holder for two cups in the same well instead; both fit the same opening.",
-   "with": [
-    "ca_ash_tray_lid",
-    "ca_ash_tray_bulb",
-    "ca_console"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "notes": "The depth is held to the room above the modelled tunnel; on the car the well is deeper."
-  },
-  "ca_ash_tray_lid": {
-   "name": "Ash tray lid",
-   "group": "Console",
-   "what": "Sliding lid with ribs for the finger.",
-   "how": "Pushed to the rear it opens the tray. Closed, it leaves a flat place for small things.",
-   "with": [
-    "ca_ash_tray"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 1,
-   "sure": "estimate"
+   "sure": "photos"
   },
   "ca_ash_tray_bulb": {
-   "name": "Ash tray bulb",
+   "name": "Bulb for the ash tray",
    "group": "Console",
-   "what": "Small bulb in a clip at the side of the tray.",
-   "how": "It lights the tray with the parking lamps on, together with the instrument light.",
+   "what": "Small bulb in a clip under the console, in front of the well.",
+   "how": "It lights the ash tray through a slot in the wall of the well when the parking lamps are on. With the cup holder in place its light is hardly seen.",
    "with": [
-    "ca_ash_tray"
+    "ca_cup_holder",
+    "ca_console"
    ],
    "wire": [
     "ill"
@@ -3522,26 +3549,10 @@
    "off": [
     0.0,
     0.0,
-    1.0
+    -1.0
    ],
-   "step": 3,
+   "step": 8,
    "sure": "estimate"
-  },
-  "ca_brake_surround": {
-   "name": "Edge beside the parking brake",
-   "group": "Console",
-   "what": "The rolled edge of the console where it is cut in for the parking brake lever.",
-   "how": "It leaves room for the lever and the hand on the driver's side. The carpet runs up to it from the tunnel.",
-   "with": [
-    "ca_console"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos"
   },
   "ca_shift_plate": {
    "name": "Boot frame",
@@ -3563,7 +3574,7 @@
   "ca_shift_boot": {
    "name": "Gear lever boot",
    "group": "Console",
-   "what": "Black leather boot with four double seams.",
+   "what": "Black leather boot with four double seams that run from the corners to the neck; between them the leather sinks into deep folds.",
    "how": "It closes the hole in the console and follows the lever. The real seals against oil, heat and noise are two rubber boots further down.",
    "fails": "The leather dries and splits along the seams.",
    "with": [
@@ -3583,7 +3594,7 @@
   "ca_shift_knob": {
    "name": "Gear knob",
    "group": "Console",
-   "what": "Leather-covered knob with the pattern of five gears and reverse on top.",
+   "what": "Pear-shaped knob covered with leather; the pattern of five gears and reverse is printed on its top.",
    "how": "It is screwed on the lever. Left forward is first; reverse is at the right rear, and a stop keeps the lever from going straight from fifth into reverse.",
    "with": [
     "ca_shift_boot",

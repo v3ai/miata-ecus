@@ -1,0 +1,25 @@
+{
+ "years": [
+  1990,
+  1995
+ ],
+ "drop": [],
+ "parts": {
+  "gl_inside_mirror_foot": {
+   "name": "Inside mirror foot",
+   "group": "Inside mirror and visors",
+   "what": "The mirror arm with its base plate, screwed to the middle of the windscreen header under a tray-shaped cover.",
+   "how": "The arm ends in a ball that sits in the mirror case. The ball turns with some friction, so the mirror stays where the driver sets it. The foot is made to give way if a head strikes it.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_inside_mirror_case"
+   ]
+  }
+ }
+}

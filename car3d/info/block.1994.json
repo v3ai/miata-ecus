@@ -1,0 +1,106 @@
+{
+ "years": [
+  1994,
+  1995
+ ],
+ "drop": [
+  "bk_crank_sensor",
+  "bk_trigger_wheel"
+ ],
+ "parts": {
+  "bk_belt_guide_outer": {
+   "name": "Outer belt guide plate",
+   "group": "Crankshaft",
+   "what": "Plain steel disc between the belt wheel and the pulley.",
+   "how": "It keeps the timing belt from walking off to the front. From 1996 a wheel with four projections for the crank sensor takes its place.",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank_sprocket",
+    "bk_pulley"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "bk_belt_guide": {
+   "name": "Belt guide plate",
+   "group": "Crankshaft",
+   "what": "Thin steel disc behind the crankshaft belt wheel.",
+   "how": "Its edge stands above the teeth and keeps the timing belt from walking off towards the engine. The outer guide plate does the same on the other side.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "bk_crank_sprocket"
+   ],
+   "ride": "bk_crank"
+  },
+  "bk_pulley": {
+   "name": "Crankshaft pulley",
+   "group": "Crankshaft",
+   "what": "Pulley for the two ribbed belts, with a rubber ring between hub and rim.",
+   "how": "One belt drives the alternator and the water pump, the other the power steering and the air conditioning. The rubber ring lets the heavy rim calm the twisting vibration of the crankshaft. Two notches in the rim show top dead centre and the ignition timing.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bk_belt_guide_outer",
+    "bk_pulley_plate",
+    "co_belt_alt"
+   ],
+   "specs": [
+    [
+     "Ignition timing at idle, terminals TEN and GND joined",
+     "10 degrees before top dead centre",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Number",
+     "BPD3-11-401A, the same from 1994 to 1997",
+     "Mitchell parts guide 1990-97"
+    ]
+   ],
+   "fails": "When the rubber gets old the rim slips and the timing marks are wrong.",
+   "ride": "bk_crank"
+  },
+  "bk_crank_sprocket": {
+   "name": "Crankshaft belt wheel",
+   "group": "Crankshaft",
+   "what": "Toothed steel wheel that drives the timing belt.",
+   "how": "It has 23 teeth and the camshaft wheels have 46, so the camshafts turn at half the speed of the crankshaft. Its mark stands at 12 o'clock, in line with the arrow on the oil pump, when pistons 1 and 4 are at the top.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "bk_crank_key",
+    "bk_belt_guide",
+    "bk_belt_guide_outer",
+    "bk_oil_pump_body"
+   ],
+   "specs": [
+    [
+     "Teeth",
+     "23, pitch 8 mm",
+     "counted against the 145 tooth belt"
+    ]
+   ],
+   "ride": "bk_crank"
+  }
+ }
+}

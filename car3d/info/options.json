@@ -1,0 +1,663 @@
+{
+ "parts": {
+  "op_wheel_steel_fl": {
+   "name": "Steel wheel, front left",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl",
+   "with": [
+    "op_cap_steel_fl",
+    "br_lugnuts_fl",
+    "br_disc_fl",
+    "su_hub_fl"
+   ],
+   "for": [
+    "br_wheel_fl",
+    "br_weight_fl"
+   ]
+  },
+  "op_cap_steel_fl": {
+   "name": "Centre cap of the steel wheel, front left",
+   "group": "Road wheels",
+   "what": "A bright cup over the end of the hub, dark in the middle, with the four nuts standing free around it.",
+   "how": "It is pushed into the middle hole of the wheel and holds by its own spring. It keeps water and dirt off the hub nut and the wheel bearing behind it. The wheel can come off with the cap in place.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "op_wheel_steel_fl",
+   "with": [
+    "op_wheel_steel_fl"
+   ],
+   "for": [
+    "br_cap_fl"
+   ]
+  },
+  "op_valve_steel_fl": {
+   "name": "Tyre valve in the steel wheel, front left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "ride": "op_wheel_steel_fl",
+   "with": [
+    "op_wheel_steel_fl"
+   ],
+   "for": [
+    "br_valve_fl"
+   ]
+  },
+  "op_tyre_steel_fl": {
+   "name": "Tyre on the steel wheel, front left",
+   "group": "Road wheels",
+   "what": "The same tyre 185/60 R14 as on the alloy wheel. On the narrower rim its beads stand closer together and the side walls bulge a little more.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "op_wheel_steel_fl",
+    "op_valve_steel_fl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "op_wheel_steel_fl",
+   "for": [
+    "br_tyre_fl"
+   ]
+  },
+  "op_wheel_steel_fr": {
+   "name": "Steel wheel, front right",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr",
+   "with": [
+    "op_cap_steel_fr",
+    "br_lugnuts_fr",
+    "br_disc_fr",
+    "su_hub_fr"
+   ],
+   "for": [
+    "br_wheel_fr",
+    "br_weight_fr"
+   ]
+  },
+  "op_cap_steel_fr": {
+   "name": "Centre cap of the steel wheel, front right",
+   "group": "Road wheels",
+   "what": "A bright cup over the end of the hub, dark in the middle, with the four nuts standing free around it.",
+   "how": "It is pushed into the middle hole of the wheel and holds by its own spring. It keeps water and dirt off the hub nut and the wheel bearing behind it. The wheel can come off with the cap in place.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "op_wheel_steel_fr",
+   "with": [
+    "op_wheel_steel_fr"
+   ],
+   "for": [
+    "br_cap_fr"
+   ]
+  },
+  "op_valve_steel_fr": {
+   "name": "Tyre valve in the steel wheel, front right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "ride": "op_wheel_steel_fr",
+   "with": [
+    "op_wheel_steel_fr"
+   ],
+   "for": [
+    "br_valve_fr"
+   ]
+  },
+  "op_tyre_steel_fr": {
+   "name": "Tyre on the steel wheel, front right",
+   "group": "Road wheels",
+   "what": "The same tyre 185/60 R14 as on the alloy wheel. On the narrower rim its beads stand closer together and the side walls bulge a little more.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "op_wheel_steel_fr",
+    "op_valve_steel_fr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "op_wheel_steel_fr",
+   "for": [
+    "br_tyre_fr"
+   ]
+  },
+  "op_wheel_steel_rl": {
+   "name": "Steel wheel, rear left",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl",
+   "with": [
+    "op_cap_steel_rl",
+    "br_lugnuts_rl",
+    "br_disc_rl",
+    "su_hub_rl"
+   ],
+   "for": [
+    "br_wheel_rl",
+    "br_weight_rl"
+   ]
+  },
+  "op_cap_steel_rl": {
+   "name": "Centre cap of the steel wheel, rear left",
+   "group": "Road wheels",
+   "what": "A bright cup over the end of the hub, dark in the middle, with the four nuts standing free around it.",
+   "how": "It is pushed into the middle hole of the wheel and holds by its own spring. It keeps water and dirt off the hub nut and the wheel bearing behind it. The wheel can come off with the cap in place.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "op_wheel_steel_rl",
+   "with": [
+    "op_wheel_steel_rl"
+   ],
+   "for": [
+    "br_cap_rl"
+   ]
+  },
+  "op_valve_steel_rl": {
+   "name": "Tyre valve in the steel wheel, rear left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "ride": "op_wheel_steel_rl",
+   "with": [
+    "op_wheel_steel_rl"
+   ],
+   "for": [
+    "br_valve_rl"
+   ]
+  },
+  "op_tyre_steel_rl": {
+   "name": "Tyre on the steel wheel, rear left",
+   "group": "Road wheels",
+   "what": "The same tyre 185/60 R14 as on the alloy wheel. On the narrower rim its beads stand closer together and the side walls bulge a little more.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "op_wheel_steel_rl",
+    "op_valve_steel_rl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "op_wheel_steel_rl",
+   "for": [
+    "br_tyre_rl"
+   ]
+  },
+  "op_wheel_steel_rr": {
+   "name": "Steel wheel, rear right",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr",
+   "with": [
+    "op_cap_steel_rr",
+    "br_lugnuts_rr",
+    "br_disc_rr",
+    "su_hub_rr"
+   ],
+   "for": [
+    "br_wheel_rr",
+    "br_weight_rr"
+   ]
+  },
+  "op_cap_steel_rr": {
+   "name": "Centre cap of the steel wheel, rear right",
+   "group": "Road wheels",
+   "what": "A bright cup over the end of the hub, dark in the middle, with the four nuts standing free around it.",
+   "how": "It is pushed into the middle hole of the wheel and holds by its own spring. It keeps water and dirt off the hub nut and the wheel bearing behind it. The wheel can come off with the cap in place.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "op_wheel_steel_rr",
+   "with": [
+    "op_wheel_steel_rr"
+   ],
+   "for": [
+    "br_cap_rr"
+   ]
+  },
+  "op_valve_steel_rr": {
+   "name": "Tyre valve in the steel wheel, rear right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "ride": "op_wheel_steel_rr",
+   "with": [
+    "op_wheel_steel_rr"
+   ],
+   "for": [
+    "br_valve_rr"
+   ]
+  },
+  "op_tyre_steel_rr": {
+   "name": "Tyre on the steel wheel, rear right",
+   "group": "Road wheels",
+   "what": "The same tyre 185/60 R14 as on the alloy wheel. On the narrower rim its beads stand closer together and the side walls bulge a little more.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "op_wheel_steel_rr",
+    "op_valve_steel_rr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "op_wheel_steel_rr",
+   "for": [
+    "br_tyre_rr"
+   ]
+  },
+  "op_rack_housing": {
+   "name": "Housing of the manual steering rack",
+   "group": "Steering rack",
+   "what": "The rack of the plain car without power steering: an aluminium casting with a short pinion tower and a steel tube to the right. It has no pipes.",
+   "how": "The rack bar slides in it sideways, moved only by the pinion and the driver’s arms. It is held by the same two clamps on the front subframe, and the same boots, tie rods and joints are screwed to its bar.",
+   "off": [
+    0.0,
+    -0.958,
+    -0.287
+   ],
+   "step": 12,
+   "sure": "photos",
+   "specs": [
+    [
+     "Steering wheel turns, lock to lock",
+     "3.3",
+     "US brochure 1990, US brochure 1994"
+    ],
+    [
+     "Overall ratio",
+     "18.0 : 1",
+     "US brochure 1990, US brochure 1994"
+    ]
+   ],
+   "fails": "Without oil there is nothing to leak, but a torn boot lets water in and the bar rusts.",
+   "with": [
+    "su_rack_bar",
+    "op_rack_pinion",
+    "op_rack_bush",
+    "su_rack_clamp_left",
+    "su_rack_clamp_right"
+   ],
+   "for": [
+    "su_rack_housing",
+    "su_rack_pipes",
+    "su_rack_piston",
+    "su_rack_pistonring",
+    "su_rack_seals",
+    "su_rack_holder"
+   ]
+  },
+  "op_rack_bush": {
+   "name": "Rack guide bush",
+   "group": "Steering rack",
+   "what": "A plastic sleeve at the right end of the tube, inside.",
+   "how": "It carries the free end of the rack bar and lets it slide without play. At the other end the bar is held between the pinion and the spring-loaded yoke.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate",
+   "with": [
+    "op_rack_housing",
+    "su_rack_bar"
+   ],
+   "for": [
+    "su_rack_holder"
+   ]
+  },
+  "op_rack_pinion": {
+   "name": "Pinion of the manual rack",
+   "group": "Steering rack",
+   "what": "One steel shaft: teeth at the lower end, splines for the steering joint at the upper end. There is no valve and no torsion bar.",
+   "how": "The steering shaft turns it directly. It moves the bar less for each turn than the one of the power rack, so the wheel must be turned further; that makes the effort smaller. The number of six drawn teeth is an estimate.",
+   "off": [
+    0.303,
+    0.584,
+    0.753
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "steer",
+    "axis": [
+     0.3029,
+     0.5836,
+     0.7535
+    ],
+    "at": [
+     0.215,
+     -0.0445,
+     0.1912
+    ],
+    "deg": [
+     -594.0,
+     594.0
+    ]
+   },
+   "specs": [
+    [
+     "Travel of the bar per turn",
+     "about 37 mm (121 mm in 3.3 turns)",
+     "worked out from the brochure’s turns and Mazda’s stroke"
+    ]
+   ],
+   "with": [
+    "su_rack_bar",
+    "op_rack_housing",
+    "op_rack_bearing",
+    "su_pinion_bearing_low"
+   ],
+   "for": [
+    "su_pinion",
+    "su_pinion_bearing_top",
+    "su_pinion_seal",
+    "su_pinion_cover",
+    "su_torsion_bar",
+    "su_valve_sleeve",
+    "su_valve_rings",
+    "su_valve_spool"
+   ]
+  },
+  "op_rack_bearing": {
+   "name": "Upper pinion bearing of the manual rack",
+   "group": "Steering rack",
+   "what": "A small ball bearing at the top of the pinion tower.",
+   "how": "It keeps the pinion in line with the teeth of the bar and takes the push that comes from the slanted teeth. The lower end runs in a second, smaller bearing.",
+   "off": [
+    0.303,
+    0.584,
+    0.753
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_rack_pinion",
+    "op_rack_housing"
+   ],
+   "for": [
+    "su_pinion_bearing_top"
+   ]
+  },
+  "op_rack_seal": {
+   "name": "Pinion seal of the manual rack",
+   "group": "Steering rack",
+   "what": "A rubber ring that closes the pinion tower round the shaft.",
+   "how": "Its lip touches the turning shaft. It keeps the grease inside and water and dirt from the road outside, since there is no oil under pressure to hold back.",
+   "off": [
+    0.303,
+    0.584,
+    0.753
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "op_rack_pinion",
+    "op_rack_housing"
+   ],
+   "for": [
+    "su_pinion_seal"
+   ]
+  }
+ }
+}

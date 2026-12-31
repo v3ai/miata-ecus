@@ -1,0 +1,31 @@
+{
+ "years": [
+  1990,
+  1990
+ ],
+ "drop": [
+  "ca_lamp_abs"
+ ],
+ "parts": {
+  "ca_lamp_window": {
+   "name": "Lamp window",
+   "group": "Warning lamps",
+   "what": "Dark square glass under the high-beam lamp that covers four warning signs.",
+   "how": "The signs behind it cannot be seen until their bulb is lit, so the plate looks empty while all is well. The window for the ABS lamp beside it is dark as well: brakes with ABS came with the 1991 cars.",
+   "with": [
+    "ca_lamp_charge",
+    "ca_lamp_brake",
+    "ca_lamp_belt",
+    "ca_lamp_mil",
+    "ca_cluster_mask"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  }
+ }
+}

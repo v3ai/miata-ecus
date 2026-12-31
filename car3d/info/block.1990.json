@@ -1,0 +1,1751 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "bk_crank_sensor",
+  "bk_oil_cooler",
+  "bk_oil_switch",
+  "bk_trigger_wheel"
+ ],
+ "parts": {
+  "bk_block": {
+   "name": "Cylinder block",
+   "group": "Engine block",
+   "what": "Cast iron block with four cylinders in line, the water jackets round them and the five webs that carry the crankshaft.",
+   "how": "The pistons run straight in bores cut in the iron, without liners. The bores stand closer together than in the later 1.8, so this block is about 22 mm shorter. Water flows round them from the pump at the front and goes up into the head through the holes in the top face. An oil gallery along the right side feeds the five main bearings through drillings in the webs.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 22,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "bk_crank",
+    "bk_pan",
+    "bk_oil_pump_body"
+   ],
+   "specs": [
+    [
+     "Engine",
+     "B6, 1,597 cc: bore 78.0, stroke 83.6 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bore",
+     "78.006 to 78.013 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bore taper and out-of-round",
+     "at most 0.019 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Height, crank side face to deck",
+     "221.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Deck distortion",
+     "at most 0.15 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Number",
+     "B6A7-10-300G, later B64J-10-300",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Overheating can warp the top face or crack the casting between water and oil. Worn or scored bores burn oil and lose compression."
+  },
+  "bk_main_bolts_1": {
+   "name": "Main cap bolts 1",
+   "group": "Crankshaft",
+   "what": "The two bolts of one main bearing cap.",
+   "how": "They carry the whole downward push of the pistons that this bearing takes. Tighten from the middle cap outwards, in two or three steps.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 15,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "54 to 59 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_main_shell_lo_1": {
+   "name": "Main bearing shell 1, lower half",
+   "group": "Crankshaft",
+   "what": "Thin steel half shell with a soft bearing metal inside, in the bearing cap.",
+   "how": "The crankshaft floats in it on a film of oil and does not touch the metal while the engine runs. The lower half takes the push of the burning gas; it has no groove, so that its surface is as large as possible.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_1",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Journal diameter",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil clearance",
+     "0.018 to 0.036 mm",
+     "Mazda 1990 manual (1.6 engine, same family)"
+    ]
+   ],
+   "fails": "Dirt or low oil level wipes the bearing metal: a deep knock under load and low oil pressure."
+  },
+  "bk_main_bolts_2": {
+   "name": "Main cap bolts 2",
+   "group": "Crankshaft",
+   "what": "The two bolts of one main bearing cap.",
+   "how": "They carry the whole downward push of the pistons that this bearing takes. Tighten from the middle cap outwards, in two or three steps.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 15,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "54 to 59 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_main_shell_lo_2": {
+   "name": "Main bearing shell 2, lower half",
+   "group": "Crankshaft",
+   "what": "Thin steel half shell with a soft bearing metal inside, in the bearing cap.",
+   "how": "The crankshaft floats in it on a film of oil and does not touch the metal while the engine runs. The lower half takes the push of the burning gas; it has no groove, so that its surface is as large as possible.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_2",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Journal diameter",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil clearance",
+     "0.018 to 0.036 mm",
+     "Mazda 1990 manual (1.6 engine, same family)"
+    ]
+   ],
+   "fails": "Dirt or low oil level wipes the bearing metal: a deep knock under load and low oil pressure."
+  },
+  "bk_main_bolts_3": {
+   "name": "Main cap bolts 3",
+   "group": "Crankshaft",
+   "what": "The two bolts of one main bearing cap.",
+   "how": "They carry the whole downward push of the pistons that this bearing takes. Tighten from the middle cap outwards, in two or three steps.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 15,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "54 to 59 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_main_shell_lo_3": {
+   "name": "Main bearing shell 3, lower half",
+   "group": "Crankshaft",
+   "what": "Thin steel half shell with a soft bearing metal inside, in the bearing cap.",
+   "how": "The crankshaft floats in it on a film of oil and does not touch the metal while the engine runs. The lower half takes the push of the burning gas; it has no groove, so that its surface is as large as possible.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_3",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Journal diameter",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil clearance",
+     "0.018 to 0.036 mm",
+     "Mazda 1990 manual (1.6 engine, same family)"
+    ]
+   ],
+   "fails": "Dirt or low oil level wipes the bearing metal: a deep knock under load and low oil pressure."
+  },
+  "bk_main_bolts_4": {
+   "name": "Main cap bolts 4",
+   "group": "Crankshaft",
+   "what": "The two bolts of one main bearing cap.",
+   "how": "They carry the whole downward push of the pistons that this bearing takes. Tighten from the middle cap outwards, in two or three steps.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 15,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "54 to 59 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_main_shell_lo_4": {
+   "name": "Main bearing shell 4, lower half",
+   "group": "Crankshaft",
+   "what": "Thin steel half shell with a soft bearing metal inside, in the bearing cap.",
+   "how": "The crankshaft floats in it on a film of oil and does not touch the metal while the engine runs. The lower half takes the push of the burning gas; it has no groove, so that its surface is as large as possible.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_4",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Journal diameter",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil clearance",
+     "0.018 to 0.036 mm",
+     "Mazda 1990 manual (1.6 engine, same family)"
+    ]
+   ],
+   "fails": "Dirt or low oil level wipes the bearing metal: a deep knock under load and low oil pressure."
+  },
+  "bk_main_bolts_5": {
+   "name": "Main cap bolts 5",
+   "group": "Crankshaft",
+   "what": "The two bolts of one main bearing cap.",
+   "how": "They carry the whole downward push of the pistons that this bearing takes. Tighten from the middle cap outwards, in two or three steps.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 15,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_5"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "54 to 59 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_main_shell_lo_5": {
+   "name": "Main bearing shell 5, lower half",
+   "group": "Crankshaft",
+   "what": "Thin steel half shell with a soft bearing metal inside, in the bearing cap.",
+   "how": "The crankshaft floats in it on a film of oil and does not touch the metal while the engine runs. The lower half takes the push of the burning gas; it has no groove, so that its surface is as large as possible.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_main_cap_5",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Journal diameter",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil clearance",
+     "0.018 to 0.036 mm",
+     "Mazda 1990 manual (1.6 engine, same family)"
+    ]
+   ],
+   "fails": "Dirt or low oil level wipes the bearing metal: a deep knock under load and low oil pressure."
+  },
+  "bk_crank": {
+   "name": "Crankshaft",
+   "group": "Crankshaft",
+   "what": "Forged steel shaft with five main journals, four crank pins and eight counterweights.",
+   "how": "The rods push on the pins and turn it. Pins 1 and 4 stand up while 2 and 3 stand down, so two pistons always move against the other two. Oil drillings lead from the main journals through the webs to the pins.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 18,
+   "sure": "photos",
+   "with": [
+    "bk_main_shell_up_1",
+    "bk_main_shell_up_2",
+    "bk_main_shell_up_3",
+    "bk_main_shell_up_4",
+    "bk_main_shell_up_5",
+    "bk_flywheel",
+    "bk_crank_bolt"
+   ],
+   "specs": [
+    [
+     "Main journals",
+     "49.938 to 49.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Crank pins",
+     "44.940 to 44.956 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Stroke",
+     "83.6 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B616-11-300B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "The weak spot of the first cars: the nose at the front is thin, 22 mm. If the big bolt was not tight the belt wheel rocks and beats out the groove of the key. From engine 209446, during 1991, the nose is thicker.",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0.345
+    ]
+   }
+  },
+  "bk_rod_1": {
+   "name": "Connecting rod 1",
+   "group": "Pistons and rods",
+   "what": "Forged steel rod between piston and crankshaft, with an I section to save weight.",
+   "how": "Its small end swings on the piston pin, its big end turns on the crank pin. So it changes the up and down of the piston into the turning of the crankshaft.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_1",
+    "bk_pin_1",
+    "bk_rod_shell_up_1"
+   ],
+   "specs": [
+    [
+     "Length between centres",
+     "132.85 to 132.95 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-11-210D",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Over-revving or a seized bearing can break it, and it then goes through the side of the block.",
+   "anim": {
+    "k": "rod",
+    "cyl": 1
+   }
+  },
+  "bk_rod_bolts_1": {
+   "name": "Rod bolts and nuts 1",
+   "group": "Pistons and rods",
+   "what": "Two bolts pressed into the rod, each with a nut under the cap.",
+   "how": "They hold the cap when the rod pulls the piston back from the top, which is the hardest load at high engine speed.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque of the nuts",
+     "50 to 54 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_rod_1"
+  },
+  "bk_rod_shell_up_1": {
+   "name": "Rod bearing shell 1, upper half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. This half takes the push of the combustion.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_1"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_1"
+  },
+  "bk_rod_shell_lo_1": {
+   "name": "Rod bearing shell 1, lower half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod cap.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. A tab on the edge keeps the shell from turning.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_cap_1"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_1"
+  },
+  "bk_rod_bush_1": {
+   "name": "Small end bush 1",
+   "group": "Pistons and rods",
+   "what": "Bronze sleeve pressed into the upper eye of the rod.",
+   "how": "The steel piston pin swings in it. Oil mist falls through a small hole in the top of the rod and keeps it wet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_pin_1",
+    "bk_rod_1"
+   ],
+   "specs": [
+    [
+     "Inner diameter",
+     "20.003 to 20.014 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Pin clearance",
+     "0.010 to 0.027 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "ride": "bk_rod_1"
+  },
+  "bk_piston_1": {
+   "name": "Piston 1",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_1",
+    "bk_ring_top_1",
+    "bk_oil_jet_1"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "77.954 to 77.974 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.039 to 0.052 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.4 : 1",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 1
+   }
+  },
+  "bk_pin_1": {
+   "name": "Piston pin 1",
+   "group": "Pistons and rods",
+   "what": "Hollow hardened steel pin through piston and rod.",
+   "how": "It joins the piston to the small end of the rod and lets the rod swing. It turns freely in both and is kept in by a wire clip at each end.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_piston_1",
+    "bk_rod_bush_1",
+    "bk_pin_clips_1"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "19.987 to 19.993 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_piston_1"
+  },
+  "bk_oil_jet_1": {
+   "name": "Oil jet 1",
+   "group": "Engine block",
+   "what": "Small nozzle bolted into the block at the foot of the cylinder.",
+   "how": "It sprays oil from the main gallery against the underside of the piston and cools its top. A valve in its bolt opens only when the oil pressure is high enough.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_piston_1"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "A bent nozzle hits the piston or the crankshaft; check it before the pistons go in."
+  },
+  "bk_rod_2": {
+   "name": "Connecting rod 2",
+   "group": "Pistons and rods",
+   "what": "Forged steel rod between piston and crankshaft, with an I section to save weight.",
+   "how": "Its small end swings on the piston pin, its big end turns on the crank pin. So it changes the up and down of the piston into the turning of the crankshaft.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_2",
+    "bk_pin_2",
+    "bk_rod_shell_up_2"
+   ],
+   "specs": [
+    [
+     "Length between centres",
+     "132.85 to 132.95 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-11-210D",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Over-revving or a seized bearing can break it, and it then goes through the side of the block.",
+   "anim": {
+    "k": "rod",
+    "cyl": 2
+   }
+  },
+  "bk_rod_bolts_2": {
+   "name": "Rod bolts and nuts 2",
+   "group": "Pistons and rods",
+   "what": "Two bolts pressed into the rod, each with a nut under the cap.",
+   "how": "They hold the cap when the rod pulls the piston back from the top, which is the hardest load at high engine speed.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque of the nuts",
+     "50 to 54 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_rod_2"
+  },
+  "bk_rod_shell_up_2": {
+   "name": "Rod bearing shell 2, upper half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. This half takes the push of the combustion.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_2"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_2"
+  },
+  "bk_rod_shell_lo_2": {
+   "name": "Rod bearing shell 2, lower half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod cap.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. A tab on the edge keeps the shell from turning.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_cap_2"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_2"
+  },
+  "bk_rod_bush_2": {
+   "name": "Small end bush 2",
+   "group": "Pistons and rods",
+   "what": "Bronze sleeve pressed into the upper eye of the rod.",
+   "how": "The steel piston pin swings in it. Oil mist falls through a small hole in the top of the rod and keeps it wet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_pin_2",
+    "bk_rod_2"
+   ],
+   "specs": [
+    [
+     "Inner diameter",
+     "20.003 to 20.014 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Pin clearance",
+     "0.010 to 0.027 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "ride": "bk_rod_2"
+  },
+  "bk_piston_2": {
+   "name": "Piston 2",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_2",
+    "bk_ring_top_2",
+    "bk_oil_jet_2"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "77.954 to 77.974 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.039 to 0.052 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.4 : 1",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 2
+   }
+  },
+  "bk_pin_2": {
+   "name": "Piston pin 2",
+   "group": "Pistons and rods",
+   "what": "Hollow hardened steel pin through piston and rod.",
+   "how": "It joins the piston to the small end of the rod and lets the rod swing. It turns freely in both and is kept in by a wire clip at each end.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_piston_2",
+    "bk_rod_bush_2",
+    "bk_pin_clips_2"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "19.987 to 19.993 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_piston_2"
+  },
+  "bk_oil_jet_2": {
+   "name": "Oil jet 2",
+   "group": "Engine block",
+   "what": "Small nozzle bolted into the block at the foot of the cylinder.",
+   "how": "It sprays oil from the main gallery against the underside of the piston and cools its top. A valve in its bolt opens only when the oil pressure is high enough.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_piston_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "A bent nozzle hits the piston or the crankshaft; check it before the pistons go in."
+  },
+  "bk_rod_3": {
+   "name": "Connecting rod 3",
+   "group": "Pistons and rods",
+   "what": "Forged steel rod between piston and crankshaft, with an I section to save weight.",
+   "how": "Its small end swings on the piston pin, its big end turns on the crank pin. So it changes the up and down of the piston into the turning of the crankshaft.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_3",
+    "bk_pin_3",
+    "bk_rod_shell_up_3"
+   ],
+   "specs": [
+    [
+     "Length between centres",
+     "132.85 to 132.95 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-11-210D",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Over-revving or a seized bearing can break it, and it then goes through the side of the block.",
+   "anim": {
+    "k": "rod",
+    "cyl": 3
+   }
+  },
+  "bk_rod_bolts_3": {
+   "name": "Rod bolts and nuts 3",
+   "group": "Pistons and rods",
+   "what": "Two bolts pressed into the rod, each with a nut under the cap.",
+   "how": "They hold the cap when the rod pulls the piston back from the top, which is the hardest load at high engine speed.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque of the nuts",
+     "50 to 54 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_rod_3"
+  },
+  "bk_rod_shell_up_3": {
+   "name": "Rod bearing shell 3, upper half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. This half takes the push of the combustion.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_3"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_3"
+  },
+  "bk_rod_shell_lo_3": {
+   "name": "Rod bearing shell 3, lower half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod cap.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. A tab on the edge keeps the shell from turning.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_cap_3"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_3"
+  },
+  "bk_rod_bush_3": {
+   "name": "Small end bush 3",
+   "group": "Pistons and rods",
+   "what": "Bronze sleeve pressed into the upper eye of the rod.",
+   "how": "The steel piston pin swings in it. Oil mist falls through a small hole in the top of the rod and keeps it wet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_pin_3",
+    "bk_rod_3"
+   ],
+   "specs": [
+    [
+     "Inner diameter",
+     "20.003 to 20.014 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Pin clearance",
+     "0.010 to 0.027 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "ride": "bk_rod_3"
+  },
+  "bk_piston_3": {
+   "name": "Piston 3",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_3",
+    "bk_ring_top_3",
+    "bk_oil_jet_3"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "77.954 to 77.974 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.039 to 0.052 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.4 : 1",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 3
+   }
+  },
+  "bk_pin_3": {
+   "name": "Piston pin 3",
+   "group": "Pistons and rods",
+   "what": "Hollow hardened steel pin through piston and rod.",
+   "how": "It joins the piston to the small end of the rod and lets the rod swing. It turns freely in both and is kept in by a wire clip at each end.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_piston_3",
+    "bk_rod_bush_3",
+    "bk_pin_clips_3"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "19.987 to 19.993 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_piston_3"
+  },
+  "bk_oil_jet_3": {
+   "name": "Oil jet 3",
+   "group": "Engine block",
+   "what": "Small nozzle bolted into the block at the foot of the cylinder.",
+   "how": "It sprays oil from the main gallery against the underside of the piston and cools its top. A valve in its bolt opens only when the oil pressure is high enough.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_piston_3"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "A bent nozzle hits the piston or the crankshaft; check it before the pistons go in."
+  },
+  "bk_rod_4": {
+   "name": "Connecting rod 4",
+   "group": "Pistons and rods",
+   "what": "Forged steel rod between piston and crankshaft, with an I section to save weight.",
+   "how": "Its small end swings on the piston pin, its big end turns on the crank pin. So it changes the up and down of the piston into the turning of the crankshaft.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_4",
+    "bk_pin_4",
+    "bk_rod_shell_up_4"
+   ],
+   "specs": [
+    [
+     "Length between centres",
+     "132.85 to 132.95 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-11-210D",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Over-revving or a seized bearing can break it, and it then goes through the side of the block.",
+   "anim": {
+    "k": "rod",
+    "cyl": 4
+   }
+  },
+  "bk_rod_bolts_4": {
+   "name": "Rod bolts and nuts 4",
+   "group": "Pistons and rods",
+   "what": "Two bolts pressed into the rod, each with a nut under the cap.",
+   "how": "They hold the cap when the rod pulls the piston back from the top, which is the hardest load at high engine speed.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_rod_cap_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque of the nuts",
+     "50 to 54 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_rod_4"
+  },
+  "bk_rod_shell_up_4": {
+   "name": "Rod bearing shell 4, upper half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. This half takes the push of the combustion.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_4"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_4"
+  },
+  "bk_rod_shell_lo_4": {
+   "name": "Rod bearing shell 4, lower half",
+   "group": "Pistons and rods",
+   "what": "Thin bearing half shell in the rod cap.",
+   "how": "Rod and crank pin are kept apart by an oil film only a few hundredths of a millimetre thick. The oil comes out of a hole in the crank pin. A tab on the edge keeps the shell from turning.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 13,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_rod_cap_4"
+   ],
+   "specs": [
+    [
+     "Oil clearance",
+     "0.028 to 0.068 mm, at most 0.10 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "First to suffer when the oil runs low in a long corner: a sharp knock that comes and goes with the engine speed.",
+   "ride": "bk_rod_4"
+  },
+  "bk_rod_bush_4": {
+   "name": "Small end bush 4",
+   "group": "Pistons and rods",
+   "what": "Bronze sleeve pressed into the upper eye of the rod.",
+   "how": "The steel piston pin swings in it. Oil mist falls through a small hole in the top of the rod and keeps it wet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "bk_pin_4",
+    "bk_rod_4"
+   ],
+   "specs": [
+    [
+     "Inner diameter",
+     "20.003 to 20.014 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Pin clearance",
+     "0.010 to 0.027 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "ride": "bk_rod_4"
+  },
+  "bk_piston_4": {
+   "name": "Piston 4",
+   "group": "Pistons and rods",
+   "what": "Light alloy piston with three ring grooves and pockets for the four valves in its top.",
+   "how": "Burning gas pushes it down; the crankshaft pushes it up again. The skirt is cut away beside the pin to save weight, and the F mark near the pin points to the front.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos",
+   "with": [
+    "bk_pin_4",
+    "bk_ring_top_4",
+    "bk_oil_jet_4"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "77.954 to 77.974 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Clearance in the bore",
+     "0.039 to 0.052 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Compression ratio",
+     "9.4 : 1",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Knocking from poor fuel or too early ignition breaks the lands between the rings.",
+   "anim": {
+    "k": "piston",
+    "cyl": 4
+   }
+  },
+  "bk_pin_4": {
+   "name": "Piston pin 4",
+   "group": "Pistons and rods",
+   "what": "Hollow hardened steel pin through piston and rod.",
+   "how": "It joins the piston to the small end of the rod and lets the rod swing. It turns freely in both and is kept in by a wire clip at each end.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_piston_4",
+    "bk_rod_bush_4",
+    "bk_pin_clips_4"
+   ],
+   "specs": [
+    [
+     "Diameter",
+     "19.987 to 19.993 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_piston_4"
+  },
+  "bk_oil_jet_4": {
+   "name": "Oil jet 4",
+   "group": "Engine block",
+   "what": "Small nozzle bolted into the block at the foot of the cylinder.",
+   "how": "It sprays oil from the main gallery against the underside of the piston and cools its top. A valve in its bolt opens only when the oil pressure is high enough.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 17,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_piston_4"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "A bent nozzle hits the piston or the crankshaft; check it before the pistons go in."
+  },
+  "bk_crank_sprocket": {
+   "name": "Crankshaft belt wheel",
+   "group": "Crankshaft",
+   "what": "Toothed steel wheel that drives the timing belt.",
+   "how": "It has 23 teeth and the camshaft wheels have 46, so the camshafts turn at half the speed of the crankshaft. Its mark stands at 12 o'clock, in line with the arrow on the oil pump, when pistons 1 and 4 are at the top.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "bk_crank_key",
+    "bk_belt_guide",
+    "bk_oil_pump_body",
+    "bk_belt_guide_outer"
+   ],
+   "specs": [
+    [
+     "Teeth",
+     "23, pitch 8 mm",
+     "counted against the 145 tooth belt"
+    ]
+   ],
+   "ride": "bk_crank"
+  },
+  "bk_belt_guide": {
+   "name": "Belt guide plate",
+   "group": "Crankshaft",
+   "what": "Thin steel disc behind the crankshaft belt wheel.",
+   "how": "Its edge stands above the teeth and keeps the timing belt from walking off towards the engine. The outer guide plate does the same on the other side.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "bk_crank_sprocket"
+   ],
+   "ride": "bk_crank"
+  },
+  "bk_pulley": {
+   "name": "Crankshaft pulley",
+   "group": "Crankshaft",
+   "what": "Pulley for one V belt and one ribbed belt. Its front face is a ring with arc shaped windows: four up to engine 209445, eight after that.",
+   "how": "The V belt drives the alternator and the water pump, the ribbed one the power steering and the air conditioning. Two notches in the rim show top dead centre and the ignition timing.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bk_belt_guide_outer",
+    "bk_pulley_plate",
+    "co_belt_alt"
+   ],
+   "specs": [
+    [
+     "Ignition timing at idle",
+     "10 degrees before top dead centre",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-11-401A, later B6S8-11-401",
+     "Mitchell parts guide 1990-97"
+    ]
+   ],
+   "fails": "When the rubber gets old the rim slips and the timing marks are wrong.",
+   "ride": "bk_crank"
+  },
+  "bk_pulley_plate": {
+   "name": "Pulley plate and bolts",
+   "group": "Crankshaft",
+   "what": "Steel ring with four small bolts in front of the pulley.",
+   "how": "The four bolts hold the pulley to the belt wheel behind it. So the pulley can come off for a new timing belt without loosening the big bolt.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bk_pulley",
+    "bk_crank_sprocket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 17 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_crank"
+  },
+  "bk_crank_bolt": {
+   "name": "Crankshaft pulley bolt",
+   "group": "Crankshaft",
+   "what": "The big bolt in the front end of the crankshaft.",
+   "how": "It clamps the belt wheel onto the crankshaft. The clamping force, not the small key, carries the drive of the timing belt.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_crank_sprocket"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "108 to 118 Nm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Head",
+     "21 mm",
+     "workshop practice"
+    ]
+   ],
+   "fails": "Too loose, the wheel moves on its key and destroys the end of the crankshaft. On the 1.6 with the thin nose this is the best known damage.",
+   "ride": "bk_crank"
+  },
+  "bk_oil_pump_bolts": {
+   "name": "Oil pump bolts",
+   "group": "Oil pump and pan",
+   "what": "The bolts that hold the oil pump to the front of the block.",
+   "how": "They press the pump against the block so that the oil passage between the two is tight. An O-ring or sealant seals the round port.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos",
+   "with": [
+    "bk_oil_pump_body",
+    "bk_block"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19 to 25 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_pickup": {
+   "name": "Oil pick-up pipe",
+   "group": "Oil pump and pan",
+   "what": "Steel pipe with a wire strainer in the deepest part of the oil pan.",
+   "how": "The pump sucks the oil through it. The strainer keeps large bits away from the rotors, and it sits low in the middle so that it stays covered in corners.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "bk_pickup_gasket",
+    "bk_oil_pump_body",
+    "bk_baffle"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Sludge on the strainer starves the pump; an air leak at the gasket makes the pressure flicker."
+  },
+  "bk_baffle": {
+   "name": "Oil baffle plate",
+   "group": "Oil pump and pan",
+   "what": "Pressed steel trough between crankshaft and oil pan.",
+   "how": "It keeps the spinning crankshaft from whipping up the oil and keeps the oil at the pick-up when the car brakes or corners. The long slots let the oil drain down.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "bk_pan",
+    "bk_pickup",
+    "bk_block"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_pan": {
+   "name": "Oil pan",
+   "group": "Oil pump and pan",
+   "what": "Cast aluminium pan with a shallow front and a deep sump at the rear.",
+   "how": "It holds the engine oil. The front is flat because the steering rack and the front subframe run below it. Fins cool the oil, and webs at the rear bolt to the gearbox and stiffen the joint between engine and gearbox.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "bk_block",
+    "bk_baffle",
+    "bk_drain_plug",
+    "bk_pan_seal_f",
+    "bk_pan_seal_r"
+   ],
+   "specs": [
+    [
+     "Oil fill",
+     "3.6 litres",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6Y0-10-400B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "It is sealed with silicone, not with a gasket, and can only come off with the subframe lowered."
+  },
+  "bk_pan_bolts": {
+   "name": "Oil pan bolts",
+   "group": "Oil pump and pan",
+   "what": "The small bolts round the edge of the oil pan.",
+   "how": "They press the pan and the baffle plate against the block, the oil pump and the rear cover. They are small and break when they are tightened too hard.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "bk_pan",
+    "bk_block"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 11 Nm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "bk_flywheel": {
+   "name": "Flywheel",
+   "group": "Flywheel",
+   "what": "Heavy iron disc on the rear end of the crankshaft.",
+   "how": "Its mass carries the engine over the moments between two power strokes. The clutch disc is pressed against its smooth rear face, and the clutch cover is bolted to it.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "bk_crank",
+    "bk_ring_gear",
+    "bk_flywheel_bolts",
+    "bk_pilot_bearing"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "6",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Clutch",
+     "200 mm",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Number",
+     "B61P-11-500",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Heat from a slipping clutch leaves blue spots and cracks; the clutch then judders.",
+   "ride": "bk_crank"
+  },
+  "bk_flywheel_bolts": {
+   "name": "Flywheel bolts",
+   "group": "Flywheel",
+   "what": "Six bolts that hold the flywheel to the crankshaft.",
+   "how": "They carry the full torque of the engine. The holes go through to the oil side, so the threads need sealant.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "bk_flywheel",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "96 to 103 Nm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "bk_crank"
+  },
+  "bk_filter_stud": {
+   "name": "Oil filter stud",
+   "group": "Oil filter and cooler",
+   "what": "Hollow threaded stud in the block that carries the filter.",
+   "how": "The clean oil comes back from the filter through its middle into the main gallery of the block.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bk_oil_filter",
+    "bk_block"
+   ]
+  },
+  "bk_oil_filter": {
+   "name": "Oil filter",
+   "group": "Oil filter and cooler",
+   "what": "Steel can with folded paper inside, screwed on by hand.",
+   "how": "Oil goes in through the ring of small holes, through the paper to the middle and back into the engine. A valve in it opens if the paper is blocked, because dirty oil is better than none. On the 1.6 the filter sits straight on the block, without an oil cooler between them.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bk_filter_stud",
+    "bk_block"
+   ],
+   "fails": "It sits under the intake manifold and is awkward to reach. An old rubber ring left on the seat makes the new filter leak badly.",
+   "specs": [
+    [
+     "Number",
+     "B6Y1-14-302",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "bk_belt_guide_outer": {
+   "name": "Outer belt guide plate",
+   "group": "Crankshaft",
+   "what": "Plain steel disc between the belt wheel and the pulley.",
+   "how": "It keeps the timing belt from walking off to the front. From 1996 a wheel with four projections for the crank sensor takes its place.",
+   "ride": "bk_crank",
+   "specs": [
+    [
+     "Number",
+     "B631-11-414",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "bk_crank_sprocket",
+    "bk_pulley"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "bk_oil_sender": {
+   "name": "Oil pressure sender",
+   "group": "Oil filter and cooler",
+   "what": "Round metal can screwed into the oil gallery on the right side of the block, with one terminal.",
+   "how": "A real pressure sender: a membrane moves a slider on a resistance wire, so the needle in the dashboard shows the true pressure. From 1995 a plain switch takes its place and the needle only stands in the middle.",
+   "wire": [
+    "sw_oil",
+    "g_oil"
+   ],
+   "fails": "It often starts to seep oil, or the needle drops to zero although the pressure is good.",
+   "specs": [
+    [
+     "Tightening torque",
+     "12 to 18 Nm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil pressure at 1000 rpm",
+     "196 to 294 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Oil pressure at 3000 rpm",
+     "294 to 392 kPa",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "bk_block"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

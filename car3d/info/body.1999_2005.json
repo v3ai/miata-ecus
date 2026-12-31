@@ -1,0 +1,717 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "bd_door_handle_gasket_l",
+  "bd_door_handle_gasket_r",
+  "bd_door_handle_nuts_l",
+  "bd_door_handle_nuts_r",
+  "bd_lid_frame_l",
+  "bd_lid_frame_r",
+  "bd_lid_l",
+  "bd_lid_r",
+  "bd_mouth_post_l",
+  "bd_mouth_post_r",
+  "bd_retainer_r"
+ ],
+ "parts": {
+  "bd_hood_skin": {
+   "name": "Bonnet outer panel",
+   "group": "Bonnet",
+   "what": "The painted top of the bonnet, one stamped sheet between two fixed headlamps, with a low bulge along its middle.",
+   "how": "The sheet alone would drum and bend. Its edge is folded over the inner frame all round, which makes the two sheets one stiff shell. The bulge gives height over the cam cover and stiffens the middle.",
+   "off": [
+    0.0,
+    -0.2873,
+    0.9578
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_frame",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_bumper_cover_f"
+   ],
+   "fails": "Stone chips at the front edge, dents from closing it by pressing with the hands.",
+   "specs": [
+    [
+     "Front edge at the middle",
+     "609 mm ahead of the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap to the wings",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "hood",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0.665,
+     0.803
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  },
+  "bd_hood_frame": {
+   "name": "Bonnet inner frame",
+   "group": "Bonnet",
+   "what": "The stamped inner panel with two slanting ribs from the latch to the rear corners, and pockets between them.",
+   "how": "The deep ribs run from the latch to the rear corners, so the pull of the latch and the push of the hinges are spread over the whole bonnet. The pockets touch the outer skin through dots of soft sealer, which stops it drumming.",
+   "off": [
+    0.0,
+    0.1961,
+    -0.9806
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_hood_skin",
+    "bd_hood_striker"
+   ],
+   "ride": "hood"
+  },
+  "bd_bumper_cover_f": {
+   "name": "Front bumper cover",
+   "group": "Front bumper",
+   "what": "The whole nose in one flexible piece: the air mouth, the lower edges of the two headlamp openings, two round openings for fog lamps and the side markers. Cars without fog lamps have covers in the round openings.",
+   "how": "It is moulded from soft plastic and painted with flexible paint. It carries no load itself and springs back after a light touch. The mouth feeds the radiator. Screws from above and below hold it, and a pin on each side guides it to the wing.",
+   "off": [
+    0.0,
+    -0.9988,
+    0.0499
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_beam_f",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_nose_shield"
+   ],
+   "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
+   "specs": [
+    [
+     "Front overhang",
+     "805 mm",
+     "Mazda brochure 1995"
+    ],
+    [
+     "Width of the mouth",
+     "780 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_beam_f": {
+   "name": "Front bumper beam",
+   "group": "Front bumper",
+   "what": "A stamped steel tray behind the soft cover, bolted to the front of the body. Ribs run across its flat top.",
+   "how": "It spreads the push of a bump over the whole front of the body, so that a narrow post does not only hit the radiator. The ribs keep the flat top from buckling at once; it folds slowly and takes up energy.",
+   "off": [
+    0.0,
+    -0.995,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_beam_stay_f_l",
+    "bd_beam_stay_f_r"
+   ]
+  },
+  "bd_beam_r": {
+   "name": "Rear bumper beam",
+   "group": "Rear bumper",
+   "what": "A smooth curved metal bar behind the rear cover. Two pairs of brackets hold it to the tail panel.",
+   "how": "It spreads the push of a bump over all brackets. In the maker's drawing only cars for Canada have a beam with a thick notched block on it; this one is the plain bar.",
+   "off": [
+    0.0,
+    0.995,
+    -0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_r",
+    "bd_beam_stay_r_l",
+    "bd_beam_stay_r_r"
+   ]
+  },
+  "bd_air_dam_skirt": {
+   "name": "Air dam skirt",
+   "group": "Front bumper",
+   "what": "A separate black strip under the middle of the front cover, held by screws.",
+   "how": "It stops air from slipping under the car just behind the nose. More air then goes through the radiator, and the strip takes the scrapes from kerbs and can be changed by itself.",
+   "off": [
+    0.0,
+    -0.3,
+    -0.954
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f"
+   ],
+   "fails": "It breaks or tears off on kerbs."
+  },
+  "bd_door_handle_l": {
+   "name": "Outer door handle bowl, left",
+   "group": "Doors",
+   "what": "The painted frame and bowl of the handle, set into the door.",
+   "how": "The bowl gives the fingers room behind the flap while nothing sticks out of the door. The frame hides the cut edge of the sheet and also holds the lock cylinder.",
+   "off": [
+    0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_l",
+    "bd_door_lock_l",
+    "bd_door_skin_l"
+   ],
+   "ride": "door_l",
+   "specs": [
+    [
+     "Length with its gasket",
+     "133 mm",
+     "Straight close-up photographs of a 1996-97 car, +-2 mm"
+    ],
+    [
+     "Mazda number",
+     "NA01-59-410",
+     "parts maker listing"
+    ]
+   ]
+  },
+  "bd_door_handle_r": {
+   "name": "Outer door handle bowl, right",
+   "group": "Doors",
+   "what": "The painted frame and bowl of the handle, set into the door.",
+   "how": "The bowl gives the fingers room behind the flap while nothing sticks out of the door. The frame hides the cut edge of the sheet and also holds the lock cylinder.",
+   "off": [
+    -0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_r",
+    "bd_door_lock_r",
+    "bd_door_skin_r"
+   ],
+   "ride": "door_r",
+   "specs": [
+    [
+     "Length with its gasket",
+     "133 mm",
+     "Straight close-up photographs of a 1996-97 car, +-2 mm"
+    ],
+    [
+     "Mazda number",
+     "NA01-58-410",
+     "parts maker listing"
+    ]
+   ]
+  },
+  "bd_door_handle_lever_l": {
+   "name": "Outer door handle flap, left",
+   "group": "Doors",
+   "what": "The painted flap over the bowl. The hand reaches in from below and pulls it up and out.",
+   "how": "It turns on a pin along its upper edge, inside the door. Its inner arm then moves the rod to the latch. The older car has a small chrome lever instead.",
+   "off": [
+    0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_handle_crank_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_handle_lever_r": {
+   "name": "Outer door handle flap, right",
+   "group": "Doors",
+   "what": "The painted flap over the bowl. The hand reaches in from below and pulls it up and out.",
+   "how": "It turns on a pin along its upper edge, inside the door. Its inner arm then moves the rod to the latch. The older car has a small chrome lever instead.",
+   "off": [
+    -0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_handle_crank_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_handle_crank_l": {
+   "name": "Handle pivot and spring, left",
+   "group": "Doors",
+   "what": "The pin along the top of the flap with its two lugs and the coiled spring.",
+   "how": "The flap turns on the pin, and the spring turns it back, so that it lies flush again and does not rattle.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_door_handle_lever_l",
+    "bd_door_handle_rod_l",
+    "bd_door_handle_l"
+   ],
+   "fails": "A weak spring lets the lever hang out of its cup.",
+   "ride": "door_l"
+  },
+  "bd_door_handle_crank_r": {
+   "name": "Handle pivot and spring, right",
+   "group": "Doors",
+   "what": "The pin along the top of the flap with its two lugs and the coiled spring.",
+   "how": "The flap turns on the pin, and the spring turns it back, so that it lies flush again and does not rattle.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_door_handle_lever_r",
+    "bd_door_handle_rod_r",
+    "bd_door_handle_r"
+   ],
+   "fails": "A weak spring lets the lever hang out of its cup.",
+   "ride": "door_r"
+  },
+  "bd_door_lock_l": {
+   "name": "Door lock cylinder, left",
+   "group": "Doors",
+   "what": "The key cylinder in the frame of the handle, behind the flap. Its steel face sits in a round black rim.",
+   "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
+   "off": [
+    0.9889,
+    0.1483,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_handle_rod_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_lock_r": {
+   "name": "Door lock cylinder, right",
+   "group": "Doors",
+   "what": "The key cylinder in the frame of the handle, behind the flap. Its steel face sits in a round black rim.",
+   "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
+   "off": [
+    -0.9889,
+    0.1483,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_handle_rod_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_beam_l": {
+   "name": "Side impact beams, left",
+   "group": "Doors",
+   "what": "Two steel tubes lengthwise inside the door, one above the other, with flattened ends.",
+   "how": "In a side crash they pass the push from the middle of the door to the hinges and the latch, where the body is strong. A tube bends slowly and does not buckle easily.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_l",
+    "bd_door_skin_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_beam_r": {
+   "name": "Side impact beams, right",
+   "group": "Doors",
+   "what": "Two steel tubes lengthwise inside the door, one above the other, with flattened ends.",
+   "how": "In a side crash they pass the push from the middle of the door to the hinges and the latch, where the body is strong. A tube bends slowly and does not buckle easily.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_r",
+    "bd_door_skin_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_quarter_l": {
+   "name": "Rear quarter panel, left",
+   "group": "Outer panels",
+   "what": "The large rear side panel, from the door to the tail lamp.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The left one holds the fuel door and, on this car, also the aerial, which was on the right before.",
+   "off": [
+    0.9701,
+    0.1455,
+    0.194
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_skin_l",
+    "bd_trunk_skin",
+    "bd_bumper_cover_r",
+    "bd_sill_l"
+   ],
+   "fails": "Rust at the lower front corner, where the sill joins.",
+   "specs": [
+    [
+     "Rear axle to tail",
+     "880 mm",
+     "Mazda brochure 1995"
+    ]
+   ]
+  },
+  "bd_quarter_r": {
+   "name": "Rear quarter panel, right",
+   "group": "Outer panels",
+   "what": "The large rear side panel, from the door to the tail lamp.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The left one holds the fuel door and, on this car, also the aerial, which was on the right before.",
+   "off": [
+    -0.9701,
+    0.1455,
+    0.194
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_skin_r",
+    "bd_trunk_skin",
+    "bd_bumper_cover_r",
+    "bd_sill_r"
+   ],
+   "fails": "Rust at the lower front corner, where the sill joins.",
+   "specs": [
+    [
+     "Rear axle to tail",
+     "880 mm",
+     "Mazda brochure 1995"
+    ]
+   ]
+  },
+  "bd_wing_f_l": {
+   "name": "Front wing, left",
+   "group": "Outer panels",
+   "what": "The outer panel over the front wheel, bolted on. Its front edge forms the outer edge of the headlamp opening.",
+   "how": "It is held by screws along the engine bay, at the door post and at the sill, so it can be exchanged without welding. Its rounded side grows out of the door without the groove of the older car.",
+   "off": [
+    0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_skin",
+    "bd_door_skin_l",
+    "bd_bumper_cover_f",
+    "bd_sill_l"
+   ],
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
+   "specs": [
+    [
+     "Half width at the groove",
+     "822 mm",
+     "Mazda width 1675 mm and photographs"
+    ]
+   ]
+  },
+  "bd_wing_f_r": {
+   "name": "Front wing, right",
+   "group": "Outer panels",
+   "what": "The outer panel over the front wheel, bolted on. Its front edge forms the outer edge of the headlamp opening.",
+   "how": "It is held by screws along the engine bay, at the door post and at the sill, so it can be exchanged without welding. Its rounded side grows out of the door without the groove of the older car.",
+   "off": [
+    -0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_skin",
+    "bd_door_skin_r",
+    "bd_bumper_cover_f",
+    "bd_sill_r"
+   ],
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
+   "specs": [
+    [
+     "Half width at the groove",
+     "822 mm",
+     "Mazda width 1675 mm and photographs"
+    ]
+   ]
+  },
+  "bd_trunk_skin": {
+   "name": "Boot lid outer panel",
+   "group": "Boot lid",
+   "what": "The painted lid with a short upright tail face. The slot for the high brake lamp and the emblem are in it. It ends above the number plate.",
+   "how": "Top and tail are one sheet with a tight bend, which makes it stiff. The number plate, which sat on the lid of the older car, is now on the bumper cover, so the lid is shorter and lighter.",
+   "off": [
+    0.0,
+    0.4104,
+    0.9119
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_trunk_frame",
+    "bd_quarter_l",
+    "bd_quarter_r",
+    "bd_bumper_cover_r"
+   ],
+   "specs": [
+    [
+     "Tail face at lamp height",
+     "3028 mm behind the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "trunk",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.36,
+     0.81
+    ],
+    "deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "bd_trunk_frame": {
+   "name": "Boot lid inner frame",
+   "group": "Boot lid",
+   "what": "The stamped inner panel with a border and slanting ribs. The two plate lamps sit below its rear edge.",
+   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the latch and pass the forces between them.",
+   "off": [
+    0.0,
+    0.2873,
+    -0.9578
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin",
+    "bd_trunk_striker"
+   ],
+   "ride": "trunk"
+  },
+  "bd_bumper_cover_r": {
+   "name": "Rear bumper cover",
+   "group": "Rear bumper",
+   "what": "The tail in one flexible piece. It reaches up to the boot lid and has the recess for the number plate between the lamps.",
+   "how": "It wraps around the tail from one wheel arch to the other and springs back after a light touch. The notch on the right leaves room for the tail pipe and its heat.",
+   "off": [
+    0.0,
+    0.9988,
+    -0.0499
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_beam_r",
+    "bd_quarter_l",
+    "bd_quarter_r"
+   ],
+   "specs": [
+    [
+     "Rear end",
+     "3143 mm behind the front axle",
+     "Mazda brochure 1995, US length"
+    ]
+   ]
+  },
+  "bd_trunk_lock": {
+   "name": "Boot lock cylinder",
+   "group": "Boot lid",
+   "what": "The key cylinder in the recess for the number plate, to the right of the plate.",
+   "how": "Turning the key moves a small arm at the inner end of the cylinder. A rod passes that movement on to the latch.",
+   "off": [
+    -0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_lock_rod",
+    "bd_trunk_skin"
+   ],
+   "fails": "Used rarely, the plates in the cylinder seize."
+  },
+  "bd_trunk_lock_rod": {
+   "name": "Boot lock rod",
+   "group": "Boot lid",
+   "what": "A thin rod from the lock cylinder to the latch.",
+   "how": "It bridges the distance between the lock at the side of the plate and the latch in the middle. The rod only pushes the pawl, so a short turn of the key is enough.",
+   "off": [
+    -0.3094,
+    0.6189,
+    -0.722
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_trunk_lock",
+    "bd_trunk_latch"
+   ]
+  },
+  "bd_badge_nose": {
+   "name": "Nose emblem",
+   "group": "Badges",
+   "what": "The oval metal emblem on the nose with two wings that meet in a V, the shape Mazda has used since 1997. It is a plain outline here.",
+   "how": "It is held by an adhesive pad, with small pins that fix its place. The bright layer is only a few thousandths of a millimetre thick.",
+   "off": [
+    0.0,
+    -0.8,
+    0.6
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f"
+   ],
+   "fails": "The bright layer flakes after stone hits."
+  },
+  "bd_badge_rear": {
+   "name": "Rear emblem",
+   "group": "Badges",
+   "what": "The same oval emblem as on the nose, a little smaller, on the boot lid below the high brake lamp.",
+   "how": "It is held by an adhesive pad, with small pins that fix its place. The bright layer is only a few thousandths of a millimetre thick.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin"
+   ],
+   "fails": "The bright layer flakes after stone hits.",
+   "ride": "trunk"
+  },
+  "bd_badge_miata": {
+   "name": "Miata badge",
+   "group": "Badges",
+   "what": "A bright plate at the left of the plate recess with the script name and the line MX-5 in black.",
+   "how": "The letters are filled with black paint, so they stay readable at any light. The plate is held with adhesive tape and leaves no holes that could rust.",
+   "off": [
+    0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin"
+   ]
+  },
+  "bd_badge_mazda": {
+   "name": "Maker's badge",
+   "group": "Badges",
+   "what": "The maker's name in bright letters at the right of the plate recess.",
+   "how": "The letters are linked to one piece so that they stay in line, and are held with adhesive tape.",
+   "off": [
+    -0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin"
+   ]
+  },
+  "bd_hardtop_striker_l": {
+   "name": "Hardtop plate, left",
+   "group": "Rear body",
+   "what": "A chrome plate with two cross-head screws. It lies between the soft top's rubber edge and the front corner of the boot lid.",
+   "how": "The screws are taken out to fasten the removable hardtop here. Without a hardtop the plate only covers the threads in the body.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_quarter_l",
+    "bd_rear_deck"
+   ],
+   "fails": "The chrome pits, and water creeps under a loose plate."
+  },
+  "bd_hardtop_striker_r": {
+   "name": "Hardtop plate, right",
+   "group": "Rear body",
+   "what": "A chrome plate with two cross-head screws. It lies between the soft top's rubber edge and the front corner of the boot lid.",
+   "how": "The screws are taken out to fasten the removable hardtop here. Without a hardtop the plate only covers the threads in the body.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_quarter_r",
+    "bd_rear_deck"
+   ],
+   "fails": "The chrome pits, and water creeps under a loose plate."
+  }
+ }
+}

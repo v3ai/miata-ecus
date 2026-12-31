@@ -6,7 +6,8 @@ Metres, car coordinates (x+ = left). Mirror x for the right side. Needs numpy on
   nearest(p)  the point of the skin nearest to p                 CURVES[name]  3D polylines, left half (span the middle at x = 0)
 CURVES: hood_e bonnet front edge, hood_s bonnet side edge, cowl bonnet rear edge, nose wing/nose seam, lid headlight lid outline (inner and rear edge; the outer edge is hood_s, the front edge hood_e),
   door_f door_r door shut lines, belt door top edge at the glass, mold_f, crease_f, crease_r the feature line, arch_f arch_r wheel arch lips, deck_e the soft top's lower edge on the body, trunk_s trunk_e boot lid edges,
-  seam_r body / rear bumper seam, turn tail fuel openings (closed loops), ws edge of the windscreen's black trim against the painted frame, hdr painted header's rear edge, apo A post's outer rear edge."""
+  seam_r body / rear bumper seam, turn tail fuel openings (closed loops), ws edge of the windscreen's black trim against the painted frame, hdr painted header's rear edge, apo A post's outer rear edge.
+WS(u, v, off)  the windscreen's outer face, u -1..1 across, v 0..1 up; glass_at(x, up)  the same by metres across and metres up from its lower middle point; ws_normal(u, v)."""
 import json, os
 import numpy as np
 _D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.json')))
@@ -62,3 +63,17 @@ def rear_bumper(t, v):
 def _pc(d, y):
     x = _dd; m = np.gradient(y, x); i = np.clip(np.searchsorted(x, d) - 1, 0, len(x) - 2); h = x[i + 1] - x[i]; s = (d - x[i]) / h
     return (2 * s ** 3 - 3 * s * s + 1) * y[i] + (s ** 3 - 2 * s * s + s) * h * m[i] + (3 * s * s - 2 * s ** 3) * y[i + 1] + (s ** 3 - s * s) * h * m[i + 1]
+
+# --- the windscreen's outer face: 6 mm under the painted frame's inner edge (curve ws), at the bottom on the hidden lower edge. Lines u = const run nearly straight from the lower to the upper edge.
+WS_C0, WS_C1, WS_BASE, WS_TOP = np.array([.659, .722, .826]), np.array([.544, 1.096, 1.101]), np.array([0, .500, .860]), np.array([0, 1.060, 1.1755]); _WN = np.array([0, -.46, .888])
+def WS(u, v, off=0.):
+    u, v = np.broadcast_arrays(np.asarray(u, float), np.asarray(v, float)); a = np.abs(u); xb, xt = WS_C0[0] * u, WS_C1[0] * u; b = np.stack([xb, WS_BASE[1] + (WS_C0[1] - WS_BASE[1]) * a ** 2.2, WS_BASE[2] + (WS_C0[2] - WS_BASE[2]) * a ** 2], -1)
+    t = np.stack([xt, WS_TOP[1] + .108 * xt ** 2 + (WS_C1[1] - WS_TOP[1] - .108 * WS_C1[0] ** 2) * a ** 10, WS_TOP[2] - .104 * xt ** 2 + (WS_C1[2] - WS_TOP[2] + .104 * WS_C1[0] ** 2) * a ** 10], -1)
+    p = b + (t - b) * v[..., None] + _WN * (.010 * np.sin(np.pi * np.clip(v, 0, 1)) * (1 + .15 * a ** 4))[..., None]; return p + ws_normal(u, v) * np.asarray(off, float)[..., None] if np.any(off) else p
+def ws_normal(u, v):
+    e = 1e-3; n = np.cross(WS(np.asarray(u) + e, v) - WS(np.asarray(u) - e, v), WS(u, np.asarray(v) + e) - WS(u, np.asarray(v) - e)); return n / np.linalg.norm(n, axis=-1, keepdims=True)
+def glass_at(x, up):
+    """Outer face over a flat board: x across, up = metres up the glass from its lower middle point."""
+    d = WS_TOP - WS_BASE; L = np.linalg.norm(d); d = d / L; u, v = x / WS_C0[0], up / L
+    for _ in range(8): p = WS(u, v); u += (x - p[0]) / (WS_C0[0] + (WS_C1[0] - WS_C0[0]) * v); v += (up - (p - WS_BASE) @ d) / L
+    return WS(u, v)

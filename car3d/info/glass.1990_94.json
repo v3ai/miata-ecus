@@ -1,0 +1,43 @@
+{
+ "years": [
+  1990,
+  1994
+ ],
+ "drop": [],
+ "parts": {
+  "gl_visor_l": {
+   "name": "Sun visor, left",
+   "group": "Inside mirror and visors",
+   "what": "Padded flap on a rod, made of two leaves hinged along the edge, folded up against the windscreen header.",
+   "how": "The rod turns stiffly in its mount, so the visor stays at any angle. With the second leaf opened it becomes twice as deep. From 1995 the visor is one piece.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_seal_header"
+   ],
+   "fails": "The mount wears and the visor drops by itself."
+  },
+  "gl_visor_r": {
+   "name": "Sun visor, right",
+   "group": "Inside mirror and visors",
+   "what": "Padded flap on a rod, made of two leaves hinged along the edge, folded up against the windscreen header.",
+   "how": "The rod turns stiffly in its mount, so the visor stays at any angle. With the second leaf opened it becomes twice as deep. From 1995 the visor is one piece.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_seal_header"
+   ],
+   "fails": "The mount wears and the visor drops by itself."
+  }
+ }
+}

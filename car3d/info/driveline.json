@@ -49,18 +49,18 @@
    "name": "Propeller shaft",
    "group": "Propeller shaft",
    "what": "The steel tube that carries the turning force from the gearbox back to the differential.",
-   "how": "A thin tube is stiff against twisting and still light. It is one piece from joint to joint, because gearbox and differential are held in line by the power plant frame. In fifth gear at 100 km/h it turns about 3,700 times a minute, so it is balanced with small plates that are spot welded on. Both welded yokes stand in the same plane, so the uneven motion of one joint undoes that of the other.",
+   "how": "A thin tube is stiff against twisting and still light. It is one piece from joint to joint, because gearbox and differential are held in line by the power plant frame. In fifth gear at 100 km/h it turns about 3,900 times a minute, so it is balanced with small plates that are spot welded on. Both welded yokes stand in the same plane, so the uneven motion of one joint undoes that of the other. The 1.6 cars of 1990 to 1993 have a smaller differential with a shorter nose, so their shaft is 48 mm longer.",
    "fails": "A dent or a lost balance plate makes the car hum and shake at speed. The factory joints are held by staking and are not sold on their own: Mazda says to replace the whole shaft when a joint is loose.",
    "specs": [
     [
      "Between the two joints",
-     "864 mm",
-     "Mazda 1990 workshop manual (1.6 car)"
+     "816 mm",
+     "a specialist's interchange guide, one source; a side photo of a 1.8 differential agrees"
     ],
     [
      "Whole length",
-     "1,049 mm",
-     "Mazda 1990 workshop manual (1.6 car)"
+     "1,001 mm",
+     "a specialist's interchange guide, one source; a side photo of a 1.8 differential agrees"
     ],
     [
      "Tube, outside",
@@ -74,7 +74,7 @@
     ],
     [
      "Speed at 100 km/h in fifth",
-     "about 3,700 rpm (100 km/h, axle 4.10, tyre 185/60R14 about 1.83 m round)",
+     "about 3,900 rpm (axle 4.10, tyre 185/60R14 rolling about 1.76 m a turn)",
      "worked out"
     ]
    ],
@@ -98,8 +98,8 @@
     "ratio": 1,
     "axis": [
      0,
-     0.99645,
-     -0.08419
+     0.99602,
+     -0.0891
     ],
     "at": [
      0,
@@ -320,6 +320,11 @@
      "Tightening",
      "27 to 30 N·m",
      "Mazda 1996 workshop manual"
+    ],
+    [
+     "From hole to hole",
+     "67 mm, in a square",
+     "a specialist's interchange guide, one source; measured on a photo as well"
     ]
    ],
    "with": [
@@ -447,7 +452,7 @@
     ],
     "at": [
      0,
-     2.025,
+     1.977,
      0.272
     ]
    }
@@ -1955,7 +1960,7 @@
    "name": "Inner joint housing, left",
    "group": "Half shafts",
    "what": "A deep steel cup with six straight grooves and a splined stub that plugs into the differential.",
-   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
+   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. The outside is painted green, as photos of a hardly driven 1997 car show. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
    "fails": "To pull it out, lever it with a short, sharp push; do not pull on the shaft, or the joint comes apart.",
    "specs": [
     [
@@ -2113,14 +2118,9 @@
    "fails": "Bars rarely break; torn boots and dry joints end their life. A car with the Torsen has a longer stub on the right.",
    "specs": [
     [
-     "Whole length with joints",
-     "659.7 to 669.7 mm; 659.3 mm on the car",
-     "Mazda 1990 workshop manual (1.6 car)"
-    ],
-    [
-     "Length in the later manual",
-     "623.7 to 658.8 mm",
-     "Mazda 1994 workshop manual"
+     "Whole length with joints and stub",
+     "767.3 to 777.3 mm (this model: 771 mm)",
+     "Mazda 1997 workshop manual"
     ],
     [
      "Splines",
@@ -2472,7 +2472,7 @@
    "name": "Inner joint housing, right",
    "group": "Half shafts",
    "what": "A deep steel cup with six straight grooves and a splined stub that plugs into the differential.",
-   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
+   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. The outside is painted green, as photos of a hardly driven 1997 car show. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
    "fails": "To pull it out, lever it with a short, sharp push; do not pull on the shaft, or the joint comes apart.",
    "specs": [
     [
@@ -2630,14 +2630,9 @@
    "fails": "Bars rarely break; torn boots and dry joints end their life. A car with the Torsen has a longer stub on the right.",
    "specs": [
     [
-     "Whole length with joints",
-     "659.7 to 669.7 mm; 659.3 mm on the car",
-     "Mazda 1990 workshop manual (1.6 car)"
-    ],
-    [
-     "Length in the later manual",
-     "623.7 to 658.8 mm",
-     "Mazda 1994 workshop manual"
+     "Whole length with joints and stub",
+     "767.3 to 777.3 mm (this model: 771 mm)",
+     "Mazda 1997 workshop manual"
     ],
     [
      "Splines",

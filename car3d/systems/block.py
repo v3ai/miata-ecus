@@ -1,16 +1,25 @@
 """System `block`: cylinder block, crank drive, lubrication, flywheel, engine mounts, crank pulley. Traced from the manual's drawings and photos of the 1.8 BP engine."""
-import time
+import time, os
 import hard
+YR = int(os.environ.get('CAR_YEAR', 1996)); B6 = YR < 1994; THIN = YR < 1991          # short crank nose: 1990 and the first 1991 cars, to engine no. 209445
+if B6: hard.RAW = True; hard.CYL_Y, hard.BLOCK_Y, hard.PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.175          # 1990-93: written in the 1.8's lengths too, and closed up piece by piece (see "shorter" below)
 EY = hard.CYL_Y[0] - .075                                                   # built with cylinder 1 at y .075 and moved to its place on export
 hard.CYL_Y = [y - EY for y in hard.CYL_Y]; hard.BLOCK_Y = tuple(y - EY for y in hard.BLOCK_Y); hard.BELL_Y -= EY; hard.PULLEY_FRONT_Y -= EY
 from lib import *
 from engine_if import *
 import numpy as np, openvdb
 reset()
+_lathe = lathe
+def lathe(profile, *a, closed=False, **k):
+    """Turned piece; a profile that does not start or end on the axis gets a flat end there, so that every piece is a closed solid."""
+    p = list(profile)
+    if not closed: p = ([(p[0][0], 0)] if p[0][1] > 1e-7 else []) + p + ([(p[-1][0], 0)] if p[-1][1] > 1e-7 else [])
+    return _lathe(p, *a, closed=closed, **k)
 ONLY = set(filter(None, os.environ.get('BK_ONLY', '').split(',')))          # build some groups only, while working: writes _bk.glb instead
 ZC = CRANK[1]; MAIN_Y = BOLT_Y; UP = [1, -1, -1, 1]                           # throw of each cylinder at crank angle 0
 PIN_Z = [ZC + STROKE / 2 * u for u in UP]; ROD_L = .1329; WRIST_Z = [z + ROD_L for z in PIN_Z]
 MAIN_R = .02497; PIN_R = .02247; JET = [(-.068, y + .0225) for y in CYL_Y]
+HS = STROKE / 2; K = BORE / .083                                            # half the stroke; sideways sizes of the piston against the 83 mm one
 w = lambda x, y, z: V((x, y, ZC + z))                                       # z counted from the crank centre
 xz = lambda p: (p[0], p[1] - ZC)
 
@@ -129,6 +138,34 @@ def group(f):
         print(f'  built {f.__name__}, {len(PARTS)} parts, {time.time() - t:.0f} s', flush=True)
     return f
 
+M = UM = MM = lambda y: y                                                       # y as written -> y as built, and back
+RIGID = False                                                              # pieces of one cylinder: not closed up in themselves
+if B6:                                                                     # shorter: cylinder 1 stays, everything behind it moves up to 21 mm forward; sizes of bores, bolts, bearings stay
+    MM = lambda y: close_up(y - .075) + .075; M = lambda y: y if RIGID else MM(y); UM = lambda y: y if RIGID else open_up(y - .075) + .075
+    EYN = EY + SHORT; ENGINE_MOUNT_L, ENGINE_MOUNT_R = [(x, UM(y + EY - EYN), z) for x, y, z in (ENGINE_MOUNT_L, ENGINE_MOUNT_R)]          # the rubber mounts keep their place on the subframe
+    _p = lambda q: V((q[0], M(q[1]), q[2]))
+    def _wrap(f, *k):
+        def g(*a, **kw): a = list(a); a[:len(k)] = [m(v) if m else v for m, v in zip(k, a)]; return f(*a, **kw)
+        return g
+    _ps = lambda q: [_p(v) for v in q]; _t = lambda q: tuple(_p(q))
+    cyl = _wrap(cyl, _p, _p); ring = _wrap(ring, _p); tube = _wrap(tube, _ps); spring = _wrap(spring, _p, _p); bolt = _wrap(bolt, _p); nut = _wrap(nut, _p); gear = _wrap(gear, _p); text = _wrap(text, None, _p)
+    loft = _wrap(loft, lambda S: [_ps(q) for q in S]); sheet = _wrap(sheet, lambda S: [_ps(q) for q in S]); s_cyl = _wrap(s_cyl, _t, _t); s_cap = _wrap(s_cap, _t, _t); s_box = _wrap(s_box, _t, _t)
+    def lathe(pr, at, axis, *a, _f=lathe, **k):
+        if abs(axis[1]) == 1: pr = [((M(at[1] + d * axis[1]) - M(at[1])) * axis[1], q) for d, q in pr]
+        return _f(pr, _p(at), axis, *a, **k)
+    def box(c, size, *a, _f=box, **k):
+        if k.get('rot') is not None: return _f(_p(c), size, *a, **k)
+        y0, y1 = M(c[1] - size[1] / 2), M(c[1] + size[1] / 2); return _f((c[0], (y0 + y1) / 2, c[2]), (size[0], y1 - y0, size[2]), *a, **k)
+    def plate(ol, th, at=(0, 0, 0), u=(1, 0, 0), v=(0, 0, 1), holes=(), *a, _f=plate, **k):
+        if abs(u[1]) == 1 or abs(v[1]) == 1:
+            i = 0 if abs(u[1]) == 1 else 1; e = (u, v)[i][1]; y = at[1]; m = lambda q: tuple((M(y + c * e) - M(y)) * e if n == i else c for n, c in enumerate(q)); ol = [m(q) for q in ol]; holes = [m(h) if isinstance(h[0], (int, float)) else [m(q) for q in h] for h in holes]
+        return _f(ol, th, _p(at), u, v, holes, *a, **k)
+    def s_poly(pts, axis, a0, a1, rd=0, _f=s_poly):
+        return _f(pts, axis, M(a0), M(a1), rd) if axis == 1 else _f([(q[0], M(q[1])) if axis == 2 else (M(q[0]), q[1]) for q in pts], axis, a0, a1, rd)
+    class Cast(Cast):
+        def __init__(s, lo, hi, h=.00125): super().__init__((lo[0], M(lo[1]), lo[2]), (hi[0], M(hi[1]), hi[2]), h)
+    def paint(o, rules, _f=paint): return _f(o, [(m, (lambda f: lambda q, n: f(V((q.x, UM(q.y), q.z)), n))(f)) for m, f in rules])
+
 REAR_COVER_BOLTS = [(-.040, .058), (.040, .058), (-.0685, .022), (.0685, .022)]                    # x, z from the crank centre
 # pan bolts: seven a side into the block, two into the oil pump, two into the rear cover
 PAN_BOLT_Y = [.036, .096, .156, .216, .276, .336, .392]; RAIL = -.015
@@ -177,10 +214,11 @@ def block():
     J = Cast((-.186, .016, -.022), (.186, .427, .228))
     for y in CYL_Y: J.add(s_cyl((0, y, .098), (0, y, .2095), .0543, .004), .003)
     for s, y in PLUGS: J.add(s_cyl((s * .040, y, .150), (s * .0615, y, .150), .0185, .002), .004)
-    for y in CYL_Y: J.sub(s_cyl((0, y, .05), (0, y, .23), .0474), .001)
+    WALL = .0452 if B6 else .0474                                               # outside of the barrels
+    for y in CYL_Y: J.sub(s_cyl((0, y, .05), (0, y, .23), WALL), .001)
     J.sub(s_box((-.1, 0, .05), (.1, .0262, .24)), .001)
     for x, y in HEAD_BOLTS: J.sub(s_cyl((x, y, .05), (x, y, .23), .0098), .003)
-    wx, wz, wr = WATER_CAVITY; J.add(s_cyl((wx, .010, wz - ZC), (wx, .0285, wz - ZC), wr, .001), .002); J.sub(s_cyl((0, CYL_Y[0], .05), (0, CYL_Y[0], .23), .0474), 0)
+    wx, wz, wr = WATER_CAVITY; J.add(s_cyl((wx, .010, wz - ZC), (wx, .0285, wz - ZC), wr, .001), .002); J.sub(s_cyl((0, CYL_Y[0], .05), (0, CYL_Y[0], .23), WALL), 0)
     c.D = np.maximum(c.D, -J.D)
     # crankcase: four bays between the main webs, open below
     prof = [(-.0835, -.05), (.0835, -.05), (.0835, .028), (.079, .044), (.054, .074), (.040, .088), (-.040, .088), (-.054, .074), (-.0665, .052), (-.0835, .036)]
@@ -201,7 +239,7 @@ def block():
     T += [slot(x, y, L, W, .200, .225) for x, y, L, W in WATER[:-2]] + [cyl(w(x, y, .200), w(x, y, .23), W / 2, 'cast_iron', 12) for x, y, L, W in WATER[-2:]] + [slot(x, y, L, W, .195, .225) for x, y, L, W in DRAINS]
     ox, oy, od = OIL_FEED; T += [cyl(w(ox, oy, .23), w(-.0755, oy, .064), .0030, 'steel', 12), cyl(w(ox, oy, .2165), w(ox, oy, .23), .0052, 'steel', 20)]
     T += [cyl(w(-.076, .0, .066), w(-.076, .404, .066), .0058, 'steel', 16), cyl(w(-.074, .0, .084), w(-.074, fy, fz + .020), .0058, 'steel', 16)] + [cyl(w(-.079, y, .068), w(-.008, y, .018), .0032, 'steel', 12) for y in MAIN_Y]
-    T += [cyl(w(fx - .01, fy, fz), w(-.074, fy, fz), .0095, 'steel', 24), cyl(w(-.076, fy, fz + .003), w(-.076, fy, .066), .0055, 'steel', 12), lathe([(0, .0235), (0, .0295), (.012, .0295), (.012, .0235)], w(fx + .006, fy, fz), (-1, 0, 0), 40, closed=True)]
+    T += [cyl(w(fx - .01, fy, fz), w(-.074, fy, fz), .0095, 'steel', 24), cyl(w(-.076, fy, fz + .003), w(-.076, fy, .066), .0055, 'steel', 12), lathe([(0, .0150), (0, .0235), (.0175, .0235), (.0175, .0150)] if B6 else [(0, .0235), (0, .0295), (.012, .0295), (.012, .0235)], w(fx + (.0115 if B6 else .006), fy, fz), (-1, 0, 0), 40, closed=True)]
     T += [cyl(w(x, y, .025), w(x, y, .0585), .0042, 'steel', 14) for x, y in JET] + [cyl(w(x, y, .056), w(-.076, y, .066), .0028, 'steel', 10) for x, y in JET]
     T += [cyl(w(.0960, .345, -.0315), w(.1172, .345, -.0113), .0062, 'black_paint', 16), cyl(w(.1160, .345, -.0125), w(.1240, .356, .0230), .0062, 'black_paint', 16)]          # room for the dipstick tube
     T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14), cyl(w(-.077, .212, .116), w(-.076, .212, .066), .003, 'steel', 10)]
@@ -215,10 +253,10 @@ def block():
     T += [B(.0255, .0285, y - .0085, y - .0035, -.001, .0045) for y in MAIN_Y]                  # slots for the tangs of the main shells
     bcut(o, T)
     rim = lambda p, n: abs(p.z - .2215) < 3e-4 or abs(p.y - FRONT_Y) < 3e-4 or abs(p.y - END_PLATE_Y[0]) < 3e-4 or (abs(p.y - REAR_Y) < 3e-4 and math.hypot(p.x, p.z) < .075) or abs(p.z - RAIL) < 3e-4 or p.x < -.0915 and abs(n.x) > .98 and math.hypot(p.y - fy, p.z - fz) < .036
-    bore = lambda p, n: p.z > .065 and any(abs(math.hypot(p.x, p.y - y) - BORE / 2) < 8e-4 for y in CYL_Y)
-    inside = lambda p, n: (p.x * n.x < .012 and abs(p.x) < .0838 and -.02 < p.z < .0895 and any(abs(p.y - y) < .0357 for y in CYL_Y)) or (p.z > .09 and any(math.hypot(p.x, p.y - y) < .0552 for y in CYL_Y)) or (abs(p.x) < .0515 and p.z < .03)
+    bore = lambda p, n: p.z > .065 and any(abs(math.hypot(p.x, M(p.y) - M(y)) - BORE / 2) < 8e-4 for y in CYL_Y)
+    inside = lambda p, n: (p.x * n.x < .012 and abs(p.x) < .0838 and -.02 < p.z < .0895 and any(abs(p.y - y) < .0357 for y in CYL_Y)) or (p.z > .09 and any(math.hypot(p.x, M(p.y) - M(y)) < .0552 for y in CYL_Y)) or (abs(p.x) < .0515 and p.z < .03)
     paint(o, [('steel', rim), ('steel_polished', bore), ('cast_iron', inside)])
-    part('bk_block', o, text('BP', w(.0608, .300, .186), .013, (0, 1, 0), (0, 0, 1), .0012, 'black_paint'), smooth=40)
+    part('bk_block', o, text('B6' if B6 else 'BP', w(.0608, .300, .186), .013, (0, 1, 0), (0, 0, 1), .0012, 'black_paint'), smooth=40)
     part('bk_core_plugs', *[lathe([(.0, .0), (.0, .0132), (.0012, .0146), (.0085, .0159), (.0085, .0149), (.0022, .0135), (.0012, 0)], w(s * .0575, y, .150), (s, 0, 0), 32, 'zinc_yellow') for s, y in PLUGS], lathe([(0, 0), (0, .0146), (.0012, .016), (.0085, .0173), (.0085, .0163), (.0022, .0149), (.0012, 0)], w(0, .402, .131), (0, 1, 0), 32, 'zinc_yellow'))
     part('bk_gallery_plugs', *[lathe([(0, 0), (0, .0056), (.008, .0058), (.008, .0034), (.004, .0034), (.004, 0)], p, a, 16, 'steel_dark') for p, a in ((w(-.076, .029, .066), (0, -1, 0)), (w(-.076, .3955, .066), (0, 1, 0)))])
     part('bk_dowels', *[ring((x, y, DECK_Z + (DOWEL_UP - .006) / 2), (0, 0, 1), DOWEL_D[0] / 2, DOWEL_D[1] / 2, DOWEL_UP + .006, 'steel', 32) for x, y in DOWELS])
@@ -233,14 +271,14 @@ def mains():
         bcut(o, [cyl(w(0, y - .05, 0), w(0, y + .05, 0), .02698, 'steel', 64)] + [cyl(w(s * .040, y, -.05), w(s * .040, y, .01), .0054, 'steel', 16) for s in (-1, 1)] + [cbox((.0255, y + .0035, -.0045), (.0285, y + .0085, .001), 'steel')])
         paint(o, [('steel', lambda p, m: p.z > -3e-4 or math.hypot(p.x, p.z) < .0272 or (abs(p.z + .0275) < 4e-4 and abs(m.z) > .9))])
         part(f'bk_main_cap_{n}', o, text(str(n), w(.007, y, -.0419), .009, (1, 0, 0), (0, -1, 0), .0014, 'cast_iron'), plate([(0, -.006), (.005, 0), (.002, 0), (.002, .006), (-.002, .006), (-.002, 0), (-.005, 0)], .0014, w(-.007, y, -.0419), (1, 0, 0), (0, 1, 0), material='cast_iron', bevel=.0002))
-        if i: same(f'bk_main_bolts_{n}', 'bk_main_bolts_1', Matrix.Translation((0, y - MAIN_Y[0], 0)))
+        if i: same(f'bk_main_bolts_{n}', 'bk_main_bolts_1', Matrix.Translation((0, MM(y) - MM(MAIN_Y[0]), 0)))
         else: part('bk_main_bolts_1', *[bolt(w(s * .040, y, -.0275), (0, 0, -1), .010, .070, 'steel_dark') for s in (-1, 1)])
         if i == 0:
             c = (0, y, ZC); lo = ring_sector(c, .02500, .02695, .0184, 180, 360, 'steel_polished', 40); part('bk_main_shell_lo_1', lo, cbox((.0262, y + .0040, -.0045), (.0280, y + .0080, -.0002), 'steel', .0003))
             up = ring_sector(c, .02500, .02695, .0184, 0, 180, 'steel_polished', 40)
             bcut(up, [ring_sector(c, .0240, .0257, .0040, -5, 185, 'copper', 40, .0001), cyl(w(-.008, y, .015), w(-.022, y, .040), .0024, 'steel', 14)]); part('bk_main_shell_up_1', up, cbox((.0262, y - .0080, .0002), (.0280, y - .0040, .0040), 'steel', .0003))
         else:
-            for k in ('lo', 'up'): same(f'bk_main_shell_{k}_{n}', f'bk_main_shell_{k}_1', Matrix.Translation((0, y - MAIN_Y[0], 0)))
+            for k in ('lo', 'up'): same(f'bk_main_shell_{k}_{n}', f'bk_main_shell_{k}_1', Matrix.Translation((0, MM(y) - MM(MAIN_Y[0]), 0)))
     y = MAIN_Y[3]                                                              # thrust half rings, both sides of web 4, in the block only
     for k, s in ((1, -1), (2, 1)):
         o = ring_sector((0, y + s * .01125, ZC), .0262, .0345, .0025, 2, 178, 'steel_polished', 40, .0003)
@@ -254,16 +292,16 @@ def web_pair(y, u):
     for s in (-1, 1):
         a, b = sorted((y + s * .0125, y + s * .0328))
         c.add(s_poly(fan + [(.0400, .004), (.0325, .030), (-.0325, .030), (-.0400, .004)], 1, a, b, .0028), .003)
-        c.add(s_cyl((0, a, .0425), (0, b, .0425), .0305, .0028), .010)
+        c.add(s_cyl((0, a, HS), (0, b, HS), .0305, .0028), .010)
         m = y + s * .0328; c.sub(s_cyl((0, m - .004, .0640), (0, m + .004, .0640), .0150, .001), .006)                  # web lightened beside the main journal, outside of the pin
-    t = np.abs(c.ax[1] - y)[None, :, None]; c.D = np.maximum(c.D, np.maximum(.0125 - t, t - .0328)).astype(np.float32)          # the blends must not thicken the webs
+    t = np.abs((np.array([UM(q) for q in c.ax[1]], np.float32) if B6 else c.ax[1]) - y)[None, :, None]; c.D = np.maximum(c.D, np.maximum(.0125 - t, t - .0328)).astype(np.float32)          # the blends must not thicken the webs
     if u < 0: c.D = c.D[:, :, ::-1].copy(); c.lo[2] = -(c.lo[2] + (c.n[2] - 1) * c.h)
     return c.mesh('web', 'cast_iron', 4500)
 
 @group
 def crank():
     # turned core: nose, main journals with fillets, seal flange
-    P = [lathe([(-.0275, 0), (-.0275, .0133), (-.0265, .0143), (-.0045, .0143), (-.0040, .0156), (-.0035, .0160), (.0045, .0160), (.0050, .0178), (.0055, .0181), (.0196, .0181), (.0201, .0190), (.0203, .0250), (.0220, .0250), (.0220, 0)], w(0, 0, 0), (0, 1, 0), 64, 'steel_polished')]
+    P = [lathe([*([(-.0230, 0), (-.0230, .0100), (-.0220, .0110), (-.0180, .0110), (-.0175, .0143)] if THIN else [(-.0275, 0), (-.0275, .0133), (-.0265, .0143)]), (-.0045, .0143), (-.0040, .0156), (-.0035, .0160), (.0045, .0160), (.0050, .0178), (.0055, .0181), (.0196, .0181), (.0201, .0190), (.0203, .0250), (.0220, .0250), (.0220, 0)], w(0, 0, 0), (0, 1, 0), 64, 'steel_polished')]
     for i, y in enumerate(MAIN_Y):
         a, b = (y - .0125 if i else .0206), (y + .0125 if i < 4 else REAR_Y + .001)
         P.append(lathe([(a - y - (.004 if i else 0), 0), (a - y - (.004 if i else 0), .0300 if i else .0250), (a - y, .0300 if i else .0250), (a - y + .0003, .0275 if i else .0250), (a - y + .0012, .0256 if i else .02497), (a - y + .0030, MAIN_R), (b - y - .0030, MAIN_R), (b - y - .0012, .0256), (b - y - .0003, .0275), (b - y, .0300), (b - y + .004, .0300), (b - y + .004, 0)], w(0, y, 0), (0, 1, 0), 72, 'steel_polished'))
@@ -278,7 +316,7 @@ def crank():
     T += [cbox((-.0025, -.05, .0112), (.0025, -.0050, .02), 'steel')]                                                   # keyway, up at A = 0
     T += [cbox((s * .0275 - .01, .0052, -.02), (s * .0275 + .01, .0166, .02), 'steel') for s in (-1, 1)]                # flats that drive the oil pump
     for i, (y, u) in enumerate(zip(CYL_Y, UP)):                                                                        # oil: main journal -> pin, slanting through the web, and across the main
-        m = MAIN_Y[[0, 1, 3, 4][i]]; a, b = w(0, m, 0), w(0, y, u * .0425); d = (b - a).normalized(); T.append(cyl(a - d * .012, b + d * .026, .0025, 'steel_dark', 12)); T.append(cyl(w(-.03, m, 0), w(.03, m, 0), .0025, 'steel_dark', 12))
+        m = MAIN_Y[[0, 1, 3, 4][i]]; a, b = w(0, m, 0), w(0, y, u * HS); d = (b - a).normalized(); T.append(cyl(a - d * .012, b + d * .026, .0025, 'steel_dark', 12)); T.append(cyl(w(-.03, m, 0), w(.03, m, 0), .0025, 'steel_dark', 12))
         for s, q in ((-1, ((0, .016), (.4, .010), (-.4, .010))), (1, ((0, .012), (.45, .012)))):                        # balance drillings in the counterweights
             for a, e in q: r = lambda f: w(math.sin(a) * f, y + s * .0228, -u * math.cos(a) * f); T.append(cyl(r(.062 - e), r(.066), .0055, 'steel', 16))
     bcut(o, T)
@@ -288,10 +326,10 @@ def crank():
     part('bk_pilot_bearing', lathe([(-h, .0149), (-h, r - .0004), (.0004 - h, r), (h - .0004, r), (h, r - .0004), (h, .0149), (.003, .0141), (0, .0147), (-.003, .0141)], w(0, m, 0), (0, 1, 0), 48, 'steel_polished', closed=True), lathe([(-h, .0080), (-h, .0098), (-.003, .0106), (0, .0100), (.003, .0106), (h, .0098), (h, .0080), (h - .0005, .0075), (.0005 - h, .0075)], w(0, m, 0), (0, 1, 0), 48, 'steel_polished', closed=True), ring(w(0, m + h - .0008, 0), (0, 1, 0), .0149, .0099, .0008, 'rubber', 40, .0002), ring(w(0, m - h + .0008, 0), (0, 1, 0), .0149, .0099, .0008, 'rubber', 40, .0002),
          *[lathe([(-.0022, 0), (-.0019, .0011), (-.0011, .0019), (0, .0022), (.0011, .0019), (.0019, .0011), (.0022, 0)], w(.0124 * math.cos(TAU * k / 9), m, .0124 * math.sin(TAU * k / 9)), (0, 1, 0), 10, 'steel_polished') for k in range(9)])
 
-BIG_R = .02402; BOLT_RX = .0288
+RIGID = True; BIG_R = .02402; BOLT_RX = .0288
 @group
 def rods():
-    y = CYL_Y[0]; z0 = .0425; L = ROD_L                                                                                # here z counts from the crank pin
+    y = CYL_Y[0]; z0 = HS; L = ROD_L                                                                                # here z counts from the crank pin
     c = Cast((-.042, y - .013, -.042), (.042, y + .013, L + .021), .0007)
     c.add(s_cyl((0, y - .0108, 0), (0, y + .0108, 0), .0335, .001), 0)
     for s in (-1, 1): c.add(s_poly([(s * .0195, -.024), (s * .0345, -.022), (s * .0350, -.010), (s * .0350, .012), (s * .0320, .019), (s * .016, .030), (s * .010, .0)], 1, y - .0100, y + .0100, .0015), .004)
@@ -314,36 +352,36 @@ def rods():
         if s > 0: bcut(h, [cyl(q(.0205, y + .004, .010), q(.030, y + .004, .016), .0012, 'steel', 8)])
         part(f'bk_rod_shell_{k}_1', h, cbox((.0232, y - .006, z0 + min(0, s * .004)), (.0247, y - .002, z0 + max(0, s * .004)), 'steel', .0002))
     for i in range(1, 4):
-        M = Matrix.Translation((0, CYL_Y[i] - y, PIN_Z[i] - PIN_Z[0]))
+        M = Matrix.Translation((0, MM(CYL_Y[i]) - MM(y), PIN_Z[i] - PIN_Z[0]))
         for k in ('rod', 'rod_cap', 'rod_bush', 'rod_bolts', 'rod_shell_up', 'rod_shell_lo'): same(f'bk_{k}_{i + 1}', f'bk_{k}_1', M)
 
 @group
 def pistons():
-    y = CYL_Y[0]; z0 = .0425 + ROD_L; top = .2214 - z0; R = .04148                                                      # z counts from the gudgeon pin; crown just under the deck
+    y = CYL_Y[0]; z0 = HS + ROD_L; top = .2214 - z0; R = .03898 if B6 else .04148                                                      # z counts from the gudgeon pin; crown just under the deck
     c = Cast((-.045, y - .045, -.030), (.045, y + .045, top + .003), .0008)
-    c.add(s_cyl((0, y, -.026), (0, y, top + .002), .0432), 0)
+    c.add(s_cyl((0, y, -.026), (0, y, top + .002), .0432 * K), 0)
     # hollow inside, slipper skirt: long on the thrust sides (x), cut away beside the pin
-    c.sub(s_cyl((0, y, -.04), (0, y, top - .0205), .0350, .006), .002); c.sub(s_box((-.030, y - .030, 0), (.030, y + .030, top - .0085), .010), .004)
-    for s in (-1, 1): a, b = sorted((y + s * .0350, y + s * .06)); c.sub(s_box((-.0275, a, -.04), (.0275, b, top - .0215), .006), .003)
+    c.sub(s_cyl((0, y, -.04), (0, y, top - .0205), .0350 * K, .006), .002); c.sub(s_box((-.030 * K, y - .030 * K, 0), (.030 * K, y + .030 * K, top - .0085), .010), .004)
+    for s in (-1, 1): a, b = sorted((y + s * .0350 * K, y + s * .06)); c.sub(s_box((-.0275, a, -.04), (.0275, b, top - .0215), .006), .003)
     c.sub(s_box((-.0265, y - .05, -.04), (.0265, y + .05, -.0135), .004), .003)                                       # skirt shorter at the pin
     for s in (-1, 1):
-        a, b = sorted((y + s * .0135, y + s * .0345)); c.add(s_cyl((0, a, 0), (0, b, 0), .0158, .002), .004); c.add(s_box((-.0100, a, 0), (.0100, b, top - .012), .002), .004)      # pin bosses hang from the crown
-        for x in (-.0125, .0125): c.add(s_poly([(x - .0018, y + s * .012), (x + .0018, y + s * .012), (x * 2.05 + .0018, y + s * .030), (x * 2.05 - .0018, y + s * .030)], 2, -.010, top - .012, .001), .003)
+        a, b = sorted((y + s * .0135, y + s * .0345 * K)); c.add(s_cyl((0, a, 0), (0, b, 0), .0158, .002), .004); c.add(s_box((-.0100, a, 0), (.0100, b, top - .012), .002), .004)      # pin bosses hang from the crown
+        for x in (-.0125, .0125): c.add(s_poly([(x - .0018, y + s * .012), (x + .0018, y + s * .012), (x * 2.05 + .0018, y + s * .030 * K), (x * 2.05 - .0018, y + s * .030 * K)], 2, -.010, top - .012, .001), .003)
     o = c.mesh('piston', 'cast_alu', 4500, ZC + z0); q = lambda x, yy, z: w(x, yy, z0 + z); r = R - .00025
     G = [(top - .0062, .0015, .0038), (top - .0113, .0015, .0040), (top - .0172, .0040, .0036)]                       # grooves: upper edge height, width, depth
     pr = [(-.031, 0), (-.031, R - .0006), (top - .0205, R - .00002)]
     for zt, wd, dp in reversed(G): pr += [(zt - wd - 1e-5, r), (zt - wd, r - dp), (zt, r - dp), (zt + 1e-5, r)]
     pr += [(top - .0008, r - .00015), (top, r - .0009), (top, 0)]
     bcut(o, [lathe(pr, q(0, y, 0), (0, 0, 1), 96, 'mach_alu')], 'INTERSECT')
-    T = [cyl(q(0, y - .06, 0), q(0, y + .06, 0), .01003, 'steel_polished', 48)] + [ring(q(0, y + s * .0326, 0), (0, 1, 0), .01075, .009, .0014, 'mach_alu', 40, .0001) for s in (-1, 1)]
-    for sx, tilt, rv in ((-1, 25, .0172), (1, 25, .0148)):                                                              # valve pockets: two inlet (right), two exhaust (left)
+    T = [cyl(q(0, y - .06, 0), q(0, y + .06, 0), .01003, 'steel_polished', 48)] + [ring(q(0, y + s * .0326 * K, 0), (0, 1, 0), .01075, .009, .0014, 'mach_alu', 40, .0001) for s in (-1, 1)]
+    for sx, tilt, rv in ((-1, 25, .0162 if B6 else .0172), (1, 25, .0139 if B6 else .0148)):                                                              # valve pockets: two inlet (right), two exhaust (left)
         for sy in (-1, 1): a = V((sx * math.sin(math.radians(tilt)), 0, math.cos(math.radians(tilt)))); p = q(sx * .0185, y + sy * (.0185 if sx < 0 else .0172), top - .0004); T.append(cyl(p - a * .0016, p + a * .02, rv, 'mach_alu', 48))
     T += [cyl(q(0, y, top - .0011), q(0, y, top + .01), .0125, 'mach_alu', 48)]                                         # shallow round dish in the middle
     T += [cyl(q(0, y, top - .0192), q(x * .05, y + .05 * v, top - .0192), .0011, 'mach_alu', 8) for x, v in ((1, .5), (1, -.5), (-1, .5), (-1, -.5))]        # oil return drillings of the oil ring groove
     bcut(o, T)
-    part('bk_piston_1', o, text('F', q(0, y - .0335, top + .0001), .006, (1, 0, 0), (0, 1, 0), .0003, 'mach_alu'))
-    part('bk_pin_1', lathe([(-.0315, .0060), (-.0315, .0092), (-.0308, .0099975), (.0308, .0099975), (.0315, .0092), (.0315, .0060), (.0305, .0056), (-.0305, .0056)], q(0, y, 0), (0, 1, 0), 48, 'steel_polished', closed=True))
-    part('bk_pin_clips_1', *[tube([q(math.cos(a) * .0100, y + s * .0326, math.sin(a) * .0100) for a in [math.radians(110 + 320 * k / 28) for k in range(29)]] + [q(-.0030, y + s * .0326, .0068)], .0006, 'spring_paint', 8) for s in (-1, 1)])
+    part('bk_piston_1', o, text('F', q(0, y - .0335 * K, top + .0001), .006, (1, 0, 0), (0, 1, 0), .0003, 'mach_alu'))
+    part('bk_pin_1', lathe([(-.0315 * K, .0060), (-.0315 * K, .0092), (-.0308 * K, .0099975), (.0308 * K, .0099975), (.0315 * K, .0092), (.0315 * K, .0060), (.0305 * K, .0056), (-.0305 * K, .0056)], q(0, y, 0), (0, 1, 0), 48, 'steel_polished', closed=True))
+    part('bk_pin_clips_1', *[tube([q(math.cos(a) * .0100, y + s * .0326 * K, math.sin(a) * .0100) for a in [math.radians(110 + 320 * k / 28) for k in range(29)]] + [q(-.0030, y + s * .0326 * K, .0068)], .0006, 'spring_paint', 8) for s in (-1, 1)])
     def ringpiece(zt, wd, dp, gap, mt, ch=0):                                                                          # one ring with its gap (angle in degrees)
         z = zt - wd / 2; h = wd / 2 - .00003; ro, ri = BORE / 2 - .00002, BORE / 2 - dp + .0009; S = []
         for k in range(97): t = math.radians(gap + .5 + 359 * k / 96); e = V((math.cos(t), math.sin(t), 0)); S.append([q(0, y, z + dz) + e * rr for rr, dz in ((ro, -h + .0001), (ro, h - .0003), (ro - .0003, h), (ri + ch + 1e-5, h), (ri, h - ch), (ri, -h), (ro - .0001, -h))])
@@ -355,14 +393,15 @@ def pistons():
         t = math.radians(272 + 356 * k / (N * 4)); e = V((math.cos(t), math.sin(t), 0)); d = .0010 * (1 if k % 4 in (1, 2) else -1); S.append([q(0, y, zt - wd / 2 + d + dz) + e * rr for rr, dz in ((BORE / 2 - .0006, -.0002), (BORE / 2 - .0006, .0002), (BORE / 2 - .0028, .0002), (BORE / 2 - .0028, -.0002))])
     part('bk_ring_spacer_1', loft(S, 'steel'))
     for i in range(1, 4):
-        M = Matrix.Translation((0, CYL_Y[i] - y, PIN_Z[i] - PIN_Z[0]))
+        M = Matrix.Translation((0, MM(CYL_Y[i]) - MM(y), PIN_Z[i] - PIN_Z[0]))
         for k in ('piston', 'pin', 'pin_clips', 'ring_top', 'ring_second', 'ring_rails', 'ring_spacer'): same(f'bk_{k}_{i + 1}', f'bk_{k}_1', M)
 
+RIGID = False
 @group
 def jets():
     x, y = JET[0]; o = [bolt(w(x, y, .0275), (0, 0, -1), .008, .020, 'steel_dark'), cyl(w(x, y, .0278), w(x, y, .0358), .0072, 'steel_dark', 24, bevel=.0008), ring(w(x, y, .0362), (0, 0, 1), .0076, .0042, .0009, 'copper', 24, .0002), box(w(x + .008, y - .001, .032), (.008, .0055, .005), 'steel_dark', .001)]
     o.append(tube(fillet_path([w(x + .008, y - .001, .032), w(x + .0130, y - .0035, .0345), w(x + .0165, y - .0040, .0580)], .004), .0017, 'steel_dark', 12, wall=.0006)); part('bk_oil_jet_1', *o)
-    for i in range(1, 4): same(f'bk_oil_jet_{i + 1}', 'bk_oil_jet_1', Matrix.Translation((0, CYL_Y[i] - CYL_Y[0], 0)))
+    for i in range(1, 4): same(f'bk_oil_jet_{i + 1}', 'bk_oil_jet_1', Matrix.Translation((0, MM(CYL_Y[i]) - MM(CYL_Y[0]), 0)))
 
 def spring_ring(c, R, r): return tube([c + V((math.cos(TAU * k / 48) * R, 0, math.sin(TAU * k / 48) * R)) for k in range(48)], r, 'steel', 6, closed=True)
 def s_web(p, q, r, t):
@@ -379,6 +418,7 @@ def s_slab(c0, u, v, a, b, t):
     def f(X, Y, Z):
         D = [X - c0[0], Y - c0[1], Z - c0[2]]; q = [np.abs(sum(D[i] * e[i] for i in range(3))) - h for e, h in ((u, a), (v, b), (n, t))]; return np.sqrt(sum(np.maximum(k, 0) ** 2 for k in q)) + np.minimum(np.maximum(np.maximum(q[0], q[1]), q[2]), 0)
     r = math.hypot(a, b) + t; return f, [c0[i] - r for i in range(3)], [c0[i] + r for i in range(3)]
+if B6: s_web = _wrap(s_web, _t, _t, _t); s_slab = _wrap(s_slab, _t)
 
 ECC = .0029; ROT_A = .0310; RY = (.0062, .0162)                               # oil pump: offset of the outer rotor (to +x), mean radius, front and rear of the rotors
 RELIEF = (.050, .0125); INLET = (.018, .0125)                                 # x, y of the two bores in the pump's foot
@@ -437,7 +477,7 @@ def oilpump():
     part('bk_relief_spring', spring(w(*RELIEF, -.0685), w(*RELIEF, -.0257), .0039, .0011, 11, 'steel', 8))
     part('bk_relief_seat', lathe([(0, 0), (0, .0062), (.0008, .0066), (.0022, .0066), (.0030, .0036), (.0030, 0)], w(*RELIEF, -.0706), (0, 0, 1), 24, 'steel'), tube([w(RELIEF[0], RELIEF[1] + .0130, -.0715), w(RELIEF[0], RELIEF[1] - .0095, -.0715), w(RELIEF[0] + .0015, RELIEF[1] - .0100, -.0727)], .0010, 'zinc', 8), ring(w(RELIEF[0], RELIEF[1] + .0142, -.0715), (1, 0, 0), .0024, .0010, .0016, 'zinc', 14, .0003))
 
-FLOOR = -.0975; SUMP = -.1620; DEEP_Y = .100 - EY + .006                                                        # the sump starts behind the front subframe's cross beam (y .100 on the car)
+FLOOR = -.0975; SUMP = -.1620; DEEP_Y = UM(.106 - EYN) if B6 else .100 - EY + .006                                                        # the sump starts behind the front subframe's cross beam (y .100 on the car)
 @group
 def pan():
     t = .0042; top = RAIL - .0014; S1 = [(-.0880, .01), (.0880, .01), (.0860, -.060), (.0760, FLOOR + .001), (-.0760, FLOOR + .001), (-.0860, -.060)]; S2 = [(-.0880, .01), (.0880, .01), (.0850, -.075), (.0740, SUMP), (-.0740, SUMP), (-.0850, -.075)]
@@ -497,7 +537,7 @@ def inside():
     for k in range(-9, 10):
         q = k * .0024; h = math.sqrt(max(0, .0232 ** 2 - q * q)); net += [tube([w(q, .32 - h, -.1505), w(q, .32, -.1522), w(q, .32 + h, -.1505)], .00032, 'steel', 4), tube([w(-h, .32 + q, -.1505), w(0, .32 + q, -.1522), w(h, .32 + q, -.1505)], .00032, 'steel', 4)]
     fl = plate(round_poly([(-.0210, -.0085), (.0225, -.0090), (.0225, .0090), (-.0210, .0110)], .006), .0060, w(ix, iy, -.0775), (1, 0, 0), (0, 1, 0), holes=[(0, 0, .0066), (.0155, .0010, .0033), (-.0140, -.0005, .0033)], material='zinc_yellow', bevel=.0008)
-    br = [plate([(-.007, -.007), (.007, -.007), (.048, .0125), (.048, .0245), (.040, .0245)], .0022, w(sx, sy, -.0862), (.72, -.69, 0), (.69, .72, 0), holes=[(0, 0, .0034)], material='zinc_yellow', bevel=.0004)]
+    br = [plate([(-.007, -.007), (.007, -.007), (.048, .0125), (.048, .0245), (.040, .0245), (-.007, .0070)], .0022, w(sx, sy, -.0862), (.72, -.69, 0), (.69, .72, 0), holes=[(0, 0, .0034)], material='zinc_yellow', bevel=.0004)]
     part('bk_pickup', tube(P, .0078, 'zinc_yellow', 20, wall=.0010), st, *net, fl, *br, nut(w(sx, sy, -.0874), (0, 0, -1), .006, 'zinc_yellow'), *[bolt(w(ix + a, iy + b, -.0805), (0, 0, -1), .006, .016, 'zinc_yellow') for a, b in ((.0155, .0010), (-.0140, -.0005))])
     part('bk_pickup_gasket', plate(round_poly([(-.0205, -.0080), (.0220, -.0085), (.0220, .0085), (-.0205, .0105)], .006), .0009, w(ix, iy, -.0740), (1, 0, 0), (0, 1, 0), holes=[(0, 0, .0078), (.0155, .0010, .0033), (-.0140, -.0005, .0033)], material='gasket', bevel=.0001))
 
@@ -520,12 +560,12 @@ def rear():
 
 @group
 def flywheel():
-    f0, ff = CRANK_FLANGE_Y, FLYWHEEL_FACE_Y; R = FLYWHEEL_R; pb = PILOT_BEARING
-    o = lathe([(f0, .0172), (f0, .0480), (f0 + .0035, .0540), (f0 + .0045, .1000), (f0 + .0010, .1080), (f0 + .0010, .1325), (f0 + .0020, .1335), (f0 + .0075, .1335), (f0 + .0075, R - .0008), (f0 + .0083, R), (ff - .0050, R), (ff - .0042, R - .0008), (ff - .0042, .1060), (ff - .0030, .1048), (ff, .1045), (ff, .0720), (ff - .0014, .0705), (ff - .0080, .0680), (ff - .0085, .0400), (ff - .0080, .0225), (pb[1], .0215), (pb[1], .0172)], w(0, 0, 0), (0, 1, 0), 128, 'steel', closed=True)
+    f0, ff = CRANK_FLANGE_Y, FLYWHEEL_FACE_Y; R = FLYWHEEL_R; pb = PILOT_BEARING; DR = .1165 - CLUTCH_BOLT_R                        # DR: the 1.6 has a 200 mm clutch, its bolts stand further in
+    o = lathe([(f0, .0172), (f0, .0480), (f0 + .0035, .0540), (f0 + .0045, .1000), (f0 + .0010, .1080), (f0 + .0010, .1325), (f0 + .0020, .1335), (f0 + .0075, .1335), (f0 + .0075, R - .0008), (f0 + .0083, R), (ff - .0050, R), (ff - .0042, R - .0008), (ff - .0042, .1060 - DR), (ff - .0030, .1048 - DR), (ff, .1045 - DR), (ff, .0720), (ff - .0014, .0705), (ff - .0080, .0680), (ff - .0085, .0400), (ff - .0080, .0225), (pb[1], .0215), (pb[1], .0172)], w(0, 0, 0), (0, 1, 0), 128, 'steel', closed=True)
     T = [cyl(w(FLYWHEEL_BOLT_R * math.sin(TAU * k / 6), .3, FLYWHEEL_BOLT_R * math.cos(TAU * k / 6)), w(FLYWHEEL_BOLT_R * math.sin(TAU * k / 6), .5, FLYWHEEL_BOLT_R * math.cos(TAU * k / 6)), .0052, 'steel', 20) for k in range(6)]
     P = lambda a, r, y: w(r * math.sin(math.radians(a)), y, r * math.cos(math.radians(a)))
-    T += [cyl(P(60 * k + 15, CLUTCH_BOLT_R, ff - .02), P(60 * k + 15, CLUTCH_BOLT_R, ff + .01), .0036, 'steel_dark', 16) for k in range(6)] + [cyl(w(0, pb[0], 0), w(0, .6, 0), pb[2], 'steel_polished', 48), cyl(P(200, .1255, ff - .0075), P(200, .1255, ff + .01), .0040, 'steel_dark', 16), cyl(P(222, .1255, ff - .0075), P(222, .1255, ff + .01), .0040, 'steel_dark', 16)]
-    bcut(o, T); paint(o, [('steel_dark', lambda p, n: math.hypot(p.x, p.z) < .1040 and p.y < ff - .003 and p.y > f0 + .0032 and math.hypot(p.x, p.z) > .05 or p.y < f0 + .006 and math.hypot(p.x, p.z) > .05), ('steel_polished', lambda p, n: abs(p.y - ff) < 2e-4)])
+    T += [cyl(P(60 * k, CLUTCH_BOLT_R, ff - .02), P(60 * k, CLUTCH_BOLT_R, ff + .01), .0041, 'steel_dark', 16) for k in range(6)] + [cyl(w(0, pb[0], 0), w(0, .6, 0), pb[2], 'steel_polished', 48), cyl(P(200, .1255, ff - .0075), P(200, .1255, ff + .01), .0040, 'steel_dark', 16), cyl(P(222, .1255, ff - .0075), P(222, .1255, ff + .01), .0040, 'steel_dark', 16)]
+    bcut(o, T); paint(o, [('steel_dark', lambda p, n: math.hypot(p.x, p.z) < .1040 - DR and p.y < ff - .003 and p.y > f0 + .0032 and math.hypot(p.x, p.z) > .05 or p.y < f0 + .006 and math.hypot(p.x, p.z) > .05), ('steel_polished', lambda p, n: abs(p.y - ff) < 2e-4)])
     part('bk_flywheel', o, *[cyl(P(60 * k - 15, CLUTCH_BOLT_R, ff - .012), P(60 * k - 15, CLUTCH_BOLT_R, ff + .0035), .0030, 'steel', 16, bevel=.0006) for k in (0, 2, 4)])
     part('bk_ring_gear', gear(w(0, f0 + .0129, 0), (0, 1, 0), 124, RING_GEAR_R - .0023, .0105, R - .0004, material='steel_dark', seg=1))
     B = []
@@ -534,19 +574,25 @@ def flywheel():
 
 @group
 def filter():
-    fx, fy, fz = OIL_FILTER; q = lambda d, r=0, a=0: V((fx - d, fy + r * math.cos(a), fz + r * math.sin(a))); ax = (-1, 0, 0); C = .0290                 # C: thickness of the cooler
+    fx, fy, fz = OIL_FILTER; q = lambda d, r=0, a=0: V((fx - d, fy + r * math.cos(a), fz + r * math.sin(a))); ax = (-1, 0, 0); C = 0 if B6 else .0290                 # C: thickness of the cooler; the 1.6 has none, its filter sits on the block
     hollow = lathe([(.0006, .0215), (.0006, .0330), (.0016, .0345), (.0060, .0350), (.0065, .0400), (.0080, .0412), (.0215, .0412), (.0232, .0400), (.0240, .0372), (C - .0006, .0365), (C, .0355), (C, .0235), (C - .0010, .0225), (.0225, .0220), (.0215, .0130), (.0205, .0118), (.0080, .0118), (.0070, .0130), (.0060, .0205)], q(0), ax, 64, 'zinc', closed=True)
     pipe = lambda a, up: tube(fillet_path([q(.0145, .0395, a), q(.0145, .0560, a), q(.0145, .0560, a) + V(up)], .010), .0062, 'zinc', 18, wall=.0010)
     bead = lambda a, up: ring(q(.0145, .0560, a) + V(up) * .84, V(up), .0072, .0058, .0016, 'zinc', 24, .0005)
     a1, a2 = math.radians(62), math.radians(118); u1, u2 = (0, .010, .022), (0, -.022, .012)
-    part('bk_oil_cooler', hollow, pipe(a1, u1), pipe(a2, u2), bead(a1, u1), bead(a2, u2), *[cyl(q(.0212, .0170, TAU * k / 6), q(.0240, .0170, TAU * k / 6), .0022, 'zinc', 10) for k in range(6)], ring(q(.0003), ax, .0290, .0240, .0030, 'rubber', 48, .0008))
-    part('bk_filter_stud', lathe([(-.016, .0045), (-.016, .0088), (-.015, .0092), (C - .0065, .0092), (C - .0065, .0140), (C + .0005, .0140), (C + .0010, .0135), (C + .0010, .0098), (C + .0115, .0098), (C + .0125, .0088), (C + .0125, .0055), (C + .0115, .0045)], q(0), ax, 24, 'zinc', closed=True))
+    if not B6: part('bk_oil_cooler', hollow, pipe(a1, u1), pipe(a2, u2), bead(a1, u1), bead(a2, u2), *[cyl(q(.0212, .0170, TAU * k / 6), q(.0240, .0170, TAU * k / 6), .0022, 'zinc', 10) for k in range(6)], ring(q(.0003), ax, .0290, .0240, .0030, 'rubber', 48, .0008))
+    if B6: stud = [(-.016, .0045), (-.016, .0088), (-.015, .0092), (C, .0092), (C + .0010, .0098), (C + .0115, .0098), (C + .0125, .0088), (C + .0125, .0055), (C + .0115, .0045)]          # a plain nipple screwed into the block
+    else: stud = [(-.016, .0045), (-.016, .0088), (-.015, .0092), (C - .0065, .0092), (C - .0065, .0140), (C + .0005, .0140), (C + .0010, .0135), (C + .0010, .0098), (C + .0115, .0098), (C + .0125, .0088), (C + .0125, .0055), (C + .0115, .0045)]
+    part('bk_filter_stud', lathe(stud, q(0), ax, 24, 'zinc', closed=True))
     can = lathe([(C + .0024, .0290), (C + .0024, .0325), (C + .0034, .0340), (C + .0080, .0343), (C + .0660, .0343), (C + .0720, .0330), (C + .0752, .0300), (C + .0760, .0260), (C + .0745, .0180), (C + .0740, 0), (C + .0730, 0), (C + .0735, .0175), (C + .0748, .0258), (C + .0700, .0318), (C + .0660, .0336), (C + .0090, .0336), (C + .0060, .0250), (C + .0040, .0150), (C + .0010, .0104), (C + .0022, .0104)], q(0), ax, 72, 'black_paint', closed=True)
     fl = [box(q(C + .0665, .0328, TAU * (k + .5) / 14), (.0130, .0108, .0040), 'black_paint', .0010, rot=Matrix.Rotation(TAU * (k + .5) / 14 - math.pi / 2, 3, 'X')) for k in range(14)]
     media = lathe([(d, r) for d, r in ((C + .0080, .0165), (C + .0080, .0318), (C + .0640, .0318), (C + .0640, .0165))], q(0), ax, 60, 'white_plastic', closed=True)
     part('bk_oil_filter', can, *fl, media, ring(q(C + .0016), ax, .0318, .0262, .0036, 'rubber', 48, .0010))
     # oil pressure switch
-    s = w(-.0905, .212, .116); part('bk_oil_switch', lathe([(-.013, 0), (-.013, .0046), (0, .0048), (.0004, .0085), (.0010, .0085)], s, ax, 24, 'zinc'), loft([[s + V((-d, math.cos(TAU * k / 6) * r, math.sin(TAU * k / 6) * r)) for k in range(6)] for d, r in ((.0010, .0125), (.0085, .0125), (.0092, .0118))], 'zinc'), lathe([(.0090, .0100), (.0095, .0112), (.0215, .0112), (.0230, .0100), (.0235, .0062), (.0285, .0055), (.0290, 0)], s, ax, 32, 'black_plastic'), cbox((-.0905 - .0385, .212 - .0030, .116 - .0004), (-.0905 - .0280, .212 + .0030, .116 + .0004), 'zinc', .0002))
+    s = w(-.0905, .212, .116)
+    if YR < 1995:                                                                                                       # sender of the oil pressure gauge: a drum with a pressure cell, 48 mm across
+        hx = lambda f0, f1, r: loft([[s + V((-d, math.cos(TAU * k / 6) * q_, math.sin(TAU * k / 6) * q_)) for k in range(6)] for d, q_ in ((f0, r), (f1 - .0006, r), (f1, r - .0007))], 'zinc')
+        part('bk_oil_sender', lathe([(-.013, 0), (-.013, .0046), (0, .0048), (.0004, .0085), (.0010, .0085), (.0010, 0)], s, ax, 24, 'zinc'), hx(.0010, .0100, .0098), lathe([(.0100, 0), (.0100, .0150), (.0125, .0215), (.0140, .0232), (.0300, .0232), (.0318, .0240), (.0338, .0240), (.0346, .0228), (.0368, .0140), (.0372, 0)], s, ax, 48, 'zinc'), hx(.0372, .0412, .0092), lathe([(.0412, 0), (.0412, .0058), (.0445, .0052), (.0445, 0)], s, ax, 24, 'black_plastic'), box(s + V((-.0500, 0, 0)), (.0110, .0062, .0008), 'zinc', .0002))
+    else: part('bk_oil_switch', lathe([(-.013, 0), (-.013, .0046), (0, .0048), (.0004, .0085), (.0010, .0085)], s, ax, 24, 'zinc'), loft([[s + V((-d, math.cos(TAU * k / 6) * r, math.sin(TAU * k / 6) * r)) for k in range(6)] for d, r in ((.0010, .0125), (.0085, .0125), (.0092, .0118))], 'zinc'), lathe([(.0090, .0100), (.0095, .0112), (.0215, .0112), (.0230, .0100), (.0235, .0062), (.0285, .0055), (.0290, 0)], s, ax, 32, 'black_plastic'), cbox((-.0905 - .0385, .212 - .0030, .116 - .0004), (-.0905 - .0280, .212 + .0030, .116 + .0004), 'zinc', .0002))
 
 @group
 def dipstick():
@@ -590,20 +636,27 @@ def nose():
     for k in range(4):
         a = math.radians(90 * k + 35)
         tw += [(r * math.cos(a + b), r * math.sin(a + b)) for r, b in ((.0600, -.10), (.0712, -.075), (.0712, .075), (.0600, .10))] + [(.0600 * math.cos(a + b), .0600 * math.sin(a + b)) for b in np.linspace(.2, TAU / 4 - .2, 9)]
-    part('bk_trigger_wheel', plate(tw, .0018, w(0, W, 0), (1, 0, 0), (0, 0, 1), holes=[(0, 0, .0150)] + [(a, b, .0033) for a, b in m4], material='steel_dark', bevel=.0002))
+    if YR < 1996: part('bk_belt_guide_outer', disc(W, .0018, .0335, [(0, 0, .0150)] + [(a, b, .0033) for a, b in m4]))            # to 1995: a plain disc in this place
+    else: part('bk_trigger_wheel', plate(tw, .0018, w(0, W, 0), (1, 0, 0), (0, 0, 1), holes=[(0, 0, .0150)] + [(a, b, .0033) for a, b in m4], material='steel_dark', bevel=.0002))
     # pulley: hub, rubber ring, rim with two sets of four V grooves
-    a, b = PULLEY_Y; R = PULLEY_R; q = [(a - .0002, .0580), (a - .0002, R - .0006), (a - .0008, R)]
+    DI = .0050 if B6 else 0                                                                                             # room for the deep groove of the V belt
+    a, b = PULLEY_Y; R = PULLEY_R; q = [(a - .0002, .0580 - DI), (a - .0002, R - .0006), (a - .0008, R)]
     for c0 in (ALT_BELT_Y, PS_BELT_Y):
+        if ALT_BELT_V and c0 == ALT_BELT_Y: q += [(c0 - u, R + v) for u, v in V_GROOVE]; continue
         e = c0 + 2 * RIB_PITCH; q += [(e + .0004, R)]
         for k in range(4): q += [(e - RIB_PITCH * (k + .12), R - .0002), (e - RIB_PITCH * (k + .42), R - .0026), (e - RIB_PITCH * (k + .58), R - .0026), (e - RIB_PITCH * (k + .88), R - .0002)]
         q += [(e - 4 * RIB_PITCH - .0004, R)]
-    q = [p for p in q if p[0] > b + .0010] + [(b + .0006, R), (b, R - .0006), (b, .0585), (b + .0010, .0575), (a - .0012, .0575)]
-    rim = lathe(q, w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True); rub = lathe([(a - .0014, .0545), (a - .0014, .0580), (b + .0014, .0580), (b + .0014, .0545)], w(0, 0, 0), (0, 1, 0), 96, 'rubber', closed=True)
-    hub = lathe([(a, .0150), (a, .0300), (a - .0040, .0330), (a - .0040, .0520), (a - .0012, .0530), (a - .0012, .0548), (b + .0012, .0548), (b + .0008, .0540), (b + .0008, .0512), (b + .0030, .0500), (a - .0090, .0480), (a - .0090, .0350), (a - .0072, .0310), (a - .0072, .0150)], w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True)
+    q = [p for p in q if p[0] > b + .0010] + [(b + .0006, R), (b, R - .0006), *([(b, .0600), (b + .0005, .0595), (b + .0125, .0595), (b + .0125, .0575 - DI)] if B6 else [(b, .0585 - DI), (b + .0010, .0575 - DI)]), (a - .0012, .0575 - DI)]
+    rim = lathe(q, w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True); rb = b + (.0127 if B6 else .0014); rub = lathe([(a - .0014, .0545 - DI), (a - .0014, .0580 - DI), (rb, .0580 - DI), (rb, .0545 - DI)], w(0, 0, 0), (0, 1, 0), 96, 'rubber', closed=True)
+    hub = lathe([(a, .0150), (a, .0300), (a - .0040, .0330), (a - .0040, .0520 - DI), (a - .0012, .0530 - DI), (a - .0012, .0548 - DI), (b + .0012, .0548 - DI), (b + .0008, .0540 - DI), (b + .0008, .0512 - DI), (b + .0030, .0500 - DI), (a - .0090, .0480 - DI), (a - .0090, .0350), (a - .0072, .0310), (a - .0072, .0150)], w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True)
     bcut(hub, [cyl(w(x, .1, z), w(x, -.1, z), .0033, 'steel', 14) for x, z in m4]); mk = lambda deg, m: box(w(math.sin(math.radians(deg)) * (R - .0002), b + .0012, math.cos(math.radians(deg)) * (R - .0002)), (.0008, .0026, .0014), m, .0001, rot=Matrix.Rotation(math.radians(deg), 3, 'Y'))
+    if B6:                                                                                                              # front face of the 1.6's pulley: a ring with arc shaped windows, four with the short nose, eight with the long one
+        n = 4 if THIN else 8; arc = lambda c: [(r_ * math.cos(t), r_ * math.sin(t)) for r_, t in [(.0600, c - .245 + .49 * k / 12) for k in range(13)] + [(.0555 + .0045 * math.cos(u), c + .245 + .0045 * math.sin(u) / .0555) for u in [math.pi * k / 8 for k in range(1, 8)]] + [(.0510, c + .245 - .49 * k / 12) for k in range(13)] + [(.0555 - .0045 * math.cos(u), c - .245 - .0045 * math.sin(u) / .0555) for u in [math.pi * k / 8 for k in range(1, 8)]]]
+        hub = join([hub, plate([((R - .0012) * math.cos(TAU * k / 96), (R - .0012) * math.sin(TAU * k / 96)) for k in range(96)], .0018, w(0, b - .0010, 0), (1, 0, 0), (0, 0, 1), holes=[[(.0452 * math.cos(TAU * k / 64), .0452 * math.sin(TAU * k / 64)) for k in range(64)]] + [arc(TAU * k / n + TAU / 16) for k in range(n)], material='black_paint', bevel=.0005)])
     part('bk_pulley', rim, rub, hub, mk(0, 'label_white'), mk(10, 'wire_Y'))                                              # two notches: TDC and 10 degrees before it, which passes the pointer first
     part('bk_pulley_plate', disc(a - .0082, .0020, .0285, [(0, 0, .0150)] + [(x, z, .0033) for x, z in m4], 'zinc'), *[bolt(w(x, a - .0092, z), (0, -1, 0), .006, .022, 'zinc_yellow') for x, z in m4])
     h = w(0, y1 + .0014, 0); part('bk_crank_bolt', cyl(h, h - V((0, .0045, 0)), .0142, 'steel_dark', 40, bevel=.0006), loft([[h - V((0, d, 0)) + V((math.sin(TAU * k / 6), 0, math.cos(TAU * k / 6))) * r for k in range(6)] for d, r in ((.0044, .0121), (.0140, .0121), (.0150, .0110))], 'steel_dark'), cyl(h, h + V((0, .036, 0)), .0067, 'steel_dark', 20, bevel=.0008))
+    if YR < 1996: return                                                                                                   # crank position sensor: 1996-97 only
     # crank position sensor on the oil pump's left foot, looking at the projections
     zt = -.0010; tip = .0712 + .0010; c0 = w(tip, W, zt); X = V((1, 0, 0)); body = [cyl(c0, c0 + X * .0035, .0026, 'steel', 16), cyl(c0 + X * .0015, c0 + X * .0240, .0080, 'black_plastic', 32, bevel=.0008), box(c0 + X * .0290 + V((0, -.001, .003)), (.0120, .0150, .0260), 'black_plastic', .0025), box(c0 + X * .0215 + V((0, -.0130, .001)), (.0040, .0160, .0150), 'black_plastic', .0018)]
     br = [plate(round_poly([(.0892, -.0110), (.1092, -.0110), (.1092, .0035), (.0940, .0060), (.0892, .0125)], .002), .0024, w(0, .0028, 0), (1, 0, 0), (0, 0, 1), holes=[(.1025, -.0045, .0034)], material='zinc_yellow', bevel=.0003), box(w(tip + .0182, -.0232, .0015), (.0024, .0530, .0220), 'zinc_yellow', .0006)]
@@ -612,5 +665,5 @@ def nose():
     part('bk_crank_sensor', *body, *br, wire, plug, bolt(w(.1025, .0016, -.0045), (0, -1, 0), .006, .014, 'zinc_yellow'), bolt(c0 + X * .0235 + V((0, -.0150, .001)), (1, 0, 0), .006, .012, 'zinc_yellow'))
 
 #END
-for me in {o.data for o in PARTS.values()}: me.transform(Matrix.Translation((0, EY, 0)))
+for me in {o.data for o in PARTS.values()}: me.transform(Matrix.Translation((0, EYN if B6 else EY, 0)))
 export('_bk' if ONLY else 'block')

@@ -1634,10 +1634,10 @@
   "gb_vent": {
    "name": "Breather",
    "group": "Cases",
-   "what": "A small capped pipe on top of the extension.",
+   "what": "A small capped pipe on top of the front gear case.",
    "how": "The oil warms up and the air above it expands. The breather lets that air out, so that no pressure pushes oil past the seals.",
    "with": [
-    "gb_extension"
+    "gb_case"
    ],
    "off": [
     0.0,
@@ -1645,7 +1645,7 @@
     1.0
    ],
    "step": 5,
-   "sure": "estimate"
+   "sure": "photos"
   },
   "gb_filler_plug": {
    "name": "Filler and level plug",
@@ -4231,7 +4231,7 @@
   "gb_lever": {
    "name": "Shift lever",
    "group": "Shift lever and linkage",
-   "what": "The steel lever with a ball near its lower end. The knob is screwed on its thread.",
+   "what": "A lever with a ball near its lower end. The knob is screwed on its thread.",
    "how": "It tilts on its ball in the plastic seat. Below the ball the tip moves the other way: knob forward pushes the control rod back. There are no cables or loose rods, the lever sits right on the gearbox, and that gives this car its short, direct shift.",
    "fails": "A loose, stirring lever: the seat below is worn.",
    "specs": [
@@ -4246,7 +4246,9 @@
     "gb_rod_cup",
     "gb_lever_pins",
     "gb_lever_retainer",
-    "ca_shift_knob"
+    "ca_shift_knob",
+    "gb_lever_damper",
+    "gb_tunnel_boot"
    ],
    "off": [
     0.0,
@@ -4295,14 +4297,15 @@
    ]
   },
   "gb_lever_pins": {
-   "name": "Lever guide pins and bushes",
+   "name": "Lever guide pins",
    "group": "Shift lever and linkage",
-   "what": "Two pins in the turret with small plastic bushes at the sides of the lever ball.",
-   "how": "They fit into flats of the ball and stop the lever from twisting round itself, while it stays free to tilt both ways.",
-   "fails": "Worn bushes let the lever rattle.",
+   "what": "Two steel pins in the turret, one in front of the lever ball and one behind it.",
+   "how": "They reach into upright slots of the ball. That stops the lever from twisting round itself, while it stays free to tilt both ways.",
+   "fails": "Worn pins or slots let the lever rattle.",
    "with": [
     "gb_lever",
-    "gb_turret"
+    "gb_turret",
+    "gb_seat"
    ],
    "off": [
     0.0,
@@ -4401,7 +4404,7 @@
    "name": "Lower shift boot",
    "group": "Shift lever and linkage",
    "what": "The small rubber bellows between the lever and the retainer plate.",
-   "how": "It keeps water, heat and noise of the tunnel out of the turret and the oil inside. The large boot above it belongs to the cabin.",
+   "how": "It keeps water and dirt of the tunnel out of the turret and the oil inside. Above it sit the tunnel boot and the leather boot of the console.",
    "fails": "Almost every old one is torn: hot air and noise then come up at the lever.",
    "with": [
     "gb_lever",
@@ -4456,7 +4459,8 @@
     "gb_rod_cup",
     "gb_turret_bolts",
     "gb_extension",
-    "gb_seat"
+    "gb_seat",
+    "gb_turret_cover"
    ],
    "off": [
     0.0,
@@ -4510,10 +4514,10 @@
   "gb_select_lock": {
    "name": "Select lock spindle",
    "group": "Shift lever and linkage",
-   "what": "A spring-loaded pin with a screw cap in the side of the turret.",
-   "how": "It pushes the lever sideways back to the plane of third and fourth, so that the lever stands in the middle when it is let go in neutral.",
+   "what": "A spring-loaded plunger that lies aslant in the side cover of the turret, closed by a large plug.",
+   "how": "It pushes on the end of the control rod and turns it back to the plane of third and fourth, so that the lever stands in the middle when it is let go in neutral.",
    "with": [
-    "gb_turret",
+    "gb_turret_cover",
     "gb_rod_cup"
    ],
    "off": [
@@ -4522,7 +4526,8 @@
     0.0
    ],
    "step": 4,
-   "sure": "photos"
+   "sure": "photos",
+   "notes": "Barrel and plug follow a Mazda photo; the shape of the plunger inside is an estimate."
   },
   "gb_rod": {
    "name": "Control rod",
@@ -4707,7 +4712,7 @@
    "name": "Speedometer drive gear",
    "group": "Switches and speedometer drive",
    "what": "A worm-like gear on the main shaft in the extension.",
-   "how": "It turns with the propeller shaft and drives the small plastic gear below it, so the speedometer measures the speed of the car and not that of the engine. The number of teeth is an estimate.",
+   "how": "It turns with the propeller shaft and drives the small plastic gear below it, so the speedometer measures the speed of the car and not that of the engine. The six threads are worked out: only six fit the 23 teeth of the driven gear, the axle ratio and the tyres.",
    "with": [
     "gb_speedo_driven",
     "gb_speedo_ball",
@@ -4721,7 +4726,14 @@
    ],
    "step": 9,
    "sure": "photos",
-   "ride": "gb_mainshaft"
+   "ride": "gb_mainshaft",
+   "specs": [
+    [
+     "Threads",
+     "6",
+     "worked out from axle ratio, tyres and driven gear"
+    ]
+   ]
   },
   "gb_speedo_rings": {
    "name": "Speedometer gear snap rings",
@@ -4762,14 +4774,24 @@
   "gb_speedo_driven": {
    "name": "Speedometer driven gear",
    "group": "Switches and speedometer drive",
-   "what": "The plastic gear with a short shaft on the right side of the extension.",
-   "how": "It meshes at a right angle with the gear on the main shaft and turns the speedometer cable. Its number of teeth depends on the axle ratio, so after a change of axle the speedometer reads wrong.",
+   "what": "The red plastic gear with a short shaft on the right side of the extension.",
+   "how": "It meshes at a right angle with the worm on the main shaft and turns the speedometer cable. Its number of teeth has to fit the axle ratio and the tyres, so after a change of axle the speedometer reads wrong. Sum: six threads on the worm, the final drive of 4.10 and about 913 turns of the tyre in a mile, divided by 23 teeth, give 976 turns of the cable in a mile. With the 4.30 axle of 1990-93 it is 1,024. A speedometer of this kind wants about 1,000.",
    "fails": "Stripped teeth: the needle drops to zero.",
    "specs": [
     [
      "Teeth",
-     "22 (gears with 20 to 23 teeth are sold)",
-     "parts listing, estimate"
+     "23",
+     "Mazda US parts catalogue, February 1992 (1990-92 cars). One specialist's interchange guide gives 23 from 1992 on and 20 before; 20 does not fit the sum"
+    ],
+    [
+     "Colour",
+     "red",
+     "one specialist's interchange guide"
+    ],
+    [
+     "Turns of the cable in a mile",
+     "about 976 with the 4.10 axle, 1,024 with 4.30",
+     "worked out"
     ]
    ],
    "with": [
@@ -4786,7 +4808,7 @@
    "anim": {
     "k": "spin",
     "of": "output",
-    "ratio": 0.272727,
+    "ratio": 0.26087,
     "axis": [
      1,
      0,
@@ -4841,6 +4863,114 @@
    ],
    "step": 1,
    "sure": "photos"
+  },
+  "gb_turret_cover": {
+   "name": "Side cover of the turret",
+   "group": "Shift lever and linkage",
+   "what": "A small cast cover on the right side of the turret, held by four bolts.",
+   "how": "The housing for the spring of the select lock is part of it. With the cover off one can see the lower end of the lever and the end of the control rod.",
+   "with": [
+    "gb_turret",
+    "gb_turret_cover_gasket",
+    "gb_turret_cover_bolts",
+    "gb_select_lock"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "gb_turret_cover_gasket": {
+   "name": "Side cover gasket",
+   "group": "Shift lever and linkage",
+   "what": "A thin gasket between the turret and its side cover.",
+   "how": "It fills the last roughness between the two cast faces and keeps the oil of the turret inside. A wet edge round the side cover means that it is worn out.",
+   "with": [
+    "gb_turret",
+    "gb_turret_cover"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "gb_turret_cover_bolts": {
+   "name": "Side cover bolts",
+   "group": "Shift lever and linkage",
+   "what": "Four small bolts at the corners of the side cover.",
+   "how": "They press the cover and its gasket on the turret. Their size is an estimate.",
+   "with": [
+    "gb_turret_cover",
+    "gb_turret"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "gb_lever_damper": {
+   "name": "Lever damper",
+   "group": "Shift lever and linkage",
+   "what": "A rubber sleeve inside the thick lower part of the lever, with a washer and a nut on top.",
+   "how": "The lever has two pieces: a lower one with the ball and an outer tube with the thread for the knob. The rubber between them keeps the buzz of the gears from the hand.",
+   "with": [
+    "gb_lever"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "gb_lever"
+  },
+  "gb_tunnel_boot": {
+   "name": "Tunnel boot",
+   "group": "Shift lever and linkage",
+   "what": "A wide rubber boot with a flat foot on the roof of the tunnel. Its rings run up to the lever.",
+   "how": "The gearbox moves with the engine, the body does not: the soft rings give way between them. The boot keeps heat, noise and water of the tunnel out of the cabin. The leather boot of the console hides it.",
+   "fails": "Splits in the rings: hot air comes up at the lever.",
+   "with": [
+    "gb_tunnel_boot_bolts",
+    "gb_lever",
+    "sh_tunnel",
+    "ca_shift_boot"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "measured",
+   "notes": "The places of the bolts are measured on photos of a 1996 car, the shape of the rings follows those photos."
+  },
+  "gb_tunnel_boot_bolts": {
+   "name": "Tunnel boot bolts",
+   "group": "Shift lever and linkage",
+   "what": "Four small bolts at the corners of the tunnel boot.",
+   "how": "They screw into the roof of the tunnel. The two in front stand further apart than the two behind.",
+   "with": [
+    "gb_tunnel_boot",
+    "sh_tunnel"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "measured"
   }
  }
 }

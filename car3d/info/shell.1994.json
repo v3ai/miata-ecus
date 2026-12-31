@@ -1,0 +1,26 @@
+{
+ "years": [
+  1994,
+  1995
+ ],
+ "drop": [],
+ "parts": {
+  "sh_dash_pad": {
+   "name": "Firewall felt",
+   "group": "Body: engine bay",
+   "what": "A thick felt mat on the cabin side of the firewall.",
+   "how": "It swallows engine noise and keeps the footwell cool. It has cut-outs at every hole of the wall. In front of the passenger it has an opening, because the computers of the engine and the brakes lie there on the bare sheet.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_dash_lower"
+   ],
+   "fails": "It soaks up water from a leak and stays wet for weeks."
+  }
+ }
+}

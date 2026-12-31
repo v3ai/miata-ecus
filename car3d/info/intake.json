@@ -305,7 +305,7 @@
 "in_tb_stop": {
 "name": "Throttle stop screw",
 "group": "Throttle body",
-"what": "Small screw with lock nut on which the cam lever rests.",
+"what": "Small upright screw with a lock nut in a lug at the lower front of the throttle body.",
 "how": "It sets the closed position so the plate never jams in the bore. It is set at the factory; idle speed is set by the air screw and the idle valve, not here.",
 "with": [
 "in_tb_cam"
@@ -336,9 +336,9 @@
 "sure": "estimate"
 },
 "in_tb_bolts": {
-"name": "Throttle body bolts",
+"name": "Throttle body nuts",
 "group": "Throttle body",
-"what": "Four fasteners at the corners of the flange.",
+"what": "Four nuts on studs of the intake manifold. They stand on pads of the throttle body, two above and two below the bore.",
 "how": "They clamp the throttle body on the plenum. They are loosened crosswise, after cable, plugs and water hoses are off.",
 "specs": [
 [
@@ -1508,8 +1508,8 @@
 "in_lead_1": {
 "name": "Plug wire 1",
 "group": "Ignition coils",
-"what": "Black high voltage wire from the coil to the spark plug of cylinder 1, with a rubber boot that seals the plug well.",
-"how": "It carries the spark voltage. The core is made with resistance on purpose: that damps the radio noise of the spark. The thick silicone jacket keeps the voltage in.",
+"what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 1. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 1 sits on the coil tower. The wire lies in the front holder and the rear one, in the first slot from the engine's right.",
+"how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
 "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
 "specs": [
 [
@@ -1519,6 +1519,9 @@
 ]
 ],
 "with": [
+"hd_spark_plug_1",
+"hd_wire_comb_1",
+"hd_wire_comb_2",
 "in_coil_14"
 ],
 "off": [
@@ -1532,8 +1535,8 @@
 "in_lead_2": {
 "name": "Plug wire 2",
 "group": "Ignition coils",
-"what": "Black high voltage wire from the coil to the spark plug of cylinder 2, with a rubber boot that seals the plug well.",
-"how": "It carries the spark voltage. The core is made with resistance on purpose: that damps the radio noise of the spark. The thick silicone jacket keeps the voltage in.",
+"what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 2. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 2 sits on the coil tower. The wire lies in both holders, in the second slot.",
+"how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
 "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
 "specs": [
 [
@@ -1543,6 +1546,9 @@
 ]
 ],
 "with": [
+"hd_spark_plug_2",
+"hd_wire_comb_1",
+"hd_wire_comb_2",
 "in_coil_23"
 ],
 "off": [
@@ -1556,8 +1562,8 @@
 "in_lead_3": {
 "name": "Plug wire 3",
 "group": "Ignition coils",
-"what": "Black high voltage wire from the coil to the spark plug of cylinder 3, with a rubber boot that seals the plug well.",
-"how": "It carries the spark voltage. The core is made with resistance on purpose: that damps the radio noise of the spark. The thick silicone jacket keeps the voltage in.",
+"what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 3. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 3 sits on the coil tower. The wire lies in the rear holder only, in the fourth slot.",
+"how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
 "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
 "specs": [
 [
@@ -1567,6 +1573,8 @@
 ]
 ],
 "with": [
+"hd_spark_plug_3",
+"hd_wire_comb_2",
 "in_coil_23"
 ],
 "off": [
@@ -1580,8 +1588,8 @@
 "in_lead_4": {
 "name": "Plug wire 4",
 "group": "Ignition coils",
-"what": "Black high voltage wire from the coil to the spark plug of cylinder 4, with a rubber boot that seals the plug well.",
-"how": "It carries the spark voltage. The core is made with resistance on purpose: that damps the radio noise of the spark. The thick silicone jacket keeps the voltage in.",
+"what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 4. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 4 sits on the coil tower. It is the shortest one, starts behind the rear holder and wears a corrugated sleeve where it lies on the end of the cam cover.",
+"how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
 "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
 "specs": [
 [
@@ -1591,24 +1599,8 @@
 ]
 ],
 "with": [
+"hd_spark_plug_4",
 "in_coil_14"
-],
-"off": [
-0.0,
-0.0,
-1.0
-],
-"step": 1,
-"sure": "photos"
-},
-"in_lead_clips": {
-"name": "Plug wire clips",
-"group": "Ignition coils",
-"what": "Plastic combs that keep the four wires in order.",
-"how": "They hold the wires apart and away from the cover, so they do not rub and do not disturb each other.",
-"with": [
-"in_lead_1",
-"in_lead_4"
 ],
 "off": [
 0.0,
@@ -2316,10 +2308,11 @@
 "in_hose_pcv": {
 "name": "PCV hose",
 "group": "Hoses and pipes",
-"what": "Hose from the valve in the cam cover to the plenum.",
+"what": "Black hose from the valve in the cam cover to the plenum. It makes a tight bend at the valve, where a spring clip holds it.",
 "how": "Some gas always leaks past the pistons into the crankcase. Manifold vacuum draws it through the PCV valve and this hose into the engine, where it is burnt.",
 "fails": "Soft or split: whistling and high idle.",
 "with": [
+"hd_pcv_valve",
 "in_manifold"
 ],
 "off": [

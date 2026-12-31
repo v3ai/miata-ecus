@@ -1,0 +1,26 @@
+{
+ "years": [
+  1990,
+  1991
+ ],
+ "drop": [],
+ "parts": {
+  "bd_trunk_latch": {
+   "name": "Boot latch",
+   "group": "Boot lid",
+   "what": "The hook on the tail panel that holds the boot lid.",
+   "how": "The striker of the lid falls into the slot and turns the hook, and a pawl keeps it there. Only the key lifts the pawl; the release lever in the cabin came with the 1992 cars.",
+   "off": [
+    0.0,
+    0.6,
+    -0.8
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_striker",
+    "bd_trunk_lock_rod"
+   ]
+  }
+ }
+}

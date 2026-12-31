@@ -1,0 +1,148 @@
+{
+ "years": [
+  1994,
+  1995
+ ],
+ "drop": [
+  "tr_door_armrest_screws_l",
+  "tr_door_armrest_screws_r"
+ ],
+ "parts": {
+  "tr_door_card_l": {
+   "name": "Left door card",
+   "group": "Door trim",
+   "what": "The black vinyl panel on the inside of the left door, with a padded part along the top.",
+   "how": "It closes the holes in the inner door frame through which one reaches the window lift and the lock. The padded top is where the elbow rests. Handle cup, grab handle, map pocket and speaker grille are fixed in it. The map pocket sits behind the handle; from 1996 the two changed places.",
+   "fails": "Water behind it warps the board, and the vinyl lets go along the top.",
+   "with": [
+    "tr_door_board_l",
+    "tr_door_armrest_l",
+    "tr_door_handle_cup_l",
+    "tr_door_pocket_l",
+    "tr_door_speaker_grille_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_armrest_l": {
+   "name": "Left door, grab handle",
+   "group": "Door trim",
+   "what": "The curved black handle with which the left door is pulled shut.",
+   "how": "It starts below the inner handle and curves down and rearward, so the hand can take it at any height. Both ends turn into the card and are screwed to the steel of the door behind it. These cars have no arm rest below it.",
+   "fails": "The fixing at the front works loose from hard pulling.",
+   "with": [
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_pocket_l": {
+   "name": "Left door map pocket",
+   "group": "Door trim",
+   "what": "The soft vinyl pocket low on the left door card, behind the grab handle.",
+   "how": "An elastic band in the hem pulls its mouth shut, which is what makes the folds at the corners. A round stud holds the rear end of the hem. Its lower edge is caught in the seam of the card.",
+   "fails": "The elastic goes slack and the pocket gapes.",
+   "with": [
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_card_r": {
+   "name": "Right door card",
+   "group": "Door trim",
+   "what": "The black vinyl panel on the inside of the right door, with a padded part along the top.",
+   "how": "It closes the holes in the inner door frame through which one reaches the window lift and the lock. The padded top is where the elbow rests. Handle cup, grab handle, map pocket and speaker grille are fixed in it. The map pocket sits behind the handle; from 1996 the two changed places.",
+   "fails": "Water behind it warps the board, and the vinyl lets go along the top.",
+   "with": [
+    "tr_door_board_r",
+    "tr_door_armrest_r",
+    "tr_door_handle_cup_r",
+    "tr_door_pocket_r",
+    "tr_door_speaker_grille_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_armrest_r": {
+   "name": "Right door, grab handle",
+   "group": "Door trim",
+   "what": "The curved black handle with which the right door is pulled shut.",
+   "how": "It starts below the inner handle and curves down and rearward, so the hand can take it at any height. Both ends turn into the card and are screwed to the steel of the door behind it. These cars have no arm rest below it.",
+   "fails": "The fixing at the front works loose from hard pulling.",
+   "with": [
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_pocket_r": {
+   "name": "Right door map pocket",
+   "group": "Door trim",
+   "what": "The soft vinyl pocket low on the right door card, behind the grab handle.",
+   "how": "An elastic band in the hem pulls its mouth shut, which is what makes the folds at the corners. A round stud holds the rear end of the hem. Its lower edge is caught in the seam of the card.",
+   "fails": "The elastic goes slack and the pocket gapes.",
+   "with": [
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_carpet_main": {
+   "name": "Cabin carpet",
+   "group": "Carpets",
+   "what": "The one-piece moulded carpet from the toe boards over the floor and the tunnel up to the top of the rear wall.",
+   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, belt bolts and shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does. In front of the passenger it also covers the computers of the engine and the brakes, on the toe board.",
+   "fails": "Leaking top or blocked drains: it holds the water and the floor rusts under it.",
+   "with": [
+    "tr_carpet_shelf",
+    "tr_scuff_plate_l",
+    "tr_scuff_plate_r",
+    "ca_console"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "estimate"
+  }
+ }
+}

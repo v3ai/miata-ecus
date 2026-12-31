@@ -67,7 +67,7 @@
   "ex_heat_shield_upper": {
    "name": "Manifold heat shield, outer",
    "group": "Exhaust manifold",
-   "what": "Pressed aluminium-coated cover over the manifold, stamped with a warning: hot, do not touch.",
+   "what": "Pressed aluminium-coated cover over the manifold. A crossed-out hand in a frame warns: hot, do not touch.",
    "how": "The manifold gets hot enough to burn paint and cook hoses. The cover stands a finger's breadth away from the pipes, throws the radiated heat back and lets air rise between them. It also keeps heat from the steering shaft and the wiring beside it.",
    "fails": "The bolt holes crack and the cover buzzes at certain engine speeds.",
    "with": [
@@ -120,9 +120,9 @@
     "ex_manifold"
    ],
    "off": [
-    0.944,
-    0.0,
-    0.33
+    0.99,
+    0,
+    0.17
    ],
    "step": 1,
    "sure": "photos"
@@ -185,9 +185,9 @@
     "ex_o2f_body"
    ],
    "off": [
-    0.0,
-    0.1,
-    -0.995
+    0.0303,
+    -0.9995,
+    0.0091
    ],
    "step": 3,
    "sure": "photos"
@@ -231,11 +231,11 @@
     "ex_cat_nuts_front"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.0303,
+    -0.9995,
+    0.0091
    ],
-   "step": 3,
+   "step": 4,
    "sure": "photos"
   },
   "ex_cat_nuts_front": {
@@ -254,14 +254,32 @@
    "with": [
     "ex_gasket_cat_front",
     "ex_front_pipe",
+    "ex_cat_shell",
+    "ex_cat_studs_front"
+   ],
+   "off": [
+    0.0303,
+    -0.9995,
+    0.0091
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_cat_studs_front": {
+   "name": "Studs, front flange",
+   "group": "Front pipe and catalyst",
+   "what": "Two studs with spring cups in the front flange of the catalyst.",
+   "how": "The nuts of the front pipe are tightened on them. The gasket between the two flanges must be squeezed evenly, or hot gas leaks out here.",
+   "with": [
+    "ex_cat_nuts_front",
     "ex_cat_shell"
    ],
    "off": [
-    0.0,
-    -0.287,
-    -0.958
+    -0.0303,
+    0.9995,
+    -0.0091
    ],
-   "step": 2,
+   "step": 6,
    "sure": "photos"
   },
   "ex_cat_shell": {
@@ -276,15 +294,37 @@
     "ex_cat_mat",
     "ex_gasket_cat_front",
     "ex_gasket_cat_rear",
-    "ex_cat_shield_lower"
+    "ex_cat_shield_lower",
+    "ex_cat_shell_upper",
+    "ex_cat_studs_front",
+    "ex_cat_studs_rear"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0,
+    0,
+    -1
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ex_cat_shell_upper": {
+   "name": "Catalyst housing, upper half",
+   "group": "Front pipe and catalyst",
+   "what": "Upper half of the flat steel can round the honeycomb.",
+   "how": "In the car both halves are welded together along the sides and the can never opens. Here the upper half comes off, so that the mat and the ceramic blocks can be seen.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_mat",
+    "ex_cat_shield_upper",
+    "ex_cat_mat_upper"
+   ],
+   "off": [
+    0,
+    0,
+    1
    ],
    "step": 4,
-   "sure": "photos"
+   "sure": "estimate"
   },
   "ex_cat_brick_front": {
    "name": "Honeycomb, front block",
@@ -296,12 +336,13 @@
     "ex_cat_shell",
     "ex_cat_mat",
     "ex_cat_brick_rear",
-    "ex_o2f_body"
+    "ex_o2f_body",
+    "ex_cat_mat_upper"
    ],
    "off": [
-    0.0,
-    -1.0,
-    0.0
+    0,
+    0,
+    1
    ],
    "step": 6,
    "sure": "photos"
@@ -316,12 +357,13 @@
     "ex_cat_shell",
     "ex_cat_mat",
     "ex_cat_brick_front",
-    "ex_o2r_body"
+    "ex_o2r_body",
+    "ex_cat_mat_upper"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    0,
+    0,
+    1
    ],
    "step": 6,
    "sure": "photos"
@@ -334,12 +376,33 @@
    "with": [
     "ex_cat_shell",
     "ex_cat_brick_front",
+    "ex_cat_brick_rear",
+    "ex_cat_shell_upper",
+    "ex_cat_mat_upper"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "ex_cat_mat_upper": {
+   "name": "Mat round the ceramic, upper half",
+   "group": "Front pipe and catalyst",
+   "what": "Upper half of the mat between the can and the ceramic blocks.",
+   "how": "The mat swells the first time it gets hot. It then holds the brittle blocks tight and keeps heat and shaking away from them.",
+   "with": [
+    "ex_cat_mat",
+    "ex_cat_shell_upper",
+    "ex_cat_brick_front",
     "ex_cat_brick_rear"
    ],
    "off": [
-    0.0,
-    -1.0,
-    0.0
+    0,
+    0,
+    1
    ],
    "step": 5,
    "sure": "estimate"
@@ -369,14 +432,15 @@
    "with": [
     "ex_cat_shell",
     "ex_cat_shield_lower",
-    "ex_shield_tunnel"
+    "ex_shield_tunnel",
+    "ex_cat_shell_upper"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0,
+    0,
+    1
    ],
-   "step": 5,
+   "step": 1,
    "sure": "estimate"
   },
   "ex_gasket_cat_rear": {
@@ -390,9 +454,9 @@
     "ex_cat_nuts_rear"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.0303,
+    0.9995,
+    -0.0091
    ],
    "step": 3,
    "sure": "photos"
@@ -412,14 +476,32 @@
    "with": [
     "ex_gasket_cat_rear",
     "ex_cat_shell",
-    "ex_mid_pipe"
+    "ex_mid_pipe",
+    "ex_cat_studs_rear"
    ],
    "off": [
-    0.0,
-    0.287,
-    -0.958
+    -0.0303,
+    0.9995,
+    -0.0091
    ],
    "step": 2,
+   "sure": "photos"
+  },
+  "ex_cat_studs_rear": {
+   "name": "Studs, rear flange",
+   "group": "Front pipe and catalyst",
+   "what": "Two studs with spring cups in the rear flange of the catalyst.",
+   "how": "The nuts of the rear pipe are tightened on them. The gasket between the two flanges must be squeezed evenly, or hot gas leaks out here.",
+   "with": [
+    "ex_cat_nuts_rear",
+    "ex_cat_shell"
+   ],
+   "off": [
+    0.0303,
+    -0.9995,
+    0.0091
+   ],
+   "step": 6,
    "sure": "photos"
   },
   "ex_o2f_body": {
@@ -450,7 +532,7 @@
     0.2,
     0.948
    ],
-   "step": 2,
+   "step": 5,
    "sure": "photos"
   },
   "ex_o2f_tube": {
@@ -468,7 +550,7 @@
     -0.2,
     -0.948
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos"
   },
   "ex_o2f_element": {
@@ -485,9 +567,9 @@
     "o2f"
    ],
    "off": [
-    -0.249,
-    -0.2,
-    -0.948
+    0.249,
+    0.2,
+    0.948
    ],
    "step": 4,
    "sure": "estimate"
@@ -517,7 +599,7 @@
     0.2,
     0.948
    ],
-   "step": 5,
+   "step": 3,
    "sure": "estimate"
   },
   "ex_o2f_lead": {
@@ -568,7 +650,7 @@
     0.0,
     0.834
    ],
-   "step": 2,
+   "step": 5,
    "sure": "photos"
   },
   "ex_o2r_tube": {
@@ -586,7 +668,7 @@
     0.0,
     -0.834
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos"
   },
   "ex_o2r_element": {
@@ -603,9 +685,9 @@
     "o2r"
    ],
    "off": [
-    -0.552,
-    0.0,
-    -0.834
+    0.552,
+    0,
+    0.834
    ],
    "step": 4,
    "sure": "estimate"
@@ -635,7 +717,7 @@
     0.0,
     0.834
    ],
-   "step": 5,
+   "step": 3,
    "sure": "estimate"
   },
   "ex_o2r_lead": {
@@ -671,7 +753,8 @@
     "ex_silencer_shell",
     "ex_o2r_body",
     "ex_hanger_front",
-    "ex_hanger_mid"
+    "ex_hanger_mid",
+    "ex_silencer_end_l"
    ],
    "off": [
     0.0,
@@ -689,15 +772,34 @@
    "with": [
     "ex_resonator_core",
     "ex_mid_pipe",
-    "ex_silencer_shell"
+    "ex_silencer_shell",
+    "ex_resonator_upper"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0,
+    0,
+    -1
    ],
-   "step": 4,
+   "step": 5,
    "sure": "photos"
+  },
+  "ex_resonator_upper": {
+   "name": "Front silencer, upper half",
+   "group": "Rear pipe",
+   "what": "Upper half of the slim round can.",
+   "how": "In the car the can is closed for good. Here the upper half comes off, so that the pipe with its holes and the packing round it can be seen.",
+   "with": [
+    "ex_resonator",
+    "ex_resonator_core",
+    "ex_resonator_shield"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate"
   },
   "ex_resonator_core": {
    "name": "Front silencer: pipe and packing",
@@ -707,29 +809,50 @@
    "fails": "The wool burns out or gets wet, and the exhaust becomes louder.",
    "with": [
     "ex_resonator",
-    "ex_mid_pipe"
+    "ex_mid_pipe",
+    "ex_resonator_upper"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    0,
+    0,
+    1
    ],
-   "step": 5,
+   "step": 4,
    "sure": "estimate"
   },
   "ex_mid_pipe_shield": {
    "name": "Heat shield at the differential",
    "group": "Rear pipe",
-   "what": "Thin steel half shell on the rear pipe, held by two band clamps.",
+   "what": "Thin steel gutter over the rear pipe, held by two band clamps.",
    "how": "The pipe passes close to the differential and the rubber boots of the left half shaft. The shield leaves an air gap and keeps the heat off them.",
    "fails": "The bands rust and the shell rattles at certain speeds.",
    "with": [
-    "ex_mid_pipe"
+    "ex_mid_pipe",
+    "ex_resonator_shield"
    ],
    "off": [
-    -1.0,
+    -0.8,
     0.0,
-    0.0
+    0.6
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_resonator_shield": {
+   "name": "Heat shield at the pre-silencer",
+   "group": "Rear pipe",
+   "what": "A small curved steel leaf beside the pre-silencer.",
+   "how": "It stands between the hot pre-silencer and the propeller shaft tunnel. An air gap of about a centimetre does the work: the leaf stops the radiated heat, and the air stream carries it away.",
+   "fails": "It rusts at its welds, rattles and in the end falls off.",
+   "with": [
+    "ex_resonator",
+    "ex_mid_pipe_shield",
+    "ex_resonator_upper"
+   ],
+   "off": [
+    -0.9,
+    0.0,
+    0.43
    ],
    "step": 1,
    "sure": "photos"
@@ -737,7 +860,7 @@
   "ex_silencer_shell": {
    "name": "Main silencer",
    "group": "Main silencer",
-   "what": "Steel drum lying across the car behind the rear axle.",
+   "what": "Steel drum lying across the car behind the rear axle. Stamped into its underside: BP55 for the engine family and a short code.",
    "how": "Inside are three chambers with pipes that overlap. The gas must turn round twice before it can leave, and the chambers are tuned so that sound waves meet their own echo and cancel. Low engine notes are taken out here.",
    "fails": "On short trips water stays inside and rusts it from within, first at the lowest seam.",
    "with": [
@@ -748,15 +871,55 @@
     "ex_mid_pipe",
     "ex_tail_pipe",
     "ex_hanger_silencer_l",
-    "ex_hanger_silencer_r"
+    "ex_hanger_silencer_r",
+    "ex_silencer_end_l",
+    "ex_silencer_end_r"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.9864,
+    -0.1644,
+    0
    ],
-   "step": 2,
+   "step": 4,
    "sure": "measured"
+  },
+  "ex_silencer_end_l": {
+   "name": "Silencer end plate, left",
+   "group": "Main silencer",
+   "what": "Pressed steel plate on the inlet side, its edge rolled round the drum.",
+   "how": "The pipe from the front goes through it into the last chamber. The rolled edge closes the drum and stiffens it. Two bent rods welded to it carry the left rubber ring.",
+   "fails": "The rolled edge holds water and salt and is often the first place to rust through.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_tube_in",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    0.9864,
+    -0.1644,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_silencer_end_r": {
+   "name": "Silencer end plate, right",
+   "group": "Main silencer",
+   "what": "Pressed steel plate on the outlet side, its edge rolled round the drum.",
+   "how": "The outlet pipe goes through it and turns to the rear as the tail pipe. A bent rod welded to it carries the right rubber ring.",
+   "fails": "The rolled edge holds water and salt and is often the first place to rust through.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_tube_out",
+    "ex_tail_pipe"
+   ],
+   "off": [
+    -0.9864,
+    0.1644,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
   },
   "ex_silencer_baffles": {
    "name": "Silencer: inner walls",
@@ -771,11 +934,11 @@
     "ex_silencer_tube_out"
    ],
    "off": [
-    1.0,
-    0.0,
-    0.0
+    0,
+    0,
+    -1
    ],
-   "step": 4,
+   "step": 6,
    "sure": "estimate"
   },
   "ex_silencer_tube_in": {
@@ -786,12 +949,13 @@
    "with": [
     "ex_silencer_shell",
     "ex_silencer_baffles",
-    "ex_mid_pipe"
+    "ex_mid_pipe",
+    "ex_silencer_end_l"
    ],
    "off": [
-    1.0,
-    0.0,
-    0.0
+    0.9864,
+    -0.1644,
+    0
    ],
    "step": 5,
    "sure": "estimate"
@@ -806,9 +970,9 @@
     "ex_silencer_baffles"
    ],
    "off": [
-    1.0,
-    0.0,
-    0.0
+    0.9864,
+    -0.1644,
+    0
    ],
    "step": 5,
    "sure": "estimate"
@@ -821,11 +985,12 @@
    "with": [
     "ex_silencer_shell",
     "ex_silencer_baffles",
-    "ex_tail_pipe"
+    "ex_tail_pipe",
+    "ex_silencer_end_r"
    ],
    "off": [
-    -1.0,
-    0.0,
+    -0.9864,
+    0.1644,
     0.0
    ],
    "step": 5,
@@ -841,14 +1006,15 @@
     "ex_silencer_shell",
     "ex_silencer_tube_out",
     "ex_tail_stiffener",
-    "ex_hanger_tail"
+    "ex_hanger_tail",
+    "ex_silencer_end_r"
    ],
    "off": [
-    0.0,
-    1.0,
+    -0.9864,
+    0.1644,
     0.0
    ],
-   "step": 2,
+   "step": 1,
    "sure": "measured"
   },
   "ex_tail_stiffener": {
@@ -861,31 +1027,12 @@
     "ex_silencer_shell"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0,
+    1,
+    0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "estimate"
-  },
-  "ex_silencer_hooks": {
-   "name": "Silencer hooks",
-   "group": "Main silencer",
-   "what": "Bent steel rods welded to the ends of the silencer and to the tail pipe.",
-   "how": "Each rod has a collar at its end, over which the rubber ring is pushed. The collar keeps the ring from walking off.",
-   "with": [
-    "ex_silencer_shell",
-    "ex_hanger_silencer_l",
-    "ex_hanger_silencer_r",
-    "ex_hanger_tail"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 3,
-   "sure": "photos"
   },
   "ex_hanger_front": {
    "name": "Exhaust rubber, front",
@@ -898,9 +1045,9 @@
     "ex_mid_pipe"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    1,
+    0,
+    0
    ],
    "step": 1,
    "sure": "photos"
@@ -932,9 +1079,9 @@
     "ex_mid_pipe"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0,
+    1,
+    0
    ],
    "step": 1,
    "sure": "photos"
@@ -962,13 +1109,12 @@
    "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
    "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
    "with": [
-    "ex_hanger_silencer_l_hook",
-    "ex_silencer_hooks"
+    "ex_hanger_silencer_l_hook"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.9864,
+    0.1644,
+    0.0
    ],
    "step": 1,
    "sure": "photos"
@@ -996,13 +1142,12 @@
    "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
    "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
    "with": [
-    "ex_hanger_silencer_r_hook",
-    "ex_silencer_hooks"
+    "ex_hanger_silencer_r_hook"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.88,
+    0,
+    -0.47
    ],
    "step": 1,
    "sure": "photos"
@@ -1030,13 +1175,12 @@
    "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
    "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
    "with": [
-    "ex_hanger_tail_hook",
-    "ex_silencer_hooks"
+    "ex_hanger_tail_hook"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -1,
+    0,
+    0
    ],
    "step": 1,
    "sure": "photos"
@@ -1110,7 +1254,7 @@
     ],
     [
      "Volume of this model",
-     "about 44 litres: the shape beside the shaft is read from drawings",
+     "about 40 litres: the shape beside the shaft is read from drawings",
      "computed from the model"
     ]
    ],
@@ -1122,17 +1266,17 @@
     "ex_tank_reservoir"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0,
+    0,
+    -1
    ],
-   "step": 5,
+   "step": 8,
    "sure": "photos"
   },
   "ex_tank_upper": {
    "name": "Fuel tank, upper half",
    "group": "Fuel tank",
-   "what": "Domed upper shell with the opening for the pump, the hole for the vapour valve, the filler port and a vent pipe.",
+   "what": "Domed upper shell with the opening for the pump, the hole for the vapour valve, the filler port and a vent pipe. Its right rear corner is a low shoulder, because the spare wheel lies above it.",
    "how": "It is welded to the lower half all round. The dome keeps an air space above the fuel, so that warm fuel can expand and vapour can leave without liquid. The pump is reached from the cabin through a cover behind the seats.",
    "with": [
     "ex_tank_lower",
@@ -1142,9 +1286,9 @@
     "ex_breather_hose"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0,
+    0,
+    1
    ],
    "step": 5,
    "sure": "photos"
@@ -1159,11 +1303,11 @@
     "ex_tank_upper"
    ],
    "off": [
-    1.0,
-    0.0,
-    0.0
+    0,
+    0,
+    1
    ],
-   "step": 6,
+   "step": 7,
    "sure": "estimate"
   },
   "ex_tank_baffle_c": {
@@ -1176,11 +1320,11 @@
     "ex_tank_upper"
    ],
    "off": [
-    -1.0,
-    0.0,
-    0.0
+    0,
+    0,
+    1
    ],
-   "step": 6,
+   "step": 7,
    "sure": "estimate"
   },
   "ex_tank_reservoir": {
@@ -1194,9 +1338,9 @@
     "ex_pump_carrier"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0,
+    0,
+    1
    ],
    "step": 6,
    "sure": "estimate"
@@ -1233,11 +1377,11 @@
     "ex_tank_upper"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0,
+    0,
+    1
    ],
-   "step": 6,
+   "step": 1,
    "sure": "photos"
   },
   "ex_pump_plate": {
@@ -1262,7 +1406,7 @@
     -0.19,
     0.982
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos"
   },
   "ex_pump_gasket": {
@@ -1280,7 +1424,7 @@
     -0.19,
     0.982
    ],
-   "step": 4,
+   "step": 3,
    "sure": "photos"
   },
   "ex_pump_screws": {
@@ -1304,7 +1448,7 @@
     -0.19,
     0.982
    ],
-   "step": 2,
+   "step": 1,
    "sure": "photos"
   },
   "ex_pump_carrier": {
@@ -1319,11 +1463,11 @@
     "ex_tank_reservoir"
    ],
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    0.9637,
+    -0.2669
    ],
-   "step": 4,
+   "step": 9,
    "sure": "photos"
   },
   "ex_pump_case": {
@@ -1349,18 +1493,37 @@
     "ex_pump_impeller",
     "ex_pump_cap",
     "ex_pump_magnets",
-    "ex_pump_strainer"
+    "ex_pump_strainer",
+    "ex_pump_base"
    ],
    "wire": [
     "pump"
    ],
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    -0.2669,
+    -0.9637
    ],
-   "step": 5,
+   "step": 13,
    "sure": "photos"
+  },
+  "ex_pump_base": {
+   "name": "Pump inlet cover",
+   "group": "Fuel pump and sender",
+   "what": "Cast cover at the lower end of the pump with the opening for the fuel.",
+   "how": "The fuel comes through it from the strainer to the pump wheel, which turns with little play right above it.",
+   "with": [
+    "ex_pump_case",
+    "ex_pump_impeller",
+    "ex_pump_cushion"
+   ],
+   "off": [
+    0,
+    -0.2669,
+    -0.9637
+   ],
+   "step": 7,
+   "sure": "estimate"
   },
   "ex_pump_magnets": {
    "name": "Fuel pump, magnets",
@@ -1372,11 +1535,11 @@
     "ex_pump_rotor"
    ],
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    0.2669,
+    0.9637
    ],
-   "step": 6,
+   "step": 12,
    "sure": "estimate"
   },
   "ex_pump_cap": {
@@ -1394,11 +1557,11 @@
     "pump"
    ],
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    0.2669,
+    0.9637
    ],
-   "step": 6,
+   "step": 10,
    "sure": "photos"
   },
   "ex_pump_rotor": {
@@ -1430,11 +1593,11 @@
     ]
    },
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    0.2669,
+    0.9637
    ],
-   "step": 7,
+   "step": 11,
    "sure": "estimate"
   },
   "ex_pump_impeller": {
@@ -1445,7 +1608,8 @@
    "with": [
     "ex_pump_rotor",
     "ex_pump_case",
-    "ex_pump_strainer"
+    "ex_pump_strainer",
+    "ex_pump_base"
    ],
    "wire": [
     "pump"
@@ -1466,11 +1630,11 @@
     ]
    },
    "off": [
-    0.0,
-    -0.271,
-    -0.963
+    0,
+    -0.2669,
+    -0.9637
    ],
-   "step": 7,
+   "step": 8,
    "sure": "estimate"
   },
   "ex_pump_strainer": {
@@ -1485,9 +1649,9 @@
     "ex_tank_reservoir"
    ],
    "off": [
-    0.0,
-    -0.271,
-    -0.963
+    0,
+    -0.2669,
+    -0.9637
    ],
    "step": 5,
    "sure": "photos"
@@ -1499,12 +1663,13 @@
    "how": "It takes the weight of the pump and keeps its hum from the tank, which would act as a sounding board.",
    "with": [
     "ex_pump_case",
-    "ex_pump_carrier"
+    "ex_pump_carrier",
+    "ex_pump_base"
    ],
    "off": [
-    0.0,
-    -0.271,
-    -0.963
+    0,
+    -0.2669,
+    -0.9637
    ],
    "step": 6,
    "sure": "photos"
@@ -1525,9 +1690,9 @@
     "fuels"
    ],
    "off": [
-    0.0,
-    0.271,
-    0.963
+    0,
+    0.2669,
+    0.9637
    ],
    "step": 4,
    "sure": "estimate"
@@ -1568,7 +1733,7 @@
     0.271,
     0.963
    ],
-   "step": 4,
+   "step": 6,
    "sure": "photos"
   },
   "ex_sender_card": {
@@ -1905,14 +2070,33 @@
     "ex_fuel_filter_bracket",
     "ex_hose_filter_in",
     "ex_hose_filter_out",
-    "ex_fuel_filter_cover"
+    "ex_fuel_filter_cover",
+    "ex_fuel_filter_lid"
    ],
    "off": [
     0.0,
     0.0,
     -1.0
    ],
-   "step": 3,
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_fuel_filter_lid": {
+   "name": "Fuel filter lid",
+   "group": "Fuel filter and lines",
+   "what": "Dished steel lid with the outlet pipe, rolled onto the can.",
+   "how": "The filtered fuel leaves through it to the engine. The joint is closed for good, so the whole filter is changed.",
+   "with": [
+    "ex_fuel_filter",
+    "ex_fuel_filter_element",
+    "ex_hose_filter_out"
+   ],
+   "off": [
+    -0.995,
+    0,
+    0.1
+   ],
+   "step": 2,
    "sure": "photos"
   },
   "ex_fuel_filter_element": {
@@ -1922,14 +2106,15 @@
    "how": "The fuel enters round the outside and goes inward through the paper to the pipe in the middle. The pleats give much surface in a small can.",
    "fails": "It cannot be cleaned; the whole can is changed.",
    "with": [
-    "ex_fuel_filter"
+    "ex_fuel_filter",
+    "ex_fuel_filter_lid"
    ],
    "off": [
     -0.995,
     0.0,
     0.1
    ],
-   "step": 5,
+   "step": 3,
    "sure": "estimate"
   },
   "ex_fuel_filter_bracket": {
@@ -1984,9 +2169,9 @@
     "ex_line_clips"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0,
+    1,
+    0
    ],
    "step": 3,
    "sure": "photos"
@@ -2092,7 +2277,8 @@
    ],
    "with": [
     "ex_fuel_filter",
-    "ex_line_supply"
+    "ex_line_supply",
+    "ex_fuel_filter_lid"
    ],
    "off": [
     0.0,

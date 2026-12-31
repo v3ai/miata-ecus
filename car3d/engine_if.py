@@ -1,8 +1,26 @@
 """Where the engine's pieces meet: cylinder block <-> head, water pump, belt drive, gearbox. Metres, car axes (see hard.py). Owner: system `block`.
 Traced from the manual's drawings (deck view, front and rear views, end plate), scaled on the 91 mm bore pitch and the 221.5 mm deck height: about +-2 mm.
 Reminder: intake = -x (car's right), exhaust = +x (car's left), front = -y. Use:  from engine_if import *"""
-import math
+import math, os, hard
 from hard import CRANK, CYL_Y, DECK_Z, BLOCK_Y, BELL_Y, PULLEY_FRONT_Y
+B6 = int(os.environ.get('CAR_YEAR', 1996)) < 1994                                     # 1990-93: the 1.6 (B6ZE)
+# The 1.6: smaller bore and stroke in the same block height, and the cylinders 84 mm apart instead of 91 (est, +-1.5: Mazda's drawing of the head from above, scaled on the cams' distance, gives 85.5;
+# the photos of six cars, scaled on the cover's width, give 82 to 84; the shorter block, about 22 mm, asks for 84). The gearbox end stays where it is, so the front of the engine stands 21 mm further back.
+# Everything below is written for the 1.8 and closed up at the end by y16(); systems that build in the 1.8's lengths and close up themselves set hard.RAW before they import this file.
+if B6: BORE, STROKE = .0780, .0836                                                   # 1994-97: hard.py (83 x 85 mm)
+if B6 and not getattr(hard, 'RAW', 0): CYL_Y, BLOCK_Y, PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.175
+SHORT = .021
+_KN = [(-1., 0.)] + [(q, d) for k in range(3) for q, d in ((.091 * k + .0125, .007 * k), (.091 * k + .0335, .007 * k + .0035), (.091 * k + .0575, .007 * k + .0035), (.091 * k + .0785, .007 * k + .007))] + [(2., .021)]
+def close_up(d):
+    """Distance behind cylinder 1 on the 1.8 -> on the 1.6: what stands at a cylinder or a main bearing stays as it is, the webs between them give up 3.5 mm each."""
+    for (a, u), (b, v) in zip(_KN, _KN[1:]):
+        if d <= b: return d - (u + (v - u) * (d - a) / (b - a))
+def open_up(d):
+    """The other way round."""
+    for (a, u), (b, v) in zip(_KN, _KN[1:]):
+        if d <= b - v: return a + (d - a + u) * (b - a) / (b - v - a + u)
+def y16(y): return close_up(y + .045) - .045 + SHORT                                 # car y of a place on the 1.8 -> the same place on the 1.6
+def y18(y): return open_up(y + .045 - SHORT) - .045
 _Y = CYL_Y[0] - .075                                                                # all y below were traced with cylinder 1 at .075; this moves them with the engine
 _y = lambda *v: tuple(round(a + _Y, 4) for a in v)
 _c = lambda x, z: (round(x, 4), round(CRANK[1] + z, 4))                               # (x, height above the crank) -> (x, z)
@@ -25,7 +43,7 @@ WATER = [(.0525, y + _Y, .019, .0095) for y in (.0985, .1480, .1880, .2350, .280
 # oil coming back from the head (open into the crankcase)
 DRAINS = [(x, y + _Y, a, b) for x, y, a, b in ((.0615, .0395, .016, .016), (.0580, .3865, .014, .014), (-.0690, .3865, .021, .013), (-.0700, .3035, .024, .015))]
 OIL_FEED = (-.0635, .2175 + _Y, .0050)                                                    # (x, y, d) pressed-in orifice: the only oil way up to the head, beside the middle bolt on the intake side
-GASKET_T = .0012; GASKET_BORE = .0845
+GASKET_T = .0012; GASKET_BORE = .0795 if B6 else .0845
 
 # ---- front face y = FRONT_Y ------------------------------------------------------------------------------------------
 FRONT_Y = BLOCK_Y[0]
@@ -45,6 +63,8 @@ CRANK_SPROCKET = dict(teeth=23, pitch=.008, pitch_r=.02929, tip_r=.0286, tooth=.
 TIMING_BELT_Y = -.0165 + _Y; TIMING_BELT_W = .0220
 PULLEY_R = .0665; ALT_BELT_Y = -.0370 + _Y; PS_BELT_Y = -.0485 + _Y; RIB_PITCH = .00285          # alternator + water pump belt inside, steering/air conditioning belt outside; four ribs each
 PULLEY_Y = (-.0305 + _Y, PULLEY_FRONT_Y)
+ALT_BELT_V = B6                                                                      # 1990-93: one plain V belt (12 mm wide at the top) in the alternator + water pump plane, its top edge flush with PULLEY_R; the other belt has four ribs in every year
+V_GROOVE = ((-.0056, 0), (-.0020, -.0100), (.0020, -.0100), (.0056, 0))              # its groove: (along y, from the pulley's outer radius)
 
 # ---- sides ----------------------------------------------------------------------------------------------------------
 PAN_Z = CRANK[1] - .015                                                              # joint of block and oil pan
@@ -65,5 +85,18 @@ BELL_DOWELS = BELL_BOLTS_BLOCK[3:]; BELL_DOWEL_D = .014
 STARTER = _c(-.141, .066); STARTER_HOLE_R = .034                                    # axis of the starter pinion, opening in the end plate
 FLYWHEEL_R = .1385; RING_GEAR_R = .1430                                              # outer edge of the plate; tips of the ring gear
 CRANK_FLANGE_Y = .4260 + _Y; FLYWHEEL_FACE_Y = .4490 + _Y                                      # rear of the crank flange; clutch friction face of the flywheel (rearward)
-CLUTCH_BOLT_R = .1165; FLYWHEEL_BOLT_R = .0305                                       # radii of the six clutch cover bolts and the six flywheel bolts
+CLUTCH_BOLT_R = .1090 if B6 else .1165; FLYWHEEL_BOLT_R = .0305                                       # radii of the six clutch cover bolts and the six flywheel bolts
 PILOT_BEARING = (*_y(.4370, .4480), .0175)                                           # y front, rear face, outer radius: 15 x 35 x 11 ball bearing in the FLYWHEEL's hub, flush with the hub's rear face (built by `block`)
+
+# ---- plug wires: the two holders in the valley of the cam cover (built by `head`) and the wires in them (built by `intake`) -----------
+VALLEY_Z = DECK_Z + .149                                                             # floor of the valley between the two humps; the discs of the plug boots lie on it
+COMB = dict(y=_y(.2220, .3220), pitch=.0090, z=DECK_Z + .1678)                       # y of both combs; four slots at x = -1.5, -.5, .5, 1.5 times the pitch; z = middle of a wire lying in its slot
+
+if B6 and not getattr(hard, 'RAW', 0):                                               # 1990-93: close up (see the top). The rubber mounts keep their place on the subframe
+    CYL_Y, BOLT_Y, BLOCK_Y = [y16(y) for y in CYL_Y], [y16(y) for y in BOLT_Y], tuple(y16(y) for y in BLOCK_Y)
+    HEAD_BOLTS, DOWELS, DECK_OUTLINE = [[(x, y16(y)) for x, y in q] for q in (HEAD_BOLTS, DOWELS, DECK_OUTLINE)]
+    WATER, DRAINS = [[(x, y16(y), a, b) for x, y, a, b in q] for q in (WATER, DRAINS)]; OIL_FEED = (OIL_FEED[0], y16(OIL_FEED[1]), OIL_FEED[2])
+    FRONT_Y, OIL_PUMP_FACE_Y, TIMING_BELT_Y, ALT_BELT_Y, PS_BELT_Y, PULLEY_FRONT_Y = [y16(y) for y in (FRONT_Y, OIL_PUMP_FACE_Y, TIMING_BELT_Y, ALT_BELT_Y, PS_BELT_Y, PULLEY_FRONT_Y)]
+    CRANK_SPROCKET = {**CRANK_SPROCKET, 'y': tuple(y16(y) for y in CRANK_SPROCKET['y'])}; PULLEY_Y = tuple(y16(y) for y in PULLEY_Y)
+    OIL_FILTER = (OIL_FILTER[0], y16(OIL_FILTER[1]), OIL_FILTER[2]); ALT_PIVOT = (*ALT_PIVOT[:2], y16(ALT_PIVOT[2])); ENGINE_MOUNT_BOLTS = [(y16(y), z) for y, z in ENGINE_MOUNT_BOLTS]
+    COMB = {**COMB, 'y': tuple(y16(y) for y in COMB['y'])}

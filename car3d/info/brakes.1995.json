@@ -1,0 +1,39 @@
+{
+ "years": [
+  1995,
+  1995
+ ],
+ "drop": [],
+ "parts": {
+  "br_abs_ecu": {
+   "name": "ABS control unit",
+   "group": "ABS",
+   "what": "A metal box with a wide connector in the passenger’s footwell, under the carpet at the front wall, beside the engine computer.",
+   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes.",
+   "off": [
+    0.0,
+    0.707,
+    0.707
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fl",
+    "br_abssensor_rr",
+    "br_abs_body"
+   ],
+   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The drawing shows it behind the passenger seat; the exact spot, its size and its feet are estimated here.",
+   "specs": [
+    [
+     "Part number",
+     "N036-67-650",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "wire": [
+    "absu",
+    "absl"
+   ]
+  }
+ }
+}

@@ -323,7 +323,7 @@
    "name": "Front cross member",
    "group": "Body: engine bay",
    "what": "The lower beam between the front ends of the side members.",
-   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind.",
+   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black.",
    "off": [
     0,
     -1,
@@ -825,7 +825,7 @@
    "name": "Inner sill, left",
    "group": "Body: floor and sides",
    "what": "The inner half of the box below the door.",
-   "how": "Together with the outer half it is the strongest beam of an open car. The step on top carries the sill plate and the door seal.",
+   "how": "Together with the outer half it is the strongest beam of an open car. Its upper edge is welded to the step under the door.",
    "off": [
     1,
     0,
@@ -834,17 +834,36 @@
    "step": 2,
    "sure": "estimate",
    "with": [
+    "sh_sill_outer_l",
     "sh_sill_reinf_l",
     "sh_floor_l",
     "sh_torque_box_l"
    ],
    "fails": "It rusts from inside at the rear, where the top’s rain water runs down."
   },
+  "sh_sill_outer_l": {
+   "name": "Sill step, left",
+   "group": "Body: floor and sides",
+   "what": "The pressed step you put your foot over when you get in.",
+   "how": "Its inner edge is welded to the inner sill; the scuff plate hooks over that edge. The sloping tread has slots for the plate's clips and screws, and the seal on the door presses on it. Below the lip runs a narrow ledge, level with the lower edge of the closed door.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_sill_inner_l",
+    "sh_sill_reinf_l"
+   ],
+   "fails": "Water that stays under the scuff plate starts rust at the slots."
+  },
   "sh_sill_inner_r": {
    "name": "Inner sill, right",
    "group": "Body: floor and sides",
    "what": "The inner half of the box below the door.",
-   "how": "Together with the outer half it is the strongest beam of an open car. The step on top carries the sill plate and the door seal.",
+   "how": "Together with the outer half it is the strongest beam of an open car. Its upper edge is welded to the step under the door.",
    "off": [
     -1,
     0,
@@ -853,11 +872,30 @@
    "step": 2,
    "sure": "estimate",
    "with": [
+    "sh_sill_outer_r",
     "sh_sill_reinf_r",
     "sh_floor_r",
     "sh_torque_box_r"
    ],
    "fails": "It rusts from inside at the rear, where the top’s rain water runs down."
+  },
+  "sh_sill_outer_r": {
+   "name": "Sill step, right",
+   "group": "Body: floor and sides",
+   "what": "The pressed step you put your foot over when you get in.",
+   "how": "Its inner edge is welded to the inner sill; the scuff plate hooks over that edge. The sloping tread has slots for the plate's clips and screws, and the seal on the door presses on it. Below the lip runs a narrow ledge, level with the lower edge of the closed door.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_sill_inner_r",
+    "sh_sill_reinf_r"
+   ],
+   "fails": "Water that stays under the scuff plate starts rust at the slots."
   },
   "sh_sill_reinf_l": {
    "name": "Sill reinforcement, left",
@@ -1312,6 +1350,23 @@
    ],
    "fails": "A leaking battery eats the paint and then the sheet."
   },
+  "sh_jack_pocket": {
+   "name": "Jack pocket",
+   "group": "Body: rear",
+   "what": "The low place on the left of the boot, behind the lip of the boot floor.",
+   "how": "The folded jack stands in it, hidden by the side lining. A small bracket with a nut takes the bolt that holds the jack.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_side_l",
+    "sh_quarter_inner_l"
+   ]
+  },
   "sh_floor_side_r": {
    "name": "Boot side floor, right",
    "group": "Body: rear",
@@ -1558,18 +1613,35 @@
   "sh_shelf_cover": {
    "name": "Shelf cover",
    "group": "Body: rear",
-   "what": "A zinc-plated plate over the step behind the seats.",
-   "how": "It is bolted on, not welded, and hides under the carpet. It closes the gap between bulkhead and rear floor and protects the pipes on the tank.",
+   "what": "A large zinc-plated plate behind the seats, over the fuel tank and the pump.",
+   "how": "It is bolted on, not welded, and lies under the carpet. Taken off, it opens the way to the pump, the level sender and the pipes on the tank.",
    "off": [
     0,
     0,
     1
    ],
    "step": 1,
-   "sure": "photos",
+   "sure": "estimate",
    "with": [
     "sh_bulkhead",
     "sh_pump_cover"
+   ]
+  },
+  "sh_spare_anchor": {
+   "name": "Spare wheel anchor",
+   "group": "Body: rear",
+   "what": "The eight-sided plate on the boot floor with a nut in its middle.",
+   "how": "The long bolt that holds the spare wheel screws into it. The plate spreads the pull over the thin floor.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_floor_rear",
+    "tr_spare_clamp"
    ]
   },
   "sh_pump_cover": {
@@ -1592,8 +1664,8 @@
   "sh_cockpit_brace": {
    "name": "Brace behind the seats",
    "group": "Body: covers and braces",
-   "what": "A black tube across the car behind the seats.",
-   "how": "From 1994 on Mazda joined both belt towers with this tube. It keeps the sides of the open body from moving against each other, so the car shakes less on bad roads.",
+   "what": "A black steel tube across the car behind the seats, inside the padded bar one sees.",
+   "how": "From 1994 on Mazda joined both belt towers with this tube. It is bolted to their tops, bends back and then runs straight across. It keeps the sides of the open body from moving against each other, so the car shakes less on bad roads.",
    "off": [
     0,
     0,
@@ -1602,7 +1674,9 @@
    "step": 1,
    "sure": "photos",
    "with": [
-    "sh_belt_tower_l"
+    "sh_belt_tower_l",
+    "sh_belt_tower_r",
+    "tr_brace_pad"
    ]
   },
   "sh_under_cover": {
@@ -1711,18 +1785,36 @@
   "sh_brace_rear": {
    "name": "Rear brace",
    "group": "Body: covers and braces",
-   "what": "Three black tubes under the car, from the rear subframe to the floor rails.",
-   "how": "Mazda added them from 1994. They hold the front of the rear subframe, so the axle does not steer by itself when it is pushed sideways.",
+   "what": "Five black steel tubes under the car that tie the rear subframe together and to the floor.",
+   "how": "One tube runs across behind the differential, one runs forward on each side, and an arm on each side goes on to the end of the floor. Their ends are pressed flat and bolted beside the inner bolts of the lower arms. Mazda added it for 1994, so the axle does not steer by itself when it is pushed sideways.",
    "off": [
     0,
     0,
     -1
    ],
    "step": 0,
-   "sure": "estimate",
+   "sure": "photos",
    "with": [
     "sh_rail_r_l",
-    "sh_floor_rail_l"
+    "sh_cross_member_3",
+    "sh_brace_tabs"
+   ]
+  },
+  "sh_brace_tabs": {
+   "name": "Rear brace tabs",
+   "group": "Body: covers and braces",
+   "what": "Four small steel angles on the rear subframe that the rear brace is bolted to.",
+   "how": "They belong to the rear subframe: each is welded to the inner side of a leg, beside the inner bolt of a lower arm. A nut sits on top, and the bolt comes from below through the flat end of the brace.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_brace_rear",
+    "su_subframe_r"
    ]
   },
   "sh_top_drain_l": {

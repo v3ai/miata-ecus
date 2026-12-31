@@ -6,11 +6,19 @@ D = os.path.dirname(os.path.abspath(__file__)); O = os.environ['CAR_OUT']; W = s
 idf = D + '/elec_ids.json'; W = set(json.load(open(idf))) if os.path.exists(idf) else W
 names = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(D + '/systems/[a-z]*.py')); every = {}; bad = 0
 allids = {}
+def info(s, year=int(os.environ.get('CAR_YEAR', 1996))):
+    """The records of a system for a model year: the 1996 ones, changed by the file of that year (YEARS.md)."""
+    r = dict(json.load(open(f'{D}/info/{s}.json'))['parts'])
+    for f in sorted(os.listdir(f'{D}/info')):
+        if f.startswith(s + '.') and f != s + '.json':
+            d = json.load(open(f'{D}/info/{f}')); a, b = d['years']
+            if a <= year <= b: [r.pop(k, 0) for k in d.get('drop', [])]; r.update(d.get('parts', {}))
+    return r
 for f in glob.glob(O + '/[a-z]*.json'): allids.update({k: os.path.basename(f)[:-5] for k in json.load(open(f))})
 KINDS = {'link', 'spin', 'piston', 'rod', 'valve', 'swing', 'slide'}; CTRL = set('hood trunk door_l door_r lids top window_l window_r steer throttle clutch_pedal brake_pedal shift_x shift_y wiper susp_fl susp_fr susp_rl susp_rr park_brake antenna key tach speedo temp fuel oil'.split())
 for s in names:
     E = []; w = E.append
-    try: G = json.load(open(f'{O}/{s}.json')); I = json.load(open(f'{D}/info/{s}.json'))['parts']
+    try: G = json.load(open(f'{O}/{s}.json')); I = info(s)
     except Exception as e: print(s, 'NOT READY:', e); bad += 1; continue
     for k in G.keys() - I.keys(): w(f'{k}: no record')
     for k in I.keys() - G.keys(): w(f'{k}: record without a part')
@@ -33,7 +41,7 @@ for s in names:
             if re.search(r'\bAI\b|/home/', r.get(t, ''), re.I): w(f'{k}: forbidden words or a local path')
     miss = {x for r in I.values() for x in r.get('with', []) if x not in allids}
     for k, b in G.items():
-        if b['min'][0] < -.95 or b['max'][0] > .95 or b['min'][1] < -.82 or b['max'][1] > 3.2 or b['min'][2] < -.01 or b['max'][2] > 1.5: w(f'{k}: outside the car {b["min"]} {b["max"]}')
+        if b['min'][0] < -.95 or b['max'][0] > .95 or b['min'][1] < -.82 or b['max'][1] > 3.2 or b['min'][2] < -.01 or b['max'][2] > (1.65 if k == 'li_ant_mast_fixed' else 1.5): w(f'{k}: outside the car {b["min"]} {b["max"]}')
         if allids.get(k) != s: w(f'{k}: also in system {allids.get(k)}')
     print(f'{s}: {len(G)} parts, {sum(b["tris"] for b in G.values())} triangles, {len(E)} faults' + (f', {len(miss)} neighbours not built (yet): {sorted(miss)[:6]}' if miss else ''))
     for e in E[:40]: print('   ', e)

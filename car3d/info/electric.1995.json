@@ -1,0 +1,1124 @@
+{
+ "parts": {
+  "el_bag_unit": {
+   "name": "Air bag computer",
+   "group": "Computers",
+   "what": "The computer of the two air bags, behind the middle of the dash.",
+   "how": "It measures how hard the car slows down and fires both bags in a frontal crash. Capacitors in it hold enough charge to fire the bags even if the battery is torn off. Mazda asks to wait after the battery is disconnected before working near it.",
+   "with": [
+    "el_p_bagu"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Place",
+     "behind the centre of the dash",
+     "component locations, Mitchell service manual 1994 (drawings: Mazda)"
+    ]
+   ],
+   "fails": "A lit AIR BAG lamp means the system has switched itself off."
+  },
+  "el_cfb_body": {
+   "name": "Cabin fuse block",
+   "group": "Fuses and relays",
+   "what": "The fuse box under the left end of the dash, above the driver’s left foot.",
+   "how": "It has places for 22 fuses, and this car uses ten. The top left ones are always live; the others depend on the key. The front harness ends in the back of it.",
+   "with": [
+    "el_cfb_cover"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "22",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, connector X-04)"
+    ]
+   ],
+   "fails": "Water from a leaking windscreen or top runs down the pillar beside it and turns its contacts green."
+  },
+  "el_ecu_lid": {
+   "name": "ECU lid",
+   "group": "Computers",
+   "what": "The lid of the stock engine computer, with its number label.",
+   "how": "Six small screws hold it. The number on the label tells which car the software is for: a computer from another year or gearbox may fit the plugs and still run badly.",
+   "with": [
+    "el_ecu_case"
+   ],
+   "off": [
+    0.0,
+    0.604,
+    0.797
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Part number",
+     "ZPC1-18-881",
+     "Mitchell parts guide 1990-97"
+    ]
+   ]
+  },
+  "el_f_abs": {
+   "name": "ABS fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The ABS fuse in the main fuse block.",
+   "how": "Always live. Feeds the pump of the ABS unit through its relay. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: ABS pump relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_adf": {
+   "name": "AD FAN fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The AD FAN fuse in the main fuse block.",
+   "how": "Always live. Feeds the second fan and the compressor clutch through their relays. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_adf"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Second fan relay, contact, A/C relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_ant": {
+   "name": "ANTENNA fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ANTENNA fuse in the small box in the trunk.",
+   "how": "Always live. Feeds the power antenna through its own fuse in the trunk. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_tfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_ant"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Antenna relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_btn": {
+   "name": "BTN fuse, 40 A",
+   "group": "Fuses and relays",
+   "what": "The BTN fuse in the main fuse block.",
+   "how": "Always live. Feeds the TAIL, ROOM, HAZARD and STOP fuses in the cabin, which must work without the key. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_btn"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "40 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Tail light relay (TNS), contact, ABS valve relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_cfan": {
+   "name": "COOLING FAN fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The COOLING FAN fuse in the main fuse block.",
+   "how": "Always live. Waits at the contact of the radiator fan relay. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_cfan"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Radiator fan relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_cig": {
+   "name": "CIGAR fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The CIGAR fuse in the cabin fuse block.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_cig"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Power mirror motor, Radio, Cigarette lighter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_defog": {
+   "name": "DEFOG fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The DEFOG fuse in the small box in the trunk.",
+   "how": "Feeds the rear window heater of the hardtop through its own fuse in the trunk. Always live. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_tfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_defog"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Rear defroster relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_eng": {
+   "name": "ENGINE fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The ENGINE fuse in the cabin fuse block.",
+   "how": "Live in ON and START. Pulls in the main relay and feeds the coil of the radiator fan’s relay and one supply of the air bag computer. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_eng"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Air bag computer, ENGINE supply. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_haz": {
+   "name": "HAZARD fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The HAZARD fuse in the cabin fuse block.",
+   "how": "Always live. Carries the current of all turn signals and hazards to the flasher unit. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_haz"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Flasher unit, hazard input, Flasher unit, left contact, Flasher unit, right contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_head": {
+   "name": "HEAD fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The HEAD fuse in the main fuse block.",
+   "how": "Always live. Feeds the headlight relay, the flash-to-pass contact and the relay of the lids. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_head"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Headlight relay, contact, Flash-to-pass, Lid relay, rest contact, Lid relay, working contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_htr": {
+   "name": "HEATER fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The HEATER fuse in the cabin fuse block.",
+   "how": "Live in ON. Feeds the blower motor; the fan switch and its resistors sit on the ground side. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_htr"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Blower motor. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_inj": {
+   "name": "FUEL INJ fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The FUEL INJ fuse in the main fuse block.",
+   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_inj"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Main relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_main": {
+   "name": "MAIN fuse, 80 A",
+   "group": "Fuses and relays",
+   "what": "The MAIN fuse in the main fuse block.",
+   "how": "Everything behind the 80 A MAIN fuse. The alternator sends its current back to the battery through the same wire. The thin metal strip melts when more than 80 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_main"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "80 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Ignition switch: ACC, Ignition switch: IG1, Ignition switch: IG2, Ignition switch: START. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_met": {
+   "name": "METER fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The METER fuse in the cabin fuse block.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the heater of the oxygen sensor and the cruise switch. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Charge lamp, Front oxygen sensor heater, Turn switch: left, Turn switch: right. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_pw": {
+   "name": "POWER WIND fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The POWER WIND fuse in the cabin fuse block.",
+   "how": "Live in ON. Feeds the two window switches in the console, and the coil of the second fan’s relay. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_pw"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Left window switch: open, Left window switch: close, Right window switch: open, Right window switch: close. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_retr": {
+   "name": "RETRACTOR fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The RETRACTOR fuse in the main fuse block.",
+   "how": "Always live. Feeds only the two motors that lift the headlights. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_retr"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Left lid motor relay, contact, Right lid motor relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_room": {
+   "name": "ROOM fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ROOM fuse in the cabin fuse block.",
+   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_room"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Radio memory and clock, Interior light, Key-in switch, Trunk light. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_stop": {
+   "name": "STOP fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The STOP fuse in the cabin fuse block.",
+   "how": "Always live. Feeds the brake light switch, the horn relay and the cruise unit. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_stop"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Brake light switch, Horn relay, contact, Cruise control unit, constant supply. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_sts": {
+   "name": "ST SIGN fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ST SIGN fuse in the main fuse block.",
+   "how": "Tells the engine computer that the engine is being cranked. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, everything behind it goes dead. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_tail": {
+   "name": "TAIL fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The TAIL fuse in the cabin fuse block.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Left parking light, Right parking light, Left front marker, Right front marker. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_wip": {
+   "name": "WIPER fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The WIPER fuse in the cabin fuse block.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_wip"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "taken over from the 1997 car (Mazda 1997 workshop manual, fuse table)"
+    ]
+   ],
+   "fails": "Blown, these go dead: A/C button lamp, Wiper switch: low and intermittent, Wiper switch: high, Park switch in the wiper motor. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 145 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_fl": {
+   "name": "Front harness, left side of the engine bay: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
+   "how": "It holds 46 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_fr": {
+   "name": "Front harness, right side of the engine bay: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
+   "how": "It holds 60 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_p_abshu": {
+   "name": "ABS hydraulic unit plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
+   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, blue with an orange stripe, violet, black with a white stripe, brown, yellow with a green stripe, green with a yellow stripe, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "br_abs_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "abs_v",
+    "valves",
+    "abs_p",
+    "absp"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_bagu": {
+   "name": "Air bag computer plug",
+   "group": "Plugs",
+   "what": "The yellow plug of the harness for: air bag computer (Mazda’s number: S-01).",
+   "how": "Wires in it: black, red, black with a white stripe, black with a yellow stripe, green with a red stripe, green with an orange stripe, green with a white stripe, green. Press the tab and pull at the housing, never at the wires.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_egrt": {
+   "name": "EGR vent valve plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: EGR vent valve (Mazda’s number: B1-08).",
+   "how": "Wires in it: white with a red stripe, yellow. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "in_egr_sol_vent"
+   ],
+   "off": [
+    0.668,
+    0.668,
+    -0.329
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_maf": {
+   "name": "Airflow meter plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: airflow meter (Mazda’s number: B1-17).",
+   "how": "Wires in it: white with a red stripe, black, black with a light green stripe, red with a white stripe, red with a black stripe, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_maf_cover"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "maf"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_w_3b_1": {
+   "name": "Wire to ECU pin 2O, red with a white stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a white stripe wire in the front harness, right side of the engine bay.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. In this harness it reaches: airflow meter.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "maf"
+   ],
+   "net": "3B",
+   "color": "R/W",
+   "from": "Airflow meter",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3b_2": {
+   "name": "Wire to ECU pin 2O, red with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a white stripe wire in the front harness, behind the dash.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "maf"
+   ],
+   "net": "3B",
+   "color": "R/W",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_3b_3": {
+   "name": "Wire to ECU pin 2O, red with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a white stripe wire in the front harness, branch to the ECU.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "maf"
+   ],
+   "net": "3B",
+   "color": "R/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_bagd1_1": {
+   "name": "Air bag wire, green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a red stripe wire in the front harness, behind the dash.",
+   "how": "One side of the igniter in the driver’s air bag. Never probe it: a test lamp can fire the bag. In this harness it reaches: clock spring: horn and driver’s air bag, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "bagd1",
+   "color": "G/R",
+   "from": "Clock spring: horn and driver’s air bag",
+   "to": "Air bag computer"
+  },
+  "el_w_bagd2_1": {
+   "name": "Air bag wire, green with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Green with an orange stripe wire in the front harness, behind the dash.",
+   "how": "The other side of the igniter in the driver’s air bag. In this harness it reaches: clock spring: horn and driver’s air bag, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "bagd2",
+   "color": "G/O",
+   "from": "Clock spring: horn and driver’s air bag",
+   "to": "Air bag computer"
+  },
+  "el_w_bagp1_1": {
+   "name": "Air bag wire, green with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a white stripe wire in the front harness, behind the dash.",
+   "how": "One side of the igniter in the passenger’s air bag. Never probe it: a test lamp can fire the bag. In this harness it reaches: air bag computer, passenger’s air bag.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "bagp1",
+   "color": "G/W",
+   "from": "Air bag computer",
+   "to": "Passenger’s air bag"
+  },
+  "el_w_bagp2_1": {
+   "name": "Air bag wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "The other side of the igniter in the passenger’s air bag. In this harness it reaches: air bag computer, passenger’s air bag.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "bagp2",
+   "color": "G",
+   "from": "Air bag computer",
+   "to": "Passenger’s air bag"
+  },
+  "el_w_eng_1": {
+   "name": "Engine supply wire, black with a white stripe",
+   "group": "Wiring: engine bay",
+   "what": "Black with a white stripe wire in the front harness, right side of the engine bay.",
+   "how": "Live in ON and START. Pulls in the main relay and feeds the coil of the radiator fan’s relay and one supply of the air bag computer. In this harness it reaches: main fuse block.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_eng",
+    "mainrc"
+   ],
+   "net": "ENG",
+   "color": "B/W",
+   "from": "Main fuse block",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_eng_2": {
+   "name": "Engine supply wire, black with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START. Pulls in the main relay and feeds the coil of the radiator fan’s relay and one supply of the air bag computer. In this harness it reaches: cabin fuse block, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_eng",
+    "mainrc"
+   ],
+   "net": "ENG",
+   "color": "B/W",
+   "from": "Cabin fuse block",
+   "to": "Air bag computer, front harness, right side of the engine bay"
+  },
+  "el_w_hrc_1": {
+   "name": "Horn button wire, green with an orange stripe",
+   "group": "Wiring: engine bay",
+   "what": "Green with an orange stripe wire in the front harness, left side of the engine bay.",
+   "how": "The horn button grounds it. It pulls in the horn relay. In this harness it reaches: horn relay, diagnosis box.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "hornrc",
+    "sw_horn"
+   ],
+   "net": "HRC",
+   "color": "G/O",
+   "from": "Horn relay",
+   "to": "Diagnosis box, front harness, behind the dash"
+  },
+  "el_w_injf_3": {
+   "name": "Fuel injection supply wire, white with a green stripe",
+   "group": "Wiring: engine",
+   "what": "White with a green stripe wire in the engine harness.",
+   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: main fuse block, alternator.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_inj",
+    "mainr"
+   ],
+   "net": "INJF",
+   "color": "W/G",
+   "from": "Main fuse block",
+   "to": "Alternator"
+  },
+  "el_w_met_5": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a yellow stripe wires in the front harness, behind the dash.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the heater of the oxygen sensor and the cruise switch. In this harness it reaches: cabin fuse block, light, turn and wiper switches, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "l_chg",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_brk",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Cabin fuse block",
+   "to": "Light, turn and wiper switches, Air bag computer, front harness, right side of the engine bay, front harness, along the firewall, instrument panel harness"
+  },
+  "el_w_p4o_1": {
+   "name": "EGR vent wire, yellow",
+   "group": "Wiring: engine bay",
+   "what": "Yellow wire in the front harness, right side of the engine bay.",
+   "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. In this harness it reaches: EGR vent valve.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "net": "P4O",
+   "color": "Y",
+   "from": "EGR vent valve",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p4o_2": {
+   "name": "EGR vent wire, yellow",
+   "group": "Wiring: dash",
+   "what": "Yellow wire in the front harness, behind the dash.",
+   "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P4O",
+   "color": "Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p4o_3": {
+   "name": "EGR vent wire, yellow",
+   "group": "Wiring: dash",
+   "what": "Yellow wire in the front harness, branch to the ECU.",
+   "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P4O",
+   "color": "Y",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_stop_2": {
+   "name": "Brake light and horn supply wire, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wires in the front harness, behind the dash.",
+   "how": "Always live. Feeds the brake light switch, the horn relay and the cruise unit. In this harness it reaches: cabin fuse block, brake light switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_stop",
+    "sw_brk",
+    "hornrc",
+    "hornr",
+    "crz_b"
+   ],
+   "net": "STOP",
+   "color": "W/G",
+   "from": "Cabin fuse block",
+   "to": "Brake light switch, Cruise control unit, front harness, left side of the engine bay"
+  }
+ },
+ "drop": [
+  "el_w_injf_2",
+  "el_w_injf_4"
+ ],
+ "years": [
+  1995,
+  1995
+ ]
+}

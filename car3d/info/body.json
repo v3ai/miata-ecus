@@ -967,8 +967,8 @@
   "bd_door_handle_l": {
    "name": "Outer door handle frame, left",
    "group": "Doors",
-   "what": "The slim oval cup set into the door.",
-   "how": "It lets the fingers reach behind the lever while nothing sticks out of the door. The rounded frame hides the cut edge of the sheet.",
+   "what": "The chrome oval frame with the deep satin grey cup and the dish for the key, set into the door.",
+   "how": "The cup lets the fingers reach behind the lever while nothing sticks out of the door. The domed frame hides the cut edge of the sheet. Two studs on its back go through the door and are held from inside.",
    "off": [
     0.995,
     0.0,
@@ -979,16 +979,30 @@
    "with": [
     "bd_door_handle_lever_l",
     "bd_door_lock_l",
+    "bd_door_handle_gasket_l",
+    "bd_door_handle_nuts_l",
     "bd_door_skin_l"
    ],
    "fails": "The bright finish pits and peels with age.",
-   "ride": "door_l"
+   "ride": "door_l",
+   "specs": [
+    [
+     "Length with its gasket",
+     "133 mm",
+     "Straight close-up photographs of a 1996-97 car, +-2 mm"
+    ],
+    [
+     "Mazda number",
+     "NA01-59-410",
+     "parts maker listing"
+    ]
+   ]
   },
   "bd_door_handle_r": {
    "name": "Outer door handle frame, right",
    "group": "Doors",
-   "what": "The slim oval cup set into the door.",
-   "how": "It lets the fingers reach behind the lever while nothing sticks out of the door. The rounded frame hides the cut edge of the sheet.",
+   "what": "The chrome oval frame with the deep satin grey cup and the dish for the key, set into the door.",
+   "how": "The cup lets the fingers reach behind the lever while nothing sticks out of the door. The domed frame hides the cut edge of the sheet. Two studs on its back go through the door and are held from inside.",
    "off": [
     -0.995,
     0.0,
@@ -999,16 +1013,30 @@
    "with": [
     "bd_door_handle_lever_r",
     "bd_door_lock_r",
+    "bd_door_handle_gasket_r",
+    "bd_door_handle_nuts_r",
     "bd_door_skin_r"
    ],
    "fails": "The bright finish pits and peels with age.",
-   "ride": "door_r"
+   "ride": "door_r",
+   "specs": [
+    [
+     "Length with its gasket",
+     "133 mm",
+     "Straight close-up photographs of a 1996-97 car, +-2 mm"
+    ],
+    [
+     "Mazda number",
+     "NA01-58-410",
+     "parts maker listing"
+    ]
+   ]
   },
   "bd_door_handle_lever_l": {
    "name": "Outer door handle lever, left",
    "group": "Doors",
-   "what": "The small lever in the cup that is pulled to open the door.",
-   "how": "It turns on a pin at its front end. Pulling it moves a rod inside the door, and the rod lifts the pawl of the latch.",
+   "what": "The chrome half-round lever that fills the front of the cup. Behind its free edge the fingers go in.",
+   "how": "It turns on an upright pin at its front end, so its rear edge swings out of the door. Its short tail behind the pin then pushes the crank on the back of the handle, and the crank moves the rod to the latch.",
    "off": [
     0.9889,
     0.0,
@@ -1018,15 +1046,15 @@
    "sure": "photos",
    "with": [
     "bd_door_handle_l",
-    "bd_door_handle_rod_l"
+    "bd_door_handle_crank_l"
    ],
    "ride": "door_l"
   },
   "bd_door_handle_lever_r": {
    "name": "Outer door handle lever, right",
    "group": "Doors",
-   "what": "The small lever in the cup that is pulled to open the door.",
-   "how": "It turns on a pin at its front end. Pulling it moves a rod inside the door, and the rod lifts the pawl of the latch.",
+   "what": "The chrome half-round lever that fills the front of the cup. Behind its free edge the fingers go in.",
+   "how": "It turns on an upright pin at its front end, so its rear edge swings out of the door. Its short tail behind the pin then pushes the crank on the back of the handle, and the crank moves the rod to the latch.",
    "off": [
     -0.9889,
     0.0,
@@ -1036,14 +1064,14 @@
    "sure": "photos",
    "with": [
     "bd_door_handle_r",
-    "bd_door_handle_rod_r"
+    "bd_door_handle_crank_r"
    ],
    "ride": "door_r"
   },
   "bd_door_lock_l": {
    "name": "Door lock cylinder, left",
    "group": "Doors",
-   "what": "The key cylinder at the rear end of the handle.",
+   "what": "The key cylinder at the rear end of the handle. Its steel face lies sunk at the bottom of a chrome dish; a small shutter closes the slot. Both doors have one.",
    "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
    "off": [
     0.9889,
@@ -1061,7 +1089,7 @@
   "bd_door_lock_r": {
    "name": "Door lock cylinder, right",
    "group": "Doors",
-   "what": "The key cylinder at the rear end of the handle.",
+   "what": "The key cylinder at the rear end of the handle. Its steel face lies sunk at the bottom of a chrome dish; a small shutter closes the slot. Both doors have one.",
    "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
    "off": [
     -0.9889,
@@ -1079,8 +1107,8 @@
   "bd_door_handle_rod_l": {
    "name": "Handle and lock rods, left",
    "group": "Doors",
-   "what": "Two thin rods from the handle and the lock cylinder to the latch.",
-   "how": "They turn the small movement at the outside of the door into a push at the latch. Plastic clips hold their ends and keep them from rattling.",
+   "what": "Two thin rods: one from the crank behind the handle, one from the lock cylinder, both to the latch.",
+   "how": "They carry the small movement from the outside of the door to the latch. The rod of the handle has a thread at its end, so that its length can be set. Plastic clips hold the ends and keep them from rattling.",
    "off": [
     0.7379,
     0.527,
@@ -1090,7 +1118,8 @@
    "sure": "estimate",
    "with": [
     "bd_door_latch_l",
-    "bd_door_handle_lever_l"
+    "bd_door_handle_crank_l",
+    "bd_door_lock_l"
    ],
    "fails": "When a plastic clip breaks the handle moves but the door stays shut.",
    "ride": "door_l"
@@ -1098,8 +1127,8 @@
   "bd_door_handle_rod_r": {
    "name": "Handle and lock rods, right",
    "group": "Doors",
-   "what": "Two thin rods from the handle and the lock cylinder to the latch.",
-   "how": "They turn the small movement at the outside of the door into a push at the latch. Plastic clips hold their ends and keep them from rattling.",
+   "what": "Two thin rods: one from the crank behind the handle, one from the lock cylinder, both to the latch.",
+   "how": "They carry the small movement from the outside of the door to the latch. The rod of the handle has a thread at its end, so that its length can be set. Plastic clips hold the ends and keep them from rattling.",
    "off": [
     -0.7379,
     0.527,
@@ -1109,7 +1138,8 @@
    "sure": "estimate",
    "with": [
     "bd_door_latch_r",
-    "bd_door_handle_lever_r"
+    "bd_door_handle_crank_r",
+    "bd_door_lock_r"
    ],
    "fails": "When a plastic clip breaks the handle moves but the door stays shut.",
    "ride": "door_r"
@@ -1407,7 +1437,7 @@
   "bd_trunk_lock": {
    "name": "Boot lock cylinder",
    "group": "Boot lid",
-   "what": "The key lock in the tail face, right of the licence plate.",
+   "what": "The key cylinder in the tail face, between the licence plate and the right lamp. Its plain steel face lies at the bottom of a round dish pressed into the painted lid.",
    "how": "Turning the key moves a small arm at the inner end of the cylinder. A rod passes that movement on to the latch.",
    "off": [
     -0.1952,
@@ -1438,7 +1468,8 @@
    "with": [
     "bd_trunk_lock",
     "bd_trunk_latch"
-   ]
+   ],
+   "ride": "trunk"
   },
   "bd_trunk_buffer_l": {
    "name": "Boot lid rubber buffer, left",
@@ -1660,7 +1691,7 @@
   "bd_ws_frame": {
    "name": "Windscreen frame",
    "group": "Windscreen frame",
-   "what": "The painted frame of the windscreen: two posts and the header.",
+   "what": "The painted frame of the windscreen: two posts and the header, one broad rounded band that keeps its width from the foot to the middle.",
    "how": "With the top down it is the only thing in front of the heads that stands up in a rollover, so the posts are closed steel boxes joined to the door posts. The soft top latches onto the header.",
    "off": [
     0.0,
@@ -1678,7 +1709,12 @@
    "specs": [
     [
      "Height of the header",
-     "1203 mm at the middle",
+     "1201 mm at the middle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Width of the painted band",
+     "about 65 mm at the middle, 50 mm on the posts",
      "Photographs of 1996-97 cars, solved cameras"
     ]
    ]
@@ -1751,6 +1787,190 @@
     "bd_trunk_skin"
    ],
    "ride": "trunk"
+  },
+  "bd_door_handle_gasket_l": {
+   "name": "Outer door handle gasket, left",
+   "group": "Doors",
+   "what": "The black rubber ring between the handle and the paint. About 2 mm of it show all round.",
+   "how": "It keeps the chrome frame off the paint and the rain out of the door. The studs of the handle press it against the sheet.",
+   "off": [
+    0.995,
+    0,
+    0.0995
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_skin_l"
+   ],
+   "fails": "When it hardens, water runs into the door and the frame chafes the paint.",
+   "ride": "door_l"
+  },
+  "bd_door_handle_crank_l": {
+   "name": "Handle crank and spring, left",
+   "group": "Doors",
+   "what": "A flat steel crank on the back of the handle with its pivot screw, the pin for the rod and a coiled spring.",
+   "how": "The tail of the lever pushes it when the handle is pulled. It turns on its screw and passes the movement on to the rod, now in the direction the latch needs. The spring turns it back and so also holds the lever shut.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_l",
+    "bd_door_handle_rod_l",
+    "bd_door_handle_l"
+   ],
+   "fails": "A weak spring lets the lever hang out of its cup.",
+   "ride": "door_l"
+  },
+  "bd_door_handle_nuts_l": {
+   "name": "Handle nuts and spacers, left",
+   "group": "Doors",
+   "what": "Two nuts with black spacers on the studs of the handle.",
+   "how": "They are tightened from inside, with the door card off and the window up, and pull the handle and its gasket against the sheet.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_skin_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_handle_gasket_r": {
+   "name": "Outer door handle gasket, right",
+   "group": "Doors",
+   "what": "The black rubber ring between the handle and the paint. About 2 mm of it show all round.",
+   "how": "It keeps the chrome frame off the paint and the rain out of the door. The studs of the handle press it against the sheet.",
+   "off": [
+    -0.995,
+    0,
+    0.0995
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_skin_r"
+   ],
+   "fails": "When it hardens, water runs into the door and the frame chafes the paint.",
+   "ride": "door_r"
+  },
+  "bd_door_handle_crank_r": {
+   "name": "Handle crank and spring, right",
+   "group": "Doors",
+   "what": "A flat steel crank on the back of the handle with its pivot screw, the pin for the rod and a coiled spring.",
+   "how": "The tail of the lever pushes it when the handle is pulled. It turns on its screw and passes the movement on to the rod, now in the direction the latch needs. The spring turns it back and so also holds the lever shut.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_r",
+    "bd_door_handle_rod_r",
+    "bd_door_handle_r"
+   ],
+   "fails": "A weak spring lets the lever hang out of its cup.",
+   "ride": "door_r"
+  },
+  "bd_door_handle_nuts_r": {
+   "name": "Handle nuts and spacers, right",
+   "group": "Doors",
+   "what": "Two nuts with black spacers on the studs of the handle.",
+   "how": "They are tightened from inside, with the door card off and the window up, and pull the handle and its gasket against the sheet.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_skin_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_hardtop_striker_l": {
+   "name": "Hardtop striker plate, left",
+   "group": "Rear body",
+   "what": "A chrome plate with a round-headed stud and a cross-head screw. It lies between the soft top's rubber edge and the front corner of the boot lid.",
+   "how": "The latches at the rear corners of the removable hardtop hook under the head of the stud and pull the hardtop down onto the body. Without a hardtop it does nothing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_quarter_l",
+    "bd_rear_deck"
+   ],
+   "fails": "The chrome pits, and water creeps under a loose plate."
+  },
+  "bd_hardtop_striker_r": {
+   "name": "Hardtop striker plate, right",
+   "group": "Rear body",
+   "what": "A chrome plate with a round-headed stud and a cross-head screw. It lies between the soft top's rubber edge and the front corner of the boot lid.",
+   "how": "The latches at the rear corners of the removable hardtop hook under the head of the stud and pull the hardtop down onto the body. Without a hardtop it does nothing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_quarter_r",
+    "bd_rear_deck"
+   ],
+   "fails": "The chrome pits, and water creeps under a loose plate."
+  },
+  "bd_mouth_post_l": {
+   "name": "Upright in the nose opening, left",
+   "group": "Front bumper",
+   "what": "A tapered black plastic post between the beam and the lower lip of the nose, just in front of the cooler.",
+   "how": "The post holds the lower lip of the soft bumper cover at the right height, so that air pressure and light knocks do not press it in.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_beam_f"
+   ]
+  },
+  "bd_mouth_post_r": {
+   "name": "Upright in the nose opening, right",
+   "group": "Front bumper",
+   "what": "A tapered black plastic post between the beam and the lower lip of the nose, just in front of the cooler.",
+   "how": "The post holds the lower lip of the soft bumper cover at the right height, so that air pressure and light knocks do not press it in.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_beam_f"
+   ]
   }
  }
 }

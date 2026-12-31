@@ -74,7 +74,7 @@
   "gl_ws_moulding_top": {
    "name": "Windscreen moulding, upper",
    "group": "Windscreen",
-   "what": "The black strip that runs across the header and covers the gap between glass and frame.",
+   "what": "The black strip with two fine ribs that runs across the header and round both upper corners and covers the gap between glass and frame.",
    "how": "It hides and shades the edge of the adhesive and leads rain along the glass edge instead of into the gap. Mazda sells the moulding as one piece; it is shown in lengths here so that each side can be clicked.",
    "off": [
     0.0,
@@ -1505,7 +1505,7 @@
   "gl_seal_header": {
    "name": "Header weatherstrip",
    "group": "Body seals",
-   "what": "The rubber on the painted windscreen header against which the front edge of the soft top is pulled.",
+   "what": "The narrow rubber on the outer edge of the painted windscreen frame. The front edge of the soft top is pulled against it, from one post to the other.",
    "how": "The two latches pull the roof header forward and down on to it. The rubber is squeezed by a few millimetres and takes up the unevenness between the two parts.",
    "off": [
     0.0,
@@ -1595,7 +1595,7 @@
   "gl_welt_l": {
    "name": "Door opening welt, left",
    "group": "Body seals",
-   "what": "The trim strip pushed over the flange of the body round the door opening.",
+   "what": "The trim strip pushed over the flange of the body on both posts of the door opening. It ends at the scuff plate on the sill.",
    "how": "A metal core inside the rubber grips the welded flange. The welt covers the sharp edge and holds the edges of carpet and side trim.",
    "off": [
     1.0,
@@ -1603,7 +1603,7 @@
     0.0
    ],
    "step": 3,
-   "sure": "estimate",
+   "sure": "photos",
    "with": [
     "gl_seal_door_l"
    ]
@@ -1611,7 +1611,7 @@
   "gl_welt_r": {
    "name": "Door opening welt, right",
    "group": "Body seals",
-   "what": "The trim strip pushed over the flange of the body round the door opening.",
+   "what": "The trim strip pushed over the flange of the body on both posts of the door opening. It ends at the scuff plate on the sill.",
    "how": "A metal core inside the rubber grips the welded flange. The welt covers the sharp edge and holds the edges of carpet and side trim.",
    "off": [
     -1.0,
@@ -1619,7 +1619,7 @@
     0.0
    ],
    "step": 3,
-   "sure": "estimate",
+   "sure": "photos",
    "with": [
     "gl_seal_door_r"
    ]
@@ -1886,9 +1886,9 @@
    "ride": "door_r"
   },
   "gl_top_cloth_front": {
-   "name": "Soft top cloth, front part",
+   "name": "Soft top cloth, front edge",
    "group": "Soft top cloth",
-   "what": "The black cover from the header to the first bow behind it.",
+   "what": "The front of the vinyl roof, glued to the header bar and turned under its edge. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
    "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
    "off": [
     0.0,
@@ -1899,15 +1899,14 @@
    "sure": "photos",
    "with": [
     "gl_top_header",
-    "gl_top_bow_2",
-    "gl_top_cloth_mid"
+    "gl_top_cloth_front_2"
    ],
    "ride": "gl_top_rail_front_l"
   },
   "gl_top_cloth_mid": {
-   "name": "Soft top cloth, middle part",
+   "name": "Soft top cloth, middle",
    "group": "Soft top cloth",
-   "what": "The cover over the seats, with the two long seams and the cross seams at the bows.",
+   "what": "The roof cloth between the front bow and the middle bow. With the top down it lies in the well under the front pieces. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
    "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Loops sewn to its inner side are held on the second and third bow, so it is lifted off the heads and cannot balloon in the wind. The seams join the centre panel to the side panels.",
    "off": [
     0.0,
@@ -1917,17 +1916,54 @@
    "step": 1,
    "sure": "photos",
    "with": [
-    "gl_top_bow_2",
-    "gl_top_bow_3",
-    "gl_top_cable_l"
+    "gl_top_cloth_front_2",
+    "gl_top_cloth_mid_2",
+    "gl_top_bow_3"
    ],
    "fails": "Wears through where it is pinched by the frame when folded, first beside the rear corner of the side windows.",
-   "ride": "gl_top_rail_rear_l"
+   "ride": "gl_top_rail_rear_l",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      1.5898,
+      1.2165
+     ],
+     "deg": [
+      0,
+      32.1
+     ],
+     "span": [
+      0.2,
+      0.95
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.2809,
+      0.0436
+     ],
+     "span": [
+      0.2,
+      0.95
+     ]
+    }
+   ]
   },
   "gl_top_cloth_rear": {
-   "name": "Soft top cloth, rear part",
+   "name": "Soft top cloth, strip above the window",
    "group": "Soft top cloth",
-   "what": "The part round the rear window, from the rear bow down to the body.",
+   "what": "The narrow strip between the rear bow and the zip of the rear window. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
    "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Its lower edge is clamped to the body together with the rain rail. The rear bow stretches it when the roof is latched.",
    "off": [
     0.0,
@@ -1937,39 +1973,17 @@
    "step": 1,
    "sure": "photos",
    "with": [
-    "gl_top_window",
-    "gl_top_rain_rail",
-    "gl_top_clamp_c"
+    "gl_top_cloth_mid_2",
+    "gl_top_zip_tapes"
    ],
    "fails": "Tears at the clamp when the roof is latched with stiff, shrunken cloth in the cold.",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     40.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "ride": "gl_top_cloth_mid_2"
   },
   "gl_top_window": {
    "name": "Rear window",
    "group": "Soft top cloth",
    "what": "A sheet of clear soft plastic sewn into its border. It has no heater wires.",
-   "how": "It bends, so it can be laid down with the roof. It must be unzipped and laid flat before the roof is folded; otherwise it is creased and cracks. The glass window with heater belongs to other covers and to the hardtop.",
+   "how": "It bends, so it can go down with the roof. It must be unzipped before the roof is folded; otherwise it is creased and cracks. The glass window with heater belongs to other covers and to the hardtop.",
    "off": [
     0.0,
     1.0,
@@ -1982,28 +1996,43 @@
     "gl_top_zip_teeth"
    ],
    "fails": "Goes yellow and cloudy, and cracks along creases, above all when folded in the cold.",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     42.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
   },
   "gl_top_window_border": {
    "name": "Rear window border",
@@ -2021,28 +2050,43 @@
     "gl_top_window",
     "gl_top_zip_tapes"
    ],
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     42.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
   },
   "gl_top_zip_tapes": {
    "name": "Zip tapes",
@@ -2060,28 +2104,43 @@
     "gl_top_zip_teeth",
     "gl_top_window_border"
    ],
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     42.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
   },
   "gl_top_zip_teeth": {
    "name": "Zip teeth",
@@ -2100,28 +2159,43 @@
     "gl_top_zip_tapes"
    ],
    "fails": "Missing teeth let the zip burst open at speed.",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     42.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
   },
   "gl_top_zip_slider": {
    "name": "Zip slider",
@@ -2138,28 +2212,43 @@
    "with": [
     "gl_top_zip_teeth"
    ],
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.0,
-     2.3665,
-     0.8829
-    ],
-    "deg": [
-     0,
-     42.0
-    ],
-    "span": [
-     0.08,
-     0.3
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
   },
   "gl_top_rain_rail": {
    "name": "Rain rail",
@@ -2385,17 +2474,17 @@
      0.0
     ],
     "at": [
-     0.544,
-     1.472,
-     1.14
+     0.545,
+     1.53,
+     1.138
     ],
     "deg": [
      0,
-     -168.0
+     -143.9
     ],
     "span": [
      0.12,
-     0.8
+     0.85
     ]
    }
   },
@@ -2427,17 +2516,17 @@
      0.0
     ],
     "at": [
-     -0.544,
-     1.472,
-     1.14
+     -0.545,
+     1.53,
+     1.138
     ],
     "deg": [
      0,
-     -168.0
+     -143.9
     ],
     "span": [
      0.12,
-     0.8
+     0.85
     ]
    }
   },
@@ -2474,10 +2563,10 @@
     ],
     "deg": [
      0,
-     89.5
+     80.9
     ],
     "span": [
-     0.25,
+     0.2,
      0.95
     ]
    }
@@ -2515,10 +2604,10 @@
     ],
     "deg": [
      0,
-     89.5
+     80.9
     ],
     "span": [
-     0.25,
+     0.2,
      0.95
     ]
    }
@@ -2556,10 +2645,10 @@
     ],
     "deg": [
      0,
-     -92.0
+     -113.0
     ],
     "span": [
-     0.3,
+     0.25,
      1
     ]
    }
@@ -2597,10 +2686,10 @@
     ],
     "deg": [
      0,
-     -92.0
+     -113.0
     ],
     "span": [
-     0.3,
+     0.25,
      1
     ]
    }
@@ -2764,7 +2853,7 @@
     "gl_top_cloth_mid",
     "gl_top_rail_rear_l"
    ],
-   "ride": "gl_top_rail_rear_l"
+   "ride": "gl_top_cloth_front_2"
   },
   "gl_top_bow_3": {
    "name": "Third bow",
@@ -2783,7 +2872,7 @@
     "gl_top_cloth_mid",
     "gl_top_rail_rear_l"
    ],
-   "ride": "gl_top_rail_rear_l"
+   "ride": "gl_top_cloth_mid"
   },
   "gl_top_bow_4": {
    "name": "Rear bow",
@@ -2819,10 +2908,10 @@
     ],
     "deg": [
      0,
-     78.0
+     62.0
     ],
     "span": [
-     0.3,
+     0.25,
      1
     ]
    }
@@ -3092,7 +3181,7 @@
     "gl_top_cloth_mid"
    ],
    "fails": "A broken cable lets the edge flap above the side window.",
-   "ride": "gl_top_rail_rear_l"
+   "ride": "gl_top_rail_front_l"
   },
   "gl_top_cable_r": {
    "name": "Side tension cable, right",
@@ -3111,7 +3200,7 @@
     "gl_top_cloth_mid"
    ],
    "fails": "A broken cable lets the edge flap above the side window.",
-   "ride": "gl_top_rail_rear_r"
+   "ride": "gl_top_rail_front_r"
   },
   "gl_top_cable_guide_l": {
    "name": "Cable guide, left",
@@ -3340,8 +3429,8 @@
     ],
     "at": [
      0.44,
-     1.2224,
-     1.1309
+     1.2027,
+     1.1339
     ],
     "deg": [
      0,
@@ -3380,8 +3469,8 @@
     ],
     "at": [
      -0.44,
-     1.2224,
-     1.1309
+     1.2027,
+     1.1339
     ],
     "deg": [
      0,
@@ -3421,12 +3510,12 @@
     ],
     "at": [
      0.44,
-     1.2164,
-     1.1339
+     1.1967,
+     1.1369
     ],
     "deg": [
      0,
-     177.0
+     160.0
     ],
     "span": [
      0,
@@ -3462,12 +3551,12 @@
     ],
     "at": [
      -0.44,
-     1.2164,
-     1.1339
+     1.1967,
+     1.1369
     ],
     "deg": [
      0,
-     177.0
+     160.0
     ],
     "span": [
      0,
@@ -3567,7 +3656,7 @@
    "name": "Licence plate",
    "group": "Tow hooks and plate",
    "what": "An American-size plate in the recess of the tail panel, between the rear lamps; the lettering is made up.",
-   "how": "Aluminium sheet with pressed letters. Two lamps in the recess above light it whenever the tail lamps are on.",
+   "how": "Aluminium sheet with pressed letters. A lamp in each side wall of the recess lights it whenever the tail lamps are on.",
    "off": [
     0.0,
     1.0,
@@ -3593,6 +3682,623 @@
    "sure": "photos",
    "with": [
     "gl_licence_plate"
+   ]
+  },
+  "gl_top_cloth_front_2": {
+   "name": "Soft top cloth, over the front bow",
+   "group": "Soft top cloth",
+   "what": "The roof cloth between the header and the front bow. With the top down it lies under the front edge, inside up. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_front",
+    "gl_top_cloth_mid",
+    "gl_top_bow_2"
+   ],
+   "ride": "gl_top_rail_front_l",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      -0.1851,
+      0.0086
+     ],
+     "span": [
+      0.55,
+      1
+     ]
+    }
+   ]
+  },
+  "gl_top_cloth_mid_2": {
+   "name": "Soft top cloth, over the rear bow",
+   "group": "Soft top cloth",
+   "what": "The roof cloth from the middle bow to the rear bow, where a covered seam joins it to the rear part. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid",
+    "gl_top_cloth_rear",
+    "gl_top_bow_4"
+   ],
+   "ride": "gl_top_bow_4",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      1.805,
+      1.2026
+     ],
+     "deg": [
+      0,
+      51.0
+     ],
+     "span": [
+      0.25,
+      1
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.1619,
+      0.112
+     ],
+     "span": [
+      0.25,
+      1
+     ]
+    }
+   ]
+  },
+  "gl_top_cloth_side_front_l": {
+   "name": "Soft top cloth, side over the front rail, left",
+   "group": "Soft top cloth",
+   "what": "The side of the roof cloth above the door window, with its turned and stitched hem. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_front_2",
+    "gl_top_cloth_side_rear_l",
+    "gl_top_cable_l"
+   ],
+   "ride": "gl_top_rail_front_l"
+  },
+  "gl_top_cloth_side_rear_l": {
+   "name": "Soft top cloth, side over the rear rail, left",
+   "group": "Soft top cloth",
+   "what": "The side of the roof cloth above the rear end of the door window, with its turned and stitched hem. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid",
+    "gl_top_cloth_side_front_l",
+    "gl_top_cloth_quarter_l"
+   ],
+   "ride": "gl_top_rail_rear_l",
+   "anim": {
+    "k": "slide",
+    "on": "top",
+    "by": [
+     0.02,
+     0.0,
+     -0.06
+    ],
+    "span": [
+     0.2,
+     0.6
+    ]
+   }
+  },
+  "gl_top_cloth_quarter_l": {
+   "name": "Soft top cloth, rear quarter, left",
+   "group": "Soft top cloth",
+   "what": "The cloth from the rear rail round the corner to the rear window: over the pillar, down to the body. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Its lower edge is clamped to the body together with the rain rail. The rear bow stretches it when the roof is latched.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid_2",
+    "gl_top_cloth_side_rear_l",
+    "gl_top_rain_rail",
+    "gl_top_clamp_l"
+   ],
+   "fails": "Tears at the clamp when the roof is latched with stiff, shrunken cloth in the cold.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      -0.3785,
+      0.9227,
+      0.0733
+     ],
+     "at": [
+      0.7,
+      1.9,
+      0.831
+     ],
+     "deg": [
+      0,
+      -98.0
+     ],
+     "span": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.004,
+      0.026,
+      -0.028
+     ],
+     "span": [
+      0.2,
+      0.9
+     ]
+    }
+   ]
+  },
+  "gl_top_cable_rear_l": {
+   "name": "Side tension cable, rear end with spring, left",
+   "group": "Soft top frame",
+   "what": "A thin steel cable in the hem of the cloth above the side window, with a spring at its rear end.",
+   "how": "The front end is riveted to the frame at the front, the rear end is hooked to a spring. Tight cable pulls the hem inwards against the seals, so the cloth does not flutter and lift at speed. The slack is taken up by the spring when the roof folds.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_cable_l",
+    "gl_top_pillar_l"
+   ],
+   "fails": "A broken cable lets the edge flap above the side window.",
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_cloth_side_front_r": {
+   "name": "Soft top cloth, side over the front rail, right",
+   "group": "Soft top cloth",
+   "what": "The side of the roof cloth above the door window, with its turned and stitched hem. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_front_2",
+    "gl_top_cloth_side_rear_r",
+    "gl_top_cable_r"
+   ],
+   "ride": "gl_top_rail_front_r"
+  },
+  "gl_top_cloth_side_rear_r": {
+   "name": "Soft top cloth, side over the rear rail, right",
+   "group": "Soft top cloth",
+   "what": "The side of the roof cloth above the rear end of the door window, with its turned and stitched hem. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid",
+    "gl_top_cloth_side_front_r",
+    "gl_top_cloth_quarter_r"
+   ],
+   "ride": "gl_top_rail_rear_r",
+   "anim": {
+    "k": "slide",
+    "on": "top",
+    "by": [
+     -0.02,
+     0.0,
+     -0.06
+    ],
+    "span": [
+     0.2,
+     0.6
+    ]
+   }
+  },
+  "gl_top_cloth_quarter_r": {
+   "name": "Soft top cloth, rear quarter, right",
+   "group": "Soft top cloth",
+   "what": "The cloth from the rear rail round the corner to the rear window: over the pillar, down to the body. The cloth is one piece in the car; here it is divided at its folds so that it can lie down with the frame.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Its lower edge is clamped to the body together with the rain rail. The rear bow stretches it when the roof is latched.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_mid_2",
+    "gl_top_cloth_side_rear_r",
+    "gl_top_rain_rail",
+    "gl_top_clamp_r"
+   ],
+   "fails": "Tears at the clamp when the roof is latched with stiff, shrunken cloth in the cold.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.3785,
+      0.9227,
+      0.0733
+     ],
+     "at": [
+      -0.7,
+      1.9,
+      0.831
+     ],
+     "deg": [
+      0,
+      98.0
+     ],
+     "span": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      -0.004,
+      0.026,
+      -0.028
+     ],
+     "span": [
+      0.2,
+      0.9
+     ]
+    }
+   ]
+  },
+  "gl_top_cable_rear_r": {
+   "name": "Side tension cable, rear end with spring, right",
+   "group": "Soft top frame",
+   "what": "A thin steel cable in the hem of the cloth above the side window, with a spring at its rear end.",
+   "how": "The front end is riveted to the frame at the front, the rear end is hooked to a spring. Tight cable pulls the hem inwards against the seals, so the cloth does not flutter and lift at speed. The slack is taken up by the spring when the roof folds.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_cable_r",
+    "gl_top_pillar_r"
+   ],
+   "fails": "A broken cable lets the edge flap above the side window.",
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_window_upper": {
+   "name": "Rear window, upper half",
+   "group": "Soft top cloth",
+   "what": "A sheet of clear soft plastic sewn into its border. It has no heater wires. In the car this is one piece with the lower half; here it is divided where it bends over, so that it can lie under the folded roof.",
+   "how": "It bends, so it can go down with the roof. It must be unzipped before the roof is folded; otherwise it is creased and cracks. The glass window with heater belongs to other covers and to the hardtop.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window",
+    "gl_top_window_border_upper",
+    "gl_top_zip_teeth_upper"
+   ],
+   "fails": "Goes yellow and cloudy, and cracks along creases, above all when folded in the cold.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.264,
+      0.029
+     ],
+     "span": [
+      0.3,
+      0.52
+     ]
+    }
+   ]
+  },
+  "gl_top_window_border_upper": {
+   "name": "Rear window border, upper half",
+   "group": "Soft top cloth",
+   "what": "The cloth frame to which the plastic window is sewn. In the car this is one piece with the lower half; here it is divided where it bends over, so that it can lie under the folded roof.",
+   "how": "Its outer edge carries one half of the zip. Opening the zip frees the window on the top and sides; along the bottom it stays joined to the cover and works as a hinge.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window_border",
+    "gl_top_window_upper",
+    "gl_top_zip_tapes_upper"
+   ],
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.264,
+      0.029
+     ],
+     "span": [
+      0.3,
+      0.52
+     ]
+    }
+   ]
+  },
+  "gl_top_zip_tapes_upper": {
+   "name": "Zip tapes, upper half",
+   "group": "Soft top cloth",
+   "what": "The two woven tapes that carry the zip teeth, one sewn to the window border, one to the cover. In the car this is one piece with the lower half; here it is divided where it bends over, so that it can lie under the folded roof.",
+   "how": "They pass the pull of the stretched cover on to the window border when the zip is shut, and part from each other when it is open.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_zip_tapes",
+    "gl_top_zip_teeth_upper",
+    "gl_top_window_border_upper"
+   ],
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.264,
+      0.029
+     ],
+     "span": [
+      0.3,
+      0.52
+     ]
+    }
+   ]
+  },
+  "gl_top_zip_teeth_upper": {
+   "name": "Zip teeth, upper half",
+   "group": "Soft top cloth",
+   "what": "The plastic teeth of the window zip, in a line round the top and the sides of the window. In the car this is one piece with the lower half; here it is divided where it bends over, so that it can lie under the folded roof.",
+   "how": "Teeth of both rows sit alternately in each other’s gaps. Only the wedge of the slider can bend them far enough to go in or out.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_zip_teeth",
+    "gl_top_zip_tapes_upper"
+   ],
+   "fails": "Missing teeth let the zip burst open at speed.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "at": [
+      0.0,
+      2.3815,
+      0.8879
+     ],
+     "deg": [
+      0,
+      36.0
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.055,
+      -0.118
+     ],
+     "span": [
+      0.05,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "top",
+     "by": [
+      0.0,
+      0.264,
+      0.029
+     ],
+     "span": [
+      0.3,
+      0.52
+     ]
+    }
    ]
   }
  }

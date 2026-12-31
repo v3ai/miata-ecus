@@ -1829,8 +1829,8 @@
   "li_rear_lens_l": {
    "name": "Left rear lamp lens",
    "group": "Rear lamps",
-   "what": "The oval lens of the left rear lamp: red with an amber field outside and a clear reversing light inside.",
-   "how": "Rows of tiny pyramids on its inside break up the image of the bulb, so the whole field glows evenly. The ring round the reversing light works as a reflector as well and throws headlights back when the car is parked in the dark.",
+   "what": "The smoked red outer lens of the left rear lamp, with an amber oval at the outer end and a round clear window in a red reflector ring.",
+   "how": "It is one moulding, bonded into the housing with sealant. Its outside is smooth; hundreds of small prisms on its inside break up the image of the bulb, so the whole field glows evenly. The prisms of the ring round the reversing light work as a reflector and throw headlights back when the car is parked in the dark.",
    "fails": "It fades and gets fine cracks. A chip lets water into the lamp.",
    "specs": [
     [
@@ -1841,7 +1841,8 @@
    ],
    "with": [
     "li_rear_housing_l",
-    "bd_bumper_cover_r"
+    "bd_bumper_cover_r",
+    "li_rear_seal_l"
    ],
    "wire": [
     "tl_l",
@@ -1860,8 +1861,8 @@
   "li_rear_lens_r": {
    "name": "Right rear lamp lens",
    "group": "Rear lamps",
-   "what": "The oval lens of the right rear lamp: red with an amber field outside and a clear reversing light inside.",
-   "how": "Rows of tiny pyramids on its inside break up the image of the bulb, so the whole field glows evenly. The ring round the reversing light works as a reflector as well and throws headlights back when the car is parked in the dark.",
+   "what": "The smoked red outer lens of the right rear lamp, with an amber oval at the outer end and a round clear window in a red reflector ring.",
+   "how": "It is one moulding, bonded into the housing with sealant. Its outside is smooth; hundreds of small prisms on its inside break up the image of the bulb, so the whole field glows evenly. The prisms of the ring round the reversing light work as a reflector and throw headlights back when the car is parked in the dark.",
    "fails": "It fades and gets fine cracks. A chip lets water into the lamp.",
    "specs": [
     [
@@ -1872,7 +1873,8 @@
    ],
    "with": [
     "li_rear_housing_r",
-    "bd_bumper_cover_r"
+    "bd_bumper_cover_r",
+    "li_rear_seal_r"
    ],
    "wire": [
     "tl_r",
@@ -2006,6 +2008,30 @@
    "step": 5,
    "sure": "photos"
   },
+  "li_rear_seal_l": {
+   "name": "Left rear lamp edge strip",
+   "group": "Rear lamps",
+   "what": "The black rubber strip in the gap between the left rear lamp and the wing.",
+   "how": "It hides the gap round the outer end of the lamp and keeps leaves and dirt out of it. The Mazda parts catalogue calls it a protector.",
+   "specs": [
+    [
+     "Mazda part number",
+     "NA01-51-159",
+     "1992 parts catalogue"
+    ]
+   ],
+   "with": [
+    "li_rear_lens_l",
+    "li_rear_housing_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
   "li_rear_gasket_r": {
    "name": "Right rear lamp seal",
    "group": "Rear lamps",
@@ -2028,6 +2054,30 @@
     0.0
    ],
    "step": 5,
+   "sure": "photos"
+  },
+  "li_rear_seal_r": {
+   "name": "Right rear lamp edge strip",
+   "group": "Rear lamps",
+   "what": "The black rubber strip in the gap between the right rear lamp and the wing.",
+   "how": "It hides the gap round the outer end of the lamp and keeps leaves and dirt out of it. The Mazda parts catalogue calls it a protector.",
+   "specs": [
+    [
+     "Mazda part number",
+     "NA01-51-159",
+     "1992 parts catalogue"
+    ]
+   ],
+   "with": [
+    "li_rear_lens_r",
+    "li_rear_housing_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
    "sure": "photos"
   },
   "li_rear_carrier_l": {
@@ -2412,7 +2462,7 @@
    "name": "Left front turn lamp lens",
    "group": "Front lamps",
    "what": "The clear lens in the left corner of the front bumper cover.",
-   "how": "Fine upright ribs on its inside spread the light sideways, so the signal is seen from the front and from the side. The colour comes from the bulb.",
+   "how": "Upright ribs on its inside spread the light sideways, so the signal is seen from the front and from the side. The colour comes from the bulb.",
    "with": [
     "li_turn_housing_l",
     "li_turn_screws_l"
@@ -2433,7 +2483,7 @@
    "name": "Right front turn lamp lens",
    "group": "Front lamps",
    "what": "The clear lens in the right corner of the front bumper cover.",
-   "how": "Fine upright ribs on its inside spread the light sideways, so the signal is seen from the front and from the side. The colour comes from the bulb.",
+   "how": "Upright ribs on its inside spread the light sideways, so the signal is seen from the front and from the side. The colour comes from the bulb.",
    "with": [
     "li_turn_housing_r",
     "li_turn_screws_r"
@@ -3215,7 +3265,7 @@
   "li_fog_lens_l": {
    "name": "Left fog light lens",
    "group": "Fog lights",
-   "what": "An option on this car. The round glass of the left fog light in the nose opening.",
+   "what": "The round glass of the left fog light in the nose opening. Fog lights were an option: Mazda's 1996 wiring diagrams show their circuit, but the shape and place shown here are an estimate.",
    "how": "Its broad upright ribs spread the beam wide and keep it low, so it lights the edge of the road under the fog instead of the fog itself.",
    "with": [
     "li_fog_housing_l"
@@ -3234,7 +3284,7 @@
   "li_fog_lens_r": {
    "name": "Right fog light lens",
    "group": "Fog lights",
-   "what": "An option on this car. The round glass of the right fog light in the nose opening.",
+   "what": "The round glass of the right fog light in the nose opening. Fog lights were an option: Mazda's 1996 wiring diagrams show their circuit, but the shape and place shown here are an estimate.",
    "how": "Its broad upright ribs spread the beam wide and keep it low, so it lights the edge of the road under the fog instead of the fog itself.",
    "with": [
     "li_fog_housing_r"
@@ -3293,7 +3343,7 @@
   "li_fog_housing_l": {
    "name": "Left fog light housing",
    "group": "Fog lights",
-   "what": "The black housing of the left fog light.",
+   "what": "The black housing of the left fog light. Only on cars with the fog light option; its shape is an estimate.",
    "how": "It holds the glass and the mirror and swivels between the two legs of its bracket, so the beam can be set.",
    "with": [
     "li_fog_bracket_l"
@@ -3309,7 +3359,7 @@
   "li_fog_housing_r": {
    "name": "Right fog light housing",
    "group": "Fog lights",
-   "what": "The black housing of the right fog light.",
+   "what": "The black housing of the right fog light. Only on cars with the fog light option; its shape is an estimate.",
    "how": "It holds the glass and the mirror and swivels between the two legs of its bracket, so the beam can be set.",
    "with": [
     "li_fog_bracket_r"
@@ -3436,7 +3486,7 @@
    "name": "High brake light lens",
    "group": "High brake light",
    "what": "The long red lens in the middle of the boot lid.",
-   "how": "Rows of small prisms spread the light of one bulb over the whole width. It sits high so that drivers further back see the brake light through the car behind you.",
+   "how": "Level ribs on its inside spread the light of one bulb over the whole width. It sits high so that drivers further back see the brake light through the car behind you.",
    "with": [
     "li_high_housing",
     "li_high_gasket",
@@ -3573,33 +3623,33 @@
   "li_plate_base_l": {
    "name": "Left licence light base",
    "group": "Licence plate lights",
-   "what": "The black plate that holds the left licence plate light to the rear of the car.",
+   "what": "The black housing of the left licence plate light, in an upright slot in the side wall of the plate recess.",
    "how": "It sits beside the plate and aims the lamp at it. Two screws go through it into the body.",
    "with": [
     "li_plate_lens_l"
    ],
    "off": [
-    -0.958,
-    0.287,
+    0.958,
+    -0.287,
     0.0
    ],
-   "step": 3,
+   "step": 4,
    "sure": "photos"
   },
   "li_plate_base_r": {
    "name": "Right licence light base",
    "group": "Licence plate lights",
-   "what": "The black plate that holds the right licence plate light to the rear of the car.",
+   "what": "The black housing of the right licence plate light, in an upright slot in the side wall of the plate recess.",
    "how": "It sits beside the plate and aims the lamp at it. Two screws go through it into the body.",
    "with": [
     "li_plate_lens_r"
    ],
    "off": [
-    0.958,
-    0.287,
+    -0.958,
+    -0.287,
     0.0
    ],
-   "step": 3,
+   "step": 4,
    "sure": "photos"
   },
   "li_plate_gasket_l": {
@@ -3611,11 +3661,11 @@
     "li_plate_base_l"
    ],
    "off": [
-    -0.958,
-    0.287,
+    0.958,
+    -0.287,
     0.0
    ],
-   "step": 4,
+   "step": 6,
    "sure": "photos"
   },
   "li_plate_gasket_r": {
@@ -3627,17 +3677,17 @@
     "li_plate_base_r"
    ],
    "off": [
-    0.958,
-    0.287,
+    -0.958,
+    -0.287,
     0.0
    ],
-   "step": 4,
+   "step": 6,
    "sure": "photos"
   },
   "li_plate_lens_l": {
    "name": "Left licence light lens",
    "group": "Licence plate lights",
-   "what": "The wedge-shaped clear lens of the left licence plate light.",
+   "what": "The flat clear lens of the left licence plate light, flush with the wall of the recess.",
    "how": "Its ribs bend the light sideways across the plate, so the numbers can be read at night. The two lamps light the plate from both sides.",
    "specs": [
     [
@@ -3653,17 +3703,17 @@
     "lp_l"
    ],
    "off": [
-    -0.958,
-    0.287,
+    0.958,
+    -0.287,
     0.0
    ],
-   "step": 2,
+   "step": 5,
    "sure": "photos"
   },
   "li_plate_lens_r": {
    "name": "Right licence light lens",
    "group": "Licence plate lights",
-   "what": "The wedge-shaped clear lens of the right licence plate light.",
+   "what": "The flat clear lens of the right licence plate light, flush with the wall of the recess.",
    "how": "Its ribs bend the light sideways across the plate, so the numbers can be read at night. The two lamps light the plate from both sides.",
    "specs": [
     [
@@ -3679,24 +3729,24 @@
     "lp_r"
    ],
    "off": [
-    0.958,
-    0.287,
+    -0.958,
+    -0.287,
     0.0
    ],
-   "step": 2,
+   "step": 5,
    "sure": "photos"
   },
   "li_plate_shade_l": {
    "name": "Left licence light shade",
    "group": "Licence plate lights",
-   "what": "The black shade along the lens of the left licence plate light.",
-   "how": "It hides the lens from the driver behind: they should see a lit plate, not two bright spots.",
+   "what": "The black cover on the back of the left licence plate light.",
+   "how": "It closes the lamp towards the boot, so that its light goes only to the plate.",
    "with": [
     "li_plate_base_l"
    ],
    "off": [
-    -0.958,
-    0.287,
+    0.958,
+    -0.287,
     0.0
    ],
    "step": 2,
@@ -3705,14 +3755,14 @@
   "li_plate_shade_r": {
    "name": "Right licence light shade",
    "group": "Licence plate lights",
-   "what": "The black shade along the lens of the right licence plate light.",
-   "how": "It hides the lens from the driver behind: they should see a lit plate, not two bright spots.",
+   "what": "The black cover on the back of the right licence plate light.",
+   "how": "It closes the lamp towards the boot, so that its light goes only to the plate.",
    "with": [
     "li_plate_base_r"
    ],
    "off": [
-    0.958,
-    0.287,
+    -0.958,
+    -0.287,
     0.0
    ],
    "step": 2,
@@ -3722,33 +3772,33 @@
    "name": "Left licence light screws",
    "group": "Licence plate lights",
    "what": "The two screws of the left licence plate light.",
-   "how": "They hold lamp and seal to the body. It has no moving parts and needs no care but clean contacts.",
+   "how": "They hold lamp and seal to the wall of the recess from the boot side.",
    "with": [
     "li_plate_base_l"
    ],
    "off": [
-    -0.958,
-    0.287,
+    0.958,
+    -0.287,
     0.0
    ],
-   "step": 1,
-   "sure": "photos"
+   "step": 3,
+   "sure": "estimate"
   },
   "li_plate_screws_r": {
    "name": "Right licence light screws",
    "group": "Licence plate lights",
    "what": "The two screws of the right licence plate light.",
-   "how": "They hold lamp and seal to the body. It has no moving parts and needs no care but clean contacts.",
+   "how": "They hold lamp and seal to the wall of the recess from the boot side.",
    "with": [
     "li_plate_base_r"
    ],
    "off": [
-    0.958,
-    0.287,
+    -0.958,
+    -0.287,
     0.0
    ],
-   "step": 1,
-   "sure": "photos"
+   "step": 3,
+   "sure": "estimate"
   },
   "li_plate_socket_l": {
    "name": "Left licence light socket",
@@ -3766,7 +3816,7 @@
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "li_plate_socket_r": {
@@ -3785,7 +3835,7 @@
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "li_plate_bulb_l": {
@@ -3804,7 +3854,7 @@
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "li_plate_bulb_r": {
@@ -3823,7 +3873,7 @@
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "li_plate_bulb_fil_l": {
@@ -3842,7 +3892,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 3,
    "sure": "estimate"
   },
   "li_plate_bulb_fil_r": {
@@ -3861,7 +3911,7 @@
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 3,
    "sure": "estimate"
   },
   "li_boot_lens": {
@@ -4123,12 +4173,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      -0.32
+      -0.13
      ],
      "span": [
       0.0,
@@ -4145,12 +4195,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      -0.81
+      -0.72
      ],
      "span": [
       0.125,
@@ -4167,12 +4217,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      -0.51
+      -0.43
      ],
      "span": [
       0.25,
@@ -4189,12 +4239,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      0.67
+      0.66
      ],
      "span": [
       0.375,
@@ -4211,12 +4261,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      2.13
+      1.99
      ],
      "span": [
       0.5,
@@ -4233,12 +4283,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      2.77
+      2.64
      ],
      "span": [
       0.625,
@@ -4255,12 +4305,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      2.49
+      3.01
      ],
      "span": [
       0.75,
@@ -4277,12 +4327,12 @@
      ],
      "at": [
       0.4585,
-      0.5798,
-      0.86
+      0.5822,
+      0.8554
      ],
      "deg": [
       0,
-      1.01
+      1.67
      ],
      "span": [
       0.875,
@@ -4372,12 +4422,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      0.04
+      -0.1
      ],
      "span": [
       0.0,
@@ -4394,12 +4444,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      0.07
+      0.12
      ],
      "span": [
       0.125,
@@ -4416,12 +4466,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -0.29
+      -0.23
      ],
      "span": [
       0.25,
@@ -4438,12 +4488,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -0.93
+      -0.92
      ],
      "span": [
       0.375,
@@ -4460,12 +4510,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -1.46
+      -1.72
      ],
      "span": [
       0.5,
@@ -4482,12 +4532,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -1.58
+      -2.03
      ],
      "span": [
       0.625,
@@ -4504,12 +4554,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -1.3
+      -1.52
      ],
      "span": [
       0.75,
@@ -4526,12 +4576,12 @@
      ],
      "at": [
       0.2065,
-      0.5671,
-      0.9132
+      0.5679,
+      0.9118
      ],
      "deg": [
       0,
-      -0.5
+      -0.41
      ],
      "span": [
       0.875,
@@ -4721,12 +4771,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -0.72
+      -0.63
      ],
      "span": [
       0.0,
@@ -4743,12 +4793,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -2.25
+      -2.47
      ],
      "span": [
       0.125,
@@ -4765,12 +4815,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -3.75
+      -3.9
      ],
      "span": [
       0.25,
@@ -4787,12 +4837,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -3.27
+      -3.17
      ],
      "span": [
       0.375,
@@ -4809,12 +4859,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -1.79
+      -1.57
      ],
      "span": [
       0.5,
@@ -4831,12 +4881,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      -0.41
+      -0.35
      ],
      "span": [
       0.625,
@@ -4853,12 +4903,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      0.24
+      0.2
      ],
      "span": [
       0.75,
@@ -4875,12 +4925,12 @@
      ],
      "at": [
       -0.0862,
-      0.5016,
-      0.8831
+      0.5017,
+      0.8828
      ],
      "deg": [
       0,
-      0.19
+      0.17
      ],
      "span": [
       0.875,
@@ -4970,12 +5020,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      -0.13
+      -0.36
      ],
      "span": [
       0.0,
@@ -4992,12 +5042,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      -0.4
+      -0.56
      ],
      "span": [
       0.125,
@@ -5014,12 +5064,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      -0.04
+      -0.3
      ],
      "span": [
       0.25,
@@ -5036,12 +5086,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      0.19
+      0.04
      ],
      "span": [
       0.375,
@@ -5058,12 +5108,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      0.15
+      0.18
      ],
      "span": [
       0.5,
@@ -5080,12 +5130,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      0.01
+      0.03
      ],
      "span": [
       0.625,
@@ -5102,8 +5152,8 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
@@ -5124,12 +5174,12 @@
      ],
      "at": [
       -0.3631,
-      0.5741,
-      0.8863
+      0.5757,
+      0.8833
      ],
      "deg": [
       0,
-      -0.04
+      -0.05
      ],
      "span": [
       0.875,
@@ -5573,7 +5623,7 @@
   "li_wash_pipe": {
    "name": "Washer filler pipe",
    "group": "Windscreen washer",
-   "what": "The long filler pipe from the tank up into the engine bay.",
+   "what": "The filler pipe that comes up behind the nose, in front of the radiator, and leads to the tank in the left corner.",
    "how": "It brings the filler opening up to where you can reach it with the bonnet open.",
    "with": [
     "li_wash_tank",
@@ -5582,8 +5632,8 @@
    ],
    "off": [
     0.0,
-    0.196,
-    0.981
+    0.0,
+    1.0
    ],
    "step": 4,
    "sure": "estimate"
@@ -5598,9 +5648,9 @@
     "li_wash_tank"
    ],
    "off": [
+    -1.0,
     0.0,
-    0.707,
-    0.707
+    0.0
    ],
    "step": 3,
    "sure": "estimate"
@@ -5608,18 +5658,18 @@
   "li_wash_cap": {
    "name": "Washer filler cap",
    "group": "Windscreen washer",
-   "what": "The black cap on the filler pipe.",
-   "how": "It keeps dirt out, which would block the fine nozzles. A small gap in it lets air in as the water is used.",
+   "what": "The white cap with two ears just behind the nose, in front of the radiator.",
+   "how": "Lift it by an ear to fill in washer water. It keeps dirt out, which would block the fine nozzles.",
    "with": [
     "li_wash_pipe"
    ],
    "off": [
     0.0,
-    0.1,
-    0.995
+    0.0,
+    1.0
    ],
    "step": 1,
-   "sure": "estimate"
+   "sure": "photos"
   },
   "li_wash_pump": {
    "name": "Washer pump",

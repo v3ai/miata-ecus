@@ -1,0 +1,26 @@
+{
+ "years": [
+  1990,
+  1992
+ ],
+ "drop": [],
+ "parts": {
+  "bd_badge_nose": {
+   "name": "Name on the bumper cover",
+   "group": "Badges",
+   "what": "The maker’s name in small flat letters on the left of the bumper cover, below the turn lamp. The round emblem in the middle came with the 1993 cars.",
+   "how": "It is a thin film stuck to the paint: a pale outline round letters in the colour of the car. A flat film follows the curve of the cover and needs no holes.",
+   "off": [
+    0.3,
+    -0.9539,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f"
+   ],
+   "fails": "The edges lift and fade with sun and washing."
+  }
+ }
+}

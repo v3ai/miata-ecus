@@ -5,16 +5,17 @@ sys.path.insert(0, os.path.dirname(__file__))
 from hard import *          # hard points
 V = Vector
 TAU = math.tau
+YEAR = int(os.environ.get('CAR_YEAR', 1996))      # US model year being built; see car3d/YEARS.md
 
 # name: (rgb linear-ish hex, metallic, roughness, extra). The viewer adds fine surface texture by these names.
 MATS = {
- 'paint': ('a3121b', 0, .32, {'coat': 1}), 'paint_under': ('8d1018', 0, .6, {}), 'wheel_silver': ('b4b8bc', .8, .32, {'coat': 1}), 'primer': ('55575a', 0, .8, {}), 'underseal': ('17181a', 0, .95, {}),
- 'cast_alu': ('9a9c9e', .9, .55, {}), 'mach_alu': ('c9cbcd', 1, .25, {}), 'cast_iron': ('4a4a4b', .7, .7, {}), 'steel': ('a9acb0', 1, .35, {}),
+ 'paint': ('a3121b', 0, .32, {'coat': 1}), 'paint_under': ('8d1018', 0, .6, {}), 'wheel_silver': ('c9ccce', .6, .42, {'coat': .4}), 'primer': ('55575a', 0, .8, {}), 'underseal': ('17181a', 0, .95, {}),
+ 'cast_alu': ('9a9c9e', .9, .55, {}), 'cast_plated': ('8f9188', .55, .62, {}), 'mach_alu': ('c9cbcd', 1, .25, {}), 'cast_iron': ('4a4a4b', .7, .7, {}), 'steel': ('a9acb0', 1, .35, {}),
  'steel_dark': ('3c3f43', .9, .5, {}), 'steel_polished': ('d6d8da', 1, .12, {}), 'zinc_yellow': ('b99a4a', .9, .4, {}), 'zinc': ('b9bdc2', .95, .4, {}),
  'chrome': ('e6e8ea', 1, .05, {}), 'exhaust': ('80705f', .9, .55, {}), 'copper': ('b8653a', 1, .3, {}), 'brass': ('c4a04e', 1, .3, {}), 'spring_paint': ('1a1b1d', .2, .45, {}),
  'black_paint': ('101113', .1, .45, {}), 'black_plastic': ('151617', 0, .6, {}), 'black_plastic_gloss': ('0d0e0f', 0, .2, {}), 'grey_plastic': ('6d7073', 0, .6, {}),
  'white_plastic': ('d9d7cf', 0, .5, {}), 'natural_plastic': ('d8d2bd', 0, .45, {'alpha': .6}), 'rubber': ('141414', 0, .88, {}), 'tyre': ('19191a', 0, .92, {}), 'hose': ('161617', 0, .7, {}),
- 'vinyl_dash': ('1b1c1e', 0, .75, {}), 'cloth_seat': ('222326', 0, .95, {}), 'leather_tan': ('b08a5c', 0, .6, {}), 'carpet': ('17181a', 0, 1, {}), 'soft_top': ('121314', 0, .9, {}),
+ 'vinyl_dash': ('1b1c1e', 0, .75, {}), 'cloth_seat': ('222326', 0, .95, {}), 'cloth_rib': ('1f2022', 0, .95, {}), 'mark_red': ('d42a1c', 0, .5, {}), 'primer_olive': ('8d8752', 0, .55, {}), 'blue_paint': ('2e5d80', 0, .45, {}), 'leather_tan': ('b08a5c', 0, .6, {}), 'carpet': ('17181a', 0, 1, {}), 'soft_top': ('121314', 0, .9, {}),
  'glass': ('dfeae6', 0, .02, {'alpha': .18}), 'glass_clear': ('ffffff', 0, .02, {'alpha': .15}), 'lens_red': ('c00a10', 0, .08, {'alpha': .8}), 'lens_amber': ('f07a08', 0, .08, {'alpha': .8}),
  'lens_clear': ('f4f6f6', 0, .06, {'alpha': .3}), 'reflector': ('f2f3f4', 1, .06, {}), 'filament': ('ffd9a0', .5, .3, {}), 'gasket': ('5d5348', 0, .8, {}), 'friction': ('5a4e44', .1, .9, {}),
  'pcb': ('12331c', 0, .4, {}), 'label_white': ('e8e8e4', 0, .5, {}), 'gauge_face': ('0f1012', 0, .6, {}), 'gauge_mark': ('f1f1ec', 0, .5, {}), 'needle': ('e8541a', 0, .4, {}),
@@ -147,7 +148,9 @@ def plate(outline, thick, at=(0, 0, 0), u=(1, 0, 0), v=(0, 0, 1), holes=(), mate
     for h in holes: ln([(h[0] + h[2] * math.cos(TAU * k / 24), h[1] + h[2] * math.sin(TAU * k / 24)) for k in range(24)] if len(h) == 3 and not hasattr(h[0], '__len__') else h)
     t = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(t); me = bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(t)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); u, v = V(u).normalized(), V(v).normalized(); w = u.cross(v); M = Matrix((u, v, w)).transposed().to_4x4(); M.translation = V(at); me.transform(M)
-    me.materials.clear(); me.materials.append(mat(material)); fix_normals(o); return o
+    me.materials.clear(); me.materials.append(mat(material))
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bm.to_mesh(me); bm.free()      # faces and rim come as loose pieces: weld them, or one face ends up inside out
+    fix_normals(o); return o
 
 def round_poly(pts, r, n=6):
     """2D outline with rounded corners. r: number or list per corner."""
@@ -283,6 +286,6 @@ def export(system):
         c = [o.matrix_world @ v.co for v in o.data.vertices]; rep[p] = {'tris': tris(o), 'min': [round(min(v[i] for v in c), 4) for i in range(3)], 'max': [round(max(v[i] for v in c), 4) for i in range(3)]}
     fine = system in ('body', 'glass', 'lights')          # glossy surfaces show rounding, the rest does not
     f = os.path.join(out, system + '.glb'); tmp = os.path.join(out, '.' + system + '.tmp.glb')
-    bpy.ops.export_scene.gltf(filepath=tmp, export_format='GLB', export_yup=True, export_apply=False, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6, export_draco_position_quantization=15 if fine else 13, export_draco_normal_quantization=10 if fine else 8, export_draco_texcoord_quantization=11, export_materials='EXPORT', export_animations=False, export_extras=True)
+    bpy.ops.export_scene.gltf(filepath=tmp, export_format='GLB', export_yup=True, export_apply=False, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6, export_draco_position_quantization=15 if fine else 13, export_draco_normal_quantization=14 if system == 'body' else 10 if fine else 8, export_draco_texcoord_quantization=11, export_materials='EXPORT', export_animations=False, export_extras=True)
     os.replace(tmp, f); json.dump(rep, open(os.path.join(out, system + '.json'), 'w'))
     print(f'{system}: {len(PARTS)} parts, {sum(r["tris"] for r in rep.values())} triangles, {os.path.getsize(f) / 1e6:.2f} MB')

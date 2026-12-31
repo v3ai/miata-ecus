@@ -22,11 +22,11 @@
     "su_arblink_fl"
    ],
    "off": [
-    0.707,
-    0.0,
-    -0.707
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 6,
+   "step": 3,
    "sure": "measured",
    "anim": {
     "k": "swing",
@@ -69,11 +69,11 @@
     "su_arblink_fr"
    ],
    "off": [
-    -0.707,
-    0.0,
-    -0.707
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 6,
+   "step": 3,
    "sure": "measured",
    "anim": {
     "k": "swing",
@@ -97,7 +97,7 @@
   "su_arm_lower_rl": {
    "name": "Rear lower arm, left",
    "group": "Rear corner, left",
-   "what": "The wide H-shaped lower wishbone of the rear wheel: two pressed halves welded at a flange, with a well for the damper and round holes for lightness.",
+   "what": "The wide H-shaped lower wishbone of the rear wheel: two pressed halves welded at a flange, with a well for the damper, a long opening under it and round dents that stiffen the sheet.",
    "how": "Two bushes far apart at the subframe and two at the upright let it swing up and down but stop the wheel from steering or twisting. That is why the rear needs no extra toe link. The damper stands in the D-shaped well behind the half shaft.",
    "fails": "Bent by kerbs; the rear toe then runs out of the range of the cams.",
    "specs": [
@@ -147,7 +147,7 @@
   "su_arm_lower_rr": {
    "name": "Rear lower arm, right",
    "group": "Rear corner, right",
-   "what": "The wide H-shaped lower wishbone of the rear wheel: two pressed halves welded at a flange, with a well for the damper and round holes for lightness.",
+   "what": "The wide H-shaped lower wishbone of the rear wheel: two pressed halves welded at a flange, with a well for the damper, a long opening under it and round dents that stiffen the sheet.",
    "how": "Two bushes far apart at the subframe and two at the upright let it swing up and down but stop the wheel from steering or twisting. That is why the rear needs no extra toe link. The damper stands in the D-shaped well behind the half shaft.",
    "fails": "Bent by kerbs; the rear toe then runs out of the range of the cams.",
    "specs": [
@@ -223,11 +223,11 @@
     "su_upright_fl"
    ],
    "off": [
-    0.707,
-    0.0,
-    0.707
+    -0.196,
+    0.079,
+    0.977
    ],
-   "step": 6,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "swing",
@@ -278,11 +278,11 @@
     "su_upright_fr"
    ],
    "off": [
-    -0.707,
-    0.0,
-    0.707
+    0.196,
+    0.079,
+    0.977
    ],
-   "step": 6,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "swing",
@@ -383,7 +383,7 @@
   "su_cambolt_lower_front_fl": {
    "name": "Alignment cam bolt, front lower arm, front, left",
    "group": "Front corner, left",
-   "what": "Bolt with an off-centre round plate at its head and another one under the nut, through the front eye of the lower arm.",
+   "what": "Bolt with an off-centre round plate at its head, through the front eye of the lower arm.",
    "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
    "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
    "specs": [
@@ -401,20 +401,45 @@
    "with": [
     "su_subframe_f",
     "su_arm_lower_fl",
-    "su_bush_lower_front_fl"
+    "su_bush_lower_front_fl",
+    "su_camnut_lower_front_fl"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_fl": {
+   "name": "Nut: alignment cam bolt, front lower arm, front, left",
+   "group": "Front corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–112 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_fl",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_cambolt_lower_front_fr": {
    "name": "Alignment cam bolt, front lower arm, front, right",
    "group": "Front corner, right",
-   "what": "Bolt with an off-centre round plate at its head and another one under the nut, through the front eye of the lower arm.",
+   "what": "Bolt with an off-centre round plate at its head, through the front eye of the lower arm.",
    "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
    "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
    "specs": [
@@ -432,14 +457,39 @@
    "with": [
     "su_subframe_f",
     "su_arm_lower_fr",
-    "su_bush_lower_front_fr"
+    "su_bush_lower_front_fr",
+    "su_camnut_lower_front_fr"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_fr": {
+   "name": "Nut: alignment cam bolt, front lower arm, front, right",
+   "group": "Front corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–112 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_fr",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bush_upper_rear_fl": {
@@ -521,7 +571,7 @@
   "su_cambolt_lower_rear_fl": {
    "name": "Alignment cam bolt, front lower arm, rear, left",
    "group": "Front corner, left",
-   "what": "Bolt with an off-centre round plate at its head and another one under the nut, through the rear eye of the lower arm.",
+   "what": "Bolt with an off-centre round plate at its head, through the rear eye of the lower arm.",
    "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
    "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
    "specs": [
@@ -539,20 +589,45 @@
    "with": [
     "su_subframe_f",
     "su_arm_lower_fl",
-    "su_bush_lower_rear_fl"
+    "su_bush_lower_rear_fl",
+    "su_camnut_lower_rear_fl"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_fl": {
+   "name": "Nut: alignment cam bolt, front lower arm, rear, left",
+   "group": "Front corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–112 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_fl",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_cambolt_lower_rear_fr": {
    "name": "Alignment cam bolt, front lower arm, rear, right",
    "group": "Front corner, right",
-   "what": "Bolt with an off-centre round plate at its head and another one under the nut, through the rear eye of the lower arm.",
+   "what": "Bolt with an off-centre round plate at its head, through the rear eye of the lower arm.",
    "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
    "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
    "specs": [
@@ -570,20 +645,45 @@
    "with": [
     "su_subframe_f",
     "su_arm_lower_fr",
-    "su_bush_lower_rear_fr"
+    "su_bush_lower_rear_fr",
+    "su_camnut_lower_rear_fr"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_fr": {
+   "name": "Nut: alignment cam bolt, front lower arm, rear, right",
+   "group": "Front corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–112 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_fr",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bolt_upper_fl": {
    "name": "Long bolt of the front upper arm, left",
    "group": "Front corner, left",
-   "what": "One long bolt with two big washers and a nut, right through both bushes and the subframe tower.",
+   "what": "One long bolt with a big washer under its head, right through both bushes and the subframe tower.",
    "how": "It is the hinge pin of the upper arm. Nut and head press the steel sleeves of both bushes against the bosses of the tower, so the bolt itself never turns while driving.",
    "specs": [
     [
@@ -594,20 +694,45 @@
    ],
    "with": [
     "su_arm_upper_fl",
-    "su_subframe_f"
+    "su_subframe_f",
+    "su_nut_upper_fl"
    ],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.996,
+    0.088
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_fl": {
+   "name": "Nut: long bolt of the front upper arm, left",
+   "group": "Front corner, left",
+   "what": "Nut, spring washer and big washer at the rear end of the long bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "118–137 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_fl",
+    "su_arm_upper_fl"
+   ],
+   "off": [
+    0.0,
+    0.996,
+    -0.088
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bolt_upper_fr": {
    "name": "Long bolt of the front upper arm, right",
    "group": "Front corner, right",
-   "what": "One long bolt with two big washers and a nut, right through both bushes and the subframe tower.",
+   "what": "One long bolt with a big washer under its head, right through both bushes and the subframe tower.",
    "how": "It is the hinge pin of the upper arm. Nut and head press the steel sleeves of both bushes against the bosses of the tower, so the bolt itself never turns while driving.",
    "specs": [
     [
@@ -618,14 +743,39 @@
    ],
    "with": [
     "su_arm_upper_fr",
-    "su_subframe_f"
+    "su_subframe_f",
+    "su_nut_upper_fr"
    ],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.996,
+    0.088
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_fr": {
+   "name": "Nut: long bolt of the front upper arm, right",
+   "group": "Front corner, right",
+   "what": "Nut, spring washer and big washer at the rear end of the long bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "118–137 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_fr",
+    "su_arm_upper_fr"
+   ],
+   "off": [
+    0.0,
+    0.996,
+    -0.088
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_balljoint_upper_fl": {
@@ -647,11 +797,11 @@
     "su_ballseat_upper_fl"
    ],
    "off": [
-    0.707,
     0.0,
-    0.707
+    -1.0,
+    0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "ride": "su_arm_upper_fl"
   },
@@ -674,11 +824,11 @@
     "su_ballseat_upper_fr"
    ],
    "off": [
-    -0.707,
     0.0,
-    0.707
+    -1.0,
+    0.0
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos",
    "ride": "su_arm_upper_fr"
   },
@@ -693,11 +843,11 @@
     "su_ballstud_upper_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.196,
+    0.079,
+    0.977
    ],
-   "step": 10,
+   "step": 6,
    "sure": "estimate",
    "ride": "su_arm_upper_fl"
   },
@@ -712,11 +862,11 @@
     "su_ballstud_upper_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.196,
+    0.079,
+    0.977
    ],
-   "step": 10,
+   "step": 6,
    "sure": "estimate",
    "ride": "su_arm_upper_fr"
   },
@@ -731,11 +881,11 @@
     "su_ballnut_upper_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 9,
+   "step": 7,
    "sure": "photos",
    "ride": "su_upright_fl"
   },
@@ -750,11 +900,11 @@
     "su_ballnut_upper_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 9,
+   "step": 7,
    "sure": "photos",
    "ride": "su_upright_fr"
   },
@@ -768,9 +918,9 @@
     "su_balljoint_upper_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.196,
+    -0.079,
+    -0.977
    ],
    "step": 8,
    "sure": "photos",
@@ -786,9 +936,9 @@
     "su_balljoint_upper_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.196,
+    -0.079,
+    -0.977
    ],
    "step": 8,
    "sure": "photos",
@@ -811,11 +961,11 @@
     "su_upright_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.981,
+    -0.016,
+    -0.195
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos",
    "ride": "su_upright_fl"
   },
@@ -836,11 +986,11 @@
     "su_upright_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.981,
+    -0.016,
+    -0.195
    ],
-   "step": 5,
+   "step": 9,
    "sure": "photos",
    "ride": "su_upright_fr"
   },
@@ -863,11 +1013,11 @@
     "su_ballseat_lower_fl"
    ],
    "off": [
-    0.707,
-    0.0,
-    -0.707
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "ride": "su_arm_lower_fl"
   },
@@ -890,11 +1040,11 @@
     "su_ballseat_lower_fr"
    ],
    "off": [
-    -0.707,
-    0.0,
-    -0.707
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 7,
+   "step": 4,
    "sure": "photos",
    "ride": "su_arm_lower_fr"
   },
@@ -909,11 +1059,11 @@
     "su_ballstud_lower_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 10,
+   "step": 5,
    "sure": "estimate",
    "ride": "su_arm_lower_fl"
   },
@@ -928,11 +1078,11 @@
     "su_ballstud_lower_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 10,
+   "step": 5,
    "sure": "estimate",
    "ride": "su_arm_lower_fr"
   },
@@ -947,11 +1097,11 @@
     "su_ballnut_lower_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 9,
+   "step": 6,
    "sure": "photos",
    "ride": "su_upright_fl"
   },
@@ -966,11 +1116,11 @@
     "su_ballnut_lower_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 9,
+   "step": 6,
    "sure": "photos",
    "ride": "su_upright_fr"
   },
@@ -984,11 +1134,11 @@
     "su_balljoint_lower_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 8,
+   "step": 7,
    "sure": "photos",
    "ride": "su_arm_lower_fl"
   },
@@ -1002,11 +1152,11 @@
     "su_balljoint_lower_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.196,
+    -0.079,
+    -0.977
    ],
-   "step": 8,
+   "step": 7,
    "sure": "photos",
    "ride": "su_arm_lower_fr"
   },
@@ -1027,11 +1177,11 @@
     "su_upright_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.981,
+    -0.016,
+    -0.195
    ],
-   "step": 5,
+   "step": 8,
    "sure": "photos",
    "ride": "su_upright_fl"
   },
@@ -1052,11 +1202,11 @@
     "su_upright_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.981,
+    -0.016,
+    -0.195
    ],
-   "step": 5,
+   "step": 8,
    "sure": "photos",
    "ride": "su_upright_fr"
   },
@@ -1074,7 +1224,7 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos",
    "ride": "su_arm_lower_fl"
   },
@@ -1092,7 +1242,7 @@
     1.0,
     0.0
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos",
    "ride": "su_arm_lower_fr"
   },
@@ -1110,14 +1260,40 @@
    ],
    "with": [
     "su_damper_body_fl",
-    "su_arm_lower_fl"
+    "su_arm_lower_fl",
+    "su_nut_damper_fl"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_fl"
+  },
+  "su_nut_damper_fl": {
+   "name": "Nut: front damper lower bolt, left",
+   "group": "Front corner, left",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–93 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_fl",
+    "su_damper_body_fl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_fl"
   },
@@ -1135,14 +1311,40 @@
    ],
    "with": [
     "su_damper_body_fr",
-    "su_arm_lower_fr"
+    "su_arm_lower_fr",
+    "su_nut_damper_fr"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_fr"
+  },
+  "su_nut_damper_fr": {
+   "name": "Nut: front damper lower bolt, right",
+   "group": "Front corner, right",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–93 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_fr",
+    "su_damper_body_fr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_fr"
   },
@@ -1177,11 +1379,11 @@
     "br_bracket_fl"
    ],
    "off": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 12,
    "sure": "photos",
    "anim": [
     {
@@ -1254,11 +1456,11 @@
     "br_bracket_fr"
    ],
    "off": [
-    -1.0,
+    1.0,
     0.0,
     0.0
    ],
-   "step": 5,
+   "step": 12,
    "sure": "photos",
    "anim": [
     {
@@ -1621,7 +1823,7 @@
   "su_cambolt_lower_front_rl": {
    "name": "Alignment cam bolt, rear lower arm, front, left",
    "group": "Rear corner, left",
-   "what": "Bolt with an off-centre plate at both ends in the front leg of the rear subframe.",
+   "what": "Bolt with an off-centre round plate at its head in the front leg of the rear subframe.",
    "how": "Turning it shifts the inner eye of the arm sideways. Moving both cams alike changes camber, moving them against each other changes toe.",
    "fails": "Rusts into the bush sleeve.",
    "specs": [
@@ -1639,20 +1841,45 @@
    "with": [
     "su_subframe_r",
     "su_arm_lower_rl",
-    "su_bush_lower_front_rl"
+    "su_bush_lower_front_rl",
+    "su_camnut_lower_front_rl"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_rl": {
+   "name": "Nut: alignment cam bolt, rear lower arm, front, left",
+   "group": "Rear corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–95 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_rl",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_cambolt_lower_front_rr": {
    "name": "Alignment cam bolt, rear lower arm, front, right",
    "group": "Rear corner, right",
-   "what": "Bolt with an off-centre plate at both ends in the front leg of the rear subframe.",
+   "what": "Bolt with an off-centre round plate at its head in the front leg of the rear subframe.",
    "how": "Turning it shifts the inner eye of the arm sideways. Moving both cams alike changes camber, moving them against each other changes toe.",
    "fails": "Rusts into the bush sleeve.",
    "specs": [
@@ -1670,14 +1897,39 @@
    "with": [
     "su_subframe_r",
     "su_arm_lower_rr",
-    "su_bush_lower_front_rr"
+    "su_bush_lower_front_rr",
+    "su_camnut_lower_front_rr"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_rr": {
+   "name": "Nut: alignment cam bolt, rear lower arm, front, right",
+   "group": "Rear corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–95 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_rr",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bush_lower_outerfront_rl": {
@@ -1757,7 +2009,7 @@
   "su_bolt_upper_front_rl": {
    "name": "Rear upper arm inner bolt, front, left",
    "group": "Rear corner, left",
-   "what": "Bolt with nut and spring washer through two ears of the rear subframe.",
+   "what": "Bolt through two ears of the rear subframe.",
    "how": "It is the hinge pin of the upper arm. It clamps the bush sleeve, so only the rubber moves.",
    "specs": [
     [
@@ -1768,20 +2020,45 @@
    ],
    "with": [
     "su_subframe_r",
-    "su_arm_upper_rl"
+    "su_arm_upper_rl",
+    "su_nut_upper_front_rl"
    ],
    "off": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_front_rl": {
+   "name": "Nut: rear upper arm inner bolt, front, left",
+   "group": "Rear corner, left",
+   "what": "Nut and spring washer on the end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_front_rl",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bolt_upper_front_rr": {
    "name": "Rear upper arm inner bolt, front, right",
    "group": "Rear corner, right",
-   "what": "Bolt with nut and spring washer through two ears of the rear subframe.",
+   "what": "Bolt through two ears of the rear subframe.",
    "how": "It is the hinge pin of the upper arm. It clamps the bush sleeve, so only the rubber moves.",
    "specs": [
     [
@@ -1792,14 +2069,39 @@
    ],
    "with": [
     "su_subframe_r",
-    "su_arm_upper_rr"
+    "su_arm_upper_rr",
+    "su_nut_upper_front_rr"
    ],
    "off": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_front_rr": {
+   "name": "Nut: rear upper arm inner bolt, front, right",
+   "group": "Rear corner, right",
+   "what": "Nut and spring washer on the end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_front_rr",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bush_lower_rear_rl": {
@@ -1843,7 +2145,7 @@
   "su_cambolt_lower_rear_rl": {
    "name": "Alignment cam bolt, rear lower arm, rear, left",
    "group": "Rear corner, left",
-   "what": "Bolt with an off-centre plate at both ends in the rear leg of the rear subframe.",
+   "what": "Bolt with an off-centre round plate at its head in the rear leg of the rear subframe.",
    "how": "Turning it shifts the inner eye of the arm sideways. Moving both cams alike changes camber, moving them against each other changes toe.",
    "fails": "Rusts into the bush sleeve.",
    "specs": [
@@ -1861,20 +2163,45 @@
    "with": [
     "su_subframe_r",
     "su_arm_lower_rl",
-    "su_bush_lower_rear_rl"
+    "su_bush_lower_rear_rl",
+    "su_camnut_lower_rear_rl"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_rl": {
+   "name": "Nut: alignment cam bolt, rear lower arm, rear, left",
+   "group": "Rear corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–95 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_rl",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_cambolt_lower_rear_rr": {
    "name": "Alignment cam bolt, rear lower arm, rear, right",
    "group": "Rear corner, right",
-   "what": "Bolt with an off-centre plate at both ends in the rear leg of the rear subframe.",
+   "what": "Bolt with an off-centre round plate at its head in the rear leg of the rear subframe.",
    "how": "Turning it shifts the inner eye of the arm sideways. Moving both cams alike changes camber, moving them against each other changes toe.",
    "fails": "Rusts into the bush sleeve.",
    "specs": [
@@ -1892,14 +2219,39 @@
    "with": [
     "su_subframe_r",
     "su_arm_lower_rr",
-    "su_bush_lower_rear_rr"
+    "su_bush_lower_rear_rr",
+    "su_camnut_lower_rear_rr"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_rr": {
+   "name": "Nut: alignment cam bolt, rear lower arm, rear, right",
+   "group": "Rear corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–95 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_rr",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bush_lower_outerrear_rl": {
@@ -1979,7 +2331,7 @@
   "su_bolt_upper_rear_rl": {
    "name": "Rear upper arm inner bolt, rear, left",
    "group": "Rear corner, left",
-   "what": "Bolt with nut and spring washer through two ears of the rear subframe.",
+   "what": "Bolt through two ears of the rear subframe.",
    "how": "It is the hinge pin of the upper arm. It clamps the bush sleeve, so only the rubber moves.",
    "specs": [
     [
@@ -1990,20 +2342,45 @@
    ],
    "with": [
     "su_subframe_r",
-    "su_arm_upper_rl"
+    "su_arm_upper_rl",
+    "su_nut_upper_rear_rl"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_rear_rl": {
+   "name": "Nut: rear upper arm inner bolt, rear, left",
+   "group": "Rear corner, left",
+   "what": "Nut and spring washer on the end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_rear_rl",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bolt_upper_rear_rr": {
    "name": "Rear upper arm inner bolt, rear, right",
    "group": "Rear corner, right",
-   "what": "Bolt with nut and spring washer through two ears of the rear subframe.",
+   "what": "Bolt through two ears of the rear subframe.",
    "how": "It is the hinge pin of the upper arm. It clamps the bush sleeve, so only the rubber moves.",
    "specs": [
     [
@@ -2014,14 +2391,39 @@
    ],
    "with": [
     "su_subframe_r",
-    "su_arm_upper_rr"
+    "su_arm_upper_rr",
+    "su_nut_upper_rear_rr"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 7,
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_nut_upper_rear_rr": {
+   "name": "Nut: rear upper arm inner bolt, rear, right",
+   "group": "Rear corner, right",
+   "what": "Nut and spring washer on the end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_rear_rr",
+    "su_subframe_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "su_bolt_outer_rl": {
@@ -2039,14 +2441,40 @@
    ],
    "with": [
     "su_arm_lower_rl",
-    "su_upright_rl"
+    "su_upright_rl",
+    "su_nut_outer_rl"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 6,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_rl"
+  },
+  "su_nut_outer_rl": {
+   "name": "Nut: long bolt of the rear lower arm, left",
+   "group": "Rear corner, left",
+   "what": "Nut and washer at the rear end of the long bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "63–74 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_outer_rl",
+    "su_arm_lower_rl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_rl"
   },
@@ -2065,14 +2493,40 @@
    ],
    "with": [
     "su_arm_lower_rr",
-    "su_upright_rr"
+    "su_upright_rr",
+    "su_nut_outer_rr"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 6,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_rr"
+  },
+  "su_nut_outer_rr": {
+   "name": "Nut: long bolt of the rear lower arm, right",
+   "group": "Rear corner, right",
+   "what": "Nut and washer at the rear end of the long bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "63–74 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_outer_rr",
+    "su_arm_lower_rr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_rr"
   },
@@ -2090,14 +2544,40 @@
    ],
    "with": [
     "su_damper_body_rl",
-    "su_arm_lower_rl"
+    "su_arm_lower_rl",
+    "su_nut_damper_rl"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_rl"
+  },
+  "su_nut_damper_rl": {
+   "name": "Nut: rear damper lower bolt, left",
+   "group": "Rear corner, left",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–93 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_rl",
+    "su_damper_body_rl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_rl"
   },
@@ -2115,14 +2595,40 @@
    ],
    "with": [
     "su_damper_body_rr",
-    "su_arm_lower_rr"
+    "su_arm_lower_rr",
+    "su_nut_damper_rr"
    ],
    "off": [
     0.0,
     1.0,
     0.0
    ],
-   "step": 4,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_rr"
+  },
+  "su_nut_damper_rr": {
+   "name": "Nut: rear damper lower bolt, right",
+   "group": "Rear corner, right",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "73–93 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_rr",
+    "su_damper_body_rr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_lower_rr"
   },
@@ -2149,9 +2655,9 @@
     "su_upright_rl"
    ],
    "off": [
-    0.707,
     0.0,
-    0.707
+    0.0,
+    1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -2198,9 +2704,9 @@
     "su_upright_rr"
    ],
    "off": [
-    -0.707,
     0.0,
-    0.707
+    0.0,
+    1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -2265,7 +2771,7 @@
   "su_bolt_upper_outer_rl": {
    "name": "Rear upper arm outer bolt, left",
    "group": "Rear corner, left",
-   "what": "Bolt, washer and nut through the fork of the upper arm.",
+   "what": "Bolt through the fork of the upper arm.",
    "how": "It clamps the sleeve of the upright's bush between the two cheeks of the fork.",
    "specs": [
     [
@@ -2276,21 +2782,47 @@
    ],
    "with": [
     "su_arm_upper_rl",
-    "su_upright_rl"
+    "su_upright_rl",
+    "su_nut_upper_outer_rl"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 6,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_upper_rl"
+  },
+  "su_nut_upper_outer_rl": {
+   "name": "Nut: rear upper arm outer bolt, left",
+   "group": "Rear corner, left",
+   "what": "Nut and washer at the rear end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_outer_rl",
+    "su_arm_upper_rl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_upper_rl"
   },
   "su_bolt_upper_outer_rr": {
    "name": "Rear upper arm outer bolt, right",
    "group": "Rear corner, right",
-   "what": "Bolt, washer and nut through the fork of the upper arm.",
+   "what": "Bolt through the fork of the upper arm.",
    "how": "It clamps the sleeve of the upright's bush between the two cheeks of the fork.",
    "specs": [
     [
@@ -2301,14 +2833,40 @@
    ],
    "with": [
     "su_arm_upper_rr",
-    "su_upright_rr"
+    "su_upright_rr",
+    "su_nut_upper_outer_rr"
    ],
    "off": [
     0.0,
     -1.0,
     0.0
    ],
-   "step": 6,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_upper_rr"
+  },
+  "su_nut_upper_outer_rr": {
+   "name": "Nut: rear upper arm outer bolt, right",
+   "group": "Rear corner, right",
+   "what": "Nut and washer at the rear end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "47–66 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_upper_outer_rr",
+    "su_arm_upper_rr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arm_upper_rr"
   },
@@ -2540,7 +3098,7 @@
     "su_circlip_rl"
    ],
    "off": [
-    -1.0,
+    1.0,
     0.0,
     0.0
    ],
@@ -2572,7 +3130,7 @@
     "su_circlip_rr"
    ],
    "off": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
@@ -2669,14 +3227,52 @@
     "su_arm_lower_fl",
     "su_damper_bush_fl",
     "su_damper_tube_fl",
-    "su_spring_fl"
+    "su_spring_fl",
+    "su_damper_cap_fl"
    ],
    "off": [
-    0.958,
-    0.0,
-    0.287
+    0.149,
+    -0.068,
+    -0.986
    ],
-   "step": 4,
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.208
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fl": {
+   "name": "Front damper upper edge, left",
+   "group": "Front damper and spring, left",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_fl",
+    "su_damper_seal_fl",
+    "su_damper_guide_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -2715,14 +3311,52 @@
     "su_arm_lower_fr",
     "su_damper_bush_fr",
     "su_damper_tube_fr",
-    "su_spring_fr"
+    "su_spring_fr",
+    "su_damper_cap_fr"
    ],
    "off": [
-    -0.958,
-    0.0,
-    0.287
+    -0.149,
+    -0.068,
+    -0.986
    ],
-   "step": 4,
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.208
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fr": {
+   "name": "Front damper upper edge, right",
+   "group": "Front damper and spring, right",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_fr",
+    "su_damper_seal_fr",
+    "su_damper_guide_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -2793,11 +3427,11 @@
     "su_damper_basevalve_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 8,
+   "step": 11,
    "sure": "estimate",
    "ride": "su_damper_body_fl"
   },
@@ -2812,11 +3446,11 @@
     "su_damper_basevalve_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 8,
+   "step": 11,
    "sure": "estimate",
    "ride": "su_damper_body_fr"
   },
@@ -2830,11 +3464,11 @@
     "su_damper_body_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 9,
+   "step": 12,
    "sure": "estimate",
    "ride": "su_damper_body_fl"
   },
@@ -2848,11 +3482,11 @@
     "su_damper_body_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 9,
+   "step": 12,
    "sure": "estimate",
    "ride": "su_damper_body_fr"
   },
@@ -2867,11 +3501,11 @@
     "su_damper_seal_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 8,
    "sure": "estimate",
    "ride": "su_damper_body_fl"
   },
@@ -2886,11 +3520,11 @@
     "su_damper_seal_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 8,
    "sure": "estimate",
    "ride": "su_damper_body_fr"
   },
@@ -2905,9 +3539,9 @@
     "su_damper_guide_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
    "step": 7,
    "sure": "estimate",
@@ -2924,9 +3558,9 @@
     "su_damper_guide_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
    "step": 7,
    "sure": "estimate",
@@ -2944,11 +3578,11 @@
     "su_topnut_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 9,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -2982,11 +3616,11 @@
     "su_topnut_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 9,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3018,11 +3652,11 @@
     "su_damper_tube_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 10,
    "sure": "estimate",
    "ride": "su_damper_rod_fl"
   },
@@ -3036,11 +3670,11 @@
     "su_damper_tube_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 10,
    "sure": "estimate",
    "ride": "su_damper_rod_fr"
   },
@@ -3079,11 +3713,11 @@
     "su_topmount_fl"
    ],
    "off": [
-    0.857,
-    0.0,
-    0.514
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 5,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "link",
@@ -3141,11 +3775,11 @@
     "su_topmount_fr"
    ],
    "off": [
-    -0.857,
-    0.0,
-    0.514
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 5,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "link",
@@ -3178,11 +3812,11 @@
     "su_damper_body_fl"
    ],
    "off": [
-    0.958,
-    0.0,
-    0.287
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos",
    "ride": "su_damper_body_fl"
   },
@@ -3196,11 +3830,11 @@
     "su_damper_body_fr"
    ],
    "off": [
-    -0.958,
-    0.0,
-    0.287
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos",
    "ride": "su_damper_body_fr"
   },
@@ -3214,11 +3848,11 @@
     "su_topmount_fl"
    ],
    "off": [
-    0.894,
-    0.0,
-    0.447
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos"
   },
   "su_springrubber_fr": {
@@ -3231,11 +3865,11 @@
     "su_topmount_fr"
    ],
    "off": [
-    -0.894,
-    0.0,
-    0.447
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos"
   },
   "su_topmount_fl": {
@@ -3261,11 +3895,11 @@
     "su_topnut_fl"
    ],
    "off": [
-    0.928,
-    0.0,
-    -0.371
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "su_topmount_fr": {
@@ -3291,11 +3925,11 @@
     "su_topnut_fr"
    ],
    "off": [
-    -0.928,
-    0.0,
-    -0.371
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "su_topmount_rubber_fl": {
@@ -3309,11 +3943,11 @@
     "su_damper_rod_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 2,
    "sure": "estimate"
   },
   "su_topmount_rubber_fr": {
@@ -3327,11 +3961,11 @@
     "su_damper_rod_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 2,
    "sure": "estimate"
   },
   "su_topnut_fl": {
@@ -3351,11 +3985,11 @@
     "su_topmount_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_topnut_fr": {
@@ -3375,11 +4009,11 @@
     "su_topmount_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_bumpstop_fl": {
@@ -3393,11 +4027,11 @@
     "su_topmount_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 2,
    "sure": "photos"
   },
   "su_bumpstop_fr": {
@@ -3411,11 +4045,11 @@
     "su_topmount_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 7,
+   "step": 2,
    "sure": "photos"
   },
   "su_damper_boot_fl": {
@@ -3430,11 +4064,11 @@
     "su_damper_body_fl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3469,11 +4103,11 @@
     "su_damper_body_fr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.149,
+    0.068,
+    0.986
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3513,14 +4147,52 @@
     "su_arm_lower_rl",
     "su_damper_bush_rl",
     "su_damper_tube_rl",
-    "su_spring_rl"
+    "su_spring_rl",
+    "su_damper_cap_rl"
    ],
    "off": [
-    0.958,
-    0.0,
-    0.287
+    0.191,
+    0.019,
+    -0.981
    ],
-   "step": 4,
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rl",
+     [
+      0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_rl": {
+   "name": "Rear damper upper edge, left",
+   "group": "Rear damper and spring, left",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_rl",
+    "su_damper_seal_rl",
+    "su_damper_guide_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 6,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3559,14 +4231,52 @@
     "su_arm_lower_rr",
     "su_damper_bush_rr",
     "su_damper_tube_rr",
-    "su_spring_rr"
+    "su_spring_rr",
+    "su_damper_cap_rr"
    ],
    "off": [
-    -0.958,
-    0.0,
-    0.287
+    -0.191,
+    0.019,
+    -0.981
    ],
-   "step": 4,
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rr",
+     [
+      -0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_rr": {
+   "name": "Rear damper upper edge, right",
+   "group": "Rear damper and spring, right",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_rr",
+    "su_damper_seal_rr",
+    "su_damper_guide_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 6,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3637,11 +4347,11 @@
     "su_damper_basevalve_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 8,
+   "step": 11,
    "sure": "estimate",
    "ride": "su_damper_body_rl"
   },
@@ -3656,11 +4366,11 @@
     "su_damper_basevalve_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 8,
+   "step": 11,
    "sure": "estimate",
    "ride": "su_damper_body_rr"
   },
@@ -3674,11 +4384,11 @@
     "su_damper_body_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 9,
+   "step": 12,
    "sure": "estimate",
    "ride": "su_damper_body_rl"
   },
@@ -3692,11 +4402,11 @@
     "su_damper_body_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 9,
+   "step": 12,
    "sure": "estimate",
    "ride": "su_damper_body_rr"
   },
@@ -3711,11 +4421,11 @@
     "su_damper_seal_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 8,
    "sure": "estimate",
    "ride": "su_damper_body_rl"
   },
@@ -3730,11 +4440,11 @@
     "su_damper_seal_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 8,
    "sure": "estimate",
    "ride": "su_damper_body_rr"
   },
@@ -3749,9 +4459,9 @@
     "su_damper_guide_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
    "step": 7,
    "sure": "estimate",
@@ -3768,9 +4478,9 @@
     "su_damper_guide_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
    "step": 7,
    "sure": "estimate",
@@ -3788,11 +4498,11 @@
     "su_topnut_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 9,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3826,11 +4536,11 @@
     "su_topnut_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 9,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -3862,11 +4572,11 @@
     "su_damper_tube_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 10,
    "sure": "estimate",
    "ride": "su_damper_rod_rl"
   },
@@ -3880,11 +4590,11 @@
     "su_damper_tube_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 10,
    "sure": "estimate",
    "ride": "su_damper_rod_rr"
   },
@@ -3923,11 +4633,11 @@
     "su_topmount_rl"
    ],
    "off": [
-    0.857,
-    0.0,
-    0.514
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 5,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "link",
@@ -3985,11 +4695,11 @@
     "su_topmount_rr"
    ],
    "off": [
-    -0.857,
-    0.0,
-    0.514
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 5,
+   "step": 4,
    "sure": "measured",
    "anim": {
     "k": "link",
@@ -4022,11 +4732,11 @@
     "su_damper_body_rl"
    ],
    "off": [
-    0.958,
-    0.0,
-    0.287
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos",
    "ride": "su_damper_body_rl"
   },
@@ -4040,11 +4750,11 @@
     "su_damper_body_rr"
    ],
    "off": [
-    -0.958,
-    0.0,
-    0.287
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos",
    "ride": "su_damper_body_rr"
   },
@@ -4058,11 +4768,11 @@
     "su_topmount_rl"
    ],
    "off": [
-    0.894,
-    0.0,
-    0.447
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos"
   },
   "su_springrubber_rr": {
@@ -4075,11 +4785,11 @@
     "su_topmount_rr"
    ],
    "off": [
-    -0.894,
-    0.0,
-    0.447
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 3,
    "sure": "photos"
   },
   "su_topmount_rl": {
@@ -4105,11 +4815,11 @@
     "su_topnut_rl"
    ],
    "off": [
-    0.928,
-    0.0,
-    -0.371
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "su_topmount_rr": {
@@ -4135,11 +4845,11 @@
     "su_topnut_rr"
    ],
    "off": [
-    -0.928,
-    0.0,
-    -0.371
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "su_topmount_rubber_rl": {
@@ -4153,11 +4863,11 @@
     "su_damper_rod_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 2,
    "sure": "estimate"
   },
   "su_topmount_rubber_rr": {
@@ -4171,11 +4881,11 @@
     "su_damper_rod_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 2,
    "sure": "estimate"
   },
   "su_topnut_rl": {
@@ -4195,11 +4905,11 @@
     "su_topmount_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_topnut_rr": {
@@ -4219,11 +4929,11 @@
     "su_topmount_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_bumpstop_rl": {
@@ -4237,11 +4947,11 @@
     "su_topmount_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 3,
    "sure": "photos"
   },
   "su_bumpstop_rr": {
@@ -4255,11 +4965,11 @@
     "su_topmount_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 7,
+   "step": 3,
    "sure": "photos"
   },
   "su_damper_boot_rl": {
@@ -4274,11 +4984,11 @@
     "su_damper_body_rl"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    -0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4313,11 +5023,11 @@
     "su_damper_body_rr"
    ],
    "off": [
-    0.0,
-    0.0,
-    -1.0
+    0.191,
+    -0.019,
+    0.981
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4343,7 +5053,7 @@
   "su_subframe_f": {
    "name": "Front subframe",
    "group": "Subframes",
-   "what": "Welded steel frame under the engine: a cross beam, two hollow towers and two members to the rear.",
+   "what": "Welded steel frame under the engine: a wide pressed plate with a deep bay for the oil pan and a row of holes round it, a cross beam, two hollow towers and two members to the rear.",
    "how": "It carries both front wishbones, the engine mounts and the steering rack, so all these points stay exactly in place to each other. Four studs hold the towers to the body rails, four bolts the rear ends.",
    "fails": "Bent ears after a kerb hit; rust in the seams.",
    "specs": [
@@ -4421,9 +5131,9 @@
     "su_subframe_bolts_f"
    ],
    "off": [
+    1.0,
     0.0,
-    0.0,
-    -1.0
+    0.0
    ],
    "step": 6,
    "sure": "photos"
@@ -4645,14 +5355,15 @@
    "with": [
     "su_arb_f",
     "su_arm_lower_fl",
-    "su_arblink_bolts_fl"
+    "su_arblink_bolt_low_fl",
+    "su_arblink_bolt_up_fl"
    ],
    "off": [
     1.0,
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 3,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4683,14 +5394,15 @@
    "with": [
     "su_arb_f",
     "su_arm_lower_fr",
-    "su_arblink_bolts_fr"
+    "su_arblink_bolt_low_fr",
+    "su_arblink_bolt_up_fr"
    ],
    "off": [
     -1.0,
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 3,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4712,11 +5424,11 @@
     ]
    }
   },
-  "su_arblink_bolts_fl": {
-   "name": "Front anti-roll bar link bolts, left",
+  "su_arblink_bolt_low_fl": {
+   "name": "Front anti-roll bar link, lower bolt, left",
    "group": "Anti-roll bars, left",
-   "what": "Two bolts with nuts, one at the bar, one at the lower arm.",
-   "how": "They clamp the steel sleeves in the bushes of the link. Only the rubber moves.",
+   "what": "Bolt that joins the link to the lower arm.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
    "specs": [
     [
      "Tightening torque",
@@ -4725,23 +5437,76 @@
     ]
    ],
    "with": [
+    "su_arblink_nut_low_fl",
     "su_arblink_fl",
     "su_arm_lower_fl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_fl"
+  },
+  "su_arblink_nut_low_fl": {
+   "name": "Front anti-roll bar link, lower nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut of the lower bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_low_fl",
+    "su_arblink_fl",
+    "su_arm_lower_fl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fl"
+  },
+  "su_arblink_bolt_up_fl": {
+   "name": "Front anti-roll bar link, upper bolt, left",
+   "group": "Anti-roll bars, left",
+   "what": "Bolt that joins the link to the flattened end of the bar.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_up_fl",
+    "su_arblink_fl",
+    "su_arb_f"
    ],
    "off": [
     1.0,
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos",
    "ride": "su_arblink_fl"
   },
-  "su_arblink_bolts_fr": {
-   "name": "Front anti-roll bar link bolts, right",
-   "group": "Anti-roll bars, right",
-   "what": "Two bolts with nuts, one at the bar, one at the lower arm.",
-   "how": "They clamp the steel sleeves in the bushes of the link. Only the rubber moves.",
+  "su_arblink_nut_up_fl": {
+   "name": "Front anti-roll bar link, upper nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut of the upper bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
    "specs": [
     [
      "Tightening torque",
@@ -4750,15 +5515,120 @@
     ]
    ],
    "with": [
-    "su_arblink_fr",
-    "su_arm_lower_fr"
+    "su_arblink_bolt_up_fl",
+    "su_arblink_fl",
+    "su_arb_f"
    ],
    "off": [
     -1.0,
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fl"
+  },
+  "su_arblink_bolt_low_fr": {
+   "name": "Front anti-roll bar link, lower bolt, right",
+   "group": "Anti-roll bars, right",
+   "what": "Bolt that joins the link to the lower arm.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_low_fr",
+    "su_arblink_fr",
+    "su_arm_lower_fr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_fr"
+  },
+  "su_arblink_nut_low_fr": {
+   "name": "Front anti-roll bar link, lower nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut of the lower bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_low_fr",
+    "su_arblink_fr",
+    "su_arm_lower_fr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fr"
+  },
+  "su_arblink_bolt_up_fr": {
+   "name": "Front anti-roll bar link, upper bolt, right",
+   "group": "Anti-roll bars, right",
+   "what": "Bolt that joins the link to the flattened end of the bar.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_up_fr",
+    "su_arblink_fr",
+    "su_arb_f"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_fr"
+  },
+  "su_arblink_nut_up_fr": {
+   "name": "Front anti-roll bar link, upper nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut of the upper bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_up_fr",
+    "su_arblink_fr",
+    "su_arb_f"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arblink_fr"
   },
@@ -4792,8 +5662,8 @@
    ],
    "off": [
     0.0,
-    0.928,
-    -0.371
+    0.0,
+    -1.0
    ],
    "step": 5,
    "sure": "photos",
@@ -4932,14 +5802,15 @@
    "with": [
     "su_arb_r",
     "su_arm_lower_rl",
-    "su_arblink_bolts_rl"
+    "su_arblink_bolt_low_rl",
+    "su_arblink_bolt_up_rl"
    ],
    "off": [
     1.0,
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 3,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4970,14 +5841,15 @@
    "with": [
     "su_arb_r",
     "su_arm_lower_rr",
-    "su_arblink_bolts_rr"
+    "su_arblink_bolt_low_rr",
+    "su_arblink_bolt_up_rr"
    ],
    "off": [
     -1.0,
     0.0,
     0.0
    ],
-   "step": 4,
+   "step": 3,
    "sure": "photos",
    "anim": {
     "k": "link",
@@ -4999,11 +5871,11 @@
     ]
    }
   },
-  "su_arblink_bolts_rl": {
-   "name": "Rear anti-roll bar link bolts, left",
+  "su_arblink_bolt_low_rl": {
+   "name": "Rear anti-roll bar link, lower bolt, left",
    "group": "Anti-roll bars, left",
-   "what": "Two bolts with nuts, one at the bar, one at the lower arm.",
-   "how": "They clamp the steel sleeves in the bushes of the link. Only the rubber moves.",
+   "what": "Bolt that joins the link to the lower arm.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
    "specs": [
     [
      "Tightening torque",
@@ -5012,23 +5884,76 @@
     ]
    ],
    "with": [
+    "su_arblink_nut_low_rl",
     "su_arblink_rl",
     "su_arm_lower_rl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_rl"
+  },
+  "su_arblink_nut_low_rl": {
+   "name": "Rear anti-roll bar link, lower nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut of the lower bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_low_rl",
+    "su_arblink_rl",
+    "su_arm_lower_rl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rl"
+  },
+  "su_arblink_bolt_up_rl": {
+   "name": "Rear anti-roll bar link, upper bolt, left",
+   "group": "Anti-roll bars, left",
+   "what": "Bolt that joins the link to the flattened end of the bar.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_up_rl",
+    "su_arblink_rl",
+    "su_arb_r"
    ],
    "off": [
     1.0,
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos",
    "ride": "su_arblink_rl"
   },
-  "su_arblink_bolts_rr": {
-   "name": "Rear anti-roll bar link bolts, right",
-   "group": "Anti-roll bars, right",
-   "what": "Two bolts with nuts, one at the bar, one at the lower arm.",
-   "how": "They clamp the steel sleeves in the bushes of the link. Only the rubber moves.",
+  "su_arblink_nut_up_rl": {
+   "name": "Rear anti-roll bar link, upper nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut of the upper bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
    "specs": [
     [
      "Tightening torque",
@@ -5037,15 +5962,120 @@
     ]
    ],
    "with": [
+    "su_arblink_bolt_up_rl",
+    "su_arblink_rl",
+    "su_arb_r"
+   ],
+   "off": [
+    -0.986,
+    0.0,
+    -0.168
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rl"
+  },
+  "su_arblink_bolt_low_rr": {
+   "name": "Rear anti-roll bar link, lower bolt, right",
+   "group": "Anti-roll bars, right",
+   "what": "Bolt that joins the link to the lower arm.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_low_rr",
     "su_arblink_rr",
     "su_arm_lower_rr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_rr"
+  },
+  "su_arblink_nut_low_rr": {
+   "name": "Rear anti-roll bar link, lower nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut of the lower bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_low_rr",
+    "su_arblink_rr",
+    "su_arm_lower_rr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rr"
+  },
+  "su_arblink_bolt_up_rr": {
+   "name": "Rear anti-roll bar link, upper bolt, right",
+   "group": "Anti-roll bars, right",
+   "what": "Bolt that joins the link to the flattened end of the bar.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_nut_up_rr",
+    "su_arblink_rr",
+    "su_arb_r"
    ],
    "off": [
     -1.0,
     0.0,
     0.0
    ],
-   "step": 3,
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arblink_rr"
+  },
+  "su_arblink_nut_up_rr": {
+   "name": "Rear anti-roll bar link, upper nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut of the upper bolt.",
+   "how": "It clamps the steel sleeve in the bush of the link. Only the rubber moves.",
+   "specs": [
+    [
+     "Tightening torque",
+     "37–53 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_bolt_up_rr",
+    "su_arblink_rr",
+    "su_arb_r"
+   ],
+   "off": [
+    0.986,
+    0.0,
+    -0.168
+   ],
+   "step": 1,
    "sure": "photos",
    "ride": "su_arblink_rr"
   },
@@ -5084,7 +6114,7 @@
   "su_rack_housing": {
    "name": "Steering rack housing",
    "group": "Steering rack",
-   "what": "Long housing in front of the axle: an aluminium casting round the pinion on the left and a steel tube to the right.",
+   "what": "Long housing in front of the axle: an aluminium casting round the pinion on the left and a steel tube to the right, painted black in the middle, with the maker’s label.",
    "how": "The rack bar slides in it sideways. The steel tube is at the same time the hydraulic cylinder: oil on one side of the piston helps to push the bar.",
    "fails": "Leaks at the ends collect in the rubber boots.",
    "specs": [
@@ -5122,7 +6152,7 @@
     -0.958,
     -0.287
    ],
-   "step": 7,
+   "step": 12,
    "sure": "photos"
   },
   "su_rack_pipes": {
@@ -5161,10 +6191,10 @@
    ],
    "off": [
     0.0,
-    -0.894,
-    0.447
+    -0.469,
+    0.883
    ],
-   "step": 6,
+   "step": 2,
    "sure": "photos"
   },
   "su_rack_clamp_left": {
@@ -5185,10 +6215,10 @@
    ],
    "off": [
     0.0,
-    -0.857,
-    0.514
+    -0.469,
+    0.883
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_rack_mount_right": {
@@ -5203,10 +6233,10 @@
    ],
    "off": [
     0.0,
-    -0.894,
-    0.447
+    -0.469,
+    0.883
    ],
-   "step": 6,
+   "step": 2,
    "sure": "photos"
   },
   "su_rack_clamp_right": {
@@ -5227,10 +6257,10 @@
    ],
    "off": [
     0.0,
-    -0.857,
-    0.514
+    -0.469,
+    0.883
    ],
-   "step": 5,
+   "step": 1,
    "sure": "photos"
   },
   "su_rack_bar": {
@@ -5257,7 +6287,7 @@
     0.0,
     0.0
    ],
-   "step": 9,
+   "step": 8,
    "sure": "photos",
    "anim": {
     "k": "slide",
@@ -5287,9 +6317,9 @@
     "su_rack_housing"
    ],
    "off": [
-    -1.0,
     0.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 9,
    "sure": "photos",
@@ -5305,9 +6335,9 @@
     "su_rack_piston"
    ],
    "off": [
-    -1.0,
     0.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 10,
    "sure": "photos",
@@ -5329,7 +6359,7 @@
     0.0,
     0.0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "photos"
   },
   "su_rack_holder": {
@@ -5664,9 +6694,9 @@
     "su_tierod_inner_fl"
    ],
    "off": [
-    1.0,
     0.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -5690,9 +6720,9 @@
     "su_tierod_inner_fr"
    ],
    "off": [
-    -1.0,
     0.0,
-    0.0
+    0.0,
+    1.0
    ],
    "step": 6,
    "sure": "photos",
@@ -5815,8 +6845,8 @@
     "su_tierod_end_fl"
    ],
    "off": [
-    1.0,
-    0.0,
+    0.986,
+    0.168,
     0.0
    ],
    "step": 4,
@@ -5840,8 +6870,8 @@
     "su_tierod_end_fr"
    ],
    "off": [
-    -1.0,
-    0.0,
+    -0.986,
+    0.168,
     0.0
    ],
    "step": 4,
@@ -6176,9 +7206,9 @@
     "su_shaft_low"
    ],
    "off": [
+    1.0,
     0.0,
-    0.287,
-    0.958
+    0.0
    ],
    "step": 5,
    "sure": "photos",
@@ -6212,9 +7242,9 @@
     "su_shaft_up"
    ],
    "off": [
-    0.228,
-    0.809,
-    0.541
+    -0.228,
+    -0.809,
+    -0.541
    ],
    "step": 6,
    "sure": "photos",
@@ -6247,9 +7277,9 @@
     "su_column_shaft"
    ],
    "off": [
-    0.228,
-    0.809,
-    0.541
+    0.0,
+    -1.0,
+    0.0
    ],
    "step": 5,
    "sure": "photos",
@@ -6279,11 +7309,11 @@
     "su_column_bearing_low"
    ],
    "off": [
-    0.0,
-    0.946,
+    -0.0,
+    0.945,
     0.326
    ],
-   "step": 7,
+   "step": 8,
    "sure": "photos",
    "anim": {
     "k": "swing",
@@ -6429,21 +7459,55 @@
    "sure": "estimate"
   },
   "su_column_boot": {
-   "name": "Steering shaft boot",
+   "name": "Steering shaft cover and boot",
    "group": "Steering column",
-   "what": "Rubber boot where the steering shaft passes the firewall.",
-   "how": "The shaft turns in its lip. It keeps water, fumes and engine noise out of the cabin.",
+   "what": "Black rubber cover on the firewall where the steering shaft comes through, held by nuts at its lobes, with a soft lip round the shaft.",
+   "how": "The shaft turns in the lip. The cover closes the hole and keeps water, fumes and engine noise out of the cabin.",
    "fails": "A torn boot lets water drip onto the driver's feet.",
    "with": [
     "su_column_shaft"
    ],
    "off": [
-    -0.0,
-    -0.946,
-    -0.326
+    0,
+    1,
+    0
    ],
-   "step": 5,
-   "sure": "estimate"
+   "step": 8,
+   "sure": "photos"
+  },
+  "su_damper_label_fl": {
+   "name": "Damper print, front left",
+   "group": "Front damper and spring, left",
+   "what": "Part number and date of making, printed in white on the damper’s tube.",
+   "how": "It tells which damper is fitted: the car was sold with several kinds. The print wears off first when a damper has been leaking.",
+   "off": [
+    0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "su_damper_body_fl"
+   ],
+   "ride": "su_damper_body_fl"
+  },
+  "su_damper_label_fr": {
+   "name": "Damper print, front right",
+   "group": "Front damper and spring, right",
+   "what": "Part number and date of making, printed in white on the damper’s tube.",
+   "how": "It tells which damper is fitted: the car was sold with several kinds. The print wears off first when a damper has been leaking.",
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "su_damper_body_fr"
+   ],
+   "ride": "su_damper_body_fr"
   }
  }
 }

@@ -4,6 +4,11 @@ Traced from photos of 1996-97 cars and used parts and from the manual's drawings
 from lib import *
 reset()
 X, Y, Z = V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1))
+_part = part
+def part(pid, *o, **k):
+    """Every closed skin turned outwards, so that a cut shows it filled."""
+    return fix_normals(_part(pid, *o, **k))
+def solid(o, t): mod(o, 'SOLIDIFY', thickness=t, offset=0); return apply(o)          # wall for a perforated sheet
 def lerp(a, b, t): return V(a) + (V(b) - V(a)) * t
 
 # ---------- helpers
@@ -26,16 +31,16 @@ def perf(f, nu, nv, k=.32, material='steel', name='perf', cv=False, skip=None):
     return new(name, vs, fs, material)
 def perf_tube(p0, p1, r, nl, na, k=.3, material='steel'):
     p0, p1 = V(p0), V(p1); a, u, w = _frame(p1 - p0)
-    return perf(lambda s, t: lerp(p0, p1, s) + (u * math.cos(TAU * t) + w * math.sin(TAU * t)) * r, nl, na, k, material, cv=True)
+    return solid(perf(lambda s, t: lerp(p0, p1, s) + (u * math.cos(TAU * t) + w * math.sin(TAU * t)) * r, nl, na, k, material, cv=True), .0010)
 def sup(hy, hz, n=2.4, m=48):
     """Superellipse outline."""
     o = []
     for k in range(m): a, b = math.cos(TAU * k / m), math.sin(TAU * k / m); o.append((hy * math.copysign(abs(a) ** (2 / n), a), hz * math.copysign(abs(b) ** (2 / n), b)))
     return o
-def body(ol, stations, at, u, v, ax, material, name='body', cap=True):
+def body(ol, stations, at, u, v, ax, material, name='body', cap=True, closed=False):
     """Loft of one outline along ax. stations: (distance, scale_u, scale_v)."""
     u, v, ax, at = V(u), V(v), V(ax).normalized(), V(at)
-    return loft([[at + ax * d + u * (a * su) + v * (b * sv) for a, b in ol] for d, su, sv in stations], material, name, cap)
+    return loft([[at + ax * d + u * (a * su) + v * (b * sv) for a, b in ol] for d, su, sv in stations], material, name, cap, closed)
 def hex_nut(at, axis, d=.010, m='steel_dark'): return nut(at, axis, d, m)
 def seam(path, r, w=.004, material='exhaust', side=X, only=(1, -1)):
     """Edge flange of a clam-shell pipe: a flat strip on both sides."""
@@ -75,23 +80,26 @@ def decal(s, p, n, up, size, depth=.0012, material='cast_alu'):
     n = V(n).normalized(); v = (V(up) - n * V(up).dot(n)).normalized(); return text(s, V(p) + n * depth * .4, size, v.cross(n), v, depth, material)
 
 # ========================================================= exhaust manifold. Drawn with cylinder 1 at y .075 and the head's face at x .118, then moved to its place
-EX_X = .082; CY = [.075 + .091 * k for k in range(4)]; SH = V((EX_X - .118, CYL_Y[0] - CY[0], 0)); ENGINE = []
+# 1990-93: the manifold of the 1.6. Same drawing, closed up lengthwise like the head (engine_if.y16); no take-off for exhaust gas, scalloped flange, one shield, the only oxygen sensor in its collector (Mazda 1990 manual, B-82 and F-115)
+A16 = YEAR < 1994; import engine_if as EI
+EX_X = .082; SH = V((EX_X - .118, -.120 if A16 else CYL_Y[0] - .075, 0)); wy = (lambda y: EI.y16(y + SH.y) - SH.y) if A16 else (lambda y: y); CY = [wy(.075 + .091 * k) for k in range(4)]; ENGINE = []
 def epart(pid, *o): ENGINE.append(part(pid, *o))
 FX = .118; PZ = .610; GT = .0012; FT = .011; ZU, ZL = .634, .586
-studs = [(y, ZU) for y in (.052, .1475, .2755, .371)] + [(y, ZL) for y in (.052, .108, .2115, .315, .371)]
+studs = [(wy(y), ZU) for y in (.052, .1475, .2755, .371)] + [(wy(y), ZL) for y in (.052, .108, .2115, .315, .371)]
 def port(y, a=.023, b=.015, n=8):      # racetrack opening
     c = a - b; return [(y + c + b * math.cos(t), PZ + b * math.sin(t)) for t in [math.pi * (k / n - .5) for k in range(n + 1)]] + [(y - c + b * math.cos(t), PZ + b * math.sin(t)) for t in [math.pi * (k / n + .5) for k in range(n + 1)]]
-fl = [(.050, .575), (.373, .575), (.383, .585), (.383, .636), (.373, .646), (.050, .646), (.040, .636), (.040, .585)]
-O_ = [plate(fl, FT, (FX + GT + FT / 2, 0, 0), Y, Z, [port(y, .021, .013) for y in CY] + [(y, z, .0047) for y, z in studs] + [(.302, .620, .0105), (.130, .616, .008)], 'cast_iron', .0012)]
-D = V((.22, .53, -.81)).normalized(); XX = (X - D * D.x).normalized(); EE = XX.cross(D).normalized(); C1 = V((.2266, .325, .3735)); CL = .095; C0 = C1 - D * CL; RR = .0198
+mg = round_poly([(wy(a), b) for a, b in [(.041, .586), (.041, .577), (.052, .5755), (.066, .579), (.100, .5765), (.112, .5755), (.122, .582), (.200, .582), (.2115, .5755), (.223, .582), (.303, .582), (.315, .5755), (.324, .5775), (.357, .579), (.371, .5755), (.382, .578), (.383, .588), (.3745, .600), (.3745, .620), (.3825, .630), (.382, .643), (.371, .6455), (.358, .6365), (.288, .6365), (.277, .6455), (.262, .6455), (.258, .638), (.165, .638), (.160, .6455), (.146, .6455), (.135, .6365), (.065, .6365), (.052, .6455), (.041, .643), (.0405, .630), (.0485, .620), (.0485, .600)]], .004, 3)
+fl = mg if A16 else [(.050, .575), (.373, .575), (.383, .585), (.383, .636), (.373, .646), (.050, .646), (.040, .636), (.040, .585)]
+O_ = [plate(fl, FT, (FX + GT + FT / 2, 0, 0), Y, Z, [port(y, .021, .013) for y in CY] + [(y, z, .0047) for y, z in studs] + ([] if A16 else [(.302, .620, .0105), (.130, .616, .008)]), 'cast_iron', .0012)]
+D = V((.22, .53, -.81)).normalized(); XX = (X - D * D.x).normalized(); EE = XX.cross(D).normalized(); C1 = V((.2266, wy(.325), .3735)); CL = .095; C0 = C1 - D * CL; RR = .0198
 en = lambda sx, se: C0 + XX * sx * .0215 + EE * se * .0215
 runs = {1: [(.126, .075, PZ), (.150, .075, PZ), (.183, .084, .612), (.208, .118, .606), (.222, .165, .578), (.2245, .220, .524), en(1, -1)],
         2: [(.126, .166, PZ), (.148, .166, PZ), (.170, .175, .598), (.178, .200, .562), (.1795, .236, .513), en(-1, -1)],
         3: [(.126, .257, PZ), (.146, .257, PZ), (.166, .260, .600), (.175, .270, .570), (.1785, .284, .532), en(-1, 1)],
         4: [(.126, .348, PZ), (.150, .348, PZ), (.186, .338, .6165), (.213, .302, .625), (.2245, .262, .607), (.226, .250, .572), (.2245, .268, .532), en(1, 1)]}
 for i, p in runs.items():
-    q = smooth_path([V(a) for a in p] + [V(p[-1]) + D * .022], 5); O_.append(tube(q, RR, 'exhaust', 20, wall=.0018, name='run'))
-    O_.append(lathe([(0, .0285), (.003, .0275), (.006, .0215), (.007, .0195)], (FX + GT + FT - .0005, CY[i - 1], PZ), X, 28, 'exhaust'))       # weld
+    p = [V((a[0], wy(a[1]), a[2])) for a in p[:-1]] + [p[-1]] if A16 else p; q = smooth_path([V(a) for a in p] + [V(p[-1]) + D * .022], 5); O_.append(tube(q, RR, 'exhaust', 20, wall=.0018, name='run'))
+    O_.append(lathe([(0, .0285), (.003, .0275), (.006, .0215), (.007, .0195), (0, .0195)], (FX + GT + FT - .0005, CY[i - 1], PZ), X, 28, 'exhaust', closed=True))       # weld
 def coll(s, m=56, grow=0):             # collector: four lobes at the inlet, round at the outlet
     f = min(1, s / .085); f = f * f * (3 - 2 * f); c = C0 + D * s; o = []
     for k in range(m):
@@ -101,9 +109,9 @@ def coll(s, m=56, grow=0):             # collector: four lobes at the inlet, rou
             if q > 0: rl = max(rl, b + math.sqrt(q))
         rl = rl * .55 + .0425 * .45; r = rl * (1 - f) + .0285 * f + grow; o.append(c + XX * r * math.cos(t) + EE * r * math.sin(t))
     return o
-O_.append(loft([coll(s) for s in (0, .004, .02, .035, .05, .065, .08, .088, CL)] + [coll(s, grow=-.003) for s in (CL, .08, .05, .02, .004)], 'exhaust', cap=False))
-O_.append(loft([coll(0, grow=-.0005), coll(.0, grow=.0018), coll(.006, grow=.0022), coll(.010, grow=.001)], 'exhaust', cap=False))      # weld bead round the four pipes
-FA = [90, 205, 335]; FR = .044
+O_.append(loft([coll(s) for s in (0, .004, .02, .035, .05, .065, .08, .088, CL)] + [coll(s, grow=-.003) for s in (CL, .08, .05, .02, .004)], 'exhaust', closed=True))
+O_.append(loft([coll(0, grow=-.0005), coll(.0, grow=.0018), coll(.006, grow=.0022), coll(.010, grow=.001)], 'exhaust', closed=True))      # weld bead round the four pipes
+FA = [5, 120, 235] if A16 else [90, 205, 335]; FR = .044
 def fl3(r_ear=.0125, r_mid=.0385, hole=.0275):       # three-stud flange
     o = []
     for q in range(3):
@@ -112,20 +120,21 @@ def fl3(r_ear=.0125, r_mid=.0385, hole=.0275):       # three-stud flange
     return o, [(FR * math.cos(math.radians(a)), FR * math.sin(math.radians(a)), .0054) for a in FA] + [(0, 0, hole)]
 o3, h3 = fl3(); O_.append(plate(o3, .010, C1 + D * .005, XX, EE, h3, 'cast_iron', .0014))
 # take-off for the exhaust gas recirculation: threaded nipple on runner 3
-O_.append(lathe([(0, .0095), (.010, .0095), (.0102, .0125), (.016, .0125), (.0162, .0102)] + [(.0172 + k * .0011, .0108 if k % 2 else .0098) for k in range(14)] + [(.0335, .0098), (.036, .0080), (.036, .0062), (.004, .0062)], (.158, .282, .572), Y, 28, 'steel_dark'))
+if not A16: O_.append(lathe([(0, .0095), (.010, .0095), (.0102, .0125), (.016, .0125), (.0162, .0102)] + [(.0172 + k * .0011, .0108 if k % 2 else .0098) for k in range(14)] + [(.0335, .0098), (.036, .0080), (.036, .0062), (.004, .0062)], (.158, .282, .572), Y, 28, 'steel_dark', closed=True))
 def sk(p):       # the lower end of the shields follows the collector
-    f = max(0, min(1, (.56 - p[2]) / .15)); return V((p[0], p[1] - .022 * f, p[2] - .022 * f))
+    f = max(0, min(1, (.56 - p[2]) / .15)); return V((p[0], wy(p[1]) - .022 * f, p[2] - .022 * f))
 def tab(p, n, w=.022, h=.012, mt='steel_dark'):       # brackets welded on for the heat shield
     n = V(n).normalized(); u = n.cross(V((0, .8, .6))).normalized(); v = n.cross(u); R = Matrix((u, v, n)).transposed(); p = V(p)
     return [box(p + n * h, (w, .018, .0022), mt, .0008, 2, rot=R)] + [box(p + n * h * .45 + u * w * .5 * s, (.0022, .018, h * 1.15), mt, .0008, 2, rot=R) for s in (1, -1)]
-for p, n in (((.190, .092, .6315), (.45, 0, .9)), ((.193, .334, .636), (.45, 0, .9)), ((.243, .200, .546), (1, 0, .2)), (sk((.251, .335, .425)), (1, 0, .3))): O_ += tab(p, n)
-for y in (.078, .2115, .345): O_ += [box((.1465, y, .6485), (.030, .024, .0022), 'steel_dark', .0008, 2), box((.1318, y, .6430), (.0022, .024, .012), 'steel_dark', .0008, 2)]
+for p, n in (((.190, wy(.092), .6315), (.45, 0, .9)), ((.193, wy(.334), .636), (.45, 0, .9)), ((.243, wy(.200), .546), (1, 0, .2)), (sk((.251, .335, .425)), (1, 0, .3)), ((.2310, wy(.272), .631), (.45, 0, .9))): O_ += tab(p, n)
+for y in map(wy, (.078, .2115, .345)): O_ += [box((.1465, y, .6485), (.030, .024, .0022), 'steel_dark', .0008, 2), box((.1318, y, .6430), (.0022, .024, .012), 'steel_dark', .0008, 2)]
+o2p = C0 + D * .066 + EE * .0325; O2E = SH + o2p + EE * .0065
+if A16: O_[-1] = O_[-1]; O_.append(lathe([(-.006, .0135), (.0065, .0125), (.0065, .0092), (-.006, .0092)], o2p, EE, 28, 'exhaust', closed=True))          # threaded boss of the oxygen sensor
 epart('ex_manifold', *O_)
-mg = round_poly([(.041, .586), (.041, .577), (.052, .5755), (.066, .579), (.100, .5765), (.112, .5755), (.122, .582), (.200, .582), (.2115, .5755), (.223, .582), (.303, .582), (.315, .5755), (.324, .5775), (.357, .579), (.371, .5755), (.382, .578), (.383, .588), (.3745, .600), (.3745, .620), (.3825, .630), (.382, .643), (.371, .6455), (.358, .6365), (.288, .6365), (.277, .6455), (.262, .6455), (.258, .638), (.165, .638), (.160, .6455), (.146, .6455), (.135, .6365), (.065, .6365), (.052, .6455), (.041, .643), (.0405, .630), (.0485, .620), (.0485, .600)], .004, 3)
-epart('ex_manifold_gasket', plate(mg, GT, (FX + GT / 2, 0, 0), Y, Z, [port(y) for y in CY] + [(y, z, .0045) for y, z in studs] + [round_poly([(a, .598), (a + .013, .598), (a + .013, .624), (a, .624)], .003) for a in (.114, .296)], 'steel', .0002),
+epart('ex_manifold_gasket', *[plate(mg, t_, (x_, 0, 0), Y, Z, [port(y) for y in CY] + [(y, z, .0045) for y, z in studs] + ([] if A16 else [round_poly([(a, .598), (a + .013, .598), (a + .013, .624), (a, .624)], .003) for a in (.114, .296)]), 'steel', .0002) for x_, t_ in (((FX + GT / 4, GT / 2 - .0001), (FX + GT * .75, GT / 2 - .0001)) if A16 else ((FX + GT / 2, GT),))],
       *[plate(port(y, .0262, .0182), .0018, (FX + GT / 2, 0, 0), Y, Z, [port(y, .0236, .0156)], 'steel_dark', .0004) for y in CY])
 xs = FX + GT + FT
-epart('ex_manifold_nuts', *[join([cyl((FX - .012, y, z), (FX + .028, y, z), .004, 'steel_dark', 14, bevel=.0008), lathe([(0, 0), (0, .0088), (.0016, .0088), (.0022, .0076)], (xs, y, z), X, 24, 'steel_dark'), nut((xs + .0016, y, z), X, .008, 'steel_dark')]) for y, z in studs])
+epart('ex_manifold_nuts', *[join([cyl((FX - .012, y, z), (FX + .028, y, z), .004, 'steel_dark', 14, bevel=.0008), lathe([(0, 0), (0, .0088), (.0016, .0088), (.0022, .0076), (.0022, 0)], (xs, y, z), X, 24, 'steel_dark'), nut((xs + .0016, y, z), X, .008, 'steel_dark')]) for y, z in studs])
 
 # ---------- heat shields of the manifold
 def arch(A, B, x, z=None, n=2.7, cols=15):
@@ -139,20 +148,25 @@ def arch(A, B, x, z=None, n=2.7, cols=15):
 up = [arch((.1420, .026, .651), (.1420, .384, .651), .1435, .651), arch((.1455, .026, .653), (.1455, .384, .653), .147, .653), arch((.148, .030, .655), (.148, .383, .655), .161, .668), arch((.150, .032, .652), (.150, .382, .652), .189, .6785),
       arch((.152, .034, .640), (.152, .381, .640), .224, .668), arch((.154, .040, .618), (.154, .376, .618), .247, .634), arch((.160, .062, .588), (.174, .350, .592), .254, .594), arch((.166, .108, .552), (.176, .346, .566), .258, .553),
       arch((.170, .156, .515), (.170, .349, .543), .260), arch((.174, .190, .484), (.174, .352, .520), .262), arch((.176, .197, .477), (.176, .355, .515), .2585), arch((.182, .232, .436), (.182, .384, .480), .2650), arch((.183, .237, .430), (.183, .390, .474), .2605), arch((.190, .272, .386), (.190, .429, .437), .2670)]
-up = [[sk(q) for q in r] for r in up]; sh = sheet(up, .0011, 'cast_alu', 'shield', 2); apply(sh)
-tg = [surf(sh, (.40, y, 1.05), (-.45, 0, -.9)) for y in (.092, .334)] + [surf(sh, (.6, .2, .546)), surf(sh, V((.6, 0, 0)) + sk((0, .335, .425)))]
-extra = [decal('BPE8', *surf(sh, (.6, .272, .498)), (0, .62, 1), .015), decal('HOT', *surf(sh, (.6, .2115, .642)), Z, .016)]
-p, n = surf(sh, (.6, .2115, .605)); v = (Z - n * n.z).normalized(); u = v.cross(n); RM = Matrix((u, n, v)).transposed()          # raised warning mark: a hand crossed out
-extra += [box(p + u * a + v * b, (.0045, .0022, l), 'cast_alu', .0008, 2, rot=RM) for a, b, l in ((-.0085, .005, .016), (-.003, .007, .020), (.0025, .007, .020), (.008, .005, .017), (.0135, -.004, .010))]
-extra += [box(p + v * -.008, (.020, .0022, .014), 'cast_alu', .0008, 2, rot=RM)] + [box(p + n * .001 + v * -.001, (.0032, .0022, .044), 'cast_alu', .0008, 2, rot=RM @ Matrix.Rotation(s, 3, 'Y')) for s in (.6, -.6)]
-epart('ex_heat_shield_upper', sh, *extra, *[lathe([(-.003, .0145), (-.0005, .0115), (.0006, .0110), (.0006, .0062)], p, n, 24, 'cast_alu') for p, n in tg])
+if A16: up = [[V((q.x + (.055 * (k / 14) ** 3 if r[0].z < .56 else 0), q.y, q.z)) for k, q in enumerate(r)] for r in up]          # the rear edge stays outside, clear of the sensor
+up = [[sk(q) for q in [r[0] + V((-.0015, -.012, -.002))] + r + [r[-1] + V((-.0015, .009, -.002))]] for r in up]; sh = sheet(up, .0011, 'cast_alu', 'shield', 2); apply(sh)
+tg = [surf(sh, (.40, y, 1.05), (-.45, 0, -.9)) for y in map(wy, (.092, .334))] + [surf(sh, (.6, wy(.2), .546)), surf(sh, V((.6, 0, 0)) + sk((0, .335, .425))), surf(sh, V((.231, wy(.272), .631)) + V((.45, 0, .9)) * .4, (-.45, 0, -.9))]
+p, n = surf(sh, (.62, wy(.218), .90), (-.78, 0, -.62)); v = (V((-.6, .25, 1)) - n * n.dot(V((-.6, .25, 1)))).normalized(); u = v.cross(n); extra = []          # raised warning mark at the rear outer side: a crossed-out hand in a frame
+def emb(o):          # laid on the curved sheet
+    apply(o)
+    for q_ in o.data.vertices: a_, b_, h_ = q_.co; at_s, _n = surf(sh, p + u * a_ + v * b_ + n * .05, -n); q_.co = at_s + n * h_
+    return o
+extra.append(emb(tube([(a, b, .0002) for a, b in round_poly([(-.024, -.027), (.024, -.027), (.024, .027), (-.024, .027)], .007, 5)], .0013, 'cast_alu', 8, closed=True)))
+extra += [emb(tube([V((a0, b0, .0002)).lerp(V((a1, b1, .0002)), k / 4) for k in range(5)], .0021, 'cast_alu', 8)) for a0, b0, a1, b1 in ((-.0085, -.002, -.0105, .012), (-.0035, .000, -.0040, .018), (.0015, .000, .0020, .0185), (.0062, -.002, .0078, .015), (.0085, -.011, .0165, .000))]
+extra += [emb(tube([(a, -.0165 + .003 * k, .0002) for k in range(6)], .0024, 'cast_alu', 8)) for a in (-.0065, -.0022, .0022, .0065)] + [emb(tube([V((-.019, s_ * .022, .0010)).lerp(V((.019, -s_ * .022, .0010)), k / 8) for k in range(9)], .0013, 'cast_alu', 8)) for s_ in (1, -1)]
+epart('ex_heat_shield_upper', sh, *extra, *[lathe([(-.003, .0145), (-.0005, .0115), (.0006, .0110), (.0006, .0062), (-.0004, .0062), (-.0040, .0140)], p, n, 24, 'cast_alu', closed=True) for p, n in tg])
 lob = [arch((.178, .214, .457), (.178, .362, .478), .152), arch((.182, .234, .434), (.182, .386, .470), .154), arch((.190, .272, .385), (.190, .431, .438), .170)]
-lob = [[sk(q) for q in r] for r in lob]; ears = []
+lob = [[sk(q) for q in r] for r in lob]; ears = []; mtop = [wy(y) for y in (.078, .2115, .345)]
 ep = [(*sk(q[:3]), *q[3:]) for q in ((.1785, .214, .446, -.78, -.62), (.1885, .258, .392, -.78, -.62), (.1785, .366, .478, .80, .40))]
 for x, y, z, dy, dz in ep:
     e = V((0, dy, dz)).normalized(); ears.append(plate(round_poly([(-.013, -.010), (.013, -.010), (.008, .017), (-.008, .017)], .006, 4), .0014, (x, y, z), X.cross(e), e, [(0, .007, .0034)], 'cast_alu', .0004))
-epart('ex_heat_shield_lower', sheet(lob, .0011, 'cast_alu', 'shield_lo', 2), *ears)
-epart('ex_heat_shield_bolts', *[bolt(p + n * .0008, n, .006, .014, 'steel_dark') for p, n in tg], *[bolt((x + .0013, y + dy * .007, z + dz * .007), X, .006, .012, 'steel_dark') for x, y, z, dy, dz in ep], *[bolt((.1510, y, .6565), Z, .006, .012, 'steel_dark') for y in (.078, .2115, .345)])
+if not A16: epart('ex_heat_shield_lower', sheet(lob, .0011, 'cast_alu', 'shield_lo', 2), *ears)
+epart('ex_heat_shield_bolts', *[bolt(p + n * .0008, n, .006, .014, 'zinc') for p, n in tg], *[bolt((x + .0013, y + dy * .007, z + dz * .007), X, .006, .012, 'steel_dark') for x, y, z, dy, dz in ([] if A16 else ep)], *[bolt((.1510, y, .6565), Z, .006, .012, 'steel_dark') for y in mtop])
 for o in ENGINE: o.data.transform(Matrix.Translation(SH))
 C1 = C1 + SH
 
@@ -162,8 +176,8 @@ go = fl3(.0118, .0375, .0280); part('ex_gasket_manifold_outlet', plate(go[0], .0
 P0 = C1 + D * .0125
 part('ex_manifold_outlet_nuts', *[join([cyl(C1 + D * -.006 + q, C1 + D * .036 + q, .005, 'steel_dark', 14, bevel=.001), ring(P0 + D * .0108 + q, D, .010, .0052, .002, 'steel', 24), hex_nut(P0 + D * .0118 + q, D)]) for a in FA for q in [XX * FR * math.cos(math.radians(a)) + EE * FR * math.sin(math.radians(a))]])
 CATF = V((.090, 1.045, .190)); CATR = V((.080, 1.375, .187)); KL = .330 / .315; CA = (CATR - CATF).normalized()
-fp = fillet_path([P0, P0 + D * .045, (.208, .379, .269), (.200, .555, .170), (.178, .850, .170), (.108, .985, .188), CATF - CA * .004], .150, 9); FPR = .0262       # traced from the side elevation
-O_ = [tube(fp, FPR, 'exhaust', 28, wall=.0016), plate(o3, .009, P0 + D * .0055, XX, EE, h3, 'exhaust', .0014), lathe([(0, .0325), (.004, .030), (.007, .0268)], P0 + D * .0098, D, 32, 'exhaust')]
+fp = fillet_path([P0, P0 + D * .045, (.208, .379, .269), (.200, .555, .170), (.178, .850, .170), (.108, .985, .188), CATF - CA * .004], .150, 9); FPR = .0240 if A16 else .0262       # traced from the side elevation
+O_ = [tube(fp, FPR, 'exhaust', 28, wall=.0016), plate(o3, .009, P0 + D * .0055, XX, EE, h3, 'exhaust', .0014), lathe([(0, .0325), (.004, .030), (.007, .0268), (.007, .0262), (0, .0262)], P0 + D * .0098, D, 32, 'exhaust', closed=True)]
 def resample(pts, y0, y1, step=.03):
     o = []
     for a, b in zip(pts, pts[1:]):
@@ -171,11 +185,12 @@ def resample(pts, y0, y1, step=.03):
         a, b = (a.lerp(b, max(0, (y0 - a.y) / (b.y - a.y))), a.lerp(b, min(1, (y1 - a.y) / (b.y - a.y)))); m = max(1, int((b - a).length / step)); o += [a.lerp(b, k / m) for k in range(m)]; last = b
     return o + [last]
 dense = resample(fp, .565, .92); N = len(dense)       # outer jacket, two halves with their edge flange
-O_ += [tube(dense, [FPR + .0008 + .0047 * min(1, min(i, N - 1 - i) / 1.5) for i in range(N)], 'exhaust', 28, cap=False), seam(dense, FPR + .0055, .006), flange2(CATF - CA * .0045, CA, (.35, 0, 1), .0265, .086, .009), lathe([(0, .0325), (-.004, .030), (-.007, .0268)], CATF - CA * .009, CA, 32, 'exhaust')]
+O_ += [tube(dense, [FPR + .0008 + .0047 * min(1, min(i, N - 1 - i) / 1.5) for i in range(N)], 'cast_alu', 28, wall=.0012), seam(dense, FPR + .0055, .006, 'cast_alu'), flange2(CATF - CA * .0045, CA, (.35, 0, 1), .0265, .086, .009), lathe([(0, .0325), (-.004, .030), (-.007, .0268), (-.007, .0262), (0, .0262)], CATF - CA * .009, CA, 32, 'exhaust', closed=True)]
 def on(path, y):
     i = next(i for i in range(len(path) - 1) if path[i].y <= y <= path[i + 1].y); a, b = path[i], path[i + 1]; return a.lerp(b, (y - a.y) / max(1e-9, b.y - a.y)), (b - a).normalized()
 def boss(c, d, r): return lathe([(r - .004, .0125), (r + .0065, .0125), (r + .0065, .0092), (r - .004, .0092)], c, d, 28, 'exhaust', closed=True)
-fb, ft = on(fp, .405); fdir = V((.02, .20, .97)); fdir = (fdir - ft * fdir.dot(ft)).normalized(); O2F = fb + fdir * (FPR + .0065); O_[0] = cut(O_[0], cyl(fb + fdir * .010, fb + fdir * .05, .0100, 'exhaust', 20)); O_.append(boss(fb, fdir, FPR))
+fb, ft = on(fp, .405); fdir = V((.02, .20, .97)); fdir = (fdir - ft * fdir.dot(ft)).normalized(); O2F = fb + fdir * (FPR + .0065)
+if not A16: O_[0] = cut(O_[0], cyl(fb + fdir * .010, fb + fdir * .05, .0100, 'exhaust', 20)); O_.append(boss(fb, fdir, FPR))
 LY = .437; LG = on(fp, LY)[0]; O_ += [box(LG + V((-.027, 0, .006)), (.012, .030, .024), 'exhaust', .003, 2), nut(LG + V((-.0345, 0, .006)), X, .010, 'exhaust')]       # welded lug for the bracket
 part('ex_front_pipe', *O_)
 bx = LG.x - .0340; by = BELL_Y + .0310; bz = LG.z + .006
@@ -185,26 +200,31 @@ part('ex_front_pipe_bracket', plate(round_poly([(LY + .016, bz - .016), (LY + .0
 # ========================================================= oxygen sensors
 def sensor(k, at, ax, lead, plug_at, plug_ax):
     at = V(at); a, u, w = _frame(ax); L = lambda pr, m='steel', closed=False, seg=32: lathe(pr, at, ax, seg, m, closed=closed); cy = lambda d, r: lambda s, t: at + a * (d[0] + d[1] * s) + (u * math.cos(TAU * t) + w * math.sin(TAU * t)) * r
-    part(f'ex_o2{k}_tube', perf(cy((-.006, -.017), .0062), 3, 10, .30, 'steel', cv=True), L([(-.023, .0062), (-.0238, .0052), (-.0238, .0018)]), perf(cy((-.007, -.015), .0050), 3, 8, .2, 'steel_dark', cv=True))
+    part(f'ex_o2{k}_tube', solid(perf(cy((-.006, -.017), .0062), 3, 10, .30, 'steel', cv=True), .0005), L([(-.0228, .0064), (-.0238, .0053), (-.0238, .0018), (-.0233, .0018), (-.0233, .0050), (-.0228, .0058)], closed=True), solid(perf(cy((-.007, -.015), .0050), 3, 8, .2, 'steel_dark', cv=True), .0005))
     prof = [(-.006, .0066), (-.006, .0086)] + [(-.0055 + .0008 * i, .0088 if i % 2 else .0079) for i in range(8)] + [(.0004, .0080), (.0004, .0110), (.0022, .0112), (.0022, .0100)]
     prof += [(.0024, .0100), (.012, .0100), (.0125, .0090), (.0165, .0090), (.0168, .0080), (.034, .0080), (.0345, .0074), (.036, .0074), (.0365, .0080), (.046, .0078), (.048, .0070), (.058, .0062), (.058, .0040), (.047, .0040), (.046, .0064), (.017, .0066), (.012, .0070), (-.001, .0066)]
     hx = [at + a * d + (u * math.cos(TAU * q / 6) + w * math.sin(TAU * q / 6)) * r for d, r in ((.0024, .0100), (.0024, .0115), (.0032, .0127), (.0112, .0127), (.012, .0115), (.012, .0100)) for q in range(6)]
-    hb = new('hx', hx, [(6 * i + q, 6 * i + (q + 1) % 6, 6 * i + 6 + (q + 1) % 6, 6 * i + 6 + q) for i in range(5) for q in range(6)], 'steel'); fix_normals(hb)
-    pa, pu, pw = _frame(plug_ax); R = Matrix((pu, pa, pw)).transposed(); pc = V(plug_at); ld = smooth_path([at + a * .054, at + a * .085] + [V(p) for p in lead] + [pc - pa * .034, pc - pa * .012], 9)
-    part(f'ex_o2{k}_body', lathe(prof, at, ax, 36, 'steel', closed=True), hb, L([(.052, .0040), (.052, .0068), (.060, .0066), (.062, .0044), (.062, .0036)], 'rubber'))
-    part(f'ex_o2{k}_lead', tube(ld, .0040, 'hose', 14), box(pc, (.022, .026, .017), 'grey_plastic', .002, 2, rot=R), box(pc + pa * .015, (.018, .012, .013), 'grey_plastic', .0015, 2, rot=R), box(pc + pw * .0095 + pa * .002, (.007, .020, .003), 'grey_plastic', .001, 2, rot=R),
+    hb = new('hx', hx, [(6 * i + q, 6 * i + (q + 1) % 6, 6 * i + 6 + (q + 1) % 6, 6 * i + 6 + q) for i in range(5) for q in range(6)] + [(30 + q, 30 + (q + 1) % 6, (q + 1) % 6, q) for q in range(6)], 'steel'); fix_normals(hb)
+    pa, pu, pw = _frame(plug_ax); R = Matrix((pu, pa, pw)).transposed(); pc = V(plug_at); one = k == 'f' and A16; ld = smooth_path([at + a * .054, at + a * .085] + [V(p) for p in lead] + [pc - pa * .034, pc - pa * .012], 9)
+    part(f'ex_o2{k}_body', lathe(prof, at, ax, 36, 'steel', closed=True), hb, L([(.052, .0040), (.052, .0068), (.060, .0066), (.062, .0044), (.062, .0036)], 'rubber', closed=True))
+    if one: part('ex_o2f_lead', tube(ld, .0024, 'black_plastic', 12), cyl(pc - pa * .014, pc + pa * .012, .0046, 'black_plastic', 18, bevel=.001), cyl(pc + pa * .010, pc + pa * .021, .0020, 'brass', 12, bevel=.0006))          # a single wire with a round plug
+    else: part(f'ex_o2{k}_lead', tube(ld, .0040, 'hose', 14), box(pc, (.022, .026, .017), 'grey_plastic', .002, 2, rot=R), box(pc + pa * .015, (.018, .012, .013), 'grey_plastic', .0015, 2, rot=R), box(pc + pw * .0095 + pa * .002, (.007, .020, .003), 'grey_plastic', .001, 2, rot=R),
          *[cyl(pc + pa * .020 + pu * i * .008 + pw * j * .003, pc + pa * .0225 + pu * i * .008 + pw * j * .003, .0012, 'brass', 8) for i in (-.5, .5) for j in (-1, 1)])
-    part(f'ex_o2{k}_element', L([(-.0205, 0), (-.0202, .0020), (-.0190, .0033), (-.017, .0038), (-.002, .0044), (.002, .0062), (.006, .0062), (.0075, .0050), (.018, .0048), (.018, .0026), (-.016, .0024), (-.0185, .0014), (-.019, 0)], 'white_plastic', seg=28), L([(-.0208, 0), (-.0205, .0021), (-.0192, .0035), (-.017, .0040), (-.007, .0043)], 'steel_dark', seg=28))
-    part(f'ex_o2{k}_heater', L([(-.0172, 0), (-.0168, .0012), (-.0160, .0017), (.030, .0017), (.030, 0)], 'white_plastic', seg=16), spring(at + a * -.014, at + a * .004, .0019, .0005, 9, 'filament', 6), *[tube([at + a * .024 + u * s * .0018, at + a * .036 + u * s * .0026, at + a * .050 + u * s * .0022], .0006, 'steel', 6) for s in (1, -1)])
-sensor('f', O2F, fdir, [(.196, .425, .408), (.194, .374, .455)], (.218, BELL_Y + .020, .497), (0, -.4, .9))
+    part(f'ex_o2{k}_element', L([(-.0205, 0), (-.0202, .0020), (-.0190, .0033), (-.017, .0038), (-.002, .0044), (.002, .0062), (.006, .0062), (.0075, .0050), (.018, .0048), (.018, .0026), (-.016, .0024), (-.0185, .0014), (-.019, 0)], 'white_plastic', seg=28), L([(-.0208, 0), (-.0205, .0021), (-.0192, .0035), (-.017, .0040), (-.007, .0044), (-.007, .0042), (-.017, .00385), (-.0191, .0033), (-.0203, .0019), (-.0205, 0)], 'steel_dark', seg=28))
+    if not one: part(f'ex_o2{k}_heater', L([(-.0172, 0), (-.0168, .0012), (-.0160, .0017), (.030, .0017), (.030, 0)], 'white_plastic', seg=16), spring(at + a * -.014, at + a * .004, .0019, .0005, 9, 'filament', 6), *[tube([at + a * .024 + u * s * .0018, at + a * .036 + u * s * .0026, at + a * .050 + u * s * .0022], .0006, 'steel', 6) for s in (1, -1)])
+if A16: sensor('f', O2E, EE, [(O2E + EE * .115)[:], (.205, BELL_Y + .012, .470)], (.206, BELL_Y + .010, .520), (0, -.25, .97))
+else: sensor('f', O2F, fdir, [(.196, .425, .408), (.194, .374, .455)], (.218, BELL_Y + .020, .497), (0, -.4, .9))
 
 # ========================================================= catalyst
 part('ex_gasket_cat_front', gasket2(CATF + CA * .0008, CA, (.35, 0, 1), .0275, .086)); part('ex_gasket_cat_rear', gasket2(CATR - CA * .0008, CA, (.35, 0, 1), .0275, .086))
 CU = (X - CA * CA.x).normalized(); CV = Z; cs = CATF + CA * .0016; ell = sup(1, 1, 2.3, 56)
 def cat_st(g=0): return [(d * KL, *q) for d, *q in [(.009, .0268 + g, .0268 + g), (.030, .0268 + g, .0268 + g), (.040, .029 + g, .028 + g), (.066, .054 + g, .0395 + g), (.074, .057 + g, .0420 + g), (.236, .057 + g, .0420 + g), (.244, .054 + g, .0395 + g), (.270, .029 + g, .028 + g), (.281, .0268 + g, .0268 + g), (.3025, .0268 + g, .0268 + g)]]
-O_ = [body(ell, cat_st(), cs, CU, CV, CA, 'exhaust', cap=False), body(ell, cat_st(-.0016), cs, CU, CV, CA, 'exhaust', cap=False), flange2(cs + CA * .0045, CA, (.35, 0, 1), .0262, .086, .009), flange2(CATR - CA * .0061, CA, (.35, 0, 1), .0262, .086, .009)]
-O_ += [body(ell, [(d - .003, .0572, .0422), (d - .001, .0588, .0438), (d + .001, .0588, .0438), (d + .003, .0572, .0422)], cs, CU, CV, CA, 'exhaust', cap=False) for d in (.096, .162, .228)]
-part('ex_cat_shell', *O_)
+nose_ = lambda S: [(d, min(a, .0246 + .0268 * max(0, d - .012) / .05 + (a - .0268)), min(b, .0246 + .0268 * max(0, d - .012) / .05 + (b - .0268))) if A16 and d < .040 else (d, a, b) for d, a, b in S]          # smaller opening in front on the 1.6 car (est)
+O_ = [body(ell, nose_(cat_st()) + nose_(cat_st(-.0016))[::-1], cs, CU, CV, CA, 'exhaust', closed=True), flange2(cs + CA * .0045, CA, (.35, 0, 1), .0262, .086, .009), flange2(CATR - CA * .0061, CA, (.35, 0, 1), .0262, .086, .009)]
+O_ += [body(ell, [(d - .003, .0572, .0422), (d - .001, .0588, .0438), (d + .001, .0588, .0438), (d + .003, .0572, .0422), (d + .003, .0569, .0419), (d - .003, .0569, .0419)], cs, CU, CV, CA, 'exhaust', closed=True) for d in (.096, .162, .228)]
+def lid(o, c, w, ax, up, mt='exhaust'):          # splits a closed piece: the half on the side `up` of c, over the length w along ax, becomes a piece of its own
+    q = o.copy(); q.data = o.data.copy(); bpy.context.scene.collection.objects.link(q); up = (up - ax * up.dot(ax)).normalized(); M = Matrix((ax.cross(up), ax, up)).transposed(); bx = lambda: box(c + up * .1, (.3, w, .2), mt, 0, 1, rot=M); m_ = q.modifiers.new('b', 'BOOLEAN'); m_.operation = 'INTERSECT'; m_.solver = 'EXACT'; m_.object = b_ = bx(); apply(q); bpy.data.objects.remove(b_); return cut(o, bx()), q
+sp_ = [lid(o, cs + CA * .155 * KL, .222 * KL, CA, Z) for o in (O_[0], *O_[3:])]; part('ex_cat_shell', *[a for a, _ in sp_], *O_[1:3]); part('ex_cat_shell_upper', *[b for _, b in sp_])
 def brick(d0, d1, hx=.0515, hz=.0365, c=.0033, wall=.00030):
     vs, fs = [], []; P = lambda a, b, d: cs + CA * d + CU * a + CV * b; n = int(hx / c) + 1; m = int(hz / c) + 1; R = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; q, h = c / 2, c / 2 - wall / 2
     for i in range(-n, n + 1):
@@ -214,10 +234,12 @@ def brick(d0, d1, hx=.0515, hz=.0365, c=.0033, wall=.00030):
             b = len(vs)
             for d in (d0, d1): vs.extend([P(x + e * q, z + f * q, d) for e, f in R] + [P(x + e * h, z + f * h, d) for e, f in R])
             for k in range(4): l = (k + 1) % 4; fs.extend([(b + k, b + l, b + 4 + l, b + 4 + k), (b + 8 + k, b + 12 + k, b + 12 + l, b + 8 + l), (b + 4 + k, b + 4 + l, b + 12 + l, b + 12 + k)])
+            for k, (di, dj) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):          # outer wall where no cell follows
+                if ((abs(x + di * c) + c / 2) / hx) ** 2.3 + ((abs(z + dj * c) + c / 2) / hz) ** 2.3 > 1: l = (k + 1) % 4; fs.append((b + k, b + 8 + k, b + 8 + l, b + l))
     S = lambda g, d: [P(a, b, d) for a, b in sup(hx + g, hz + g, 2.3, 56)]
-    return join([new('brick', vs, fs, 'gasket'), loft([S(-.0034, d0 + .0006), S(.0006, d0), S(.0006, d1), S(-.0034, d1 - .0006)], 'gasket', cap=False)])
+    return join([new('brick', vs, fs, 'gasket'), loft([S(-.0034, d0 + .0006), S(.0006, d0), S(.0006, d1), S(-.0034, d1 - .0006)], 'gasket', closed=True)])
 part('ex_cat_brick_front', brick(.082, .157)); part('ex_cat_brick_rear', brick(.168, .243))
-part('ex_cat_mat', *[body(ell, [(a, .0523, .0373), (a, .0553, .0403), (b, .0553, .0403), (b, .0523, .0373), (a, .0523, .0373)], cs, CU, CV, CA, 'friction', cap=False) for a, b in ((.084, .155), (.170, .241))])
+mt_ = [lid(o, cs + CA * .162, .4, CA, Z, 'friction') for o in [body(ell, [(a, .0523, .0373), (a, .0553, .0403), (b, .0553, .0403), (b, .0523, .0373)], cs, CU, CV, CA, 'friction', closed=True) for a, b in ((.084, .155), (.170, .241))]]; part('ex_cat_mat', *[a for a, _ in mt_]); part('ex_cat_mat_upper', *[b for _, b in mt_])
 def cover(sg):         # covers round the catalyst: the lower one with rows of holes, the upper one closed
     def prof(s, t):
         e = max(0, 1 - max(0, abs(2 * s - 1) - .70) / .30); hw = .040 + .028 * e; hz = .034 + .0165 * e; q = abs(t); x = math.copysign(min(1, q * 1.22), t) * hw; z = hz * (1 if q < .50 else 1 - ((q - .50) / .50) ** 1.25 * .93)
@@ -226,50 +248,60 @@ def cover(sg):         # covers round the catalyst: the lower one with rows of h
     e = [seam([prof(.02 + .96 * k / 12, sd) for k in range(13)], .001, .007, 'zinc', side=CU * sd, only=(1,)) for sd in (1, -1)]; mod(g, 'SOLIDIFY', thickness=.0010, offset=0); return join([g] + e)
 part('ex_cat_shield_lower', cover(-1)); part('ex_cat_shield_upper', cover(1))
 fu = V((.35, 0, 1)); fu = (fu - CA * fu.dot(CA)).normalized()
-def joint(c, d): return [join([cyl(c + fu * s * .043 - CA * d * .022, c + fu * s * .043 + CA * d * .014, .005, 'steel_dark', 14, bevel=.001), hex_nut(c + fu * s * .043 - CA * d * .0092, -CA * d), lathe([(.0107, 0), (.0107, .0085), (.0135, .0085), (.0145, 0)], c + fu * s * .043, CA * d, 20, 'steel_dark')]) for s in (1, -1)]
-part('ex_cat_nuts_front', *joint(CATF, 1)); part('ex_cat_nuts_rear', *joint(CATR, -1))
+def joint(c, d): return [hex_nut(c + fu * s * .043 - CA * d * .0092, -CA * d) for s in (1, -1)], [join([cyl(c + fu * s * .043 - CA * d * .022, c + fu * s * .043 + CA * d * .014, .005, 'steel_dark', 14, bevel=.001), lathe([(.0107, 0), (.0107, .0085), (.0135, .0085), (.0145, 0)], c + fu * s * .043, CA * d, 20, 'steel_dark')]) for s in (1, -1)]
+for k, c, d in (('front', CATF, 1), ('rear', CATR, -1)): nu, st_ = joint(c, d); part('ex_cat_nuts_' + k, *nu); part('ex_cat_studs_' + k, *st_)
 
 # ========================================================= pipe with pre-silencer
 MR = .0252; R0, R1 = V((.100, 1.530, .183)), V((.112, 1.790, .172)); RA = (R1 - R0).normalized(); LR = (R1 - R0).length
 mp1 = fillet_path([CATR, CATR + CA * .040, (.083, 1.460, .186), R0 - RA * .02, R0 + RA * .016], .06, 5)
 SI = V((.108, 2.6840, .302))              # the silencer's inlet opening
-mp2 = fillet_path([R1 - RA * .016, R1 + RA * .03, (.121, 2.040, .160), (.182, 2.190, .157), (.186, 2.345, .160), (.186, 2.500, .240), (.182, SI.y - .002, SI.z), SI, SI - X * .02], .074, 9)
-O_ = [tube(mp1, MR, 'exhaust', 26, wall=.0015), tube(mp2, MR, 'exhaust', 28, wall=.0015), flange2(CATR + CA * .0045, CA, (.35, 0, 1), .0252, .086, .009), lathe([(0, .031), (.004, .029), (.007, .0258)], CATR + CA * .009, CA, 32, 'exhaust')]
-rb, rt = on(mp1, 1.441); rdir = V((.36, 0, .93)); rdir = (rdir - rt * rdir.dot(rt)).normalized(); O_[0] = cut(O_[0], cyl(rb + rdir * .010, rb + rdir * .05, .0100, 'exhaust', 20)); O_.append(boss(rb, rdir, MR)); O2R = rb + rdir * (MR + .0065)
-hk = lambda pts, r=.005: join([tube(fillet_path(pts, .012, 5), r, 'steel_dark', 14), lathe([(-.0012, 0), (-.0012, .0075), (.0012, .0075), (.0012, 0)], pts[-1], V(pts[-1]) - V(pts[-2]), 18, 'steel_dark')])       # rod with a stop collar
+mp2 = fillet_path([R1 - RA * .016, R1 + RA * .03, (.119, 1.990, .156), (.126, 2.120, .146), (.130, 2.340, .148), (.150, 2.462, .224), (.186, SI.y - .002, SI.z), SI, SI - X * .02], .064, 9)          # inboard of the rear brace's tubes, over its cross tube (photos of a 1996 and a 1992 car from below)
+O_ = [tube(mp1, MR, 'cast_alu', 26, wall=.0015), tube(mp2, MR, 'cast_alu', 28, wall=.0015), flange2(CATR + CA * .0045, CA, (.35, 0, 1), .0252, .086, .009), lathe([(0, .031), (.004, .029), (.007, .0258), (.007, .0252), (0, .0252)], CATR + CA * .009, CA, 32, 'exhaust', closed=True)]
+OBD2 = YEAR > 1995; rb, rt = on(mp1, 1.441); rdir = V((.36, 0, .93)); rdir = (rdir - rt * rdir.dot(rt)).normalized(); O2R = rb + rdir * (MR + .0065)
+if OBD2: O_[0] = cut(O_[0], cyl(rb + rdir * .010, rb + rdir * .05, .0100, 'exhaust', 20)); O_.append(boss(rb, rdir, MR))          # second oxygen sensor: 1996 and later
+hk = lambda pts, r=.005: join([tube(fillet_path(pts, .012, 5), r, 'zinc_yellow', 14), lathe([(-.0012, 0), (-.0012, .0075), (.0012, .0075), (.0012, 0)], pts[-1], V(pts[-1]) - V(pts[-2]), 18, 'zinc_yellow')])       # rod with a stop collar
 O_ += [hk([(.074, 1.409, .168), (.050, 1.411, .150), (-.166, 1.411, .150)]), hk([(.145, 1.705, .174), (.160, 1.705, .174), (.170, 1.705, .188), (.170, 1.752, .188)])]
 part('ex_mid_pipe', *O_)
 rc = [(0, .0258), (.006, .0268), (.020, .0385), (.026, .0405), (.030, .0400), (LR - .030, .0400), (LR - .026, .0405), (LR - .020, .0385), (LR - .006, .0268), (LR, .0258)]
-part('ex_resonator', lathe(rc + [(d, r - .0014) for d, r in reversed(rc[1:-1])], R0, RA, 48, 'zinc', closed=True))
+rs_ = lid(lathe(rc + [(d, r - .0014) for d, r in reversed(rc[1:-1])], R0, RA, 48, 'zinc', closed=True), R0 + RA * LR / 2, .4, RA, Z, 'zinc'); part('ex_resonator', rs_[0]); part('ex_resonator_upper', rs_[1])
 part('ex_resonator_core', perf_tube(R0 + RA * .0165, R1 - RA * .0165, MR - .0004, 30, 16, .27), lathe([(.032, .0262), (.032, .0382), (LR - .032, .0382), (LR - .032, .0262)], R0, RA, 40, 'friction', closed=True))
-sensor('r', O2R, rdir, [(.136, 1.478, .296), (.122, 1.432, .345), (.102, 1.360, .368)], (.085, 1.313, .372), (-.3, -.95, 0))
-seg = resample(mp2, 2.05, 2.34, .02); rows = []       # thin shield between pipe and differential, held by two bands
-for i, p in enumerate(seg):
-    t = (seg[min(i + 1, len(seg) - 1)] - seg[max(0, i - 1)]).normalized(); s = (-X - t * (-X).dot(t)).normalized(); w = t.cross(s); rows.append([p + (s * math.cos(q) + w * math.sin(q)) * (MR + .0052 + (.004 if abs(q) > 1.2 else 0)) for q in [math.radians(x) for x in (-84, -72, -50, -25, 0, 25, 50, 72, 84)]])
-part('ex_mid_pipe_shield', sheet(rows, .0009, 'zinc', 'dsh', 1), *[clampband(*on(mp2, y), MR + .0062, .014, (-.7, 0, -.7)) for y in (2.085, 2.310)])
+if OBD2: sensor('r', O2R, rdir, [(.136, 1.478, .296), (.122, 1.432, .345), (.102, 1.360, .368)], (.085, 1.313, .372), (-.3, -.95, 0))
+def gutter(path, y0, y1, r, a, dv_, st=.02):          # sheet gutter with flared edges
+    seg = resample(path, y0, y1, st); rows = []
+    for i, p in enumerate(seg):
+        t = (seg[min(i + 1, len(seg) - 1)] - seg[max(0, i - 1)]).normalized(); s = V(dv_); s = (s - t * s.dot(t)).normalized(); w = t.cross(s); e = .0035 * (i in (0, len(seg) - 1)); rows.append([p + (s * math.cos(q) + w * math.sin(q)) * (r + g - e) for q, g in [(math.radians(a * f), g) for f, g in ((-1.10, .0110), (-1.0, .0035), (-.72, .0012), (-.4, 0), (0, 0), (.4, 0), (.72, .0012), (1.0, .0035), (1.10, .0110))]])
+    return sheet(rows, .0009, 'zinc', 'dsh', 1)
+part('ex_mid_pipe_shield', gutter(mp2, 2.050, 2.345, MR + .0085, 82, (-.80, 0, .60)), *[clampband(*on(mp2, y), MR + .0002, .016, (-.55, 0, -.83)) for y in (2.072, 2.322)],
+     *[box(on(mp2, y)[0] + V((-.80, 0, .60)) * (MR + .0050), (.012, .014, .0075), 'zinc', .001, 1, rot=Matrix.Rotation(math.radians(-53), 3, 'Y')) for y in (2.072, 2.322)])
+part('ex_resonator_shield', gutter([R0 - RA * .02, R0 + RA * LR * .5, R1 + RA * .035, R1 + RA * .06], R0.y + .060, R1.y + .045, .0490, 62, (-.90, 0, .43), .03), *[box(R0 + RA * d + V((-.90, 0, .43)) * .0448, (.010, .016, .0095), 'zinc', .001, 1, rot=Matrix.Rotation(math.radians(-64), 3, 'Y')) for d in (.085, LR - .045)])
 
 # ========================================================= silencer (lies across the car behind the axle)
 ML, ME = V((.092, 2.654, .284)), V((-.352, 2.728, .284)); MA = (ME - ML).normalized(); LM = (ME - ML).length; MU = (Y - MA * MA.y).normalized(); MV = Z; MH = (.0950, .1020); so = sup(1, 1, 2.08, 72)
 mp = lambda d, a, b: ML + MA * d + MU * a + MV * b
-def mst(L): return body(so, [(d, MH[0] + g, MH[1] + g) for d, g in L], ML, MU, MV, MA, 'zinc', cap=False)
-O_ = [mst([(.004, 0), (LM - .004, 0), (LM - .004, -.0014), (.004, -.0014), (.004, 0)])]
+O_ = [body(so, [(.002, *MH), (LM - .002, *MH), (LM - .002, MH[0] - .0014, MH[1] - .0014), (.002, MH[0] - .0014, MH[1] - .0014)], ML, MU, MV, MA, 'zinc', closed=True)]
 im = SI - ML; T1 = (im.dot(MU), im.dot(MV), MR); T2, T3 = (-.028, .046, .021), (-.034, -.032, .0225)
-for e, sg, T in ((0, 1, T1), (LM, -1, T3)):       # end plates, folded over the shell
-    O_.append(mst([(e + sg * .012, .0004), (e + sg * .012, .0026), (e + sg * .003, .0034), (e - sg * .001, .0026), (e - sg * .001, -.0010), (e + sg * .007, -.0030), (e + sg * .0075, -.0060)]))
-    O_.append(plate([(a * (MH[0] - .0050), b * (MH[1] - .0050)) for a, b in so], .0016, mp(e + sg * .0070, 0, 0), MU, MV, [(T[0], T[1], T[2] + .0004)], 'zinc', .0004)); O_.append(ring(mp(e + sg * .0055, T[0], T[1]), MA, T[2] + .006, T[2], .004, 'zinc', 36, .0015))
-O_.append(loft([[mp(d, a, b) for a, b in ((-.045, .0895), (-.041, .0935), (-.037, .0962), (-.037, .0920), (-.045, .0880))] for d in (.012, LM - .012)], 'zinc'))        # lap seam
+ENDS = []
+for e, sg, T in ((0, 1, T1), (LM, -1, T3)):       # end plates, folded round the shell's edge: a proud rolled rim, the plate set back inside it
+    E_ = [body(so, [(e + sg * d, MH[0] + g, MH[1] + g) for d, g in ((.013, .0002), (.013, .0026), (.010, .0040), (.002, .0044), (-.0010, .0036), (-.0022, .0014), (-.0016, -.0012), (.0062, -.0040), (.0062, -.0056), (-.0006, -.0030), (.0008, .0002))], ML, MU, MV, MA, 'zinc', closed=True)]
+    E_.append(plate([(a * (MH[0] - .0050), b * (MH[1] - .0050)) for a, b in so], .0016, mp(e + sg * .0070, 0, 0), MU, MV, [(T[0], T[1], T[2] + .0004)], 'zinc', .0004)); E_.append(ring(mp(e + sg * .0055, T[0], T[1]), MA, T[2] + .006, T[2], .004, 'zinc', 36, .0015)); ENDS.append(E_)
+onS = lambda t, g=0: (MH[0] * math.copysign(abs(math.cos(t)) ** (2 / 2.08), math.cos(t)) * (1 + g), MH[1] * math.copysign(abs(math.sin(t)) ** (2 / 2.08), math.sin(t)) * (1 + g))
+for t0 in (2.03, 2.13): O_.append(loft([[mp(d, *onS(t, g)) for t, g in ((t0, -.004), (t0, .012), (t0 + .010, .018), (t0 + .022, .012), (t0 + .022, -.004))] for d in (.0135, LM - .0135)], 'zinc'))        # the two ridges of the lap seam
+for tx, sz, d0, tc in (('M', .046, .190, -1.42), ('BP55', .026, .232, -1.42), ('7A07', .013, .285, -1.36)):       # raised marks on the underside, read from the inlet side
+    t_ = text(tx, (0, 0, 0), sz, X, Y, .0012, 'zinc')
+    for v_ in t_.data.vertices: a_, b_, h_ = v_.co; u_, w_ = onS(tc + a_ / .098, (h_ + .0010) / .098); v_.co = mp(d0 - b_, u_, w_)
+    fix_normals(t_); O_.append(t_)
 part('ex_silencer_shell', *O_)
 def bp(d, holes): return plate([(a * (MH[0] - .0016), b * (MH[1] - .0016)) for a, b in so], .0016, mp(d, 0, 0), MU, MV, holes + [(a, b, r + .0008) for a, b, r in (T1, T2, T3)], 'steel_dark', .0004)
-part('ex_silencer_baffles', bp(.135, [(.050, -.048, .009), (.075, -.018, .007), (.020, .077, .007)]), bp(.300, [(.022, -.062, .009), (.066, -.040, .008), (.020, .077, .007)]), *[body(so, [(d - .005, MH[0] - .0016, MH[1] - .0016), (d + .005, MH[0] - .0016, MH[1] - .0016)], ML, MU, MV, MA, 'steel_dark', cap=False) for d in (.135, .300)])
+part('ex_silencer_baffles', bp(.135, [(.050, -.048, .009), (.075, -.018, .007), (.020, .077, .007)]), bp(.300, [(.022, -.062, .009), (.066, -.040, .008), (.020, .077, .007)]), *[body(so, [(d - .005, MH[0] - .0015, MH[1] - .0015), (d + .005, MH[0] - .0015, MH[1] - .0015), (d + .005, MH[0] - .0030, MH[1] - .0030), (d - .005, MH[0] - .0030, MH[1] - .0030)], ML, MU, MV, MA, 'steel_dark', closed=True) for d in (.135, .300)])
 q = lambda T, d: mp(d, T[0], T[1])
 def tubes(T, a, b): r = T[2]; return [tube([q(T, a), q(T, .150)], r, 'exhaust', 28, wall=.0013), perf_tube(q(T, .150), q(T, .285), r, 15, 18, .28, 'exhaust'), tube([q(T, .285), q(T, b)], r, 'exhaust', 28, wall=.0013)]
 part('ex_silencer_tube_in', *tubes(T1, .006, .345)); part('ex_silencer_tube_mid', *tubes(T2, .085, .352)); part('ex_silencer_tube_out', *tubes(T3, .075, LM - .006))
-to = q(T3, LM - .008); tp = fillet_path([to, to + MA * .078, (-.500, 2.810, .266), (-.525, 2.890, .267), (-.525, 2.988, .267)], .040, 9); TE, TD = tp[-1], (tp[-1] - tp[-2]).normalized()
-part('ex_tail_pipe', tube(tp[:-1] + [TE - TD * .070], .0232, 'exhaust', 28, wall=.0014), lathe([(-.090, .0236), (-.086, .0262), (-.004, .0270), (0, .0268), (0, .0252), (-.080, .0246), (-.088, .0234)], TE, TD, 40, 'exhaust', closed=True))
+to = q(T3, LM - .008); tp = fillet_path([to, to + MA * .078, (-.480, 2.812, .267), (-.494, 2.885, .270), (-.494, 2.988, .270)], .040, 9); TE, TD = tp[-1], (tp[-1] - tp[-2]).normalized()
+part('ex_tail_pipe', tube(tp[:-1] + [TE - TD * .070], .0232, 'cast_alu', 28, wall=.0014), lathe([(-.090, .0236), (-.086, .0262), (-.004, .0270), (0, .0268), (0, .0252), (-.080, .0246), (-.088, .0234)], TE, TD, 40, 'cast_alu', closed=True), (lambda hr: hk([hr + V((.020, 0, .010)), hr + V((.040, 0, .034)), hr + V((.078, 0, .034))]))(tp[-1] - TD * .13))
 sp = to + MA * .058; t0 = to + MA * .0115; dv = lambda c, y, z: c + V((0, y, z))        # stiffener between end plate and tail pipe
 part('ex_tail_stiffener', loft([[dv(t0, -.030, .020), dv(t0, .030, .026), dv(t0, .030, .0236), dv(t0, -.030, .0176)], [dv(sp, -.017, .021), dv(sp, .017, .024), dv(sp, .017, .0216), dv(sp, -.017, .0186)]], 'exhaust'), loft([[dv(t0 + MA * e, *c) for c in ((-.032, .018), (.032, .024), (.032, .042), (-.032, .036))] for e in (-.0025, -.0005)], 'exhaust'))
 hr = tp[-1] - TD * .13
-part('ex_silencer_hooks', hk([mp(.005, .066, -.034), mp(-.030, .066, -.034), mp(-.030, .078, .044), mp(-.070, .078, .044)]), hk([mp(.005, .040, .058), mp(-.026, .048, .058), mp(-.030, .078, .044)]), hk([mp(LM - .005, -.060, .020), mp(LM + .030, -.060, .020), mp(LM + .075, -.060, .046)]), hk([hr + V((.020, 0, .010)), hr + V((.040, 0, .034)), hr + V((.078, 0, .034))]))
+part('ex_silencer_end_l', *ENDS[0], hk([mp(.005, .066, -.034), mp(-.030, .066, -.034), mp(-.030, .078, .044), mp(-.070, .078, .044)]), hk([mp(.005, .040, .058), mp(-.026, .048, .058), mp(-.030, .078, .044)])); part('ex_silencer_end_r', *ENDS[1], hk([mp(LM - .005, -.060, .020), mp(LM + .030, -.060, .020), mp(LM + .075, -.060, .046)]))
 # ---------- rubbers and body hooks
 def rubber(pid, c, ax, upv, L=.030, w=.020):
     """Rubber ring: lower hole on the pipe's rod, upper hole on the body's hook. ax = direction of both rods; c = lower hole."""
@@ -287,12 +319,24 @@ h = rubber('ex_hanger_silencer_l', mp(-.056, .078, .044), MA, Z); bodyhook('ex_h
 h = rubber('ex_hanger_silencer_r', mp(LM + .061, -.060, .038), (-.88, 0, .47), (.45, 0, .89)); bodyhook('ex_hanger_silencer_r_hook', h, (.88, 0, -.47), V((h.x - .062, h.y, .4155)), -Z, Y)
 h = rubber('ex_hanger_tail', hr + V((.064, 0, .034)), X, Z); bodyhook('ex_hanger_tail_hook', h, -X, V((h.x + .056, h.y, .4155)), -Z, Y)
 # ---------- heat shields on the body
-def tray(f, nu, nv, t=.0009, m='zinc'): return sheet([[f(i / nu, j / nv) for j in range(nv + 1)] for i in range(nu + 1)], t, m, 'tray', 1)
-def tun(s, t):
-    a = -1 + 2 * t; ribs = .0040 * math.exp(-((abs(a) - .35) / .10) ** 2) * (.10 < s < .90) * max(0, math.sin(s * math.pi * 9)); return V(((.100 + .054 * a), 0.98 + .46 * s, .285 + .032 * (1 - abs(a) ** 3) - max(0, a - .55) * .08 + ribs))
-part('ex_shield_tunnel', tray(tun, 28, 12), *[bolt((x, y, tun((y - .98) / .46, (x - .046) / .108).z - .0012), -Z, .006, .010) for x, y in ((.147, 1.02), (.147, 1.21), (.147, 1.40), (.052, 1.11))])
-def msh(s, t): return V((.125 - .50 * s, 2.535 + .290 * t + .080 * s, .4120 - max(0, .16 - t) * .42 - max(0, t - .93) * .35 + .0035 * math.exp(-((t - .5) / .06) ** 2) * (.08 < s < .92)))
-part('ex_shield_silencer', tray(msh, 20, 24), *[bolt((x, y, .4108), -Z, .006, .010) for x, y in ((.07, 2.63), (-.12, 2.65), (-.32, 2.68), (-.12, 2.80))])
+def tray(f, nu, nv, t=.0009, m='zinc', sub=1): return sheet([[f(i / nu, j / nv) for j in range(nv + 1)] for i in range(nu + 1)], t, m, 'tray', sub)
+def lin(x, T):       # straight lines between the points of a table
+    for (a, p), (b, q) in zip(T, T[1:]):
+        if x <= b: return p + (q - p) * max(0, x - a) / (b - a)
+    return T[-1][1]
+def bump(x, a, b, e): return max(0, min(1, (x - a) / e, (b - x) / e))          # a raised strip from a to b with sloping ends e
+def dish(u, v, c, su, sv): return math.exp(-(((u - c[0]) * su / .013) ** 4 + ((v - c[1]) * sv / .013) ** 4))        # round seat of a bolt
+# outlines, strips and bolt places from a photo of both shields taken off. u runs along the shield, v across it
+TUB = [(.10, .19), (.12, .94), (.60, .92), (.90, .32)]
+def tuz(u, v): return .283 + .032 * (1 - abs(2 * v / .82 - 1) ** 3 if v < .82 else 0) - max(0, v - .60) * .055 - .0042 * max(bump(v, .05, .66, .06) * max(bump(u, c - .034, c + .034, .016) for c in (.31, .46, .735)), bump(v, .46, .74, .06) * bump(u, .055, .125, .016)) + .0035 * max(dish(u, v, c, .39, .112) for c in TUB)
+def tun(s, t): v = t * lin(s, [(0, .78), (.04, .84), (.08, 1), (.16, 1), (.21, .80), (.50, .80), (.55, 1), (.64, 1), (.69, .84), (.84, .80), (1, .58)]); return V((.044 + .112 * v, 1.020 + .390 * s, tuz(s, v)))
+part('ex_shield_tunnel', tray(tun, 56, 22, sub=0), *[bolt((.044 + .112 * v, 1.020 + .390 * u, tuz(u, v) - .0010), -Z, .006, .010) for u, v in TUB])
+SIB = [(.28, .24), (.27, .70), (.93, .22), (.95, .64)]
+def msz(u, v): return .4120 - max(0, v - .80) * .27 - .0040 * max(bump(v, .06, .74, .04) * bump(u, .790, .825, .012), bump(v, .37, .65, .04) * bump(u, .543, .577, .012), bump(v, .06, .25, .04) * bump(u, .638, .672, .012), bump(v, .41, .63, .04) * bump(u, .440, .474, .012), bump(v, .19, .34, .035) * bump(u, .39, .55, .015), bump(v, .50, .60, .04) * bump(u, -.1, .16, .05)) + .0030 * max(dish(u, v, c, .54, .285) for c in SIB)
+def msp(u, v): return V((.150 - .54 * u, 2.505 + .285 * v + .085 * u, msz(u, v)))
+def msh(s, t):
+    a = lin(s, [(0, .35), (.19, .34), (.215, .28), (.235, .08), (.30, .02), (.90, 0), (.96, .08), (1, .20)]); b = lin(s, [(0, .95), (.22, 1), (.75, 1), (.785, .80), (.965, .79), (1, .70)]); return msp(s, a + (b - a) * t if b <= .81 else a + (.80 - a) * t / .84 if t <= .84 else .80 + (b - .80) * (t - .84) / .16)
+part('ex_shield_silencer', tray(msh, 64, 25, sub=0), *[bolt(msp(u, v) - Z * .0010, -Z, .006, .010) for u, v in SIB])
 
 # ========================================================= fuel tank, traced from Mazda's side elevation: tilted, its welded flange rising to the rear, body above it, sump below it in front
 def rr(hx, y0, y1, r, z0, z1, m=8): return [V((a, b, z0 + (z1 - z0) * (b - y0) / (y1 - y0))) for a, b in round_poly([(-hx, y0), (hx, y0), (hx, y1), (-hx, y1)], r, m)]
@@ -306,18 +350,27 @@ def tilt(o, zf):        # drop a flat plate built at z = 0 onto a tilted plane
     apply(o)
     for v in o.data.vertices: v.co.z += zf(v.co.y)
     return o
+def low_corner(x, y, z):          # the right rear corner is a low shoulder: the spare wheel lies above it. Everything over the flange is pressed down there to 0.528
+    s_ = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t))); w = s_((-.050 + .028 * s_((y - 2.165) / .025) - x) / .030) * s_((y - 2.030) / .030); zb = FZ(y) + .014
+    return z if w == 0 or z <= zb else z + w * (zb + (z - zb) * (.528 - zb) / (TT(y) - zb) - z)
+def corner(o):          # needs edges where the shoulder bends
+    apply(o); b = bmesh.new(); b.from_mesh(o.data)
+    for a, v0, n in ((X, -.080, 13), (Y, 2.030, 7), (Y, 2.165, 6)):
+        for k in range(n): c = a * (v0 + .005 * k); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=c, plane_no=a, dist=1e-6)
+    for v in b.verts: v.co.z = low_corner(*v.co)
+    b.to_mesh(o.data); b.free(); return o
 XY = lambda L: [(p.x, p.y) for p in L]; r0 = lambda hx, a, b, r: XY(rr(hx, a, b, r, 0, 0)); fN = V((0, -.2531, 1)).normalized()
 TB = [(-.150, 1.782), (.150, 1.782), (-.326, 1.930), (.326, 1.930), (-.326, 2.130), (.326, 2.130), (0, 2.255)]; fp_ = lambda x, y, d=0: V((x, y, FZ(y))) + fN * d
 def lobe(k, i, g=0):
     d, a, b, r, z0, z1 = SUMP[i]; xa, xb = LOBES[k]; il, ir = (.35, 1) if k == 0 else (1, .35); x0, x1 = xa + d * il + g, xb - d * ir - g; return [p + X * (x0 + x1) / 2 for p in rr((x1 - x0) / 2, a + g, b - g, r - g, z0, z1)]
 def fan(L, dz=0): return new('fan', [p + Z * dz for p in L], [tuple(range(len(L)))], TK)
-def rimz(S, e): hx, a, b, r, z0, z1 = S; return loft([rr(hx + g, a - g, b + g, r, z0 + d, z1 + d) for d, g in e], TK, cap=False)
-low = loft([rr(*s) for s in lowS] + skin_(lowS)[::-1], TK, cap=False)
+def rimz(S, e): hx, a, b, r, z0, z1 = S; return loft([rr(hx + g, a - g, b + g, r, z0 + d, z1 + d) for d, g in e], TK, closed=True)
+low = loft([rr(*s) for s in lowS] + skin_(lowS)[::-1], TK, closed=True)
 fo = [p for p in r0(.337, 1.771, 2.265, .050) if p[1] > 1.9 or p[0] > 0] + ([(-.337, 1.814), (-.318, 1.807), (-.291, 1.797), (-.284, 1.771)])       # corner left out for the fuel pipes
 fo.sort(key=lambda p: math.atan2(p[1] - 2.0, p[0])); flg = tilt(plate(fo, .0016, (0, 0, 0), X, Y, [r0(.3110, 1.7975, 2.2390, .056)] + [(x, y, .0045) for x, y in TB], TK, .0004), FZ)
 pan = tilt(plate(r0(.2902, 1.8078, 2.2032, .045), .0011, (0, 0, -.0032), X, Y, [[(p.x, p.y) for p in lobe(k, 5)] for k in (0, 1)], TK, .0002), FZ)
-sump = [o for k in (0, 1) for o in (loft([lobe(k, i) for i in range(6)] + [lobe(k, i, .001) for i in range(5, -1, -1)], TK, cap=False), fan(lobe(k, 0)), fan(lobe(k, 0, .001), .0010))]
-part('ex_tank_lower', low, pan, *sump, flg, rimz(lowS[-1], ((-.0008, -.002), (-.0008, .0080), (.0002, .0080))), rimz(lowS[4], ((-.001, -.002), (.0004, .0010), (.0034, .0010), (.0048, -.002))),
+sump = [o for k in (0, 1) for o in (loft([lobe(k, i) for i in range(6)] + [lobe(k, i, .001) for i in range(5, 0, -1)] + [[p + Z * .0010 for p in lobe(k, 0, .001)]], TK, cap=False), fan(lobe(k, 0)), fan(lobe(k, 0, .001), .0010))]
+part('ex_tank_lower', corner(low), pan, *sump, flg, corner(rimz(lowS[-1], ((-.0008, -.002), (-.0008, .0080), (.0002, .0080)))), corner(rimz(lowS[4], ((-.001, -.002), (.0004, .0010), (.0034, .0010), (.0048, -.002)))),
      lathe([(0, 0), (0, .0095), (-.004, .0095), (-.0055, .008), (-.0055, 0)], (.17, 1.892, .2710), (0, -.29, .957), 6, 'zinc_yellow'), ring((.17, 1.892, .2716), (0, -.29, .957), .0125, .006, .0016, 'copper', 28))
 PCx, PCy = .110, 2.025; tn = V((0, -.1926, 1)).normalized(); tv = V((0, 1, .1926)).normalized(); PC = V((PCx, PCy, TT(PCy))); TR = Matrix((X, tv, tn)).transposed()
 top = lambda x, y, d=0: V((x, y, TT(y))) + tn * d
@@ -325,16 +378,17 @@ def stad(L, W, m=14): return [((L - W) * s + W * s * math.cos(t), W * s * math.s
 at_ = lambda o, c: [(c[0] + a, c[1] + b) for a, b in o]; VX, VY = -.045, 2.012
 nkp = fillet_path([(.262, 2.150, .5900), (.300, 2.150, .5925), (.336, 2.152, .5945), (.366, 2.160, .5960)], .02, 5); nd = (nkp[-1] - nkp[-2]).normalized(); nk = nkp[-1]        # filler port
 vt = fillet_path([(.235, 2.120, .6040), (.262, 2.120, .6240), (.330, 2.122, .6290), (.372, 2.130, .6290)], .012, 5)
-part('ex_tank_upper', loft([rr(*s) for s in upS] + skin_(upS)[::-1], TK, cap=False), tilt(plate(r0(.2435, 1.9575, 2.1765, .050), .0012, (0, 0, -.0004), X, Y, [at_(stad(.068, .046), (PCx, PCy)), (VX, VY, .016)], TK, .0003), TT), rimz(upS[0], ((.0002, .0080), (.0012, .0080), (.0012, -.002))),
-     *[box(top(x, y), (w, d, .004), TK, .0019, 3, rot=TR) for x, y, w, d in ((-.20, 2.07, .012, .14), (-.15, 2.07, .012, .14), (-.10, 2.12, .012, .06), (.005, 2.135, .16, .010), (.215, 2.07, .010, .12))],
-     tube(nkp, .0205, TK, 32, wall=.0015), ring(nk - nd * .004, nd, .0218, .0200, .004, TK, 32, .001), lathe([(0, .031), (.004, .029), (.009, .0225), (.011, .0205)], (.2790, 2.150, .5905), (.98, 0, .18), 32, TK), tube(vt, .0065, TK, 16, wall=.001), lathe([(0, .012), (.004, .010), (.006, .0065)], (.2400, 2.120, .6085), (.7, 0, .7), 20, TK))
+part('ex_tank_upper', corner(loft([rr(*s) for s in upS] + skin_(upS)[::-1], TK, closed=True)), corner(tilt(plate(r0(.2435, 1.9575, 2.1765, .050), .0012, (0, 0, -.0004), X, Y, [at_(stad(.068, .046), (PCx, PCy)), (VX, VY, .016)], TK, .0003), TT)), corner(rimz(upS[0], ((.0002, .0080), (.0012, .0080), (.0012, -.002)))),
+     *[box(top(x, y), (w, d, .004), TK, .0019, 3, rot=TR) for x, y, w, d in ((-.20, 1.998, .012, .052), (-.15, 1.998, .012, .052), (.030, 2.135, .11, .010), (.215, 2.07, .010, .12))],
+     tube(nkp, .0205, TK, 32, wall=.0015), ring(nk - nd * .004, nd, .0218, .0200, .004, TK, 32, .001), lathe([(0, .031), (.004, .029), (.009, .0225), (.011, .0205), (0, .0205)], (.2790, 2.150, .5905), (.98, 0, .18), 32, TK, closed=True), tube(vt, .0065, TK, 16, wall=.001), lathe([(0, .012), (.004, .010), (.006, .0065), (0, .0065)], (.2400, 2.120, .6085), (.7, 0, .7), 20, TK, closed=True))
 def baf(x, sump):
     o = [(b + .0055, z0) for a, b, c, r, z0, z1 in (SUMP[1:4] if sump else lowS[:1]) + lowS[3:-1] + upS[1:-1]] + [(c - .0055, z1) for a, b, c, r, z0, z1 in (upS[1:-1])[::-1] + lowS[:-1][::-1] + (SUMP[1:5][::-1] if sump else [])]
     o = [(a, b + (.0025 if b < .45 else -.0050 if b > .56 else 0)) for a, b in round_poly(o, .003, 2)]
-    return join([plate(o, .0012, (x, 0, 0), Y, Z, ([(1.865, .300, .010), (1.920, .315, .010)] if sump else []) + [(1.890, .410, .018), (1.970, .470, .022), (2.060, .510, .022), (2.150, .540, .020)], 'steel', .0003), box((x + .006, 2.065, TT(2.065) - .0062), (.014, .200, .0012), 'steel', .0003, 1, rot=TR)])
+    low_ = [(2.060, .482, .017), (2.140, .492, .012)] if sump else []          # round holes in the lowered part are cut after the bending
+    b_ = corner(join([plate(o, .0012, (x, 0, 0), Y, Z, ([(1.865, .300, .010), (1.920, .315, .010)] if sump else []) + [(1.890, .410, .018), (1.970, .470, .022)] + ([] if sump else [(2.060, .510, .022), (2.150, .540, .020)]), 'steel', .0003), box((x + .006, 2.065, TT(2.065) - .0062), (.014, .200, .0012), 'steel', .0003, 1, rot=TR)])); return cut(b_, [cyl((x - .004, a, b), (x + .004, a, b), q, 'steel', 24) for a, b, q in low_]) if low_ else b_
 part('ex_tank_baffle_r', baf(-.205, True)); part('ex_tank_baffle_c', baf(-.006, False))
 def pad(x0, x1, y): return [box(top(x0 + (x1 - x0) * (k + .5) / 6, y, .0065), ((x1 - x0) / 6 + .0004, .024, .013), 'rubber', .0015, 1, rot=TR) for k in range(6)]
-part('ex_tank_pad', *pad(-.21, .21, 2.158))
+part('ex_tank_pad', *pad(-.045, .21, 2.158))
 part('ex_tank_plates', *[join([plate(round_poly([(-.036, -.0095), (.036, -.0095), (.036, .0095), (-.036, .0095)], .004, 4), .003, fp_(x, 1.782, -d), X, fN.cross(X), [(0, 0, .0046)], 'steel_dark', .0008) for d in (.0024, .0055)] + [bolt(fp_(x, 1.782, -.0070), -fN, .008, .024)]) for x in (-.15, .15)], *[bolt(fp_(x, y, -.0008), -fN, .008, .020) for x, y in TB[2:]])
 
 # ========================================================= pump and sender. Two frames: the plate lies on the tank's top (TM), the pump leans forward into the sump (PMx)
@@ -348,8 +402,8 @@ pp = [plate(stad(.0850, .0600), .0020, PP - Z * .0010, X, Y, [(a, b, .003) for a
 for k, d in nip.items():        # two bent outlets: feed and return
     a = PP + d; e = a + V((-.010, -.034, .022 if k == 'feed' else .019)); f = (e - a - Z * .015).normalized(); pts = fillet_path([a - Z * .002, a + Z * .015, e, e + f * .018], .011, 6); f = (pts[-1] - pts[-2]).normalized()
     pp += [tube(pts, .0042, 'zinc_yellow', 16, wall=.0009), ring(pts[-1] - f * .010, f, .0050, .004, .003, 'zinc_yellow', 20, .001), ring(a + Z * .001, Z, .0085, .004, .003, 'zinc_yellow', 24, .001)]; ends[k] = (TM4 @ pts[-1], TR @ f)
-cn = PP + V((-.040, .022, 0)); pp += [lathe([(0, .0125), (.002, .0125), (.003, .0105), (.010, .0100), (.010, 0)], cn, Z, 28, 'white_plastic'), box(cn + Z * .014, (.017, .020, .011), 'white_plastic', .0015, 2), box(cn + Z * .021, (.013, .016, .005), 'white_plastic', .001, 2), *[box(cn + V((a * .0035, b * .004, .024)), (.0022, .0008, .005), 'brass', .0002, 1) for a in (-1, 1) for b in (-1, 1)]]
-put(TM4, part('ex_pump_plate', *pp, plate([(-.006, -.0045), (.006, -.0045), (.006, .0045), (-.006, .0045)], .0003, PP + V((.052, .010, .0003)), X, Y, (), 'label_white', .0001), text('BPE8', PP + V((.052, .010, .0006)), .0042, X, Y, .0002, 'black_plastic')))
+cn = PP + V((-.040, .022, 0)); pp += [lathe([(0, 0), (0, .0125), (.002, .0125), (.003, .0105), (.010, .0100), (.010, 0)], cn, Z, 28, 'white_plastic'), box(cn + Z * .014, (.017, .020, .011), 'white_plastic', .0015, 2), box(cn + Z * .021, (.013, .016, .005), 'white_plastic', .001, 2), *[box(cn + V((a * .0035, b * .004, .024)), (.0022, .0008, .005), 'brass', .0002, 1) for a in (-1, 1) for b in (-1, 1)]]
+put(TM4, part('ex_pump_plate', *pp, plate([(-.006, -.0045), (.006, -.0045), (.006, .0045), (-.006, .0045)], .0003, PP + V((.052, .010, .0003)), X, Y, (), 'label_white', .0001), text('B61P' if A16 else 'BPE8', PP + V((.052, .010, .0006)), .0042, X, Y, .0002, 'black_plastic')))
 put(TM4, part('ex_pump_screws', *[join([lathe([(0, 0), (0, .0052), (.0012, .0052), (.0030, .0036), (.0034, 0)], PP + V((a, b, 0)), Z, 18, 'zinc'), box(PP + V((a, b, .0034)), (.0044, .0009, .0004), 'steel_dark', 0), box(PP + V((a, b, .0034)), (.0009, .0044, .0004), 'steel_dark', 0), cyl(PP + V((a, b, -.012)), PP + V((a, b, .0005)), .0022, 'zinc', 10)]) for a, b in scr]))
 und = lambda x, y, d=.0022: TM4 @ (PP + V((x - PCx, y - PCy, -d)))       # point on the underside of the plate
 PM = V((PMX, 0, 0)); PB, PT = .392, .452; yb = .0255           # pump axis, bottom and top of the metal case; carrier channel behind it
@@ -361,7 +415,8 @@ cx = PMX - .012; q = und(cx, 2.012); foot = lambda d, x, y, z1: tube(fillet_path
 part('ex_pump_carrier', channel([L(cx, yb, .384), L(cx, yb, .600), q + tn * -.004, q]), put(TM4, box(PP + V((cx - PCx, 2.018 - PCy, -.0026)), (.022, .026, .0012), 'zinc_yellow', .0004, 1)), put(LM4, box((PMX - .004, .008, .3835), (.034, .040, .0016), 'zinc', .0005, 1)),
      foot(nip['feed'], PMX + .006, -.001, .486), foot(nip['ret'], PMX + .030, .006, .386), *[put(LM4, box((PMX + .010, yb - .0045, z), (.044, .0014, .010), 'zinc_yellow', .0004, 1)) for z in (.470, .560)])
 al = lambda pr, m='steel', seg=40, closed=False: lathe(pr, (PMX, 0, 0), Z, seg, m, closed=closed); pol = lambda r, t, z: V((PMX + r * math.cos(t), r * math.sin(t), z)); lp = lambda pid, *o: put(LM4, part(pid, *o))
-lp('ex_pump_case', al([(PB, .0170), (PB, .0188), (PB + .001, .0192), (PT - .003, .0192), (PT, .0180), (PT, .0172), (PB + .002, .0178)], 'zinc_yellow', closed=True), al([(PB - .002, 0), (PB - .002, .0165), (PB + .003, .0176), (PB + .003, .0120), (PB + .001, 0)], 'cast_alu'), ring((PMX, 0, .424), Z, .0212, .0190, .010, 'rubber', 40))
+lp('ex_pump_case', al([(PB, .0179), (PB, .0188), (PB + .001, .0192), (PT - .003, .0192), (PT, .0180), (PT, .0172), (PB + .002, .0178)], 'zinc_yellow', closed=True), ring((PMX, 0, .424), Z, .0212, .0190, .010, 'rubber', 40))
+lp('ex_pump_base', al([(PB - .002, 0), (PB - .002, .0165), (PB + .003, .0176), (PB + .003, .0120), (PB + .001, 0)], 'cast_alu'))
 lp('ex_pump_magnets', *[loft([[pol(r, c + s, z) for r, s in [(.0175, s) for s in (-1.1, -.55, 0, .55, 1.1)] + [(.0136, s) for s in (1.1, .55, 0, -.55, -1.1)]] for z in (.404, .444)], 'cast_iron') for c in (0, math.pi)])
 lp('ex_pump_cap', al([(PT - .001, 0), (PT - .001, .0176), (PT + .004, .0178), (PT + .005, .0165), (PT + .020, .0155), (PT + .022, .0140), (PT + .024, 0)], 'black_plastic'), cyl((PMX + .006, -.001, PT + .018), (PMX + .006, -.001, PT + .040), .0052, 'black_plastic', 20, bevel=.001), box((PMX - .009, 0, PT + .028), (.008, .014, .016), 'black_plastic', .001, 2), ring((PMX + .006, -.001, PT + .0345), Z, .0062, .004, .003, 'rubber', 24, .001))
 arm = [al([(.3915, 0), (.3915, .0015), (.470, .0015), (.470, 0)], 'steel_polished', 12)]
@@ -373,10 +428,10 @@ lp('ex_pump_impeller', al([(.3965, .0022), (.3965, .0125), (.4000, .0125), (.400
 bag = []; fl_ = lambda y: .2605 + (y - 1.856) * .304       # strainer: a cloth bag lying on the floor of the sump
 for i in range(13):
     s = i / 12; w = .019 * (math.sin(math.pi * min(1, .12 + s * .95)) ** .35 if s < .97 else .55); hh = .0065 * math.sin(math.pi * (.10 + .83 * s)) ** .7 + .0008; yy = 1.922 - .066 * s; bag.append([V((PMX + a * w + .004 * math.sin(s * 5), yy, fl_(yy) + .0105 + b * hh + .0008 * math.sin(a * 9 + s * 11))) for a, b in sup(1, 1, 2, 28)])
-part('ex_pump_strainer', loft(bag, 'natural_plastic'), put(LM4, cyl((PMX, 0, .3700), (PMX, 0, .3895), .0060, 'lens_amber', 22, bevel=.001)), put(LM4, lathe([(.3695, .0125), (.3725, .0120), (.3735, .006)], (PMX, 0, 0), Z, 26, 'lens_amber')))
+part('ex_pump_strainer', loft(bag, 'natural_plastic'), put(LM4, cyl((PMX, 0, .3700), (PMX, 0, .3895), .0060, 'lens_amber', 22, bevel=.001)), put(LM4, lathe([(.3695, .0125), (.3725, .0120), (.3735, .006), (.3695, .006)], (PMX, 0, 0), Z, 26, 'lens_amber', closed=True)))
 lp('ex_pump_cushion', ring((PMX, 0, .3870), Z, .0150, .0066, .0050, 'rubber', 32, .001), ring((PMX, 0, .3805), Z, .0085, .0060, .0035, 'steel', 20, .0004))
 rl = lambda g, d: [V((PMX + a, b, fl_(b) + d)) for a, b in round_poly([(-.030 - g, 1.859 - g), (.046 + g, 1.859 - g), (.046 + g, 1.928 + g), (-.030 - g, 1.928 + g)], .012, 6)]
-part('ex_tank_reservoir', loft([rl(.003, .0014), rl(.003, .0026), rl(0, .0026), rl(0, .040), rl(-.001, .041), rl(-.002, .040), rl(-.002, .0015)], 'steel', cap=False))
+part('ex_tank_reservoir', loft([rl(.003, .0014), rl(.003, .0026), rl(0, .0026), rl(0, .040), rl(-.001, .041), rl(-.002, .040), rl(-.002, .0015)], 'steel', closed=True))
 SB = V((PCx - .050, .024, .560))       # sender: box with the resistor card, arm and float (local frame)
 sb = [box(SB + V((-.002, 0, 0)), (.030, .012, .040), 'black_plastic', .0015, 2), box(SB + V((-.002, -.0068, .001)), (.032, .0010, .040), 'zinc', .0004, 1), plate(round_poly([(-.013, -.017), (.011, -.017), (.011, .019), (-.013, .019)], .003, 3), .0012, SB + V((0, -.0079, 0)), X, Z, (), 'zinc', .0004), box(SB + V((.002, .003, .0215)), (.040, .024, .0022), 'black_plastic', .0008, 2), *[bolt(SB + V((a, .003, .0228)), Z, .004, .006, 'zinc_yellow') for a in (-.014, .018)]]
 q = und(SB.x + .006, 2.006); part('ex_sender_body', *[put(LM4, o) for o in sb], channel([L(SB.x + .006, SB.y + .006, SB.z + .022), L(SB.x + .006, SB.y + .006, SB.z + .040), q + tn * -.004, q], .010), put(TM4, box(PP + V((SB.x + .006 - PCx, 2.010 - PCy, -.0026)), (.026, .020, .0012), 'zinc_yellow', .0004, 1)))
@@ -394,18 +449,18 @@ part('ex_pump_wires', put(TM4, box(cn - Z * .014, (.018, .016, .018), 'white_pla
 VV = top(VX, VY); vm = Matrix.Translation(VV) @ TR.to_4x4()
 put(vm, part('ex_vapor_valve', ring(Z * .0020, Z, .0205, .0150, .0036, 'rubber', 32, .001), lathe([(-.022, 0), (-.022, .0125), (.002, .0135), (.0036, .0140), (.0036, .0215), (.0060, .0220), (.0068, .0200), (.0068, .0125), (.013, .0110), (.015, .0090), (.015, 0)], (0, 0, 0), Z, 36, 'zinc_yellow'), tube([(-.002, 0, .0100), (-.034, 0, .0100)], .0040, 'black_plastic', 14, wall=.0010), *[bolt((.0175 * math.cos(t), .0175 * math.sin(t), .0068), Z, .004, .008, 'zinc', False) for t in (.8, .8 + TAU / 3, .8 + 2 * TAU / 3)]))
 CK = top(-.048, 2.066, .0128)
-part('ex_check_valve', lathe([(-.034, .0026), (-.034, .0040), (-.031, .0044), (-.029, .0040), (-.013, .0040), (-.0125, .0095), (-.010, .0112), (-.002, .0112), (0, .0100), (.012, .0100), (.0135, .0090), (.0135, .0040), (.030, .0040), (.032, .0044), (.034, .0040), (.034, .0026)], CK, X, 36, 'black_plastic'), box(CK + tv * .015 - tn * .0098, (.016, .026, .004), 'black_plastic', .0012, 2, rot=TR), bolt(CK + tv * .021 - tn * .0078, tn, .006, .010), text('A', CK - tv * .0113 + X * -.005, .006, X, tn, .0004, 'label_white'))
+part('ex_check_valve', lathe([(-.034, .0026), (-.034, .0040), (-.031, .0044), (-.029, .0040), (-.013, .0040), (-.0125, .0095), (-.010, .0112), (-.002, .0112), (0, .0100), (.012, .0100), (.0135, .0090), (.0135, .0040), (.030, .0040), (.032, .0044), (.034, .0040), (.034, .0026)], CK, X, 36, 'black_plastic', closed=True), box(CK + tv * .015 - tn * .0098, (.016, .026, .004), 'black_plastic', .0012, 2, rot=TR), bolt(CK + tv * .021 - tn * .0078, tn, .006, .010), text('A', CK - tv * .0113 + X * -.005, .006, X, tn, .0004, 'label_white'))
 part('ex_hose_vapor', fuel_hose([VV + X * -.018 + tn * .010, VV + X * -.036 + tn * .010, top(-.102, 2.034, .012), CK + X * -.038 - tv * .003, CK + X * -.034, CK + X * -.018], .0062))
 
 # ---------- filler: cap and bends after the side elevation
 fn = V((.20, .09, .98)).normalized(); FC = V((.62, 2.497, .831)) - fn * .040       # 40 mm below the middle of the fuel door
 nb = V((.500, 2.335, .600)); a_, u, w = _frame(fn)          # middle of the cap, its axis; lower end of the steel neck
 fnp = fillet_path([FC - fn * .004, FC - fn * .092, (.528, 2.462, .630), (.514, 2.405, .606), nb], .038, 9); RF = Matrix((u, w, fn)).transposed(); LN_ = sum((b - a).length for a, b in zip(fnp, fnp[1:]))
-part('ex_filler_neck', tube(fnp, lambda t: .0265 - .0063 * min(1, max(0, (t - .08) / .22)), TK, 28, wall=.0012), lathe([(-.030, .0268), (-.004, .0300), (0, .0310), (.0015, .0295), (.0015, .0215), (-.018, .0205)], FC - fn * .004, fn, 40, 'zinc'), lathe([(-.003, .0265), (-.003, .046), (.004, .049), (.005, .047), (-.001, .044), (-.001, .0265)], FC - fn * .042, fn, 48, TK, closed=True),
+part('ex_filler_neck', tube(fnp, lambda t: .0265 - .0063 * min(1, max(0, (t - .08) / .22)), TK, 28, wall=.0012), lathe([(-.030, .0268), (-.004, .0300), (0, .0310), (.0015, .0295), (.0015, .0215), (-.018, .0205), (-.030, .0258)], FC - fn * .004, fn, 40, 'zinc', closed=True), lathe([(-.003, .0265), (-.003, .046), (.004, .049), (.005, .047), (-.001, .044), (-.001, .0265)], FC - fn * .042, fn, 48, TK, closed=True),
      tube(fillet_path([FC - fn * .052 + V((-.014, -.012, 0)), FC - fn * .066 + V((-.030, -.036, 0)), (.505, 2.360, .642), (.490, 2.318, .634)], .02, 6), .0065, TK, 16, wall=.001), box((.476, 2.405, .5550), (.034, .022, .003), TK, .001, 1), box((.4915, 2.405, .5715), (.003, .022, .034), TK, .001, 1), bolt((.470, 2.405, .5567), Z, .006, .012))
 disc = lambda r, n: [(r * math.cos(TAU * k / n), r * math.sin(TAU * k / n)) for k in range(n)]
 part('ex_filler_flap', plate(disc(.0225, 36), .0014, FC - fn * .034, u, w, [(0, 0, .0110)], 'zinc', .0003), plate(disc(.0118, 28), .0012, FC - fn * .0365, u, w, (), 'steel', .0003), spring(FC - fn * .0385 - u * .008, FC - fn * .0385 + u * .008, .0018, .0006, 8, 'steel', 6))
-capo = [lathe([(-.004, .0200), (-.004, .0325), (.000, .0345), (.008, .0345), (.011, .0325), (.012, .0290), (.012, 0)], FC, fn, 72, 'black_plastic'), box(FC + fn * .018, (.052, .012, .016), 'black_plastic', .004, 3, rot=RF), lathe([(-.030, 0), (-.030, .0150), (-.028, .0170), (-.004, .0180)], FC, fn, 36, 'black_plastic'), ring(FC - fn * .0050, fn, .0245, .0175, .0030, 'rubber', 40, .001)]
+capo = [lathe([(-.004, .0200), (-.004, .0325), (.000, .0345), (.008, .0345), (.011, .0325), (.012, .0290), (.012, 0), (.0095, 0), (.0095, .0200)], FC, fn, 72, 'black_plastic', closed=True), box(FC + fn * .018, (.052, .012, .016), 'black_plastic', .004, 3, rot=RF), lathe([(-.030, 0), (-.030, .0150), (-.028, .0170), (.0095, .0180), (.0095, .0160), (-.0265, .0152), (-.0280, .0140), (-.0280, 0)], FC, fn, 36, 'black_plastic'), ring(FC - fn * .0050, fn, .0245, .0175, .0030, 'rubber', 40, .001)]
 for k in range(36): e = u * math.cos(TAU * k / 36) + w * math.sin(TAU * k / 36); capo.append(box(FC + fn * .004 + e * .0345, (.0016, .0026, .008), 'black_plastic', .0004, 1, rot=Matrix((e, fn.cross(e), fn)).transposed()))
 part('ex_filler_cap', *capo, text('UNLEADED', FC + fn * .0121 + w * -.0165, .0052, u, w, .0002, 'label_white'), text('FUEL ONLY', FC + fn * .0121 + w * -.0225, .0045, u, w, .0002, 'label_white'))
 def bigclamp(at, ax, r): a, u, w = _frame(ax); at = V(at); return [ring(at, a, r + .0010, r - .0002, .010, 'zinc', 40, .0003), box(at + w * (r + .005), (.018, .011, .008), 'zinc', .0012, 2, rot=Matrix((u, a, w)).transposed()), bolt(at + w * (r + .005) + u * .009, u, .005, .020, 'zinc', False)]
@@ -419,9 +474,10 @@ part('ex_filler_guard', loft([gx(.392, .5550, 2.110, 2.215), gx(.470, .5565, 2.1
 # ========================================================= filter and lines
 FL = V((-.200, 1.764, .256)); fa_ = V((-1, 0, .10)).normalized(); fin = FL + fa_ * .080          # filter axis: inlet outboard, outlet inboard
 jt = fillet_path([FL - fa_ * .048, FL - fa_ * .070, FL - fa_ * .070 + V((0, -.004, -.044)), FL - fa_ * .046 + V((0, -.010, -.051))], .012, 6); hs = jt[-1]; hd = (jt[-1] - jt[-2]).normalized()
-part('ex_fuel_filter', lathe([(-.050, 0), (-.050, .0190), (-.048, .0245), (-.044, .0258), (.036, .0258), (.037, .0290), (.042, .0290), (.043, .0255), (.050, .0235), (.052, .0190), (.053, 0)], FL, fa_, 56, TK), tube([FL + fa_ * .050, fin], .0040, 'zinc_yellow', 16, wall=.0009), ring(fin - fa_ * .010, fa_, .0050, .0038, .003, 'zinc_yellow', 20, .001), ring(FL + fa_ * .054, fa_, .0075, .0038, .004, 'zinc_yellow', 20, .001), tube(jt, .0042, TK, 16, wall=.0009), ring(hs - hd * .009, hd, .0052, .004, .003, TK, 20, .001))
+part('ex_fuel_filter', lathe([(-.050, 0), (-.050, .0190), (-.048, .0245), (-.044, .0258), (.0365, .0258), (.0365, .0246), (-.0435, .0246), (-.0470, .0236), (-.0488, .0185), (-.0488, 0)], FL, fa_, 56, TK), tube(jt, .0042, TK, 16, wall=.0009), ring(hs - hd * .009, hd, .0052, .004, .003, TK, 20, .001))
 fu_, fv_ = _frame(fa_)[1:]
-part('ex_fuel_filter_element', body([(r * math.cos(TAU * k / 144), r * math.sin(TAU * k / 144)) for k in range(96) for r in ((.0218 if k % 4 in (0, 1) else .0110),)], [(-.038, 1, 1), (.030, 1, 1)], FL, fu_, fv_, fa_, 'label_white'), *[lathe([(d, 0), (d, .0236), (d + .002, .0236), (d + .002, 0)], FL, fa_, 40, 'zinc') for d in (-.040, .030)], tube([FL - fa_ * .049, FL - fa_ * .038], .0060, 'zinc', 20, wall=.001))
+part('ex_fuel_filter_lid', lathe([(.0345, .0260), (.0345, .0272), (.0365, .0290), (.0420, .0290), (.0430, .0255), (.0500, .0235), (.0520, .0190), (.0530, .0042), (.0516, .0042), (.0507, .0185), (.0490, .0224), (.0420, .0243), (.0405, .0260)], FL, fa_, 56, TK, closed=True), tube([FL + fa_ * .050, fin], .0040, 'zinc_yellow', 16, wall=.0009), ring(fin - fa_ * .010, fa_, .0050, .0038, .003, 'zinc_yellow', 20, .001), ring(FL + fa_ * .054, fa_, .0075, .0038, .004, 'zinc_yellow', 20, .001))
+part('ex_fuel_filter_element', body([(r * math.cos(TAU * k / 144), r * math.sin(TAU * k / 144)) for k in range(96) for r in ((.0218 if k % 4 in (0, 1) else .0110),)], [(-.038, 1, 1), (.030, 1, 1)], FL, fu_, fv_, fa_, 'label_white'), *[lathe([(d, 0), (d, .0236), (d + .002, .0236), (d + .002, 0)], FL, fa_, 40, 'zinc') for d in (-.040, .030)], tube([FL - fa_ * .0484, FL - fa_ * .038], .0060, 'zinc', 20, wall=.001))
 bn = V((0, -.92, .39)).normalized(); bv = V((0, .39, .92)).normalized(); bc = FL + V((.004, -.029, 0))           # the bracket lies against the leaning bulkhead
 part('ex_fuel_filter_bracket', ring(FL + fa_ * -.004, fa_, .0274, .0256, .030, 'zinc', 48, .0005), plate(round_poly([(-.024, -.008), (.024, -.008), (.024, .050), (.010, .056), (-.010, .056), (-.024, .050)], .004, 3), .0020, bc, X, bv, [(-.013, .042, .0036), (.013, .042, .0036)], 'zinc', .0006), *[bolt(bc + X * s * .013 + bv * .042 - bn * .001, -bn, .006, .014) for s in (-1, 1)])
 def fco(s, t):
@@ -456,6 +512,6 @@ def bay(k, pts, E, r): a, d = TOP[k]; return fuel_hose([a - d * .018, a] + pts +
 part('ex_hose_rail_supply', bay('supply', [(-.329, .070, .544), (-.344, .020, .557), (-.366, -.004, .582)], FEED_END, .0072)); part('ex_hose_rail_return', bay('return', [(-.365, .125, .562), (-.368, .088, .584)], RET_END, .0066))
 a, d = TOP['evap']; part('ex_hose_evap_front', fuel_hose([a - d * .018, a, (-.351, .158, .592), (-.370, .110, .650), (-.387, .062, .684), (-.394, .030, .690)], .0062))
 _v = 0
-for q in [[rr(*s) for s in lowS + upS]] + [[lobe(k, i) for i in range(6)] for k in (0, 1)]: m_ = loft(q, 'steel'); b = bmesh.new(); b.from_mesh(m_.data); _v += abs(b.calc_volume()) * 1000; b.free(); bpy.data.objects.remove(m_)
+for q in [[rr(*s) for s in lowS + upS]] + [[lobe(k, i) for i in range(6)] for k in (0, 1)]: m_ = corner(loft(q, 'steel')); b = bmesh.new(); b.from_mesh(m_.data); _v += abs(b.calc_volume()) * 1000; b.free(); bpy.data.objects.remove(m_)
 print('tank volume, litres:', round(_v, 1))
 export('exhaust')

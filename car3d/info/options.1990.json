@@ -1,0 +1,246 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "op_tyre_steel_fl",
+  "op_tyre_steel_fr",
+  "op_tyre_steel_rl",
+  "op_tyre_steel_rr"
+ ],
+ "parts": {
+  "op_wheel_steel_fl": {
+   "name": "Steel wheel, front left",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl",
+   "with": [
+    "op_cap_steel_fl",
+    "br_lugnuts_fl",
+    "br_disc_fl",
+    "su_hub_fl",
+    "br_tyre_fl"
+   ],
+   "for": [
+    "br_wheel_fl",
+    "br_weight_fl"
+   ]
+  },
+  "op_wheel_steel_fr": {
+   "name": "Steel wheel, front right",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr",
+   "with": [
+    "op_cap_steel_fr",
+    "br_lugnuts_fr",
+    "br_disc_fr",
+    "su_hub_fr",
+    "br_tyre_fr"
+   ],
+   "for": [
+    "br_wheel_fr",
+    "br_weight_fr"
+   ]
+  },
+  "op_wheel_steel_rl": {
+   "name": "Steel wheel, rear left",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl",
+   "with": [
+    "op_cap_steel_rl",
+    "br_lugnuts_rl",
+    "br_disc_rl",
+    "su_hub_rl",
+    "br_tyre_rl"
+   ],
+   "for": [
+    "br_wheel_rl",
+    "br_weight_rl"
+   ]
+  },
+  "op_wheel_steel_rr": {
+   "name": "Steel wheel, rear right",
+   "group": "Road wheels",
+   "what": "The standard wheel of the plain car: a rolled steel rim with a pressed steel disc welded into it, painted silver, with eight long slots in a ring.",
+   "how": "The disc is pressed into a bowl, which makes the thin sheet stiff. The four nuts press it against the brake disc and the hub, and the friction between them carries drive and braking. The slots let air through to the brakes. The spring in the pressed seats also keeps the nuts tight.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Size",
+     "14 x 5 1/2 JJ",
+     "US brochure 1990"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "fails": "A kerb bends the rim; a bent rim shakes the car but can often be straightened. Rust starts at the weld between rim and disc.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr",
+   "with": [
+    "op_cap_steel_rr",
+    "br_lugnuts_rr",
+    "br_disc_rr",
+    "su_hub_rr",
+    "br_tyre_rr"
+   ],
+   "for": [
+    "br_wheel_rr",
+    "br_weight_rr"
+   ]
+  }
+ }
+}

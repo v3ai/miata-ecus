@@ -1,0 +1,48 @@
+{
+ "years": [
+  1990,
+  1992
+ ],
+ "drop": [
+  "gl_mirror_motor_tilt_l",
+  "gl_mirror_motor_tilt_r",
+  "gl_mirror_motor_pan_l",
+  "gl_mirror_motor_pan_r"
+ ],
+ "parts": {
+  "gl_mirror_actuator_l": {
+   "name": "Mirror joint, left",
+   "group": "Door mirrors",
+   "what": "The ball joint behind the mirror glass, with the plate that carries the glass.",
+   "how": "The glass is pushed with a finger at its edge. The ball turns with enough friction to hold it against wind and shaking. Electric mirrors came as an option with the 1993 cars.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_glass_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_actuator_r": {
+   "name": "Mirror joint, right",
+   "group": "Door mirrors",
+   "what": "The ball joint behind the mirror glass, with the plate that carries the glass.",
+   "how": "The glass is pushed with a finger at its edge. The ball turns with enough friction to hold it against wind and shaking. Electric mirrors came as an option with the 1993 cars.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_glass_r"
+   ],
+   "ride": "door_r"
+  }
+ }
+}

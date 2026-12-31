@@ -1381,8 +1381,8 @@
   "tr_door_handle_cup_l": {
    "name": "Left inner handle, cup",
    "group": "Door trim",
-   "what": "The oval black surround of the inner door handle in the left door.",
-   "how": "It frames the handle and the lock knob and closes the hole in the card. Fingers find room behind the lever in its hollow.",
+   "what": "The long, round-ended black surround of the inner handle in the left door.",
+   "how": "It frames the handle and the lock knob and closes the hole in the card. It is deepest in front, where the fingers reach behind the ring.",
    "with": [
     "tr_door_handle_l",
     "tr_door_lock_knob_l"
@@ -1399,8 +1399,8 @@
   "tr_door_handle_cup_r": {
    "name": "Right inner handle, cup",
    "group": "Door trim",
-   "what": "The oval black surround of the inner door handle in the right door.",
-   "how": "It frames the handle and the lock knob and closes the hole in the card. Fingers find room behind the lever in its hollow.",
+   "what": "The long, round-ended black surround of the inner handle in the right door.",
+   "how": "It frames the handle and the lock knob and closes the hole in the card. It is deepest in front, where the fingers reach behind the ring.",
    "with": [
     "tr_door_handle_r",
     "tr_door_lock_knob_r"
@@ -1417,8 +1417,8 @@
   "tr_door_handle_l": {
    "name": "Left inner door handle",
    "group": "Door trim",
-   "what": "The lever with which the left door is opened from inside.",
-   "how": "It hinges at its front end. Pulled towards the seat, it pulls a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
+   "what": "The long black ring with which the left door is opened from inside.",
+   "how": "It hinges at its rear end, beside the lock knob. Pulled out at the front, it pulls a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
    "with": [
     "tr_door_handle_cup_l",
     "tr_door_lock_knob_l"
@@ -1435,8 +1435,8 @@
   "tr_door_handle_r": {
    "name": "Right inner door handle",
    "group": "Door trim",
-   "what": "The lever with which the right door is opened from inside.",
-   "how": "It hinges at its front end. Pulled towards the seat, it pulls a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
+   "what": "The long black ring with which the right door is opened from inside.",
+   "how": "It hinges at its rear end, beside the lock knob. Pulled out at the front, it pulls a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
    "with": [
     "tr_door_handle_cup_r",
     "tr_door_lock_knob_r"
@@ -1453,7 +1453,7 @@
   "tr_door_lock_knob_l": {
    "name": "Left door lock knob",
    "group": "Door trim",
-   "what": "The round knob behind the inner handle of the left door, with a red field beside it.",
+   "what": "The round knob with a rib inside the left door handle, with a red mark behind it.",
    "how": "It locks or frees the latch by a second rod. The red field shows at a glance which way it stands.",
    "with": [
     "tr_door_handle_l",
@@ -1471,7 +1471,7 @@
   "tr_door_lock_knob_r": {
    "name": "Right door lock knob",
    "group": "Door trim",
-   "what": "The round knob behind the inner handle of the right door, with a red field beside it.",
+   "what": "The round knob with a rib inside the right door handle, with a red mark behind it.",
    "how": "It locks or frees the latch by a second rod. The red field shows at a glance which way it stands.",
    "with": [
     "tr_door_handle_r",
@@ -1712,9 +1712,9 @@
   "tr_belt_guide_l": {
    "name": "Left belt guide",
    "group": "Seat belts",
-   "what": "The smooth bar on top of the belt tower behind the left door, over which the webbing turns.",
-   "how": "The belt comes up from the retractor, bends over this bar and goes forward over the shoulder. The round, slippery bar lets the light rewind spring pull the belt in.",
-   "fails": "Dirt on the bar makes the belt return slowly; washing the guide and the webbing helps.",
+   "what": "The wire loop on top of the belt tower behind the left door, over which the webbing turns.",
+   "how": "The belt comes up through the slot in the tower, bends over this loop and goes forward over the shoulder. The loop is held in a cap that turns on a bolt, so it always points to the person in the seat.",
+   "fails": "Dirt on the loop makes the belt return slowly; washing the loop and the webbing helps.",
    "with": [
     "tr_belt_webbing_l",
     "tr_quarter_trim_l"
@@ -1730,9 +1730,9 @@
   "tr_belt_guide_r": {
    "name": "Right belt guide",
    "group": "Seat belts",
-   "what": "The smooth bar on top of the belt tower behind the right door, over which the webbing turns.",
-   "how": "The belt comes up from the retractor, bends over this bar and goes forward over the shoulder. The round, slippery bar lets the light rewind spring pull the belt in.",
-   "fails": "Dirt on the bar makes the belt return slowly; washing the guide and the webbing helps.",
+   "what": "The wire loop on top of the belt tower behind the right door, over which the webbing turns.",
+   "how": "The belt comes up through the slot in the tower, bends over this loop and goes forward over the shoulder. The loop is held in a cap that turns on a bolt, so it always points to the person in the seat.",
+   "fails": "Dirt on the loop makes the belt return slowly; washing the loop and the webbing helps.",
    "with": [
     "tr_belt_webbing_r",
     "tr_quarter_trim_r"
@@ -1746,10 +1746,10 @@
    "sure": "photos"
   },
   "tr_belt_cover_l": {
-   "name": "Left belt anchor cover",
+   "name": "Left belt guide cap",
    "group": "Seat belts",
-   "what": "The rounded black cap on top of the belt tower behind the left door.",
-   "how": "It covers the bolted guide of the belt and keeps it from catching on clothes and on the folded top. The webbing comes out below its front edge. It snaps on and is pulled off to reach the guide.",
+   "what": "The black cap with sloping faces that holds the belt’s loop, behind the left door.",
+   "how": "It turns on its bolt with the loop and covers the bolt’s head. The plastic cover of the brace bar ends just behind it.",
    "with": [
     "tr_belt_guide_l",
     "tr_quarter_trim_l"
@@ -1763,10 +1763,10 @@
    "sure": "photos"
   },
   "tr_belt_cover_r": {
-   "name": "Right belt anchor cover",
+   "name": "Right belt guide cap",
    "group": "Seat belts",
-   "what": "The rounded black cap on top of the belt tower behind the right door.",
-   "how": "It covers the bolted guide of the belt and keeps it from catching on clothes and on the folded top. The webbing comes out below its front edge. It snaps on and is pulled off to reach the guide.",
+   "what": "The black cap with sloping faces that holds the belt’s loop, behind the right door.",
+   "how": "It turns on its bolt with the loop and covers the bolt’s head. The plastic cover of the brace bar ends just behind it.",
    "with": [
     "tr_belt_guide_r",
     "tr_quarter_trim_r"
@@ -2519,12 +2519,14 @@
    "sure": "estimate"
   },
   "tr_carpet_shelf": {
-   "name": "Rear shelf mat",
+   "name": "Rear shelf carpet",
    "group": "Carpets",
-   "what": "The carpet over the shelf behind the seats, above the fuel tank, with a bound front edge.",
-   "how": "It hides the cover plate through which one reaches the fuel pump. Plastic fasteners hold it down. The folded top lies on it.",
+   "what": "The large carpet behind the seats, from the step at their backs to the rear edge of the cabin.",
+   "how": "It hides the bolted steel cover through which one reaches the fuel pump. Small metal-ringed fasteners hold it down. The folded top lies on its rear part.",
    "with": [
-    "tr_carpet_main"
+    "tr_carpet_main",
+    "tr_shelf_side_l",
+    "tr_shelf_side_r"
    ],
    "off": [
     0,
@@ -2532,6 +2534,92 @@
     1
    ],
    "step": 3,
+   "sure": "photos"
+  },
+  "tr_brace_pad": {
+   "name": "Brace bar pad",
+   "group": "Hard trim",
+   "what": "The grained foam skin round the brace bar behind the seats.",
+   "how": "It is moulded in one piece round the steel tube, so that nobody hits bare metal. At both ends it bends forward with the tube and meets the plastic covers.",
+   "with": [
+    "sh_cockpit_brace",
+    "tr_brace_arm_l",
+    "tr_brace_arm_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_brace_arm_l": {
+   "name": "Left brace bar cover",
+   "group": "Hard trim",
+   "what": "The coarse-grained plastic cover on the left end of the brace bar.",
+   "how": "It closes the gap between the padded bar and the belt guide and hides the bolt that holds the bar to the belt tower. One screw from below holds it.",
+   "with": [
+    "tr_brace_pad",
+    "tr_belt_cover_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_brace_arm_r": {
+   "name": "Right brace bar cover",
+   "group": "Hard trim",
+   "what": "The coarse-grained plastic cover on the right end of the brace bar.",
+   "how": "It closes the gap between the padded bar and the belt guide and hides the bolt that holds the bar to the belt tower. One screw from below holds it.",
+   "with": [
+    "tr_brace_pad",
+    "tr_belt_cover_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_shelf_side_l": {
+   "name": "Left shelf side cover",
+   "group": "Hard trim",
+   "what": "The black three-cornered panel between the left belt tower and the shelf behind the seats.",
+   "how": "It hides the side of the body and the links of the folding top. Its long sloping edge is rolled over; one screw in the middle holds it.",
+   "with": [
+    "tr_quarter_trim_l",
+    "tr_carpet_shelf"
+   ],
+   "off": [
+    -0.5,
+    0,
+    0.87
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_shelf_side_r": {
+   "name": "Right shelf side cover",
+   "group": "Hard trim",
+   "what": "The black three-cornered panel between the right belt tower and the shelf behind the seats.",
+   "how": "It hides the side of the body and the links of the folding top. Its long sloping edge is rolled over; one screw in the middle holds it.",
+   "with": [
+    "tr_quarter_trim_r",
+    "tr_carpet_shelf"
+   ],
+   "off": [
+    0.5,
+    0,
+    0.87
+   ],
+   "step": 2,
    "sure": "photos"
   },
   "tr_floor_mat_l": {
@@ -2587,7 +2675,7 @@
    "name": "Left scuff plate",
    "group": "Hard trim",
    "what": "The black plastic plate on the left door sill, with ribs and the Miata script moulded into it.",
-   "how": "It covers the upright joint of the sill panels and the edge of the carpet. Screws from above and clips underneath hold it. The ribs give the shoe grip and hide scratches.",
+   "how": "It hooks over the upright edge of the sill, where the carpet ends, and lies on the sloping step. Screws from above and clips in slots hold it. The ribs give the shoe grip and hide scratches.",
    "with": [
     "tr_carpet_main",
     "tr_kick_panel_l",
@@ -2605,7 +2693,7 @@
    "name": "Right scuff plate",
    "group": "Hard trim",
    "what": "The black plastic plate on the right door sill, with ribs and the Miata script moulded into it.",
-   "how": "It covers the upright joint of the sill panels and the edge of the carpet. Screws from above and clips underneath hold it. The ribs give the shoe grip and hide scratches.",
+   "how": "It hooks over the upright edge of the sill, where the carpet ends, and lies on the sloping step. Screws from above and clips in slots hold it. The ribs give the shoe grip and hide scratches.",
    "with": [
     "tr_carpet_main",
     "tr_kick_panel_r",
@@ -2655,7 +2743,7 @@
    "name": "Left quarter trim",
    "group": "Hard trim",
    "what": "The black panel behind the left door, with the tower that hides the belt retractor.",
-   "how": "The belt comes out through the opening on top. Clips hold it to the body; scuff plate and brace bar come off first, then it is pulled forward.",
+   "how": "The belt comes out through the slot on top. Clips hold the panel to the body; scuff plate and brace bar covers come off first, then it is pulled forward.",
    "with": [
     "tr_belt_guide_l",
     "tr_belt_retractor_frame_l",
@@ -2673,7 +2761,7 @@
    "name": "Right quarter trim",
    "group": "Hard trim",
    "what": "The black panel behind the right door, with the tower that hides the belt retractor.",
-   "how": "The belt comes out through the opening on top. Clips hold it to the body; scuff plate and brace bar come off first, then it is pulled forward.",
+   "how": "The belt comes out through the slot on top. Clips hold the panel to the body; scuff plate and brace bar covers come off first, then it is pulled forward.",
    "with": [
     "tr_belt_guide_r",
     "tr_belt_retractor_frame_r",
@@ -2851,12 +2939,11 @@
    "sure": "photos"
   },
   "tr_spare_clamp": {
-   "name": "Spare wheel clamp",
+   "name": "Spare wheel bolt",
    "group": "Spare wheel and tools",
-   "what": "The cross bar with two straps and the long bolt in the middle of the spare wheel.",
-   "how": "The bolt goes through the hub hole towards the floor. Tightening it pulls the bar down and with it holds jack and wheel, so nothing rattles or flies about.",
+   "what": "A yellow zinc-plated dish with a long wing bolt, in the middle of the spare wheel.",
+   "how": "The bolt goes through the hub hole into a nut on the boot floor and is turned by hand. The dish spreads its pull over the hub, so the wheel does not rattle or fly about.",
    "with": [
-    "tr_jack",
     "tr_spare_rim"
    ],
    "off": [
@@ -2870,20 +2957,21 @@
   "tr_jack": {
    "name": "Scissor jack",
    "group": "Spare wheel and tools",
-   "what": "The black folding jack, stowed inside the spare wheel.",
+   "what": "The black folding jack, stowed on the left of the boot behind the side lining.",
    "how": "Four steel arms make a diamond. When the screw pulls the two side corners together, the diamond grows taller and lifts the car. Its slotted head takes the upright seam of the sill, at the marked places only.",
    "fails": "A dry screw needs great force; a little grease cures it.",
    "with": [
     "tr_jack_screw",
-    "tr_spare_clamp",
-    "tr_jack_handle"
+    "tr_jack_bolt",
+    "tr_jack_handle",
+    "tr_boot_side_l"
    ],
    "off": [
+    -0.6,
     0,
-    0,
-    1
+    0.8
    ],
-   "step": 2,
+   "step": 3,
    "sure": "photos"
   },
   "tr_jack_screw": {
@@ -2896,9 +2984,25 @@
     "tr_jack_handle"
    ],
    "off": [
+    -0.6,
     0,
+    0.8
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_jack_bolt": {
+   "name": "Jack holding bolt",
+   "group": "Spare wheel and tools",
+   "what": "A bolt with a T-shaped handle that holds the folded jack on the left of the boot.",
+   "how": "It runs through the slot in the head of the jack into a bracket behind it. The T handle lets one loosen it without a tool.",
+   "with": [
+    "tr_jack"
+   ],
+   "off": [
+    -1,
     0,
-    1
+    0
    ],
    "step": 2,
    "sure": "photos"
@@ -2906,7 +3010,7 @@
   "tr_jack_handle": {
    "name": "Jack crank",
    "group": "Spare wheel and tools",
-   "what": "The bent black bar held in clips on the left side of the boot.",
+   "what": "The bent black rod with a hook, held by three clips at the front left of the boot.",
    "how": "Its hook goes into the eye of the jack screw. The two bends make a crank, so one can turn the screw from beside the car.",
    "with": [
     "tr_jack_handle_clips",
@@ -2923,11 +3027,12 @@
   "tr_jack_handle_clips": {
    "name": "Jack crank clips",
    "group": "Spare wheel and tools",
-   "what": "Three white plastic clips that hold the crank to the lining on the left of the boot.",
+   "what": "Three white plastic clips that hold the crank to the boot carpet and to the lining on the left.",
    "how": "The bar snaps into them and is pulled out by hand. A round foot keeps each clip in place in the lining.",
    "with": [
     "tr_jack_handle",
-    "tr_boot_side_l"
+    "tr_boot_side_l",
+    "tr_boot_mat"
    ],
    "off": [
     -1,
@@ -2940,7 +3045,7 @@
   "tr_wheel_wrench": {
    "name": "Wheel nut wrench",
    "group": "Spare wheel and tools",
-   "what": "The L-shaped steel bar with a socket at one end.",
+   "what": "The L-shaped steel bar with a socket at one end, kept inside the spare wheel.",
    "how": "The socket fits the four nuts of each wheel. The long arm gives the leverage to loosen them before the car is lifted.",
    "with": [
     "tr_tool_bag"
@@ -2954,10 +3059,10 @@
    "sure": "photos"
   },
   "tr_tool_bag": {
-   "name": "Tool pouch",
+   "name": "Wrench sleeve",
    "group": "Spare wheel and tools",
-   "what": "A flat vinyl pouch in the left of the boot for the wheel wrench.",
-   "how": "The flap folds over and a strap holds it shut, so the tools do not rattle.",
+   "what": "A flat sleeve of boot felt round the bar of the wheel nut wrench.",
+   "how": "It lies across the inside of the spare wheel, beside the hub. The felt keeps the steel bar from rattling against the rim.",
    "with": [
     "tr_wheel_wrench"
    ],
@@ -2967,7 +3072,7 @@
     1
    ],
    "step": 1,
-   "sure": "estimate"
+   "sure": "photos"
   }
  }
 }

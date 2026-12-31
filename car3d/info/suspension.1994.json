@@ -1,0 +1,314 @@
+{
+ "years": [
+  1994,
+  1994
+ ],
+ "drop": [],
+ "parts": {
+  "su_damper_label_fl": {
+   "name": "Damper print, front left",
+   "group": "Front damper and spring, left",
+   "what": "Part number, printed in white on the damper’s tube.",
+   "how": "It tells which damper is fitted: the car was sold with several kinds. The print wears off first when a damper has been leaking.",
+   "off": [
+    0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "su_damper_body_fl"
+   ],
+   "ride": "su_damper_body_fl",
+   "specs": [
+    [
+     "Number",
+     "NA53-34-700B",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "su_damper_body_fl": {
+   "name": "Front damper body, left",
+   "group": "Front damper and spring, left",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Part number",
+     "NA53-34-700B (car with ABS); only in 1994",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_fl",
+    "su_damper_bush_fl",
+    "su_damper_tube_fl",
+    "su_spring_fl",
+    "su_damper_cap_fl"
+   ],
+   "off": [
+    0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.208
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_body_rl": {
+   "name": "Rear damper body, left",
+   "group": "Rear damper and spring, left",
+   "what": "The black outer tube of the rear damper with its eye and the plate the spring stands on.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Part number",
+     "N018-28-700B",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_rl",
+    "su_damper_bush_rl",
+    "su_damper_tube_rl",
+    "su_spring_rl",
+    "su_damper_cap_rl"
+   ],
+   "off": [
+    0.191,
+    0.019,
+    -0.981
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rl",
+     [
+      0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_damper_label_fr": {
+   "name": "Damper print, front right",
+   "group": "Front damper and spring, right",
+   "what": "Part number, printed in white on the damper’s tube.",
+   "how": "It tells which damper is fitted: the car was sold with several kinds. The print wears off first when a damper has been leaking.",
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "su_damper_body_fr"
+   ],
+   "ride": "su_damper_body_fr",
+   "specs": [
+    [
+     "Number",
+     "NA53-34-700B",
+     "body shop parts guide 1990–97"
+    ]
+   ]
+  },
+  "su_damper_body_fr": {
+   "name": "Front damper body, right",
+   "group": "Front damper and spring, right",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Part number",
+     "NA53-34-700B (car with ABS); only in 1994",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_fr",
+    "su_damper_bush_fr",
+    "su_damper_tube_fr",
+    "su_spring_fr",
+    "su_damper_cap_fr"
+   ],
+   "off": [
+    -0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.208
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_body_rr": {
+   "name": "Rear damper body, right",
+   "group": "Rear damper and spring, right",
+   "what": "The black outer tube of the rear damper with its eye and the plate the spring stands on.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Part number",
+     "N018-28-700B",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_rr",
+    "su_damper_bush_rr",
+    "su_damper_tube_rr",
+    "su_spring_rr",
+    "su_damper_cap_rr"
+   ],
+   "off": [
+    -0.191,
+    0.019,
+    -0.981
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rr",
+     [
+      -0.561,
+      2.318,
+      0.186
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.492,
+      2.311,
+      0.54
+     ]
+    ]
+   }
+  },
+  "su_rack_housing": {
+   "name": "Steering rack housing",
+   "group": "Steering rack",
+   "what": "Long housing in front of the axle: an aluminium casting round the pinion on the left and a steel tube to the right, painted black in the middle, with the maker’s label.",
+   "how": "The rack bar slides in it sideways. The steel tube is at the same time the hydraulic cylinder: oil on one side of the piston helps to push the bar.",
+   "fails": "Leaks at the ends collect in the rubber boots.",
+   "specs": [
+    [
+     "Stroke of the rack",
+     "121.0 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Steering wheel turns, lock to lock",
+     "2.8",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Overall ratio",
+     "15 : 1",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Fluid",
+     "ATF M-III or Dexron II",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Part number",
+     "NA02-32-110, to 1995",
+     "body shop parts guide 1990–97"
+    ]
+   ],
+   "with": [
+    "su_rack_bar",
+    "su_pinion",
+    "su_rack_clamp_left",
+    "su_rack_clamp_right",
+    "su_rack_pipes",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    -0.958,
+    -0.287
+   ],
+   "step": 12,
+   "sure": "photos"
+  }
+ }
+}

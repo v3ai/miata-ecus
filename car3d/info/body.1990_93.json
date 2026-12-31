@@ -1,0 +1,163 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "bd_door_beam_l",
+  "bd_door_beam_r"
+ ],
+ "parts": {
+  "bd_nose_shield": {
+   "name": "Bonnet front edge strip",
+   "group": "Bonnet",
+   "what": "A black plastic strip behind the edge of the bumper cover, with two bolted tongues and a small cover beside the lock. The painted lock panel is in view.",
+   "how": "It holds the edge of the flexible cover straight and closes the slot below the bonnet. The full sheet over the whole lock panel came later; photographs show it from 1994.",
+   "off": [
+    0.0,
+    -0.3714,
+    0.9285
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_hood_skin"
+   ]
+  },
+  "bd_door_shell_l": {
+   "name": "Door inner shell, left",
+   "group": "Doors",
+   "what": "The deep inner stamping with openings for the loudspeaker, window regulator and latch.",
+   "how": "It gives the door its depth and stiffness, and carries hinges, latch and window. Its openings let a hand reach the parts inside and are covered with a sheet that keeps water out. These early doors have no side impact beam.",
+   "off": [
+    0.9988,
+    0.0,
+    0.0499
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_shell_r": {
+   "name": "Door inner shell, right",
+   "group": "Doors",
+   "what": "The deep inner stamping with openings for the loudspeaker, window regulator and latch.",
+   "how": "It gives the door its depth and stiffness, and carries hinges, latch and window. Its openings let a hand reach the parts inside and are covered with a sheet that keeps water out. These early doors have no side impact beam.",
+   "off": [
+    -0.9988,
+    0.0,
+    0.0499
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_skin_l": {
+   "name": "Door outer panel, left",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_shell_l",
+    "bd_wing_f_l",
+    "bd_quarter_l",
+    "bd_door_handle_l"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Length at the groove",
+     "1114 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_l",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  },
+  "bd_door_skin_r": {
+   "name": "Door outer panel, right",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    -0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_shell_r",
+    "bd_wing_f_r",
+    "bd_quarter_r",
+    "bd_door_handle_r"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Length at the groove",
+     "1114 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_r",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     -0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     62
+    ]
+   }
+  }
+ }
+}

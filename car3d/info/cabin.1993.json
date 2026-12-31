@@ -1,0 +1,31 @@
+{
+ "years": [
+  1993,
+  1993
+ ],
+ "drop": [],
+ "parts": {
+  "ca_dash_lower_c": {
+   "name": "Side panel, driver's side",
+   "group": "Dashboard",
+   "what": "Large panel beside the centre panel: mirror switch, lighter and map lamp at its top, then it sweeps down to the tunnel.",
+   "how": "It guards the driver’s knee from the side of the radio and the heater. The mirror switch snaps into it from the front, the lighter socket is held by a ring from behind. A small cover near its foot hides a bolt of the centre bracket.",
+   "with": [
+    "ca_switch_mirror",
+    "ca_lighter_socket",
+    "ca_map_lamp_l",
+    "ca_lower_panel",
+    "ca_centre_panel",
+    "ca_console",
+    "ca_dash_bolts"
+   ],
+   "off": [
+    0.6,
+    0.8,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  }
+ }
+}

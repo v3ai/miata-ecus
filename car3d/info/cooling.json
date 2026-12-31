@@ -63,7 +63,7 @@
   "co_rad_tank_top": {
    "name": "Radiator top tank",
    "group": "Radiator",
-   "what": "Black ribbed plastic tank crimped on the upper end of the core, with the inlet neck and the seat of the pressure cap.",
+   "what": "Smooth black plastic tank crimped on the upper end of the core, with the inlet neck and the seat of the pressure cap.",
    "how": "The upper hose brings hot coolant from the thermostat into the neck at the car's right end. The tank spreads it over all the tubes. Air bubbles collect here at the highest place and leave past the cap. Bent aluminium tabs press the tank on a rubber seal.",
    "fails": "The plastic turns from black to greenish brown with age and heat. Brown means brittle: it cracks along the seam or at the neck, often without warning.",
    "with": [
@@ -96,6 +96,24 @@
     1
    ],
    "step": 4,
+   "sure": "photos"
+  },
+  "co_rad_foam": {
+   "name": "Foam strips of the radiator",
+   "group": "Radiator",
+   "what": "Two strips of soft foam along the top and bottom tank.",
+   "how": "They close the gap between the radiator and the body panel in front of it, so that the air from the nose has to go through the fins and not round them.",
+   "fails": "Old foam crumbles away. The engine then runs a little hotter in slow traffic.",
+   "with": [
+    "co_rad_tank_top",
+    "co_rad_tank_bottom"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
    "sure": "photos"
   },
   "co_rad_feet": {
@@ -188,14 +206,15 @@
    "with": [
     "co_rad_tank_top",
     "co_fan_motor_l",
-    "co_fan_l"
+    "co_fan_l",
+    "co_fan_motorcap_l"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 2,
+   "step": 8,
    "sure": "photos"
   },
   "co_fan_l": {
@@ -241,10 +260,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    -0.989,
+    -0.1478
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "co_fan_nut_l": {
@@ -259,10 +278,10 @@
    ],
    "off": [
     0,
-    -1,
-    0
+    -0.989,
+    -0.1478
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "co_fan_motor_l": {
@@ -290,15 +309,34 @@
     "co_fan_magnets_l",
     "co_fan_armature_l",
     "co_fan_brushes_l",
+    "co_shroud_l",
+    "co_fan_motorcap_l"
+   ],
+   "off": [
+    0,
+    0.989,
+    0.1478
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_motorcap_l": {
+   "name": "Radiator fan motor, end plate",
+   "group": "Radiator fans",
+   "what": "Front end plate of the motor with three lugs for the bolts and a hole for the shaft.",
+   "how": "It closes the case on the side of the fan, holds the front bearing and carries the motor on the shroud.",
+   "with": [
+    "co_fan_motor_l",
+    "co_fan_armature_l",
     "co_shroud_l"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 3,
-   "sure": "photos"
+   "step": 7,
+   "sure": "estimate"
   },
   "co_fan_magnets_l": {
    "name": "Motor magnets",
@@ -311,10 +349,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 6,
+   "step": 5,
    "sure": "estimate"
   },
   "co_fan_armature_l": {
@@ -329,14 +367,15 @@
    "with": [
     "co_fan_l",
     "co_fan_brushes_l",
-    "co_fan_magnets_l"
+    "co_fan_magnets_l",
+    "co_fan_motorcap_l"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 5,
+   "step": 6,
    "sure": "estimate"
   },
   "co_fan_brushes_l": {
@@ -350,10 +389,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 5,
+   "step": 4,
    "sure": "estimate"
   },
   "co_shroud_r": {
@@ -364,14 +403,15 @@
    "with": [
     "co_rad_tank_top",
     "co_fan_motor_r",
-    "co_fan_r"
+    "co_fan_r",
+    "co_fan_motorcap_r"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 2,
+   "step": 8,
    "sure": "photos"
   },
   "co_fan_r": {
@@ -412,10 +452,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    -0.989,
+    -0.1478
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "co_fan_nut_r": {
@@ -430,10 +470,10 @@
    ],
    "off": [
     0,
-    -1,
-    0
+    -0.989,
+    -0.1478
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "co_fan_motor_r": {
@@ -449,15 +489,34 @@
     "co_fan_magnets_r",
     "co_fan_armature_r",
     "co_fan_brushes_r",
+    "co_shroud_r",
+    "co_fan_motorcap_r"
+   ],
+   "off": [
+    0,
+    0.989,
+    0.1478
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_motorcap_r": {
+   "name": "Second fan motor, end plate",
+   "group": "Radiator fans",
+   "what": "Front end plate of the motor with three lugs for the bolts and a hole for the shaft.",
+   "how": "It closes the case on the side of the fan, holds the front bearing and carries the motor on the shroud.",
+   "with": [
+    "co_fan_motor_r",
+    "co_fan_armature_r",
     "co_shroud_r"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 3,
-   "sure": "photos"
+   "step": 7,
+   "sure": "estimate"
   },
   "co_fan_magnets_r": {
    "name": "Motor magnets",
@@ -470,10 +529,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 6,
+   "step": 5,
    "sure": "estimate"
   },
   "co_fan_armature_r": {
@@ -488,14 +547,15 @@
    "with": [
     "co_fan_r",
     "co_fan_brushes_r",
-    "co_fan_magnets_r"
+    "co_fan_magnets_r",
+    "co_fan_motorcap_r"
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 5,
+   "step": 6,
    "sure": "estimate"
   },
   "co_fan_brushes_r": {
@@ -509,10 +569,10 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0.989,
+    0.1478
    ],
-   "step": 5,
+   "step": 4,
    "sure": "estimate"
   },
   "co_belt_alt": {
@@ -605,7 +665,7 @@
     -1,
     0
    ],
-   "step": 4,
+   "step": 2,
    "sure": "photos"
   },
   "co_alt_nut": {
@@ -623,7 +683,7 @@
     -1,
     0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "co_alt_cover_front": {
@@ -642,7 +702,7 @@
     -1,
     0
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos"
   },
   "co_alt_bearing_front": {
@@ -662,7 +722,7 @@
     -1,
     0
    ],
-   "step": 8,
+   "step": 5,
    "sure": "photos"
   },
   "co_alt_retainer": {
@@ -676,10 +736,10 @@
    ],
    "off": [
     0,
-    1,
+    -1,
     0
    ],
-   "step": 7,
+   "step": 6,
    "sure": "photos"
   },
   "co_alt_bolts": {
@@ -696,7 +756,7 @@
     -1,
     0
    ],
-   "step": 5,
+   "step": 3,
    "sure": "photos"
   },
   "co_alt_rotor": {
@@ -716,7 +776,7 @@
     -1,
     0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "photos"
   },
   "co_alt_field": {
@@ -742,7 +802,7 @@
     -1,
     0
    ],
-   "step": 9,
+   "step": 10,
    "sure": "photos"
   },
   "co_alt_fan": {
@@ -759,7 +819,7 @@
     -1,
     0
    ],
-   "step": 8,
+   "step": 10,
    "sure": "photos"
   },
   "co_alt_sliprings": {
@@ -778,7 +838,7 @@
     1,
     0
    ],
-   "step": 8,
+   "step": 9,
    "sure": "photos"
   },
   "co_alt_stator": {
@@ -801,10 +861,10 @@
    ],
    "off": [
     0,
-    1,
+    -1,
     0
    ],
-   "step": 7,
+   "step": 12,
    "sure": "photos"
   },
   "co_alt_windings": {
@@ -826,10 +886,10 @@
    ],
    "off": [
     0,
-    1,
+    -1,
     0
    ],
-   "step": 7,
+   "step": 11,
    "sure": "photos"
   },
   "co_alt_cover_rear": {
@@ -847,7 +907,7 @@
     1,
     0
    ],
-   "step": 5,
+   "step": 4,
    "sure": "photos"
   },
   "co_alt_bearing_rear": {
@@ -865,7 +925,7 @@
     1,
     0
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos"
   },
   "co_alt_rectifier": {
@@ -883,7 +943,7 @@
     1,
     0
    ],
-   "step": 6,
+   "step": 8,
    "sure": "photos"
   },
   "co_alt_diodes": {
@@ -908,7 +968,7 @@
     1,
     0
    ],
-   "step": 7,
+   "step": 8,
    "sure": "photos"
   },
   "co_alt_regulator": {
@@ -934,7 +994,7 @@
     1,
     0
    ],
-   "step": 6,
+   "step": 7,
    "sure": "photos"
   },
   "co_alt_brushes": {
@@ -964,7 +1024,7 @@
     1,
     0
    ],
-   "step": 7,
+   "step": 6,
    "sure": "photos"
   },
   "co_alt_terminals": {
@@ -986,7 +1046,7 @@
     1,
     0
    ],
-   "step": 2,
+   "step": 1,
    "sure": "photos"
   },
   "co_alt_bolt_lower": {
@@ -1011,7 +1071,7 @@
     1,
     0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "co_alt_strap": {
@@ -1028,7 +1088,7 @@
     -1,
     0
    ],
-   "step": 3,
+   "step": 1,
    "sure": "photos"
   },
   "co_alt_adjuster": {
@@ -1046,7 +1106,7 @@
     -1,
     0
    ],
-   "step": 2,
+   "step": 1,
    "sure": "photos"
   },
   "co_st_yoke": {
@@ -1074,7 +1134,7 @@
     -1,
     0
    ],
-   "step": 6,
+   "step": 9,
    "sure": "photos"
   },
   "co_st_poles": {
@@ -1299,10 +1359,10 @@
    ],
    "off": [
     0,
-    -1,
+    1,
     0
    ],
-   "step": 6,
+   "step": 4,
    "sure": "photos"
   },
   "co_st_mount_bolts": {
@@ -1318,7 +1378,7 @@
     -1,
     0
    ],
-   "step": 2,
+   "step": 1,
    "sure": "estimate"
   },
   "co_st_sol_case": {
@@ -1341,7 +1401,7 @@
     -1,
     0
    ],
-   "step": 4,
+   "step": 8,
    "sure": "photos"
   },
   "co_st_sol_coils": {
@@ -1362,7 +1422,7 @@
     -1,
     0
    ],
-   "step": 6,
+   "step": 7,
    "sure": "photos"
   },
   "co_st_plunger": {
@@ -1381,7 +1441,7 @@
     1,
     0
    ],
-   "step": 5,
+   "step": 6,
    "sure": "photos"
   },
   "co_st_sol_spring": {
@@ -1415,7 +1475,7 @@
     -1,
     0
    ],
-   "step": 6,
+   "step": 5,
    "sure": "photos"
   },
   "co_st_sol_cap": {
@@ -1453,7 +1513,7 @@
     -1,
     0
    ],
-   "step": 3,
+   "step": 2,
    "sure": "photos"
   },
   "co_st_clutch": {
@@ -1558,7 +1618,7 @@
     0,
     1
    ],
-   "step": 7,
+   "step": 5,
    "sure": "photos"
   },
   "co_st_bracket": {
@@ -1575,7 +1635,7 @@
     -1,
     0
    ],
-   "step": 2,
+   "step": 1,
    "sure": "photos"
   },
   "co_ac_pulley": {
@@ -1820,8 +1880,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    1
    ],
    "step": 10,
    "sure": "estimate"
@@ -1870,7 +1930,7 @@
     1,
     0
    ],
-   "step": 10,
+   "step": 11,
    "sure": "estimate"
   },
   "co_ac_head_rear": {
@@ -1901,15 +1961,15 @@
   "co_ac_valve": {
    "name": "Discharge valve",
    "group": "Air conditioning compressor",
-   "what": "Two thin spring steel tongues with stops, under a cover on the cylinder.",
+   "what": "Two thin spring steel tongues with stops, under a cover on the cylinder, just before the place where drum and cylinder touch.",
    "how": "Gas at full pressure lifts the tongues and flows out. When the next chamber passes at lower pressure they fall shut, so that no hot gas comes back.",
    "with": [
     "co_ac_cylinder"
    ],
    "off": [
-    0.26,
+    0.93,
     0,
-    0.966
+    -0.36
    ],
    "step": 8,
    "sure": "estimate"
@@ -1968,8 +2028,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    1
    ],
    "step": 4,
    "sure": "photos"
@@ -1984,7 +2044,7 @@
     "bk_block"
    ],
    "off": [
-    1,
+    -1,
     0,
     0
    ],
@@ -2756,8 +2816,8 @@
    ],
    "off": [
     0,
-    -1,
-    0
+    0,
+    1
    ],
    "step": 6,
    "sure": "photos"
@@ -2831,8 +2891,8 @@
    ],
    "off": [
     0,
-    0,
-    1
+    -0.1478,
+    0.989
    ],
    "step": 5,
    "sure": "estimate"
@@ -3161,8 +3221,8 @@
     "co_heater_levers_mix"
    ],
    "off": [
-    0,
     1,
+    0,
     0
    ],
    "step": 17,
@@ -3179,8 +3239,8 @@
     "co_heater_levers_mix"
    ],
    "off": [
-    0,
     1,
+    0,
     0
    ],
    "step": 17,
@@ -3377,8 +3437,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    1
    ],
    "step": 14,
    "sure": "photos"
@@ -3448,8 +3508,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    1
    ],
    "step": 13,
    "sure": "photos"
@@ -3465,8 +3525,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    1
    ],
    "step": 12,
    "sure": "photos"
@@ -3507,7 +3567,7 @@
     "co_heater_case_r"
    ],
    "off": [
-    -1,
+    1,
     0,
     0
    ],
@@ -3546,7 +3606,7 @@
     1,
     0
    ],
-   "step": 11,
+   "step": 13,
    "sure": "photos"
   },
   "co_blower_plate": {
@@ -3563,7 +3623,7 @@
     0,
     1
    ],
-   "step": 12,
+   "step": 4,
    "sure": "photos"
   },
   "co_blower_intake": {
@@ -3581,7 +3641,7 @@
     0,
     1
    ],
-   "step": 11,
+   "step": 3,
    "sure": "photos"
   },
   "co_blower_seal": {
@@ -3597,7 +3657,7 @@
     0,
     1
    ],
-   "step": 10,
+   "step": 2,
    "sure": "photos"
   },
   "co_door_recirc": {
@@ -3665,9 +3725,9 @@
    "off": [
     0,
     0,
-    -1
+    1
    ],
-   "step": 9,
+   "step": 6,
    "sure": "photos"
   },
   "co_blower_nut": {
@@ -3684,7 +3744,7 @@
     0,
     1
    ],
-   "step": 10,
+   "step": 5,
    "sure": "photos"
   },
   "co_blower_motor": {
@@ -3699,7 +3759,8 @@
    "with": [
     "co_blower_wheel",
     "co_blower_screws",
-    "co_blower_resistor"
+    "co_blower_resistor",
+    "co_blower_motorcap"
    ],
    "off": [
     0,
@@ -3708,6 +3769,24 @@
    ],
    "step": 8,
    "sure": "photos"
+  },
+  "co_blower_motorcap": {
+   "name": "Blower motor, end plate",
+   "group": "Blower unit",
+   "what": "Upper end plate of the motor with the shaft's bearing and the two brush holders.",
+   "how": "It closes the case towards the fan wheel. The carbon brushes sit in it and press on the copper rings of the turning part.",
+   "with": [
+    "co_blower_motor",
+    "co_blower_armature",
+    "co_blower_brushes"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 12,
+   "sure": "estimate"
   },
   "co_blower_screws": {
    "name": "Motor screws",
@@ -3737,7 +3816,8 @@
    "with": [
     "co_blower_brushes",
     "co_blower_magnets",
-    "co_blower_wheel"
+    "co_blower_wheel",
+    "co_blower_motorcap"
    ],
    "off": [
     0,
@@ -3761,7 +3841,7 @@
     0,
     -1
    ],
-   "step": 11,
+   "step": 9,
    "sure": "estimate"
   },
   "co_blower_brushes": {
@@ -3771,7 +3851,8 @@
    "how": "They bring the current into the commutator while it turns. They wear slowly, faster when the blower always runs at full speed.",
    "fails": "Worn, the blower works only after a knock from below.",
    "with": [
-    "co_blower_armature"
+    "co_blower_armature",
+    "co_blower_motorcap"
    ],
    "off": [
     0,

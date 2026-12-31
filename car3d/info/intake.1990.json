@@ -1,0 +1,2413 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "in_boost_sensor",
+  "in_coil_14_igniter",
+  "in_coil_23_igniter",
+  "in_egr_diaphragm",
+  "in_egr_filter",
+  "in_egr_gasket",
+  "in_egr_pintle",
+  "in_egr_pipe",
+  "in_egr_pipe_gasket",
+  "in_egr_sensor",
+  "in_egr_sol_vac",
+  "in_egr_sol_vent",
+  "in_egr_spring",
+  "in_egr_valve",
+  "in_hose_boost",
+  "in_hose_egr_link",
+  "in_hose_egr_signal",
+  "in_hose_egr_source",
+  "in_hose_prc_manifold",
+  "in_hose_sleeve",
+  "in_maf_bypass",
+  "in_maf_compensator",
+  "in_maf_hotwire",
+  "in_prc",
+  "in_sol_bracket"
+ ],
+ "parts": {
+  "in_manifold": {
+   "name": "Intake manifold",
+   "group": "Intake manifold",
+   "what": "One aluminium casting: a long chamber (plenum) along the engine and four thick pipes (runners) that bend down and round to the head. Two pairs of ribs brace the chamber against the flange.",
+   "how": "Air enters the plenum through the throttle at the front. When a cylinder draws, its runner fills from the plenum. The runners have equal length, so each cylinder gets the same share, and the moving air column keeps pushing after the piston has turned. The pad on the inner side carries the air valve for the cold engine. There is no exhaust gas passage: the 1.6 for the US has no EGR.",
+   "fails": "A leak lets in air that the airflow meter has not counted: rough, fast idle and a lean mixture.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-100B, C, D",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Bolts and nuts",
+     "19-25 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold_gasket",
+    "in_tb_body",
+    "in_rail",
+    "in_air_valve"
+   ],
+   "off": [
+    -0.995,
+    0.0,
+    0.1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_manifold_gasket": {
+   "name": "Intake manifold gasket",
+   "group": "Intake manifold",
+   "what": "Thin seal between the manifold flange and the cylinder head.",
+   "how": "It fills the small unevenness between two machined faces. Each port has its own opening. Behind it is vacuum, so a gap would suck in uncounted air.",
+   "fails": "Cracks with age: whistling, high idle.",
+   "with": [
+    "in_manifold"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-111",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_manifold_brace": {
+   "name": "Manifold support",
+   "group": "Intake manifold",
+   "what": "Cast arm from the foot between the two front runners down to the engine block.",
+   "how": "The manifold hangs out sideways from the head. The arm carries its weight and stops it shaking, so that the flange and the gasket are not worked loose.",
+   "with": [
+    "in_manifold",
+    "in_manifold_brace_bolts"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-121",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_manifold_brace_bolts": {
+   "name": "Support bolts",
+   "group": "Intake manifold",
+   "what": "Four bolts that hold the support to the manifold and the block.",
+   "how": "Two go up into the foot under the manifold, two go sideways into the block below the head. They are hard to reach from above and are usually taken out from below.",
+   "specs": [
+    [
+     "Torque",
+     "36-54 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold_brace"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "in_tb_body": {
+   "name": "Throttle body",
+   "group": "Throttle body",
+   "what": "Aluminium housing with a round bore, bolted to the front of the plenum. A black cap on the slanting tower covers the idle air screw.",
+   "how": "The driver opens the plate with the pedal; more air means more power, and the ECU adds fuel to match. Passages before and behind the plate feed the idle valve underneath, which lets air past the closed plate. The screw under the black cap lets a little more air by and sets the idle speed.",
+   "fails": "Black deposits round the plate edge upset the idle.",
+   "specs": [
+    [
+     "Bore",
+     "55 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Idle speed",
+     "850 rpm, set with the air screw",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B61P-13-640B (manual gearbox), B64J-13-640 (automatic)",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_tb_plate",
+    "in_tb_shaft",
+    "in_bac_body",
+    "in_tps",
+    "in_xover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_tb_shaft": {
+   "name": "Throttle shaft",
+   "group": "Throttle body",
+   "what": "Steel shaft across the bore, slotted for the plate.",
+   "how": "The cable wheel sits on its outer end, the throttle switch on its inner end. Turning the wheel turns shaft, plate and switch together.",
+   "with": [
+    "in_tb_plate",
+    "in_tb_cam",
+    "in_tps"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.234,
+     -0.137,
+     0.672
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_tb_cam": {
+   "name": "Cable cam",
+   "group": "Throttle body",
+   "what": "Yellow plated wheel on the shaft in whose groove the throttle cable lies. The cable runs in underneath and hooks in at the front.",
+   "how": "The cable pulls at its rim and turns the shaft. The rim is not a plain circle, so the first bit of pedal opens the plate gently and the rest faster.",
+   "with": [
+    "in_cable_inner",
+    "in_tb_shaft"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.234,
+     -0.137,
+     0.672
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_tb_stop": {
+   "name": "Throttle stop screw",
+   "group": "Throttle body",
+   "what": "Small upright screw with a lock nut in an arm of the throttle body.",
+   "how": "It sets the closed position so the plate never jams in the bore. It is set at the factory; idle speed is set by the air screw and the idle valve, not here.",
+   "with": [
+    "in_tb_cam"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tb_bolts": {
+   "name": "Throttle body bolts and nuts",
+   "group": "Throttle body",
+   "what": "Two long bolts above the bore and two nuts below it.",
+   "how": "They clamp the throttle body on the plenum. They are loosened crosswise, after cable, plugs and water hoses are off.",
+   "specs": [
+    [
+     "Torque",
+     "19-25 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_tb_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_dashpot": {
+   "name": "Dashpot",
+   "group": "Throttle body",
+   "what": "Round yellow plated can with a plunger beside the cable wheel.",
+   "how": "When the driver lets go of the pedal, the wheel meets the plunger just before the plate is shut. A diaphragm with a small hole gives way slowly, so the plate closes gently: the engine does not stall and less unburnt fuel goes out. The 1.8 does this with the idle valve alone.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-W80, with bracket",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_dashpot_diaphragm",
+    "in_tb_cam"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_dashpot_diaphragm": {
+   "name": "Diaphragm and plunger of the dashpot",
+   "group": "Throttle body",
+   "what": "Rubber disc with a spring and the plunger inside the can.",
+   "how": "The spring pushes the plunger out. Pressed in, the disc must push air through a small hole, and that takes a moment.",
+   "with": [
+    "in_dashpot"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tps": {
+   "name": "Throttle switch",
+   "group": "Throttle sensor",
+   "what": "Flat black box on the inner end of the throttle shaft with a three-pin plug. It is a switch, not a sensor: the 1.8 has a sensor here that shows every angle.",
+   "how": "It has two contacts. IDL is closed while the pedal is up: then the ECU controls the idle, and cuts the fuel when the car coasts. POW closes when the plate is far open: then the ECU adds fuel for full power. In between it only knows that neither is closed. Cars with automatic gearbox have a real sensor.",
+   "fails": "Set wrong, the idle contact stays open or shut: unsteady idle, or a jerk when coasting.",
+   "with": [
+    "in_tps_track",
+    "in_tps_wiper",
+    "in_tb_shaft"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B630-18-911 (manual gearbox), B6S8-18-911 (automatic)",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Contacts",
+     "IDL, TL (ground), POW",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "in_tps_track": {
+   "name": "Contacts of the throttle switch",
+   "group": "Throttle sensor",
+   "what": "Three brass springs on a plate inside the switch.",
+   "how": "The middle one is ground. The finger on the shaft presses it against the idle contact or against the full load contact.",
+   "with": [
+    "in_tps_wiper"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tps_wiper": {
+   "name": "Switch finger",
+   "group": "Throttle sensor",
+   "what": "Plastic piece on the end of the throttle shaft with a brass bridge.",
+   "how": "It turns with the shaft and closes one contact with the pedal up and the other near full throttle.",
+   "with": [
+    "in_tps_track"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.234,
+     -0.137,
+     0.672
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_bac_body": {
+   "name": "Idle valve housing",
+   "group": "Idle valve",
+   "what": "Casting under the throttle body with the air passage, the water passage and the elbow for the air hose. Mazda calls the unit the ISC valve.",
+   "how": "With the plate shut the engine breathes through this passage. A wax element opens it further when cold, and an electric valve does the fine work. Coolant flows through to tell the wax how warm the engine is. The cold 1.6 gets still more air through the air valve on the plenum.",
+   "fails": "Soot makes the slide stick: hunting or stalling idle.",
+   "with": [
+    "in_tb_body",
+    "in_bac_coil",
+    "in_bac_wax",
+    "in_hose_bac"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-20-660",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Screws",
+     "2.8-4.0 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "in_bac_case": {
+   "name": "Coil case of the idle valve",
+   "group": "Idle valve",
+   "what": "Black can that lies to the front, with a two-pin plug on its top.",
+   "how": "It holds the coil and closes its magnetic circuit with a steel yoke. The plug brings battery voltage and the wire the ECU switches to ground.",
+   "with": [
+    "in_bac_coil"
+   ],
+   "wire": [
+    "iac"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "12 ± 1 Ω",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "in_bac_coil": {
+   "name": "Idle valve coil",
+   "group": "Idle valve",
+   "what": "Copper winding round the steel plunger.",
+   "how": "The ECU switches the current very fast and changes the share of on time. More on time means a stronger pull and a wider opening, so more idle air. That is how it holds the idle when lights or air conditioning come on.",
+   "specs": [
+    [
+     "Resistance",
+     "10.7-12.3 Ω",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_bac_plunger"
+   ],
+   "wire": [
+    "iac"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_bac_plunger": {
+   "name": "Idle valve plunger and slide",
+   "group": "Idle valve",
+   "what": "Steel core with the valve that opens the air passage.",
+   "how": "The magnetic pull of the coil moves it against a spring. It floats at the point where pull and spring are equal, so its position follows the current.",
+   "fails": "Sticks when dirty.",
+   "with": [
+    "in_bac_coil",
+    "in_bac_spring"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_bac_spring": {
+   "name": "Idle valve spring",
+   "group": "Idle valve",
+   "what": "Light spring that pushes the plunger back.",
+   "how": "It works against the magnetic pull. Without current it brings the valve to its rest position.",
+   "with": [
+    "in_bac_plunger"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "in_bac_wax": {
+   "name": "Cold idle wax element",
+   "group": "Idle valve",
+   "what": "Capsule of wax in the coolant passage with a small valve in front. No electricity.",
+   "how": "Cold wax is small and the valve stands open: extra air makes the cold engine idle faster. As the coolant warms, the wax melts and swells and pushes the valve shut.",
+   "fails": "If it stays open the warm engine idles too fast.",
+   "with": [
+    "in_bac_body"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_air_valve": {
+   "name": "Air valve",
+   "group": "Air valve",
+   "what": "Aluminium housing on the inner side of the plenum, with four long bolts and two water hoses. Only the 1.6 has it.",
+   "how": "A cold engine needs more air to idle. This valve lets air go from the front of the throttle past the plate into the plenum. Warm coolant flows through its end; at working temperature it is shut.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-190A",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Bolts",
+     "4.9-7.8 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "fails": "Stuck open the warm engine idles too fast; stuck shut the cold one stalls.",
+   "with": [
+    "in_air_valve_slide",
+    "in_air_valve_wax",
+    "in_manifold"
+   ],
+   "off": [
+    0.857,
+    0,
+    0.515
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_air_valve_gasket": {
+   "name": "Ring of the air valve",
+   "group": "Air valve",
+   "what": "Rubber ring round the two openings.",
+   "how": "It keeps outside air from being sucked in between valve and plenum.",
+   "specs": [
+    [
+     "Number",
+     "B6S7-13-ZC7",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_air_valve"
+   ],
+   "off": [
+    0.857,
+    0,
+    0.515
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "in_air_valve_bolts": {
+   "name": "Bolts of the air valve",
+   "group": "Air valve",
+   "what": "Four M6 bolts through the long towers of the housing.",
+   "how": "They press the valve on its ring so that no uncounted air slips in between.",
+   "with": [
+    "in_air_valve"
+   ],
+   "off": [
+    0.857,
+    0,
+    0.515
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_air_valve_slide": {
+   "name": "Piston of the air valve",
+   "group": "Air valve",
+   "what": "Steel piston on a thin shaft.",
+   "how": "It stands beside the opening when cold and in front of it when warm. Mazda has you watch the shaft: warmed with hot air it must move towards the rear.",
+   "with": [
+    "in_air_valve_wax",
+    "in_air_valve_spring"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_air_valve_spring": {
+   "name": "Spring of the air valve",
+   "group": "Air valve",
+   "what": "Spring behind the piston.",
+   "how": "It pushes the piston back when the wax cools and shrinks, so the way is open again for the next cold start.",
+   "with": [
+    "in_air_valve_slide"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_air_valve_wax": {
+   "name": "Wax element of the air valve",
+   "group": "Air valve",
+   "what": "Brass capsule in the water at the front end of the valve.",
+   "how": "The wax melts and swells as the coolant warms and pushes the piston along.",
+   "with": [
+    "in_air_valve_slide"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_cable_bracket": {
+   "name": "Cable bracket",
+   "group": "Throttle cable",
+   "what": "Black steel bracket on a boss of the plenum that holds the end of the cable sleeve.",
+   "how": "The sleeve pushes against it while the inner wire pulls on the cam. Two nuts on the threaded end set the slack.",
+   "specs": [
+    [
+     "Bracket bolts",
+     "38-51 N·m",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Cable free play",
+     "1-3 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_cable_outer"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_rail": {
+   "name": "Fuel rail",
+   "group": "Fuel rail",
+   "what": "Round steel pipe above the four injectors with a cup for each. The feed pipe makes a loop at its front end.",
+   "how": "It is always full of fuel under pressure, more than the engine uses. The flow past the injectors cools them; the loop at the inlet and the volume of the pipe even out the pulses; the surplus leaves through the regulator back to the tank.",
+   "fails": "Pressure stays in it after stopping: it must be let off before opening.",
+   "with": [
+    "in_inj_1",
+    "in_fpr",
+    "in_rail_bolts"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-150",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_rail_bolts": {
+   "name": "Fuel rail bolts",
+   "group": "Fuel rail",
+   "what": "Two bolts with insulating spacers under the ears of the rail.",
+   "how": "They pull the rail down on the injectors and so hold the injectors in the manifold. The spacers keep heat away from the fuel.",
+   "specs": [
+    [
+     "Torque",
+     "19-25 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_rail"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_fpr": {
+   "name": "Fuel pressure regulator",
+   "group": "Fuel rail",
+   "what": "Small steel can on the rear end of the rail, held by two bolts.",
+   "how": "It holds the fuel pressure a fixed amount above the pressure in the manifold. So an injector open for one millisecond always sprays the same amount, whatever the throttle does. Too much pressure lifts its valve and fuel runs back to the tank.",
+   "fails": "Fuel in its vacuum hose means the diaphragm is torn.",
+   "specs": [
+    [
+     "Fuel pressure, engine idling",
+     "216-265 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Holds after 5 minutes",
+     "more than 147 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B61P-13-280",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Bolts",
+     "7.8-11 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_fpr_diaphragm",
+    "in_hose_fuel_return",
+    "in_hose_fpr"
+   ],
+   "off": [
+    0.707,
+    0,
+    0.707
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_fpr_diaphragm": {
+   "name": "Regulator diaphragm",
+   "group": "Fuel rail",
+   "what": "Rubber disc that divides fuel from vacuum.",
+   "how": "Fuel pushes on one side; spring and manifold pressure on the other. It moves until the forces are equal and carries the valve with it.",
+   "with": [
+    "in_fpr_spring",
+    "in_fpr_valve"
+   ],
+   "off": [
+    0.707,
+    0,
+    0.707
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_fpr_spring": {
+   "name": "Regulator spring",
+   "group": "Fuel rail",
+   "what": "Spring in the vacuum chamber.",
+   "how": "Its force sets the pressure difference. It is pressed in at the factory and cannot be adjusted.",
+   "with": [
+    "in_fpr_diaphragm"
+   ],
+   "off": [
+    0.707,
+    0,
+    0.707
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_fpr_valve": {
+   "name": "Regulator valve",
+   "group": "Fuel rail",
+   "what": "Small plate over the mouth of the return pipe.",
+   "how": "When the diaphragm lifts it, fuel flows to the return hose. It hovers and never fully closes while the pump runs.",
+   "with": [
+    "in_fpr_diaphragm"
+   ],
+   "off": [
+    0.707,
+    0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_inj_1": {
+   "name": "Injector 1",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 1, set in the flange of the intake manifold above the port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays through a notch in the port on to the back of the intake valves. A longer pulse means more fuel. On the 1.6 the injectors work in pairs.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "specs": [
+    [
+     "Resistance",
+     "12-16 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-13-250",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_inj_needle_1",
+    "in_inj_coil_1",
+    "in_inj_seal_1"
+   ],
+   "wire": [
+    "inj1"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_seal_1": {
+   "name": "Injector 1 seals",
+   "group": "Injectors",
+   "what": "O-ring to the rail and a rubber insulator to the manifold.",
+   "how": "The O-ring seals fuel pressure. The lower one seals the port against outside air and keeps heat and noise away.",
+   "fails": "A hard O-ring leaks fuel; fit new ones each time.",
+   "with": [
+    "in_inj_1"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "in_inj_coil_1": {
+   "name": "Injector 1 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "12-16 Ω",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_inj_needle_1"
+   ],
+   "wire": [
+    "inj1"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_spring_1": {
+   "name": "Injector 1 spring",
+   "group": "Injectors",
+   "what": "Tiny spring above the needle.",
+   "how": "It shuts the needle as soon as the coil lets go, helped by the fuel pressure.",
+   "with": [
+    "in_inj_needle_1"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "in_inj_needle_1": {
+   "name": "Injector 1 needle",
+   "group": "Injectors",
+   "what": "Polished needle with a fine pin at the tip and the steel armature on top.",
+   "how": "At rest it closes the nozzle. When it lifts, fuel leaves round the pin, which shapes the spray into a cone.",
+   "fails": "Deposits on the pin spoil the spray.",
+   "with": [
+    "in_inj_coil_1",
+    "in_inj_spring_1"
+   ],
+   "off": [
+    0.707,
+    0,
+    -0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_2": {
+   "name": "Injector 2",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 2, set in the flange of the intake manifold above the port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays through a notch in the port on to the back of the intake valves. A longer pulse means more fuel. On the 1.6 the injectors work in pairs.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "specs": [
+    [
+     "Resistance",
+     "12-16 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-13-250",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_inj_needle_2",
+    "in_inj_coil_2",
+    "in_inj_seal_2"
+   ],
+   "wire": [
+    "inj2"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_seal_2": {
+   "name": "Injector 2 seals",
+   "group": "Injectors",
+   "what": "O-ring to the rail and a rubber insulator to the manifold.",
+   "how": "The O-ring seals fuel pressure. The lower one seals the port against outside air and keeps heat and noise away.",
+   "fails": "A hard O-ring leaks fuel; fit new ones each time.",
+   "with": [
+    "in_inj_2"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "in_inj_coil_2": {
+   "name": "Injector 2 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "12-16 Ω",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_inj_needle_2"
+   ],
+   "wire": [
+    "inj2"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_spring_2": {
+   "name": "Injector 2 spring",
+   "group": "Injectors",
+   "what": "Tiny spring above the needle.",
+   "how": "It shuts the needle as soon as the coil lets go, helped by the fuel pressure.",
+   "with": [
+    "in_inj_needle_2"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "in_inj_needle_2": {
+   "name": "Injector 2 needle",
+   "group": "Injectors",
+   "what": "Polished needle with a fine pin at the tip and the steel armature on top.",
+   "how": "At rest it closes the nozzle. When it lifts, fuel leaves round the pin, which shapes the spray into a cone.",
+   "fails": "Deposits on the pin spoil the spray.",
+   "with": [
+    "in_inj_coil_2",
+    "in_inj_spring_2"
+   ],
+   "off": [
+    0.707,
+    0,
+    -0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_3": {
+   "name": "Injector 3",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 3, set in the flange of the intake manifold above the port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays through a notch in the port on to the back of the intake valves. A longer pulse means more fuel. On the 1.6 the injectors work in pairs.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "specs": [
+    [
+     "Resistance",
+     "12-16 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-13-250",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_inj_needle_3",
+    "in_inj_coil_3",
+    "in_inj_seal_3"
+   ],
+   "wire": [
+    "inj3"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_seal_3": {
+   "name": "Injector 3 seals",
+   "group": "Injectors",
+   "what": "O-ring to the rail and a rubber insulator to the manifold.",
+   "how": "The O-ring seals fuel pressure. The lower one seals the port against outside air and keeps heat and noise away.",
+   "fails": "A hard O-ring leaks fuel; fit new ones each time.",
+   "with": [
+    "in_inj_3"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "in_inj_coil_3": {
+   "name": "Injector 3 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "12-16 Ω",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_inj_needle_3"
+   ],
+   "wire": [
+    "inj3"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_spring_3": {
+   "name": "Injector 3 spring",
+   "group": "Injectors",
+   "what": "Tiny spring above the needle.",
+   "how": "It shuts the needle as soon as the coil lets go, helped by the fuel pressure.",
+   "with": [
+    "in_inj_needle_3"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "in_inj_needle_3": {
+   "name": "Injector 3 needle",
+   "group": "Injectors",
+   "what": "Polished needle with a fine pin at the tip and the steel armature on top.",
+   "how": "At rest it closes the nozzle. When it lifts, fuel leaves round the pin, which shapes the spray into a cone.",
+   "fails": "Deposits on the pin spoil the spray.",
+   "with": [
+    "in_inj_coil_3",
+    "in_inj_spring_3"
+   ],
+   "off": [
+    0.707,
+    0,
+    -0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_4": {
+   "name": "Injector 4",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 4, set in the flange of the intake manifold above the port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays through a notch in the port on to the back of the intake valves. A longer pulse means more fuel. On the 1.6 the injectors work in pairs.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "specs": [
+    [
+     "Resistance",
+     "12-16 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number",
+     "B6S7-13-250",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_inj_needle_4",
+    "in_inj_coil_4",
+    "in_inj_seal_4"
+   ],
+   "wire": [
+    "inj4"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_seal_4": {
+   "name": "Injector 4 seals",
+   "group": "Injectors",
+   "what": "O-ring to the rail and a rubber insulator to the manifold.",
+   "how": "The O-ring seals fuel pressure. The lower one seals the port against outside air and keeps heat and noise away.",
+   "fails": "A hard O-ring leaks fuel; fit new ones each time.",
+   "with": [
+    "in_inj_4"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "in_inj_coil_4": {
+   "name": "Injector 4 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "12-16 Ω",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_inj_needle_4"
+   ],
+   "wire": [
+    "inj4"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_spring_4": {
+   "name": "Injector 4 spring",
+   "group": "Injectors",
+   "what": "Tiny spring above the needle.",
+   "how": "It shuts the needle as soon as the coil lets go, helped by the fuel pressure.",
+   "with": [
+    "in_inj_needle_4"
+   ],
+   "off": [
+    -0.707,
+    0,
+    0.707
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "in_inj_needle_4": {
+   "name": "Injector 4 needle",
+   "group": "Injectors",
+   "what": "Polished needle with a fine pin at the tip and the steel armature on top.",
+   "how": "At rest it closes the nozzle. When it lifts, fuel leaves round the pin, which shapes the spray into a cone.",
+   "fails": "Deposits on the pin spoil the spray.",
+   "with": [
+    "in_inj_coil_4",
+    "in_inj_spring_4"
+   ],
+   "off": [
+    0.707,
+    0,
+    -0.707
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_coil_bracket": {
+   "name": "Coil holder",
+   "group": "Ignition coils",
+   "what": "Black pressed steel tray behind the cylinder head. Two ears lie on lugs of the cam cover, a foot with a rubber bush is bolted to the rear of the head. The small bracket on the right ear holds the plug of the coils.",
+   "how": "It holds the two coils to the engine, so the plug wires do not flex, and is also the ground path of the coil cores.",
+   "specs": [
+    [
+     "Bolts",
+     "19-25 N·m",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Number of the unit",
+     "B61P-18-10X",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_coil_14",
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_coil_14": {
+   "name": "Ignition coil, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "The left one of the two coils in the holder. It has two towers, one for each plug wire. Its power switch is not inside: the 1.6 has a separate igniter by the right spring tower.",
+   "how": "It fires plugs 1 and 4 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. So no distributor is needed. The current runs out through one plug and back through the other.",
+   "fails": "If it dies, cylinders 1 and 4 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Primary winding",
+     "0.78-0.94 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Secondary winding",
+     "11.2-15.2 kΩ",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_coil_14_core",
+    "in_coil_14_primary",
+    "in_coil_14_secondary",
+    "in_lead_1",
+    "in_lead_4"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_coil_14_primary": {
+   "name": "Primary winding, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Few turns of thick copper wire.",
+   "how": "Battery current flows through it and builds the magnetic field in a few milliseconds. Then the switch opens and the field collapses at once.",
+   "with": [
+    "in_coil_14_secondary"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_14_core": {
+   "name": "Coil core, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Stack of thin steel sheets in a closed frame.",
+   "how": "It leads the magnetic field through both windings. Thin insulated sheets instead of a solid block keep stray currents and heat low.",
+   "with": [
+    "in_coil_14_primary"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_coil_14_secondary": {
+   "name": "Secondary winding, cylinders 1 and 4",
+   "group": "Ignition coils",
+   "what": "Many thousand turns of hair-thin wire, wound in chambers.",
+   "how": "The collapsing field makes thousands of volts in it, enough to jump the plug gaps. Each end goes to one tower. The chambers keep turns with a great voltage difference apart.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "8.7-12.9 kΩ",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_coil_14_primary"
+   ],
+   "wire": [
+    "coil14"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_coil_23": {
+   "name": "Ignition coil, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "The right one of the two coils in the holder. It has two towers, one for each plug wire. Its power switch is not inside: the 1.6 has a separate igniter by the right spring tower.",
+   "how": "It fires plugs 2 and 3 at the same moment: one cylinder is about to burn its mixture, the other is letting its exhaust out, where the spark does nothing. So no distributor is needed. The current runs out through one plug and back through the other.",
+   "fails": "If it dies, cylinders 2 and 3 stop together and the engine shakes along on two.",
+   "specs": [
+    [
+     "Primary winding",
+     "0.78-0.94 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Secondary winding",
+     "11.2-15.2 kΩ",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_coil_23_core",
+    "in_coil_23_primary",
+    "in_coil_23_secondary",
+    "in_lead_2",
+    "in_lead_3"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_coil_23_primary": {
+   "name": "Primary winding, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Few turns of thick copper wire.",
+   "how": "Battery current flows through it and builds the magnetic field in a few milliseconds. Then the switch opens and the field collapses at once.",
+   "with": [
+    "in_coil_23_secondary"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_coil_23_core": {
+   "name": "Coil core, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Stack of thin steel sheets in a closed frame.",
+   "how": "It leads the magnetic field through both windings. Thin insulated sheets instead of a solid block keep stray currents and heat low.",
+   "with": [
+    "in_coil_23_primary"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_coil_23_secondary": {
+   "name": "Secondary winding, cylinders 2 and 3",
+   "group": "Ignition coils",
+   "what": "Many thousand turns of hair-thin wire, wound in chambers.",
+   "how": "The collapsing field makes thousands of volts in it, enough to jump the plug gaps. Each end goes to one tower. The chambers keep turns with a great voltage difference apart.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "8.7-12.9 kΩ",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_coil_23_primary"
+   ],
+   "wire": [
+    "coil23"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_lead_1": {
+   "name": "Plug wire 1",
+   "group": "Ignition coils",
+   "what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 1. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 1 sits on the coil tower. The wire lies in both holders, in the third slot from the engine's right.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "16 kΩ per metre",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_1",
+    "hd_wire_comb_1",
+    "hd_wire_comb_2",
+    "in_coil_14"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_lead_2": {
+   "name": "Plug wire 2",
+   "group": "Ignition coils",
+   "what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 2. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 2 sits on the coil tower. The wire lies in both holders, in the second slot.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "16 kΩ per metre",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_2",
+    "hd_wire_comb_1",
+    "hd_wire_comb_2",
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_lead_3": {
+   "name": "Plug wire 3",
+   "group": "Ignition coils",
+   "what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 3. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 3 sits on the coil tower. The wire lies in the rear holder only, in the first slot from the engine's right.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "16 kΩ per metre",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_3",
+    "hd_wire_comb_2",
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_lead_4": {
+   "name": "Plug wire 4",
+   "group": "Ignition coils",
+   "what": "Black high voltage wire, 7 mm thick, from the coil to the spark plug of cylinder 4. At the plug it has a long rubber boot: its flat disc lies on the cam cover and shuts the plug well, its neck points to the rear. An elbow with the number 4 sits on the coil tower. It is the shortest one, starts behind the rear holder and wears a corrugated sleeve.",
+   "how": "It carries the spark voltage. A thin core in the middle has resistance on purpose: that damps the radio noise of the spark. The thick jacket around it keeps the voltage in. In the boot a rod goes down to a clip that snaps onto the end of the plug.",
+   "fails": "Cracked or oily boots let the spark jump to the head: misfire under load, often in the wet.",
+   "specs": [
+    [
+     "Resistance",
+     "16 kΩ per metre",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "hd_spark_plug_4",
+    "in_coil_14"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_box_lower": {
+   "name": "Air box, lower half",
+   "group": "Air cleaner",
+   "what": "Black plastic box behind the left headlight.",
+   "how": "The fresh air duct enters at its rear. Air fills the space below the filter and passes up through the paper. The large volume also swallows part of the intake noise.",
+   "with": [
+    "in_box_filter",
+    "in_box_lid",
+    "in_duct"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-320, from car 118378 B61P-13-320A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_box_lid": {
+   "name": "Air box lid",
+   "group": "Air cleaner",
+   "what": "Upper half, flat and ribbed, with a high box at the rear. The upright front face of that box carries the airflow meter.",
+   "how": "It collects the filtered air and leads it forward into the airflow meter. Its flange presses the rim of the filter all round so that no dust can pass by. Five bolts hold it.",
+   "fails": "If not seated, dust bypasses the filter.",
+   "specs": [
+    [
+     "Marking",
+     "BPE8",
+     "photos"
+    ]
+   ],
+   "with": [
+    "in_box_lower",
+    "in_maf_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_duct": {
+   "name": "Fresh air duct",
+   "group": "Air cleaner",
+   "what": "Black pipe from the rear of the air box, up and round the back of the left spring tower.",
+   "how": "It fetches air from the side of the engine bay instead of behind the radiator, because cooler air is denser and gives more power. Its length also quiets the intake.",
+   "with": [
+    "in_box_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_maf_body": {
+   "name": "Airflow meter",
+   "group": "Airflow meter",
+   "what": "Aluminium housing between the air box and the intake hose with a flap in its channel. Also called the AFM. The 1.8 has a heated element instead.",
+   "how": "The air pushes the flap open against a spring: the more air, the further. A wiper on the shaft of the flap turns the angle into a voltage, and from that the ECU works out the fuel. It measures the volume of air, so the ECU corrects with the air temperature and with a sensor for the height above sea.",
+   "fails": "A flap that sticks or a worn track gives hesitation; a leak in the hose behind it makes the mixture lean.",
+   "specs": [
+    [
+     "Number",
+     "B6S7-13-210A",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "E2 to Vs, flap shut",
+     "200-600 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "E2 to Vs, flap open",
+     "20-1000 Ω",
+     "Mazda 1990 manual"
+    ],
+    [
+     "E2 to Vc",
+     "200-400 Ω",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_maf_flap",
+    "in_maf_cover",
+    "in_box_lid",
+    "in_hose_air"
+   ],
+   "wire": [
+    "maf"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_maf_seal": {
+   "name": "Airflow meter gasket",
+   "group": "Airflow meter",
+   "what": "Flat gasket between the meter and the lid of the air box.",
+   "how": "It closes the gap between meter and lid, so no dusty air slips in behind the filter.",
+   "with": [
+    "in_maf_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number",
+     "B6S7-13-211A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_maf_bolts": {
+   "name": "Airflow meter studs and nuts",
+   "group": "Airflow meter",
+   "what": "Four studs in the flange of the meter with nuts inside the lid.",
+   "how": "The meter comes off together with the lid; then the four nuts are undone from inside.",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.9-10.7 N·m",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "in_maf_body"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_maf_cover": {
+   "name": "Airflow meter cover and plug",
+   "group": "Airflow meter",
+   "what": "Black plastic cover on top of the meter with the seven-pin plug on its side.",
+   "how": "It protects the wiper and the track. The plug carries supply, signal, ground, air temperature and the switch for the fuel pump.",
+   "with": [
+    "in_maf_board"
+   ],
+   "wire": [
+    "maf"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_maf_board": {
+   "name": "Track of the airflow meter",
+   "group": "Airflow meter",
+   "what": "Plate with a curved resistance track under the cover, and the seven terminals.",
+   "how": "The wiper slides along the track. The voltage it picks off falls as the flap opens.",
+   "with": [
+    "in_maf_wiper",
+    "in_maf_cover"
+   ],
+   "wire": [
+    "maf"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_maf_iat": {
+   "name": "Air temperature sensor",
+   "group": "Airflow meter",
+   "what": "Small bead in the air stream at the inlet of the meter.",
+   "how": "Its resistance falls as the air gets warmer. The ECU uses it to correct ignition and fuel, and to know when the intake is hot after a stop.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "2.21-2.69 kΩ",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Resistance at -20 °C",
+     "13.6-18.4 kΩ",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_maf_body"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_maf_flap": {
+   "name": "Measuring flap",
+   "group": "Airflow meter",
+   "what": "Two aluminium wings on one upright shaft: a big one across the channel and a smaller one in the round pocket beside it.",
+   "how": "The stream swings the big wing open. The small wing moves in a closed pocket and pushes air about, so the flap does not flutter with the strokes of the engine.",
+   "fails": "Dirt or a bent flap makes it stick.",
+   "with": [
+    "in_maf_wheel",
+    "in_maf_spring"
+   ],
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_maf_wheel": {
+   "name": "Toothed wheel",
+   "group": "Airflow meter",
+   "what": "White toothed wheel on top of the shaft.",
+   "how": "The outer end of the spring hangs on it. In the factory it was turned tooth by tooth until the meter read right, then locked.",
+   "with": [
+    "in_maf_spring",
+    "in_maf_flap"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_maf_spring": {
+   "name": "Spiral spring",
+   "group": "Airflow meter",
+   "what": "Flat spiral of thin steel round the shaft.",
+   "how": "It pushes the flap shut. The balance of its force and the air stream gives the angle.",
+   "with": [
+    "in_maf_wheel"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_maf_wiper": {
+   "name": "Wiper of the airflow meter",
+   "group": "Airflow meter",
+   "what": "Light arm on the shaft with a thin contact.",
+   "how": "It slides along the track as the flap turns, and its place on the track sets the voltage of the signal.",
+   "with": [
+    "in_maf_board"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_maf_contact": {
+   "name": "Fuel pump switch",
+   "group": "Airflow meter",
+   "what": "Two thin contact springs beside the wheel.",
+   "how": "They close as soon as the flap lifts. Only then does the fuel pump run: if the engine stops, no air flows and the pump stops too. The 1.8 leaves this to the ECU.",
+   "specs": [
+    [
+     "E1 to Fc",
+     "open with the flap shut, 0 Ω with the flap lifted",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_maf_flap"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_maf_bracket": {
+   "name": "Airflow meter bracket",
+   "group": "Airflow meter",
+   "what": "Small steel bracket at the front of the meter.",
+   "how": "It steadies the front end of the meter, which otherwise would hang on the thin lid of the air box.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-311B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_maf_body"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_hose_air": {
+   "name": "Intake hose",
+   "group": "Intake tube",
+   "what": "Thick rubber hose from the airflow meter forward and round to the middle, with folds at its end.",
+   "how": "The folds let the engine move while the air box stays still.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-221B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Splits in the folds let in air that was not measured: lean mixture, rough idle.",
+   "with": [
+    "in_maf_body",
+    "in_xover"
+   ],
+   "off": [
+    0.3,
+    -0.5,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_xover": {
+   "name": "Intake pipe",
+   "group": "Intake tube",
+   "what": "Black plastic pipe low in front of the engine, with the elbow up to the throttle body.",
+   "how": "It carries the metered air to the other side of the engine. Stubs on the elbow feed the idle valve, take in the vapours from the cam cover and lead to the resonance chamber.",
+   "with": [
+    "in_hose_air",
+    "in_xover_joint",
+    "in_resonator",
+    "in_hose_bac"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-330E (manual gearbox)",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_xover_joint": {
+   "name": "Rubber joint",
+   "group": "Intake tube",
+   "what": "Short folded rubber ring between the elbow and the throttle body.",
+   "how": "It seals the elbow on the throttle body and lets it move a little, since the pipe is also held at the front of the engine.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-245",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_xover",
+    "in_xover_clamp_tb"
+   ],
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_xover_clamp_mid": {
+   "name": "Clamp in the middle",
+   "group": "Intake tube",
+   "what": "Steel band with a screw at the end of the folds.",
+   "how": "It holds the rubber hose on the plastic pipe. It is loosened when the hose comes off for work at the front of the engine.",
+   "with": [
+    "in_hose_air",
+    "in_xover"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_xover_clamp_maf": {
+   "name": "Clamp at the airflow meter",
+   "group": "Intake tube",
+   "what": "Steel band with a screw round the end of the tube.",
+   "how": "Turning the screw pulls the band tight and presses the tube on the meter, airtight.",
+   "with": [
+    "in_hose_air"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_xover_clamp_tb": {
+   "name": "Clamp at the throttle body",
+   "group": "Intake tube",
+   "what": "Steel band with a screw round the outlet of the tube.",
+   "how": "It seals the tube on the front lip of the throttle body. It must be loosened before the tube can be lifted off.",
+   "with": [
+    "in_xover_joint"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_resonator": {
+   "name": "Resonance chamber",
+   "group": "Intake tube",
+   "what": "Hollow box under the elbow, joined to it by a short thick hose. Mazda calls it chamber no. 2.",
+   "how": "Every intake stroke sends a pressure pulse back up the tube. The chamber answers with a wave that cancels the loudest tone, so the intake hums less.",
+   "with": [
+    "in_hose_resonator"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-19XA (manual gearbox), B64J-13-19X (automatic)",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_hose_resonator": {
+   "name": "Hose of the resonance chamber",
+   "group": "Intake tube",
+   "what": "Short thick bent hose with two spring clips.",
+   "how": "It joins the chamber to the elbow. Its length and width decide which tone is damped.",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-206A",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "in_resonator",
+    "in_xover"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_hose_bac": {
+   "name": "Idle air hose",
+   "group": "Hoses and pipes",
+   "what": "Hose from the elbow in front of the throttle up and over to the idle valve.",
+   "how": "It takes metered, filtered air from in front of the throttle plate to the idle valve. That is all the air a warm engine breathes at idle.",
+   "fails": "A split sets the idle wrong.",
+   "with": [
+    "in_xover",
+    "in_bac_body"
+   ],
+   "off": [
+    -0.53,
+    -0.848,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_breather_pipe": {
+   "name": "Breather pipe",
+   "group": "Hoses and pipes",
+   "what": "Bright steel pipe across the front of the cam cover.",
+   "how": "It takes the breather line past the moving front of the engine, where a long rubber hose would sag. Two small brackets with cap nuts hold it on the cam cover.",
+   "with": [
+    "in_hose_breather"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_hose_breather": {
+   "name": "Breather hoses",
+   "group": "Hoses and pipes",
+   "what": "Two hoses at the ends of the steel breather pipe.",
+   "how": "They connect the exhaust side of the cam cover with the elbow in front of the throttle. Clean air goes in this way to replace what the PCV valve draws off; at full load vapour comes out here.",
+   "with": [
+    "in_breather_pipe",
+    "in_xover"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_hose_cruise": {
+   "name": "Vacuum hose of the cruise control",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the neck of the manifold along the front of the engine to the left side. Only cars with cruise control have it.",
+   "how": "The cruise actuator has no motor: it pulls the throttle with engine vacuum, which comes through this hose.",
+   "with": [
+    "in_manifold"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "in_hose_fpr": {
+   "name": "Vacuum hose to the regulator",
+   "group": "Hoses and pipes",
+   "what": "Short bent hose from the plenum to the pressure regulator.",
+   "how": "Through it the regulator feels the manifold pressure and keeps the fuel pressure in step with it.",
+   "fails": "If it smells of fuel, the regulator leaks inside.",
+   "with": [
+    "in_manifold",
+    "in_fpr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_hose_water_in": {
+   "name": "Coolant hose to the idle valve",
+   "group": "Hoses and pipes",
+   "what": "Hose from a nipple at the front end of the manifold flange to the idle valve.",
+   "how": "It brings warm coolant to the wax element of the idle valve.",
+   "with": [
+    "in_manifold",
+    "in_bac_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_hose_air_valve": {
+   "name": "Coolant hose to the air valve",
+   "group": "Hoses and pipes",
+   "what": "Hose from the idle valve up to the front of the air valve.",
+   "how": "The coolant that has warmed the idle valve goes on to the air valve.",
+   "specs": [
+    [
+     "Way of the coolant",
+     "idle valve, air valve, thermostat housing",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_bac_body",
+    "in_air_valve"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_hose_water_out": {
+   "name": "Coolant hose to the thermostat housing",
+   "group": "Hoses and pipes",
+   "what": "Hose from the air valve down between plenum and cam cover and across to the thermostat housing.",
+   "how": "The coolant that has warmed the two valves goes back into the cooling circuit through it.",
+   "with": [
+    "in_air_valve",
+    "hd_thermostat_housing"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_hose_fuel_feed": {
+   "name": "Fuel feed hose",
+   "group": "Hoses and pipes",
+   "what": "Hose in a corrugated sleeve from the body to the front of the rail.",
+   "how": "Fuel from the filter arrives here under pressure. The sleeve saves the hose from rubbing.",
+   "fails": "Old hoses crack; a leak above a hot engine is a fire risk.",
+   "with": [
+    "in_rail"
+   ],
+   "off": [
+    -0.6,
+    0,
+    -0.8
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_hose_fuel_return": {
+   "name": "Fuel return hose",
+   "group": "Hoses and pipes",
+   "what": "Hose in a corrugated sleeve between the regulator and the return pipe on the body.",
+   "how": "Surplus fuel leaves the regulator here and flows back to the tank. The rubber allows small movement between the pieces.",
+   "fails": "Old hoses crack; a leak above a hot engine is a fire risk.",
+   "with": [
+    "in_fpr"
+   ],
+   "off": [
+    -0.6,
+    0,
+    -0.8
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_hose_purge_manifold": {
+   "name": "Hose from purge valve to manifold",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the purge valve under the neck of the manifold and up to a nipple on it.",
+   "how": "Engine vacuum in it draws the vapour from the canister into the plenum.",
+   "with": [
+    "in_purge",
+    "in_manifold"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_hose_booster": {
+   "name": "Hose of the brake booster",
+   "group": "Hoses and pipes",
+   "what": "Bent hose from the rear end of the plenum to the steel pipe on the firewall.",
+   "how": "Engine vacuum goes through it to the brake booster, which multiplies the force of the foot.",
+   "fails": "Pulled off, the pedal is hard and the engine idles badly.",
+   "with": [
+    "in_manifold"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_purge": {
+   "name": "Purge valve",
+   "group": "Tank vapour system",
+   "what": "Electric valve between the charcoal canister and the intake manifold. It stands on the right inner wing, just in front of the igniter.",
+   "how": "When the engine is warm and pulls a load, the ECU opens it in pulses. Manifold vacuum then draws the stored fuel vapour out of the canister and the engine burns it.",
+   "fails": "Stuck open: rich, rough idle, mostly after filling up.",
+   "specs": [
+    [
+     "Resistance",
+     "23-27 Ω",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "in_canister",
+    "in_hose_purge_canister",
+    "in_hose_purge_manifold"
+   ],
+   "wire": [
+    "purge"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_canister": {
+   "name": "Charcoal canister",
+   "group": "Tank vapour system",
+   "what": "Black plastic drum on the right side of the engine bay.",
+   "how": "Fuel in the tank gives off vapour. It is not allowed out; it comes here and sticks to the charcoal. Later fresh air from below is drawn through and carries it into the engine.",
+   "fails": "Filled with liquid fuel after overfilling the tank it no longer stores vapour.",
+   "with": [
+    "in_canister_charcoal",
+    "in_purge",
+    "in_hose_tank_vapour"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "B61P-13-970",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "in_tb_plate": {
+   "name": "Throttle plate",
+   "group": "Throttle body",
+   "what": "Thin round brass disc that closes the bore.",
+   "how": "At rest it stands almost across the bore and only a hair of air passes its edge. With the pedal down it turns until it lies along the flow, about a quarter turn.",
+   "with": [
+    "in_tb_shaft",
+    "in_tb_plate_screws"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.234,
+     -0.137,
+     0.672
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  }
+ }
+}

@@ -280,8 +280,8 @@
     "el_batt_lid"
    ],
    "off": [
-    -1.0,
     0.0,
+    1.0,
     0.0
    ],
    "step": 2,
@@ -1418,7 +1418,7 @@
   "el_r_ac": {
    "name": "A/C relay",
    "group": "Fuses and relays",
-   "what": "A switch worked by a magnet, on the right inner wing of the engine bay, behind the spring tower.",
+   "what": "A switch worked by a magnet, at the right front corner of the engine bay, beside the radiator.",
    "how": "The ECU grounds the coil on pin 1G when it allows the compressor to run. The contact feeds the magnetic clutch on the compressor. The ECU lets go for a moment at full throttle.",
    "with": [
     "el_r_ac_coil",
@@ -1499,7 +1499,7 @@
   "el_r_cfan2": {
    "name": "Second fan relay",
    "group": "Fuses and relays",
-   "what": "A switch worked by a magnet, on the right inner wing of the engine bay, beside the A/C relay.",
+   "what": "A switch worked by a magnet, at the right front corner of the engine bay, beside the A/C relay.",
    "how": "The ECU grounds the coil on pin 1B, with the A/C on or at 108 °C coolant. The contact feeds the condenser fan from the AD FAN fuse.",
    "with": [
     "el_r_cfan2_coil",
@@ -1841,7 +1841,7 @@
    "name": "Relay bracket, right",
    "group": "Fuses and relays",
    "what": "A small sheet steel bracket.",
-   "how": "It holds the A/C relay and the relay of the second fan on the right inner wing. Each relay slides onto a tab, so a relay comes off without tools.",
+   "how": "It holds the A/C relay and the relay of the second fan at the right front corner of the engine bay. Each relay slides onto a tab, so a relay comes off without tools.",
    "with": [
     "el_r_ac",
     "el_r_cfan2"
@@ -2486,8 +2486,8 @@
     "ca_ignition_switch"
    ],
    "off": [
-    0.0,
-    -1.0,
+    0.655,
+    -0.756,
     0.0
    ],
    "step": 2,
@@ -2509,9 +2509,9 @@
     "ca_key_switch"
    ],
    "off": [
-    0.0,
-    -0.958,
-    -0.287
+    -0.153,
+    -0.967,
+    -0.204
    ],
    "step": 2,
    "sure": "estimate",
@@ -3030,15 +3030,15 @@
   "el_p_fan1": {
    "name": "Radiator fan plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: radiator fan.",
+   "what": "The black plug of the harness for: radiator fan.",
    "how": "Wires in it: yellow, black. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
    "with": [
     "co_fan_motor_l"
    ],
    "off": [
-    0.408,
-    0.816,
-    0.408
+    0.0,
+    -0.148,
+    0.989
    ],
    "step": 2,
    "sure": "estimate",
@@ -3119,8 +3119,8 @@
    ],
    "off": [
     0.0,
-    1.0,
-    0.0
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -3161,8 +3161,8 @@
    ],
    "off": [
     0.0,
-    -0.892,
-    0.451
+    -0.885,
+    -0.466
    ],
    "step": 2,
    "sure": "estimate",
@@ -3513,8 +3513,8 @@
    ],
    "off": [
     0.0,
-    -0.892,
-    0.451
+    -0.937,
+    -0.351
    ],
    "step": 2,
    "sure": "estimate",
@@ -3702,9 +3702,9 @@
     "li_plate_socket_l"
    ],
    "off": [
-    0.0,
-    -0.981,
-    0.196
+    0.928,
+    -0.372,
+    0.016
    ],
    "step": 2,
    "sure": "estimate",
@@ -3722,9 +3722,9 @@
     "li_plate_socket_r"
    ],
    "off": [
-    0.0,
-    -0.981,
-    0.196
+    -0.928,
+    -0.372,
+    0.016
    ],
    "step": 2,
    "sure": "estimate",
@@ -3878,17 +3878,17 @@
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
   "el_p_cluster": {
-   "name": "Instrument cluster plug",
+   "name": "Instrument cluster, left plug",
    "group": "Plugs",
-   "what": "The white plug of the harness for: instrument cluster (Mazda’s number: C-01, C-02).",
-   "how": "Wires in it: red with a white stripe, black, brown, blue with a yellow stripe, blue with a yellow stripe, white with a black stripe, red, yellow, black with a yellow stripe, yellow with a red stripe, yellow with a black stripe, green with a blue stripe, light green, green with a black stripe, red with a black stripe, green with a white stripe, black with a blue stripe, green with a red stripe, black with a white stripe, blue. Press the tab and pull at the housing, never at the wires.",
+   "what": "The white plug of the harness for: instrument cluster, left (Mazda’s number: C-01 or C-02).",
+   "how": "Wires in it: red with a white stripe, black, blue with a yellow stripe, white with a black stripe, red, black with a yellow stripe, yellow with a black stripe, green with a blue stripe, green with a black stripe, red with a black stripe, green with a white stripe, green with a red stripe, black with a white stripe, blue. Press the tab and pull at the housing, never at the wires.",
    "with": [
     "ca_cluster_circuit"
    ],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.94,
+    -0.34
    ],
    "step": 2,
    "sure": "estimate",
@@ -3900,7 +3900,26 @@
     "l_tr",
     "gauges",
     "l_mil",
-    "l_brk",
+    "l_brk"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cluster2": {
+   "name": "Instrument cluster, right plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: instrument cluster, right (Mazda’s number: C-01 or C-02).",
+   "how": "Wires in it: black, brown, blue with a yellow stripe, blue with a yellow stripe, yellow, black with a yellow stripe, yellow with a red stripe, light green, black with a blue stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    -0.94,
+    -0.34
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
     "bulbchk",
     "l_bag",
     "l_abs",
@@ -4080,9 +4099,9 @@
     "tr_window_switch"
    ],
    "off": [
-    -1.0,
     0.0,
-    0.0
+    0.968,
+    -0.25
    ],
    "step": 2,
    "sure": "estimate",
@@ -4500,8 +4519,8 @@
     "br_abs_body"
    ],
    "off": [
-    -1.0,
     0.0,
+    -1.0,
     0.0
    ],
    "step": 2,
@@ -4729,7 +4748,7 @@
     "sw_bf",
     "washer"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_2": {
    "name": "Ground point 2",
@@ -4760,13 +4779,13 @@
     "cruise",
     "crz_b"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_3": {
    "name": "Ground point 3",
    "group": "Grounds",
    "what": "A bolt with ring terminals on the radiator support, at the front of the engine bay.",
-   "how": "The black wires of these pieces end here: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker, ABS hydraulic unit. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     0.0,
@@ -4786,9 +4805,11 @@
     "fogr",
     "pk_r",
     "t_fr",
-    "fm_r"
+    "fm_r",
+    "valves",
+    "absp"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_4": {
    "name": "Ground point 4",
@@ -4807,13 +4828,13 @@
     "absu",
     "absl"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_5": {
    "name": "Ground point 5",
    "group": "Grounds",
    "what": "A bolt with ring terminals on the right side wall behind the dash.",
-   "how": "The black wires of these pieces end here: nothing on this car. The body then carries the current back to the battery.",
+   "how": "Mazda’s wiring manual lists a ground point here. None of the pieces in this model has its black wire on it. The body carries the current back to the battery.",
    "with": [],
    "off": [
     1.0,
@@ -4822,13 +4843,13 @@
    ],
    "step": 4,
    "sure": "estimate",
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_6": {
    "name": "Ground point 6",
    "group": "Grounds",
    "what": "A bolt with ring terminals on the intake manifold, at the rear.",
-   "how": "The black wires of these pieces end here: main fuse block, ECU, cam angle sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, rear oxygen sensor, neutral switch, wiper motor, ABS hydraulic unit. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: main fuse block, ECU, cam angle sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, rear oxygen sensor, neutral switch, wiper motor. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     -0.958,
@@ -4866,17 +4887,15 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_7": {
    "name": "Ground point 7",
    "group": "Grounds",
    "what": "A bolt with ring terminals at the right end of the dash frame.",
-   "how": "The black wires of these pieces end here: nothing on this car. The body then carries the current back to the battery.",
+   "how": "Mazda’s wiring manual lists a ground point here. None of the pieces in this model has its black wire on it. The body carries the current back to the battery.",
    "with": [],
    "off": [
     1.0,
@@ -4885,13 +4904,13 @@
    ],
    "step": 4,
    "sure": "estimate",
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_8": {
    "name": "Ground point 8",
    "group": "Grounds",
    "what": "A bolt with ring terminals at the left end of the dash frame.",
-   "how": "The black wires of these pieces end here: heater panel, lid and hazard buttons, dash light dimmer, instrument cluster, window switches, mirror switch, radio, cigarette lighter, defroster switch, cruise main switch, OBD-II plug. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: heater panel, lid and hazard buttons, dash light dimmer, instrument cluster, left, instrument cluster, right, window switches, mirror switch, radio, cigarette lighter, defroster switch, cruise main switch, OBD-II plug. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     -1.0,
@@ -4924,7 +4943,7 @@
     "sw_def",
     "l_crz"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_9": {
    "name": "Ground point 9",
@@ -4954,7 +4973,7 @@
     "lp_r",
     "sw_trk"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_10": {
    "name": "Ground point 10",
@@ -4975,7 +4994,7 @@
     "b_h",
     "defh"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_ground_11": {
    "name": "Ground point 11",
@@ -4993,7 +5012,7 @@
    "wire": [
     "antm"
    ],
-   "fails": "Rust or paint under the ring makes all these pieces weak or odd at the same time. Clean it to bare metal."
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
   "el_w_g1_1": {
    "name": "Ground wires to point 1, black",
@@ -5261,7 +5280,7 @@
    "name": "Ground wires to point 3, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, right side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 3, on the radiator support, at the front of the engine bay. In this harness they reach: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, on the radiator support, at the front of the engine bay. In this harness they reach: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker, ABS hydraulic unit.",
    "with": [
     "el_loom_fr"
    ],
@@ -5283,18 +5302,20 @@
     "fogr",
     "pk_r",
     "t_fr",
-    "fm_r"
+    "fm_r",
+    "valves",
+    "absp"
    ],
    "net": "G",
    "color": "B",
    "from": "Airflow meter",
-   "to": "Radiator fan, Second fan, Right headlight, Right headlight motor, Right fog light, Right front turn and parking lamp, Right front marker, ground point 3"
+   "to": "Radiator fan, Second fan, Right headlight, Right headlight motor, Right fog light, Right front turn and parking lamp, Right front marker, ABS hydraulic unit, ground point 3"
   },
   "el_w_g3_2": {
    "name": "Ground wires to point 3, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, right side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 3, on the radiator support, at the front of the engine bay. In this harness they reach: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, on the radiator support, at the front of the engine bay. In this harness they reach: airflow meter, radiator fan, second fan, right headlight, right headlight motor, right fog light, right front turn and parking lamp, right front marker, ABS hydraulic unit.",
    "with": [
     "el_loom_fr"
    ],
@@ -5317,12 +5338,14 @@
     "fogr",
     "pk_r",
     "t_fr",
-    "fm_r"
+    "fm_r",
+    "valves",
+    "absp"
    ],
    "net": "G",
    "color": "B",
    "from": "Airflow meter",
-   "to": "Radiator fan, Second fan, Right headlight, Right headlight motor, Right fog light, Right front turn and parking lamp, Right front marker, ground point 3"
+   "to": "Radiator fan, Second fan, Right headlight, Right headlight motor, Right fog light, Right front turn and parking lamp, Right front marker, ABS hydraulic unit, ground point 3"
   },
   "el_w_g4_1": {
    "name": "Ground wires to point 4, black",
@@ -5376,7 +5399,7 @@
    "name": "Ground wires to point 6, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, right side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: main fuse block, ABS hydraulic unit.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: main fuse block.",
    "with": [
     "el_loom_fr"
    ],
@@ -5416,14 +5439,12 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
    "from": "Main fuse block",
-   "to": "ABS hydraulic unit, front harness, along the firewall, front harness, behind the dash, engine harness"
+   "to": "front harness, along the firewall, front harness, behind the dash, engine harness"
   },
   "el_w_g6_2": {
    "name": "Ground wires to point 6, black",
@@ -5469,9 +5490,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5522,9 +5541,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5575,9 +5592,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5628,9 +5643,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5681,9 +5694,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5734,9 +5745,7 @@
     "o2r",
     "sw_neutral",
     "wm_lo",
-    "wm_hi",
-    "valves",
-    "absp"
+    "wm_hi"
    ],
    "net": "G",
    "color": "B",
@@ -5747,7 +5756,7 @@
    "name": "Ground wires to point 8, black",
    "group": "Wiring: dash",
    "what": "Black wires in the instrument panel harness.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: dash light dimmer, instrument cluster, mirror switch, defroster switch, cruise main switch.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: dash light dimmer, instrument cluster, left, instrument cluster, right, mirror switch, defroster switch, cruise main switch.",
    "with": [
     "el_loom_ins"
    ],
@@ -5785,7 +5794,7 @@
    "net": "G",
    "color": "B",
    "from": "Dash light dimmer",
-   "to": "Instrument cluster, Mirror switch, Defroster switch, Cruise main switch, ground point 8, instrument panel harness, console branch"
+   "to": "Instrument cluster, left, Instrument cluster, right, Mirror switch, Defroster switch, Cruise main switch, ground point 8, instrument panel harness, console branch"
   },
   "el_w_g8_2": {
    "name": "Ground wires to point 8, black",
@@ -5894,7 +5903,7 @@
    "name": "Air bag lamp wire, brown",
    "group": "Wiring: dash",
    "what": "Brown wire in the instrument panel harness.",
-   "how": "The air bag computer lights its lamp through it. In this harness it reaches: instrument cluster.",
+   "how": "The air bag computer lights its lamp through it. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -5911,7 +5920,7 @@
    ],
    "net": "ABL",
    "color": "BR",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_absf_1": {
@@ -6231,7 +6240,7 @@
    "name": "ABS lamp wire, blue with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Blue with a yellow stripe wire in the instrument panel harness.",
-   "how": "The ABS computer lights its lamp through it. In this harness it reaches: instrument cluster.",
+   "how": "The ABS computer lights its lamp through it. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -6248,7 +6257,7 @@
    ],
    "net": "ASL",
    "color": "L/Y",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_asl_3": {
@@ -7033,7 +7042,7 @@
    "name": "Brake warning lamp wire, blue with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Blue with a yellow stripe wire in the instrument panel harness.",
-   "how": "Grounded by the parking brake or by a low brake fluid level. Lights the BRAKE lamp. In this harness it reaches: instrument cluster.",
+   "how": "Grounded by the parking brake or by a low brake fluid level. Lights the BRAKE lamp. In this harness it reaches: instrument cluster, left, instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -7052,8 +7061,8 @@
    ],
    "net": "BWL",
    "color": "L/Y",
-   "from": "Instrument cluster",
-   "to": "front harness, behind the dash, instrument panel harness, console branch"
+   "from": "Instrument cluster, left",
+   "to": "Instrument cluster, right, front harness, behind the dash, instrument panel harness, console branch"
   },
   "el_w_bwl_4": {
    "name": "Brake warning lamp wire, blue with a yellow stripe",
@@ -7205,7 +7214,7 @@
    "name": "Charge lamp wire, white with a black stripe",
    "group": "Wiring: dash",
    "what": "White with a black stripe wire in the instrument panel harness.",
-   "how": "From the charge lamp to the alternator. The lamp lights as long as the alternator does not charge. In this harness it reaches: instrument cluster.",
+   "how": "From the charge lamp to the alternator. The lamp lights as long as the alternator does not charge. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -7222,7 +7231,7 @@
    ],
    "net": "CHG",
    "color": "W/B",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_cig_1": {
@@ -7601,7 +7610,7 @@
    "name": "Dash light dimmer wire, red",
    "group": "Wiring: dash",
    "what": "Red wire in the instrument panel harness.",
-   "how": "The ground side of the dash lighting. The dimmer puts more or less resistance in it. In this harness it reaches: dash light dimmer, instrument cluster.",
+   "how": "The ground side of the dash lighting. The dimmer puts more or less resistance in it. In this harness it reaches: dash light dimmer, instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -7619,7 +7628,7 @@
    "net": "DIM",
    "color": "R",
    "from": "Dash light dimmer",
-   "to": "Instrument cluster, instrument panel harness, console branch"
+   "to": "Instrument cluster, left, instrument panel harness, console branch"
   },
   "el_w_dim_2": {
    "name": "Dash light dimmer wire, red",
@@ -7757,7 +7766,7 @@
    "name": "Fuel level sender wire, yellow",
    "group": "Wiring: dash",
    "what": "Yellow wire in the instrument panel harness.",
-   "how": "From the fuel gauge to the float in the tank. In this harness it reaches: instrument cluster.",
+   "how": "From the fuel gauge to the float in the tank. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -7774,7 +7783,7 @@
    ],
    "net": "FLG",
    "color": "Y",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_flg_3": {
@@ -8200,7 +8209,7 @@
    "name": "High beam wire, red with a white stripe",
    "group": "Wiring: dash",
    "what": "Red with a white stripe wire in the instrument panel harness.",
-   "how": "Live with the high beams on or while flashing. Also lights the blue lamp in the cluster. In this harness it reaches: instrument cluster.",
+   "how": "Live with the high beams on or while flashing. Also lights the blue lamp in the cluster. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -8220,7 +8229,7 @@
    ],
    "net": "HI",
    "color": "R/W",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_hl_1": {
@@ -9127,8 +9136,8 @@
   "el_w_met_6": {
    "name": "Meter supply wire, black with a yellow stripe",
    "group": "Wiring: dash",
-   "what": "Black with a yellow stripe wire in the instrument panel harness.",
-   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the oxygen sensor heaters and the cruise switch. In this harness it reaches: instrument cluster, cruise main switch.",
+   "what": "Black with a yellow stripe wires in the instrument panel harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the oxygen sensor heaters and the cruise switch. In this harness it reaches: instrument cluster, left, instrument cluster, right, cruise main switch.",
    "with": [
     "el_loom_ins"
    ],
@@ -9161,8 +9170,8 @@
    ],
    "net": "MET",
    "color": "B/Y",
-   "from": "Instrument cluster",
-   "to": "Cruise main switch, front harness, behind the dash"
+   "from": "Instrument cluster, left",
+   "to": "Instrument cluster, right, Cruise main switch, front harness, behind the dash"
   },
   "el_w_mr_1": {
    "name": "Main relay output wire, white with a red stripe",
@@ -9450,7 +9459,7 @@
    "name": "Oil pressure switch wire, yellow with a red stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a red stripe wire in the instrument panel harness.",
-   "how": "From the oil gauge to the switch in the block, which closes with oil pressure. In this harness it reaches: instrument cluster.",
+   "how": "From the oil gauge to the switch in the block, which closes with oil pressure. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -9467,7 +9476,7 @@
    ],
    "net": "OIL",
    "color": "Y/R",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_p1a_1": {
@@ -9714,7 +9723,7 @@
    "name": "Check-engine lamp wire, yellow with a black stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a black stripe wire in the instrument panel harness.",
-   "how": "The ECU grounds it to light the check-engine lamp. In this harness it reaches: instrument cluster.",
+   "how": "The ECU grounds it to light the check-engine lamp. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -9731,7 +9740,7 @@
    ],
    "net": "P1E",
    "color": "Y/B",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_p1e_3": {
@@ -11542,7 +11551,7 @@
    "name": "Lid lamp wire, green with a blue stripe",
    "group": "Wiring: dash",
    "what": "Green with a blue stripe wire in the instrument panel harness.",
-   "how": "Live while a lid is moving. Lights the RETRACT lamp. In this harness it reaches: instrument cluster.",
+   "how": "Live while a lid is moving. Lights the RETRACT lamp. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -11560,7 +11569,7 @@
    ],
    "net": "RLI",
    "color": "G/L",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_room_1": {
@@ -11917,7 +11926,7 @@
    "name": "Seat belt lamp wire, light green",
    "group": "Wiring: dash",
    "what": "Light green wire in the instrument panel harness.",
-   "how": "The warning unit lights the seat belt lamp for a few seconds. In this harness it reaches: instrument cluster.",
+   "how": "The warning unit lights the seat belt lamp for a few seconds. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -11934,7 +11943,7 @@
    ],
    "net": "SBL",
    "color": "LG",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_st_1": {
@@ -12250,7 +12259,7 @@
    "name": "Left turn wire, green with a black stripe",
    "group": "Wiring: dash",
    "what": "Green with a black stripe wire in the instrument panel harness.",
-   "how": "The flasher unit switches it on and off, about 85 times a minute, for the left turn signals. In this harness it reaches: instrument cluster.",
+   "how": "The flasher unit switches it on and off, about 85 times a minute, for the left turn signals. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -12269,7 +12278,7 @@
    ],
    "net": "TL",
    "color": "G/B",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_tl_4": {
@@ -12433,7 +12442,7 @@
    "name": "Parking, tail and dash lights wire, red with a black stripe",
    "group": "Wiring: dash",
    "what": "Red with a black stripe wire in the instrument panel harness.",
-   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: dash light dimmer, instrument cluster.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: dash light dimmer, instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -12462,7 +12471,7 @@
    "net": "TNS",
    "color": "R/B",
    "from": "Dash light dimmer",
-   "to": "Instrument cluster, front harness, behind the dash, instrument panel harness, console branch"
+   "to": "Instrument cluster, left, front harness, behind the dash, instrument panel harness, console branch"
   },
   "el_w_tns_5": {
    "name": "Parking, tail and dash lights wire, red with a black stripe",
@@ -12708,7 +12717,7 @@
    "name": "Right turn wire, green with a white stripe",
    "group": "Wiring: dash",
    "what": "Green with a white stripe wire in the instrument panel harness.",
-   "how": "The flasher unit switches it on and off for the right turn signals. In this harness it reaches: instrument cluster.",
+   "how": "The flasher unit switches it on and off for the right turn signals. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -12727,7 +12736,7 @@
    ],
    "net": "TR",
    "color": "G/W",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_tr_4": {
@@ -13858,7 +13867,7 @@
    "name": "Water temperature sender wire, black with a blue stripe",
    "group": "Wiring: dash",
    "what": "Black with a blue stripe wire in the instrument panel harness.",
-   "how": "From the temperature gauge to its own sender on the head. More heat, less resistance, more needle. In this harness it reaches: instrument cluster.",
+   "how": "From the temperature gauge to its own sender on the head. More heat, less resistance, more needle. In this harness it reaches: instrument cluster, right.",
    "with": [
     "el_loom_ins"
    ],
@@ -13875,7 +13884,7 @@
    ],
    "net": "WTG",
    "color": "B/L",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
   "el_w_1d_1": {
@@ -14066,7 +14075,7 @@
    "name": "Wire to ECU pin 1M, green with a red stripe",
    "group": "Wiring: dash",
    "what": "Green with a red stripe wire in the instrument panel harness.",
-   "how": "The speed signal: pulses from the speedometer, more per second the faster the car goes. In this harness it reaches: instrument cluster.",
+   "how": "The speed signal: pulses from the speedometer, more per second the faster the car goes. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -14082,7 +14091,7 @@
    ],
    "net": "1M",
    "color": "G/R",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_1m_3": {
@@ -15471,7 +15480,7 @@
    "name": "Wire to ECU pin 4L, black with a white stripe",
    "group": "Wiring: dash",
    "what": "Black with a white stripe wire in the instrument panel harness.",
-   "how": "The engine speed for the tachometer: about 6 volts on average at idle. In this harness it reaches: instrument cluster.",
+   "how": "The engine speed for the tachometer: about 6 volts on average at idle. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -15487,7 +15496,7 @@
    ],
    "net": "4L",
    "color": "B/W",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_w_4l_4": {
@@ -18017,7 +18026,7 @@
    "name": "Wire to ECU pin wlev, blue",
    "group": "Wiring: dash",
    "what": "Blue wire in the instrument panel harness.",
-   "how": "The level switch in the washer bottle. It lights a lamp in the cluster when the bottle is nearly empty. In this harness it reaches: instrument cluster.",
+   "how": "The level switch in the washer bottle. It lights a lamp in the cluster when the bottle is nearly empty. In this harness it reaches: instrument cluster, left.",
    "with": [
     "el_loom_ins"
    ],
@@ -18033,7 +18042,7 @@
    ],
    "net": "wlev",
    "color": "L",
-   "from": "Instrument cluster",
+   "from": "Instrument cluster, left",
    "to": "front harness, behind the dash"
   },
   "el_loom_fl": {
@@ -18055,7 +18064,7 @@
    "name": "Front harness, right side of the engine bay: ribbed tube",
    "group": "Harness covers",
    "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
-   "how": "It holds 67 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "how": "It holds 66 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
    "with": [],
    "off": [
     0.0,
@@ -18070,7 +18079,7 @@
    "name": "Front harness, along the firewall: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 35 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 34 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -18085,7 +18094,7 @@
    "name": "Injection harness: ribbed tube",
    "group": "Harness covers",
    "what": "The ribbed plastic tube round the bundle. Mazda calls this harness INJ.",
-   "how": "It holds 21 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "how": "It holds 20 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
    "with": [],
    "off": [
     0.0,
@@ -18145,7 +18154,7 @@
    "name": "Front harness, behind the dash: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 151 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 152 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -18160,7 +18169,7 @@
    "name": "Instrument panel harness: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness I.",
-   "how": "It holds 59 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 60 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -18279,11 +18288,27 @@
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
+  "el_branch_bat": {
+   "name": "Battery and gearbox harness: branches",
+   "group": "Harness covers",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
   "el_branch_fr": {
    "name": "Front harness, right side of the engine bay: branches",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_fr"
    ],
@@ -18299,7 +18324,7 @@
    "name": "Front harness, behind the dash: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_dash"
    ],
@@ -18315,7 +18340,7 @@
    "name": "Rear harness, trunk: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_trunk"
    ],
@@ -18330,8 +18355,8 @@
   "el_branch_eng": {
    "name": "Engine harness: branches",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_eng"
    ],
@@ -18347,7 +18372,7 @@
    "name": "Front harness, along the firewall: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_fw"
    ],
@@ -18362,8 +18387,8 @@
   "el_branch_inj": {
    "name": "Injection harness: branches",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_inj"
    ],
@@ -18375,27 +18400,11 @@
    "step": 4,
    "sure": "estimate"
   },
-  "el_branch_bat": {
-   "name": "Battery and gearbox harness: branches",
-   "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 5,
-   "sure": "estimate"
-  },
   "el_branch_rear": {
    "name": "Rear harness, cabin: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_rear"
    ],
@@ -18411,7 +18420,7 @@
    "name": "Instrument panel harness, console branch: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_con"
    ],
@@ -18426,8 +18435,8 @@
   "el_branch_fl": {
    "name": "Front harness, left side of the engine bay: branches",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_fl"
    ],
@@ -18442,8 +18451,8 @@
   "el_branch_fl_lids": {
    "name": "Front harness, left side of the engine bay: branches on the headlights",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_fl"
    ],
@@ -18459,8 +18468,8 @@
   "el_branch_fr_lids": {
    "name": "Front harness, right side of the engine bay: branches on the headlights",
    "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
    "with": [
     "el_loom_fr"
    ],
@@ -18477,7 +18486,7 @@
    "name": "Instrument panel harness: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_ins"
    ],
@@ -18493,7 +18502,7 @@
    "name": "Left door harness: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_dl"
    ],
@@ -18510,7 +18519,7 @@
    "name": "Right door harness: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_dr"
    ],
@@ -18527,7 +18536,7 @@
    "name": "Front harness no. 2, to the ECU: branches",
    "group": "Harness covers",
    "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The tape stops a few centimetres before the plug.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
     "el_loom_f2"
    ],
@@ -19051,8 +19060,8 @@
    "with": [],
    "off": [
     0.0,
-    -0.991,
-    -0.136
+    -0.993,
+    -0.122
    ],
    "step": 3,
    "sure": "photos",
@@ -19073,8 +19082,8 @@
    "with": [],
    "off": [
     0.0,
-    -0.991,
-    -0.136
+    -0.993,
+    -0.122
    ],
    "step": 3,
    "sure": "photos",
@@ -19095,7 +19104,7 @@
    "with": [],
    "off": [
     0.0,
-    -0.571,
+    -0.57,
     0.821
    ],
    "step": 3,
@@ -19116,8 +19125,8 @@
    "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
    "with": [],
    "off": [
-    -0.0,
-    -0.571,
+    0.0,
+    -0.57,
     0.821
    ],
    "step": 3,
@@ -19140,7 +19149,7 @@
    "off": [
     0.0,
     0.998,
-    -0.064
+    0.068
    ],
    "step": 3,
    "sure": "photos",

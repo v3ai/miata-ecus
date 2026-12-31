@@ -1,0 +1,64 @@
+{
+ "years": [
+  1992,
+  1992
+ ],
+ "drop": [],
+ "parts": {
+  "bd_hood_skin": {
+   "name": "Bonnet outer panel",
+   "group": "Bonnet",
+   "what": "The painted top of the bonnet, one stamped sheet with a low bulge along its middle.",
+   "how": "The sheet alone would drum and bend. Its edge is folded over the inner frame all round, which makes the two sheets one stiff shell. The bulge gives height over the cam cover and stiffens the middle.",
+   "off": [
+    0.0,
+    -0.2873,
+    0.9578
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_frame",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_bumper_cover_f"
+   ],
+   "fails": "Stone chips at the front edge, dents from closing it by pressing with the hands.",
+   "specs": [
+    [
+     "Front edge at the middle",
+     "609 mm ahead of the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap to the wings",
+     "4 mm",
+     "estimate from photographs"
+    ],
+    [
+     "Colours offered",
+     "Classic Red (SU), Mariner Blue (DU), Crystal White (UC), Silver Stone Metallic (3L), Sunburst Yellow [1992 Sunburst Yellow], Brilliant Black (PZ)",
+     "US brochure 8-1991 (1992 cars), https://archive.org/details/1_20261020_20261020_1938; editions: https://jalopnik.com/your-guide-to-every-special-edition-mazda-miata-ever-so-1675339097"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "hood",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0.665,
+     0.803
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  }
+ }
+}

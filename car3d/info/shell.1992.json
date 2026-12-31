@@ -1,0 +1,42 @@
+{
+ "years": [
+  1992,
+  1993
+ ],
+ "drop": [],
+ "parts": {
+  "sh_brace_rear_bar": {
+   "name": "Rear cross bar",
+   "group": "Body: covers and braces",
+   "what": "One flat black steel bar across the car behind the differential.",
+   "how": "Mazda added it for 1992. It joins the rear lower corners of the rear subframe, beside the inner bolts of the lower arms, so the arms do not move apart in a bend. From 1994 a larger set of tubes took its place.",
+   "with": [
+    "sh_brace_tabs"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 0,
+   "sure": "estimate"
+  },
+  "sh_brace_tabs": {
+   "name": "Rear brace tabs",
+   "group": "Body: covers and braces",
+   "what": "Two small steel angles on the rear subframe that the rear cross bar is bolted to.",
+   "how": "They belong to the rear subframe: each is welded to the inner side of a rear leg, beside the inner bolt of the lower arm. A nut sits on top, and the bolt comes from below through the flat end of the bar.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_brace_rear_bar",
+    "su_subframe_r"
+   ]
+  }
+ }
+}
