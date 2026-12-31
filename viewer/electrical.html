@@ -128,7 +128,7 @@ tr.none td{color:var(--muted)} tr.none td.v{font-weight:400}
     <section class="now" id="now"></section>
     <section class="pick" id="pick" aria-live="polite"></section>
     <section class="log"><h3>What just happened</h3><ul id="log"></ul></section>
-    <section><h3>How exact is this?</h3><p style="font-size:.9375rem;color:var(--muted)">Which wire goes where, the fuses, wire colours and most bulb wattages come from Mazda’s 1996 wiring diagrams; coil and heater resistances from its service data. Mazda gives no current for the motors and some small loads. Those are estimates and say so when you click them. Shown is a US car with a manual gearbox and all options. The engine warms up about ten times faster than a real one.</p></section>
+    <section><h3>How exact is this?</h3><p style="font-size:.9375rem;color:var(--muted)">Which wire goes where, the fuses, wire colours and most bulb wattages come from Mazda’s 1996 wiring diagrams, and from the 1997 edition where the 1996 copy is cut off; coil and heater resistances from its service data. Mazda gives no current for most motors and some small loads. Those are estimates and say so when you click them. Shown is a US car with a manual gearbox and all options. The engine warms up about ten times faster than a real one.</p></section>
   </div>
 </main>
 
@@ -165,10 +165,10 @@ const upright = matchMedia('(max-width:899px)'), at = (x, y) => upright.matches 
 const SPOTS = [
   ['Starter', 384, 178, 'bat', ['starter'], 'BAT', 6], ['Alternator', 216, 146, 'main', ['alternator'], 'W', 6], ['Second fan', 140, 172, 'main', ['fan2'], 'ADF'], ['Radiator fan', 140, 300, 'main', ['fan1'], 'CFAN'],
   ['A/C clutch', 212, 318, 'main', ['clutch'], 'ACC2'], ['Horn', 100, 236, 'main', ['horn'], 'HRN'], ['Injectors', 292, 196, 'main', ['inj1', 'inj2', 'inj3', 'inj4'], 'MR'], ['Coils', 372, 246, 'dash', ['coil14', 'coil23'], 'IG1'],
-  ['Idle valve', 216, 214, 'main', ['iac'], 'MR'], ['O2 sensor', 300, 312, 'dash', ['o2f', 'wbo'], 'ENG'], ['ABS', 300, 366, 'main', ['absp', 'valves', 'absu'], 'ABSF'], ['Wiper motor', 438, 112, 'dash', ['wm_lo', 'wm_hi'], 'WIP'], ['Washer', 262, 104, 'dash', ['washer'], 'WSH'],
-  ['Blower', 446, 176, 'dash', ['blower'], 'HTR'], ['Radio', 470, 236, 'dash', ['radio', 'mem'], 'CIG'], ['Cluster', 470, 316, 'dash', ['gauges', 'l_mil', 'l_chg', 'l_brk', 'l_bag', 'l_abs'], 'MET'], ['Lighter', 530, 236, 'dash', ['lighter'], 'CIG'],
+  ['Idle valve', 216, 214, 'main', ['iac'], 'MR'], ['O2 sensor', 300, 312, 'dash', ['o2f', 'wbo'], 'MET'], ['ABS', 300, 366, 'main', ['absp', 'valves', 'absu'], 'ABSF'], ['Wiper motor', 438, 112, 'dash', ['wm_lo', 'wm_hi'], 'WIP'], ['Washer', 262, 104, 'dash', ['washer'], 'WSH'],
+  ['Blower', 446, 176, 'dash', ['blower'], 'HTR'], ['Radio', 470, 236, 'dash', ['radio', 'mem'], 'CIG'], ['Cluster', 470, 316, 'dash', ['gauges', 'g_tmp', 'g_fl', 'g_oil', 'l_belt', 'l_mil', 'l_chg', 'l_brk', 'l_bag', 'l_abs'], 'MET'], ['Lighter', 530, 236, 'dash', ['lighter'], 'CIG'],
   ['ECU', 690, 150, 'main', ['ecu', 'ecumem'], 'MR'], ['Fuel pump', 762, 236, 'main', ['pump'], 'MR'], ['Window', 548, 92, 'dash', ['wrm'], 'PW'], ['Window', 548, 380, 'dash', ['wlm'], 'PW'],
-  ['Interior light', 606, 236, 'dash', ['dome'], 'ROOM'], ['Defroster', 700, 270, 'bat', ['defh'], 'DEFOG'], ['Trunk light', 836, 236, 'dash', ['trunkl'], 'ROOM'], ['Antenna', 892, 112, 'bat', ['antm'], 'ANT'], ['Air bag unit', 530, 290, 'dash', ['bag'], 'MET'],
+  ['Interior light', 606, 236, 'dash', ['dome'], 'ROOM'], ['Defroster', 700, 270, 'bat', ['defh'], 'DEFOG'], ['Trunk light', 836, 236, 'dash', ['trunkl'], 'ROOM'], ['Antenna', 892, 112, 'bat', ['antm'], 'ANT'], ['Air bag unit', 530, 290, 'dash', ['bag', 'bag2'], 'MET'],
 ];
 function route(h, x, y, k) {           // along the car, then across, corners at 45 degrees
   y = fy(y); const hx = HUB[h][0], hy = fy(HUB[h][1]), sy = h === 'dash' ? (y < 236 && x > 420 ? 200 : 352) + (k % 7 - 3) * 5 : h === 'bat' ? 104 + (k % 5) * 5 : 116 + (k % 9) * 5, c = 7;
@@ -270,6 +270,7 @@ function symbol(e) {
     case 'lamp': return '<circle class="box" cx="22" cy="0" r="13" data-k="bulb"/><path d="M13 -9L31 9M31 -9L13 9" stroke="#000" stroke-width="1.1"/>';
     case 'motor': case 'alt': return `<circle class="box" cx="22" cy="0" r="14"/><text x="22" y="5" text-anchor="middle" font-size="14" font-weight="700">${e.type === 'alt' ? 'G' : 'M'}</text>`;
     case 'coil': return '<rect class="box" x="0" y="-10" width="44" height="20"/><path d="M12 10L32 -10" stroke="#000" stroke-width="1.1"/>';
+    case 'diode': return '<rect class="box" x="0" y="-10" width="44" height="20"/><path d="M4 0H40M15 -7V7L28 0ZM28 -7V7" stroke="#000" stroke-width="1.3" fill="#000"/>';
     case 'drv': case 'pinr': return `<rect class="box" x="0" y="-13" width="44" height="26" style="fill:#000"/><text x="22" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${e.pin}</text>`;
     default: return '<rect class="box" x="0" y="-9" width="44" height="18"/><path d="M6 0l4 -5l6 10l6 -10l6 10l6 -10l4 5" fill="none" stroke="#000" stroke-width="1.1"/>';
   }
@@ -345,7 +346,7 @@ function drawEcu() {
 let fz = [];
 function buildFuses() {
   const li = f => `<li data-f="${f.id}"><b>${f.short}</b><div class="bar"><i></i></div><span></span><button type="button" class="mini" data-pull="${f.id}"></button><button type="button" class="mini" data-short="${f.id}">Short its wire</button></li>`;
-  const eng = FUSES.filter(f => ['BAT', 'W'].includes(f.a) && !['f_defog', 'f_ant'].includes(f.id)), rest = FUSES.filter(f => !eng.includes(f));
+  const eng = FUSES.filter(f => ['BAT', 'W'].includes(f.a) && !['f_defog', 'f_ant'].includes(f.id) || f.id === 'f_sts'), rest = FUSES.filter(f => !eng.includes(f));
   $('fuse-view').innerHTML = `<div class="fz"><h2>Main fuses, under the hood</h2><ul>${eng.map(li).join('')}</ul><h2>Fuses in the cabin</h2><ul>${rest.map(li).join('')}</ul><p class="note" style="padding-inline:0">The bar shows the current against the fuse’s rating. Pull one to see what it kills. A short to ground blows it.</p></div>`;
   fz = [...$('fuse-view').querySelectorAll('[data-f]')].map(l => [BY[l.dataset.f], l, l.querySelector('.bar i'), l.querySelector('span'), l.querySelector('[data-pull]')]);
 }
@@ -356,7 +357,7 @@ function pullFuse(id) { if (s.blown[id]) { delete s.blown[id]; delete s.short[id
 
 /* ---------------------------------------------------------------- the dash */
 const STATS = [['volt', 'Battery', () => s.v.BAT.toFixed(1) + ' V'], ['bat', '', () => amps(s.batI)], ['alt', 'Alternator', () => amps(s.altI)], ['rpm', 'Engine rpm', () => String(Math.round(s.rpm / 10) * 10)], ['mph', 'Speed', () => Math.round(s.speed / 1.609) + ' mph'], ['clt', 'Coolant', () => `${Math.round(s.clt)} °C`]];
-const LMP = [['l_tl', '◀', 'g'], ['l_tr', '▶', 'g'], ['l_hi', 'High beam', 'b'], ['l_chg', 'Charge', 'r'], ['l_mil', 'Check engine', 'a'], ['l_brk', 'Brake', 'r'], ['l_bag', 'Air bag', 'r'], ['l_abs', 'ABS', 'a'], ['l_ac', 'A/C', 'g']];
+const LMP = [['l_tl', '◀', 'g'], ['l_tr', '▶', 'g'], ['l_hi', 'High beam', 'b'], ['l_chg', 'Charge', 'r'], ['l_mil', 'Check engine', 'a'], ['l_brk', 'Brake', 'r'], ['l_bag', 'Air bag', 'r'], ['l_abs', 'ABS', 'a'], ['l_belt', 'Belt', 'r'], ['l_ret', 'Lids', 'a'], ['l_ac', 'A/C', 'g']];
 $('dash').innerHTML = STATS.map(([k, n]) => `<div class="stat"><b id="d-${k}"></b><span id="n-${k}">${n}</span></div>`).join('') + `<div class="lamps">${LMP.map(([id, t, c]) => `<i class="${c}" data-id="${id}" title="${BY[id].name}">${t}</i>`).join('')}</div>`;
 const lampEls = LMP.map(([id]) => [id, $('dash').querySelector(`[data-id=${id}]`)]);
 function drawDash() { for (const [k, , f] of STATS) set($('d-' + k), f()); set($('n-bat'), s.batI < -.05 ? 'Into the battery' : 'Out of the battery'); for (const [id, el] of lampEls) el.classList.toggle('on', bright(id) > .15); }
@@ -369,7 +370,7 @@ const CTL = [
   ['Lights', [['lights', [[0, 'Off'], [1, 'Parking'], [2, 'Head']]], ['tog', [['high', 'High beam'], ['pass', 'Flash to pass'], ['fog', 'Fog lights'], ['lidsUp', 'Lids up']]], ['turn', [['left', 'Left'], ['', 'Off'], ['right', 'Right']]], ['tog', [['hazard', 'Hazards'], ['horn', 'Horn']]]], 1],
   ['Wipers', [['wiper', [['off', 'Off'], ['int', 'Int'], ['low', 'Low'], ['high', 'High']]], ['tog', [['washer', 'Washer'], ['defrost', 'Rear defroster']]]], 1],
   ['Heater and A/C', [['blower', [[0, 'Off'], [1, '1'], [2, '2'], [3, '3'], [4, '4']]], ['tog', [['ac', 'A/C'], ['radio', 'Radio']]]], 1],
-  ['Cabin', [['tog', [['door', 'Door open'], ['trunk', 'Trunk open'], ['lighter', 'Lighter'], ['mirror', 'Move a mirror'], ['cruise', 'Cruise main'], ['slip', 'Slippery road']]], ['text', 'Left window'], ['winL', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]], ['text', 'Right window'], ['winR', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]]], 1],
+  ['Cabin', [['tog', [['door', 'Door open'], ['trunk', 'Trunk open'], ['lighter', 'Lighter'], ['mirror', 'Move a mirror'], ['cruise', 'Cruise main'], ['slip', 'Slippery road'], ['belt', 'Seat belt on'], ['fluidLow', 'Low brake fluid']]], ['text', 'Left window'], ['winL', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]], ['text', 'Right window'], ['winR', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]]], 1],
   ['Engine temperature', [['range', 'clt', 'Coolant', -20, 120, '°C']], 1],
 ];
 $('ctl').innerHTML = CTL.map(([h, l, more], n) => `<div${more ? ' class="more"' : ''}><h2>${h}</h2>` + l.map(c => c[0] === 'tog' ? `<div class="togs">${c[1].map(([k, t]) => `<button type="button" class="tog" data-t="${k}">${t}</button>`).join('')}</div>` : c[0] === 'range' ? `<div class="lab"><label for="r-${c[1]}">${c[2]}</label><span id="o-${c[1]}"></span></div><input type="range" id="r-${c[1]}" data-r="${c[1]}" min="${c[3]}" max="${c[4]}" value="0">` : c[0] === 'text' ? `<p class="lab">${c[1]}</p>` : `<div class="seg ${c[2] || ''}" role="group" aria-label="${h}">${c[1].map(([v, t]) => `<button type="button" data-k="${c[0]}" data-v="${v}">${t}</button>`).join('')}</div>`).join('') + (n ? '' : '<button type="button" class="play" id="play">Show me the start, step by step</button>') + '</div>').join('') + '<button type="button" class="play t-more" id="more" aria-expanded="false">More switches</button><button type="button" class="tog more" id="reset" style="width:100%;margin-top:14px">Start over</button>';
@@ -425,12 +426,12 @@ function nowText() {
     h = 'Key at ON'; p = 'Second click. The switch adds IG1 and IG2, so everything has power. The engine does not turn yet.';
     li(s.on.mainrc ? 'The main relay is closed: it feeds the ECU, injectors, valves and airflow meter.' : 'The main relay is open, so the ECU has no power.');
     li(s.i.pump > 1 ? 'The ECU runs the fuel pump for 4 seconds to build pressure.' : us ? 'The fuel pump has done its 4 seconds and waits for the engine to turn.' : 'The fuel pump stays off until the engine turns. The stock ECU does not prime it.');
-    li('The dash lamps test themselves: charge, check engine, air bag, ABS.'); li('The ECU reads its sensors. No fuel and no spark yet.');
+    li('The dash lamps test themselves: charge, check engine, air bag, ABS, seat belt.'); li('The ECU reads its sensors. No fuel and no spark yet.');
     li(s.clutch ? 'Next: turn the key to Start.' : 'Next: press the clutch, then turn the key to Start.');
   }
   for (const f of FUSES) if (s.blown[f.id]) li(`The ${f.short} fuse is blown.`); else if (s.pulled[f.id]) li(`The ${f.short} fuse is pulled.`);
   if (s.ac && s.blower === 0 && s.key === 'on') li('A/C is pressed but does nothing: its ground goes through the blower switch, and the blower is off.');
-  const D = s.running ? us ? 'The stock ECU would turn the radiator fan on at 97 °C instead of 92 °C, use the airflow meter, and work the vapour, EGR and fuel pressure valves. Our ECU leaves those valves off.' : 'Our ECU would use its own pressure sensor and a wideband sensor instead of the airflow meter and stock oxygen sensor, turn the fan on at 92 °C, run both fans with the A/C, and leave the EGR, vapour and pressure valves off.'
+  const D = s.running ? us ? 'The stock ECU would turn the radiator fan on at 97 °C instead of 92 °C, use the airflow meter, and work the vapour, EGR and fuel pressure valves. Our ECU leaves those valves off.' : 'Our ECU would use its own pressure sensor and a wideband sensor instead of the airflow meter and stock oxygen sensor, turn the fan on at 92 °C, and leave the EGR, vapour and pressure valves off.'
     : s.key === 'on' ? us ? 'The stock ECU would not prime the pump, and would heat the oxygen sensor right away. Ours heats the wideband once the engine runs.' : 'Our ECU would run the fuel pump for 4 seconds now. It heats its oxygen sensor only once the engine runs.'
     : cranking ? 'No difference in the wiring. The stock ECU also gets a cranking signal on 1C; ours goes by the cam sensor.' : 'No difference: with the key here, the ECU does nothing. Lights, horn and radio never go through it.';
   return {h, p, L, D};
@@ -441,7 +442,7 @@ function drawNow() {
   if (html !== nowKey) { nowKey = html; $('now').innerHTML = html; }
   const last = s.log.slice(-9).reverse(), k = last.map(l => l.t + l.text).join(); if ($('log')._k !== k) { $('log')._k = k; $('log').innerHTML = last.map(l => `<li class="${l.kind}"><span>${l.t.toFixed(1)} s</span><span>${esc(l.text)}</span></li>`).join('') || '<li><span></span><span>Nothing yet. Turn the key.</span></li>'; }
 }
-const TYPE = {fuse: 'Fuse', sw: 'Switch', contact: 'Relay contact', coil: 'Relay coil', lamp: 'Bulb', res: 'Load', motor: 'Motor', drv: 'ECU output', pinr: 'ECU input', alt: 'Generator'};
+const TYPE = {fuse: 'Fuse', sw: 'Switch', contact: 'Relay contact', coil: 'Relay coil', lamp: 'Bulb', res: 'Load', motor: 'Motor', drv: 'ECU output', pinr: 'ECU input', alt: 'Generator', diode: 'Diode'};
 function buildPick() {
   const e = sel && BY[sel];
   if (!e) { $('pick').innerHTML = '<h3>Click any part</h3><p style="font-size:.9375rem">You see its voltage, current and wires here.</p>'; return; }
