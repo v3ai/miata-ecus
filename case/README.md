@@ -98,5 +98,6 @@ the lid screws. Call them good to 1 or 2 mm outside. The inside is drawn from ou
 ## Files
 
 `case.py` draws the cases (CadQuery), `boards.py` takes outlines, holes and part heights from the board files into `boards.json`, `check.py` tests the result, `render.py` makes the pictures.
-`check.py` moves every board and every part into its case from below and measures the gaps, the way for each plug, the screw heads, the walls, the meshes and the plastic round every bracket insert. All seven cases pass; the smallest
+`check.py` moves every board and every part into its case from below and measures the gaps, the way for each plug, the screw heads, the walls, the meshes and the plastic round every bracket insert. For the three combined-board cases it also puts the real parts of the board drafts in, from the viewer's part boxes, 0.5 mm larger all round. Run on 2026-12-30: `one-1989-95` passes. `one-1996-2000` and `one-2001-05` clear every part, but fail on
+thin plastic, 0.61 mm in one spot at a stock-bracket screw hole ([TODO](../TODO.md)); the released 1996-2005 cases have the same holes, and pass or fail by which points the check happens to pick. Otherwise the smallest
 gap to a part is 0.5 mm. The harness headers' sizes are from TE's drawings (two-row) and measured on TE's pictures (72-way).

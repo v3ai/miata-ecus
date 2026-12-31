@@ -11,8 +11,8 @@ Wire functions: [review/2026-11/kb/pinouts](../../../review/2026-11/kb/pinouts) 
 | 1L | no wire | radiator fan relay | plain track, same fan output |
 | 2S | no wire | condenser fan relay | plain track |
 | 2R | no wire | pressure regulator solenoid | plain track |
-| 2Y | no wire (1993 California cars may have injector 3: not confirmed) | injector 3 | plain track |
-| 2Z | no wire on manuals, transmission unit on automatics | injector 4 | plain track, and the 1989-93 settings leave injector output 4 unassigned |
+| 2Y | no wire; injector 3 on 1993 California cars | injector 3 | plain track |
+| 2Z | no wire on manuals, injector 4 on 1993 California cars, transmission unit on other automatics | injector 4 | plain track; **to solve:** output 4 must stay off on the automatics but work on 1993 California cars |
 | 2O | airflow meter | airflow meter | plain track to the spare input |
 
 ## Setting
@@ -28,10 +28,10 @@ Wire functions: [review/2026-11/kb/pinouts](../../../review/2026-11/kb/pinouts) 
 - A fourth pair there, **TACH** (2I), stays open on every stock car; it replaces the header JP5.
 - The header JP6 goes. It only ran the fuel pump on 2O once the airflow meter was taken out; the other way in INSTALL.md, a wire from the
   F/P terminal of the diagnosis box to 2T, needs no jumper.
-- R238 and R239 go, and with them the parts-list mistake of fitting them on 1989-93.
+- R238 and R239 go.
 
 ## To change and check
-- **Firmware:** the 1989-93 preset sets injector output 4 to "unassigned". In rusEFI's current source batch mode then still opens output 1 through its
+- **Firmware:** the 1989-93 preset sets injector output 4 to "unassigned" (not possible for a 1993 California car, which needs it: a separate setting, or a fourth bridge in 2Z for automatics). In rusEFI's current source batch mode then still opens output 1 through its
   pair and only logs a warning (`fuel_schedule.cpp`). To be tried in our build and its simulator first.
 - **Risk that stays:** the 1994-95 settings loaded on a 1989-93 automatic would pulse the transmission unit's wire 2Z. A fourth year bridge would stop that, but on the left
   edge it would send injector 4's current about 20 cm out of its way, past the sensor wires.
