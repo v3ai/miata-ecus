@@ -179,9 +179,9 @@ CARS = {
 2Z|inj|Injector 4|G|Battery voltage, dipping to 0 V with each shot''',
 
 '9697': f'''
-1A|relay|Cooling fan relay|B/G|Below 1.0 V with the fan running (coolant above 97 °C), battery voltage off
+1A|relay|Cooling fan relay|B/G|Below 1.0 V with the fan running (coolant above 97 °C or A/C on), battery voltage off
 1B|relay|Condenser fan relay|L/W|Below 1.0 V with the fan running (coolant above 108 °C or A/C on), battery voltage off
-1C|unk|Starting system wire|V||1996 cars only; 1997 cars have no wire here. Probably the starter signal. Mazda’s table does not list it.
+1C|bat_sw|Starter signal|V||1996 cars only; 1997 cars have no wire here. It comes from the starter circuit through the ST SIGN fuse and tells the ECU the engine is being cranked.
 1D|ser|Diagnosis data (K-line)|W/B
 1E|lamp|Check-engine lamp|Y/B|Below 2.0 V lit, battery voltage off
 1F|nc|Not used
@@ -223,7 +223,7 @@ CARS = {
 4D|gnd|Ground, outputs|B|Below 1.0 V
 4E|vr|Crank pulley sensor −|Y/B in 1996, G/O in 1997|Below 1.0 V key on and at idle|The coil measures 500 to 600 Ω at 20 °C. Mazda used it to spot misfires. The engine runs from the cam sensor on 4F and 4G.
 4F|hall|Crank angle signal (Mazda: SGT)|W|0 or about 5.0 V key on, about 2.0 V average at idle|The sensor sits on the end of a camshaft. Four pulses per turn of the cam, so one for every half turn of the crank. Mazda does not name the type; owners report a Hall sensor.
-4G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or about 5.0 V key on, about 1.5 V average at idle|It tells the ECU which cylinder is next. Same sensor as 4F. Mazda’s 1997 manual says one pulse per turn of the cam, its 1994 manual two; our firmware expects two. Not confirmed on a car. Mazda does not name the type; owners report a Hall sensor.
+4G|hall|Cylinder signal (Mazda: SGC)|Y/L|0 or about 5.0 V key on, about 1.5 V average at idle|It tells the ECU which cylinder is next. Same sensor as 4F. Two pulses per turn of the cam, says Mazda’s 1996 manual, one short and one long (its 1997 manual says one); our firmware expects two. Not confirmed on a car. Mazda does not name the type; owners report a Hall sensor.
 4H|vr|Crank pulley sensor +|Y/W in 1996, G/B in 1997|Below 1.0 V key on and at idle|The other end of the coil on 4E.
 4I|back|Memory supply|L/R|Battery voltage, always
 4J|sol|Fuel pressure solenoid (PRC)|Y/G|Battery voltage. Below 3.0 V for about 149 seconds after a hot start

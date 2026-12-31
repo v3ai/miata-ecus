@@ -99,7 +99,7 @@ valve('iac', 'Idle valve', '4Q', 11.5, 'idle', 'Mazda: 10.7 to 12.3 Ω. The ECU 
 valve('purge', 'Purge valve', '4T', 25, 'purge', 'Mazda: 23 to 27 Ω. Lets fuel vapour from the canister into the engine. Our ECU does not drive it, so it stays shut.', false, stock);
 valve('egrv', 'EGR vacuum valve', '4P', 28, 'egrOn', 'Opens the exhaust gas valve. Our ECU does not drive it.', true, stock);
 valve('egrt', 'EGR vent valve', '4O', 28, 'egrVent', 'Closes the exhaust gas valve again. Our ECU does not drive it.', true, stock);
-valve('prc', 'Fuel pressure solenoid', '4J', 28, 'prc', 'Raises the fuel pressure for about 149 seconds after a hot start. Our ECU does not drive it.', true, stock);
+valve('prc', 'Fuel pressure solenoid', '4J', 28, 'prc', 'Raises the fuel pressure at idle for about 150 seconds after a hot start: coolant above 90 °C and intake air above 70 °C. Our ECU does not drive it.', true, stock);
 add('coil14', 'Ignition coil, cylinders 1 and 4', 'res', 'IG1', G, 'engine', {pin: '4N', ohm: s => coilOhm(s), est: true, info: 'Fires both cylinders at once. The ECU only sends the trigger on 4N; the coil has its own igniter. Average current shown.'});
 add('coil23', 'Ignition coil, cylinders 2 and 3', 'res', 'IG1', G, 'engine', {pin: '4R', ohm: s => coilOhm(s), est: true, info: 'As the other coil, triggered on 4R.'});
 add('o2f', 'Front oxygen sensor heater', 'res', 'MET', 'P3M', 'engine', {ohm: 13, when: stock, info: 'Mazda: 13 Ω. With our ECU the stock sensor is unplugged and the wideband takes its place.'});
@@ -353,31 +353,38 @@ function runEcu(s, dt) {
   s.ecuT = s.ecuOn ? (s.ecuT || 0) + dt : 0;
   if (!s.ecuOn) { for (const k in o) o[k] = 0; s.spark = false; s.pw = 0; s.f1 = s.f2 = false; return; }
   const turning = s.rpm > 60, cranking = turning && !s.running;
+  // our ECU opens each injector once, 0.6 s after the key goes on, to wet the ports
+  s.prime = us && !turning && s.ecuT >= .6 && s.ecuT - dt < .6;
   o.pump = turning || s.ecuT < F.prime ? 1 : 0;
   s.dwell = Math.min(4, 60000 / Math.max(s.rpm, 1) * .7);
   s.spark = turning && !s.revCut;
   // the shot: air per cylinder at this manifold pressure, divided by the injector's flow (265 cc/min), plus opening time
   const ve = .55 + .4 * Math.min(1, s.rpm / 4500), air = .552 * s.map / 101 * ve;
-  s.pw = turning && !s.revCut && !s.overrun ? (cranking ? 9 : air / 14.4 / 3.27 * 1000 * (1 + Math.max(0, 60 - s.clt) * .006) + 1) : 0;
-  o.inj = Math.min(.95, s.pw / 1000 * s.rpm / 120);
+  s.pw = turning && !s.revCut && !s.overrun ? (cranking ? us ? 3.2 : 9 : air / 14.4 / 3.27 * 1000 * (1 + Math.max(0, 60 - s.clt) * .006) + 1) : 0;
+  s.together = us && cranking;             // our ECU: all four injectors at once, four times per two turns, until the engine runs
+  o.inj = s.prime ? .8 : Math.min(.95, s.pw / 1000 * s.rpm / 120 * (s.together ? 4 : 1));
   const cold = Math.max(0, 70 - s.clt) / 50;
-  o.idle = s.running ? Math.min(.8, .34 + .2 * cold + (o.ac ? .1 : 0) + (!us && (s.steer || s.blower >= 2 || s.lights) ? .03 : 0)) : us ? .5 : .62;
-  const wantAc = v.P1K < 3 && s.ecuT > .3;
+  o.idle = us ? s.running ? Math.min(.9, .75 - .25 * (s.clt + 40) / 180 + (o.ac ? .15 : 0)) : .36
+    : s.running ? Math.min(.8, .34 + .2 * cold + (o.ac ? .1 : 0) + (s.steer || s.blower >= 2 || s.lights ? .03 : 0)) : .65;
+  s.acT = v.P1K < 3 && s.ecuT > .3 ? (s.acT || 0) + dt : 0; const wantAc = s.acT > (us ? .5 : 0);
   o.ac = wantAc && s.running && s.rpm > 500 && (us ? s.rpm < 5000 && s.clt < 100 && s.throttle < 75 : s.throttle < 90) ? 1 : 0;
   s.f1 = hyst(s.f1, s.clt, F.fan1); s.f2 = hyst(s.f2, s.clt, F.fan2);
   o.fan1 = !cranking && (s.f1 || o.ac) ? 1 : 0;
   o.fan2 = !cranking && (s.f2 || o.ac) ? 1 : 0;
-  o.mil = s.running ? 0 : 1;
+  o.mil = (us ? turning : s.running) ? 0 : 1;
   if (us) { o.o2h = o.purge = o.egrOn = o.egrVent = o.prc = 0; return; }
   o.o2h = 1;
-  const warmDrive = s.running && s.clt > 70 && s.throttle > 3;
-  o.purge = warmDrive ? .3 : 0;
-  o.egrOn = warmDrive && s.throttle < 60 && s.rpm > 1500 ? .4 : 0; o.egrVent = o.egrOn ? .3 : 0;
-  o.prc = s.running && s.hotStart && s.runT < 149 ? 1 : 0;
+  const pedal = s.running && s.throttle > 3;
+  o.purge = pedal && s.clt > 70 && s.gear !== 'N' && !s.clutch ? .3 : 0;                         // Mazda: warm, in gear, pedal pressed
+  o.egrOn = pedal && s.clt > 55 && s.throttle < 70 && s.rpm < 3125 ? s.clt < 60 ? .2 : .4 : 0; o.egrVent = o.egrOn ? .3 : 0;   // Mazda: not at idle, above 3125 rpm or under heavy load
+  o.prc = s.running && s.hotStart && s.runT < 149 && s.throttle < 3 ? 1 : 0;
 }
 
 /* ---------------------------------------------------------------- the rest of the car, a step of dt seconds */
 export const RATIO = {1: 3.136, 2: 1.888, 3: 1.33, 4: 1, 5: .814, R: 3.758};
+// our firmware's idle speed by coolant temperature
+const IDLE = [[-40, 1180], [0, 1110], [20, 1070], [40, 1020], [60, 990], [70, 970], [80, 950], [999, 950]];
+const idleRpm = s => { if (s.ecu !== 'ours') return Math.max(850 + Math.max(0, 70 - s.clt) * 9, s.out.ac ? 1000 : 0); const k = Math.max(1, IDLE.findIndex(p => s.clt < p[0])), [x, y] = IDLE[k - 1], [X, Y] = IDLE[k]; return y + (Y - y) * Math.max(0, s.clt - x) / (X - x); };
 const near = (x, to, k) => x + (to - x) * Math.min(1, k);
 export function step(s, dt) {
   s.t += dt;
@@ -406,22 +413,22 @@ export function step(s, dt) {
   const starter = s.i.starter > 50, coils = (v.IG1 || 0) > 7;
   const burn = s.ecuOn && s.spark && coils && s.pw > 0 && s.fuelP > .5;
   const ratio = s.gear !== 'N' && !s.clutch ? RATIO[s.gear] * 37.7 : 0, wheel = ratio * s.speed;
-  const idle = 850 + Math.max(0, 70 - s.clt) * 9;
+  const idle = idleRpm(s), cutWas = s.revCut || s.overrun;
   if (!s.running) {
     s.crankT = starter && burn ? s.crankT + dt : 0;
     s.rpm = starter ? near(s.rpm, 20 * (v.BAT || 10), dt * 7) : ratio && s.speed > 3 ? near(s.rpm, wheel, dt * 8) : near(s.rpm, 0, dt * 5);
     if (s.rpm < 8) s.rpm = 0;
     s.runT = 0;
-    if (s.crankT > .7 || (!starter && burn && s.rpm > 500)) { s.running = true; s.hotStart = s.clt > 80; s.rpm = Math.max(s.rpm, 500); say('The engine fires and runs.', 'eng'); }
+    if (s.crankT > .7 || (!starter && burn && s.rpm > 500)) { s.running = true; s.hotStart = s.clt > 90 && s.iat > 70; s.rpm = Math.max(s.rpm, 500); say('The engine fires and runs.', 'eng'); }
   } else {
     s.runT += dt;
     const limit = s.ecu === 'ours' ? (s.clt < 0 ? 4500 : s.clt < 40 ? 4500 + s.clt * 25 : s.clt < 70 ? 5500 + (s.clt - 40) * 56.7 : 7200) : 7200;
-    s.revCut = s.rpm > limit ? true : s.rpm < limit - 200 ? false : s.revCut;
+    s.revCut = s.rpm > limit ? true : s.rpm < limit - (s.ecu === 'ours' ? 50 : 200) ? false : s.revCut;
     const free = idle + s.throttle / 100 * 6900 + (s.runT < 1.2 && s.throttle < 2 ? 500 : 0);
     if (ratio) s.rpm = Math.max(Math.min(idle, 1000), wheel, near(s.rpm, Math.min(free, 2600), dt * 2) * (wheel < 1200 ? 1 : 0));
     else s.rpm = near(s.rpm, s.revCut ? limit - 250 : free, dt * (s.throttle > 2 ? 3 : 2));
-    s.overrun = s.throttle < 1 && s.rpm > 1900 && !!ratio;
-    if (!burn && !s.overrun && !s.revCut) {
+    s.overrun = s.ecu !== 'ours' && s.throttle < 1 && s.rpm > 1900 && !!ratio;
+    if (!burn && !cutWas && !s.overrun && !s.revCut) {   // a deliberate cut is no stall
       s.running = false;
       const why = !coils ? 'no spark: the coils have no power' : !s.ecuOn ? 'the ECU has no power' : s.fuelP <= .5 ? 'no fuel: the pump has stopped' : 'no fuel or spark';
       say(s.key === 'lock' || s.key === 'acc' ? 'The engine stops: the key has cut the spark and the main relay.' : `The engine stalls: ${why}.`, 'eng');
@@ -441,6 +448,7 @@ export function step(s, dt) {
   const fans = (s.i.fan1 > 2 ? 1 : 0) + (s.i.fan2 > 2 ? 1 : 0);
   s.clt += dt * (s.running ? .9 + s.throttle * .012 - Math.max(0, s.clt - 86) * (.018 + Math.min(1, s.speed / 60) * .2 + fans * .12) : -.004 * (s.clt - 20));
   s.clt = Math.min(130, s.clt);
+  s.iat = near(s.iat, s.running ? s.clt > 60 ? 32 : 22 : Math.max(22, s.clt - 10), dt * (s.running ? .2 : .08));     // the engine bay heats the air of a stopped engine
 
   const wasCh = s.charging; s.charging = s.running && s.rpm > 600 && (wasCh || (s.i.l_chg || 0) > .02);
   const before = {on: {...s.on}, out: {...s.out}, ecu: s.ecuOn};
@@ -464,6 +472,7 @@ export function step(s, dt) {
   const R = {mainrc: 'main relay', pumprc: 'fuel pump relay', cfanrc: 'radiator fan relay', cfan2rc: 'second fan relay', acrc: 'A/C relay', hlrc: 'headlight relay', tnsrc: 'tail light relay', hornrc: 'horn relay', defrc: 'defroster relay'};
   for (const k in R) if (!!s.on[k] !== !!before.on[k]) say(`The ${R[k]} ${s.on[k] ? 'closes' : 'opens'}.`);
   if (!!s.on.solenoid !== !!before.on.solenoid) say(s.on.solenoid ? 'The solenoid pulls in and the starter turns the engine.' : 'The starter lets go.', 'eng');
+  if (s.prime) say('Our ECU gives one priming shot of fuel.', 'eng');
   if (s.charging !== wasCh) say(s.charging ? 'The alternator starts charging. The charge lamp goes out.' : 'The alternator stops charging.', 'eng');
   if (s.lidMoving !== s.lidWas) { if (s.lidMoving) say(wantLid ? 'The headlight lids go up.' : 'The headlight lids go down.'); s.lidWas = s.lidMoving; }
 }
@@ -472,34 +481,36 @@ export function step(s, dt) {
 const ntc = c => 2450 * Math.exp(3480 * (1 / (c + 273.15) - 1 / 293.15));   // through Mazda's 2.45 kΩ at 20 °C and 0.32 kΩ at 80 °C
 export function pinVolts(s, p) {
   const us = s.ecu === 'ours', on = s.ecuOn, v5 = on ? 5 : 0, V = s.v, run = s.running, cam = s.rpm > 60;
-  const div = (r, up) => v5 * r / (r + up);
+  // our board: 2.7 kΩ to 5 V, loaded by its own 15.6 kΩ input
+  const ohmsToV = r => !on ? 0 : us ? 4.26 * r / (r + 2300) : 5 * r / (r + 2450);
   switch (p) {
     case '1C': case '1K': case '1L': case '1P': case '3P': case '1U': case '1A': case '1B': case '1G': case '1E': case '3M':
     case '4J': case '4O': case '4P': case '4Q': case '4T': case '4U': case '4V': case '4W': case '4X': return V['P' + p];
     case '1H': return V.TNS; case '1J': return V.DEF; case '1Q': return V.BRK; case '4B': return V.MR; case '4I': return V.ROOM;
     case '1M': return !(V.MET > 6) ? 0 : s.speed > 1 ? 3 : 7;
-    case '1D': case '1I': return on ? V.MR : 0;
+    case '1D': case '1I': return on && !us ? V.MR : 0;
     case '3B': return !on ? 0 : .5 + (s.rpm < 60 ? 0 : 3.9 * Math.pow(Math.min(1, s.rpm / 6500 * s.map / 101), .38));
-    case '3C': return us || !run || s.clt < 45 ? 0 : s.overrun ? .05 : s.throttle > 70 ? .85 : .45 + .35 * Math.sin(s.t * 7);
+    case '3C': return us || !run ? 0 : s.clt < 45 ? .6 : s.overrun ? .05 : s.throttle > 70 ? .85 : .45 + .35 * Math.sin(s.t * 7);
     case '3D': return !run || s.clt < 60 ? 0 : .6;
     case '3F': return v5 && .5 + s.throttle / 100 * 3.4;
-    case '3G': return div(ntc(s.clt), us ? 2700 : 2450); case '3K': return div(ntc(s.iat), us ? 2700 : 2450);
+    case '3G': return ohmsToV(ntc(s.clt)); case '3K': return ohmsToV(ntc(s.iat));
     case '3H': return v5 && 4; case '3I': return v5; case '3J': return v5 && (s.out.egrOn ? 1.6 : .8);
-    case '3L': return on ? (s.throttle < 1 ? 0 : V.MR) : 0;
+    case '3L': return on && !us ? (s.throttle < 1 ? 0 : V.MR) : 0;
     case '3N': return v5 && .04 * s.map;
     case '4F': return cam ? 2 : v5; case '4G': return cam ? 1.5 : v5;
     case '4N': case '4R': return s.spark && s.rpm > 60 ? 5 * s.dwell / 1000 * s.rpm / 60 : 0;
-    case '4L': return !(V.MET > 6) ? 0 : cam ? V.MET / 2 : V.MET;
+    case '4L': return !(V.MET > 6) ? 0 : tach(s) * (cam ? .5 : 1);
     default: return 0;
   }
 }
+const tach = s => Math.min(12, .88 * s.v.MET);     // Mazda: about 11 V key on, about 6 V at idle
 /** How our board treats a pin: 'same' as stock, 'none' = no connection on our board, 'other' = connected but used differently. */
 export const OURS = {
   '1C': ['none', 'Not needed: our ECU sees the engine turn on the cam sensor.'], '1D': ['none', 'No scan tool. You connect a laptop by USB-C instead.'], '1I': ['none', 'Factory test wire, not used.'],
   '1H': ['none', 'No idle step for the lights. The idle control catches the dip.'], '1J': ['none', 'Not used.'], '1P': ['none', 'Not used.'], '1Q': ['none', 'Not used. The brake lights do not depend on the ECU.'],
   '3P': ['none', 'No idle step for the steering. The idle control catches the dip.'], '3B': ['other', 'Read, but the fuel comes from the MAP sensor on the board.'], '3C': ['other', 'The stock sensor is unplugged; the wideband has its own plug.'], '3D': ['other', 'Can be read, not used.'],
   '3H': ['none', 'No EGR.'], '3J': ['none', 'No EGR.'], '3N': ['none', 'No EGR.'], '3L': ['none', 'The throttle sensor on 3F says the same.'], '3M': ['other', 'Heats the stock sensor while the engine runs, if you leave it plugged in.'],
-  '4E': ['none', 'Misfire check only.'], '4H': ['none', 'Misfire check only.'], '4I': ['none', 'Settings are in flash memory, so no supply is needed with the key off.'],
+  '4L': ['other', 'Our output only grounds this wire, twice per turn. Whether the car itself feeds the wire, as this needs, has not been measured yet.'], '4E': ['none', 'Misfire check only.'], '4H': ['none', 'Misfire check only.'], '4I': ['none', 'Settings are in flash memory, so no supply is needed with the key off.'],
   '4J': ['none', 'Stays off.'], '4O': ['none', 'Stays off: no EGR.'], '4P': ['none', 'Stays off: no EGR.'], '4T': ['none', 'Stays shut: fuel vapour is not burned.'], '4Z': ['none', 'Rear heater of 1997 cars, not driven.'],
 };
 
@@ -510,12 +521,15 @@ export const SCOPE = [['4F', 'Cam sensor SGT', 5], ['4G', 'Cam sensor SGC', 5], 
 export function wave(s, pin, deg, ms) {
   const on = s.ecuOn, turning = s.rpm > 5, B = s.v.MR || 0, dpm = s.rpm * .006;   // degrees per millisecond
   switch (pin) {
-    case '4F': return !on ? 0 : !turning ? 5 : mod(deg + 75, 180) < 72 ? 0 : 5;
-    case '4G': return !on ? 0 : !turning ? 5 : mod(deg + 110, 360) < 250 ? 0 : 5;
-    case '4N': case '4R': { if (!on || !s.spark || !turning) return 0; const adv = s.running ? 10 + Math.min(24, s.rpm / 200) : 6, d = mod(deg + adv - (pin === '4N' ? 0 : 180), 360); return d > 360 - Math.max(s.dwell * dpm, 1) ? 5 : 0; }
-    case '4U': case '4V': case '4W': case '4X': { if (!on || !s.pw || !turning) return B; const c = {'4U': 1, '4V': 2, '4W': 3, '4X': 4}[pin]; const d = mod(deg - FIRE[c] - 300, 720); return d < s.pw * dpm ? .2 : d < s.pw * dpm + Math.max(4, .5 * dpm) ? B * 2.4 : B; }
+    case '4F': return !on ? 0 : !turning ? 5 : mod(deg + 61, 180) < 70 ? 5 : 0;
+    case '4G': return !on ? 0 : !turning ? 5 : mod(deg + 77, 720) < 72 || mod(deg - 283, 720) < 143 ? 5 : 0;   // one short, one long: that tells cylinder 1 from 4
+    case '4N': case '4R': { if (!on || !s.spark || !turning) return 0; const adv = s.running ? 10 + Math.min(24, s.rpm / 200) : s.ecu === 'ours' ? 6 : 7, d = mod(deg + adv - (pin === '4N' ? 0 : 180), 360); return d > 360 - Math.max(s.dwell * dpm, 1) ? 5 : 0; }
+    case '4U': case '4V': case '4W': case '4X': { if (!on || !s.pw || !turning) return B; const c = {'4U': 1, '4V': 2, '4W': 3, '4X': 4}[pin]; const len = s.pw * dpm, d = s.together ? mod(deg, 180) : s.ecu === 'ours' ? mod(deg - FIRE[c] - 320 + len, 720) : mod(deg - FIRE[c] - 300, 720); return d < s.pw * dpm ? .2 : d < s.pw * dpm + Math.max(4, .5 * dpm) ? B * 2.4 : B; }
     case '4Q': return !on ? 0 : mod(ms, 1000 / 300) < s.out.idle * 1000 / 300 ? .2 : B;
-    case '4L': return !(s.v.MET > 6) ? 0 : !turning ? 11 : mod(deg, 180) < 90 ? 0 : 11;
+    case '4L': return !(s.v.MET > 6) ? 0 : !turning ? tach(s) : mod(deg, 180) < 90 ? 0 : tach(s);
     default: return 0;
   }
 }
+
+/** Mazda's normal values from the 1996 table, where the pin list has those of 1997. */
+export const MAZDA96 = {'4Q': 'Below 4.8 V key on, about 10 V at warm idle', '3G': 'About 2.5 V at 20 °C, below 1.0 V warm'};

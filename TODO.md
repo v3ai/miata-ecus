@@ -401,6 +401,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 ## Done
 - [x] 2026-12-30: **electrical simulator of the 1996-97 car in the viewer**: every circuit of Mazda's 1996 wiring diagrams, solved live, with the stock ECU
   or ours (`viewer/electrical.html`). Motor and small-load currents are estimates; a clamp meter on a real car would replace them.
+  Every circuit was checked a second time against Mazda's diagrams, and both ECUs' behaviour against Mazda's tables and our firmware; the errors found are fixed.
+  The drawings zoom. Data sheets open in a window over the board (`viewer/datasheets.py` lists the PDFs).
 - [x] 2026-12-24: **the documents agree with the boards** (D16, D17): the MAP barb points at the bottom edge in every guide, the board READMEs carry their own
   revision and the year links, the safety and temperature tables are for the current boards, and the 1996-2000 header's LCSC number is in the order lists
   ([checklist](verification/README.md)).

@@ -128,13 +128,13 @@ tr.none td{color:var(--muted)} tr.none td.v{font-weight:400}
     <section class="now" id="now"></section>
     <section class="pick" id="pick" aria-live="polite"></section>
     <section class="log"><h3>What just happened</h3><ul id="log"></ul></section>
-    <section><h3>How exact is this?</h3><p style="font-size:.9375rem;color:var(--muted)">Which wire goes where, the fuses, wire colours and most bulb wattages come from Mazda’s 1996 wiring diagrams, and from the 1997 edition where the 1996 copy is cut off; coil and heater resistances from its service data. Mazda gives no current for most motors and some small loads. Those are estimates and say so when you click them. Shown is a US car with a manual gearbox and all options. The engine warms up about ten times faster than a real one.</p></section>
+    <section><h3>How exact is this?</h3><p style="font-size:.9375rem;color:var(--muted)">Which wire goes where, the fuses, wire colours and most bulb wattages come from Mazda’s 1996 wiring diagrams, and from the 1997 edition where the 1996 copy is cut off; the resistances of the injectors, idle valve, purge valve and oxygen sensor heater from its service data. Mazda gives no current for most motors and some small loads. Those are estimates and say so when you click them. For the stock ECU Mazda does not publish when the fans switch off, how long the coils charge, the rev limit or the idle valve’s frequency; those are estimates too. Shown is a US car with a manual gearbox and all options. The engine warms up about ten times faster than a real one.</p></section>
   </div>
 </main>
 
 <script type="module">
-import * as M from './electrical.js?v=1';
-const {PARTS, BY, NETS, SYSTEMS, FUSES, OURS, SCOPE} = M;
+import * as M from './electrical.js?v=2';
+const {PARTS, BY, NETS, SYSTEMS, FUSES, OURS, SCOPE, MAZDA96} = M;
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 const params = new URLSearchParams(location.search), framed = parent !== window && params.has('framed');
@@ -228,7 +228,7 @@ function drawCar() {
 /* ---------------------------------------------------------------- zoom: the wheel or two fingers zoom at the pointer, dragging moves the drawing */
 const ZOOM = '<div class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>', zooms = {};
 function zoomer(id, box, bar) {
-  let z = 1, base = null; const free = id === 'wire', el = () => box.querySelector('svg');
+  let z = 1, base = null, held = null; const free = id === 'wire', el = () => box.querySelector('svg');
   // the wiring has a size of its own, the car fills its box
   const size = () => { const g = el(); if (!g) return null; if (free) return [g.viewBox.baseVal.width, g.viewBox.baseVal.height]; if (z === 1 || !base) { const r = g.getBoundingClientRect(); base = [r.width, r.height]; } return base; };
   const fit = () => { const b = size(); return free && b ? Math.min(1, (box.clientWidth - 2) / b[0], (box.clientHeight - 2) / b[1]) : 1; };
@@ -236,7 +236,8 @@ function zoomer(id, box, bar) {
   const to = (n, x, y) => {
     const g = el(); if (!g) return; n = Math.max(free ? Math.min(.25, fit()) : 1, Math.min(6, n)); if (Math.abs(n - 1) < .03) n = 1; if (n === z) return;
     const R = box.getBoundingClientRect(); x ??= R.left + R.width / 2; y ??= R.top + R.height / 2;
-    const a = g.getBoundingClientRect(), u = (x - a.left) / a.width, v = (y - a.top) / a.height; size(); z = n; lay();
+    // a drawing smaller than its box cannot follow the pointer yet: the whole turn of the wheel aims at the point it started on
+    const now = performance.now(), same = held && now - held.t < 500 && Math.hypot(x - held.x, y - held.y) < 6, a = g.getBoundingClientRect(), u = same ? held.u : (x - a.left) / a.width, v = same ? held.v : (y - a.top) / a.height; held = {x, y, u, v, t: now}; size(); z = n; lay();
     const c = g.getBoundingClientRect(); box.scrollLeft += c.left + u * c.width - x; box.scrollTop += c.top + v * c.height - y;
   };
   zooms[id] = {to, redo: lay, get z() { return z; }};
@@ -317,14 +318,14 @@ let rows = [], hover = null;
 const swatch = name => { const k = t => Object.keys(COLOUR).filter(c => t.includes(COLOUR[c])).sort((a, b) => COLOUR[b].length - COLOUR[a].length)[0]; const [a, b] = name.toLowerCase().split(' in 1996')[0].split(' with '), A1 = INK[k(a)] || '#fff', B1 = b && INK[k(b)]; return `<i class="sw" style="background:${B1 ? `linear-gradient(${A1} 0 30%,${B1} 30% 70%,${A1} 70%)` : A1}"></i>`; };
 function buildPins() {
   if (!Object.keys(PINS).length) { $('pins').innerHTML = '<p class="note">Loading the pin list…</p>'; return; }
-  const us = s.ecu === 'ours', row = ([p, [kind, name, col, v, note]]) => { const o = us && OURS[p]; return `<tr class="${o && o[0] === 'none' ? 'none' : ''}"><td>${p}</td><td>${esc(name)}<small>${swatch(col)}${esc(col)}</small></td><td class="v" data-p="${p}"></td><td>${esc(o ? o[1] : v || note)}</td></tr>`; };
+  const us = s.ecu === 'ours', row = ([p, [kind, name, col, v, note]]) => { const o = us && OURS[p]; return `<tr class="${o && o[0] === 'none' ? 'none' : ''}"><td>${p}</td><td>${esc(name)}<small>${swatch(col)}${esc(col)}</small></td><td class="v" data-p="${p}"></td><td>${esc(o ? o[1] : MAZDA96[p] || v || note)}</td></tr>`; };
   const all = Object.entries(PINS).filter(([p, d]) => d[0] !== 'nc' && d[0] !== 'at' && p !== '4Z'), left = us ? all.filter(([p]) => OURS[p]?.[0] === 'none') : [], head = t => `<h2>${t}</h2><table><thead><tr><th>Pin</th><th>Wire</th><th>Now</th><th>${us ? 'What our ECU does, or Mazda’s normal value' : 'Mazda’s normal value'}</th></tr></thead><tbody>`;
   $('pins').innerHTML = GROUPS.map(([t, ks]) => { const l = all.filter(x => ks.includes(x[1][0]) && !left.includes(x)); return l.length ? head(t) + l.map(row).join('') + '</tbody></table>' : ''; }).join('') + (left.length ? head('Wires our ECU leaves alone') + left.map(row).join('') + '</tbody></table>' : '');
   rows = [...$('pins').querySelectorAll('[data-p]')];
 }
 const GND = new Set(['4A', '4C', '4D', '3O', '1O', '4E', '4H']);
 function drawEcu() {
-  for (const td of rows) { const p = td.dataset.p; set(td, GND.has(p) ? '0 V' : volts(M.pinVolts(s, p) || 0)); }
+  for (const td of rows) { const p = td.dataset.p, v = M.pinVolts(s, p) || 0; set(td, GND.has(p) ? '0 V' : s.ecu === 'ours' && OURS[p]?.[0] === 'none' && v < .05 ? '–' : volts(v)); }
   const cv = $('scope'), r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); if (!r.width) return;
   if (cv.width !== Math.round(r.width * k)) { cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); }
   const c = cv.getContext('2d'), L = r.width < 520 ? 104 : 148, R = r.width - 50, top = 22, lane = (r.height - top - 24) / SCOPE.length, turning = s.rpm > 5, msT = turning ? 720 / (s.rpm * .006) : 40;
@@ -339,7 +340,7 @@ function drawEcu() {
     const f = hover === null ? null : Math.max(0, Math.min(.9999, (hover - L) / (R - L))); c.textAlign = 'right'; c.fillStyle = f === null ? '#595959' : '#000'; c.fillText(f === null ? vmax === 5 ? '5 V' : '12 V' : volts(M.wave(s, pin, f * 720, f * msT)), r.width - 4, y0 - h / 2);
   });
   if (hover !== null && hover >= L && hover <= R) { c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.moveTo(hover, top); c.lineTo(hover, r.height - 22); c.stroke(); }
-  set($('sc-t'), !s.ecuOn ? 'The ECU has no power, so its outputs are dead.' : !turning ? 'The ECU is on but the engine stands still: no pulses, no spark, no fuel.' : `Two turns of the crank at ${Math.round(s.rpm)} rpm. Each injector opens for ${s.pw.toFixed(1)} ms; each coil charges for ${Math.min(4, s.dwell).toFixed(1)} ms before it fires.`);
+  set($('sc-t'), !s.ecuOn ? 'The ECU has no power, so its outputs are dead.' : !turning ? 'The ECU is on but the engine stands still: no pulses, no spark, no fuel.' : `Two turns of the crank at ${Math.round(s.rpm)} rpm. ${s.together ? 'While cranking, our ECU opens all four injectors together' : `Each injector opens for ${s.pw.toFixed(1)} ms`}; each coil charges for ${s.ecu === 'ours' ? '' : 'about '}${Math.min(4, s.dwell).toFixed(1)} ms before it fires${s.ecu === 'ours' ? '' : ' (an estimate for the stock ECU)'}.`);
 }
 
 /* ---------------------------------------------------------------- fuses */
@@ -426,14 +427,14 @@ function nowText() {
     h = 'Key at ON'; p = 'Second click. The switch adds IG1 and IG2, so everything has power. The engine does not turn yet.';
     li(s.on.mainrc ? 'The main relay is closed: it feeds the ECU, injectors, valves and airflow meter.' : 'The main relay is open, so the ECU has no power.');
     li(s.i.pump > 1 ? 'The ECU runs the fuel pump for 4 seconds to build pressure.' : us ? 'The fuel pump has done its 4 seconds and waits for the engine to turn.' : 'The fuel pump stays off until the engine turns. The stock ECU does not prime it.');
-    li('The dash lamps test themselves: charge, check engine, air bag, ABS, seat belt.'); li('The ECU reads its sensors. No fuel and no spark yet.');
+    li('The dash lamps test themselves: charge, check engine, air bag, ABS, seat belt.'); li(us ? 'The ECU reads its sensors and gives one priming shot of fuel. No spark yet.' : 'The ECU reads its sensors. No fuel and no spark yet.');
     li(s.clutch ? 'Next: turn the key to Start.' : 'Next: press the clutch, then turn the key to Start.');
   }
   for (const f of FUSES) if (s.blown[f.id]) li(`The ${f.short} fuse is blown.`); else if (s.pulled[f.id]) li(`The ${f.short} fuse is pulled.`);
   if (s.ac && s.blower === 0 && s.key === 'on') li('A/C is pressed but does nothing: its ground goes through the blower switch, and the blower is off.');
   const D = s.running ? us ? 'The stock ECU would turn the radiator fan on at 97 °C instead of 92 °C, use the airflow meter, and work the vapour, EGR and fuel pressure valves. Our ECU leaves those valves off.' : 'Our ECU would use its own pressure sensor and a wideband sensor instead of the airflow meter and stock oxygen sensor, turn the fan on at 92 °C, and leave the EGR, vapour and pressure valves off.'
-    : s.key === 'on' ? us ? 'The stock ECU would not prime the pump, and would heat the oxygen sensor right away. Ours heats the wideband once the engine runs.' : 'Our ECU would run the fuel pump for 4 seconds now. It heats its oxygen sensor only once the engine runs.'
-    : cranking ? 'No difference in the wiring. The stock ECU also gets a cranking signal on 1C; ours goes by the cam sensor.' : 'No difference: with the key here, the ECU does nothing. Lights, horn and radio never go through it.';
+    : s.key === 'on' ? us ? 'The stock ECU would not prime the pump, and would heat the oxygen sensor right away. Ours heats the wideband once the engine runs.' : 'Our ECU would run the fuel pump for 4 seconds now and give one priming shot of fuel. It heats its oxygen sensor only once the engine runs.'
+    : cranking ? 'No difference in the wiring. The stock ECU also gets a cranking signal on 1C; ours goes by the cam sensor. Ours opens all four injectors together until the engine runs.' : 'No difference: with the key here, the ECU does nothing. Lights, horn and radio never go through it.';
   return {h, p, L, D};
 }
 let nowKey = '';
