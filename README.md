@@ -8,6 +8,9 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
   wiring, the MAP sensor, the wideband sensor plug, the add-on header and USB-C. It goes in the stock ECU's case
   (1990–95; the 1996–2005 fit is unchecked) with three openings cut: the wideband plug, USB-C and the MAP hose.
 
+> **Bought a board from the shop?** The boards sold now are the ones made in November 2026 (daughterboard rev 0.9). Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
+
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
 
 **Next design, not built yet:** [merged boards](boards/merged/README.md), the daughterboard's circuit and a year's motherboard on one 4-layer PCB. Everything is
@@ -87,7 +90,8 @@ means the hardware is designed for it and the firmware is set up for it; where t
   under load.
 - **A base tune for each year**, loaded by the year button in TunerStudio ([what is in it](firmware/README.md#base-tune)).
 - **Four injector outputs** for high-impedance injectors. Sequential on 1994–2005; in pairs on 1989–93, as the
-  stock harness is wired (two 0 Ω links on that board, R38 and R39, are for a car with one wire per injector).
+  stock harness is wired (two 0 Ω links on that board, R38 and R39, are for cars with one wire per injector: the 1993 California
+  cars, and rewired ones).
 - **Four ignition outputs** (5 V logic): two on the harness for the stock coils, two more on the AUX header for one
   coil per cylinder.
 - **Closed-loop idle** (on cars with a throttle position sensor), radiator fan, second fan, A/C clutch, fuel pump,
@@ -203,7 +207,8 @@ the meter's two wires instead and enters its curve in TunerStudio: [INSTALL.md](
 The 1989–93 manual cars have no throttle position sensor: the part on the throttle body is a switch with an idle
 contact and a full-throttle contact. The automatics have a real 0–5 V sensor on 2M, as do all 1994–2005 cars. The ECU
 calculates fuel from its MAP sensor, so a manual car runs without one, but rusEFI then treats the throttle sensor as
-failed: no closed-loop idle, no throttle-based acceleration fuel and no overrun fuel cut.
+failed: no closed-loop idle. With a sensor you can also switch on throttle-based acceleration fuel and overrun fuel cut in
+TunerStudio; both are off in the base tune.
 
 The switch's plug has three wires: idle contact (1N), ground (2D) and full-throttle contact (2L). A sensor needs
 three: 5 V, ground and signal. So, as on rusEFI's Hellen NA6 and MRE boards, a sensor plugs into the stock plug and the

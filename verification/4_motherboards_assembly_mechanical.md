@@ -90,7 +90,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   ECU unplugged: 4S to ground key off and key on, and 3H to ground key off; passes for the 2003-05 button if 4S reads
   battery voltage key on only and 3H reads battery voltage through the relay coil; for the 2001-02 button if both read
   0 V.
-- **MB-10 1993 California cars may already have one wire per injector:** two injectors never open. In the repo: in
+- **MB-10 1993 California cars have one wire per injector (confirmed 2026-12-30 in Mazda's 1993 diagram and terminal table: injector 3 on 2Y, 4 on 2Z):** without R38 and R39 two injectors never open. In the repo: in
   INSTALL, unchecked. Raised in 2 of 3 reviews.
   **State: CAR** (2026-12-21, 7ea0412): the check is written (INSTALL.md section 4, 1990-93, "1993 California cars":
   with the ECU unplugged, meter from cavities 2Y and 2Z to the ECU-side pins of injector plugs 3 and 4, then fit R38 /
@@ -117,6 +117,8 @@ Part of the verification checklist. How to read an item, what the states mean an
   drives 1L and reads 1M on every year (mb_na6.py) and drives 1R through R40 on the 1989-93 version. What 1R and 1L
   carry on 1991-93 is not in any source read; the 1991 wiring PDF on mellens.net is image-only. Missing: a 1991-93
   wiring diagram, or metering 1L / 1M / 1R on such a car.
+  **RIGHT for the wire, 2026-12-30:** Mazda's 1990, 1992 and 1993 diagrams all show 1R as the cooling-fan relay, on every car. The combined 1989-93 board drives it as the main fan;
+  the released 1989-95 board drives it as the second fan (TODO).
 - **MB-14 1994-95 cavity 2L** (see INP-15). Raised in 1 of 3 reviews.
   **State: OPEN** (2026-12-21, 7ea0412): the motherboard side is settled: R29 (0R, fitted on both versions, mb_na6.py)
   takes 2L to IN_AUX1 on 1994-95 too, and the rusEFI wiki 1994 page names 2L "Rear Defroster relay" (BLU/RED). Whether

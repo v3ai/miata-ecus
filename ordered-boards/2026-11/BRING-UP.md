@@ -14,7 +14,7 @@ the review.
    Q1-Q8 tab joints and the processor's pins under a loupe for solder that ran down a via.
 3. **Check the orientation** of the SOT-23 diodes (D15-D18, D35-D37), each motherboard's USB protection part U4 and
    D6, D7, D12 against the assembly drawing.
-4. **1996-97 and 1999-2000: test-fit the harness header** before soldering it (1.1 mm holes, TE asks for 1.35 mm).
+4. **Every year: test-fit the harness header** before soldering it (all five boards have 1.1 mm holes, TE asks for 1.35 mm).
 5. **The IAT jumper JP1** on each motherboard: shunt on **1-2 (STOCK)** to read the car's own sensor through the
    harness, or on **2-3 (EXT)** to read a sensor plugged into J3. See "Firmware settings" below: the firmware has to
    be told which sensor it is.
@@ -31,13 +31,18 @@ the review.
 ## Firmware settings for these boards
 
 Flash the current firmware: one firmware serves every daughterboard from rev 0.9 on. It now assumes the current
-motherboards, which differ from these in two places. In TunerStudio, after choosing the engine preset:
+motherboards, which differ from these in the places below. In TunerStudio, after choosing the engine preset:
 
 - **Air temperature sensor.** The year buttons load the curve of the car's own Mazda sensor (-20 °C 16000 Ω, 20 °C 2450 Ω,
   80 °C 322 Ω), so with JP1 on **STOCK** there is nothing to enter. A GM sensor, on J3 with JP1 on **EXT** or on the stock wires,
   needs its own curve under Sensors > Intake air temperature: -20 °C 28146 Ω, 40 °C 1443 Ω, 100 °C 175.3 Ω. (Firmware built
   between 2026-11-17 and 2026-11-23 loaded the GM curve instead: check the values after pressing the year button.)
   - Leave the bias resistor and supply as loaded (2301.6 Ω, 4.262 V): they are the board's divider, not the pull-up.
+- **1989-93: never set the injection mode to Sequential.** This board joins two drivers on each injector wire (R23, R24), so every injector would get twice its fuel. The advice
+  to use Sequential for sustained high rpm in the current quick start is for newer motherboards.
+- **1993 California cars** have one wire per injector (Mazda's 1993 diagram: injector 3 on 2Y, injector 4 on 2Z). R25 and R26 are empty on this board, so cylinders 3 and 4 get no fuel.
+  Such a car needs R25 and R26 fitted and R23 and R24 taken off.
+- **2003-05 without an immobiliser:** Mazda's diagrams run the fuel pump relay from cavity 2O, which this board leaves open; it drives 2M. Look which of the two has a wire in the car's plug.
 - **1989-93 fuel pump.** Keep the airflow meter plugged in: its contact runs the pump as from the factory. The firmware's pump
   output goes to cavity 2T, which has no wire on these cars, and the motherboard of this order has no JP6.
 - **A/C request and clutch switch:** active low (fit R21 / R22 first, item 6 above).
@@ -82,6 +87,9 @@ about 6-7 A at each voltage gives the dwell and its voltage correction.
 
 The files in this folder are kept as ordered; these statements in them are wrong:
 
+- `INSTALL.md`, first note: "No board has been built or run in a car yet". A 1996-97 board has run a car since.
+- `INSTALL.md` section 4: the 1993 California cars are missing; see above.
+- `INSTALL.md` Sources: the link to NXP's AN1513 no longer works.
 - `INSTALL.md` section 3, step 4: "six M4 holes". The 1996-97 and 1999-2000 boards have four (H3-H6).
 - `additional-parts/order_all_boards.csv`: the MAP sensor's screws are listed as M3 x 10. The sensor's body is about 8 mm thick, so
   through the board they do not reach a nut: use M3 x 16 (as in [BUILD.md](../../BUILD.md)).

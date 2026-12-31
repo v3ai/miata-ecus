@@ -89,7 +89,7 @@ Follow `REPORT.md` section S1 Part 1. The essentials:
 |---|---|---|
 | Idle controller limits: the upstream preset sets the minimum to 20 (`mazda_miata_1_6.cpp:146`) against a maximum of 10 or 20. Set a real range (the review suggests −20 / +40) and test on a car. | 1989-95 | C (code), M (effect) |
 | `acSwitchMode` for ground-switched A/C request; clutch stays at its default | 1989-95, 2001-05 | P |
-| `fan2AcMode = Relay`, only after confirming on a car which relay the stock ECU uses | 1999-2005 | P, M |
+| `fan2AcMode = Relay`: **done 2026-12-30 on every year** (Mazda's tables list both fan outputs on with the A/C) | all | P |
 | Fill `mapEstimateTable` (about 35-45 kPa idle to about 95 kPa wide open); boost cut about 160 kPa; lambda protection and coolant rev limit on | All | P |
 | Dwell from real coil data with voltage correction; cap boosted ignition rows | All | P |
 | Keep the tach output off on 1989-95 (already so in the current firmware) | 1989-95 | C |

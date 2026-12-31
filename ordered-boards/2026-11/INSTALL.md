@@ -2,6 +2,8 @@
 
 How to fit the ECU to a 1990–2005 Miata and start the engine for the first time.
 
+> **Kept as it was when the boards were ordered. Read the corrections first: [BRING-UP.md](BRING-UP.md#corrections-to-the-frozen-documents-2026-11-20).** Since then one 1996–97 board has run a car.
+>
 > **Read this first.** No board has been built or run in a car yet. This guide is written from the design files and
 > from the published install procedures of other plug-in Miata ECUs (listed under [Sources](#sources)). Steps that
 > nobody has checked on this hardware are marked **unchecked**. Expect corrections after the first install.

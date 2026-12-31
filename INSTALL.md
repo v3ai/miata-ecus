@@ -9,6 +9,9 @@ How to fit the ECU to a 1989–2005 Miata and start the engine for the first tim
 >
 > The ECU replaces an emissions-certified engine computer. It is for off-road and competition use.
 
+> **Bought a board from the shop?** The boards sold now are the ones made in November 2026 (daughterboard rev 0.9). Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
+
 **Contents:** [Before you start](#before-you-start) · [What's what](#whats-what) · [What you need](#what-you-need) ·
 [1. Set up on the desk](#1-set-up-on-the-desk) ·
 [2. Remove the stock ECU](#2-remove-the-stock-ecu) · [3. Fit the board in the case](#3-fit-the-board-in-the-case) ·
@@ -134,7 +137,7 @@ board). Each link is named on the board with its years. Check that the fitted on
 
 | Link | Marked | 1989–93 | 1994–95 | What it does |
 |---|---|---|---|---|
-| R38, R39 | INJ3 94-95, INJ4 94-95 | empty | fitted | Injectors 3 and 4 on their own wires 2Y and 2Z. Empty: the stock 1989–93 harness, where one driver works each of the two injector wires. **Never fit R39 on a 1989–93 automatic (untested).** |
+| R38, R39 | INJ3 94-95, INJ4 94-95 | empty | fitted | Injectors 3 and 4 on their own wires 2Y and 2Z. Empty: the stock 1989–93 harness, where one driver works each of the two injector wires. 1993 California cars have one wire per injector and need both. **Never fit R39 on any other 1989–93 automatic (untested):** 2Z is its gearbox computer's wire. |
 | R40 | FAN2 90-93 | fitted | empty | Second fan relay on 1R (1990–91 A/C fan) |
 | R41 | FAN2 94-95 | empty | fitted | Second fan relay on 2S (condenser fan) |
 | R42 | 2R 94-95 | empty | fitted | The 1994–95 pressure-regulator solenoid |
@@ -229,8 +232,9 @@ Unplug the harness plugs and keep the ECU: its case is the new ECU's case, and i
 
 3. Deburr the cut edges and fit a grommet or edge trim where the hose and leads pass.
 4. Screw the board down through its M4 holes with the stock screws: six on 1989–95, five on 1996–2005 (the four corners and the side
-   hole H3, see step 1). **1989–95:** H1, left of the harness header seen from above, sits over a recessed boss: stack three M4 washers
-   under the board there.
+   hole H3, see step 1). **1989–95:** H1, left of the harness header seen from above, sits over a recessed boss: stack three M4
+   washers in the gap between the case and the board, on the side of the board the parts are on (as in rusEFI's photo of its board for this case;
+   not yet tried here). Look where the gap is before you tighten.
 5. **1996–2005:** the outline and holes are the stock ones from photographs. Check the fit against your case before cutting
    anything. A board from before rev 0.21 (1996–97) or 0.22 (1999–2005) has the 1990–95 outline and holes and does not bolt in.
 
@@ -244,26 +248,27 @@ carpet up again.
 - **Leave the airflow meter plugged in.** Its built-in air-temperature sensor is the one the ECU reads, and its pump
   contact keeps switching the fuel pump through the circuit opening relay, as with the stock ECU. The ECU ignores the
   meter's airflow signal. To take the meter out, see [Taking the airflow meter out](#taking-the-airflow-meter-out-optional).
-- **Manual cars have no throttle position sensor**, only a switch. The engine runs without one, but there is no
-  closed-loop idle, no throttle-based acceleration fuel and no overrun fuel cut until you fit one: see
+- **Manual cars have no throttle position sensor**, only a switch. The engine runs without one, but with
+  no closed-loop idle until you fit one. (A sensor also lets rusEFI use throttle-based acceleration fuel and overrun fuel cut; both are off in the base tune, so switch them on in TunerStudio if you want them): see
   [Throttle position sensor](README.md#throttle-position-sensor-198993-manual-cars).
 - **Board:** the 1989–93 version (R40 fitted; R38, R39, R41, R42 empty), JP5 open, JP6 on AFM.
-- **Automatics (untested):** never fit R39, and leave R28 and R30 off.
+- **Automatics (untested):** leave R28 and R30 off, and never fit R39, except on a 1993 California car (its gearbox computer is on 1I, not 2Z).
 - **Sustained high rpm:** on the stock wiring one driver and one clamp in the ECU work each pair of injectors, and
   each wire opens once per revolution. That is how rusEFI's and Speeduino's boards run these cars, and it is the
   hottest arrangement for this board: with high-inductance injectors (20 mH) held at 7200 rpm the model keeps the
   clamp inside its rating only while the air around the board is below about 25 °C, less than a warm cabin (at 5000 rpm,
   54 °C). With 8 mH injectors it is 82 °C at 7200 rpm. So measure one injector's inductance
   ([why](README.md#things-to-know-before-ordering)), and for track use do one of these, both **unchecked**:
-  - set the injection **Mode** to **Sequential** in TunerStudio. With R38 and R39 empty each wire then opens
+  - set the injection **Mode** to **Sequential** in TunerStudio (never on a motherboard older than rev 0.12, the ones sold in 2026
+    included: twice the fuel). With R38 and R39 empty each wire then opens
     once per engine cycle with a full-length pulse: the same fuel, half the clamp heat. Check the idle afterwards;
   - or convert the car to one wire per injector
     ([below](#one-wire-per-injector-on-a-199093-car-optional)).
-- **1993 California cars:** AMP EFI's and DIYAutoTune's instructions for their own 1990–93 ECUs say these cars
-  already have one wire per injector. Check before the first start: with the ECU unplugged, measure from cavities
+- **1993 California cars have one wire per injector:** Mazda's 1993 wiring diagram and terminal table put injector 3 on 2Y and
+  injector 4 on 2Z (all other 1989–93 cars: pairs on 2U and 2V). Check any 1993 car before the first start: with the ECU unplugged, measure from cavities
   2Y and 2Z of the harness plug to the ECU-side pins of injector plugs 3 and 4. If they connect, the car is wired
-  like a converted one: fit R38 and R39 and set the injection mode as in steps 6 and 7 below. Without R38 and R39
-  those two injectors would never open. **Unchecked.**
+  like a converted one: fit R38 and R39 as in step 6 below (the 1989–93 button's injection mode is right as it is; step 7 is
+  optional). Without R38 and R39 cylinders 3 and 4 get no fuel. Not yet tried on a car.
 
 #### One wire per injector on a 1990–93 car (optional)
 
@@ -288,7 +293,7 @@ plug, solder or crimp joints and heat-shrink.
 4. Measure again: 2U now reaches injector 1 only, 2V injector 2 only.
 5. Extend the two cut leads to the ECU, along the stock harness through the firewall, and fit them into the harness
    plug: **injector 3 to cavity 2Y, injector 4 to cavity 2Z** (rusEFI's pinout for these cars calls them 3Y and 3Z).
-   Both are empty on a manual car. Use new terminals and check that each one locks: the 1991 owner reused old ones
+   Both are empty on a manual car that is not a 1993 California one. Use new terminals and check that each one locks: the 1991 owner reused old ones
    and had an injector cut out when the wire moved.
 6. On the motherboard, fit **R38 and R39** (marked INJ3 94-95 and INJ4 94-95): solder a 0805 0 Ω resistor, or a
    short piece of wire, across each one's two pads. Or order the board's 1994–95 version, which has them fitted, but
@@ -300,7 +305,7 @@ plug, solder or crimp joints and heat-shrink.
    listening at the rail. Output 1 must click injector 1 only, and so on to 4. Two injectors clicking on one output
    means a joint is still there. No click means a bad connection or a missing link.
 
-Not for automatics (untested): 2Z is the A/T control unit's wire there. And **never select Sequential on a 1989–93
+Not for automatics (untested): 2Z is the A/T control unit's wire there (1993 California automatics have it on 1I). And **never select Sequential on a 1989–93
 motherboard older than rev 0.12** (it pairs the drivers with fixed links), or on one up to rev 0.18 with shunts on
 PAIR: every injector would then open twice per cycle with full-length pulses, which is twice the fuel.
 
@@ -416,7 +421,7 @@ harness plug and takes a GM sensor; then enter the GM curve above. Details and t
 
 ## 8. First start
 
-Reconnect the battery and plug the harness in. Then follow
+Plug the harness in, then reconnect the battery. Then follow
 [firmware/README.md, First start](firmware/README.md#first-start), which has the full list. In short:
 
 1. **Key on, engine off.** PWR and RUN lights on, ERR (red) off. TunerStudio connects. Coolant and air temperature read
@@ -486,8 +491,7 @@ Where this guide's car-specific facts come from:
   (repinning at the ECU; the 1993 California cars, also on [DIYAutoTune's 1990–93 page](https://www.diyautotune.com/?p=95448)).
   What other makers do is in
   [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md).
-- Hose size for the MAP sensor: NXP application note
-  [AN1513](https://www.nxp.jp/docs/en/application-note/AN1513.pdf).
+- Hose size for the MAP sensor: NXP application note AN1513 (no longer on NXP's site).
 - Wire and connector choice for J5: [research/wire_and_connector_20awg_microfit.md](research/wire_and_connector_20awg_microfit.md).
 - Wideband harness pins and wire colours: AEM's
   [X-Series wideband gauge instructions](https://static.summitracing.com/global/images/instructions/avm-30-0300.pdf)

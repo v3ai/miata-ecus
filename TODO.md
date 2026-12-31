@@ -6,10 +6,11 @@ item links to them.
 
 ## To decide
 Questions from the studies and checks of 2026-12-29, for the combined boards. Prices are per board at 30 boards. Also open, with their details under Next: how the 1989-93 injectors are fired, 2O on 2001-05,
-R228 / R238 / R239 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97 car, the throttle input's resistors, the heater fuse F201, and the parts changes in the verification list.
+R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97 car, the throttle input's resistors, the heater fuse F201, and the parts changes in the verification list.
 - [ ] **The 80 holes that join the two halves (J1, J2).** (1) Keep 0.9 mm. (2) 0.5 mm in the same 1.6 mm circle, no rings on the inner layers: looks almost solid, more ground copper between the holes, same price,
   no track moves. (3) Solid circles on both sides with a small plugged via beside each: same price, about 45 new vias and short tracks per board. Suggested: 2.
-- [ ] **Leave injector drivers 3 and 4 off the 1989-93 board** (Q3, Q4, D44, D45, D48, D49): saves $3.63. Those cars have two injector wires, so only a rewired car needs them; the pads stay. Suggested: yes.
+- [x] **Injector drivers 3 and 4 stay on the 1989-93 board** (Q3, Q4 and their diodes; corrected 2026-12-30). The earlier suggestion to leave them off was wrong: 1993 California cars have one wire per injector and need all four
+  (Mazda's 1993 wiring diagram and terminal table: injector 3 on 2Y, 4 on 2Z).
 - [ ] **Leave Q6 off the 1996-2000 boards:** saves $1.56. It only heats the car's own front oxygen sensor, which our install guide replaces with the wideband.
 - [ ] **Leave Q8 off the 1989-93 and 1996-97 boards:** saves $1.56. It is only a spare output there (add-on plug pin 4).
 - [ ] **Q6 on 1989-95 (purge valve) and Q8 on 1994-95 (fuel pressure solenoid):** the firmware drives neither. Add presets, or leave the parts off ($1.56 each). Goes with D8 below.
@@ -40,13 +41,14 @@ R228 / R238 / R239 on 1989-93, marking the years so a 1999-2000 board cannot go 
   Measure a stock injector's inductance and resistance first; weigh idle and low-load fuelling, where one long pulse per cycle spreads the fuel less evenly.
 - [ ] **1996-2005 cases: thin plastic at the stock-bracket screw holes** (found 2026-12-29): 0.6 mm near the heat-sink side's upper corner, 0.28 mm at one point left of the harness header on
   1996-2000, where 1.5 mm is the aim. `case/check.py` samples 9000 random points, so it passed or failed by luck: make it test these places every time, then move the holes or thicken the wall.
+- [x] 2026-12-30: **`case/check.py` tests the combined boards' real parts,** from the viewer's part boxes, each grown by 0.5 mm. It finds the old 1999-2000 board's F202, which touched the case (moved).
 - [ ] **2003-05 cars without an immobiliser: the fuel pump may be on 2O, which the 2001-05 board leaves open** (found 2026-12-29). Mazda's 2003, 2004 and 2005 wiring
   diagrams run the pump relay from 2O (red) without an immobiliser and from 2M (red/white) with one; its voltage tables list 2M only. If the diagrams are right, the pump does not run on those cars.
   **To decide: join 2O to 2M on the 2001-05 board?** That covers both, and there is room for the track on the top copper (2O down between the pin columns to 2M).
   The released 2001-05 boards leave 2O open too. Check on a car.
-- [ ] **1989-93 board, before ordering: three parts the factory would get wrong.** The board file would have R238 and R239 fitted; they must stay empty on automatics, where 2Z goes to the gearbox computer.
-  It would leave off R228, the 270 ohm feed of the kit's throttle sensor, because it has no order code. **To decide: fix them now?** Mark R238 and R239 "do not fit" and give R228 the code C17590
-  (also item 4 of the [verification list](boards/drafts/one-board/verification/README.md)).
+- [ ] **1989-93 board, before ordering: R228 would be left off.** It is the 270 ohm feed of the kit's throttle sensor and has no order code. **To decide: fix it now?** Give R228 the code C17590
+  (also item 4 of the [verification list](boards/drafts/one-board/verification/README.md)). R238 and R239 stay fitted, as the file has them (corrected 2026-12-30): 1993 California cars need them. On an automatic
+  that is not a 1993 California car R239 must come off, because 2Z is its gearbox computer's wire: put that in the installation guide, or ship those boards without it.
 - [ ] **Never let a 1999-2000 board go into a 1996-97 car:** the plugs fit each other, and the car's main 12 V (4B) meets the board's ground (3B): a short circuit, limited only by the car's
   fuse. The other way round the board has no power. Found 2026-12-29 while looking at one board for both years, which would need about 35 solder bridges. Mark the year clearly on board and case, or
   leave 3B open if the header's other ground pins can carry its current.
@@ -59,6 +61,16 @@ R228 / R238 / R239 on 1989-93, marking the years so a 1999-2000 board cannot go 
   a smaller resettable one: the 4 A part holds 2.65 A at 60 °C, under the 3 A warm-up. Look at a limit on the warm-up current in the firmware with a
   smaller fuse, a one-time or blade fuse (holds its rating better when hot), and an electronic high-side switch with a set current limit. **Suggested 2026-12-29: 2920L330/33GR (C19078757), 3.3 A hold / 5.5 A trip, same pads**; measure a hot warm-up (WB-07). The bench measurements WB-06 and WB-07 decide the size.
 - [ ] **Buy sample throttle sensors** (Bosch 0 280 122 001 type, [list](additional-parts/tps-bracket/README.md#the-sensor)): two or three cheap makes and one Bosch, and sweep-test them.
+- [ ] **Make the boards readable by OBD1 and OBD2 tools** (wanted 2026-12-30). Not a way through an emissions inspection: the self-tests those check do not run in our firmware, and must not be reported as passed.
+  - [ ] **OBD2 over CAN, no board change:** rusEFI already answers live-data requests (rpm, coolant, MAP, throttle, timing, lambda, battery). Try it with a separate OBD2 socket on the add-on plug (CAN, 12 V, ground) and a phone adapter.
+  - [ ] **Fault codes:** rusEFI's answer to the read-codes request is unfinished (`obd2.cpp`, `handleDtcRequest`). Write reading and clearing.
+  - [ ] **1996-2005, the car's own port:** it uses the K-line, on 1D (1996-2000) and 3Q (2001-05), open on every board. Next board: a K-line transceiver with pull-up and surge protection, on the processor's free serial
+    port (UART4, U1 pins 78 and 79). Firmware: ISO 9141-2 and KWP2000 start-up and messages; rusEFI's `kline.cpp` is for Honda only. Check on a car of each year which of the two the stock ECU speaks.
+  - [ ] **1989-95, blink codes:** firmware only: translate rusEFI's codes to Mazda's two-digit ones (`custom_board_milCodeTranslator`); it already blinks its own on the check-engine lamp. Next board: connect the test pin
+    of the diagnosis box as an input (1K on 1989-93, 2H on 1994-95), and on 1989-93 the fault-code wire 1F as an output for code readers.
+- [ ] **Confirm the base tune at full throttle with a wideband log** (2026-12-30). 1989-97: the fuel table is trimmed at high load and rpm, because rusEFI cut all fuel near the red line (110 % injector duty on 1989-93). 1999-2005: the
+  table looks lean at full throttle (air for roughly 100 hp from a 140 hp engine); not changed, needs a log or a better table.
+- [ ] **Shop page text on PayPal** (not in this repository): add "not for Mazdaspeed cars", "2003-05 without an immobiliser: check the pump wire first" and that the wideband plug is a Molex Micro-Fit, not AEM's.
 - [ ] **The released 1989-95 board drives the wrong fan wire on early cars:** 1R is the main radiator fan's relay, not the second fan
   (Mazda 1990 workshop manual, page F-129), and 1L is empty. The car's own thermoswitch still runs the fan. Correct the 1R wording in the README and INSTALL.
 - [ ] **Carry out the decisions on the first verification run's findings,** D1 to D18, all answered on 2026-12-22 except D8
@@ -193,6 +205,9 @@ What is known to be wrong, collected on 2026-12-21 from the board checks, the re
 tested yet are under *Build and test on hardware*.
 
 ### Current boards (daughterboard rev 0.17, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
+- [ ] **A severe spike on the car's 12 V wire can take the 5 V regulator U2 past its 44 V limit** (found 2026-12-30 for these boards; item 2 of the combined boards'
+  [list](boards/drafts/one-board/verification/README.md)). Calculated at U2's pin: 32 to 48 V for a +50 V ISO 7637-2 pulse 2a, 59 to 82 V for +112 V, for 2 to 7 microseconds. How big the spike is in a Miata is not known. Fix: 100 uF 50 V electrolytic
+  from +12V_F to ground at U2 (C2983307): 30 to 34 V. Needs a new board revision. With it, decide on R7 (item 15 there). The sold rev 0.9 boards stay at 44 V or less. Items 7 (D8) and 11 (C61) of that list are on these boards too.
 - [ ] **An ignition pin released while running is not held low** (IGN-01): fixed in the firmware on 2026-12-24
   (1e83e99), in no released build yet. Measure it on a board.
 - [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11): fixed by a patch
@@ -299,7 +314,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
     shunt (tight-fit shunt, a dab of silicone, or a soldered wire). An owner must still be able to change JP5 and JP6 later.
   - [ ] Say what to do about JP1 on the boards already made, and put it in the installation guides.
 - [ ] **Decide whether we have the right microSD holder (daughterboard J4), and evaluate other options.** Now: Molex 47219-2001,
-  hinged with a sliding lid (LCSC C164170, $0.59, 110 in stock on 2026-11-17), chosen over a push-pull type (Molex 104031-0811) that
+  hinged with a sliding lid (LCSC C164170, $0.67, 6,117 in stock on 2026-12-30), chosen over a push-pull type (Molex 104031-0811) that
   holds the card by friction only ([audit, A5](research/rev0.10_design_audit.md)).
   - [ ] Check this one: holds the card under vibration, heat (rated -20 to +85 °C), room to open the lid and reach the card in the
     closed case, height, stock.
