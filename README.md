@@ -332,6 +332,9 @@ with `MIATA_REF` and `RUSEFI_LIBS`. The generated footprints are already in `mb/
 
 The firmware build is described in [`firmware/README.md`](firmware/README.md).
 
+The viewer also holds an electrical simulator of the whole 1996–97 car, stock ECU or ours (`viewer/electrical.html`; the circuit itself is
+`viewer/electrical.js`, checked by `node scripts/test_electrical.mjs`).
+
 The viewer is a static page. To open it, run `cd viewer && python3 -m http.server`, then browse to `http://localhost:8000`.
 `viewer/pcb3d.py` rebuilds its assets from a board; it also needs `trimesh`, `cascadio`, `Pillow` and `gltfpack`.
 

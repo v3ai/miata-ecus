@@ -103,6 +103,9 @@ ul{list-style:none}
   font-weight:700;font-size:.875rem;letter-spacing:.14em;text-transform:uppercase}
 .btn:hover{background:var(--white);color:var(--black)}
 
+.sim-open{width:100%;justify-content:center;margin-top:16px;padding:0 12px;min-height:44px} .sim-open.other{background:none;border:0;padding:0;min-height:0;width:auto;margin-top:10px;font:inherit;letter-spacing:0;text-transform:none;color:var(--black);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sim{position:fixed;inset:0;z-index:50;width:100%;height:100%;border:0;background:var(--white)}
+
 /* ---- the panel ---- */
 aside{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--black);background:var(--white)}
 .pick{flex:none;border-bottom:1px solid var(--black)}
@@ -271,6 +274,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
         <h1 id="title">1989–93 ECU</h1>
         <p id="subtitle"></p>
         <p class="sale" id="sale"></p>
+        <button type="button" class="btn sim-open" id="sim-open">Car electrics simulator</button>
         <details class="facts">
           <summary>Specifications</summary>
           <dl class="kv" id="specs"></dl>
@@ -885,6 +889,7 @@ function overlay(){
 function renderModel(){
   const M = model();
   for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', b.dataset.y === year);
+  $('sim-open').classList.toggle('other', year !== '9697'); $('sim-open').textContent = year === '9697' ? 'Car electrics simulator' : 'See the electrics of a 1996–97 car work';
   document.title = M.page + ' – Singularity Boards';
   $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -1158,6 +1163,18 @@ async function switchYear(y){
   await bring();
   saveLink();
 }
+/* the 1996-97 car's electrical simulator (electrical.html) opens over the board; its "3D board" button closes it */
+function openSim(ecu){
+  if (document.querySelector('.sim')) return;
+  const f = document.createElement('iframe'); f.className = 'sim'; f.title = '1996–97 Miata electrical simulator'; f.src = 'electrical.html?framed' + (ecu ? '&ecu=' + ecu : '');
+  f.onload = () => f.contentWindow.focus();
+  document.body.append(f); $('app').inert = true; setSimUrl(true);
+}
+function closeSim(){ document.querySelector('.sim')?.remove(); $('app').inert = false; setSimUrl(false); $('sim-open').focus(); }
+function setSimUrl(on){ const u = new URL(location); if (on) u.searchParams.set('electrics', ''); else u.searchParams.delete('electrics'); try { history.replaceState(null, '', u); } catch {} }
+$('sim-open').onclick = () => openSim('ours');
+addEventListener('message', e => { if (e.origin === location.origin && e.data === 'electrical:close') closeSim(); });
+if (new URLSearchParams(location.search).has('electrics')) openSim('ours');
 $('years').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (b) switchYear(b.dataset.y); });
 async function setCase(){
   if ($('t-case').checked && $('t-layers').checked) { $('t-layers').checked = false; spreading = null; spread = 0; solo = ''; layerButtons(); layerNote(); }

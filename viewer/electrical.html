@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1996–97 Miata electrical simulator – Singularity Boards</title>
+<meta name="description" content="Turn the key and watch the whole electrical system of a 1996–97 Miata: every fuse, wire, switch, light and ECU signal, with the stock ECU or ours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
+<style>
+/* Same look as the 3D viewer: black on white, Jost, hairlines, square corners. The only colours are the car's own:
+   the wires' insulation and the lights that are on. */
+:root{--black:#000;--white:#fff;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;--red:#d3221a;--font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--white);color:var(--black);font:400 16px/1.4 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit} button{border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0} ul{list-style:none} [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+a{color:inherit;text-underline-offset:.2em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{display:flex;align-items:center;gap:20px;min-height:52px;padding:0 20px;border-bottom:1px solid var(--black)}
+.top h1{font-size:1.0625rem;font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;margin-right:auto}
+.back{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-underline-offset:.25em}
+.seg{display:flex;border:1px solid var(--black)}
+.seg button{flex:1 1 auto;min-height:36px;padding:0 10px;text-align:center;line-height:1.1;font-size:.9375rem;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--black)}
+.seg button:hover,.tog:hover{background:var(--hover)} .seg button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--black);color:var(--white)}
+.seg button:focus-visible{outline-offset:-5px} .seg button[aria-pressed=true]:focus-visible{outline-color:#fff}
+
+/* the dash */
+.dash{display:flex;align-items:stretch;border-bottom:1px solid var(--black);overflow-x:auto;scrollbar-width:thin}
+.stat{flex:none;padding:7px 16px 8px;border-right:1px solid var(--rule);min-width:92px} .stat b{display:block;font-size:1.375rem;line-height:1.1} .stat span{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.lamps{display:flex;flex-wrap:wrap;align-content:center;gap:4px;padding:6px 14px;min-width:330px}
+.lamps i{font-style:normal;font-size:.75rem;line-height:1;padding:5px 7px;border:1px solid var(--rule);color:#8a8a8a;white-space:nowrap}
+.lamps i.on{border-color:#000;color:#000;font-weight:700} .lamps i.on.r{background:#ff5a4d} .lamps i.on.a{background:#ffc02e} .lamps i.on.g{background:#5bdc78} .lamps i.on.b{background:#7fb2ff}
+
+.app{display:grid;grid-template-columns:276px minmax(0,1fr) 344px;min-height:0}
+.ctl,.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+.ctl{border-right:1px solid var(--black);padding:14px 16px 28px} .side{border-left:1px solid var(--black)}
+.ctl h2{font-size:.8125rem;font-weight:700;margin:16px 0 6px;letter-spacing:.06em;text-transform:uppercase} .ctl>div:first-child h2{margin-top:0}
+.ctl .seg{width:100%} .ctl .seg button{padding:0 4px;font-size:.875rem} .ctl .seg+.seg,.ctl .seg+.togs,.ctl .togs+.seg,.ctl .lab+.seg{margin-top:6px}
+.key button{min-height:46px!important;font-weight:700}
+.togs{display:grid;grid-template-columns:1fr 1fr;gap:6px} .tog{border:1px solid var(--black);min-height:36px;padding:0 6px;text-align:center;font-size:.875rem;line-height:1.1}
+.lab{display:flex;justify-content:space-between;font-size:.875rem;margin-top:8px} .lab span:last-child{color:var(--muted)}
+input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
+.play{width:100%;min-height:42px;margin-top:8px;background:#000;color:#fff;border:1px solid #000;font-weight:700;font-size:.875rem;text-align:center} .play:hover{background:#fff;color:#000}
+
+.main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.tabs{display:flex;align-items:center;border-bottom:1px solid var(--black)} .tabs [role=tab]{min-height:44px;padding:0 18px;border-right:1px solid var(--black)} .tabs [aria-selected=true]{background:#000;color:#fff} .tabs [role=tab]:hover:not([aria-selected=true]){background:var(--hover)}
+.tabs [role=tab]:focus-visible{outline-offset:-5px}
+.tabs .t-ctl{display:none}
+.view{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain}
+#car-view svg{display:block;width:100%;height:100%;min-height:340px}
+#car-view{display:grid;grid-template-rows:minmax(0,1fr) auto} .note{padding:8px 16px 12px;font-size:.875rem;color:var(--muted)}
+
+/* drawings */
+svg text{font-family:var(--font);font-variant-numeric:tabular-nums}
+.w{fill:none;stroke-linejoin:round} .w .o{stroke:#6d6d6d} .wire{opacity:.22} .wire.live{opacity:1}
+.wire .f{display:none;fill:none;stroke-linecap:round} .wire.live .f{display:block;animation:flow var(--d,1s) linear infinite} .wire.rev .f{animation-direction:reverse}
+@keyframes flow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.hit{cursor:pointer} .hit:hover .box,.hit.sel .box{stroke-width:2.6} .hit .name{font-size:11.5px} .hit.sel .name{font-weight:700}
+.box{fill:#fff;stroke:#000;stroke-width:1.2} .off .box{stroke:#9a9a9a} .off .name,.off .amp{fill:#6b6b6b} .amp{font-size:11.5px;font-weight:700} .off .amp{font-weight:400}
+.volt{font-size:10.5px;fill:#595959} .bad .box{stroke:var(--red);stroke-width:2.4} .bad .amp{fill:var(--red)}
+.hit:focus,.hit:focus-visible{outline:none} .hit:focus-visible .box{stroke-width:3.4}
+.body{fill:#fafafa;stroke:#000;stroke-width:1.6} .thin{fill:none;stroke:#b5b5b5;stroke-width:1.1} .glass{fill:#eef1f3;stroke:#b5b5b5}
+.wbar{position:sticky;top:0;left:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--rule);width:100%} .wbar select{min-height:36px;border:1px solid #000;background:#fff;padding:0 8px;border-radius:0} .wbar label{display:flex;gap:8px;align-items:center;font-size:.9375rem}
+
+/* ECU */
+.scope{padding:12px 16px 4px} .scope canvas{display:block;width:100%;height:372px;touch-action:pan-y} .scope p{font-size:.875rem;color:var(--muted)} .scope h2,.pins h2,.fz h2{font-size:1rem;margin:0 0 6px}
+.pins{padding:14px 16px 30px} table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.3} td,th{border-bottom:1px solid var(--rule);padding:6px 8px 6px 0;text-align:left;vertical-align:top} th{font-size:.8125rem;color:var(--muted);font-weight:400} td:nth-child(1){font-weight:700;width:38px} td.v{white-space:nowrap;font-weight:700;width:76px} td small{display:block;color:var(--muted);font-size:.875rem} .sw{display:inline-block;width:26px;height:9px;margin-right:7px;border:1px solid #6d6d6d;vertical-align:1px}
+tr.none td{color:var(--muted)} tr.none td.v{font-weight:400}
+.pins h2:not(:first-child){margin-top:22px}
+/* fuses */
+.fz{padding:14px 16px 30px} .fz li{display:grid;grid-template-columns:112px minmax(60px,1fr) 118px auto auto;gap:6px 12px;align-items:center;border-bottom:1px solid var(--rule);padding:5px 0;font-size:.9375rem} .bar{height:12px;border:1px solid #000;background:#fff;position:relative} .bar i{position:absolute;inset:0 auto 0 0;background:#000} .fz li.dead .bar{border-style:dashed} .fz li.dead b{color:var(--red)}
+.mini{border:1px solid #000;min-height:32px;padding:0 10px;font-size:.8125rem;white-space:nowrap} .mini:hover{background:var(--hover)}
+.fz h2:not(:first-child){margin-top:22px}
+
+/* right column */
+.side section{padding:16px 20px 18px;border-bottom:1px solid var(--black)} .side h2{font-size:1.375rem;line-height:1.1;text-transform:uppercase} .side h3{font-size:1rem;margin:0 0 6px}
+.now p{margin-top:8px} .now ul{margin-top:10px;border-top:1px solid var(--rule)} .now li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.35}
+.diff{margin-top:12px;border:1px solid #000;padding:10px 12px;font-size:.9375rem;line-height:1.35} .diff b{display:block}
+.kv>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.9375rem} .kv dt{color:var(--muted)} .pick p{margin:8px 0} .pick .mini{margin:10px 6px 0 0}
+.log li{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:.9375rem;line-height:1.35;padding:4px 0;border-bottom:1px solid var(--rule)} .log li span:first-child{color:var(--muted)} .log li.bad{color:var(--red);font-weight:700}
+
+@media (min-width:1500px){.app{grid-template-columns:300px minmax(0,1fr) 400px}}
+@media (max-width:1099px){.app{grid-template-columns:250px minmax(0,1fr) 290px} .tabs [role=tab]{padding:0 12px}}
+@media (max-width:899px){
+  body{height:auto;display:block} .top{padding:0 14px;gap:12px} .top h1{font-size:.9375rem}
+  .app{display:block} .ctl,.side{overflow:visible;border:0} .main{display:block}
+  .ctl{border-bottom:1px solid var(--black)} .ctl .more{display:none} .ctl.all .more{display:block} .key{position:static}
+  .tabs{position:sticky;top:0;z-index:5;background:#fff} .tabs [role=tab]{flex:1;padding:0 4px;text-align:center} .tabs [role=tab]:last-of-type{border-right:0}
+  .ctl .t-more{display:block} .side{border-top:1px solid var(--black)}
+  #car-view svg{height:auto;min-height:0;aspect-ratio:412/932;max-height:none} #wire-view{max-height:78vh} .seg button,.tog,.mini{min-height:44px}
+  .fz li{grid-template-columns:1fr auto auto} .fz .bar{grid-column:1/-1;grid-row:2} .fz li>span{text-align:right}
+}
+@media (min-width:900px){.t-more{display:none}}
+@media (prefers-reduced-motion:reduce){.wire.live .f{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>1996–97 Miata electrics</h1>
+  <div class="seg" id="ecu" role="group" aria-label="ECU"><button type="button" data-v="stock" aria-pressed="true">Stock ECU</button><button type="button" data-v="ours" aria-pressed="false">Our ECU</button></div>
+  <a class="back" id="back" href="index.html?board=1996-97">3D board</a>
+</header>
+<div class="dash" id="dash" tabindex="0" aria-label="Instrument cluster"></div>
+
+<main class="app">
+  <div class="ctl" id="ctl" aria-label="Controls"></div>
+  <div class="main">
+    <div class="tabs" role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-car" aria-controls="car-view" aria-selected="true">Car</button>
+      <button type="button" role="tab" id="tab-wire" aria-controls="wire-view" aria-selected="false" tabindex="-1">Wiring</button>
+      <button type="button" role="tab" id="tab-ecu" aria-controls="ecu-view" aria-selected="false" tabindex="-1">ECU signals</button>
+      <button type="button" role="tab" id="tab-fuse" aria-controls="fuse-view" aria-selected="false" tabindex="-1">Fuses</button>
+    </div>
+    <div class="view" id="car-view" role="tabpanel" aria-labelledby="tab-car"></div>
+    <div class="view" id="wire-view" role="tabpanel" aria-labelledby="tab-wire" hidden></div>
+    <div class="view" id="ecu-view" role="tabpanel" aria-labelledby="tab-ecu" hidden></div>
+    <div class="view" id="fuse-view" role="tabpanel" aria-labelledby="tab-fuse" hidden></div>
+  </div>
+  <div class="side">
+    <section class="now" id="now"></section>
+    <section class="pick" id="pick" aria-live="polite"></section>
+    <section class="log"><h3>What just happened</h3><ul id="log"></ul></section>
+    <section><h3>How exact is this?</h3><p style="font-size:.9375rem;color:var(--muted)">Which wire goes where, the fuses, wire colours and most bulb wattages come from Mazda’s 1996 wiring diagrams; coil and heater resistances from its service data. Mazda gives no current for the motors and some small loads. Those are estimates and say so when you click them. Shown is a US car with a manual gearbox and all options. The engine warms up about ten times faster than a real one.</p></section>
+  </div>
+</main>
+
+<script type="module">
+import * as M from './electrical.js?v=1';
+const {PARTS, BY, NETS, SYSTEMS, FUSES, OURS, SCOPE} = M;
+const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const params = new URLSearchParams(location.search), framed = parent !== window && params.has('framed');
+let s = M.newCar(params.get('ecu') === 'ours' ? 'ours' : 'stock'), tab = 'car', sel = null, PINS = {};
+const A = x => Math.abs(x), amps = x => (x = A(x), x < .001 ? '0 A' : x < .1 ? (x * 1000).toFixed(0) + ' mA' : x < 10 ? x.toFixed(1) + ' A' : x.toFixed(0) + ' A'), volts = x => (A(x) < .05 ? '0' : x.toFixed(1)) + ' V';
+
+/* ---------------------------------------------------------------- wires */
+const INK = {B: '#262626', W: '#f1f1f1', R: '#d3221a', G: '#1c8a3c', L: '#1c5fd6', Y: '#f0c800', O: '#ee7a10', BR: '#7b4a22', LG: '#86d957', V: '#7a3fb0', P: '#ee9ab8'};
+const COLOUR = {B: 'black', W: 'white', R: 'red', G: 'green', L: 'blue', Y: 'yellow', O: 'orange', BR: 'brown', LG: 'light green', V: 'violet', P: 'pink'};
+const colourName = c => { const [a, b] = c.split('/'); return a ? COLOUR[a] + (b ? ` with ${COLOUR[b]} stripe` : '') : 'not read from the diagrams'; };
+const ink = net => { const [a, b] = (NETS[net][1] || '').split('/'); return [INK[a] || '#9b9b9b', INK[b]]; };
+function wireSvg(d, net, id, w = 4) {
+  const [a, b] = ink(net), dark = ['#262626', '#1c5fd6', '#7b4a22', '#7a3fb0', '#d3221a', '#1c8a3c'].includes(a);
+  return `<g class="wire" data-w="${id}"><path class="w" d="${d}" stroke="#6d6d6d" stroke-width="${w + 1.4}"/><path class="w" d="${d}" stroke="${a}" stroke-width="${w}"/>${b ? `<path class="w" d="${d}" stroke="${b}" stroke-width="${w * .32}"/>` : ''}<path class="f" d="${d}" stroke="${dark ? '#fff' : '#000'}" stroke-width="${Math.max(1.8, w * .5)}" stroke-dasharray="0 24"/></g>`;
+}
+function wireLive(g, i) {
+  const on = A(i) > .004; if (g._on !== on) { g._on = on; g.classList.toggle('live', on); }
+  if (!on) return;
+  const rev = i < 0; if (g._r !== rev) { g._r = rev; g.classList.toggle('rev', rev); }
+  const d = (1.9 / (1 + Math.log10(1 + A(i) * 6))).toFixed(1); if (g._d !== d) { g._d = d; g.style.setProperty('--d', d + 's'); }
+}
+const bright = id => A(s.i[id]) < .002 ? 0 : Math.min(1, Math.pow(A(s.v[BY[id].a] - s.v[BY[id].b]) / 12.8, 3));
+
+/* ---------------------------------------------------------------- the car from above, nose to the left; the passenger side of a US car is up */
+const HUB = {bat: [838, 142], main: [352, 112], dash: [428, 350]}, SY = 1.22, fy = y => 240 + (y - 240) * SY;
+const upright = matchMedia('(max-width:899px)'), at = (x, y) => upright.matches ? [240 - (fy(y) - 240), x] : [x, fy(y)];
+// name, x, y, hub, parts whose current is shown, net for the wire's colour
+const SPOTS = [
+  ['Starter', 384, 178, 'bat', ['starter'], 'BAT', 6], ['Alternator', 216, 146, 'main', ['alternator'], 'W', 6], ['Second fan', 140, 172, 'main', ['fan2'], 'ADF'], ['Radiator fan', 140, 300, 'main', ['fan1'], 'CFAN'],
+  ['A/C clutch', 212, 318, 'main', ['clutch'], 'ACC2'], ['Horn', 100, 236, 'main', ['horn'], 'HRN'], ['Injectors', 292, 196, 'main', ['inj1', 'inj2', 'inj3', 'inj4'], 'MR'], ['Coils', 372, 246, 'dash', ['coil14', 'coil23'], 'IG1'],
+  ['Idle valve', 216, 214, 'main', ['iac'], 'MR'], ['O2 sensor', 300, 312, 'dash', ['o2f', 'wbo'], 'ENG'], ['ABS', 300, 366, 'main', ['absp', 'valves', 'absu'], 'ABSF'], ['Wiper motor', 438, 112, 'dash', ['wm_lo', 'wm_hi'], 'WIP'], ['Washer', 262, 104, 'dash', ['washer'], 'WSH'],
+  ['Blower', 446, 176, 'dash', ['blower'], 'HTR'], ['Radio', 470, 236, 'dash', ['radio', 'mem'], 'CIG'], ['Cluster', 470, 316, 'dash', ['gauges', 'l_mil', 'l_chg', 'l_brk', 'l_bag', 'l_abs'], 'MET'], ['Lighter', 530, 236, 'dash', ['lighter'], 'CIG'],
+  ['ECU', 690, 150, 'main', ['ecu', 'ecumem'], 'MR'], ['Fuel pump', 762, 236, 'main', ['pump'], 'MR'], ['Window', 548, 92, 'dash', ['wrm'], 'PW'], ['Window', 548, 380, 'dash', ['wlm'], 'PW'],
+  ['Interior light', 606, 236, 'dash', ['dome'], 'ROOM'], ['Defroster', 700, 270, 'bat', ['defh'], 'DEFOG'], ['Trunk light', 836, 236, 'dash', ['trunkl'], 'ROOM'], ['Antenna', 892, 112, 'bat', ['antm'], 'ANT'], ['Air bag unit', 530, 290, 'dash', ['bag'], 'MET'],
+];
+function route(h, x, y, k) {           // along the car, then across, corners at 45 degrees
+  y = fy(y); const hx = HUB[h][0], hy = fy(HUB[h][1]), sy = h === 'dash' ? (y < 236 && x > 420 ? 200 : 352) + (k % 7 - 3) * 5 : h === 'bat' ? 104 + (k % 5) * 5 : 116 + (k % 9) * 5, c = 7;
+  const sx = Math.sign(x - hx) || 1, s1 = Math.sign(sy - hy) || 1, s2 = Math.sign(y - sy) || 1;
+  if (A(x - hx) < 24) return `M${hx} ${hy}V${y - s1 * 14}L${x} ${y}`;
+  return `M${hx} ${hy}V${sy - s1 * c}l${sx * c} ${s1 * c}H${x - sx * c}l${sx * c} ${s2 * c}V${y}`;
+}
+const LAMPS = [
+  // part, x, y, w, h, colour
+  ['pk_r', 66, 142, 12, 22, '#ffb52e'], ['pk_l', 66, 316, 12, 22, '#ffb52e'], ['t_fr', 80, 142, 13, 22, '#ff9a14'], ['t_fl', 80, 316, 13, 22, '#ff9a14'], ['fm_r', 142, 84, 24, 7, '#ffb52e'], ['fm_l', 142, 389, 24, 7, '#ffb52e'],
+  ['fogr', 58, 184, 9, 18, '#fff3a8'], ['fogl', 58, 278, 9, 18, '#fff3a8'],
+  ['tl_r', 930, 122, 14, 16, '#e0473d'], ['b_r', 930, 139, 14, 20, '#ff2418'], ['t_rr', 930, 160, 14, 14, '#ff9a14'], ['r_r', 930, 175, 14, 11, '#ffffd8'],
+  ['r_l', 930, 294, 14, 11, '#ffffd8'], ['t_rl', 930, 306, 14, 14, '#ff9a14'], ['b_l', 930, 321, 14, 20, '#ff2418'], ['tl_l', 930, 342, 14, 16, '#e0473d'],
+  ['b_h', 906, 222, 7, 36, '#ff2418'], ['rm_r', 868, 84, 24, 7, '#ff5a4d'], ['rm_l', 868, 389, 24, 7, '#ff5a4d'], ['lp_r', 936, 226, 8, 10, '#ffffd8'], ['lp_l', 936, 244, 8, 10, '#ffffd8'],
+];
+function buildCar() {
+  const LP = LAMPS.map(l => { const n = [...l]; n[2] = fy(l[2] + l[4] / 2) - l[4] / 2 * SY; n[4] = l[4] * SY; return n; });
+  const up = upright.matches, place = up ? 'matrix(0 1 -1 0 480 0)' : ''; let h = `<svg viewBox="${up ? '34 36 412 932' : '28 28 936 424'}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The car from above, nose to the left. Click a part."><defs><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></linearGradient><filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+  h += `<g transform="${place} translate(0 ${240 * (1 - SY)}) scale(1 ${SY})"><g id="beams"><path data-b="r" d="M106 132L0 70V210L106 164Z" fill="url(#beam)"/><path data-b="l" d="M106 316L0 270V410L106 348Z" fill="url(#beam)"/></g>`;
+  h += `<path class="body" d="M58 240C58 170 66 128 96 108C128 90 170 84 232 84H330C420 92 520 88 640 88C740 86 830 82 892 92C930 100 946 130 948 190V290C946 350 930 380 892 388C830 398 740 394 640 392C520 392 420 388 330 396H232C170 396 128 390 96 372C66 352 58 310 58 240Z"/>
+  <path class="thin" d="M96 118C190 128 290 122 384 126M96 362C190 352 290 358 384 354M384 126V354M772 110V370M772 110C830 106 880 112 912 122M772 370C830 374 880 368 912 358"/>
+  <path class="glass" d="M398 128C388 190 388 290 398 352L440 340C432 280 432 200 440 140Z"/><path class="glass" d="M716 136L742 122V358L716 344Z"/>
+  <rect class="thin" x="566" y="124" width="104" height="92" rx="14"/><rect class="thin" x="566" y="264" width="104" height="92" rx="14"/><circle class="thin" cx="508" cy="318" r="27"/>
+  <rect class="thin" x="236" y="172" width="124" height="126" rx="6"/><rect class="thin" x="118" y="150" width="8" height="180"/>
+  <g class="thin"><rect x="148" y="66" width="92" height="16" rx="6"/><rect x="148" y="398" width="92" height="16" rx="6"/><rect x="792" y="66" width="92" height="16" rx="6"/><rect x="792" y="398" width="92" height="16" rx="6"/></g></g><g transform="${place}">`;
+  h += wireSvg(`M838 ${fy(142)}V74l-6 -6H358l-6 6V${fy(112)}`, 'BAT', 'main', 7) + wireSvg(`M352 ${fy(112)}V128l8 8H414l8 8V320l6 8V${fy(350)}`, 'W', 'dash', 6);
+  SPOTS.forEach((p, k) => h += wireSvg(route(p[3], p[1], p[2], k), p[5], 's' + k, p[6] || 3.2));
+  h += `<g id="glows" style="mix-blend-mode:multiply">${LP.map(l => `<rect data-g="${l[0]}" x="${l[1] - 8}" y="${l[2] - 8}" width="${l[3] + 16}" height="${l[4] + 16}" rx="10" fill="${l[5]}" filter="url(#glow)" opacity="0"/>`).join('')}</g>`;
+  h += LP.map(l => `<g class="hit" data-id="${l[0]}"><title>${esc(BY[l[0]].name)}</title><rect x="${l[1] - 4}" y="${l[2] - 3}" width="${l[3] + 8}" height="${l[4] + 6}" fill="transparent"/><rect class="box" data-l="${l[0]}" data-c="${l[5]}" x="${l[1]}" y="${l[2]}" width="${l[3]}" height="${l[4]}" rx="2"/></g>`).join('');
+  for (const [k, y] of [['r', fy(126) + 2], ['l', fy(314) + 4]]) h += `<g class="hit" data-id="h_l${k}"><title>${k === 'l' ? 'Left' : 'Right'} headlight</title><rect class="box" data-lid="${k}" x="106" y="${y}" width="40" height="40" rx="5"/><rect data-hl="${k}" x="108" y="${y + 5}" width="7" height="30" rx="2" fill="#fff" stroke="#000"/></g>`;
+  h += '</g>';
+  const hub = (n, t, id, w) => { const [x, y] = at(...HUB[n]); return `<g class="hit" data-id="${id}" tabindex="0" role="button" aria-label="${t}"><rect class="box" x="${x - w / 2}" y="${y - 14}" width="${w}" height="28"/><text class="name" x="${x}" y="${y - 2}" text-anchor="middle" style="font-weight:700">${t}</text><text class="amp" data-h="${n}" x="${x}" y="${y + 10}" text-anchor="middle"></text></g>`; };
+  SPOTS.forEach((p, k) => { const w = Math.max(52, p[0].length * 5.9 + 10), [x, y] = at(p[1], p[2]); h += `<g class="hit" data-id="${p[4][0]}" data-s="${k}" tabindex="0" role="button" aria-label="${p[0]}"><rect class="box" x="${x - w / 2}" y="${y - 14}" width="${w}" height="28"/><text class="name" x="${x}" y="${y - 2}" text-anchor="middle">${p[0]}</text><text class="amp" x="${x}" y="${y + 10}" text-anchor="middle"></text></g>`; });
+  h += hub('bat', 'Battery', 'f_main', 62) + hub('main', 'Main fuses', 'f_main', 72) + hub('dash', 'Dash fuses', 'k_ig1', 72);
+  $('car-view').innerHTML = h + '</svg><p class="note">Dots move the way the current flows, faster for more amps. Lights glow as bright as their voltage makes them. Where the parts sit is approximate.</p>';
+  const q = x => $('car-view').querySelector(x);
+  car.wires = SPOTS.map((p, k) => [q(`[data-w=s${k}]`), p]); car.main = q('[data-w=main]'); car.dash = q('[data-w=dash]');
+  car.spots = SPOTS.map((p, k) => { const g = q(`[data-s="${k}"]`); return [g, g.querySelector('.amp'), p]; });
+  car.lamps = LAMPS.map(l => [q(`[data-l=${l[0]}]`), q(`[data-g=${l[0]}]`), l]);
+}
+const car = {};
+function drawCar() {
+  for (const [g, p] of car.wires) wireLive(g, p[4].reduce((n, id) => n + s.i[id], 0));
+  wireLive(car.main, s.batI - s.i.starter - s.i.f_defog - s.i.f_ant); wireLive(car.dash, s.i.f_btn + s.i.k_acc + s.i.k_ig1 + s.i.k_ig2 + s.i.k_st);
+  for (const [g, t, p] of car.spots) { const i = p[4].reduce((n, id) => n + A(s.i[id]), 0); set(t, i > .004 ? (p[0] === 'Alternator' ? '+' : '') + amps(i) : 'off'); g.classList.toggle('off', i <= .004); }
+  for (const [r, g, l] of car.lamps) { const b = bright(l[0]); if (r._b === b) continue; r._b = b; r.style.fill = b > .02 ? l[5] : '#fff'; g.setAttribute('opacity', (b * .95).toFixed(2)); }
+  for (const [k, lo, hi] of [['l', 'h_ll', 'h_hl'], ['r', 'h_lr', 'h_hr']]) {
+    const b = Math.max(bright(lo) * .7, bright(hi)), v = $('car-view');
+    v.querySelector(`[data-hl=${k}]`).style.fill = b > .02 ? '#fff0a0' : '#fff'; v.querySelector(`[data-hl=${k}]`).style.opacity = s.lid; v.querySelector(`[data-lid=${k}]`).style.fill = s.lid > .5 ? '#ececec' : '#fff';
+    v.querySelector(`[data-b=${k}]`).setAttribute('opacity', (b * s.lid * .9).toFixed(2));
+  }
+  const H = n => $('car-view').querySelector(`[data-h=${n}]`);
+  set(H('bat'), s.batI < -.05 ? 'charging ' + amps(s.batI) : amps(s.batI)); set(H('main'), amps(s.batI + s.altI - s.i.starter)); set(H('dash'), amps(s.i.f_btn + s.i.k_acc + s.i.k_ig1 + s.i.k_ig2 + s.i.k_st));
+}
+
+/* ---------------------------------------------------------------- the wiring diagram, laid out from the circuit itself */
+const home = {}; for (const e of PARTS) if (e.b !== 'G' && !(e.b in home)) home[e.b] = e.id;
+const kids = n => PARTS.filter(e => e.a === n), parentOf = e => e.a === 'BAT' ? null : BY[home[e.a]];
+let filter = 'power', items = [];
+function shown() {
+  const want = new Set(), up = e => { while (e && !want.has(e.id)) { want.add(e.id); e = parentOf(e); } };
+  for (const e of PARTS) if (M.present(s, e) && (filter === 'all' || (filter === 'live' ? A(s.i[e.id]) > .004 : e.sys === filter))) up(e);
+  return want;
+}
+const CW = 196, RH = 62, X0 = 74, clip = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+function symbol(e) {
+  switch (e.type) {
+    case 'fuse': return '<rect class="box" x="0" y="-8" width="44" height="16"/><path d="M0 0H44" stroke="#000" stroke-width="1.2" data-k="link"/>';
+    case 'sw': case 'contact': return `<rect class="box" x="0" y="-13" width="44" height="26"/><circle cx="8" cy="0" r="2.6"/><circle cx="36" cy="0" r="2.6"/><path data-k="lever" d="M8 0L34 -10" stroke="#000" stroke-width="2.2"/>`;
+    case 'lamp': return '<circle class="box" cx="22" cy="0" r="13" data-k="bulb"/><path d="M13 -9L31 9M31 -9L13 9" stroke="#000" stroke-width="1.1"/>';
+    case 'motor': case 'alt': return `<circle class="box" cx="22" cy="0" r="14"/><text x="22" y="5" text-anchor="middle" font-size="14" font-weight="700">${e.type === 'alt' ? 'G' : 'M'}</text>`;
+    case 'coil': return '<rect class="box" x="0" y="-10" width="44" height="20"/><path d="M12 10L32 -10" stroke="#000" stroke-width="1.1"/>';
+    case 'drv': case 'pinr': return `<rect class="box" x="0" y="-13" width="44" height="26" style="fill:#000"/><text x="22" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${e.pin}</text>`;
+    default: return '<rect class="box" x="0" y="-9" width="44" height="18"/><path d="M6 0l4 -5l6 10l6 -10l6 10l6 -10l4 5" fill="none" stroke="#000" stroke-width="1.1"/>';
+  }
+}
+function buildWiring() {
+  const want = shown(), out = []; let row = 0, maxC = 0; items = [];
+  const place = (e, col) => {
+    maxC = Math.max(maxC, col); const x = X0 + col * CW; let y0 = row;
+    const cs = e.b === 'G' || home[e.b] !== e.id ? [] : kids(e.b).filter(k => want.has(k.id));
+    const ys = []; if (cs.length) for (const c of cs) ys.push(place(c, col + 1)); else row++;
+    const y = 34 + y0 * RH, X = x + 60, xe = X + 44, busX = x + CW;
+    let w = wireSvg(`M${x} ${y}H${X}`, e.a, 'a:' + e.id, 3.4);
+    if (e.b === 'G') w += wireSvg(`M${xe} ${y}H${xe + 24}`, 'G', 'b:' + e.id, 3.4) + `<path d="M${xe + 24} ${y - 9}V${y + 9}M${xe + 29} ${y - 6}V${y + 6}M${xe + 34} ${y - 3}V${y + 3}" stroke="#000" stroke-width="1.6"/>`;
+    else if (cs.length) { w += wireSvg(`M${xe} ${y}H${busX}`, e.b, 'b:' + e.id, 3.4); ys.slice(1).forEach((yy, k) => w += wireSvg(`M${busX} ${ys[k]}V${yy}`, e.b, 'v:' + cs[k + 1].id, 3.4)); }
+    else w += wireSvg(`M${xe} ${y}H${xe + 30}`, e.b, 'b:' + e.id, 3.4) + `<text class="volt" x="${xe + 34}" y="${y + 4}">to ${esc(clip(NETS[e.b][0].toLowerCase().replace('a/c', 'A/C').replace('ecu', 'ECU'), 13))}</text>`;
+    out.push(w + `<g class="hit" data-id="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)}" transform="translate(${X} ${y})"><title>${esc(e.name)}</title><rect x="-52" y="-27" width="170" height="50" fill="transparent"/>${symbol(e)}<text class="name" x="-52" y="-17">${esc(clip(e.type === 'fuse' ? e.short + ' ' + e.amp + ' A' : e.name, 34))}</text><text class="amp" x="22" y="26" text-anchor="middle"></text><text class="volt" x="49" y="16"></text></g>`);
+    items.push({e, y, vs: cs.map((c, k) => ({c, rest: cs.slice(k)}))}); return y;
+  };
+  const roots = kids('BAT').filter(e => want.has(e.id)), ys = roots.map(e => place(e, 0));
+  const bus = ys.length ? wireSvg(`M${X0} ${ys[0]}V${ys.at(-1) + .01}`, 'BAT', 'bus', 6) + `<g transform="translate(${X0 - 60} ${ys[0]})"><rect class="box" x="0" y="-18" width="42" height="36"/><text x="21" y="-2" text-anchor="middle" font-size="11" font-weight="700">Battery</text><text x="21" y="12" text-anchor="middle" class="volt" id="batv"></text></g>` + wireSvg(`M${X0 - 18} ${ys[0]}H${X0}`, 'BAT', 'bus0', 6) : '';
+  const W = X0 + (maxC + 1) * CW + 20, H = Math.max(1, row) * RH + 30;
+  $('wsvg').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Wiring">${bus}${out.join('')}</svg>` + (ys.length ? '' : '<p class="note">No current flows anywhere.</p>');
+  const m = new Map([...$('wsvg').querySelectorAll('[data-w]')].map(g => [g.dataset.w, g])), hits = new Map([...$('wsvg').querySelectorAll('.hit')].map(g => [g.dataset.id, g]));
+  for (const it of items) { const g = hits.get(it.e.id); Object.assign(it, {g, amp: g.querySelector('.amp'), volt: g.querySelectorAll('.volt')[0], a: m.get('a:' + it.e.id), b: m.get('b:' + it.e.id), lever: g.querySelector('[data-k=lever]'), bulb: g.querySelector('[data-k=bulb]'), link: g.querySelector('[data-k=link]'), vs: it.vs.slice(1).map(v => [m.get('v:' + v.c.id), v.rest])}); }
+  items.bus = [m.get('bus'), m.get('bus0')]; items.key = [...want].join(); markSel();
+}
+function drawWiring() {
+  if (filter === 'live' && [...shown()].join() !== items.key) buildWiring();
+  for (const it of items) {
+    const {e} = it, i = s.i[e.id], on = A(i) > .004, dead = s.blown[e.id] || s.pulled[e.id];
+    wireLive(it.a, i); if (it.b) wireLive(it.b, i); for (const [g, rest] of it.vs) wireLive(g, rest.reduce((n, r) => n + s.i[r.id], 0));
+    it.g.classList.toggle('off', !on && !dead); it.g.classList.toggle('bad', !!dead);
+    set(it.amp, dead ? (s.blown[e.id] ? 'blown' : 'pulled') : amps(i)); set(it.volt, e.b === 'G' ? '' : volts(s.v[e.b]));
+    if (it.lever) { const c = e.type === 'contact' ? !!s.on[e.coil] : !!e.on(s); if (it.c !== c) { it.c = c; it.lever.setAttribute('d', c ? 'M8 0H36' : 'M8 0L34 -10'); } }
+    if (it.bulb) { const b = bright(e.id); it.bulb.style.fill = b > .02 ? `color-mix(in srgb, #ffc02e ${Math.round(20 + b * 80)}%, #fff)` : '#fff'; }
+    if (it.link) it.link.style.display = dead ? 'none' : '';
+  }
+  if (items.bus?.[0]) { const g = BY; wireLive(items.bus[0], s.batI); wireLive(items.bus[1], s.batI); set($('batv'), volts(s.v.BAT)); }
+}
+
+/* ---------------------------------------------------------------- the ECU page */
+const GROUPS = [['Power and grounds', ['pwr', 'back', 'gnd', 'sgnd', 'v5']], ['Engine position', ['hall', 'vr']], ['Sensors', ['analog', 'pot', 'ntc', 'o2', 'posn', 'speed']], ['Switches it reads', ['gnd_sw', 'bat_sw', 'unk']], ['What it switches', ['inj', 'ign', 'idle', 'relay', 'lamp', 'tach', 'heat', 'sol']], ['Diagnosis', ['ser', 'test']]];
+let rows = [], hover = null;
+const swatch = name => { const k = t => Object.keys(COLOUR).filter(c => t.includes(COLOUR[c])).sort((a, b) => COLOUR[b].length - COLOUR[a].length)[0]; const [a, b] = name.toLowerCase().split(' in 1996')[0].split(' with '), A1 = INK[k(a)] || '#fff', B1 = b && INK[k(b)]; return `<i class="sw" style="background:${B1 ? `linear-gradient(${A1} 0 30%,${B1} 30% 70%,${A1} 70%)` : A1}"></i>`; };
+function buildPins() {
+  if (!Object.keys(PINS).length) { $('pins').innerHTML = '<p class="note">Loading the pin list…</p>'; return; }
+  const us = s.ecu === 'ours', row = ([p, [kind, name, col, v, note]]) => { const o = us && OURS[p]; return `<tr class="${o && o[0] === 'none' ? 'none' : ''}"><td>${p}</td><td>${esc(name)}<small>${swatch(col)}${esc(col)}</small></td><td class="v" data-p="${p}"></td><td>${esc(o ? o[1] : v || note)}</td></tr>`; };
+  const all = Object.entries(PINS).filter(([p, d]) => d[0] !== 'nc' && d[0] !== 'at' && p !== '4Z'), left = us ? all.filter(([p]) => OURS[p]?.[0] === 'none') : [], head = t => `<h2>${t}</h2><table><thead><tr><th>Pin</th><th>Wire</th><th>Now</th><th>${us ? 'What our ECU does, or Mazda’s normal value' : 'Mazda’s normal value'}</th></tr></thead><tbody>`;
+  $('pins').innerHTML = GROUPS.map(([t, ks]) => { const l = all.filter(x => ks.includes(x[1][0]) && !left.includes(x)); return l.length ? head(t) + l.map(row).join('') + '</tbody></table>' : ''; }).join('') + (left.length ? head('Wires our ECU leaves alone') + left.map(row).join('') + '</tbody></table>' : '');
+  rows = [...$('pins').querySelectorAll('[data-p]')];
+}
+const GND = new Set(['4A', '4C', '4D', '3O', '1O', '4E', '4H']);
+function drawEcu() {
+  for (const td of rows) { const p = td.dataset.p; set(td, GND.has(p) ? '0 V' : volts(M.pinVolts(s, p) || 0)); }
+  const cv = $('scope'), r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); if (!r.width) return;
+  if (cv.width !== Math.round(r.width * k)) { cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); }
+  const c = cv.getContext('2d'), L = r.width < 520 ? 104 : 148, R = r.width - 50, top = 22, lane = (r.height - top - 24) / SCOPE.length, turning = s.rpm > 5, msT = turning ? 720 / (s.rpm * .006) : 40;
+  c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, r.width, r.height); c.font = '12px Jost, sans-serif'; c.textBaseline = 'middle';
+  c.fillStyle = '#595959'; c.strokeStyle = '#e2e2e2'; c.lineWidth = 1;
+  for (let q = 0; q <= 4; q++) { const x = L + (R - L) * q / 4; c.beginPath(); c.moveTo(x, top); c.lineTo(x, r.height - 22); c.stroke(); c.textAlign = q === 4 ? 'right' : q ? 'center' : 'left'; c.fillText(turning ? `${(msT * q / 4).toFixed(msT > 100 ? 0 : 1)} ms` : `${msT * q / 4} ms`, x, r.height - 10); if (turning && q < 4) { c.textAlign = 'left'; c.fillText(`Cyl ${[1, 3, 4, 2][q]}`, x + 4, 10); } }
+  const n = Math.max(300, Math.round(R - L)), info = [];
+  SCOPE.forEach(([pin, name, vmax], j) => {
+    const y0 = top + lane * (j + 1) - 6, h = lane - 13, Y = v => y0 - Math.min(1.12, v / vmax) * h; c.textAlign = 'left'; c.fillStyle = '#000'; c.fillText(`${pin} ${r.width < 520 ? name.replace('Cam sensor ', '').replace('Injector', 'Inj.') : name}`, 4, y0 - h / 2);
+    c.strokeStyle = '#ededed'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y0); c.lineTo(R, y0); c.stroke();
+    c.strokeStyle = '#000'; c.lineWidth = 1.6; c.lineJoin = 'round'; c.beginPath(); for (let x = 0; x <= n; x++) { const f = x / n * .9999, v = M.wave(s, pin, f * 720, f * msT), px = L + (R - L) * x / n; x ? c.lineTo(px, Y(v)) : c.moveTo(px, Y(v)); } c.stroke();
+    const f = hover === null ? null : Math.max(0, Math.min(.9999, (hover - L) / (R - L))); c.textAlign = 'right'; c.fillStyle = f === null ? '#595959' : '#000'; c.fillText(f === null ? vmax === 5 ? '5 V' : '12 V' : volts(M.wave(s, pin, f * 720, f * msT)), r.width - 4, y0 - h / 2);
+  });
+  if (hover !== null && hover >= L && hover <= R) { c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.moveTo(hover, top); c.lineTo(hover, r.height - 22); c.stroke(); }
+  set($('sc-t'), !s.ecuOn ? 'The ECU has no power, so its outputs are dead.' : !turning ? 'The ECU is on but the engine stands still: no pulses, no spark, no fuel.' : `Two turns of the crank at ${Math.round(s.rpm)} rpm. Each injector opens for ${s.pw.toFixed(1)} ms; each coil charges for ${Math.min(4, s.dwell).toFixed(1)} ms before it fires.`);
+}
+
+/* ---------------------------------------------------------------- fuses */
+let fz = [];
+function buildFuses() {
+  const li = f => `<li data-f="${f.id}"><b>${f.short}</b><div class="bar"><i></i></div><span></span><button type="button" class="mini" data-pull="${f.id}"></button><button type="button" class="mini" data-short="${f.id}">Short its wire</button></li>`;
+  const eng = FUSES.filter(f => ['BAT', 'W'].includes(f.a) && !['f_defog', 'f_ant'].includes(f.id)), rest = FUSES.filter(f => !eng.includes(f));
+  $('fuse-view').innerHTML = `<div class="fz"><h2>Main fuses, under the hood</h2><ul>${eng.map(li).join('')}</ul><h2>Fuses in the cabin</h2><ul>${rest.map(li).join('')}</ul><p class="note" style="padding-inline:0">The bar shows the current against the fuse’s rating. Pull one to see what it kills. A short to ground blows it.</p></div>`;
+  fz = [...$('fuse-view').querySelectorAll('[data-f]')].map(l => [BY[l.dataset.f], l, l.querySelector('.bar i'), l.querySelector('span'), l.querySelector('[data-pull]')]);
+}
+function drawFuses() {
+  for (const [f, l, bar, t, b] of fz) { const d = s.blown[f.id] || s.pulled[f.id]; l.classList.toggle('dead', !!d); bar.style.width = Math.min(100, A(s.i[f.id]) / f.amp * 100).toFixed(1) + '%'; set(t, s.blown[f.id] ? 'Blown' : d ? 'Pulled' : `${amps(s.i[f.id])} of ${f.amp} A`); set(b, d ? s.blown[f.id] ? 'New fuse' : 'Put back' : 'Pull'); }
+}
+function pullFuse(id) { if (s.blown[id]) { delete s.blown[id]; delete s.short[id]; s.heat[id] = 0; } else if (s.pulled[id]) delete s.pulled[id]; else s.pulled[id] = true; }
+
+/* ---------------------------------------------------------------- the dash */
+const STATS = [['volt', 'Battery', () => s.v.BAT.toFixed(1) + ' V'], ['bat', '', () => amps(s.batI)], ['alt', 'Alternator', () => amps(s.altI)], ['rpm', 'Engine rpm', () => String(Math.round(s.rpm / 10) * 10)], ['mph', 'Speed', () => Math.round(s.speed / 1.609) + ' mph'], ['clt', 'Coolant', () => `${Math.round(s.clt)} °C`]];
+const LMP = [['l_tl', '◀', 'g'], ['l_tr', '▶', 'g'], ['l_hi', 'High beam', 'b'], ['l_chg', 'Charge', 'r'], ['l_mil', 'Check engine', 'a'], ['l_brk', 'Brake', 'r'], ['l_bag', 'Air bag', 'r'], ['l_abs', 'ABS', 'a'], ['l_ac', 'A/C', 'g']];
+$('dash').innerHTML = STATS.map(([k, n]) => `<div class="stat"><b id="d-${k}"></b><span id="n-${k}">${n}</span></div>`).join('') + `<div class="lamps">${LMP.map(([id, t, c]) => `<i class="${c}" data-id="${id}" title="${BY[id].name}">${t}</i>`).join('')}</div>`;
+const lampEls = LMP.map(([id]) => [id, $('dash').querySelector(`[data-id=${id}]`)]);
+function drawDash() { for (const [k, , f] of STATS) set($('d-' + k), f()); set($('n-bat'), s.batI < -.05 ? 'Into the battery' : 'Out of the battery'); for (const [id, el] of lampEls) el.classList.toggle('on', bright(id) > .15); }
+
+/* ---------------------------------------------------------------- controls */
+const CTL = [
+  ['Key', [['key', [['lock', 'Lock'], ['acc', 'Acc'], ['on', 'On'], ['start', 'Start']], 'key']]],
+  ['Pedals', [['tog', [['clutch', 'Clutch pressed'], ['brake', 'Brake pressed']]]]],
+  ['Driving', [['range', 'throttle', 'Throttle', 0, 100, '%'], ['gear', [['N', 'N'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['R', 'R']]], ['tog', [['park', 'Parking brake'], ['steer', 'Turn the steering']]]], 1],
+  ['Lights', [['lights', [[0, 'Off'], [1, 'Parking'], [2, 'Head']]], ['tog', [['high', 'High beam'], ['pass', 'Flash to pass'], ['fog', 'Fog lights'], ['lidsUp', 'Lids up']]], ['turn', [['left', 'Left'], ['', 'Off'], ['right', 'Right']]], ['tog', [['hazard', 'Hazards'], ['horn', 'Horn']]]], 1],
+  ['Wipers', [['wiper', [['off', 'Off'], ['int', 'Int'], ['low', 'Low'], ['high', 'High']]], ['tog', [['washer', 'Washer'], ['defrost', 'Rear defroster']]]], 1],
+  ['Heater and A/C', [['blower', [[0, 'Off'], [1, '1'], [2, '2'], [3, '3'], [4, '4']]], ['tog', [['ac', 'A/C'], ['radio', 'Radio']]]], 1],
+  ['Cabin', [['tog', [['door', 'Door open'], ['trunk', 'Trunk open'], ['lighter', 'Lighter'], ['mirror', 'Move a mirror'], ['cruise', 'Cruise main'], ['slip', 'Slippery road']]], ['text', 'Left window'], ['winL', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]], ['text', 'Right window'], ['winR', [['open', 'Open'], ['', 'Rest'], ['close', 'Close']]]], 1],
+  ['Engine temperature', [['range', 'clt', 'Coolant', -20, 120, '°C']], 1],
+];
+$('ctl').innerHTML = CTL.map(([h, l, more], n) => `<div${more ? ' class="more"' : ''}><h2>${h}</h2>` + l.map(c => c[0] === 'tog' ? `<div class="togs">${c[1].map(([k, t]) => `<button type="button" class="tog" data-t="${k}">${t}</button>`).join('')}</div>` : c[0] === 'range' ? `<div class="lab"><label for="r-${c[1]}">${c[2]}</label><span id="o-${c[1]}"></span></div><input type="range" id="r-${c[1]}" data-r="${c[1]}" min="${c[3]}" max="${c[4]}" value="0">` : c[0] === 'text' ? `<p class="lab">${c[1]}</p>` : `<div class="seg ${c[2] || ''}" role="group" aria-label="${h}">${c[1].map(([v, t]) => `<button type="button" data-k="${c[0]}" data-v="${v}">${t}</button>`).join('')}</div>`).join('') + (n ? '' : '<button type="button" class="play" id="play">Show me the start, step by step</button>') + '</div>').join('') + '<button type="button" class="play t-more" id="more" aria-expanded="false">More switches</button><button type="button" class="tog more" id="reset" style="width:100%;margin-top:14px">Start over</button>';
+const segs = [...$('ctl').querySelectorAll('[data-k]')], togs = [...$('ctl').querySelectorAll('[data-t]')], ranges = [...$('ctl').querySelectorAll('[data-r]')];
+function drawCtl() {
+  for (const b of segs) { const on = String(s[b.dataset.k]) === b.dataset.v; if (b._o !== on) { b._o = on; b.setAttribute('aria-pressed', on); } }
+  for (const b of togs) { const on = !!s[b.dataset.t]; if (b._o !== on) { b._o = on; b.setAttribute('aria-pressed', on); } }
+  for (const r of ranges) { const k = r.dataset.r, v = Math.round(s[k]); if (document.activeElement !== r || k !== 'clt') if (r.value !== String(v)) r.value = v; set($('o-' + k), v + (k === 'clt' ? ' °C' : ' %')); }
+}
+let latch = 0, tour = null;
+function turnKey(k) { if (s.key === k) return; const was = s.key; s.key = k; s.keyIn = k !== 'lock'; const n = {lock: 'Key to LOCK.', acc: 'Key to ACC.', on: was === 'start' ? 'Key springs back to ON.' : 'Key to ON.', start: 'Key to START.'}; s.log.push({t: s.t, text: n[k], kind: 'key'}); }
+$('ctl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'reset') { const ecu = s.ecu; s = M.newCar(ecu); tour = null; latch = 0; M.step(s, .05); buildAll(); return; }
+  if (b.id === 'more') { const on = $('ctl').classList.toggle('all'); b.textContent = on ? 'Fewer switches' : 'More switches'; b.setAttribute('aria-expanded', on); return; }
+  if (b.id === 'play') { startTour(); return; }
+  if (b.dataset.t) { s[b.dataset.t] = !s[b.dataset.t]; }
+  if (b.dataset.k) { const k = b.dataset.k, v = b.dataset.v; if (k === 'key') { tour = null; if (v === 'start') { if (!s.running) { turnKey('start'); latch = s.t + 4; } } else { latch = 0; turnKey(v); } } else s[k] = k === 'lights' || k === 'blower' ? +v : v; }
+  ui(true);
+});
+$('ctl').addEventListener('input', e => { const r = e.target.closest('[data-r]'); if (r) { s[r.dataset.r] = +r.value; if (r.dataset.r === 'clt') s.f1 = s.f2 = false; } });
+$('ctl').addEventListener('change', e => { if (e.target.dataset.r === 'clt') e.target.blur(); });
+$('ecu').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.dataset.v === s.ecu) return; s.ecu = b.dataset.v; s.ecuT = 0; s.f1 = s.f2 = false; s.log.push({t: s.t, text: s.ecu === 'ours' ? 'Our ECU is plugged in.' : 'The stock ECU is plugged in.', kind: 'key'}); for (const x of $('ecu').children) x.setAttribute('aria-pressed', x === b); try { const u = new URL(location); u.searchParams.set('ecu', s.ecu); history.replaceState(null, '', u); } catch {} M.solve(s); buildAll(); });
+function startTour() { const ecu = s.ecu; s = M.newCar(ecu); latch = 0; M.step(s, .05); buildAll(); tour = {t: 0, i: 0}; }
+const TOUR = [[3, () => turnKey('acc')], [8, () => turnKey('on')], [15, () => { s.clutch = true; }], [17, () => { turnKey('start'); latch = s.t + 4; }], [21, () => { s.clutch = false; tour = null; }]];
+
+/* ---------------------------------------------------------------- what is going on, in words */
+function nowText() {
+  const us = s.ecu === 'ours', L = [], li = t => L.push(t); let h, p;
+  const cranking = s.key === 'start' && !s.running;
+  if (s.running) {
+    h = s.key === 'start' ? 'Started' : s.speed > 1 ? 'Driving' : 'Engine running'; p = `The alternator now feeds the car${s.batI < 0 ? ' and charges the battery' : ''}. ${us ? 'Our' : 'The stock'} ECU fires each injector once every two turns and each coil once per turn.`;
+    li(`Injectors open for ${s.pw.toFixed(1)} ms per shot. ${us ? 'The fuel is worked out from the manifold pressure on the board’s own sensor: ' + Math.round(s.map) + ' kPa.' : 'The fuel is worked out from the airflow meter: ' + M.pinVolts(s, '3B').toFixed(1) + ' V on 3B.'}`);
+    li(`Idle valve open ${Math.round(s.out.idle * 100)} % of the time.`);
+    if (s.i.fan1 > 2 || s.i.fan2 > 2) li(`${s.i.fan1 > 2 && s.i.fan2 > 2 ? 'Both fans run' : s.i.fan1 > 2 ? 'The radiator fan runs' : 'The second fan runs'}: ${s.out.ac ? 'the A/C is on.' : 'the coolant is hot.'}`);
+    else li(`Radiator fan off until ${M.ECU_FACTS[s.ecu].fan1[0]} °C. Coolant is ${Math.round(s.clt)} °C.`);
+    if (s.revCut) li('Rev limit: the ECU cuts fuel and spark.'); if (s.overrun) li('Off the throttle at speed: no fuel is injected.');
+    if (s.batI > 1) li(`The car uses more than the alternator can give at this rpm. The battery adds ${amps(s.batI)}.`);
+  } else if (s.key === 'lock') {
+    h = 'Key at LOCK'; p = 'The ignition switch feeds nothing. Only the wires that go straight from the battery are live.';
+    li('Work without the key: headlights, parking and brake lights, hazards, horn, interior light.'); li('Do not work: turn signals, wipers, heater, windows, radio, ECU.'); li(us ? 'Our ECU has no power at all.' : 'The stock ECU gets a trickle on pin 4I to keep its memory.');
+  } else if (s.key === 'acc') {
+    h = 'Key at ACC'; p = 'First click. The switch feeds one more wire, ACC, through the CIGAR fuse.';
+    li('Now also working: radio, lighter, mirrors, power antenna.'); li('The ECU, dash and fuel pump are still off.');
+  } else if (cranking && !s.on.solenoid) {
+    h = 'Nothing happens'; const why = !s.clutch ? 'The clutch pedal is up. Its interlock switch is open, so the START signal stops there and never reaches the starter.' : s.blown.f_main || s.pulled.f_main ? 'The MAIN fuse is out, so the ignition switch has no power.' : 'The starter gets no signal.'; p = why; if (!s.clutch) li('Press the clutch, then turn the key to Start again.');
+  } else if (cranking) {
+    h = 'Cranking'; p = `The solenoid has pulled in and the starter takes ${amps(s.i.starter)}, straight from the battery. The battery drops to ${volts(s.v.BAT)}.`;
+    li('The switch turns off ACC and IG2 while you crank: radio, heater, wipers and windows go dead.'); li('IG1 stays on, so the ECU, coils and injectors keep their power.');
+    li(`The cam sensor pulses. ${us ? 'Our' : 'The stock'} ECU sees the engine turn, grounds 1U to run the pump, then starts fuel and spark.`);
+    if (s.crankT === 0) li(!s.ecuOn ? 'The ECU has no power, so it will not start.' : s.i.pump < 1 ? 'The fuel pump is not running.' : 'Fuel pressure is still building.');
+  } else {
+    h = 'Key at ON'; p = 'Second click. The switch adds IG1 and IG2, so everything has power. The engine does not turn yet.';
+    li(s.on.mainrc ? 'The main relay is closed: it feeds the ECU, injectors, valves and airflow meter.' : 'The main relay is open, so the ECU has no power.');
+    li(s.i.pump > 1 ? 'The ECU runs the fuel pump for 4 seconds to build pressure.' : us ? 'The fuel pump has done its 4 seconds and waits for the engine to turn.' : 'The fuel pump stays off until the engine turns. The stock ECU does not prime it.');
+    li('The dash lamps test themselves: charge, check engine, air bag, ABS.'); li('The ECU reads its sensors. No fuel and no spark yet.');
+    li(s.clutch ? 'Next: turn the key to Start.' : 'Next: press the clutch, then turn the key to Start.');
+  }
+  for (const f of FUSES) if (s.blown[f.id]) li(`The ${f.short} fuse is blown.`); else if (s.pulled[f.id]) li(`The ${f.short} fuse is pulled.`);
+  if (s.ac && s.blower === 0 && s.key === 'on') li('A/C is pressed but does nothing: its ground goes through the blower switch, and the blower is off.');
+  const D = s.running ? us ? 'The stock ECU would turn the radiator fan on at 97 °C instead of 92 °C, use the airflow meter, and work the vapour, EGR and fuel pressure valves. Our ECU leaves those valves off.' : 'Our ECU would use its own pressure sensor and a wideband sensor instead of the airflow meter and stock oxygen sensor, turn the fan on at 92 °C, run both fans with the A/C, and leave the EGR, vapour and pressure valves off.'
+    : s.key === 'on' ? us ? 'The stock ECU would not prime the pump, and would heat the oxygen sensor right away. Ours heats the wideband once the engine runs.' : 'Our ECU would run the fuel pump for 4 seconds now. It heats its oxygen sensor only once the engine runs.'
+    : cranking ? 'No difference in the wiring. The stock ECU also gets a cranking signal on 1C; ours goes by the cam sensor.' : 'No difference: with the key here, the ECU does nothing. Lights, horn and radio never go through it.';
+  return {h, p, L, D};
+}
+let nowKey = '';
+function drawNow() {
+  const {h, p, L, D} = nowText(), html = `<h2>${esc(h)}</h2><p>${esc(p)}</p><ul>${L.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="diff"><b>${s.ecu === 'ours' ? 'With the stock ECU' : 'With our ECU'}</b>${esc(D)}</div>`;
+  if (html !== nowKey) { nowKey = html; $('now').innerHTML = html; }
+  const last = s.log.slice(-9).reverse(), k = last.map(l => l.t + l.text).join(); if ($('log')._k !== k) { $('log')._k = k; $('log').innerHTML = last.map(l => `<li class="${l.kind}"><span>${l.t.toFixed(1)} s</span><span>${esc(l.text)}</span></li>`).join('') || '<li><span></span><span>Nothing yet. Turn the key.</span></li>'; }
+}
+const TYPE = {fuse: 'Fuse', sw: 'Switch', contact: 'Relay contact', coil: 'Relay coil', lamp: 'Bulb', res: 'Load', motor: 'Motor', drv: 'ECU output', pinr: 'ECU input', alt: 'Generator'};
+function buildPick() {
+  const e = sel && BY[sel];
+  if (!e) { $('pick').innerHTML = '<h3>Click any part</h3><p style="font-size:.9375rem">You see its voltage, current and wires here.</p>'; return; }
+  const net = n => n === 'G' ? 'Ground' : `${NETS[n][0]} <span style="color:var(--muted)">(${colourName(NETS[n][1])})</span>`;
+  $('pick').innerHTML = `<h3>${esc(e.name)}</h3><p id="pk-s" style="font-weight:700"></p><dl class="kv"><div><dt>Current</dt><dd id="pk-i"></dd></div><div><dt>Voltage</dt><dd id="pk-v"></dd></div><div><dt>Power</dt><dd id="pk-w"></dd></div><div><dt>From</dt><dd>${net(e.a)}</dd></div><div><dt>To</dt><dd>${net(e.b)}</dd></div>${e.w ? `<div><dt>Rated</dt><dd>${e.w} W</dd></div>` : e.amp ? `<div><dt>Rated</dt><dd>${e.amp} A</dd></div>` : ''}</dl>${e.info ? `<p>${esc(e.info)}</p>` : ''}${e.est ? '<p style="color:var(--muted);font-size:.9375rem">The current is an estimate. Mazda gives no figure for it.</p>' : ''}<button type="button" class="mini" id="pk-go">Show in the wiring</button>${e.type === 'fuse' ? `<button type="button" class="mini" data-pull="${e.id}" id="pk-p"></button><button type="button" class="mini" data-short="${e.id}">Short its wire</button>` : ''}`;
+}
+function drawPick() {
+  const e = sel && BY[sel]; if (!e || !$('pk-i')) return; const i = s.i[e.id], v = s.v[e.a] - s.v[e.b], d = s.blown[e.id] ? 'Blown' : s.pulled[e.id] ? 'Pulled' : '';
+  set($('pk-s'), `${TYPE[e.type]}. ${!M.present(s, e) ? 'Not used with this ECU' : d || (e.type === 'sw' ? e.on(s) ? 'Closed' : 'Open' : e.type === 'contact' ? s.on[e.coil] ? 'Closed' : 'Open' : A(i) > .004 ? 'On' : 'Off')}.`);
+  set($('pk-i'), amps(i) + (i < -.004 && e.type === 'motor' ? ', reversed' : '')); set($('pk-v'), ['lamp', 'res', 'motor', 'coil'].includes(e.type) ? volts(v) + ' across it' : e.type === 'drv' || e.type === 'pinr' ? volts(s.v[e.pin && 'P' + e.pin in s.v ? 'P' + e.pin : e.a]) + ' on the pin' : `${volts(s.v[e.a])} in, ${volts(s.v[e.b])} out`);
+  set($('pk-w'), A(i * v) < .05 ? '0 W' : A(i * v).toFixed(A(i * v) < 10 ? 1 : 0) + ' W'); if ($('pk-p')) set($('pk-p'), d ? 'Put a fuse in' : 'Pull the fuse');
+}
+function markSel() { for (const g of document.querySelectorAll('.hit')) g.classList.toggle('sel', g.dataset.id === sel); }
+function pick(id) { sel = id; buildPick(); drawPick(); markSel(); }
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-pull],[data-short]'); if (p) { if (p.dataset.pull) pullFuse(p.dataset.pull); else if (!s.blown[p.dataset.short]) { s.short[p.dataset.short] = true; s.log.push({t: s.t, text: `A bare wire after the ${BY[p.dataset.short].short} fuse touches the body.`, kind: 'key'}); } return; }
+  if (e.target.id === 'pk-go') { filter = BY[sel].sys; $('wf').value = filter; show('wire'); const g = $('wsvg').querySelector(`[data-id="${sel}"]`); g?.scrollIntoView({block: 'center', inline: 'center'}); return; }
+  const g = e.target.closest('.hit'); if (g) pick(g.dataset.id);
+});
+document.addEventListener('keydown', e => { const g = e.target.closest?.('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } });
+
+/* ---------------------------------------------------------------- views */
+function show(t) { tab = t; for (const n of ['car', 'wire', 'ecu', 'fuse']) { $(n + '-view').hidden = n !== t; $('tab-' + n).setAttribute('aria-selected', n === t); $('tab-' + n).tabIndex = n === t ? 0 : -1; } if (t === 'wire') buildWiring(); ui(true); }
+for (const n of ['car', 'wire', 'ecu', 'fuse']) $('tab-' + n).onclick = () => show(n);
+document.querySelector('[role=tablist]').addEventListener('keydown', e => { const t = ['car', 'wire', 'ecu', 'fuse'], d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { show(t[(t.indexOf(tab) + d + 4) % 4]); $('tab-' + tab).focus(); } });
+$('wire-view').innerHTML = `<div class="wbar"><label>Show <select id="wf">${SYSTEMS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}<option value="live">Everything with current now</option><option value="all">The whole car</option></select></label></div><div id="wsvg"></div>`;
+$('wf').onchange = e => { filter = e.target.value; buildWiring(); $('wire-view').scrollTo(0, 0); drawWiring(); };
+$('ecu-view').innerHTML = '<div class="scope"><h2>Fast signals</h2><p id="sc-t"></p><canvas id="scope" aria-label="Voltage on the fast ECU pins over two turns of the crank"></canvas><p>Point at the traces to read the voltages. Pulse shapes are simplified: Mazda gives the number of pulses, not their exact width.</p></div><div class="pins" id="pins"></div>';
+$('scope').addEventListener('pointermove', e => { hover = e.offsetX; drawEcu(); }); $('scope').addEventListener('pointerleave', () => { hover = null; });
+function buildAll() { buildPins(); if (tab === 'wire') buildWiring(); buildPick(); $('log')._k = ''; ui(true); }
+function ui() { drawDash(); drawCtl(); drawNow(); drawPick(); ({car: drawCar, wire: drawWiring, ecu: drawEcu, fuse: drawFuses})[tab](); }
+
+/* the 3D viewer shows this page in a frame of its own: its header stays, "3D board" closes the frame */
+if (framed) $('back').addEventListener('click', e => { e.preventDefault(); parent.postMessage('electrical:close', location.origin); });
+for (const x of $('ecu').children) x.setAttribute('aria-pressed', x.dataset.v === s.ecu);
+
+buildCar(); buildFuses(); upright.addEventListener('change', () => { buildCar(); ui(); }); M.step(s, .05); buildAll();
+fetch('pins.json?v=one-136').then(r => r.json()).then(j => { PINS = j.cars['9697']; buildPins(); }).catch(() => { $('pins').innerHTML = '<p class="note">The pin list did not load.</p>'; });
+let last = performance.now(), due = 0, drawn = 0;
+function frame(t) {
+  requestAnimationFrame(frame);
+  due = Math.min(.2, due + (t - last) / 1000); last = t;
+  while (due >= .05) {
+    due -= .05; M.step(s, .05);
+    if (tour) { tour.t += .05; const n = TOUR[tour.i]; if (n && tour.t >= n[0]) { tour.i++; n[1](); } }
+    if (latch && s.key === 'start' && (s.running && s.runT > .3 || s.t > latch)) { latch = 0; turnKey('on'); }
+  }
+  if (t - drawn > 90) { drawn = t; ui(); }
+}
+requestAnimationFrame(frame);
+window.sim = {get s() { return s; }, show, pick, get frames() { return drawn; }};   // for the tests
+</script>
+</body>
+</html>
