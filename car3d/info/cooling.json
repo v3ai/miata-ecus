@@ -1,0 +1,3808 @@
+{
+ "parts": {
+  "co_rad_core": {
+   "name": "Radiator core",
+   "group": "Radiator",
+   "what": "The aluminium heart of the radiator, across the nose of the car behind the condenser: flat upright tubes with thin folded fins between them.",
+   "how": "Hot coolant enters the top tank, spreads over all the tubes and sinks through them to the bottom tank. The fins are brazed to the tubes and carry the heat into the air that the car's motion or the fans push through. The core is only an inch thick, so clean fins matter.",
+   "fails": "Fins corrode and fall out near the bottom, or bugs and leaves block them; the car then runs hot at speed.",
+   "specs": [
+    [
+     "Core size",
+     "about 25.5 x 12.6 x 1 in",
+     "parts maker listing"
+    ]
+   ],
+   "with": [
+    "co_rad_tank_top",
+    "co_rad_tank_bottom",
+    "co_shroud_l",
+    "co_shroud_r",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "measured"
+  },
+  "co_rad_side_l": {
+   "name": "Radiator side bracket, left",
+   "group": "Radiator",
+   "what": "Black steel channel along the left edge of the core with two ears.",
+   "how": "It stiffens the edge of the core, which could not carry itself. Two bolts through the ears hold the radiator to the body so that the thin tubes never take the load of the swinging hoses.",
+   "with": [
+    "co_rad_core"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_rad_side_r": {
+   "name": "Radiator side bracket, right",
+   "group": "Radiator",
+   "what": "Black steel channel along the right edge of the core with two ears.",
+   "how": "It stiffens the edge of the core, which could not carry itself. Two bolts through the ears hold the radiator to the body so that the thin tubes never take the load of the swinging hoses.",
+   "with": [
+    "co_rad_core"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_rad_tank_top": {
+   "name": "Radiator top tank",
+   "group": "Radiator",
+   "what": "Black ribbed plastic tank crimped on the upper end of the core, with the inlet neck and the seat of the pressure cap.",
+   "how": "The upper hose brings hot coolant from the thermostat into the neck at the car's right end. The tank spreads it over all the tubes. Air bubbles collect here at the highest place and leave past the cap. Bent aluminium tabs press the tank on a rubber seal.",
+   "fails": "The plastic turns from black to greenish brown with age and heat. Brown means brittle: it cracks along the seam or at the neck, often without warning.",
+   "with": [
+    "co_rad_core",
+    "co_hose_upper",
+    "co_rad_cap"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_rad_tank_bottom": {
+   "name": "Radiator bottom tank",
+   "group": "Radiator",
+   "what": "Lower plastic tank with the outlet neck at the car's left end, the drain plug and two feet.",
+   "how": "Cooled liquid from all tubes gathers here. The water pump draws it out through the lower hose at the left end. Two pins under the tank stand in rubber cushions and carry the weight.",
+   "with": [
+    "co_rad_core",
+    "co_hose_lower",
+    "co_rad_drain",
+    "co_rad_feet"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_rad_feet": {
+   "name": "Radiator rubber cushions",
+   "group": "Radiator",
+   "what": "Two rubber rings under the bottom tank.",
+   "how": "The pins of the tank stand in them, and they sit in holes of the body's lower cross panel. They carry the radiator and keep the shaking of the body out of the plastic tank.",
+   "with": [
+    "co_rad_tank_bottom"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_rad_drain": {
+   "name": "Drain plug",
+   "group": "Radiator",
+   "what": "Plastic wing plug at the rear of the bottom tank, near the car's right end.",
+   "how": "Turned out by hand it opens the lowest point of the radiator, so that the old coolant runs out. A rubber ring seals it, so it needs only hand force.",
+   "fails": "Forced too hard, the plastic thread strips.",
+   "specs": [
+    [
+     "Whole cooling system holds",
+     "6.0 L (6.3 US qt)",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_rad_tank_bottom"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_rad_cap": {
+   "name": "Radiator pressure cap",
+   "group": "Radiator",
+   "what": "Metal cap with two ears on the top tank.",
+   "how": "Its spring holds a seal down until the pressure passes the rated value, because coolant under pressure boils at a higher temperature. Then it lets liquid out through the small hose to the overflow bottle. When the engine cools, a small vacuum valve in its middle lets the liquid back in.",
+   "fails": "A tired seal loses pressure: coolant boils over or the bottle fills and never empties. Never open it hot.",
+   "specs": [
+    [
+     "Opening pressure",
+     "74 to 103 kPa (11 to 15 psi)",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_rad_cap_spring",
+    "co_rad_tank_top",
+    "co_tank_hose"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_rad_cap_spring": {
+   "name": "Pressure cap spring",
+   "group": "Radiator",
+   "what": "Coil spring inside the radiator cap.",
+   "how": "Its force, spread over the area of the seal, sets the pressure at which the cap opens. It is squeezed when the cap is turned on to its stop.",
+   "with": [
+    "co_rad_cap"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_shroud_l": {
+   "name": "Fan shroud, left",
+   "group": "Radiator fans",
+   "what": "Black plastic frame behind the left half of the radiator. It carries the main fan and its motor on four arms.",
+   "how": "The round throat leaves only a small gap at the blade tips. So the fan has to draw its air through the core and not from the sides. Two bolts at the top hold it to the radiator tank, two tongues sit at the bottom.",
+   "with": [
+    "co_rad_tank_top",
+    "co_fan_motor_l",
+    "co_fan_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_fan_l": {
+   "name": "Radiator fan",
+   "group": "Radiator fans",
+   "what": "Plastic fan wheel between the left half of the core and the arms of its shroud.",
+   "how": "It draws air from the front through condenser and radiator and blows it at the engine. It starts when the coolant is hot or the air conditioning runs. Above town speed the wind does the work alone.",
+   "fails": "A cracked blade makes the whole front shake.",
+   "specs": [
+    [
+     "Diameter",
+     "320 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Blades",
+     "5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "fan1"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.6,
+    "axis": [
+     0,
+     0.989,
+     0.1478
+    ],
+    "at": [
+     0.1665,
+     -0.2963,
+     0.4703
+    ]
+   },
+   "with": [
+    "co_fan_motor_l",
+    "co_shroud_l",
+    "co_fan_nut_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_fan_nut_l": {
+   "name": "Fan nut",
+   "group": "Radiator fans",
+   "what": "Small nut in front of the fan hub.",
+   "how": "It clamps the hub on the flat end of the motor shaft. It is on the radiator side, so the shroud must come out before the fan can.",
+   "ride": "co_fan_l",
+   "with": [
+    "co_fan_l",
+    "co_fan_armature_l"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_motor_l": {
+   "name": "Radiator fan motor",
+   "group": "Radiator fans",
+   "what": "Closed direct current motor with a short cable and its plug, bolted to the shroud from the engine side.",
+   "how": "The relay in the fuse box feeds it battery voltage and it runs at one speed. The case is part of the magnet circuit and has a bearing at each end. Three bolts hold it.",
+   "fails": "Worn brushes: the fan starts only after a knock, and the engine overheats in traffic though it stays cool at speed.",
+   "specs": [
+    [
+     "Current",
+     "5.3 to 6.5 A",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Power",
+     "70 W",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "fan1"
+   ],
+   "with": [
+    "co_fan_magnets_l",
+    "co_fan_armature_l",
+    "co_fan_brushes_l",
+    "co_shroud_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_magnets_l": {
+   "name": "Motor magnets",
+   "group": "Radiator fans",
+   "what": "Two curved permanent magnets glued into the motor case.",
+   "how": "They make the steady field in which the armature turns. No current is needed for it, so the motor needs only two wires.",
+   "with": [
+    "co_fan_motor_l",
+    "co_fan_armature_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "co_fan_armature_l": {
+   "name": "Motor armature",
+   "group": "Radiator fans",
+   "what": "The turning part of the fan motor: slotted iron with copper windings, commutator and shaft.",
+   "how": "Current through the windings makes the iron a magnet that the field pulls round. The commutator switches the current to the next winding just before the poles would meet, so the pull never stops. The fan sits on the front end of the shaft.",
+   "wire": [
+    "fan1"
+   ],
+   "ride": "co_fan_l",
+   "with": [
+    "co_fan_l",
+    "co_fan_brushes_l",
+    "co_fan_magnets_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_fan_brushes_l": {
+   "name": "Motor brushes",
+   "group": "Radiator fans",
+   "what": "Two carbon blocks in brass guides at the rear of the motor.",
+   "how": "Springs press them on the turning commutator and so bring the current from the still cable into the turning windings. The carbon wears instead of the copper.",
+   "fails": "When they are used up the motor stops, first now and then, later for good.",
+   "with": [
+    "co_fan_armature_l"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_shroud_r": {
+   "name": "Fan shroud, right",
+   "group": "Radiator fans",
+   "what": "Black plastic frame behind the right half of the radiator. It carries the additional fan and its motor on four arms.",
+   "how": "The round throat leaves only a small gap at the blade tips. So the fan has to draw its air through the core and not from the sides. Two bolts at the top hold it to the radiator tank, two tongues sit at the bottom.",
+   "with": [
+    "co_rad_tank_top",
+    "co_fan_motor_r",
+    "co_fan_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_fan_r": {
+   "name": "Condenser fan",
+   "group": "Radiator fans",
+   "what": "Plastic fan wheel between the right half of the core and the arms of its shroud.",
+   "how": "It draws air from the front through condenser and radiator and blows it at the engine. It comes on with the air conditioning, and on the 1996 car also when the coolant gets very hot. Above town speed the wind does the work alone.",
+   "fails": "A cracked blade makes the whole front shake.",
+   "specs": [
+    [
+     "Runs above",
+     "108 °C coolant, or with the air conditioning",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "wire": [
+    "fan2"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.6,
+    "axis": [
+     0,
+     0.989,
+     0.1478
+    ],
+    "at": [
+     -0.1665,
+     -0.2963,
+     0.4703
+    ]
+   },
+   "with": [
+    "co_fan_motor_r",
+    "co_shroud_r",
+    "co_fan_nut_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_fan_nut_r": {
+   "name": "Fan nut",
+   "group": "Radiator fans",
+   "what": "Small nut in front of the fan hub.",
+   "how": "It clamps the hub on the flat end of the motor shaft. It is on the radiator side, so the shroud must come out before the fan can.",
+   "ride": "co_fan_r",
+   "with": [
+    "co_fan_r",
+    "co_fan_armature_r"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_motor_r": {
+   "name": "Condenser fan motor",
+   "group": "Radiator fans",
+   "what": "Closed direct current motor with a short cable and its plug, bolted to the shroud from the engine side.",
+   "how": "The relay in the fuse box feeds it battery voltage and it runs at one speed. The case is part of the magnet circuit and has a bearing at each end. Three bolts hold it.",
+   "fails": "Worn brushes: the fan starts only after a knock, and the engine overheats in traffic though it stays cool at speed.",
+   "wire": [
+    "fan2"
+   ],
+   "with": [
+    "co_fan_magnets_r",
+    "co_fan_armature_r",
+    "co_fan_brushes_r",
+    "co_shroud_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_fan_magnets_r": {
+   "name": "Motor magnets",
+   "group": "Radiator fans",
+   "what": "Two curved permanent magnets glued into the motor case.",
+   "how": "They make the steady field in which the armature turns. No current is needed for it, so the motor needs only two wires.",
+   "with": [
+    "co_fan_motor_r",
+    "co_fan_armature_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "co_fan_armature_r": {
+   "name": "Motor armature",
+   "group": "Radiator fans",
+   "what": "The turning part of the fan motor: slotted iron with copper windings, commutator and shaft.",
+   "how": "Current through the windings makes the iron a magnet that the field pulls round. The commutator switches the current to the next winding just before the poles would meet, so the pull never stops. The fan sits on the front end of the shaft.",
+   "wire": [
+    "fan2"
+   ],
+   "ride": "co_fan_r",
+   "with": [
+    "co_fan_r",
+    "co_fan_brushes_r",
+    "co_fan_magnets_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_fan_brushes_r": {
+   "name": "Motor brushes",
+   "group": "Radiator fans",
+   "what": "Two carbon blocks in brass guides at the rear of the motor.",
+   "how": "Springs press them on the turning commutator and so bring the current from the still cable into the turning windings. The carbon wears instead of the copper.",
+   "fails": "When they are used up the motor stops, first now and then, later for good.",
+   "with": [
+    "co_fan_armature_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_belt_alt": {
+   "name": "Alternator and water pump belt",
+   "group": "Belts",
+   "what": "Ribbed belt nearest to the engine. It runs round the crank pulley, the water pump and the alternator.",
+   "how": "The crank pulls it, and its four ribs wedge into the grooves of the pulleys. If it breaks the alternator and the water pump stop: the battery lamp lights, then the engine overheats. It is tightened by swinging the alternator outwards.",
+   "fails": "Cracks across the ribs, and a squeal in the first seconds after a cold or wet start when it is loose.",
+   "specs": [
+    [
+     "Size",
+     "4 ribs, 885 mm",
+     "parts maker listing"
+    ]
+   ],
+   "with": [
+    "bk_pulley",
+    "co_alt_pulley",
+    "co_alt_adjuster",
+    "hd_water_pump_pulley"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "measured"
+  },
+  "co_belt_ps_ac": {
+   "name": "Steering pump and air conditioning belt",
+   "group": "Belts",
+   "what": "Ribbed belt in front of the other one, round crank pulley, compressor and steering pump.",
+   "how": "It drives the power steering pump high on the car's left side and the compressor below it. The engine runs without it, but the steering gets heavy. It has to come off before the alternator belt can.",
+   "fails": "It squeals at full steering lock when it is too loose.",
+   "specs": [
+    [
+     "Size",
+     "4 ribs, 945 mm",
+     "parts maker listing"
+    ]
+   ],
+   "with": [
+    "bk_pulley",
+    "co_ps_pulley",
+    "co_ac_pulley"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "measured"
+  },
+  "co_alt_pulley": {
+   "name": "Alternator pulley",
+   "group": "Alternator",
+   "what": "Small grooved steel wheel at the front of the alternator, on the car's right side of the engine.",
+   "how": "The belt turns it about twice as fast as the crank, because it is half as large. So the alternator charges already at idle.",
+   "specs": [
+    [
+     "Grooves",
+     "4",
+     "parts maker listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.9851,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.1752,
+     0,
+     0.4289
+    ]
+   },
+   "with": [
+    "co_belt_alt",
+    "co_alt_nut",
+    "co_alt_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_alt_nut": {
+   "name": "Pulley nut",
+   "group": "Alternator",
+   "what": "Large nut with a spring washer at the front end of the rotor shaft.",
+   "how": "It clamps pulley and inner bearing ring against the shoulder of the shaft. All turning force passes through this clamping.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_pulley",
+    "co_alt_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_alt_cover_front": {
+   "name": "Front cover",
+   "group": "Alternator",
+   "what": "Cast aluminium half shell with vents, the pivot ear below and the adjusting ear on top.",
+   "how": "It holds the front bearing and carries the whole alternator on the engine. The fan on the rotor draws air in through the front slots and blows it out over the ends of the windings through the slots at the edge.",
+   "with": [
+    "co_alt_stator",
+    "co_alt_bearing_front",
+    "co_alt_strap",
+    "co_alt_bolt_lower"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_alt_bearing_front": {
+   "name": "Front bearing",
+   "group": "Alternator",
+   "what": "Sealed ball bearing in the front cover.",
+   "how": "It carries the shaft against the steady pull of the belt, so it is larger than the one at the rear. The balls run in grooves between two hard rings.",
+   "fails": "A growl that rises with engine speed.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_cover_front",
+    "co_alt_rotor",
+    "co_alt_retainer"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_alt_retainer": {
+   "name": "Bearing retainer",
+   "group": "Alternator",
+   "what": "Thin plate with four small screws behind the front bearing.",
+   "how": "It keeps the bearing in the cover when the rotor is pulled or pushed along its axis.",
+   "with": [
+    "co_alt_bearing_front",
+    "co_alt_cover_front"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_alt_bolts": {
+   "name": "Through bolts",
+   "group": "Alternator",
+   "what": "Four long thin bolts round the case.",
+   "how": "They pull the front and rear covers together with the iron ring of the stator between them. With them out the alternator comes apart in two halves.",
+   "with": [
+    "co_alt_cover_front",
+    "co_alt_cover_rear"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_alt_rotor": {
+   "name": "Rotor",
+   "group": "Alternator",
+   "what": "Shaft with two iron halves whose six claws each reach over the field coil and into the gaps of the other.",
+   "how": "The field coil makes one half a north pole and the other a south pole. So twelve poles in turn, north and south, run past the stator windings and make alternating voltage in them. The strength of the poles, and so the output, follows the current in the coil.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_field",
+    "co_alt_pulley",
+    "co_alt_sliprings",
+    "co_alt_stator"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_alt_field": {
+   "name": "Field coil",
+   "group": "Alternator",
+   "what": "Copper coil inside the claws of the rotor.",
+   "how": "The regulator sends it a small current through brushes and slip rings. More current makes a stronger magnet and more charging. It is the only current that has to cross into the turning part.",
+   "specs": [
+    [
+     "Resistance",
+     "3.5 to 4.5 ohm at 20 °C",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_rotor",
+    "co_alt_sliprings",
+    "co_alt_regulator"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_alt_fan": {
+   "name": "Rotor fans",
+   "group": "Alternator",
+   "what": "Two sheet steel fan rings, one on each face of the rotor.",
+   "how": "They turn with the rotor and blow air through the case past windings and diodes. The blades stand at uneven distances, which turns a loud single whine into a softer noise.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_alt_sliprings": {
+   "name": "Slip rings",
+   "group": "Alternator",
+   "what": "Two smooth copper rings on the rear end of the shaft.",
+   "how": "Each is joined to one end of the field coil. The brushes glide on them and so bring the field current into the turning rotor. They are whole rings, because the current need not be switched.",
+   "fails": "Grooves from long use, or black oily dirt that breaks the contact.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_brushes",
+    "co_alt_field"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_alt_stator": {
+   "name": "Stator",
+   "group": "Alternator",
+   "what": "Stack of thin iron sheets with 36 slots, held between the two covers.",
+   "how": "It leads the magnetic field of the passing claws through the windings. It is made of thin sheets, because in solid iron the changing field would drive useless currents and heat.",
+   "specs": [
+    [
+     "Slots",
+     "36",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_windings",
+    "co_alt_rotor",
+    "co_alt_cover_front",
+    "co_alt_cover_rear"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_alt_windings": {
+   "name": "Stator windings",
+   "group": "Alternator",
+   "what": "Three sets of copper windings in the slots of the stator.",
+   "how": "Every pole that passes pushes current one way, the next one back. The three sets are shifted by a third of a step, so one of them is always near its peak. Their ends go to the rectifier.",
+   "fails": "Burnt insulation smells and turns black; the output falls.",
+   "specs": [
+    [
+     "Rated output",
+     "65 A with manual gearbox, 70 A with automatic",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_stator",
+    "co_alt_rectifier"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_alt_cover_rear": {
+   "name": "Rear cover",
+   "group": "Alternator",
+   "what": "Cast aluminium rear shell with cooling slots.",
+   "how": "It holds the rear bearing, the rectifier and the regulator with its brushes. Case and engine are the minus side of the circuit, so it needs no separate ground cable.",
+   "with": [
+    "co_alt_bearing_rear",
+    "co_alt_rectifier",
+    "co_alt_regulator"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_alt_bearing_rear": {
+   "name": "Rear bearing",
+   "group": "Alternator",
+   "what": "Small ball bearing in the rear cover.",
+   "how": "It guides the thin rear end of the shaft and only has to carry little load, since the belt pulls at the other end.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_cover_rear",
+    "co_alt_rotor"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_alt_rectifier": {
+   "name": "Rectifier",
+   "group": "Alternator",
+   "what": "Two curved aluminium plates inside the rear cover that carry the diodes.",
+   "how": "One plate gathers the plus side and leads to the B terminal, the other is joined to the case. The plates carry the heat of the diodes into the air stream of the fan.",
+   "with": [
+    "co_alt_diodes",
+    "co_alt_windings",
+    "co_alt_terminals"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_alt_diodes": {
+   "name": "Diodes",
+   "group": "Alternator",
+   "what": "Six power diodes in pairs, one pair for each winding, and three small ones for the field.",
+   "how": "A diode lets current pass one way only. So the back and forth of the windings comes out as direct current that can charge the battery. The three small ones feed the field coil once the engine runs.",
+   "fails": "One dead diode costs output and makes the lamps flicker; it can also drain the battery overnight.",
+   "specs": [
+    [
+     "Main diodes",
+     "6",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_rectifier",
+    "co_alt_windings"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_alt_regulator": {
+   "name": "Voltage regulator",
+   "group": "Alternator",
+   "what": "Small electronic block with cooling plate and brush holder at the rear, inside the cover.",
+   "how": "It measures the voltage and switches the field current on and off many times a second, so that the voltage stays the same at any speed and load. It also grounds the wire of the battery warning lamp while nothing is charged.",
+   "fails": "Too high a voltage boils the battery; too low a voltage leaves it empty.",
+   "specs": [
+    [
+     "Regulated voltage",
+     "14.3 to 14.9 V",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_brushes",
+    "co_alt_field",
+    "co_alt_terminals"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_alt_brushes": {
+   "name": "Brushes",
+   "group": "Alternator",
+   "what": "Two carbon blocks with springs in the holder of the regulator.",
+   "how": "They press on the two slip rings and bring the field current in and out. The current is small, so they last very long.",
+   "fails": "Worn short they lose touch: the warning lamp glows and the battery runs down.",
+   "specs": [
+    [
+     "Length new",
+     "21.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Shortest",
+     "8 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_sliprings",
+    "co_alt_regulator"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_alt_terminals": {
+   "name": "Terminals",
+   "group": "Alternator",
+   "what": "Threaded B stud under its rubber cap and the two pin plug on the rear cover.",
+   "how": "The thick cable on the stud carries the charging current to the battery through the main fuse. The plug holds S, which feels the battery voltage, and L, the wire of the warning lamp.",
+   "fails": "A loose nut on the stud gets hot and melts the cap.",
+   "wire": [
+    "alternator",
+    "alt_l"
+   ],
+   "with": [
+    "co_alt_rectifier",
+    "co_alt_regulator"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_alt_bolt_lower": {
+   "name": "Pivot bolt",
+   "group": "Alternator",
+   "what": "Long bolt through the lower ears of the alternator and the arm on the engine.",
+   "how": "The alternator swings about it when the belt is tightened. It is loosened for that and pulled tight last.",
+   "specs": [
+    [
+     "Torque",
+     "37 to 52 N·m (27 to 38 ft·lb)",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_alt_cover_front",
+    "co_alt_cover_rear",
+    "bk_oil_pump_body"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_alt_strap": {
+   "name": "Adjusting strap",
+   "group": "Alternator",
+   "what": "Slotted steel strap from the engine to the upper ear of the alternator.",
+   "how": "The lock bolt slides in its slot. That lets the alternator swing outwards to tighten the belt and then holds it there.",
+   "with": [
+    "co_alt_adjuster",
+    "co_alt_cover_front"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_alt_adjuster": {
+   "name": "Belt adjuster",
+   "group": "Alternator",
+   "what": "Lock bolt, small sliding bracket and adjusting bolt at the upper ear.",
+   "how": "With the lock bolt loose, turning the adjusting bolt pushes the alternator slowly outwards. The tension stays while the lock bolt is tightened, so no lever is needed.",
+   "fails": "Turned while the lock bolt is still tight, the thin thread strips.",
+   "with": [
+    "co_alt_strap",
+    "co_belt_alt"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_st_yoke": {
+   "name": "Yoke",
+   "group": "Starter",
+   "what": "Black steel tube that forms the middle of the starter, low on the car's right side below the intake manifold.",
+   "how": "It holds the four pole pieces and leads the magnetic field from pole to pole. Case, engine and ground cable carry the current back to the battery.",
+   "specs": [
+    [
+     "Power",
+     "0.95 kW with manual gearbox",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "wire": [
+    "starter"
+   ],
+   "with": [
+    "co_st_poles",
+    "co_st_housing",
+    "co_st_cover"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_poles": {
+   "name": "Pole pieces",
+   "group": "Starter",
+   "what": "Four iron shoes screwed to the inside of the yoke.",
+   "how": "Each carries a field coil and spreads its field over the armature. North and south poles alternate round the tube.",
+   "with": [
+    "co_st_yoke",
+    "co_st_field"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_st_field": {
+   "name": "Field coils",
+   "group": "Starter",
+   "what": "Four coils of thick copper wire round the pole pieces.",
+   "how": "The same heavy current runs through them and then through the armature. So the pull is greatest at standstill, just when a cold engine needs it most.",
+   "specs": [
+    [
+     "Coils",
+     "4",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_st_poles",
+    "co_st_brushes"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_st_armature": {
+   "name": "Armature",
+   "group": "Starter",
+   "what": "Turning part of the starter with windings, commutator and a long shaft.",
+   "how": "Current through its windings is pushed by the field of the coils and turns the shaft. This starter has no reduction gear: the pinion sits on the armature's own shaft and turns at the same speed.",
+   "specs": [
+    [
+     "Without load",
+     "11.5 V, 60 A at most, at least 6600 rpm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Smallest commutator",
+     "30.8 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "starter"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": -2.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.141,
+     0,
+     0.411
+    ]
+   },
+   "with": [
+    "co_st_field",
+    "co_st_brushes",
+    "co_st_clutch",
+    "co_st_bushes"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_st_cover": {
+   "name": "Rear cover",
+   "group": "Starter",
+   "what": "Cap over the commutator end of the starter, which points to the front of the car.",
+   "how": "It holds the bush of the armature's end and closes the brush space against dirt and water.",
+   "with": [
+    "co_st_brushholder",
+    "co_st_bushes",
+    "co_st_bracket"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_st_bolts": {
+   "name": "Through bolts",
+   "group": "Starter",
+   "what": "Two long bolts and two short screws in the cover.",
+   "how": "The long ones pull cover, yoke and drive housing together. The short ones hold the brush plate from outside.",
+   "with": [
+    "co_st_cover",
+    "co_st_housing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_st_bushes": {
+   "name": "Shaft bushes",
+   "group": "Starter",
+   "what": "Two plain bronze bushes, one at each end of the armature shaft.",
+   "how": "They guide the shaft for the few seconds it turns. The bronze is soaked with oil, so plain bearings are enough here.",
+   "fails": "Worn bushes let the armature rub on the poles: the starter turns slowly and draws much current.",
+   "with": [
+    "co_st_armature",
+    "co_st_cover",
+    "co_st_housing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_st_brushholder": {
+   "name": "Brush holder",
+   "group": "Starter",
+   "what": "Plate with four guides round the commutator.",
+   "how": "Two guides are insulated and lead to the field coils, two are joined to the case. So the current goes in through one pair and out through the other.",
+   "with": [
+    "co_st_brushes",
+    "co_st_cover"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_st_brushes": {
+   "name": "Starter brushes",
+   "group": "Starter",
+   "what": "Four copper rich carbon blocks with braided wires.",
+   "how": "They carry the full starting current into the commutator. There is copper in the carbon because the current is so large.",
+   "fails": "Worn down, the starter only clicks or needs a knock.",
+   "specs": [
+    [
+     "Length new",
+     "17 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Shortest",
+     "11.5 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_st_armature",
+    "co_st_brushholder",
+    "co_st_brush_springs"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_brush_springs": {
+   "name": "Brush springs",
+   "group": "Starter",
+   "what": "Four springs behind the brushes.",
+   "how": "They keep the brushes on the turning copper although it is never perfectly round, and follow as the carbon gets shorter.",
+   "with": [
+    "co_st_brushes",
+    "co_st_brushholder"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_housing": {
+   "name": "Drive housing",
+   "group": "Starter",
+   "what": "Aluminium housing with the mounting flange and the open nose round the pinion.",
+   "how": "The flange sits on the end plate at the bell housing, so that the nose reaches to the ring gear. It carries the rear bush and the pivot of the fork.",
+   "with": [
+    "co_st_pinion",
+    "co_st_fork",
+    "co_st_mount_bolts",
+    "bk_ring_gear"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_mount_bolts": {
+   "name": "Starter mounting bolts",
+   "group": "Starter",
+   "what": "Two bolts through the flange.",
+   "how": "They hold the starter to the bell housing against the kick of the engine, and are also the ground path of the starting current.",
+   "with": [
+    "co_st_housing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "co_st_sol_case": {
+   "name": "Solenoid",
+   "group": "Starter",
+   "what": "Steel can on top of the starter with coils, plunger and heavy contact.",
+   "how": "It does two things with one pull: it moves the pinion into the ring gear and then closes the large contact for the motor. So the motor starts only when the teeth are in mesh.",
+   "fails": "One click and nothing more: burnt contacts or a weak battery.",
+   "wire": [
+    "solenoid"
+   ],
+   "with": [
+    "co_st_sol_coils",
+    "co_st_plunger",
+    "co_st_contact",
+    "co_st_housing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_st_sol_coils": {
+   "name": "Pull-in and hold-in coils",
+   "group": "Starter",
+   "what": "Two coils wound one over the other in the solenoid.",
+   "how": "At first both pull together. When the contact closes, the pull-in coil has battery voltage on both ends and goes dead. The hold-in coil alone keeps the plunger in place with little current until the key goes back.",
+   "fails": "A broken hold-in coil makes the starter rattle in and out.",
+   "wire": [
+    "solenoid"
+   ],
+   "with": [
+    "co_st_plunger",
+    "co_st_sol_case"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_plunger": {
+   "name": "Solenoid plunger",
+   "group": "Starter",
+   "what": "Iron rod that slides in the coils.",
+   "how": "The coils draw it forwards. Its hook pulls the upper end of the fork, and its front end pushes the contact disc against the terminals.",
+   "with": [
+    "co_st_fork",
+    "co_st_sol_coils",
+    "co_st_sol_spring",
+    "co_st_contact"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_st_sol_spring": {
+   "name": "Return spring",
+   "group": "Starter",
+   "what": "Spring round the rear end of the plunger.",
+   "how": "When the key goes back it pushes the plunger out. That opens the heavy contact and draws the pinion out of the ring gear.",
+   "with": [
+    "co_st_plunger"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_st_contact": {
+   "name": "Contact disc",
+   "group": "Starter",
+   "what": "Copper disc on a pin with its own spring.",
+   "how": "Pushed by the plunger, it joins the two copper heads and lets the whole starting current through. Its spring lets it follow when the copper burns away.",
+   "fails": "The heads and the disc burn hollow over the years.",
+   "with": [
+    "co_st_sol_cap",
+    "co_st_plunger"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_sol_cap": {
+   "name": "Solenoid cap and terminals",
+   "group": "Starter",
+   "what": "Black cap with two copper studs and a small blade.",
+   "how": "The battery cable sits on the B stud and always has voltage. The other stud, M, leads to the motor. The blade S gets its current from the ignition switch.",
+   "wire": [
+    "starter_sw",
+    "solenoid"
+   ],
+   "with": [
+    "co_st_contact",
+    "co_st_motor_lead"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_st_motor_lead": {
+   "name": "Motor lead",
+   "group": "Starter",
+   "what": "Short copper cable from the solenoid's M stud into the yoke.",
+   "how": "When the contact closes, it takes the full current to the field coils. It must be taken off the stud to test the motor alone.",
+   "with": [
+    "co_st_sol_cap",
+    "co_st_field"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_st_clutch": {
+   "name": "One-way clutch",
+   "group": "Starter",
+   "what": "Steel drum with a sleeve on the armature shaft, just in front of the pinion.",
+   "how": "It turns the pinion with the shaft but lets it run ahead when the engine starts. Without it the engine would spin the armature to pieces. The fork grips the groove of its sleeve and slides the whole piece along the shaft.",
+   "fails": "Worn, the starter hums but the engine does not turn.",
+   "ride": "co_st_armature",
+   "with": [
+    "co_st_pinion",
+    "co_st_rollers",
+    "co_st_fork",
+    "co_st_armature"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_st_rollers": {
+   "name": "Clutch rollers",
+   "group": "Starter",
+   "what": "Five small hardened rollers in the clutch drum.",
+   "how": "They lie in wedge shaped pockets. Driving pushes them into the narrow end, where they jam; when the pinion runs faster they roll back to the wide end and slip.",
+   "ride": "co_st_armature",
+   "with": [
+    "co_st_clutch"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "co_st_pinion": {
+   "name": "Pinion",
+   "group": "Starter",
+   "what": "Small gear with eight teeth at the rear end of the starter, shown at rest in front of the ring gear.",
+   "how": "For starting it is pushed rearwards into the ring gear of the flywheel and turns it. It turns against the direction of the crank, as two meshing gears do. The front edges of the teeth are cut slanted so that they find their way in.",
+   "fails": "Chipped teeth and a grinding noise at the start.",
+   "specs": [
+    [
+     "Teeth",
+     "8",
+     "parts maker listing"
+    ],
+    [
+     "Gap to the stop, pinion pushed out",
+     "0.5 to 2.0 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "co_st_armature",
+   "with": [
+    "co_st_clutch",
+    "bk_ring_gear",
+    "co_st_stop"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_st_stop": {
+   "name": "Pinion stop",
+   "group": "Starter",
+   "what": "Collar on the shaft behind the pinion.",
+   "how": "It ends the way of the pinion and keeps it from flying off the shaft. A snap ring in a groove holds it.",
+   "ride": "co_st_armature",
+   "with": [
+    "co_st_pinion"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_st_fork": {
+   "name": "Shift fork",
+   "group": "Starter",
+   "what": "Lever between plunger and clutch sleeve.",
+   "how": "It tips about a pin in its middle. When the plunger pulls its upper end one way, its lower fingers push the pinion the other way, into the ring gear.",
+   "with": [
+    "co_st_plunger",
+    "co_st_clutch",
+    "co_st_housing"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_st_bracket": {
+   "name": "Starter support bracket",
+   "group": "Starter",
+   "what": "Steel bracket at the free front end of the starter, bolted to the block.",
+   "how": "The flange holds only one end. The bracket keeps the long, heavy motor from shaking and so protects the flange.",
+   "with": [
+    "co_st_cover",
+    "bk_block"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_ac_pulley": {
+   "name": "Compressor pulley",
+   "group": "Air conditioning compressor",
+   "what": "Grooved pulley low on the car's left side, turning on its own bearing.",
+   "how": "The belt turns it all the time, also when the air conditioning is off. It drives the compressor only when the magnet pulls the clutch plate against its smooth front face.",
+   "specs": [
+    [
+     "Diameter",
+     "120.65 mm",
+     "parts maker listing"
+    ],
+    [
+     "Grooves",
+     "4",
+     "parts maker listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.1028,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.184,
+     0,
+     0.34
+    ]
+   },
+   "with": [
+    "co_belt_ps_ac",
+    "co_ac_clutch_plate",
+    "co_ac_clutch_bearing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_clutch_bearing": {
+   "name": "Pulley bearing",
+   "group": "Air conditioning compressor",
+   "what": "Wide ball bearing between the pulley and the neck of the compressor.",
+   "how": "It lets the pulley run free on the still neck. So nothing in the compressor turns while the clutch is open.",
+   "fails": "A growl that changes when the air conditioning is switched on.",
+   "ride": "co_ac_pulley",
+   "with": [
+    "co_ac_pulley",
+    "co_ac_head_front"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ac_clutch_plate": {
+   "name": "Clutch plate",
+   "group": "Air conditioning compressor",
+   "what": "Steel ring on three leaf springs, on the front end of the compressor shaft.",
+   "how": "The magnet pulls the ring over the small gap onto the turning pulley and the shaft turns with it. When the current stops, the leaf springs snap it back.",
+   "fails": "With too large a gap a hot coil can no longer pull it in.",
+   "specs": [
+    [
+     "Air gap",
+     "0.4 to 0.6 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "wire": [
+    "clutch"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.184,
+     0,
+     0.34
+    ]
+   },
+   "with": [
+    "co_ac_pulley",
+    "co_ac_clutch_coil",
+    "co_ac_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_ac_clutch_nut": {
+   "name": "Clutch nut",
+   "group": "Air conditioning compressor",
+   "what": "Nut on the front end of the shaft.",
+   "how": "It holds the hub of the clutch plate on the splines of the shaft. Thin shims behind the hub set the air gap.",
+   "ride": "co_ac_clutch_plate",
+   "with": [
+    "co_ac_clutch_plate"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_ac_clutch_coil": {
+   "name": "Clutch magnet coil",
+   "group": "Air conditioning compressor",
+   "what": "Ring shaped coil fixed on the compressor behind the pulley.",
+   "how": "The computer's relay sends it current when cold air is wanted and the pressure is right. Its field passes through the pulley and pulls the plate. The coil itself does not turn, so it needs no brushes.",
+   "fails": "A broken coil: the fans run but the plate does not click.",
+   "wire": [
+    "clutch"
+   ],
+   "with": [
+    "co_ac_pulley",
+    "co_ac_clutch_lead"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_ac_head_front": {
+   "name": "Front head",
+   "group": "Air conditioning compressor",
+   "what": "Front cover of the compressor with the neck for pulley and shaft.",
+   "how": "It closes the front of the pump room, holds one bearing and the shaft seal. The neck carries the pulley, so that the belt does not bend the shaft.",
+   "with": [
+    "co_ac_cylinder",
+    "co_ac_seal",
+    "co_ac_bolts"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_ac_seal": {
+   "name": "Shaft seal",
+   "group": "Air conditioning compressor",
+   "what": "Rubber lip seal round the shaft in the front head.",
+   "how": "It keeps refrigerant and oil inside where the shaft comes out. The oil in the system keeps the lip wet.",
+   "fails": "After a long time without use it dries and leaks; a few minutes of cooling a month prevents that.",
+   "with": [
+    "co_ac_head_front",
+    "co_ac_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_ac_cylinder": {
+   "name": "Cylinder",
+   "group": "Air conditioning compressor",
+   "what": "Middle housing whose bore is not quite round.",
+   "how": "Its odd shape makes every line through the rotor's centre equally long. So a vane that reaches from wall to wall always fits while it turns, and the spaces between grow and shrink.",
+   "specs": [
+    [
+     "Type",
+     "rotary, through vanes (TV12)",
+     "parts maker listing"
+    ]
+   ],
+   "with": [
+    "co_ac_rotor",
+    "co_ac_vane_1",
+    "co_ac_vane_2",
+    "co_ac_valve"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "co_ac_rotor": {
+   "name": "Rotor and shaft",
+   "group": "Air conditioning compressor",
+   "what": "Steel drum on the compressor shaft, with two crossing slots.",
+   "how": "It turns out of centre in the bore and nearly touches it at one place. The vanes in its slots cut the crescent shaped space into chambers: they draw in cool gas, press it together and push it out hot.",
+   "ride": "co_ac_clutch_plate",
+   "with": [
+    "co_ac_vane_1",
+    "co_ac_vane_2",
+    "co_ac_clutch_plate",
+    "co_ac_cylinder"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "co_ac_vane_1": {
+   "name": "Through vane 1",
+   "group": "Air conditioning compressor",
+   "what": "Aluminium blade that goes right through the rotor from wall to wall.",
+   "how": "When the wall pushes one end in, the other end comes out. So it always seals at both ends and needs no springs. The two blades have notches in the middle where they cross.",
+   "fails": "Worn tips let gas leak back: poor cooling at idle.",
+   "ride": "co_ac_clutch_plate",
+   "with": [
+    "co_ac_rotor",
+    "co_ac_cylinder",
+    "co_ac_vane_2"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "co_ac_vane_2": {
+   "name": "Through vane 2",
+   "group": "Air conditioning compressor",
+   "what": "Aluminium blade that goes right through the rotor from wall to wall.",
+   "how": "When the wall pushes one end in, the other end comes out. So it always seals at both ends and needs no springs. The two blades have notches in the middle where they cross.",
+   "fails": "Worn tips let gas leak back: poor cooling at idle.",
+   "ride": "co_ac_clutch_plate",
+   "with": [
+    "co_ac_rotor",
+    "co_ac_cylinder",
+    "co_ac_vane_1"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "co_ac_roller_bearings": {
+   "name": "Shaft bearings",
+   "group": "Air conditioning compressor",
+   "what": "Two needle roller bearings, one in each head.",
+   "how": "They carry the shaft against the pressure of the gas. Oil that travels with the refrigerant keeps them wet.",
+   "fails": "Lost refrigerant also takes the oil away, and the bearings run dry.",
+   "specs": [
+    [
+     "Oil",
+     "Denso Oil 9, 3.9 to 5.1 oz in the system",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "co_ac_clutch_plate",
+   "with": [
+    "co_ac_rotor",
+    "co_ac_head_front",
+    "co_ac_head_rear"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "co_ac_head_rear": {
+   "name": "Rear head",
+   "group": "Air conditioning compressor",
+   "what": "Rear cover with the ports for both hoses.",
+   "how": "It leads the cool gas from the suction hose into the pump room and gathers the hot gas for the discharge hose. The hose blocks are bolted on its top with O-rings.",
+   "specs": [
+    [
+     "Hose bolts",
+     "9.8 to 16 N·m",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "with": [
+    "co_ac_cylinder",
+    "co_ac_hose_discharge",
+    "co_ac_hose_suction"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_ac_valve": {
+   "name": "Discharge valve",
+   "group": "Air conditioning compressor",
+   "what": "Two thin spring steel tongues with stops, under a cover on the cylinder.",
+   "how": "Gas at full pressure lifts the tongues and flows out. When the next chamber passes at lower pressure they fall shut, so that no hot gas comes back.",
+   "with": [
+    "co_ac_cylinder"
+   ],
+   "off": [
+    0.26,
+    0,
+    0.966
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "co_ac_bolts": {
+   "name": "Compressor through bolts",
+   "group": "Air conditioning compressor",
+   "what": "Five long bolts round the front head.",
+   "how": "They clamp the front head, the cylinder and the rear head into one tight case that holds the high pressure.",
+   "with": [
+    "co_ac_head_front",
+    "co_ac_head_rear"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "co_ac_mount_bolts": {
+   "name": "Compressor mounting bolts",
+   "group": "Air conditioning compressor",
+   "what": "Long bolts that hold the compressor on its bracket.",
+   "how": "They take the pull of the belt and the jerks of the clutch. The compressor sits fixed; the belt is tightened at the steering pump.",
+   "specs": [
+    [
+     "Torque",
+     "14.7 to 21.6 N·m",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "with": [
+    "co_ac_bracket",
+    "co_ac_cylinder"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "co_ac_clutch_lead": {
+   "name": "Clutch lead",
+   "group": "Air conditioning compressor",
+   "what": "Single wire with plug from the magnet coil.",
+   "how": "It brings the plus side from the relay. The other end of the coil is grounded through the case of the compressor.",
+   "wire": [
+    "clutch"
+   ],
+   "with": [
+    "co_ac_clutch_coil"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_ac_bracket": {
+   "name": "Compressor bracket",
+   "group": "Air conditioning compressor",
+   "what": "Cast bracket on the left side of the block.",
+   "how": "It holds the compressor so that its grooves are exactly in line with the crank pulley. Even a few millimetres out of line would wear the belt.",
+   "with": [
+    "co_ac_mount_bolts",
+    "bk_block"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "co_ps_pulley": {
+   "name": "Steering pump pulley",
+   "group": "Power steering pump",
+   "what": "Large sheet steel pulley with holes, high on the car's left side of the engine.",
+   "how": "The front belt turns it at nearly the speed of the crank. Through the holes one reaches the bolts behind it.",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.0902,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.164,
+     0,
+     0.4871
+    ]
+   },
+   "with": [
+    "co_belt_ps_ac",
+    "co_ps_shaft",
+    "co_ps_pulley_nut"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_ps_pulley_nut": {
+   "name": "Pulley nut",
+   "group": "Power steering pump",
+   "what": "Nut at the front end of the pump shaft.",
+   "how": "It presses the pulley on the shaft. To loosen it the pulley has to be held.",
+   "ride": "co_ps_pulley",
+   "with": [
+    "co_ps_pulley",
+    "co_ps_shaft"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_ps_shaft": {
+   "name": "Pump shaft",
+   "group": "Power steering pump",
+   "what": "Steel shaft from the pulley to the rotor.",
+   "how": "It carries the pulley in front and turns the rotor through splines at the rear. The ball bearing takes the pull of the belt.",
+   "ride": "co_ps_pulley",
+   "with": [
+    "co_ps_pulley",
+    "co_ps_rotor",
+    "co_ps_bearing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_ps_bearing": {
+   "name": "Pump bearing",
+   "group": "Power steering pump",
+   "what": "Ball bearing at the front of the pump body.",
+   "how": "It holds the shaft against the belt. It sits outside the seal, away from the fluid, and has its own grease.",
+   "ride": "co_ps_pulley",
+   "with": [
+    "co_ps_shaft",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ps_seal": {
+   "name": "Shaft seal",
+   "group": "Power steering pump",
+   "what": "Rubber ring with a lip behind the bearing.",
+   "how": "Its lip rubs lightly on the turning shaft and keeps the fluid in the pump. It also keeps air from being drawn in on the suction side.",
+   "fails": "Leaking, it throws a line of oil over the belt and the hood.",
+   "with": [
+    "co_ps_shaft",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_ps_body": {
+   "name": "Pump front body",
+   "group": "Power steering pump",
+   "what": "Aluminium body with bearing seat, pressure outlet and the bore of the control valve.",
+   "how": "Oil from the rotor passes through the side plate into it and out by the pressure connector. The control valve in its side bore sends the surplus back to the inlet.",
+   "with": [
+    "co_ps_sideplate",
+    "co_ps_valve",
+    "co_ps_connector",
+    "co_ps_cover"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ps_sideplate": {
+   "name": "Side plate",
+   "group": "Power steering pump",
+   "what": "Round plate with four openings between body and rotor.",
+   "how": "It closes the front of the pump chambers. The outlet pressure behind it presses it against the cam ring, so the gap stays small and little oil leaks past.",
+   "with": [
+    "co_ps_camring",
+    "co_ps_rotor",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_ps_camring": {
+   "name": "Cam ring",
+   "group": "Power steering pump",
+   "what": "Steel ring with an oval bore, held by two pins.",
+   "how": "Because the bore is oval, the space between two vanes grows and shrinks twice in each turn. Growing it sucks fluid in, shrinking it presses fluid out. The two pressure sides lie opposite each other and so balance the load on the shaft.",
+   "with": [
+    "co_ps_rotor",
+    "co_ps_vanes",
+    "co_ps_sideplate"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_ps_rotor": {
+   "name": "Pump rotor",
+   "group": "Power steering pump",
+   "what": "Slotted steel disc on the splines of the shaft.",
+   "how": "It carries the vanes round in the oval bore. Pressure reaches the bottom of the slots and helps to press the vanes outwards.",
+   "ride": "co_ps_pulley",
+   "with": [
+    "co_ps_vanes",
+    "co_ps_shaft",
+    "co_ps_camring"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_ps_vanes": {
+   "name": "Vanes",
+   "group": "Power steering pump",
+   "what": "Ten small steel plates that slide in the slots of the rotor.",
+   "how": "Turning throws them outwards against the cam ring, where they seal one chamber from the next. Their rounded edge points outwards.",
+   "fails": "Air in the fluid makes them chatter: the pump groans when the wheel is turned.",
+   "specs": [
+    [
+     "Vanes",
+     "10, counted in the drawing",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "co_ps_pulley",
+   "with": [
+    "co_ps_rotor",
+    "co_ps_camring"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_ps_cover": {
+   "name": "Pump rear body",
+   "group": "Power steering pump",
+   "what": "Rear cover of the pump.",
+   "how": "It closes the chambers from behind, carries the end of the shaft and leads the incoming fluid to both suction sides.",
+   "with": [
+    "co_ps_body",
+    "co_ps_cover_bolts",
+    "co_ps_oring"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_ps_cover_bolts": {
+   "name": "Rear body bolts",
+   "group": "Power steering pump",
+   "what": "Bolts round the rear cover, shown as four.",
+   "how": "They press both halves together over the O-ring against the inner pressure. They are tightened crosswise.",
+   "specs": [
+    [
+     "Number",
+     "5 on the real pump; the model shows 4",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_ps_cover",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "co_ps_oring": {
+   "name": "Body O-ring",
+   "group": "Power steering pump",
+   "what": "Thin rubber ring between the two halves.",
+   "how": "Squeezed in its groove it seals the joint. A new one belongs in whenever the pump has been open.",
+   "with": [
+    "co_ps_cover",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_ps_valve": {
+   "name": "Control valve",
+   "group": "Power steering pump",
+   "what": "Steel spool in the side bore of the body.",
+   "how": "When the engine runs fast the pump moves more fluid than the steering needs. The spool then opens a way back to the inlet. A small ball valve inside it opens when the pressure reaches its limit, as at full lock.",
+   "fails": "A sticking spool makes the steering heavy now and then.",
+   "specs": [
+    [
+     "Pump pressure",
+     "7603 to 8339 kPa (1102 to 1209 psi)",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_ps_valve_spring",
+    "co_ps_body",
+    "co_ps_connector"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ps_valve_spring": {
+   "name": "Control valve spring",
+   "group": "Power steering pump",
+   "what": "Coil spring under the control valve.",
+   "how": "It keeps the way back closed at low speed, so that all the fluid goes to the steering when one parks.",
+   "with": [
+    "co_ps_valve"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_ps_connector": {
+   "name": "Pressure connector",
+   "group": "Power steering pump",
+   "what": "Threaded fitting on top of the control valve bore.",
+   "how": "It closes the bore and is the outlet for the pressure hose. A narrow hole in it makes the pressure difference that moves the valve.",
+   "with": [
+    "co_ps_valve",
+    "co_ps_hose_pressure"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ps_switch": {
+   "name": "Steering pressure switch",
+   "group": "Power steering pump",
+   "what": "Small switch with one terminal in the top of the pump.",
+   "how": "Turning the wheel at standstill raises the pressure and closes the switch to ground. The computer then raises the idle a little, so that the engine does not stall.",
+   "wire": [
+    "sw_ps"
+   ],
+   "with": [
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_ps_suction_pipe": {
+   "name": "Suction pipe",
+   "group": "Power steering pump",
+   "what": "Short bent steel pipe with a flange on the pump.",
+   "how": "The fluid from the tank enters here without pressure. An O-ring under the flange keeps air from being sucked in.",
+   "fails": "Foam in the tank and a groaning pump show that it draws air.",
+   "with": [
+    "co_ps_hose_suction",
+    "co_ps_body"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ps_adjust_bracket": {
+   "name": "Pump swing bracket",
+   "group": "Power steering pump",
+   "what": "Steel plate on the pump with slot and adjusting bolt.",
+   "how": "The pump swings about its lower bolt. The adjusting bolt at the top moves it outwards and so tightens the belt.",
+   "with": [
+    "co_ps_bracket",
+    "co_ps_body",
+    "co_belt_ps_ac"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ps_bracket": {
+   "name": "Pump bracket",
+   "group": "Power steering pump",
+   "what": "Cast bracket on the left side of the engine.",
+   "how": "It carries pump and adjuster and holds the pulley in the plane of the front belt.",
+   "with": [
+    "co_ps_adjust_bracket",
+    "bk_block"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "co_ps_mount_bolts": {
+   "name": "Pump mounting bolts",
+   "group": "Power steering pump",
+   "what": "Long pivot bolt below and lock bolt above.",
+   "how": "Both are loosened to move the pump for the belt tension and tightened again afterwards.",
+   "specs": [
+    [
+     "Torque",
+     "27 to 40 ft·lb",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_ps_bracket",
+    "co_ps_body"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_hose_upper": {
+   "name": "Upper radiator hose",
+   "group": "Coolant hoses",
+   "what": "Thick hose from the thermostat cover at the front of the head to the car's right end of the top tank.",
+   "how": "When the thermostat opens, hot coolant goes through it from the engine to the radiator. While the engine is cold it stays cool, which is a simple test of the thermostat. The bent shape lets the engine move without pulling at the necks.",
+   "fails": "Old hoses go soft or hard, swell at the clamps and burst; oil makes them spongy.",
+   "with": [
+    "hd_thermostat_cover",
+    "co_rad_tank_top"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_hose_lower_top": {
+   "name": "Hose from pipe to water inlet",
+   "group": "Coolant hoses",
+   "what": "Short bent hose on the car's left side.",
+   "how": "It joins the steel pipe with the water inlet of the engine behind the steering pump. The water pump sucks cooled liquid through it.",
+   "fails": "Old hoses go soft or hard, swell at the clamps and burst; oil makes them spongy.",
+   "with": [
+    "co_pipe_lower",
+    "hd_water_inlet"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_pipe_lower": {
+   "name": "Lower coolant pipe",
+   "group": "Coolant hoses",
+   "what": "Steel pipe with a holder at the car's left side, between two hoses.",
+   "how": "It takes the cooled liquid up past belt and pulleys. A pipe cannot be sucked flat or rub on the belt, as a long hose could.",
+   "with": [
+    "co_hose_lower_top",
+    "co_hose_lower"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_hose_lower": {
+   "name": "Lower radiator hose",
+   "group": "Coolant hoses",
+   "what": "Hose from the left end of the bottom tank to the steel pipe.",
+   "how": "The water pump draws the cooled liquid out of the radiator through it. Flat spring clamps hold their force although rubber settles with time.",
+   "fails": "Old hoses go soft or hard, swell at the clamps and burst; oil makes them spongy.",
+   "with": [
+    "co_rad_tank_bottom",
+    "co_pipe_lower"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_tank": {
+   "name": "Coolant overflow bottle",
+   "group": "Coolant hoses",
+   "what": "White translucent bottle beside the right front wing.",
+   "how": "Hot coolant takes more room. What passes the radiator cap collects here and is sucked back when the engine cools. So the radiator stays full and air stays out. The level is read between LOW and FULL when cold.",
+   "fails": "The plastic turns yellow and brittle.",
+   "with": [
+    "co_tank_hose",
+    "co_tank_cap"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_tank_coolant": {
+   "name": "Coolant in the bottle",
+   "group": "Coolant hoses",
+   "what": "The green reserve of coolant, shown at a cold level.",
+   "how": "It is water with ethylene glycol, which lowers the freezing point, raises the boiling point and protects the aluminium. Its level rises a little when the engine is hot.",
+   "fails": "Rust colour or oil in it means neglect or a bad head gasket.",
+   "with": [
+    "co_tank"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "co_tank_cap": {
+   "name": "Bottle cap",
+   "group": "Coolant hoses",
+   "what": "Translucent cap with the hose through its middle.",
+   "how": "It keeps dirt out and holds the dip hose. It does not seal: the bottle is open to the air, the pressure is held by the radiator cap.",
+   "with": [
+    "co_tank",
+    "co_tank_hose"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_tank_hose": {
+   "name": "Overflow hose",
+   "group": "Coolant hoses",
+   "what": "Thin hose from the neck of the radiator cap to the bottom of the bottle.",
+   "how": "Coolant pushed out by the cap flows to the bottle. The hose ends below the liquid, so that on cooling coolant and not air comes back.",
+   "fails": "A crack lets in air: the bottle stays full while the radiator slowly empties.",
+   "with": [
+    "co_rad_cap",
+    "co_tank",
+    "co_tank_cap"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_hose_heater_in": {
+   "name": "Heater hose, to the heater",
+   "group": "Coolant hoses",
+   "what": "Hose from the rear of the head to the first pipe at the firewall.",
+   "how": "Hot coolant leaves the head here and flows through the heater core all the time. This car has no heater water valve: a flap in the heater box alone sets the warmth.",
+   "fails": "Hidden behind the engine it is often forgotten until it bursts.",
+   "with": [
+    "hd_head",
+    "co_heater_pipe_1"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_hose_heater_out": {
+   "name": "Heater hose, from the heater",
+   "group": "Coolant hoses",
+   "what": "Hose from the second pipe at the firewall to the steel return pipe.",
+   "how": "It brings the coolant that has given its heat to the cabin back to the engine.",
+   "fails": "Old hoses go soft or hard, swell at the clamps and burst; oil makes them spongy.",
+   "with": [
+    "co_heater_pipe_2",
+    "co_pipe_heater_return"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_pipe_heater_return": {
+   "name": "Heater return pipe",
+   "group": "Coolant hoses",
+   "what": "Thin steel pipe along the left side of the block, below the exhaust manifold.",
+   "how": "It leads the coolant from the heater forward to the inlet of the water pump, which draws it in. A rubber hose would not stand the heat of the manifold.",
+   "fails": "It rusts through from outside, or its O-ring at the front leaks.",
+   "with": [
+    "co_hose_heater_out",
+    "hd_water_inlet"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_ps_tank": {
+   "name": "Steering fluid tank",
+   "group": "Power steering lines",
+   "what": "Small round black tank with a long neck at the car's left front, beside the headlight motor and ahead of the air filter box.",
+   "how": "It holds the reserve of fluid and lets air bubbles rise out of it. The pump draws from the large side pipe, the fluid from the steering comes back by the small one.",
+   "with": [
+    "co_ps_hose_suction",
+    "co_ps_hose_return",
+    "co_ps_tank_cap"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_ps_tank_cap": {
+   "name": "Tank cap with dipstick",
+   "group": "Power steering lines",
+   "what": "Black cap with a T-shaped grip and a flat stick.",
+   "how": "The stick shows whether the fluid lies between the marks L and F. The cap lets the tank breathe as the level changes.",
+   "with": [
+    "co_ps_tank",
+    "co_ps_fluid"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_ps_fluid": {
+   "name": "Steering fluid",
+   "group": "Power steering lines",
+   "what": "The fluid in the tank.",
+   "how": "It is automatic gearbox oil. It carries the pressure from the pump to the rack, and it oils and cools the pump at the same time.",
+   "fails": "Dark and burnt smell: time to change it.",
+   "specs": [
+    [
+     "Type",
+     "ATF Dexron II or M-III",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Filling",
+     "0.80 L",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "co_ps_tank"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "co_ps_hose_suction": {
+   "name": "Suction hose",
+   "group": "Power steering lines",
+   "what": "Short wide hose from the tank back to the pump, on the left side of the engine.",
+   "how": "The pump sucks the fluid through it, so it is wide and may not be flattened. It carries no pressure.",
+   "fails": "A loose clamp drips little but lets in air: the pump groans.",
+   "with": [
+    "co_ps_tank",
+    "co_ps_suction_pipe"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_ps_hose_pressure": {
+   "name": "Pressure hose",
+   "group": "Power steering lines",
+   "what": "Strong hose with steel ends from the pump to the steering rack.",
+   "how": "It carries the fluid at up to full pump pressure to the valve of the rack. The rubber part swallows the beat of the pump and the movement of the engine.",
+   "fails": "A leak here empties the tank within minutes and sprays the exhaust.",
+   "with": [
+    "co_ps_connector",
+    "su_rack_housing"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ps_cooler_pipe": {
+   "name": "Return pipe",
+   "group": "Power steering lines",
+   "what": "Thin steel pipe from the rack forward and up to the return hose, on the left side of the engine.",
+   "how": "The fluid comes back from the rack without pressure and warm. It gives a little of its heat to the passing air before it reaches the tank.",
+   "fails": "Stone chips and salt rust it through.",
+   "with": [
+    "co_ps_hose_return",
+    "su_rack_housing"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_ps_hose_return": {
+   "name": "Return hose",
+   "group": "Power steering lines",
+   "what": "Short hose from the return pipe up to the tank.",
+   "how": "It takes the fluid without pressure back into the tank, below the surface so that it does not foam.",
+   "with": [
+    "co_ps_cooler_pipe",
+    "co_ps_tank"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_condenser": {
+   "name": "Condenser",
+   "group": "Air conditioning lines",
+   "what": "Flat aluminium heat exchanger in front of the radiator.",
+   "how": "Hot high pressure gas from the compressor enters at the top. In the flat tubes the air takes its heat, so that it turns liquid and leaves at the bottom. It gives off the heat of the cabin and the work of the compressor together.",
+   "fails": "Stones make leaks, bent fins cost cooling.",
+   "with": [
+    "co_condenser_mounts",
+    "co_rad_core",
+    "co_ac_pipe_discharge",
+    "co_ac_pipe_condenser_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_condenser_mounts": {
+   "name": "Condenser mounts",
+   "group": "Air conditioning lines",
+   "what": "Four small brackets with rubber rings.",
+   "how": "They hold the condenser in front of the radiator and let it stretch and shake without cracking a pipe.",
+   "with": [
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_drier": {
+   "name": "Receiver drier",
+   "group": "Air conditioning lines",
+   "what": "Black bottle beside the condenser at the car's right front.",
+   "how": "Liquid refrigerant collects in it, so that only liquid and no gas goes on to the expansion valve. The filling inside holds back water and dirt. Bubbles in the small window on top while cooling mean too little refrigerant.",
+   "fails": "Once the system stood open its filling is full of water, and it must be replaced.",
+   "specs": [
+    [
+     "Refrigerant",
+     "R-134a, 21.2 oz",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "with": [
+    "co_drier_core",
+    "co_drier_bracket",
+    "co_ac_pipe_liquid",
+    "co_ac_pipe_condenser_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_drier_bracket": {
+   "name": "Drier bracket",
+   "group": "Air conditioning lines",
+   "what": "Two clamps round the drier.",
+   "how": "They hold the bottle upright, because it only separates liquid from gas when it stands.",
+   "with": [
+    "co_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "co_drier_core": {
+   "name": "Drying filling",
+   "group": "Air conditioning lines",
+   "what": "Drying agent and the rising pipe inside the drier.",
+   "how": "The grains bind water, which would otherwise freeze in the expansion valve or turn into acid. The pipe takes the liquid from the very bottom.",
+   "with": [
+    "co_drier"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "co_ac_hose_discharge": {
+   "name": "Discharge hose",
+   "group": "Air conditioning lines",
+   "what": "Hose from the compressor to the pipe at the condenser.",
+   "how": "It carries hot gas at high pressure. The hose lets the engine move and dampens the beat of the compressor. The refrigerant must be drawn off by a workshop before any joint is opened.",
+   "with": [
+    "co_ac_head_rear",
+    "co_ac_pipe_discharge"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_hose_suction": {
+   "name": "Suction hose",
+   "group": "Air conditioning lines",
+   "what": "The thicker hose from the long pipe back to the compressor.",
+   "how": "It brings cold gas at low pressure from the evaporator. It is thicker, because the thin gas needs more room. When cooling works it feels cold and is wet outside.",
+   "with": [
+    "co_ac_head_rear",
+    "co_ac_pipe_suction"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_pipe_discharge": {
+   "name": "Pipe to the condenser",
+   "group": "Air conditioning lines",
+   "what": "Aluminium pipe up to the upper connection of the condenser.",
+   "how": "It leads the hot gas into the top of the condenser. It gets hot enough to burn a hand.",
+   "with": [
+    "co_ac_hose_discharge",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_pipe_condenser_drier": {
+   "name": "Pipe to the drier",
+   "group": "Air conditioning lines",
+   "what": "Thin pipe from the lower left end of the condenser along its front edge to the drier.",
+   "how": "The refrigerant is liquid here and needs little room, so the pipe is thin.",
+   "with": [
+    "co_condenser",
+    "co_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_ac_pipe_liquid": {
+   "name": "Liquid pipe",
+   "group": "Air conditioning lines",
+   "what": "Thin aluminium pipe along the right side of the engine bay to the firewall, with service valve and pressure switch.",
+   "how": "It carries warm liquid at high pressure from the drier to the expansion valve under the dash. The valve with the red cap is for the gauge of the high side.",
+   "with": [
+    "co_drier",
+    "co_ac_switch",
+    "co_evap_pipe_in"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_ac_pipe_suction": {
+   "name": "Suction pipe",
+   "group": "Air conditioning lines",
+   "what": "Thick aluminium pipe from the firewall forward along the right side.",
+   "how": "Cold gas from the evaporator flows back through it to the compressor. A foam sleeve keeps heat out near the firewall, and the blue cap covers the low side service valve.",
+   "with": [
+    "co_evap_pipe_out",
+    "co_ac_hose_suction"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_switch": {
+   "name": "Refrigerant pressure switch",
+   "group": "Air conditioning lines",
+   "what": "Switch with plug on the liquid pipe.",
+   "how": "It opens the circuit of the clutch when the pressure is too low, since then oil is missing too, or too high, before something bursts.",
+   "wire": [
+    "acps"
+   ],
+   "with": [
+    "co_ac_pipe_liquid"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_ac_clips": {
+   "name": "Pipe clips",
+   "group": "Air conditioning lines",
+   "what": "Two plastic clips with steel holders.",
+   "how": "They hold both pipes apart and off the body, so that they do not rattle or rub through.",
+   "with": [
+    "co_ac_pipe_liquid",
+    "co_ac_pipe_suction"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "co_ac_grommet": {
+   "name": "Pipe grommet",
+   "group": "Air conditioning lines",
+   "what": "Rubber plate in the firewall.",
+   "how": "Both pipes pass through it. It keeps water, fumes and noise out of the cabin and the pipes off the sharp sheet.",
+   "with": [
+    "co_ac_pipe_liquid",
+    "co_ac_pipe_suction"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_heater_case_l": {
+   "name": "Heater case, left half",
+   "group": "Heater unit",
+   "what": "Plastic half shell in the middle under the dash, driver's side.",
+   "how": "Air from the cooling unit enters the box from the right. Flaps send it through the heater core or past it, and then to the windshield, the vents or the feet. The core slides in from this side.",
+   "with": [
+    "co_heater_case_r",
+    "co_heater_core",
+    "co_heater_clips"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 14,
+   "sure": "photos"
+  },
+  "co_heater_case_r": {
+   "name": "Heater case, right half",
+   "group": "Heater unit",
+   "what": "The other half shell, with the opening towards the cooling unit.",
+   "how": "It is the inlet side: all air from outside and from the blower passes through its opening. Both halves are joined in the middle of the car with clips.",
+   "with": [
+    "co_heater_case_l",
+    "co_seal_plate_heater"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 14,
+   "sure": "photos"
+  },
+  "co_heater_seals": {
+   "name": "Outlet foam",
+   "group": "Heater unit",
+   "what": "Soft foam strips round the outlets of the heater case.",
+   "how": "They seal the case against the air ducts of the dash, so that air does not get lost behind it or whistle.",
+   "fails": "Old foam crumbles and blows black flakes out of the vents.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_case_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_heater_clips": {
+   "name": "Case clips",
+   "group": "Heater unit",
+   "what": "Steel spring clips along the joint of the case.",
+   "how": "They press the two halves together and can be levered off with a screwdriver.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_case_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_heater_core": {
+   "name": "Heater core",
+   "group": "Heater unit",
+   "what": "Small aluminium radiator in the heater case.",
+   "how": "Hot coolant from the engine always flows through it. Air pushed through its fins becomes warm. The more air the flaps let through it, the warmer the cabin.",
+   "fails": "A leak smells sweet, fogs the windshield and wets the carpet.",
+   "with": [
+    "co_heater_pipe_1",
+    "co_heater_pipe_2",
+    "co_heater_core_foam",
+    "co_door_mix_1"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 16,
+   "sure": "photos"
+  },
+  "co_heater_core_foam": {
+   "name": "Core foam",
+   "group": "Heater unit",
+   "what": "Foam frame round the heater core.",
+   "how": "It keeps the core from rattling and stops air from slipping past it.",
+   "with": [
+    "co_heater_core"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 16,
+   "sure": "photos"
+  },
+  "co_heater_pipe_1": {
+   "name": "Heater core pipe 1",
+   "group": "Heater unit",
+   "what": "Aluminium pipe from the heater core through the firewall.",
+   "how": "It brings the hot coolant from the hose behind the engine into the core. An O-ring seals it at the core, a rubber grommet at the firewall. The ribbed end holds the hose.",
+   "with": [
+    "co_heater_core",
+    "co_hose_heater_in"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_heater_pipe_2": {
+   "name": "Heater core pipe 2",
+   "group": "Heater unit",
+   "what": "Aluminium pipe from the heater core through the firewall.",
+   "how": "It leads the cooled coolant from the core back to the engine side. An O-ring seals it at the core, a rubber grommet at the firewall. The ribbed end holds the hose.",
+   "with": [
+    "co_heater_core",
+    "co_hose_heater_out"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_heater_core_cover": {
+   "name": "Core cover",
+   "group": "Heater unit",
+   "what": "Small cover on the driver's side of the heater case.",
+   "how": "With it off, the core can be pulled out sideways. It also holds the pipes at the right distance.",
+   "with": [
+    "co_heater_core",
+    "co_heater_case_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 15,
+   "sure": "photos"
+  },
+  "co_door_mix_1": {
+   "name": "Air mix flap, upper",
+   "group": "Heater unit",
+   "what": "Flap behind the heater core.",
+   "how": "Together with the lower one it divides the air between the way through the hot core and the way round it. The temperature lever on the dash moves both by a cable. Since the water always flows, a new setting works at once.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mix"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_door_mix_2": {
+   "name": "Air mix flap, lower",
+   "group": "Heater unit",
+   "what": "Second flap at the heater core, joined to the upper one by a rod.",
+   "how": "When the upper flap shuts the way past the core, this one opens the way out of it, and the other way round. So the two streams mix to the wanted warmth.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mix"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_door_defrost": {
+   "name": "Defroster flap",
+   "group": "Heater unit",
+   "what": "Flap at the top outlet towards the windshield.",
+   "how": "Open, it sends air to the inside of the windshield. The mode lever turns it through the cam plate on the left end of the case.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mode"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_door_vent": {
+   "name": "Vent flap",
+   "group": "Heater unit",
+   "what": "Flap at the outlet to the dash vents.",
+   "how": "Open, it sends air to the round vents in the dash. It is open for cooling and mostly closed for heating.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mode"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_door_foot_1": {
+   "name": "Foot flap, upper",
+   "group": "Heater unit",
+   "what": "Flap at the rear outlet towards the feet.",
+   "how": "It lets warm air down to the feet. It is moved together with the vent flap by a small rod.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mode"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_door_foot_2": {
+   "name": "Foot flap, lower",
+   "group": "Heater unit",
+   "what": "Flap at the bottom of the case.",
+   "how": "It opens the lower outlet for the feet. Warm air rises, so heating starts at the floor.",
+   "fails": "Its foam wears off with age: the air no longer stops fully.",
+   "with": [
+    "co_heater_case_l",
+    "co_heater_levers_mode"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "co_heater_levers_mode": {
+   "name": "Air direction levers",
+   "group": "Heater unit",
+   "what": "Cam plate, levers and rods on the left end of the heater case.",
+   "how": "The cable from the dash turns the cam plate. Pins on it push the levers of the flaps, each at its own time, so that one knob sets the outlets in the right order.",
+   "fails": "Dry pivots make the lever on the dash stiff.",
+   "with": [
+    "co_door_defrost",
+    "co_door_vent",
+    "co_door_foot_1",
+    "co_door_foot_2"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 13,
+   "sure": "estimate"
+  },
+  "co_heater_levers_mix": {
+   "name": "Temperature levers",
+   "group": "Heater unit",
+   "what": "Two levers with a joining rod on the right end of the case.",
+   "how": "The temperature cable pulls the upper lever, the rod takes the lower one along. So both mixing flaps always move together.",
+   "with": [
+    "co_door_mix_1",
+    "co_door_mix_2"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 13,
+   "sure": "estimate"
+  },
+  "co_evap_case_top": {
+   "name": "Cooling unit case, upper half",
+   "group": "Cooling unit",
+   "what": "Upper plastic shell between blower and heater, under the right part of the dash.",
+   "how": "All cabin air passes through it, also with the cooling off. It leads the air from the blower evenly through the evaporator.",
+   "with": [
+    "co_evap_case_bottom",
+    "co_evaporator"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_evap_case_bottom": {
+   "name": "Cooling unit case, lower half",
+   "group": "Cooling unit",
+   "what": "Lower plastic shell with the drain.",
+   "how": "Water from the air condenses on the cold evaporator and drips into this tray. It runs out through the drain at the lowest place.",
+   "with": [
+    "co_evap_case_top",
+    "co_evap_drain"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_evap_clips": {
+   "name": "Case clips",
+   "group": "Cooling unit",
+   "what": "Steel clips along the joint of the two shells.",
+   "how": "They hold the halves together, so that the evaporator can be reached without cutting anything.",
+   "with": [
+    "co_evap_case_top",
+    "co_evap_case_bottom"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_evap_drain": {
+   "name": "Drain hose",
+   "group": "Cooling unit",
+   "what": "Rubber hose from the tray through the firewall.",
+   "how": "It leads the condensed water out under the car. The puddle under a parked car on a hot day comes from here.",
+   "fails": "Blocked by leaves, the water runs onto the passenger's carpet.",
+   "with": [
+    "co_evap_case_bottom"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_evaporator": {
+   "name": "Evaporator",
+   "group": "Cooling unit",
+   "what": "Aluminium block of one folded flat tube with fins.",
+   "how": "Liquid refrigerant boils in it at low pressure and takes the heat for that from the cabin air. The air leaves cold and dry, which also clears a foggy windshield.",
+   "fails": "Dust and wet leaves on it smell musty.",
+   "with": [
+    "co_expansion_valve",
+    "co_evap_pipe_out",
+    "co_thermoswitch",
+    "co_evap_foam"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 14,
+   "sure": "photos"
+  },
+  "co_evap_foam": {
+   "name": "Evaporator foam",
+   "group": "Cooling unit",
+   "what": "Foam frame round the evaporator.",
+   "how": "It stops the air from passing beside the cold fins and keeps the metal from rattling.",
+   "with": [
+    "co_evaporator",
+    "co_evap_case_top"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_evap_pipe_out": {
+   "name": "Outlet pipe",
+   "group": "Cooling unit",
+   "what": "Thick aluminium pipe with foam from the evaporator to the firewall.",
+   "how": "The refrigerant leaves here as cold gas. The bulb of the expansion valve is clamped to it to feel its temperature.",
+   "with": [
+    "co_evaporator",
+    "co_expansion_bulb",
+    "co_ac_pipe_suction"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_evap_pipe_in": {
+   "name": "Inlet pipe",
+   "group": "Cooling unit",
+   "what": "Thin pipe from the firewall to the expansion valve.",
+   "how": "It brings the warm liquid at high pressure to the valve. Up to the valve nothing is cold yet.",
+   "with": [
+    "co_expansion_valve",
+    "co_ac_pipe_liquid"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_expansion_valve": {
+   "name": "Expansion valve",
+   "group": "Cooling unit",
+   "what": "Small brass valve at the inlet of the evaporator.",
+   "how": "It holds the high pressure back and lets only a fine spray through. Behind it the pressure is low and the refrigerant starts to boil. It opens more when the gas at the outlet gets too warm, so that the evaporator is always just filled.",
+   "fails": "Ice or dirt in it stops the flow: cooling comes and goes.",
+   "with": [
+    "co_expansion_bulb",
+    "co_evaporator",
+    "co_evap_pipe_in"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_expansion_bulb": {
+   "name": "Valve bulb and thin tube",
+   "group": "Cooling unit",
+   "what": "Small copper bulb on the outlet pipe with a thin tube to the valve.",
+   "how": "It is filled with gas. If the pipe gets warmer, the pressure in the bulb rises and pushes the valve further open.",
+   "with": [
+    "co_expansion_valve",
+    "co_evap_pipe_out"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_thermoswitch": {
+   "name": "Thermoswitch",
+   "group": "Cooling unit",
+   "what": "Switch on the upper shell with a thin feeler in the evaporator fins.",
+   "how": "When the fins come near freezing it switches the compressor off, and on again when they are warmer. Otherwise the water on them would freeze and block the air.",
+   "specs": [
+    [
+     "Opens at",
+     "0 °C",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "acth"
+   ],
+   "with": [
+    "co_evaporator"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_seal_plate_heater": {
+   "name": "Sealing frame to the heater",
+   "group": "Cooling unit",
+   "what": "Flat frame between the cooling unit and the heater case.",
+   "how": "It joins the openings of both boxes airtight. On a car without air conditioning a plain duct takes the place of the cooling unit.",
+   "with": [
+    "co_evap_case_top",
+    "co_heater_case_r"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 13,
+   "sure": "estimate"
+  },
+  "co_seal_plate_blower": {
+   "name": "Sealing frame to the blower",
+   "group": "Cooling unit",
+   "what": "Flat frame between the blower and the cooling unit.",
+   "how": "It joins the outlet of the blower to the cooling unit airtight, so that no air is lost behind the dash.",
+   "with": [
+    "co_evap_case_top",
+    "co_blower_scroll"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 12,
+   "sure": "estimate"
+  },
+  "co_blower_scroll": {
+   "name": "Blower casing",
+   "group": "Blower unit",
+   "what": "Snail shaped plastic casing at the far right under the dash.",
+   "how": "The wheel throws air outwards all round. The casing widens towards the outlet, gathers this air and turns its speed into pressure for the ducts.",
+   "with": [
+    "co_blower_wheel",
+    "co_blower_plate",
+    "co_seal_plate_blower"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_blower_plate": {
+   "name": "Inlet ring",
+   "group": "Blower unit",
+   "what": "Upper plate of the casing with a round hole and a rim.",
+   "how": "The rim leads the air into the middle of the wheel and leaves little gap, so that air does not run in a circle.",
+   "with": [
+    "co_blower_scroll",
+    "co_blower_wheel"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 12,
+   "sure": "photos"
+  },
+  "co_blower_intake": {
+   "name": "Intake box",
+   "group": "Blower unit",
+   "what": "Upper box with the opening to the outside air on top and the grid to the cabin.",
+   "how": "Fresh air falls in from the cowl in front of the windshield. Through the grid the blower can draw air from the cabin instead. The grid keeps paper and leaves off the wheel.",
+   "with": [
+    "co_door_recirc",
+    "co_blower_seal",
+    "co_blower_plate"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_blower_seal": {
+   "name": "Intake seal",
+   "group": "Blower unit",
+   "what": "Foam ring on top of the intake box.",
+   "how": "It seals the box against the opening in the cowl, so that rain and air from the engine bay stay out.",
+   "with": [
+    "co_blower_intake"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_door_recirc": {
+   "name": "Fresh air flap",
+   "group": "Blower unit",
+   "what": "Flap in the intake box.",
+   "how": "In one end position it closes the grid and lets in fresh air. In the other it closes the fresh air opening and the cabin air goes round, which cools faster on a hot day.",
+   "with": [
+    "co_blower_intake",
+    "co_blower_lever"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 13,
+   "sure": "photos"
+  },
+  "co_blower_lever": {
+   "name": "Fresh air lever",
+   "group": "Blower unit",
+   "what": "Lever at the side of the intake box with the clamp for its cable.",
+   "how": "The slide in the dash pulls it by a cable and it turns the flap. It is moved by hand, so it stays as it was when the engine is switched off.",
+   "with": [
+    "co_door_recirc"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_blower_wheel": {
+   "name": "Blower wheel",
+   "group": "Blower unit",
+   "what": "Plastic drum with many small curved blades.",
+   "how": "It sucks air into its middle from above and throws it out through the blades. Such a wheel is quiet and pushes well against the narrow ducts.",
+   "fails": "Leaves in it make it tick and shake.",
+   "wire": [
+    "blower"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.5,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     -0.546,
+     0.527,
+     0.545
+    ]
+   },
+   "with": [
+    "co_blower_armature",
+    "co_blower_scroll",
+    "co_blower_nut"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_blower_nut": {
+   "name": "Wheel nut",
+   "group": "Blower unit",
+   "what": "Small nut on top of the hub.",
+   "how": "It holds the wheel on the flat of the motor shaft. The wheel comes out downwards together with the motor.",
+   "ride": "co_blower_wheel",
+   "with": [
+    "co_blower_wheel"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_blower_motor": {
+   "name": "Blower motor",
+   "group": "Blower unit",
+   "what": "Direct current motor under the casing, with flange, plug and a small cooling tube.",
+   "how": "It stands upright and turns the wheel above it. Its plus comes from the heater fuse. The fan switch joins its minus side to ground, directly for full speed or through the resistor. The tube leads some of the blown air through the motor to cool it.",
+   "fails": "Squeaking in the cold: dry bushes.",
+   "wire": [
+    "blower"
+   ],
+   "with": [
+    "co_blower_wheel",
+    "co_blower_screws",
+    "co_blower_resistor"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "co_blower_screws": {
+   "name": "Motor screws",
+   "group": "Blower unit",
+   "what": "Three screws from below.",
+   "how": "With them out, motor and wheel drop out downwards, without taking the dash apart.",
+   "with": [
+    "co_blower_motor"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "co_blower_armature": {
+   "name": "Blower motor armature",
+   "group": "Blower unit",
+   "what": "Turning part of the motor with windings and commutator.",
+   "how": "Current through the windings pulls the iron round between the magnets. With less voltage it turns more slowly.",
+   "wire": [
+    "blower"
+   ],
+   "ride": "co_blower_wheel",
+   "with": [
+    "co_blower_brushes",
+    "co_blower_magnets",
+    "co_blower_wheel"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "co_blower_magnets": {
+   "name": "Blower motor magnets",
+   "group": "Blower unit",
+   "what": "Two curved magnets in the motor case.",
+   "how": "They make the steady field for the armature, so that the motor needs no field current.",
+   "with": [
+    "co_blower_motor",
+    "co_blower_armature"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "estimate"
+  },
+  "co_blower_brushes": {
+   "name": "Blower motor brushes",
+   "group": "Blower unit",
+   "what": "Two carbon blocks in brass guides near the bottom of the motor.",
+   "how": "They bring the current into the commutator while it turns. They wear slowly, faster when the blower always runs at full speed.",
+   "fails": "Worn, the blower works only after a knock from below.",
+   "with": [
+    "co_blower_armature"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 11,
+   "sure": "estimate"
+  },
+  "co_blower_resistor": {
+   "name": "Blower resistor",
+   "group": "Blower unit",
+   "what": "Plate with three wire coils in the air stream and the plugs below.",
+   "how": "The fan switch puts three, two, one or none of the coils in line with the motor. Each takes some of the voltage, so the motor runs slower. The coils get hot and the blown air cools them; a thermal fuse opens if it stops.",
+   "fails": "Burnt through, only the highest speed still works.",
+   "wire": [
+    "br1",
+    "br2",
+    "br3"
+   ],
+   "with": [
+    "co_blower_motor",
+    "co_blower_scroll"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "photos"
+  }
+ }
+}

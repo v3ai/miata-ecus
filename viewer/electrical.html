@@ -511,6 +511,7 @@ function frame(t) {
   if (t - drawn > 90) { drawn = t; ui(); }
 }
 requestAnimationFrame(frame);
+if (BY[params.get('part')]) { pick(params.get('part')); $('pk-go')?.click(); }          // a link from car.html
 if (params.get('view') === 'board') show('board');
 window.sim = {get s() { return s; }, get flow() { return flow; }, show, pick, get frames() { return drawn; }};   // for the tests
 </script>

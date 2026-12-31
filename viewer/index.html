@@ -286,6 +286,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
         <p id="subtitle"></p>
         <p class="sale" id="sale"></p>
         <button type="button" class="btn sim-open" id="sim-open">Car electrics simulator</button>
+        <a class="btn sim-open" id="car-open" href="car.html">The whole car in 3D</a>
         <details class="facts">
           <summary>Specifications</summary>
           <dl class="kv" id="specs"></dl>
@@ -909,6 +910,7 @@ function renderModel(){
   const M = model();
   for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', b.dataset.y === year);
   $('sim-open').classList.toggle('other', year !== '9697'); $('sim-open').textContent = year === '9697' ? 'Car electrics simulator' : 'See the electrics of a 1996–97 car work';
+  $('car-open').classList.toggle('other', year !== '9697'); $('car-open').textContent = year === '9697' ? 'The whole car in 3D' : 'See a whole 1996–97 car in 3D';
   document.title = M.page + ' – Singularity Boards';
   $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');

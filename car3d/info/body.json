@@ -1,0 +1,1756 @@
+{
+ "parts": {
+  "bd_hood_skin": {
+   "name": "Bonnet outer panel",
+   "group": "Bonnet",
+   "what": "The painted top of the bonnet, one stamped sheet with a low bulge along its middle.",
+   "how": "The sheet alone would drum and bend. Its edge is folded over the inner frame all round, which makes the two sheets one stiff shell. The bulge gives height over the cam cover and stiffens the middle.",
+   "off": [
+    0.0,
+    -0.2873,
+    0.9578
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_frame",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_bumper_cover_f"
+   ],
+   "fails": "Stone chips at the front edge, dents from closing it by pressing with the hands.",
+   "specs": [
+    [
+     "Front edge at the middle",
+     "609 mm ahead of the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap to the wings",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "hood",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0.665,
+     0.803
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  },
+  "bd_hood_frame": {
+   "name": "Bonnet inner frame",
+   "group": "Bonnet",
+   "what": "The stamped inner panel with two long slanting ribs and shallow pockets.",
+   "how": "The deep ribs run from the latch to the rear corners, so the pull of the latch and the push of the hinges are spread over the whole bonnet. The pockets touch the outer skin through dots of soft sealer, which stops it drumming.",
+   "off": [
+    0.0,
+    0.1961,
+    -0.9806
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_hood_skin",
+    "bd_hood_striker"
+   ],
+   "ride": "hood"
+  },
+  "bd_hood_hinge_arm_l": {
+   "name": "Bonnet hinge arm, left",
+   "group": "Bonnet",
+   "what": "Bent steel arm bolted to the bonnet near its rear corner.",
+   "how": "It carries the bonnet on a single pin. The slots around its bolts let the panel be shifted until its gaps are even on both sides.",
+   "off": [
+    0.4558,
+    0.5698,
+    0.6838
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_hood_hinge_base_l",
+    "bd_hood_frame"
+   ],
+   "fails": "Rusty pins squeak and make the bonnet twist when it is lifted.",
+   "ride": "hood"
+  },
+  "bd_hood_hinge_arm_r": {
+   "name": "Bonnet hinge arm, right",
+   "group": "Bonnet",
+   "what": "Bent steel arm bolted to the bonnet near its rear corner.",
+   "how": "It carries the bonnet on a single pin. The slots around its bolts let the panel be shifted until its gaps are even on both sides.",
+   "off": [
+    -0.4558,
+    0.5698,
+    0.6838
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_hood_hinge_base_r",
+    "bd_hood_frame"
+   ],
+   "fails": "Rusty pins squeak and make the bonnet twist when it is lifted.",
+   "ride": "hood"
+  },
+  "bd_hood_hinge_base_l": {
+   "name": "Bonnet hinge bracket, left",
+   "group": "Bonnet",
+   "what": "Bracket with the hinge pin, bolted to the body below the windscreen.",
+   "how": "The pins of both sides share one line across the car. The bonnet turns around that line, so its front rises while its rear edge stays close to the cowl.",
+   "off": [
+    0.6202,
+    0.7442,
+    0.2481
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_hood_hinge_arm_l"
+   ]
+  },
+  "bd_hood_hinge_base_r": {
+   "name": "Bonnet hinge bracket, right",
+   "group": "Bonnet",
+   "what": "Bracket with the hinge pin, bolted to the body below the windscreen.",
+   "how": "The pins of both sides share one line across the car. The bonnet turns around that line, so its front rises while its rear edge stays close to the cowl.",
+   "off": [
+    -0.6202,
+    0.7442,
+    0.2481
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_hood_hinge_arm_r"
+   ]
+  },
+  "bd_hood_striker": {
+   "name": "Bonnet striker",
+   "group": "Bonnet",
+   "what": "A steel loop on the underside of the bonnet at the front.",
+   "how": "When the bonnet drops the loop falls into the slot of the latch and turns its hook, which then holds the loop. Its plate can be moved to set how tightly the bonnet closes.",
+   "off": [
+    0.0,
+    -0.3714,
+    0.9285
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_hood_latch",
+    "bd_hood_frame"
+   ],
+   "ride": "hood"
+  },
+  "bd_hood_latch": {
+   "name": "Bonnet latch",
+   "group": "Bonnet",
+   "what": "The spring-loaded hook that holds the bonnet shut, in the middle of the front.",
+   "how": "The hook snaps over the striker. A cable from the handle in the car pulls the pawl aside, the spring turns the hook back, and the bonnet jumps up a finger width.",
+   "off": [
+    0.0,
+    -0.9806,
+    0.1961
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_hood_striker",
+    "bd_hood_safety_hook"
+   ],
+   "fails": "Without grease the hook sticks half open and the bonnet can rattle."
+  },
+  "bd_hood_safety_hook": {
+   "name": "Bonnet safety hook",
+   "group": "Bonnet",
+   "what": "A second hook with a finger lever.",
+   "how": "If the main latch lets go on the road, this hook still catches the loop and stops the wind from throwing the bonnet against the windscreen. It has to be pushed by hand.",
+   "off": [
+    0.0,
+    -0.9578,
+    0.2873
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_hood_latch"
+   ]
+  },
+  "bd_hood_prop": {
+   "name": "Bonnet prop rod",
+   "group": "Bonnet",
+   "what": "A thin steel rod that lies across the front of the engine bay.",
+   "how": "One end turns in a plastic bush. To hold the bonnet open the rod is swung up and its bent tip is put into a hole of the inner frame. It is shown lying in its rest place.",
+   "off": [
+    0.0,
+    -0.4472,
+    0.8944
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_hood_prop_clip"
+   ]
+  },
+  "bd_hood_prop_clip": {
+   "name": "Prop rod bush and clip",
+   "group": "Bonnet",
+   "what": "The plastic bush the rod turns in, and the clip that keeps it quiet.",
+   "how": "Plastic between rod and body stops rattles and saves the paint. The clip grips the rod when it is pressed down after use.",
+   "off": [
+    0.0,
+    -0.5145,
+    0.8575
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_hood_prop"
+   ],
+   "fails": "Old clips turn brittle and break, then the rod rattles."
+  },
+  "bd_nose_shield": {
+   "name": "Bonnet front cover strip",
+   "group": "Bonnet",
+   "what": "A black plastic sheet between the bumper cover and the radiator support, under the bonnet.",
+   "how": "It closes the hole behind the edge of the flexible cover. Air from the mouth then has to go through the radiator and cannot escape upwards under the bonnet.",
+   "off": [
+    0.0,
+    -0.3714,
+    0.9285
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_hood_skin"
+   ]
+  },
+  "bd_lid_l": {
+   "name": "Headlight lid, left",
+   "group": "Headlights",
+   "what": "The painted lid over the retracted headlight.",
+   "how": "It is screwed to the lamp frame and swings up with it. Shut, it continues the shape of the bonnet and wing, so its height is set with shims until the edges are level.",
+   "off": [
+    0.1761,
+    -0.4402,
+    0.8805
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_lid_frame_l",
+    "bd_hood_skin",
+    "bd_wing_f_l"
+   ],
+   "fails": "A lid that stands proud on one side usually has a bent lamp frame.",
+   "specs": [
+    [
+     "Hinge line",
+     "285 mm ahead of the front axle, 690 mm high",
+     "Mazda elevation drawing 1995"
+    ],
+    [
+     "Travel",
+     "50 degrees",
+     "matched to photographs of the raised lamp"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "lids",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     -0.33,
+     0.717
+    ],
+    "deg": [
+     0,
+     -54
+    ],
+    "ease": "crank"
+   }
+  },
+  "bd_lid_r": {
+   "name": "Headlight lid, right",
+   "group": "Headlights",
+   "what": "The painted lid over the retracted headlight.",
+   "how": "It is screwed to the lamp frame and swings up with it. Shut, it continues the shape of the bonnet and wing, so its height is set with shims until the edges are level.",
+   "off": [
+    -0.1761,
+    -0.4402,
+    0.8805
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_lid_frame_r",
+    "bd_hood_skin",
+    "bd_wing_f_r"
+   ],
+   "fails": "A lid that stands proud on one side usually has a bent lamp frame.",
+   "specs": [
+    [
+     "Hinge line",
+     "285 mm ahead of the front axle, 690 mm high",
+     "Mazda elevation drawing 1995"
+    ],
+    [
+     "Travel",
+     "50 degrees",
+     "matched to photographs of the raised lamp"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "lids",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     -0.33,
+     0.717
+    ],
+    "deg": [
+     0,
+     -54
+    ],
+    "ease": "crank"
+   }
+  },
+  "bd_lid_frame_l": {
+   "name": "Headlight lid inner panel, left",
+   "group": "Headlights",
+   "what": "The thin inner stamping that stiffens the lid.",
+   "how": "A flat lid would flutter in the wind when raised. The outer sheet is folded over this inner one, and the lamp frame is screwed to it.",
+   "off": [
+    0.1826,
+    -0.3651,
+    0.9129
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_lid_l"
+   ],
+   "ride": "lids"
+  },
+  "bd_lid_frame_r": {
+   "name": "Headlight lid inner panel, right",
+   "group": "Headlights",
+   "what": "The thin inner stamping that stiffens the lid.",
+   "how": "A flat lid would flutter in the wind when raised. The outer sheet is folded over this inner one, and the lamp frame is screwed to it.",
+   "off": [
+    -0.1826,
+    -0.3651,
+    0.9129
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_lid_r"
+   ],
+   "ride": "lids"
+  },
+  "bd_bumper_cover_f": {
+   "name": "Front bumper cover",
+   "group": "Front bumper",
+   "what": "The whole nose in one flexible piece, with the air mouth and the holes for the turn lamps and side markers.",
+   "how": "It is moulded from soft plastic and painted with flexible paint. It carries no load itself and springs back after a light touch. The mouth feeds the radiator, and its lower lip is rounded inwards as a duct.",
+   "off": [
+    0.0,
+    -0.9988,
+    0.0499
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_beam_f",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_nose_shield"
+   ],
+   "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
+   "specs": [
+    [
+     "Front overhang",
+     "805 mm",
+     "Mazda brochure 1995"
+    ],
+    [
+     "Width of the mouth",
+     "780 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_beam_f": {
+   "name": "Front bumper beam",
+   "group": "Front bumper",
+   "what": "The stiff bar behind the soft cover.",
+   "how": "It spreads the push of a bump over both mounts, so that a narrow post does not only hit the radiator. Its hollow section bends slowly and takes up energy.",
+   "off": [
+    0.0,
+    -0.995,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_beam_stay_f_l",
+    "bd_beam_stay_f_r"
+   ]
+  },
+  "bd_beam_stay_f_l": {
+   "name": "Front beam mount, left",
+   "group": "Front bumper",
+   "what": "Steel bracket between the beam and the front of the body.",
+   "how": "The bracket holds the beam at the right distance from the body. In a harder bump it folds first, so it can be exchanged before the body has to be straightened.",
+   "off": [
+    0.286,
+    -0.9535,
+    0.0953
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_beam_f"
+   ]
+  },
+  "bd_beam_stay_f_r": {
+   "name": "Front beam mount, right",
+   "group": "Front bumper",
+   "what": "Steel bracket between the beam and the front of the body.",
+   "how": "The bracket holds the beam at the right distance from the body. In a harder bump it folds first, so it can be exchanged before the body has to be straightened.",
+   "off": [
+    -0.286,
+    -0.9535,
+    0.0953
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_beam_f"
+   ]
+  },
+  "bd_wing_f_l": {
+   "name": "Front wing, left",
+   "group": "Outer panels",
+   "what": "The outer panel over the front wheel, bolted on.",
+   "how": "It is held by screws along the engine bay, at the door post and at the sill, so it can be exchanged without welding. The groove along its side lines up with the door and gives the sheet stiffness.",
+   "off": [
+    0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_skin",
+    "bd_door_skin_l",
+    "bd_bumper_cover_f",
+    "bd_sill_l"
+   ],
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
+   "specs": [
+    [
+     "Half width at the groove",
+     "822 mm",
+     "Mazda width 1675 mm and photographs"
+    ]
+   ]
+  },
+  "bd_wing_f_r": {
+   "name": "Front wing, right",
+   "group": "Outer panels",
+   "what": "The outer panel over the front wheel, bolted on.",
+   "how": "It is held by screws along the engine bay, at the door post and at the sill, so it can be exchanged without welding. The groove along its side lines up with the door and gives the sheet stiffness.",
+   "off": [
+    -0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_hood_skin",
+    "bd_door_skin_r",
+    "bd_bumper_cover_f",
+    "bd_sill_r"
+   ],
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
+   "specs": [
+    [
+     "Half width at the groove",
+     "822 mm",
+     "Mazda width 1675 mm and photographs"
+    ]
+   ]
+  },
+  "bd_sill_l": {
+   "name": "Outer sill skin, left",
+   "group": "Outer panels",
+   "what": "The strip under the door between the two wheels.",
+   "how": "It closes the box section that carries the car in place of a roof. A rough, stone-proof coating covers it because the front wheels throw gravel against it.",
+   "off": [
+    0.9439,
+    0.0,
+    -0.3304
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_l",
+    "bd_wing_f_l",
+    "bd_quarter_l"
+   ],
+   "fails": "Blocked soft-top drains fill the sill with water and it rusts from the inside, first ahead of the rear wheel."
+  },
+  "bd_sill_r": {
+   "name": "Outer sill skin, right",
+   "group": "Outer panels",
+   "what": "The strip under the door between the two wheels.",
+   "how": "It closes the box section that carries the car in place of a roof. A rough, stone-proof coating covers it because the front wheels throw gravel against it.",
+   "off": [
+    -0.9439,
+    0.0,
+    -0.3304
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_r",
+    "bd_wing_f_r",
+    "bd_quarter_r"
+   ],
+   "fails": "Blocked soft-top drains fill the sill with water and it rusts from the inside, first ahead of the rear wheel."
+  },
+  "bd_door_skin_l": {
+   "name": "Door outer panel, left",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_shell_l",
+    "bd_wing_f_l",
+    "bd_quarter_l",
+    "bd_door_handle_l"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Length at the groove",
+     "1114 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_l",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  },
+  "bd_door_skin_r": {
+   "name": "Door outer panel, right",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    -0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_shell_r",
+    "bd_wing_f_r",
+    "bd_quarter_r",
+    "bd_door_handle_r"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Length at the groove",
+     "1114 mm",
+     "Photographs of 1996-97 cars, solved cameras"
+    ],
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_r",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     -0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     62
+    ]
+   }
+  },
+  "bd_door_shell_l": {
+   "name": "Door inner shell, left",
+   "group": "Doors",
+   "what": "The deep inner stamping with openings for the loudspeaker, window regulator and latch.",
+   "how": "It gives the door its depth and stiffness, and carries hinges, latch and window. Its openings let a hand reach the parts inside and are covered with a sheet that keeps water out.",
+   "off": [
+    0.9988,
+    0.0,
+    0.0499
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_l",
+    "bd_door_beam_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_shell_r": {
+   "name": "Door inner shell, right",
+   "group": "Doors",
+   "what": "The deep inner stamping with openings for the loudspeaker, window regulator and latch.",
+   "how": "It gives the door its depth and stiffness, and carries hinges, latch and window. Its openings let a hand reach the parts inside and are covered with a sheet that keeps water out.",
+   "off": [
+    -0.9988,
+    0.0,
+    0.0499
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_r",
+    "bd_door_beam_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_beam_l": {
+   "name": "Side impact beam, left",
+   "group": "Doors",
+   "what": "A folded steel beam lengthwise inside the door.",
+   "how": "In a side crash it passes the push from the middle of the door to the hinges and the latch, where the body is strong. The deep folds keep it from buckling.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_l",
+    "bd_door_skin_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_beam_r": {
+   "name": "Side impact beam, right",
+   "group": "Doors",
+   "what": "A folded steel beam lengthwise inside the door.",
+   "how": "In a side crash it passes the push from the middle of the door to the hinges and the latch, where the body is strong. The deep folds keep it from buckling.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_r",
+    "bd_door_skin_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_hinge_body_low_l": {
+   "name": "Door hinge, lower, body half, left",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the door post, with its pin.",
+   "how": "It holds the pin upright. The bolts pass through large holes, so that the door can be moved fore and aft and up and down until its gaps are even.",
+   "off": [
+    0.53,
+    -0.848,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_leaf_low_l"
+   ],
+   "fails": "Worn pins let the open door drop, and it then has to be lifted to close."
+  },
+  "bd_door_hinge_body_low_r": {
+   "name": "Door hinge, lower, body half, right",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the door post, with its pin.",
+   "how": "It holds the pin upright. The bolts pass through large holes, so that the door can be moved fore and aft and up and down until its gaps are even.",
+   "off": [
+    -0.53,
+    -0.848,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_leaf_low_r"
+   ],
+   "fails": "Worn pins let the open door drop, and it then has to be lifted to close."
+  },
+  "bd_door_hinge_leaf_low_l": {
+   "name": "Door hinge, lower, door half, left",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the front face of the door.",
+   "how": "Its two eyes sit above and below the eye of the body half on the same pin. Both hinges share one line, otherwise the door would bind.",
+   "off": [
+    0.848,
+    -0.53,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_body_low_l",
+    "bd_door_shell_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_hinge_leaf_low_r": {
+   "name": "Door hinge, lower, door half, right",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the front face of the door.",
+   "how": "Its two eyes sit above and below the eye of the body half on the same pin. Both hinges share one line, otherwise the door would bind.",
+   "off": [
+    -0.848,
+    -0.53,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_body_low_r",
+    "bd_door_shell_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_hinge_body_up_l": {
+   "name": "Door hinge, upper, body half, left",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the door post, with its pin.",
+   "how": "It holds the pin upright. The bolts pass through large holes, so that the door can be moved fore and aft and up and down until its gaps are even.",
+   "off": [
+    0.53,
+    -0.848,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_leaf_up_l"
+   ],
+   "fails": "Worn pins let the open door drop, and it then has to be lifted to close."
+  },
+  "bd_door_hinge_body_up_r": {
+   "name": "Door hinge, upper, body half, right",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the door post, with its pin.",
+   "how": "It holds the pin upright. The bolts pass through large holes, so that the door can be moved fore and aft and up and down until its gaps are even.",
+   "off": [
+    -0.53,
+    -0.848,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_leaf_up_r"
+   ],
+   "fails": "Worn pins let the open door drop, and it then has to be lifted to close."
+  },
+  "bd_door_hinge_leaf_up_l": {
+   "name": "Door hinge, upper, door half, left",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the front face of the door.",
+   "how": "Its two eyes sit above and below the eye of the body half on the same pin. Both hinges share one line, otherwise the door would bind.",
+   "off": [
+    0.848,
+    -0.53,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_body_up_l",
+    "bd_door_shell_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_hinge_leaf_up_r": {
+   "name": "Door hinge, upper, door half, right",
+   "group": "Doors",
+   "what": "The half of the hinge bolted to the front face of the door.",
+   "how": "Its two eyes sit above and below the eye of the body half on the same pin. Both hinges share one line, otherwise the door would bind.",
+   "off": [
+    -0.848,
+    -0.53,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_hinge_body_up_r",
+    "bd_door_shell_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_check_l": {
+   "name": "Door check strap, left",
+   "group": "Doors",
+   "what": "A steel strap from the door post into the door.",
+   "how": "The strap slides through a spring clamp in the door. Notches in it hold the door part open, and the rubber stop at its end keeps it from hitting the wing.",
+   "off": [
+    0.5976,
+    -0.7171,
+    0.3586
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_shell_l"
+   ],
+   "fails": "A dry strap creaks, a worn one lets the door swing shut on a slope."
+  },
+  "bd_door_check_r": {
+   "name": "Door check strap, right",
+   "group": "Doors",
+   "what": "A steel strap from the door post into the door.",
+   "how": "The strap slides through a spring clamp in the door. Notches in it hold the door part open, and the rubber stop at its end keeps it from hitting the wing.",
+   "off": [
+    -0.5976,
+    -0.7171,
+    0.3586
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_shell_r"
+   ],
+   "fails": "A dry strap creaks, a worn one lets the door swing shut on a slope."
+  },
+  "bd_door_latch_l": {
+   "name": "Door latch, left",
+   "group": "Doors",
+   "what": "The lock mechanism at the rear edge of the door.",
+   "how": "A fork turns around the striker on the body when the door closes, and a pawl drops in behind it. The handles only lift the pawl. The lock disconnects the handles from it.",
+   "off": [
+    0.6,
+    0.8,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bd_door_striker_l",
+    "bd_door_handle_rod_l"
+   ],
+   "fails": "Old grease keeps the pawl from dropping in, and the door springs open again.",
+   "ride": "door_l"
+  },
+  "bd_door_latch_r": {
+   "name": "Door latch, right",
+   "group": "Doors",
+   "what": "The lock mechanism at the rear edge of the door.",
+   "how": "A fork turns around the striker on the body when the door closes, and a pawl drops in behind it. The handles only lift the pawl. The lock disconnects the handles from it.",
+   "off": [
+    -0.6,
+    0.8,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bd_door_striker_r",
+    "bd_door_handle_rod_r"
+   ],
+   "fails": "Old grease keeps the pawl from dropping in, and the door springs open again.",
+   "ride": "door_r"
+  },
+  "bd_door_striker_l": {
+   "name": "Door striker, left",
+   "group": "Doors",
+   "what": "A steel loop on the rear door post.",
+   "how": "The latch grips this loop. It carries part of the door in the closed position and is moved a little to set how flush and how tightly the door closes.",
+   "off": [
+    0.7071,
+    -0.7071,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_latch_l"
+   ]
+  },
+  "bd_door_striker_r": {
+   "name": "Door striker, right",
+   "group": "Doors",
+   "what": "A steel loop on the rear door post.",
+   "how": "The latch grips this loop. It carries part of the door in the closed position and is moved a little to set how flush and how tightly the door closes.",
+   "off": [
+    -0.7071,
+    -0.7071,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_latch_r"
+   ]
+  },
+  "bd_door_handle_l": {
+   "name": "Outer door handle frame, left",
+   "group": "Doors",
+   "what": "The slim oval cup set into the door.",
+   "how": "It lets the fingers reach behind the lever while nothing sticks out of the door. The rounded frame hides the cut edge of the sheet.",
+   "off": [
+    0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_l",
+    "bd_door_lock_l",
+    "bd_door_skin_l"
+   ],
+   "fails": "The bright finish pits and peels with age.",
+   "ride": "door_l"
+  },
+  "bd_door_handle_r": {
+   "name": "Outer door handle frame, right",
+   "group": "Doors",
+   "what": "The slim oval cup set into the door.",
+   "how": "It lets the fingers reach behind the lever while nothing sticks out of the door. The rounded frame hides the cut edge of the sheet.",
+   "off": [
+    -0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_lever_r",
+    "bd_door_lock_r",
+    "bd_door_skin_r"
+   ],
+   "fails": "The bright finish pits and peels with age.",
+   "ride": "door_r"
+  },
+  "bd_door_handle_lever_l": {
+   "name": "Outer door handle lever, left",
+   "group": "Doors",
+   "what": "The small lever in the cup that is pulled to open the door.",
+   "how": "It turns on a pin at its front end. Pulling it moves a rod inside the door, and the rod lifts the pawl of the latch.",
+   "off": [
+    0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_handle_rod_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_handle_lever_r": {
+   "name": "Outer door handle lever, right",
+   "group": "Doors",
+   "what": "The small lever in the cup that is pulled to open the door.",
+   "how": "It turns on a pin at its front end. Pulling it moves a rod inside the door, and the rod lifts the pawl of the latch.",
+   "off": [
+    -0.9889,
+    0.0,
+    0.1483
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_handle_rod_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_lock_l": {
+   "name": "Door lock cylinder, left",
+   "group": "Doors",
+   "what": "The key cylinder at the rear end of the handle.",
+   "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
+   "off": [
+    0.9889,
+    0.1483,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_l",
+    "bd_door_handle_rod_l"
+   ],
+   "ride": "door_l"
+  },
+  "bd_door_lock_r": {
+   "name": "Door lock cylinder, right",
+   "group": "Doors",
+   "what": "The key cylinder at the rear end of the handle.",
+   "how": "The right key pushes small plates level with the barrel so that it can turn. Its arm then moves the locking lever of the latch through a rod.",
+   "off": [
+    -0.9889,
+    0.1483,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_door_handle_r",
+    "bd_door_handle_rod_r"
+   ],
+   "ride": "door_r"
+  },
+  "bd_door_handle_rod_l": {
+   "name": "Handle and lock rods, left",
+   "group": "Doors",
+   "what": "Two thin rods from the handle and the lock cylinder to the latch.",
+   "how": "They turn the small movement at the outside of the door into a push at the latch. Plastic clips hold their ends and keep them from rattling.",
+   "off": [
+    0.7379,
+    0.527,
+    0.4216
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_latch_l",
+    "bd_door_handle_lever_l"
+   ],
+   "fails": "When a plastic clip breaks the handle moves but the door stays shut.",
+   "ride": "door_l"
+  },
+  "bd_door_handle_rod_r": {
+   "name": "Handle and lock rods, right",
+   "group": "Doors",
+   "what": "Two thin rods from the handle and the lock cylinder to the latch.",
+   "how": "They turn the small movement at the outside of the door into a push at the latch. Plastic clips hold their ends and keep them from rattling.",
+   "off": [
+    -0.7379,
+    0.527,
+    0.4216
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_door_latch_r",
+    "bd_door_handle_lever_r"
+   ],
+   "fails": "When a plastic clip breaks the handle moves but the door stays shut.",
+   "ride": "door_r"
+  },
+  "bd_quarter_l": {
+   "name": "Rear quarter panel, left",
+   "group": "Outer panels",
+   "what": "The large rear side panel, from the door to the tail lamp.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial.",
+   "off": [
+    0.9701,
+    0.1455,
+    0.194
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_skin_l",
+    "bd_trunk_skin",
+    "bd_bumper_cover_r",
+    "bd_sill_l"
+   ],
+   "fails": "Rust at the lower front corner, where the sill joins.",
+   "specs": [
+    [
+     "Rear axle to tail",
+     "880 mm",
+     "Mazda brochure 1995"
+    ]
+   ]
+  },
+  "bd_quarter_r": {
+   "name": "Rear quarter panel, right",
+   "group": "Outer panels",
+   "what": "The large rear side panel, from the door to the tail lamp.",
+   "how": "It is welded to the body and carries load, unlike the front wing. The one on the left holds the fuel door, the one on the right the aerial.",
+   "off": [
+    -0.9701,
+    0.1455,
+    0.194
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_door_skin_r",
+    "bd_trunk_skin",
+    "bd_bumper_cover_r",
+    "bd_sill_r"
+   ],
+   "fails": "Rust at the lower front corner, where the sill joins.",
+   "specs": [
+    [
+     "Rear axle to tail",
+     "880 mm",
+     "Mazda brochure 1995"
+    ]
+   ]
+  },
+  "bd_rear_deck": {
+   "name": "Rear deck panel",
+   "group": "Outer panels",
+   "what": "The narrow painted strip between the soft top and the boot lid.",
+   "how": "It ties the two rear quarters together behind the soft top. The boot hinges sit below it, and its front edge carries the rubber rail of the soft top.",
+   "off": [
+    0.0,
+    -0.1961,
+    0.9806
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin",
+    "bd_quarter_l",
+    "bd_quarter_r"
+   ]
+  },
+  "bd_trunk_skin": {
+   "name": "Boot lid outer panel",
+   "group": "Boot lid",
+   "what": "The painted lid with its tail face, lamp slot and plate recess.",
+   "how": "Top and tail are one sheet with a tight bend, which makes it stiff. The step from lamp to lamp and the recess for the plate stiffen the flat tail face.",
+   "off": [
+    0.0,
+    0.4104,
+    0.9119
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_trunk_frame",
+    "bd_quarter_l",
+    "bd_quarter_r",
+    "bd_bumper_cover_r"
+   ],
+   "specs": [
+    [
+     "Tail face at lamp height",
+     "3028 mm behind the front axle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "trunk",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.36,
+     0.81
+    ],
+    "deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "bd_trunk_frame": {
+   "name": "Boot lid inner frame",
+   "group": "Boot lid",
+   "what": "The stamped inner panel with a border and three ribs.",
+   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the latch and pass the forces between them.",
+   "off": [
+    0.0,
+    0.2873,
+    -0.9578
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin",
+    "bd_trunk_striker"
+   ],
+   "ride": "trunk"
+  },
+  "bd_trunk_hinge_l": {
+   "name": "Boot lid hinge arm, left",
+   "group": "Boot lid",
+   "what": "A curved arm, often called a gooseneck.",
+   "how": "The bend lets the arm reach around the edge of the body, so that the lid can swing far up although its pivot lies hidden inside the boot.",
+   "off": [
+    0.5883,
+    -0.1961,
+    -0.7845
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_hinge_base_l",
+    "bd_trunk_bar_l"
+   ],
+   "ride": "trunk"
+  },
+  "bd_trunk_hinge_r": {
+   "name": "Boot lid hinge arm, right",
+   "group": "Boot lid",
+   "what": "A curved arm, often called a gooseneck.",
+   "how": "The bend lets the arm reach around the edge of the body, so that the lid can swing far up although its pivot lies hidden inside the boot.",
+   "off": [
+    -0.5883,
+    -0.1961,
+    -0.7845
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_hinge_base_r",
+    "bd_trunk_bar_r"
+   ],
+   "ride": "trunk"
+  },
+  "bd_trunk_hinge_base_l": {
+   "name": "Boot lid hinge bracket, left",
+   "group": "Boot lid",
+   "what": "The bracket with the pin of the boot lid hinge.",
+   "how": "It is fixed under the rear deck and holds the pin. Both brackets share one line across the car, around which the lid turns.",
+   "off": [
+    0.6092,
+    -0.5077,
+    -0.6092
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_trunk_hinge_l"
+   ]
+  },
+  "bd_trunk_hinge_base_r": {
+   "name": "Boot lid hinge bracket, right",
+   "group": "Boot lid",
+   "what": "The bracket with the pin of the boot lid hinge.",
+   "how": "It is fixed under the rear deck and holds the pin. Both brackets share one line across the car, around which the lid turns.",
+   "off": [
+    -0.6092,
+    -0.5077,
+    -0.6092
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "bd_trunk_hinge_r"
+   ]
+  },
+  "bd_trunk_bar_l": {
+   "name": "Boot lid torsion bar, left",
+   "group": "Boot lid",
+   "what": "A long spring steel rod across the car under the rear deck.",
+   "how": "The rod is twisted when the lid is closed. As the lid opens it untwists and pushes on the hinge arm, which carries most of the lid's weight.",
+   "off": [
+    0.1761,
+    -0.4402,
+    -0.8805
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_hinge_l",
+    "bd_trunk_bar_clip"
+   ],
+   "fails": "The bars are under tension: a loose end can hit hard."
+  },
+  "bd_trunk_bar_r": {
+   "name": "Boot lid torsion bar, right",
+   "group": "Boot lid",
+   "what": "A long spring steel rod across the car under the rear deck.",
+   "how": "The rod is twisted when the lid is closed. As the lid opens it untwists and pushes on the hinge arm, which carries most of the lid's weight.",
+   "off": [
+    -0.1761,
+    -0.4402,
+    -0.8805
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_hinge_r",
+    "bd_trunk_bar_clip"
+   ],
+   "fails": "The bars are under tension: a loose end can hit hard."
+  },
+  "bd_trunk_bar_clip": {
+   "name": "Torsion bar clip",
+   "group": "Boot lid",
+   "what": "A plastic clip that holds the two rods in the middle.",
+   "how": "The rods cross the whole car and would hum and touch each other. The clip keeps them apart while they can still twist.",
+   "off": [
+    0.0,
+    -0.3714,
+    -0.9285
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_bar_l",
+    "bd_trunk_bar_r"
+   ]
+  },
+  "bd_trunk_latch": {
+   "name": "Boot latch",
+   "group": "Boot lid",
+   "what": "The hook on the tail panel that holds the boot lid.",
+   "how": "The striker of the lid falls into the slot and turns the hook, and a pawl keeps it there. The key or the cable from the lever in the cabin lifts the pawl.",
+   "off": [
+    0.0,
+    0.6,
+    -0.8
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_striker",
+    "bd_trunk_lock_rod"
+   ]
+  },
+  "bd_trunk_striker": {
+   "name": "Boot striker",
+   "group": "Boot lid",
+   "what": "The steel loop under the rear end of the boot lid.",
+   "how": "It drops into the latch. The screws of its plate sit in slots, so the loop can be moved until the lid closes level with the quarters.",
+   "off": [
+    0.0,
+    0.4856,
+    0.8742
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_latch",
+    "bd_trunk_frame"
+   ],
+   "ride": "trunk"
+  },
+  "bd_trunk_lock": {
+   "name": "Boot lock cylinder",
+   "group": "Boot lid",
+   "what": "The key lock in the tail face, right of the licence plate.",
+   "how": "Turning the key moves a small arm at the inner end of the cylinder. A rod passes that movement on to the latch.",
+   "off": [
+    -0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_lock_rod",
+    "bd_trunk_skin"
+   ],
+   "fails": "Used rarely, the plates in the cylinder seize.",
+   "ride": "trunk"
+  },
+  "bd_trunk_lock_rod": {
+   "name": "Boot lock rod",
+   "group": "Boot lid",
+   "what": "A thin rod from the lock cylinder to the latch.",
+   "how": "It bridges the distance between the lock at the side and the latch in the middle. The rod only pushes the pawl, so a short turn of the key is enough.",
+   "off": [
+    -0.3094,
+    0.6189,
+    -0.722
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_trunk_lock",
+    "bd_trunk_latch"
+   ]
+  },
+  "bd_trunk_buffer_l": {
+   "name": "Boot lid rubber buffer, left",
+   "group": "Boot lid",
+   "what": "A small rubber stop near the rear corner of the lid.",
+   "how": "It carries the corner of the closed lid and pushes it up against the latch, so nothing rattles. It can be screwed in or out to set the height.",
+   "off": [
+    0.4683,
+    0.4683,
+    -0.7493
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_frame"
+   ],
+   "ride": "trunk"
+  },
+  "bd_trunk_buffer_r": {
+   "name": "Boot lid rubber buffer, right",
+   "group": "Boot lid",
+   "what": "A small rubber stop near the rear corner of the lid.",
+   "how": "It carries the corner of the closed lid and pushes it up against the latch, so nothing rattles. It can be screwed in or out to set the height.",
+   "off": [
+    -0.4683,
+    0.4683,
+    -0.7493
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_frame"
+   ],
+   "ride": "trunk"
+  },
+  "bd_bumper_cover_r": {
+   "name": "Rear bumper cover",
+   "group": "Rear bumper",
+   "what": "The painted rear end below the boot lid, in one flexible piece.",
+   "how": "It wraps around the tail from one wheel arch to the other and springs back after a light touch. The notch on the right leaves room for the tail pipe and its heat.",
+   "off": [
+    0.0,
+    0.9988,
+    -0.0499
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_beam_r",
+    "bd_retainer_r",
+    "bd_quarter_l",
+    "bd_quarter_r"
+   ],
+   "specs": [
+    [
+     "Rear end",
+     "3143 mm behind the front axle",
+     "Mazda brochure 1995, US length"
+    ]
+   ]
+  },
+  "bd_beam_r": {
+   "name": "Rear bumper beam",
+   "group": "Rear bumper",
+   "what": "The stiff bar behind the rear cover.",
+   "how": "It takes the push of a bump and hands it to the two mounts. The grooves pressed into it keep the thin walls from folding too early.",
+   "off": [
+    0.0,
+    0.995,
+    -0.0995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_r",
+    "bd_beam_stay_r_l",
+    "bd_beam_stay_r_r"
+   ]
+  },
+  "bd_beam_stay_r_l": {
+   "name": "Rear beam mount, left",
+   "group": "Rear bumper",
+   "what": "The mount between the rear beam and the tail panel.",
+   "how": "Plates are clamped around it by bolts. In a light bump the beam slides on the plates, and the friction takes up the energy before anything bends.",
+   "off": [
+    0.286,
+    0.9535,
+    -0.0953
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_beam_r"
+   ],
+   "specs": [
+    [
+     "Distance of the bolts from the middle",
+     "332 mm",
+     "Mazda manual 1990, underbody dimensions"
+    ]
+   ]
+  },
+  "bd_beam_stay_r_r": {
+   "name": "Rear beam mount, right",
+   "group": "Rear bumper",
+   "what": "The mount between the rear beam and the tail panel.",
+   "how": "Plates are clamped around it by bolts. In a light bump the beam slides on the plates, and the friction takes up the energy before anything bends.",
+   "off": [
+    -0.286,
+    0.9535,
+    -0.0953
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_beam_r"
+   ],
+   "specs": [
+    [
+     "Distance of the bolts from the middle",
+     "332 mm",
+     "Mazda manual 1990, underbody dimensions"
+    ]
+   ]
+  },
+  "bd_retainer_r": {
+   "name": "Rear cover retainer",
+   "group": "Rear bumper",
+   "what": "A metal strip along the upper edge of the rear cover.",
+   "how": "The soft edge of the cover would sag between single screws. The strip clamps it evenly along the seam below the boot opening.",
+   "off": [
+    0.0,
+    0.7071,
+    0.7071
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_r"
+   ]
+  },
+  "bd_fuel_door": {
+   "name": "Fuel door",
+   "group": "Fuel door",
+   "what": "The oval flap in the top of the left rear quarter.",
+   "how": "It hides the filler cap and continues the curve of the panel. A pin holds it shut, and a cable from a lever between the seats pulls the pin back.",
+   "off": [
+    0.2414,
+    0.0966,
+    0.9656
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_fuel_pocket",
+    "bd_fuel_hinge",
+    "bd_quarter_l"
+   ],
+   "fails": "The hinge spring tires and the flap no longer jumps up.",
+   "specs": [
+    [
+     "Centre",
+     "618 mm left, 2497 mm behind the front axle, 830 mm high",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_fuel_pocket": {
+   "name": "Fuel filler pocket",
+   "group": "Fuel door",
+   "what": "The painted bowl under the fuel door, with a hole for the filler neck.",
+   "how": "It catches spilled petrol and rain and keeps them out of the boot. A small hose at its lowest point leads them down to the road.",
+   "off": [
+    0.1961,
+    0.0,
+    -0.9806
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "bd_fuel_door",
+    "ex_filler_cap"
+   ],
+   "fails": "A blocked drain lets water stand around the filler cap."
+  },
+  "bd_fuel_hinge": {
+   "name": "Fuel door hinge",
+   "group": "Fuel door",
+   "what": "The curved arm and pin of the fuel door.",
+   "how": "The arm reaches around the edge of the panel, so the flap can swing clear of the paint. A small spring pushes it open when the catch lets go.",
+   "off": [
+    0.1961,
+    -0.5883,
+    0.7845
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_fuel_door"
+   ]
+  },
+  "bd_fuel_catch": {
+   "name": "Fuel door catch",
+   "group": "Fuel door",
+   "what": "The spring-loaded pin that keeps the fuel door shut.",
+   "how": "The hook of the flap slides past the slanted end of the pin and is held behind it. The cable from the cabin pulls the pin back against its spring.",
+   "off": [
+    0.2074,
+    0.8296,
+    0.5185
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_fuel_door"
+   ],
+   "fails": "A stretched cable no longer pulls the pin far enough."
+  },
+  "bd_ws_frame": {
+   "name": "Windscreen frame",
+   "group": "Windscreen frame",
+   "what": "The painted frame of the windscreen: two posts and the header.",
+   "how": "With the top down it is the only thing in front of the heads that stands up in a rollover, so the posts are closed steel boxes joined to the door posts. The soft top latches onto the header.",
+   "off": [
+    0.0,
+    -0.2873,
+    0.9578
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "bd_cowl_grille",
+    "bd_wing_f_l",
+    "bd_wing_f_r"
+   ],
+   "fails": "Rust under the lower corners of the glass.",
+   "specs": [
+    [
+     "Height of the header",
+     "1203 mm at the middle",
+     "Photographs of 1996-97 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_cowl_grille": {
+   "name": "Cowl grille",
+   "group": "Windscreen frame",
+   "what": "The black slotted strip between the bonnet and the windscreen.",
+   "how": "Outside air for the heater enters through its slots. The pressure of the wind is high at the foot of the windscreen, so air flows in even with the blower off.",
+   "off": [
+    0.0,
+    -0.1961,
+    0.9806
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_hood_skin",
+    "bd_ws_frame"
+   ],
+   "fails": "Leaves collect below it and block the drains of the cowl."
+  },
+  "bd_badge_nose": {
+   "name": "Nose emblem",
+   "group": "Badges",
+   "what": "The oval metal emblem on the nose, in the shape used by Mazda until 1997.",
+   "how": "It is held by an adhesive pad, with small pins that fix its place. The bright layer is only a few thousandths of a millimetre thick.",
+   "off": [
+    0.0,
+    -0.8,
+    0.6
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f"
+   ],
+   "fails": "The bright layer flakes after stone hits."
+  },
+  "bd_badge_miata": {
+   "name": "Miata badge",
+   "group": "Badges",
+   "what": "The model badge at the left of the tail face.",
+   "how": "The letters are recesses that show the colour of the car through the bright plate. It is glued on, so it leaves no holes that could rust.",
+   "off": [
+    0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin"
+   ],
+   "ride": "trunk"
+  },
+  "bd_badge_mazda": {
+   "name": "Maker's badge",
+   "group": "Badges",
+   "what": "The maker's name in bright letters at the right of the tail face.",
+   "how": "The letters are linked to one piece so that they stay in line, and are held with adhesive tape.",
+   "off": [
+    -0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "bd_trunk_skin"
+   ],
+   "ride": "trunk"
+  }
+ }
+}

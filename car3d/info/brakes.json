@@ -1,0 +1,4786 @@
+{
+ "parts": {
+  "br_wheel_fl": {
+   "name": "Alloy road wheel, front left",
+   "group": "Road wheels",
+   "what": "The seven-spoke alloy wheel that the 1.8 car wore as its light wheel. It is clamped to the hub by four nuts and centred by the hub’s collar.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fl",
+    "br_lugnuts_fl",
+    "br_disc_fl",
+    "su_hub_fl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Size",
+     "14 x 6 JJ",
+     "Mazda brochures 1995–96"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_tyre_fl": {
+   "name": "Tyre, front left",
+   "group": "Road wheels",
+   "what": "A radial tyre 185/60 R14, the size printed on the door sticker of this car.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl",
+    "br_valve_fl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fl"
+  },
+  "br_lugnuts_fl": {
+   "name": "Lug nuts, front left",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl",
+    "su_studs_fl"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fl"
+  },
+  "br_cap_fl": {
+   "name": "Centre cap, front left",
+   "group": "Road wheels",
+   "what": "A round plastic cap in the middle of the wheel, held by spring fingers.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fl"
+  },
+  "br_valve_fl": {
+   "name": "Tyre valve, front left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl",
+    "br_tyre_fl"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_fl"
+  },
+  "br_weight_fl": {
+   "name": "Balance weight, front left",
+   "group": "Road wheels",
+   "what": "A small metal weight clipped on the edge of the rim.",
+   "how": "Wheel and tyre are never equally heavy all round. The tyre fitter spins the wheel on a machine, which shows how much weight is missing and where, and clips it on there. So the wheel does not hop or wobble at speed.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_fl"
+   ],
+   "fails": "When it is lost, the steering wheel shakes, mostly in a narrow range of road speed.",
+   "ride": "br_wheel_fl"
+  },
+  "br_disc_fl": {
+   "name": "Brake disc, front left",
+   "group": "Front brakes",
+   "what": "The cast iron disc that turns with the wheel. It is vented: two rings with ribs between them.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The ribs between the two rings work as a fan: they throw air outwards, and cool air follows from the middle. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_fl",
+    "br_pad_out_fl",
+    "su_hub_fl",
+    "br_wheel_fl"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Thickness, new",
+     "20.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Smallest thickness",
+     "18.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "255 mm",
+     "Mazda brochures 1995"
+    ],
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_shield_fl": {
+   "name": "Splash shield, front left",
+   "group": "Front brakes",
+   "what": "A pressed sheet behind the disc, fixed to the upright.",
+   "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_disc_fl",
+    "su_upright_fl"
+   ],
+   "fails": "When it is bent it scrapes on the disc with a thin ringing noise. In salty countries it rusts away.",
+   "ride": "su_upright_fl"
+  },
+  "br_bracket_fl": {
+   "name": "Caliper bracket, front left",
+   "group": "Front brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_slidepins_fl",
+    "br_padclips_fl",
+    "su_upright_fl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_caliper_fl": {
+   "name": "Brake caliper, front left",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and two fingers on the outer side.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_piston_fl",
+    "br_bracket_fl",
+    "br_slidepins_fl",
+    "br_hose_fl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_piston_fl": {
+   "name": "Caliper piston, front left",
+   "group": "Front brakes",
+   "what": "A hollow steel cup with a hard, smooth skin, open towards the pad.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Being hollow, it passes little heat to the fluid.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_fl",
+    "br_dustseal_fl",
+    "br_caliper_fl"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_pistonseal_fl": {
+   "name": "Piston seal, front left",
+   "group": "Front brakes",
+   "what": "A square rubber ring in a groove of the cylinder wall.",
+   "how": "It keeps the fluid in. It also draws the piston back: under pressure the ring grips the piston and bends with it, and when the pressure goes it springs straight again and pulls the piston back a fraction of a millimetre. As the pads wear, the piston slips through the ring, so the brake adjusts itself.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_piston_fl",
+    "br_caliper_fl"
+   ],
+   "fails": "A hard old seal no longer draws the piston back, and the brake drags.",
+   "ride": "su_upright_fl"
+  },
+  "br_dustseal_fl": {
+   "name": "Piston boot, front left",
+   "group": "Front brakes",
+   "what": "A folded rubber boot between the piston’s outer end and the caliper.",
+   "how": "It keeps water and brake dust from the polished skin of the piston. Its folds open as the piston moves out over the life of the pads. It holds no pressure: that is the task of the square seal behind it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_piston_fl",
+    "br_caliper_fl"
+   ],
+   "fails": "A torn boot lets water in, and the piston rusts and jams soon after.",
+   "ride": "su_upright_fl"
+  },
+  "br_bleeder_fl": {
+   "name": "Bleeder screw, front left",
+   "group": "Front brakes",
+   "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
+   "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
+   "off": [
+    -0.514,
+    0.0,
+    0.857
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl"
+   ],
+   "fails": "It rusts solid if it is never opened; the hexagon then rounds off.",
+   "ride": "su_upright_fl"
+  },
+  "br_slidepins_fl": {
+   "name": "Slide pins and boots, front left",
+   "group": "Front brakes",
+   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_bracket_fl"
+   ],
+   "fails": "Dry or rusty pins lock the caliper: pads wear crooked and the car pulls to one side.",
+   "ride": "su_upright_fl"
+  },
+  "br_pad_in_fl": {
+   "name": "Inner brake pad, front left",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fl",
+    "br_shim_in_fl",
+    "br_padclips_fl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_shim_in_fl": {
+   "name": "Inner pad shim, front left",
+   "group": "Front brakes",
+   "what": "A thin sheet clipped on the back of the inner pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_in_fl"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_fl"
+  },
+  "br_pad_out_fl": {
+   "name": "Outer brake pad, front left",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fl",
+    "br_shim_out_fl",
+    "br_padclips_fl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_shim_out_fl": {
+   "name": "Outer pad shim, front left",
+   "group": "Front brakes",
+   "what": "A thin sheet clipped on the back of the outer pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_out_fl"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_fl"
+  },
+  "br_padclips_fl": {
+   "name": "Pad guide plates and springs, front left",
+   "group": "Front brakes",
+   "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
+   "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_bracket_fl",
+    "br_pad_in_fl",
+    "br_pad_out_fl"
+   ],
+   "fails": "Rust builds up under them and pinches the pads.",
+   "ride": "su_upright_fl"
+  },
+  "br_hose_fl": {
+   "name": "Brake hose, front left",
+   "group": "Front brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down and steers, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_hosebracket_fl"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.563,
+      0.095,
+      0.5
+     ]
+    ],
+    "to": [
+     "br_caliper_fl",
+     [
+      0.65,
+      0.1389,
+      0.289
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_absring_fl": {
+   "name": "ABS sensor ring, front left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_abssensor_fl": {
+   "name": "Wheel speed sensor, front left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_fl",
+    "br_abs_ecu",
+    "su_upright_fl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_hosebracket_fl": {
+   "name": "Hose bracket, front left",
+   "group": "Brake lines",
+   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_fl"
+   ]
+  },
+  "br_wheel_fr": {
+   "name": "Alloy road wheel, front right",
+   "group": "Road wheels",
+   "what": "The seven-spoke alloy wheel that the 1.8 car wore as its light wheel. It is clamped to the hub by four nuts and centred by the hub’s collar.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fr",
+    "br_lugnuts_fr",
+    "br_disc_fr",
+    "su_hub_fr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Size",
+     "14 x 6 JJ",
+     "Mazda brochures 1995–96"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_tyre_fr": {
+   "name": "Tyre, front right",
+   "group": "Road wheels",
+   "what": "A radial tyre 185/60 R14, the size printed on the door sticker of this car.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr",
+    "br_valve_fr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fr"
+  },
+  "br_lugnuts_fr": {
+   "name": "Lug nuts, front right",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr",
+    "su_studs_fr"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_fr"
+  },
+  "br_cap_fr": {
+   "name": "Centre cap, front right",
+   "group": "Road wheels",
+   "what": "A round plastic cap in the middle of the wheel, held by spring fingers.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fr"
+  },
+  "br_valve_fr": {
+   "name": "Tyre valve, front right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr",
+    "br_tyre_fr"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_fr"
+  },
+  "br_weight_fr": {
+   "name": "Balance weight, front right",
+   "group": "Road wheels",
+   "what": "A small metal weight clipped on the edge of the rim.",
+   "how": "Wheel and tyre are never equally heavy all round. The tyre fitter spins the wheel on a machine, which shows how much weight is missing and where, and clips it on there. So the wheel does not hop or wobble at speed.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_fr"
+   ],
+   "fails": "When it is lost, the steering wheel shakes, mostly in a narrow range of road speed.",
+   "ride": "br_wheel_fr"
+  },
+  "br_disc_fr": {
+   "name": "Brake disc, front right",
+   "group": "Front brakes",
+   "what": "The cast iron disc that turns with the wheel. It is vented: two rings with ribs between them.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The ribs between the two rings work as a fan: they throw air outwards, and cool air follows from the middle. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_fr",
+    "br_pad_out_fr",
+    "su_hub_fr",
+    "br_wheel_fr"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Thickness, new",
+     "20.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Smallest thickness",
+     "18.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "255 mm",
+     "Mazda brochures 1995"
+    ],
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_shield_fr": {
+   "name": "Splash shield, front right",
+   "group": "Front brakes",
+   "what": "A pressed sheet behind the disc, fixed to the upright.",
+   "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_disc_fr",
+    "su_upright_fr"
+   ],
+   "fails": "When it is bent it scrapes on the disc with a thin ringing noise. In salty countries it rusts away.",
+   "ride": "su_upright_fr"
+  },
+  "br_bracket_fr": {
+   "name": "Caliper bracket, front right",
+   "group": "Front brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_slidepins_fr",
+    "br_padclips_fr",
+    "su_upright_fr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_caliper_fr": {
+   "name": "Brake caliper, front right",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and two fingers on the outer side.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_piston_fr",
+    "br_bracket_fr",
+    "br_slidepins_fr",
+    "br_hose_fr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_piston_fr": {
+   "name": "Caliper piston, front right",
+   "group": "Front brakes",
+   "what": "A hollow steel cup with a hard, smooth skin, open towards the pad.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Being hollow, it passes little heat to the fluid.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_fr",
+    "br_dustseal_fr",
+    "br_caliper_fr"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_pistonseal_fr": {
+   "name": "Piston seal, front right",
+   "group": "Front brakes",
+   "what": "A square rubber ring in a groove of the cylinder wall.",
+   "how": "It keeps the fluid in. It also draws the piston back: under pressure the ring grips the piston and bends with it, and when the pressure goes it springs straight again and pulls the piston back a fraction of a millimetre. As the pads wear, the piston slips through the ring, so the brake adjusts itself.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_piston_fr",
+    "br_caliper_fr"
+   ],
+   "fails": "A hard old seal no longer draws the piston back, and the brake drags.",
+   "ride": "su_upright_fr"
+  },
+  "br_dustseal_fr": {
+   "name": "Piston boot, front right",
+   "group": "Front brakes",
+   "what": "A folded rubber boot between the piston’s outer end and the caliper.",
+   "how": "It keeps water and brake dust from the polished skin of the piston. Its folds open as the piston moves out over the life of the pads. It holds no pressure: that is the task of the square seal behind it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_piston_fr",
+    "br_caliper_fr"
+   ],
+   "fails": "A torn boot lets water in, and the piston rusts and jams soon after.",
+   "ride": "su_upright_fr"
+  },
+  "br_bleeder_fr": {
+   "name": "Bleeder screw, front right",
+   "group": "Front brakes",
+   "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
+   "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
+   "off": [
+    0.514,
+    0.0,
+    0.857
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr"
+   ],
+   "fails": "It rusts solid if it is never opened; the hexagon then rounds off.",
+   "ride": "su_upright_fr"
+  },
+  "br_slidepins_fr": {
+   "name": "Slide pins and boots, front right",
+   "group": "Front brakes",
+   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_bracket_fr"
+   ],
+   "fails": "Dry or rusty pins lock the caliper: pads wear crooked and the car pulls to one side.",
+   "ride": "su_upright_fr"
+  },
+  "br_pad_in_fr": {
+   "name": "Inner brake pad, front right",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fr",
+    "br_shim_in_fr",
+    "br_padclips_fr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_shim_in_fr": {
+   "name": "Inner pad shim, front right",
+   "group": "Front brakes",
+   "what": "A thin sheet clipped on the back of the inner pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_in_fr"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_fr"
+  },
+  "br_pad_out_fr": {
+   "name": "Outer brake pad, front right",
+   "group": "Front brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_fr",
+    "br_shim_out_fr",
+    "br_padclips_fr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_shim_out_fr": {
+   "name": "Outer pad shim, front right",
+   "group": "Front brakes",
+   "what": "A thin sheet clipped on the back of the outer pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_out_fr"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_fr"
+  },
+  "br_padclips_fr": {
+   "name": "Pad guide plates and springs, front right",
+   "group": "Front brakes",
+   "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
+   "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_bracket_fr",
+    "br_pad_in_fr",
+    "br_pad_out_fr"
+   ],
+   "fails": "Rust builds up under them and pinches the pads.",
+   "ride": "su_upright_fr"
+  },
+  "br_hose_fr": {
+   "name": "Brake hose, front right",
+   "group": "Front brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down and steers, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_hosebracket_fr"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.563,
+      0.095,
+      0.5
+     ]
+    ],
+    "to": [
+     "br_caliper_fr",
+     [
+      -0.65,
+      0.1389,
+      0.289
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_absring_fr": {
+   "name": "ABS sensor ring, front right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_abssensor_fr": {
+   "name": "Wheel speed sensor, front right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_fr",
+    "br_abs_ecu",
+    "su_upright_fr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_hosebracket_fr": {
+   "name": "Hose bracket, front right",
+   "group": "Brake lines",
+   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_fr"
+   ]
+  },
+  "br_wheel_rl": {
+   "name": "Alloy road wheel, rear left",
+   "group": "Road wheels",
+   "what": "The seven-spoke alloy wheel that the 1.8 car wore as its light wheel. It is clamped to the hub by four nuts and centred by the hub’s collar.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rl",
+    "br_lugnuts_rl",
+    "br_disc_rl",
+    "su_hub_rl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Size",
+     "14 x 6 JJ",
+     "Mazda brochures 1995–96"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_tyre_rl": {
+   "name": "Tyre, rear left",
+   "group": "Road wheels",
+   "what": "A radial tyre 185/60 R14, the size printed on the door sticker of this car.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl",
+    "br_valve_rl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rl"
+  },
+  "br_lugnuts_rl": {
+   "name": "Lug nuts, rear left",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl",
+    "su_studs_rl"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rl"
+  },
+  "br_cap_rl": {
+   "name": "Centre cap, rear left",
+   "group": "Road wheels",
+   "what": "A round plastic cap in the middle of the wheel, held by spring fingers.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rl"
+  },
+  "br_valve_rl": {
+   "name": "Tyre valve, rear left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl",
+    "br_tyre_rl"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_rl"
+  },
+  "br_weight_rl": {
+   "name": "Balance weight, rear left",
+   "group": "Road wheels",
+   "what": "A small metal weight clipped on the edge of the rim.",
+   "how": "Wheel and tyre are never equally heavy all round. The tyre fitter spins the wheel on a machine, which shows how much weight is missing and where, and clips it on there. So the wheel does not hop or wobble at speed.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_rl"
+   ],
+   "fails": "When it is lost, the steering wheel shakes, mostly in a narrow range of road speed.",
+   "ride": "br_wheel_rl"
+  },
+  "br_disc_rl": {
+   "name": "Brake disc, rear left",
+   "group": "Rear brakes",
+   "what": "The cast iron disc that turns with the wheel. It is a solid, thin disc.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The rear wheels are unloaded while braking and do less of the work, so a solid disc sheds enough heat. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_rl",
+    "br_pad_out_rl",
+    "su_hub_rl",
+    "br_wheel_rl"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Thickness, new",
+     "9.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Smallest thickness",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "251 mm",
+     "Mazda brochures 1995"
+    ],
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_shield_rl": {
+   "name": "Splash shield, rear left",
+   "group": "Rear brakes",
+   "what": "A pressed sheet behind the disc, fixed to the upright.",
+   "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_disc_rl",
+    "su_upright_rl"
+   ],
+   "fails": "When it is bent it scrapes on the disc with a thin ringing noise. In salty countries it rusts away.",
+   "ride": "su_upright_rl"
+  },
+  "br_bracket_rl": {
+   "name": "Caliper bracket, rear left",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_slidepins_rl",
+    "br_padclips_rl",
+    "su_upright_rl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_caliper_rl": {
+   "name": "Brake caliper, rear left",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_bracket_rl",
+    "br_slidepins_rl",
+    "br_hose_rl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_piston_rl": {
+   "name": "Caliper piston, rear left",
+   "group": "Rear brakes",
+   "what": "A steel cup with a hard, smooth skin. A spindle for the parking brake sits inside it.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Notches in its face hold a pin of the pad, so that the piston cannot turn with the spindle.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_rl",
+    "br_dustseal_rl",
+    "br_caliper_rl"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_pistonseal_rl": {
+   "name": "Piston seal, rear left",
+   "group": "Rear brakes",
+   "what": "A square rubber ring in a groove of the cylinder wall.",
+   "how": "It keeps the fluid in. It also draws the piston back: under pressure the ring grips the piston and bends with it, and when the pressure goes it springs straight again and pulls the piston back a fraction of a millimetre. As the pads wear, the piston slips through the ring, so the brake adjusts itself.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_caliper_rl"
+   ],
+   "fails": "A hard old seal no longer draws the piston back, and the brake drags.",
+   "ride": "su_upright_rl"
+  },
+  "br_dustseal_rl": {
+   "name": "Piston boot, rear left",
+   "group": "Rear brakes",
+   "what": "A folded rubber boot between the piston’s outer end and the caliper.",
+   "how": "It keeps water and brake dust from the polished skin of the piston. Its folds open as the piston moves out over the life of the pads. It holds no pressure: that is the task of the square seal behind it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_caliper_rl"
+   ],
+   "fails": "A torn boot lets water in, and the piston rusts and jams soon after.",
+   "ride": "su_upright_rl"
+  },
+  "br_bleeder_rl": {
+   "name": "Bleeder screw, rear left",
+   "group": "Rear brakes",
+   "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
+   "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
+   "off": [
+    -0.514,
+    0.0,
+    0.857
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl"
+   ],
+   "fails": "It rusts solid if it is never opened; the hexagon then rounds off.",
+   "ride": "su_upright_rl"
+  },
+  "br_slidepins_rl": {
+   "name": "Slide pins and boots, rear left",
+   "group": "Rear brakes",
+   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_bracket_rl"
+   ],
+   "fails": "Dry or rusty pins lock the caliper: pads wear crooked and the car pulls to one side.",
+   "ride": "su_upright_rl"
+  },
+  "br_pad_in_rl": {
+   "name": "Inner brake pad, rear left",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rl",
+    "br_shim_in_rl",
+    "br_padclips_rl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_shim_in_rl": {
+   "name": "Inner pad shim, rear left",
+   "group": "Rear brakes",
+   "what": "A thin sheet clipped on the back of the inner pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_in_rl"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_rl"
+  },
+  "br_pad_out_rl": {
+   "name": "Outer brake pad, rear left",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rl",
+    "br_shim_out_rl",
+    "br_padclips_rl"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_shim_out_rl": {
+   "name": "Outer pad shim, rear left",
+   "group": "Rear brakes",
+   "what": "A thin sheet clipped on the back of the outer pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_out_rl"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_rl"
+  },
+  "br_padclips_rl": {
+   "name": "Pad guide plates and springs, rear left",
+   "group": "Rear brakes",
+   "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
+   "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_bracket_rl",
+    "br_pad_in_rl",
+    "br_pad_out_rl"
+   ],
+   "fails": "Rust builds up under them and pinches the pads.",
+   "ride": "su_upright_rl"
+  },
+  "br_hose_rl": {
+   "name": "Brake hose, rear left",
+   "group": "Rear brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_hosebracket_rl"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.49,
+      2.088,
+      0.465
+     ]
+    ],
+    "to": [
+     "br_caliper_rl",
+     [
+      0.662,
+      2.1282,
+      0.2726
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_absring_rl": {
+   "name": "ABS sensor ring, rear left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_rl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_abssensor_rl": {
+   "name": "Wheel speed sensor, rear left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_rl",
+    "br_abs_ecu",
+    "su_upright_rl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_hosebracket_rl": {
+   "name": "Hose bracket, rear left",
+   "group": "Brake lines",
+   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_rl"
+   ]
+  },
+  "br_pb_lever_rl": {
+   "name": "Parking brake lever on the caliper, rear left",
+   "group": "Parking brake",
+   "what": "A plated arm on the inner side of the rear caliper with its shaft going into the casting.",
+   "how": "The cable pulls the arm and turns the shaft. A pocket in the shaft pushes a short rod towards the piston as it turns, so a small pull on the cable becomes a strong push on the pads. The foot brake does not move this arm.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_pushrod_rl",
+    "br_pb_lspring_rl",
+    "br_pb_cable_rl"
+   ],
+   "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
+   "anim": {
+    "k": "swing",
+    "on": "park_brake",
+    "axis": [
+     0,
+     -0.0324,
+     0.9995
+    ],
+    "at": [
+     0.642,
+     2.1671,
+     0.2778
+    ],
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_pb_lspring_rl": {
+   "name": "Lever return spring, rear left",
+   "group": "Parking brake",
+   "what": "A wire spring wound round the shaft of the caliper’s parking brake lever.",
+   "how": "It turns the lever back to its stop when the cable goes slack. Only then are the pads free, and only then can the adjuster inside keep the right gap.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rl"
+   ],
+   "fails": "A weak or broken spring leaves the rear brake dragging.",
+   "ride": "su_upright_rl"
+  },
+  "br_pb_pushrod_rl": {
+   "name": "Parking brake push rod, rear left",
+   "group": "Parking brake",
+   "what": "A short hard steel rod with round ends between the lever’s shaft and the spindle.",
+   "how": "One end sits in the pocket of the lever’s shaft, the other pushes on the spindle. As the shaft turns, the pocket shoves the rod straight forward. Its round ends let it tilt a little without jamming.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rl",
+    "br_pb_spindle_rl"
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_pb_spindle_rl": {
+   "name": "Parking brake spindle, rear left",
+   "group": "Parking brake",
+   "what": "A threaded spindle inside the rear piston, with a seal and a small gear on its rear end.",
+   "how": "The push rod shoves the spindle, and its thread shoves the piston and the pads against the disc, without any fluid pressure. As the pads wear, the spindle must be screwed out a little to keep the way of the lever short; turning its gear does this.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_pb_adjuster_rl",
+    "br_pb_pushrod_rl"
+   ],
+   "fails": "When the brake was never adjusted after new pads, the hand lever comes up too far.",
+   "ride": "su_upright_rl"
+  },
+  "br_pb_adjuster_rl": {
+   "name": "Manual adjuster, rear left",
+   "group": "Parking brake",
+   "what": "A small shaft with a gear, reached behind a plug screw on the back of the rear caliper.",
+   "how": "A hexagon key turns the shaft; its gear turns the gear of the spindle and so moves the piston in or out. For new pads the piston is screwed back this way. It cannot simply be pressed back like the front one, because the spindle’s thread holds it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pb_spindle_rl",
+    "br_caliper_rl"
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_pb_cablebracket_rl": {
+   "name": "Cable bracket on the caliper, rear left",
+   "group": "Parking brake",
+   "what": "A plated sheet metal arm on the caliper that holds the end of the cable’s sheath.",
+   "how": "A cable can only pull if its sheath is held firmly. The sheath stops here with two nuts, and the inner wire goes on to the lever. Because the bracket moves with the caliper, the wheel can spring without pulling the brake on.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rl",
+    "br_pb_lever_rl"
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_wheel_rr": {
+   "name": "Alloy road wheel, rear right",
+   "group": "Road wheels",
+   "what": "The seven-spoke alloy wheel that the 1.8 car wore as its light wheel. It is clamped to the hub by four nuts and centred by the hub’s collar.",
+   "how": "The wheel is cast in one piece: rim, seven hollow-backed spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rr",
+    "br_lugnuts_rr",
+    "br_disc_rr",
+    "su_hub_rr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Size",
+     "14 x 6 JJ",
+     "Mazda brochures 1995–96"
+    ],
+    [
+     "Offset",
+     "45 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_tyre_rr": {
+   "name": "Tyre, rear right",
+   "group": "Road wheels",
+   "what": "A radial tyre 185/60 R14, the size printed on the door sticker of this car.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr",
+    "br_valve_rr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "P185/60R14 82H",
+     "Mazda brochure 1995, 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rr"
+  },
+  "br_lugnuts_rr": {
+   "name": "Lug nuts, rear right",
+   "group": "Road wheels",
+   "what": "Four nuts with a cone at the inner end, sitting in deep bowls of the wheel.",
+   "how": "Each nut screws on a stud of the hub. Its cone sits in a cone of the wheel, which centres the wheel exactly as the nut is drawn down. Tighten them crosswise in steps, so that the wheel lies flat against the disc.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr",
+    "su_studs_rr"
+   ],
+   "fails": "Nuts pulled up unevenly or far too hard distort the hat of the disc, and the brake pedal begins to pulse.",
+   "specs": [
+    [
+     "Thread",
+     "M12 x 1.5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "br_wheel_rr"
+  },
+  "br_cap_rr": {
+   "name": "Centre cap, rear right",
+   "group": "Road wheels",
+   "what": "A round plastic cap in the middle of the wheel, held by spring fingers.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rr"
+  },
+  "br_valve_rr": {
+   "name": "Tyre valve, rear right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr",
+    "br_tyre_rr"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_rr"
+  },
+  "br_weight_rr": {
+   "name": "Balance weight, rear right",
+   "group": "Road wheels",
+   "what": "A small metal weight clipped on the edge of the rim.",
+   "how": "Wheel and tyre are never equally heavy all round. The tyre fitter spins the wheel on a machine, which shows how much weight is missing and where, and clips it on there. So the wheel does not hop or wobble at speed.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_rr"
+   ],
+   "fails": "When it is lost, the steering wheel shakes, mostly in a narrow range of road speed.",
+   "ride": "br_wheel_rr"
+  },
+  "br_disc_rr": {
+   "name": "Brake disc, rear right",
+   "group": "Rear brakes",
+   "what": "The cast iron disc that turns with the wheel. It is a solid, thin disc.",
+   "how": "The pads squeeze both faces, and the friction turns the motion of the car into heat. The rear wheels are unloaded while braking and do less of the work, so a solid disc sheds enough heat. The disc is not screwed on: its hat is clamped between hub and wheel. The two small threaded holes in the hat take bolts that press a stuck disc off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "measured",
+   "with": [
+    "br_pad_in_rr",
+    "br_pad_out_rr",
+    "su_hub_rr",
+    "br_wheel_rr"
+   ],
+   "fails": "Below the smallest thickness it overheats and can crack. If it runs out of true or its thickness varies, the pedal pulses.",
+   "specs": [
+    [
+     "Thickness, new",
+     "9.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Smallest thickness",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Diameter",
+     "251 mm",
+     "Mazda brochures 1995"
+    ],
+    [
+     "Largest runout",
+     "0.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_shield_rr": {
+   "name": "Splash shield, rear right",
+   "group": "Rear brakes",
+   "what": "A pressed sheet behind the disc, fixed to the upright.",
+   "how": "It keeps water, stones and dirt from the inner face of the disc, which the wheel does not cover. A gap is left where the caliper sits. It stands still while the disc turns only a few millimetres away.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_disc_rr",
+    "su_upright_rr"
+   ],
+   "fails": "When it is bent it scrapes on the disc with a thin ringing noise. In salty countries it rusts away.",
+   "ride": "su_upright_rr"
+  },
+  "br_bracket_rr": {
+   "name": "Caliper bracket, rear right",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_slidepins_rr",
+    "br_padclips_rr",
+    "su_upright_rr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_caliper_rr": {
+   "name": "Brake caliper, rear right",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_bracket_rr",
+    "br_slidepins_rr",
+    "br_hose_rr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_piston_rr": {
+   "name": "Caliper piston, rear right",
+   "group": "Rear brakes",
+   "what": "A steel cup with a hard, smooth skin. A spindle for the parking brake sits inside it.",
+   "how": "Brake fluid pushes on its closed end, and its rim presses the inner pad against the disc. The force is pressure times area, so the large front piston brakes harder than the small rear one at the same pressure. Notches in its face hold a pin of the pad, so that the piston cannot turn with the spindle.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "measured",
+   "with": [
+    "br_pistonseal_rr",
+    "br_dustseal_rr",
+    "br_caliper_rr"
+   ],
+   "fails": "Rust pits on its skin tear the seal; it then sticks or leaks.",
+   "specs": [
+    [
+     "Diameter (bore)",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_pistonseal_rr": {
+   "name": "Piston seal, rear right",
+   "group": "Rear brakes",
+   "what": "A square rubber ring in a groove of the cylinder wall.",
+   "how": "It keeps the fluid in. It also draws the piston back: under pressure the ring grips the piston and bends with it, and when the pressure goes it springs straight again and pulls the piston back a fraction of a millimetre. As the pads wear, the piston slips through the ring, so the brake adjusts itself.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_caliper_rr"
+   ],
+   "fails": "A hard old seal no longer draws the piston back, and the brake drags.",
+   "ride": "su_upright_rr"
+  },
+  "br_dustseal_rr": {
+   "name": "Piston boot, rear right",
+   "group": "Rear brakes",
+   "what": "A folded rubber boot between the piston’s outer end and the caliper.",
+   "how": "It keeps water and brake dust from the polished skin of the piston. Its folds open as the piston moves out over the life of the pads. It holds no pressure: that is the task of the square seal behind it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_caliper_rr"
+   ],
+   "fails": "A torn boot lets water in, and the piston rusts and jams soon after.",
+   "ride": "su_upright_rr"
+  },
+  "br_bleeder_rr": {
+   "name": "Bleeder screw, rear right",
+   "group": "Rear brakes",
+   "what": "A hollow screw with a rubber cap at the highest point of the cylinder.",
+   "how": "When it is opened half a turn, its cone leaves the seat and fluid can flow out through the hollow middle. Air bubbles collect at the highest point of the cylinder, so they leave here first. Air can be squeezed together, fluid cannot, and that is why air in the lines makes a spongy pedal.",
+   "off": [
+    0.514,
+    0.0,
+    0.857
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr"
+   ],
+   "fails": "It rusts solid if it is never opened; the hexagon then rounds off.",
+   "ride": "su_upright_rr"
+  },
+  "br_slidepins_rr": {
+   "name": "Slide pins and boots, rear right",
+   "group": "Rear brakes",
+   "what": "The greased steel pins on which the caliper moves sideways, with their rubber boots and bolt.",
+   "how": "The caliper must follow the wear of the outer pad and give way when the disc is not quite true. It slides on these pins by fractions of a millimetre at every stop. The boots keep the grease in and water out.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_bracket_rr"
+   ],
+   "fails": "Dry or rusty pins lock the caliper: pads wear crooked and the car pulls to one side.",
+   "ride": "su_upright_rr"
+  },
+  "br_pad_in_rr": {
+   "name": "Inner brake pad, rear right",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the inner side of the disc, with a thin spring tongue as wear indicator.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The piston pushes this pad directly. When the lining is nearly gone, the tongue touches the disc and squeals, long before steel meets iron. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rr",
+    "br_shim_in_rr",
+    "br_padclips_rr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_shim_in_rr": {
+   "name": "Inner pad shim, rear right",
+   "group": "Rear brakes",
+   "what": "A thin sheet clipped on the back of the inner pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and piston and damp this trembling, so the brake does not squeal.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_in_rr"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_rr"
+  },
+  "br_pad_out_rr": {
+   "name": "Outer brake pad, rear right",
+   "group": "Rear brakes",
+   "what": "A steel plate with friction lining on the outer side of the disc.",
+   "how": "The lining is pressed on the turning disc and the friction slows the wheel. The fingers of the sliding caliper pull this pad against the disc. The pad’s two ears rest in the bracket, which takes up the drag.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "measured",
+   "with": [
+    "br_disc_rr",
+    "br_shim_out_rr",
+    "br_padclips_rr"
+   ],
+   "fails": "Thin lining: the fluid level in the reservoir sinks, and at last metal grinds on the disc.",
+   "specs": [
+    [
+     "Lining, new",
+     "8.0 mm",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Lining, limit",
+     "1.0 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_shim_out_rr": {
+   "name": "Outer pad shim, rear right",
+   "group": "Rear brakes",
+   "what": "A thin sheet clipped on the back of the outer pad.",
+   "how": "Pads tremble slightly when they rub, and the caliper could ring like a bell with them. The shim and its film of grease lie between pad and caliper fingers and damp this trembling, so the brake does not squeal.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pad_out_rr"
+   ],
+   "fails": "If it is left out or dry, the brake squeals at low speed.",
+   "ride": "su_upright_rr"
+  },
+  "br_padclips_rr": {
+   "name": "Pad guide plates and springs, rear right",
+   "group": "Rear brakes",
+   "what": "Thin bright steel clips in the bracket, where the ears of the pads slide.",
+   "how": "They give the pads a smooth, rust-free track and hold them with a light spring force, so that they do not rattle. When the pedal is let go, the pads can move back from the disc a little along this track.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_bracket_rr",
+    "br_pad_in_rr",
+    "br_pad_out_rr"
+   ],
+   "fails": "Rust builds up under them and pinches the pads.",
+   "ride": "su_upright_rr"
+  },
+  "br_hose_rr": {
+   "name": "Brake hose, rear right",
+   "group": "Rear brakes",
+   "what": "A short reinforced rubber hose from the steel pipe on the body to the caliper.",
+   "how": "The wheel moves up and down, the body pipe does not, so the last piece of the line must bend. Cloth layers in the rubber keep it from swelling under pressure. The lower end is a ring clamped by a hollow bolt with a sealing washer on each side; the upper end is held by a clip on a bracket.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_hosebracket_rr"
+   ],
+   "fails": "Cracked hoses can burst. A hose swollen inside works as a valve and keeps the brake on.",
+   "specs": [
+    [
+     "Connecting bolt",
+     "22–29 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.49,
+      2.088,
+      0.465
+     ]
+    ],
+    "to": [
+     "br_caliper_rr",
+     [
+      -0.662,
+      2.1282,
+      0.2726
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_absring_rr": {
+   "name": "ABS sensor ring, rear right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_rr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_abssensor_rr": {
+   "name": "Wheel speed sensor, rear right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_rr",
+    "br_abs_ecu",
+    "su_upright_rr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_hosebracket_rr": {
+   "name": "Hose bracket, rear right",
+   "group": "Brake lines",
+   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_hose_rr"
+   ]
+  },
+  "br_pb_lever_rr": {
+   "name": "Parking brake lever on the caliper, rear right",
+   "group": "Parking brake",
+   "what": "A plated arm on the inner side of the rear caliper with its shaft going into the casting.",
+   "how": "The cable pulls the arm and turns the shaft. A pocket in the shaft pushes a short rod towards the piston as it turns, so a small pull on the cable becomes a strong push on the pads. The foot brake does not move this arm.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_pushrod_rr",
+    "br_pb_lspring_rr",
+    "br_pb_cable_rr"
+   ],
+   "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
+   "anim": {
+    "k": "swing",
+    "on": "park_brake",
+    "axis": [
+     0,
+     0.0324,
+     -0.9995
+    ],
+    "at": [
+     -0.642,
+     2.1671,
+     0.2778
+    ],
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_pb_lspring_rr": {
+   "name": "Lever return spring, rear right",
+   "group": "Parking brake",
+   "what": "A wire spring wound round the shaft of the caliper’s parking brake lever.",
+   "how": "It turns the lever back to its stop when the cable goes slack. Only then are the pads free, and only then can the adjuster inside keep the right gap.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rr"
+   ],
+   "fails": "A weak or broken spring leaves the rear brake dragging.",
+   "ride": "su_upright_rr"
+  },
+  "br_pb_pushrod_rr": {
+   "name": "Parking brake push rod, rear right",
+   "group": "Parking brake",
+   "what": "A short hard steel rod with round ends between the lever’s shaft and the spindle.",
+   "how": "One end sits in the pocket of the lever’s shaft, the other pushes on the spindle. As the shaft turns, the pocket shoves the rod straight forward. Its round ends let it tilt a little without jamming.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rr",
+    "br_pb_spindle_rr"
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_pb_spindle_rr": {
+   "name": "Parking brake spindle, rear right",
+   "group": "Parking brake",
+   "what": "A threaded spindle inside the rear piston, with a seal and a small gear on its rear end.",
+   "how": "The push rod shoves the spindle, and its thread shoves the piston and the pads against the disc, without any fluid pressure. As the pads wear, the spindle must be screwed out a little to keep the way of the lever short; turning its gear does this.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_pb_adjuster_rr",
+    "br_pb_pushrod_rr"
+   ],
+   "fails": "When the brake was never adjusted after new pads, the hand lever comes up too far.",
+   "ride": "su_upright_rr"
+  },
+  "br_pb_adjuster_rr": {
+   "name": "Manual adjuster, rear right",
+   "group": "Parking brake",
+   "what": "A small shaft with a gear, reached behind a plug screw on the back of the rear caliper.",
+   "how": "A hexagon key turns the shaft; its gear turns the gear of the spindle and so moves the piston in or out. For new pads the piston is screwed back this way. It cannot simply be pressed back like the front one, because the spindle’s thread holds it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pb_spindle_rr",
+    "br_caliper_rr"
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_pb_cablebracket_rr": {
+   "name": "Cable bracket on the caliper, rear right",
+   "group": "Parking brake",
+   "what": "A plated sheet metal arm on the caliper that holds the end of the cable’s sheath.",
+   "how": "A cable can only pull if its sheath is held firmly. The sheath stops here with two nuts, and the inner wire goes on to the lever. Because the bracket moves with the caliper, the wheel can spring without pulling the brake on.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rr",
+    "br_pb_lever_rr"
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_booster_front": {
+   "name": "Brake booster, front shell",
+   "group": "Brake booster",
+   "what": "The front half of the black drum on the firewall. The master cylinder is bolted to it.",
+   "how": "The space behind this shell is joined to the intake manifold, so it is nearly empty of air while the engine idles. When the driver brakes, outside air is let in behind the diaphragm only. The difference in pressure pushes the diaphragm forwards and helps the foot.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_booster_diaphragm",
+    "br_mc_body",
+    "br_vacuum_hose1"
+   ],
+   "fails": "A leak makes the pedal hard, and the engine idles badly because it draws false air.",
+   "specs": [
+    [
+     "Size",
+     "8 inch (214 mm), one diaphragm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Master cylinder nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_booster_rear": {
+   "name": "Brake booster, rear shell",
+   "group": "Brake booster",
+   "what": "The rear half of the drum, with four studs through the firewall.",
+   "how": "Four nuts inside the cabin hold it together with the pedal bracket. The two shells are locked by bent tabs, with the edge of the diaphragm clamped between them as a seal. The neck in the middle guides the valve body.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_booster_gasket",
+    "br_pedal_bracket"
+   ]
+  },
+  "br_booster_gasket": {
+   "name": "Booster gasket",
+   "group": "Brake booster",
+   "what": "A thin gasket between the drum and the firewall.",
+   "how": "It keeps engine fumes, noise and water out of the cabin where the rod passes through the firewall. It carries no pressure or vacuum.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "br_booster_rear"
+   ]
+  },
+  "br_booster_diaphragm": {
+   "name": "Diaphragm and plate",
+   "group": "Brake booster",
+   "what": "A rubber skin with a rolling fold, laid on a steel plate as wide as the drum.",
+   "how": "It divides the drum into a front and a rear chamber. With the pedal up both hold the same vacuum and nothing moves. When air enters the rear chamber it presses on the whole area of the plate, and this force is added to that of the foot. The fold rolls along, so nothing rubs on the wall.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_booster_valvebody",
+    "br_booster_spring",
+    "br_booster_front"
+   ],
+   "fails": "A torn diaphragm hisses while braking, and the pedal needs far more force.",
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_booster_valvebody": {
+   "name": "Valve body",
+   "group": "Brake booster",
+   "what": "The plastic hub of the diaphragm. It slides in the seal at the back of the drum.",
+   "how": "Channels in it join the front and the rear chamber while the pedal is up. It carries the control valve in its middle, and it hands the force of the diaphragm on to the push rod through a rubber disc. That disc also passes a part of the braking force back to the foot, so the driver feels how hard the car brakes.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_valve",
+    "br_booster_diaphragm",
+    "br_booster_rod"
+   ],
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_booster_valve": {
+   "name": "Control valve",
+   "group": "Brake booster",
+   "what": "A small plunger with a rubber seat and spring inside the valve body.",
+   "how": "When the pedal moves, the plunger first shuts the way between the two chambers, then opens a way for outside air into the rear one. As soon as the diaphragm has followed the pedal, both ways are shut and the help stays the same. Letting go opens the first way again and the air is drawn off.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_valvebody",
+    "br_booster_inrod"
+   ],
+   "fails": "A dirty or worn seat makes the booster grab or let go slowly.",
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_booster_spring": {
+   "name": "Return spring",
+   "group": "Brake booster",
+   "what": "A wide coil spring between the front shell and the diaphragm plate.",
+   "how": "It pushes the diaphragm back when the pedal is let go and the pressure on both sides is equal again. It is only strong enough for that and costs little pedal force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_booster_diaphragm",
+    "br_booster_front"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.41,
+      0.289,
+      0.64
+     ]
+    ],
+    "to": [
+     "br_booster_valvebody",
+     [
+      0.41,
+      0.3615,
+      0.64
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_booster_rod": {
+   "name": "Booster push rod",
+   "group": "Brake booster",
+   "what": "The rod from the valve body to the rear piston of the master cylinder, with a set nut at its tip.",
+   "how": "It carries the foot’s force and the booster’s force into the master cylinder. A tiny gap must remain between its tip and the piston. Without the gap the piston would never go fully back, and the brakes would drag.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_mc_piston1",
+    "br_booster_valvebody"
+   ],
+   "specs": [
+    [
+     "Gap to the piston",
+     "0.1–0.3 mm at 500 mmHg",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_booster_inrod": {
+   "name": "Pedal rod and fork",
+   "group": "Brake booster",
+   "what": "The rod from the brake pedal into the booster, with fork, pin, clip and dust boot.",
+   "how": "The pin joins the pedal to the fork, and the rod pushes the control valve. Turning the rod in the fork changes the height of the pedal; the nut then locks it. A little free play must remain so that the valve is at rest with the pedal up.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pedal_brake",
+    "br_booster_valve"
+   ],
+   "fails": "Too little play: the brakes stay slightly on and get hot.",
+   "specs": [
+    [
+     "Pedal free play",
+     "4–7 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_mc_body": {
+   "name": "Brake master cylinder",
+   "group": "Master cylinder",
+   "what": "An aluminium cylinder in front of the booster, with two pistons one behind the other.",
+   "how": "The pistons push fluid into two separate circuits: one for the front brakes, one for the rear brakes. If one circuit leaks, its piston runs on to a stop and the other still works, with a longer pedal way. Small ports to the reservoir are open while the pedal is up, so the fluid can expand when it gets hot.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_mc_piston1",
+    "br_mc_piston2",
+    "br_mc_reservoir"
+   ],
+   "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
+   "specs": [
+    [
+     "Bore",
+     "22.22 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Mounting nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_mc_piston1": {
+   "name": "Rear (first) piston",
+   "group": "Master cylinder",
+   "what": "The piston next to the booster, with two rubber cups and a spring.",
+   "how": "The booster’s rod pushes it. Its front cup closes the port to the reservoir and then pressure builds up in the chamber before it. The rear cup keeps the fluid from running out towards the booster. The pressure in its chamber also pushes the second piston.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_booster_rod",
+    "br_mc_piston2",
+    "br_mc_body"
+   ],
+   "fails": "A leaking rear cup lets fluid into the booster and spoils its paint and rubber.",
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.02,
+     0
+    ]
+   }
+  },
+  "br_mc_piston2": {
+   "name": "Front (second) piston",
+   "group": "Master cylinder",
+   "what": "The floating piston in the front part of the cylinder, with its cups and spring.",
+   "how": "No rod touches it: the fluid pressure behind it pushes it forward until the pressure on both sides is equal. So both brake circuits get the same pressure. If the rear chamber is empty, the first piston pushes it directly.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_mc_piston1",
+    "br_mc_body"
+   ],
+   "anim": {
+    "k": "slide",
+    "on": "brake_pedal",
+    "by": [
+     0,
+     -0.01,
+     0
+    ]
+   }
+  },
+  "br_mc_reservoir": {
+   "name": "Brake fluid reservoir",
+   "group": "Master cylinder",
+   "what": "A translucent plastic pot on top of the master cylinder, with marks MAX and MIN.",
+   "how": "It keeps both chambers of the master cylinder filled. As the pads wear, the caliper pistons stand further out and more fluid stays in the calipers, so the level sinks slowly and normally. It must be topped up only with fresh fluid from a closed can.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_mc_body",
+    "br_mc_grommets",
+    "br_mc_cap",
+    "br_mc_float"
+   ],
+   "fails": "A level that drops fast means a leak. Old plastic turns yellow and cracks at the necks.",
+   "specs": [
+    [
+     "Fluid",
+     "DOT 3 (SAE J1703, FMVSS 116)",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_mc_fluid": {
+   "name": "Brake fluid",
+   "group": "Master cylinder",
+   "what": "The fluid in the reservoir, light yellow while fresh.",
+   "how": "Fluid cannot be squeezed together, so it passes the foot’s force to all four wheels at once. It must not boil when the brakes get hot, because vapour can be squeezed and the pedal would fall. It takes up water from the air, which lowers its boiling point; for this reason it is changed regularly.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_mc_reservoir"
+   ],
+   "fails": "Dark fluid is old. It attacks paint: wash spills off with water at once.",
+   "specs": [
+    [
+     "Type",
+     "DOT 3",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_mc_cap": {
+   "name": "Reservoir cap",
+   "group": "Master cylinder",
+   "what": "The black screw cap with ribs round its edge and the fluid type on top.",
+   "how": "It closes the reservoir against damp air and dirt. The seal under it has a slit or fold through which a little air can follow when the level sinks, so no vacuum forms over the fluid.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_mc_reservoir",
+    "br_mc_capseal"
+   ]
+  },
+  "br_mc_capseal": {
+   "name": "Cap seal and strainer",
+   "group": "Master cylinder",
+   "what": "A rubber ring under the cap and a cup-shaped insert in the neck of the reservoir.",
+   "how": "The ring seals the cap. The insert calms the fluid and keeps coarse dirt out when somebody tops up. Dirt could stick in the small ports of the master cylinder.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_mc_cap",
+    "br_mc_reservoir"
+   ]
+  },
+  "br_mc_float": {
+   "name": "Level float",
+   "group": "Master cylinder",
+   "what": "A ring that floats on the fluid and carries a small magnet.",
+   "how": "It rises and falls with the level. When the level is too low, its magnet comes near the switch in the bottom of the reservoir and closes it. Nothing electrical touches the fluid.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_mc_levelsensor",
+    "br_mc_reservoir"
+   ],
+   "fails": "If it sticks, the warning lamp shows nothing or stays on."
+  },
+  "br_mc_levelsensor": {
+   "name": "Fluid level sensor",
+   "group": "Master cylinder",
+   "what": "A magnetic switch at the foot of the reservoir with a short lead and plug.",
+   "how": "When the float sinks to it, its magnet closes the contact. The contact joins the wire of the brake warning lamp to ground and the lamp comes on. The parking brake switch lights the same lamp.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_mc_float",
+    "br_mc_reservoir"
+   ],
+   "fails": "The lamp flickers in fast bends: the fluid is just at the limit.",
+   "wire": [
+    "sw_bf"
+   ]
+  },
+  "br_mc_grommets": {
+   "name": "Reservoir grommets",
+   "group": "Master cylinder",
+   "what": "Two rubber collars where the necks of the reservoir enter the cylinder.",
+   "how": "They hold the pot and seal its necks without any screw. The reservoir is simply pressed in and pulled out.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_mc_reservoir",
+    "br_mc_body"
+   ],
+   "fails": "Hard rubber weeps and leaves wet paint below the cylinder."
+  },
+  "br_pbv": {
+   "name": "Proportioning valve",
+   "group": "Master cylinder",
+   "what": "A small casting beside the reservoir with four pipe unions.",
+   "how": "Under hard braking the weight of the car moves to the front wheels, and the rear ones would lock early. Up to a certain pressure this valve passes the same pressure to front and rear. Above it the rear pressure rises more slowly than the front pressure.",
+   "off": [
+    -0.958,
+    -0.287,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pbv_valve",
+    "br_pipe_mc_front",
+    "br_pipe_mc_rear",
+    "br_pipe_abs_in1"
+   ],
+   "fails": "If it sticks, the rear wheels lock too early or hardly brake at all.",
+   "specs": [
+    [
+     "Front 2,943 kPa",
+     "rear 2,943 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Front 6,867 kPa",
+     "rear 4,120 kPa",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pbv_valve": {
+   "name": "Proportioning valve pistons",
+   "group": "Master cylinder",
+   "what": "The stepped plungers and the spring inside the proportioning valve.",
+   "how": "The spring holds the plunger open. The pressure pushes on two areas of different size, and above a set pressure it moves the plunger against the spring until it shuts. It then opens and shuts again and again and lets only a part of each further rise through to the rear.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "br_pbv"
+   ]
+  },
+  "br_pipe_mc_front": {
+   "name": "Pipe, master cylinder front chamber",
+   "group": "Brake lines",
+   "what": "A short steel pipe from the front chamber of the master cylinder to the proportioning valve.",
+   "how": "It starts at a ring held by a hollow bolt and ends in a flared pipe nut. The flare is a cone of the pipe itself, pressed into a cone of the valve. Metal seals on metal here, without any rubber.",
+   "off": [
+    -0.707,
+    -0.707,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_mc_body",
+    "br_pbv"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_mc_rear": {
+   "name": "Pipe, master cylinder rear chamber",
+   "group": "Brake lines",
+   "what": "A very short steel pipe from the rear chamber of the master cylinder to the proportioning valve.",
+   "how": "It carries the second of the two brake circuits. Both circuits pass through the same small casting but never mix. Its bends let it give a little when the cylinder moves.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_mc_body",
+    "br_pbv"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_abs_in1": {
+   "name": "Pipe to the ABS unit, front circuit",
+   "group": "Brake lines",
+   "what": "A steel pipe from the proportioning valve along the top of the firewall to the ABS unit on the right.",
+   "how": "It carries the front circuit’s pressure across the car. Because the ABS unit sits on the other side, both feed pipes run side by side in the same clips. The unit then divides this circuit to the two front wheels.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "br_abs_body",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_abs_in2": {
+   "name": "Pipe to the ABS unit, rear circuit",
+   "group": "Brake lines",
+   "what": "The second steel pipe along the firewall to the ABS unit.",
+   "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one pair of valves for both rear wheels together.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "br_abs_body",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fl": {
+   "name": "Pipe to the front left brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the ABS unit back across the firewall to the left wheel house.",
+   "how": "It is the longest front line, since the ABS unit sits on the right. In the wheel house it is screwed to the flexible hose. The pressure still reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fr": {
+   "name": "Pipe to the front right brake",
+   "group": "Brake lines",
+   "what": "A short steel pipe from the ABS unit to the right wheel house.",
+   "how": "It leads the pressure from the valve pair of this wheel to its hose. If the ABS computer sees this wheel locking, only the pressure in this pipe is lowered.",
+   "off": [
+    -0.811,
+    -0.324,
+    0.487
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_hosebracket_fr",
+    "br_hose_fr"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_rear": {
+   "name": "Pipe to the rear brakes",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the ABS unit down the firewall and under the floor to the rear axle.",
+   "how": "One line feeds both rear brakes, so the ABS can only change the pressure of both together. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_pipe_rearcross",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_rearcross": {
+   "name": "Pipe across the rear, with branch block",
+   "group": "Brake lines",
+   "what": "The steel pipe from the branch block on the right to the left rear hose.",
+   "how": "The block has three threads: feed, right wheel and this pipe. The pipe runs across the car in front of the rear suspension. Both rear wheels always get the same pressure this way.",
+   "off": [
+    0.0,
+    -0.707,
+    -0.707
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_pipe_rear",
+    "br_hosebracket_rl",
+    "br_hosebracket_rr"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipeclips": {
+   "name": "Pipe clips",
+   "group": "Brake lines",
+   "what": "Plastic clips, for one or three pipes, pressed into holes of the body.",
+   "how": "They keep the pipes apart from each other and from the sheet metal. A pipe that rubs or hums along with the engine would wear through or crack. The pipes snap in and can be pulled out without tools.",
+   "off": [
+    0.0,
+    -0.447,
+    -0.894
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pipe_rear",
+    "br_pipe_abs_in1",
+    "br_pipe_abs_in2"
+   ],
+   "fails": "Broken clips let the pipe rub."
+  },
+  "br_vacuum_hose1": {
+   "name": "Vacuum hose with check valve",
+   "group": "Vacuum supply",
+   "what": "The short hose on the booster, with a small one-way valve in it.",
+   "how": "The valve lets air flow only from the booster to the engine. At full throttle, or with the engine stopped, the manifold has no vacuum, but the booster keeps what it had. That is enough for one or two assisted stops.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_vacuum_pipe"
+   ],
+   "fails": "If the valve leaks, the pedal is hard right after starting or at full load."
+  },
+  "br_vacuum_pipe": {
+   "name": "Vacuum pipe",
+   "group": "Vacuum supply",
+   "what": "A plated steel pipe along the top of the firewall, held by two brackets.",
+   "how": "It bridges the way from the intake side of the engine to the booster on the other side. A steel pipe cannot collapse under vacuum and stands the engine’s heat better than a long hose.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_vacuum_hose1",
+    "br_vacuum_hose2"
+   ]
+  },
+  "br_vacuum_hose2": {
+   "name": "Vacuum hose to the manifold",
+   "group": "Vacuum supply",
+   "what": "The hose from the steel pipe to the intake manifold.",
+   "how": "It takes up the shaking of the engine against the body. The manifold draws air out of the booster through it whenever the throttle is nearly shut.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_vacuum_pipe"
+   ],
+   "fails": "A crack hisses at idle and lets false air into the engine."
+  },
+  "br_abs_body": {
+   "name": "ABS hydraulic unit",
+   "group": "ABS",
+   "what": "The plated metal block at the right rear of the engine bay, with two pipes in and three pipes out.",
+   "how": "In normal braking the fluid simply passes through. When a wheel is about to lock, valves in the block hold, lower or raise its pressure many times a second. There are three separate ways: front left, front right, and both rear wheels together.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_abs_valve_1",
+    "br_abs_motor",
+    "br_abs_pumppistons",
+    "br_abs_relaybase",
+    "br_pipe_abs_in1"
+   ],
+   "fails": "A fault switches the ABS off and lights its lamp; the normal brake goes on working.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "12–27 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "wire": [
+    "valves",
+    "absp"
+   ]
+  },
+  "br_abs_valve_1": {
+   "name": "ABS solenoid valve, front left, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_2": {
+   "name": "ABS solenoid valve, front right, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_3": {
+   "name": "ABS solenoid valve, rear, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_4": {
+   "name": "ABS solenoid valve, front left, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_5": {
+   "name": "ABS solenoid valve, front right, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_6": {
+   "name": "ABS solenoid valve, rear, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger under the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_cover",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_cover": {
+   "name": "Valve cover with connector",
+   "group": "ABS",
+   "what": "A black plastic housing under the block round the six coils, with the connector on its side.",
+   "how": "It keeps water from the coils and joins them to the wiring. Each coil has its own wire to the ABS computer, and they share one supply from the valve relay.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "br_abs_valve_1",
+    "br_abs_body"
+   ],
+   "fails": "Water in the connector gives green contacts and an ABS fault.",
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_motor": {
+   "name": "ABS pump motor",
+   "group": "ABS",
+   "what": "The round black motor on the back of the block.",
+   "how": "It runs only while the ABS is regulating, and for a short test. It turns a small eccentric in the block that drives two pump pistons. The driver hears it as a buzz and feels the pedal tremble.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_armature",
+    "br_abs_magnets",
+    "br_abs_relay_motor"
+   ],
+   "fails": "A seized motor shows up in the self test and lights the ABS lamp.",
+   "wire": [
+    "absp"
+   ]
+  },
+  "br_abs_magnets": {
+   "name": "Pump motor magnets",
+   "group": "ABS",
+   "what": "Two curved permanent magnets glued into the motor’s steel case.",
+   "how": "They make the fixed magnetic field. The current in the windings of the armature makes a second field, and the two push each other round. The steel case leads the field back from one magnet to the other.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_abs_motor",
+    "br_abs_armature"
+   ]
+  },
+  "br_abs_armature": {
+   "name": "Pump motor armature with eccentric",
+   "group": "ABS",
+   "what": "The turning part of the motor: iron core, copper windings, commutator and shaft with an eccentric.",
+   "how": "Brushes feed current to the copper commutator, which switches from winding to winding as it turns, so the force always acts the same way round. The eccentric at the end of the shaft pushes the two pump pistons in turn.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_motor",
+    "br_abs_pumppistons"
+   ],
+   "fails": "Worn brushes: the motor does not start.",
+   "wire": [
+    "absp"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.446,
+     0.2415,
+     0.674
+    ]
+   }
+  },
+  "br_abs_pumppistons": {
+   "name": "ABS pump pistons",
+   "group": "ABS",
+   "what": "Two small steel pistons with springs, lying on either side of the eccentric.",
+   "how": "The eccentric pushes each piston out and its spring pushes it back. So they carry the fluid that was let off from the wheels back to the master cylinder side against the driver’s foot. Without them the pedal would sink a little with each cycle.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_armature",
+    "br_abs_body"
+   ]
+  },
+  "br_abs_relaycover": {
+   "name": "ABS relay cover",
+   "group": "ABS",
+   "what": "The black box on top of the hydraulic unit, behind the pipes.",
+   "how": "It keeps water off the two relays. Two clips on its sides hold it, and it lifts off without tools.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_abs_relay_motor",
+    "br_abs_relay_valve"
+   ]
+  },
+  "br_abs_relaybase": {
+   "name": "ABS relay socket",
+   "group": "ABS",
+   "what": "The base with the contacts for the two relays.",
+   "how": "The relays plug into it from above. Thick wires bring battery current through their own fuses, and thin wires come from the ABS computer, which switches the relays.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "br_abs_relay_motor",
+    "br_abs_relay_valve"
+   ],
+   "wire": [
+    "abs_v",
+    "abs_p"
+   ]
+  },
+  "br_abs_relay_motor": {
+   "name": "ABS motor relay",
+   "group": "ABS",
+   "what": "The relay for the pump motor, under the cover on the ABS unit.",
+   "how": "The motor needs far more current than the computer can switch. The computer sends a small current through the relay’s coil, and the relay’s contact joins the motor to the battery.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_abs_relaybase",
+    "br_abs_motor"
+   ],
+   "fails": "A burnt contact leaves the pump dead, or lets it run on and drain the battery.",
+   "wire": [
+    "abs_p"
+   ]
+  },
+  "br_abs_relay_valve": {
+   "name": "ABS valve relay",
+   "group": "ABS",
+   "what": "The relay that feeds all six valves, beside the motor relay.",
+   "how": "After switching on the ignition the computer tests itself and then closes this relay. If it finds a fault it opens the relay, all valves lose their supply and rest in the normal position. The car then brakes like one without ABS.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_abs_relaybase",
+    "br_abs_valve_1"
+   ],
+   "fails": "No contact: the ABS lamp stays on.",
+   "wire": [
+    "abs_v"
+   ]
+  },
+  "br_abs_bracket": {
+   "name": "ABS unit bracket",
+   "group": "ABS",
+   "what": "A black sheet metal tray with three rubber mounts, bolted to the inner wing.",
+   "how": "The rubbers keep the buzz of the pump out of the body. The tray also takes the weight of the unit, so that the pipes carry nothing.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "12–27 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_abs_ecu": {
+   "name": "ABS control unit",
+   "group": "ABS",
+   "what": "A metal box with a wide connector behind the passenger seat, low on the rear bulkhead under the carpet.",
+   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes.",
+   "off": [
+    0.0,
+    -0.928,
+    0.371
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fl",
+    "br_abssensor_rr",
+    "br_abs_body"
+   ],
+   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The drawing shows it behind the passenger seat; the exact spot, its size and its feet are estimated here.",
+   "specs": [
+    [
+     "Place",
+     "behind the passenger seat, at the rear end of the floor harness",
+     "Mazda 1997 workshop manual, connector locations"
+    ]
+   ],
+   "wire": [
+    "absu",
+    "absl"
+   ]
+  },
+  "br_pedal_bracket": {
+   "name": "Brake pedal bracket",
+   "group": "Pedals",
+   "what": "A welded sheet metal frame behind the firewall, held by the four studs of the booster.",
+   "how": "It carries the pivot of the brake pedal and the brake light switch. The booster pulls and the pedal pushes on the same frame, so the thin firewall hardly bends. Its two arms below hold the lower end of the steering column.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_rear",
+    "br_pedal_brake",
+    "br_switch_stop",
+    "br_pedal_bracket_clutch"
+   ],
+   "fails": "A cracked bracket creaks and makes the pedal feel soft."
+  },
+  "br_pedal_brake": {
+   "name": "Brake pedal",
+   "group": "Pedals",
+   "what": "The steel arm with its pivot tube, hanging from the bracket.",
+   "how": "It is a lever: the foot moves a long way with little force, and the rod near the pivot moves a short way with about four times that force. Then the booster adds its own help. A rubber stop on the arm rests against the brake light switch while the pedal is up.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_booster_inrod",
+    "br_pedal_brake_pad",
+    "br_pedal_brake_spring",
+    "br_switch_stop"
+   ],
+   "fails": "Worn plastic bushes let it wobble sideways.",
+   "specs": [
+    [
+     "Lever ratio",
+     "4.1",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Height over the carpet",
+     "171–181 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "brake_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.41,
+     0.478,
+     0.718
+    ],
+    "deg": [
+     0,
+     15
+    ]
+   }
+  },
+  "br_pedal_brake_pad": {
+   "name": "Brake pedal rubber",
+   "group": "Pedals",
+   "what": "The ribbed rubber cover on the brake pedal.",
+   "how": "It is stretched over the steel plate like a sock. The ribs give a wet shoe a grip.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_brake"
+   ],
+   "fails": "Worn smooth, it lets the foot slip off.",
+   "ride": "br_pedal_brake"
+  },
+  "br_pedal_brake_spring": {
+   "name": "Brake pedal spring",
+   "group": "Pedals",
+   "what": "A coil spring between the pedal arm and the bracket.",
+   "how": "It pulls the pedal back against its stop, so that the brake light goes out and the booster’s valve is at rest. The booster has its own spring as well.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_pedal_brake",
+    "br_pedal_bracket"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.38,
+      0.5585,
+      0.678
+     ]
+    ],
+    "to": [
+     "br_pedal_brake",
+     [
+      0.402,
+      0.489,
+      0.622
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_switch_stop": {
+   "name": "Brake light switch",
+   "group": "Pedals",
+   "what": "A switch with a threaded barrel on the pedal bracket.",
+   "how": "While the pedal is up, it presses the switch’s pin in and the contact is open. When the pedal moves, the pin comes out and the contact feeds the brake lights. The cruise control hears of it in the same way and lets go. The threaded barrel also sets the height of the pedal.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pedal_brake",
+    "br_pedal_bracket"
+   ],
+   "fails": "Set too far out, the lights stay on; worn contacts leave the car without brake lights.",
+   "wire": [
+    "sw_brk"
+   ]
+  },
+  "br_pedal_bracket_clutch": {
+   "name": "Clutch pedal bracket",
+   "group": "Pedals",
+   "what": "A smaller sheet metal frame beside the brake’s, on the two studs of the clutch master cylinder.",
+   "how": "It carries the pivot of the clutch pedal and two switches. A strap joins it to the brake pedal’s bracket, so that the two stiffen each other.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch",
+    "br_pedal_bracket",
+    "br_switch_clutch",
+    "br_switch_interlock"
+   ]
+  },
+  "br_pedal_clutch": {
+   "name": "Clutch pedal",
+   "group": "Pedals",
+   "what": "The steel arm of the clutch pedal, left of the brake.",
+   "how": "Its short upper part pushes the rod of the clutch master cylinder, with about six times the force of the foot. The fluid carries this to the clutch at the gearbox. The first few millimetres are free play and do nothing.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch_pad",
+    "br_pedal_clutch_spring",
+    "br_switch_clutch",
+    "gb_cm_rod"
+   ],
+   "fails": "If it sinks to the floor or stays down, look for a leak in the clutch cylinders.",
+   "specs": [
+    [
+     "Lever ratio",
+     "6.13",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Height over the carpet",
+     "175–185 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Least height when disengaged",
+     "68 mm",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "clutch_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.545,
+     0.478,
+     0.695
+    ],
+    "deg": [
+     0,
+     25
+    ]
+   }
+  },
+  "br_pedal_clutch_pad": {
+   "name": "Clutch pedal rubber",
+   "group": "Pedals",
+   "what": "The ribbed rubber cover on the clutch pedal, the same as on the brake.",
+   "how": "It is stretched over the steel plate and gives the shoe a grip. It can be changed in a minute without tools.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch"
+   ],
+   "fails": "Worn smooth, it lets the foot slip off while the clutch is held.",
+   "ride": "br_pedal_clutch"
+  },
+  "br_pedal_clutch_spring": {
+   "name": "Clutch pedal spring",
+   "group": "Pedals",
+   "what": "A wire spring wound round the pivot, with one leg on the bracket and one on the pedal.",
+   "how": "It keeps the pedal up against its stop. So the clutch master cylinder’s piston goes fully back and the port to its reservoir opens.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_pedal_clutch",
+    "br_pedal_bracket_clutch"
+   ]
+  },
+  "br_switch_clutch": {
+   "name": "Clutch switch",
+   "group": "Pedals",
+   "what": "The switch behind the upper end of the clutch pedal.",
+   "how": "It tells the engine computer whether the clutch is pressed. Together with the neutral switch it shows if the engine is driving the car or runs free, and the computer sets idle and fuel by that. Its barrel sets the height of the pedal.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch",
+    "br_pedal_bracket_clutch"
+   ],
+   "fails": "A wrong setting gives an unsteady idle.",
+   "specs": [
+    [
+     "Lock nut",
+     "14–18 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "sw_clutch"
+   ]
+  },
+  "br_switch_interlock": {
+   "name": "Starter interlock switch",
+   "group": "Pedals",
+   "what": "A second switch on the clutch pedal, near the firewall.",
+   "how": "It closes only when the clutch pedal is pressed right down. The current for the starter’s solenoid runs through it, so the engine cannot be started in gear with the clutch engaged.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "br_pedal_clutch",
+    "br_pedal_bracket_clutch"
+   ],
+   "fails": "If it fails, nothing happens when the key is turned to START.",
+   "wire": [
+    "interlock"
+   ]
+  },
+  "br_pedal_throttle": {
+   "name": "Accelerator pedal",
+   "group": "Pedals",
+   "what": "A bent steel rod in a plastic bearing on the firewall.",
+   "how": "The foot pushes its lower end forward, the upper end swings back and pulls the throttle cable. The cable opens the throttle plate at the intake manifold. No electronics lie between foot and engine in this car.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pedal_throttle_pad",
+    "br_pedal_throttle_mount"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.245,
+     0.435,
+     0.6
+    ],
+    "deg": [
+     0,
+     12
+    ]
+   }
+  },
+  "br_pedal_throttle_pad": {
+   "name": "Accelerator pedal pad",
+   "group": "Pedals",
+   "what": "The flat pad with cross ribs, hinged on the lower end of the rod.",
+   "how": "It can tilt on the rod and so stays flat under the shoe while the pedal moves. It sits a little lower than the brake pedal, so the foot cannot catch both by mistake.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_throttle"
+   ],
+   "ride": "br_pedal_throttle"
+  },
+  "br_pedal_throttle_mount": {
+   "name": "Accelerator pedal bearing and spring",
+   "group": "Pedals",
+   "what": "The plastic bearing block on the firewall with a wire spring.",
+   "how": "The rod turns in two plastic eyes that need no grease. The spring brings the pedal back; the stronger spring at the throttle itself does the same, so there are two if one breaks.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_pedal_throttle"
+   ]
+  },
+  "br_footrest": {
+   "name": "Foot rest",
+   "group": "Pedals",
+   "what": "A ribbed plastic rest for the left foot beside the clutch pedal.",
+   "how": "The driver braces against it in bends instead of hanging on the steering wheel. It also keeps the foot off the clutch, which would otherwise slip and wear.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "br_pedal_clutch"
+   ]
+  },
+  "br_pb_handle": {
+   "name": "Parking brake lever",
+   "group": "Parking brake",
+   "what": "The bent steel lever on the driver’s side of the tunnel.",
+   "how": "Pulling it up turns it on its pivot, and its short lower end pulls the cable. The long arm above and the short one below multiply the pull of the hand. It works only on the rear wheels and needs no fluid, so it also holds when the foot brake has failed.",
+   "off": [
+    0.707,
+    0.0,
+    0.707
+   ],
+   "step": 4,
+   "sure": "measured",
+   "with": [
+    "br_pb_grip",
+    "br_pb_pawl",
+    "br_pb_bracket",
+    "br_pb_adjustnut"
+   ],
+   "fails": "If it clicks up too far, the cable or the rear pads need adjusting.",
+   "specs": [
+    [
+     "Travel at 98 N pull",
+     "5–7 notches",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "park_brake",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.133,
+     1.262,
+     0.388
+    ],
+    "deg": [
+     0,
+     24
+    ]
+   }
+  },
+  "br_pb_grip": {
+   "name": "Lever grip",
+   "group": "Parking brake",
+   "what": "The black grip on the front end of the lever.",
+   "how": "It is pushed on the steel tube and glued by its own tight fit. A narrow gap behind it shows where the plastic cover of the arm begins.",
+   "off": [
+    0.0,
+    -0.928,
+    0.371
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "ride": "br_pb_handle"
+  },
+  "br_pb_button": {
+   "name": "Release button, spring and rod",
+   "group": "Parking brake",
+   "what": "The button in the end of the grip, with its spring and the long rod inside the lever.",
+   "how": "Pressing the button moves the rod and lifts the pawl out of the teeth, so the lever can go down. The spring brings the button back. Pull the lever up a touch first: this takes the load off the teeth.",
+   "off": [
+    0.857,
+    0.0,
+    0.514
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "ride": "br_pb_handle"
+  },
+  "br_pb_covers": {
+   "name": "Lever covers",
+   "group": "Parking brake",
+   "what": "Two black plastic shells screwed together round the arm of the lever.",
+   "how": "They hide the steel arm, the ratchet and the cable end, and keep fingers and seat belts out. They move with the lever. One screw on the side towards the driver holds them.",
+   "off": [
+    0.857,
+    0.0,
+    0.514
+   ],
+   "step": 1,
+   "sure": "measured",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "ride": "br_pb_handle"
+  },
+  "br_pb_pawl": {
+   "name": "Ratchet pawl",
+   "group": "Parking brake",
+   "what": "A small hard steel tooth on a pin of the lever.",
+   "how": "Its spring lets it drop into the teeth of the fixed plate as the lever goes up, with a click at each one. It then blocks the way back until the button lifts it.",
+   "off": [
+    0.857,
+    0.0,
+    0.514
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "fails": "Rounded teeth let the lever jump down.",
+   "ride": "br_pb_handle"
+  },
+  "br_pb_bracket": {
+   "name": "Lever bracket with ratchet teeth",
+   "group": "Parking brake",
+   "what": "A plated steel plate on the side of the tunnel, with the pivot bolt and a row of teeth.",
+   "how": "It carries the lever’s pivot and takes the whole pull of the cable. The teeth lie on a circle round the pivot, so the pawl meets them the same way at every height.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_pb_handle",
+    "br_pb_pawl",
+    "br_switch_parking"
+   ]
+  },
+  "br_switch_parking": {
+   "name": "Parking brake switch",
+   "group": "Parking brake",
+   "what": "A small push switch on the bracket, in front of the teeth.",
+   "how": "With the lever down its pin is pressed in and the contact is open. At the first notch the pin comes out and the contact lights the brake warning lamp. The low fluid level switch lights the same lamp.",
+   "off": [
+    0.958,
+    0.0,
+    0.287
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_bracket",
+    "br_pb_handle"
+   ],
+   "fails": "A bent holder leaves the lamp on with the lever down.",
+   "specs": [
+    [
+     "Lamp comes on",
+     "after one notch",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "wire": [
+    "sw_pb"
+   ]
+  },
+  "br_pb_adjustnut": {
+   "name": "Cable adjusting screw",
+   "group": "Parking brake",
+   "what": "The threaded end of the front cable with its nut and lock clip, at the foot of the lever.",
+   "how": "Turning the nut shortens or lengthens the cable and so sets how far the lever comes up. The clip keeps the nut from turning by itself. The rear calipers are adjusted first, and the cable after them.",
+   "off": [
+    0.928,
+    0.0,
+    0.371
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_handle",
+    "br_pb_cable_front"
+   ],
+   "specs": [
+    [
+     "Setting",
+     "5–7 notches",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "br_pb_handle"
+  },
+  "br_pb_cable_front": {
+   "name": "Front parking brake cable",
+   "group": "Parking brake",
+   "what": "One steel cable from the lever back to the equaliser in the tunnel.",
+   "how": "The inner wire is pulled, and the sheath, held at both ends, keeps the way constant round the bend. One cable runs to the middle of the car, and two go on from there.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_adjustnut",
+    "br_pb_equaliser"
+   ],
+   "fails": "Rust inside makes it stiff and it does not go back."
+  },
+  "br_pb_equaliser": {
+   "name": "Equaliser",
+   "group": "Parking brake",
+   "what": "A short cross bar pulled in its middle by the front cable, with a rear cable on each end.",
+   "how": "It can tilt. If one rear cable is longer than the other, the bar turns until both pull with the same force. So both rear wheels are held equally.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_front",
+    "br_pb_cable_rl",
+    "br_pb_cable_rr",
+    "br_pb_returnspring"
+   ],
+   "anim": {
+    "k": "slide",
+    "on": "park_brake",
+    "by": [
+     0,
+     -0.009,
+     0
+    ]
+   }
+  },
+  "br_pb_returnspring": {
+   "name": "Equaliser return spring",
+   "group": "Parking brake",
+   "what": "A coil spring from the equaliser to the guide plate behind it.",
+   "how": "It pulls the equaliser back when the lever goes down. So the cables go slack and the levers on the calipers return to their stops.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_guide"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.045,
+      1.658,
+      0.378
+     ]
+    ],
+    "to": [
+     "br_pb_equaliser",
+     [
+      0.045,
+      1.578,
+      0.372
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_pb_guide": {
+   "name": "Cable guide plate",
+   "group": "Parking brake",
+   "what": "A plated angle in the tunnel to which the sheaths of the two rear cables are fixed.",
+   "how": "The sheaths end here and the inner wires go on to the equaliser. The plate takes the push of the sheaths, which is as large as the pull of the wires.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "br_pb_cable_rl",
+    "br_pb_cable_rr",
+    "br_pb_returnspring"
+   ]
+  },
+  "br_pb_cable_rl": {
+   "name": "Rear parking brake cable, left",
+   "group": "Parking brake",
+   "what": "The grey cable from the equaliser to the left rear caliper.",
+   "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_lever_rl",
+    "br_pb_cablebracket_rl"
+   ],
+   "fails": "Split rubber lets water in; the wire rusts and the brake stays on.",
+   "specs": [
+    [
+     "Fixing nut",
+     "16–23 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pb_cable_rr": {
+   "name": "Rear parking brake cable, right",
+   "group": "Parking brake",
+   "what": "The grey cable from the equaliser to the right rear caliper.",
+   "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_lever_rr",
+    "br_pb_cablebracket_rr"
+   ],
+   "fails": "Split rubber lets water in; the wire rusts and the brake stays on.",
+   "specs": [
+    [
+     "Fixing nut",
+     "16–23 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,3599 @@
+{
+ "parts": {
+  "gl_windscreen": {
+   "name": "Windscreen",
+   "group": "Windscreen",
+   "what": "Laminated front glass with a black printed border, glued into the painted frame.",
+   "how": "Two sheets of glass with a clear plastic film between them. The film holds the pieces together when the glass breaks. The black border hides the adhesive and keeps sunlight off it, because sunlight would make it brittle. The glued glass also stiffens the frame.",
+   "off": [
+    0.0,
+    -0.8,
+    0.6
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen_seal",
+    "gl_ws_moulding_top",
+    "gl_windscreen_spacers"
+   ],
+   "fails": "Stone chips grow into cracks; a bad bond lets water run down behind the dash."
+  },
+  "gl_windscreen_seal": {
+   "name": "Windscreen adhesive and dam",
+   "group": "Windscreen",
+   "what": "A bead of urethane all round the glass, with a rubber dam on its inner side.",
+   "how": "The bead is laid as a tall ridge on the frame and is squeezed flat when the glass is set. It seals and carries the glass at once. The dam sits just inside the edge and stops the soft adhesive from creeping into view.",
+   "off": [
+    0.0,
+    -0.8,
+    0.6
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen"
+   ],
+   "fails": "Leaks show as wet carpets in the front footwells.",
+   "specs": [
+    [
+     "Dam distance from the glass edge",
+     "7 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Height of the sealant ridge",
+     "11 mm",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_windscreen_spacers": {
+   "name": "Windscreen spacers",
+   "group": "Windscreen",
+   "what": "Two small blocks under the lower edge of the glass.",
+   "how": "They carry the weight of the glass while the adhesive is still soft, and set the gap to the frame. Without them the glass would slide down before the bead has cured.",
+   "off": [
+    0.0,
+    -0.8,
+    0.6
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen"
+   ],
+   "specs": [
+    [
+     "Distance from the centre line",
+     "453 mm to each side",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_ws_moulding_top": {
+   "name": "Windscreen moulding, upper",
+   "group": "Windscreen",
+   "what": "The black strip that runs across the header and covers the gap between glass and frame.",
+   "how": "It hides and shades the edge of the adhesive and leads rain along the glass edge instead of into the gap. Mazda sells the moulding as one piece; it is shown in lengths here so that each side can be clicked.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen"
+   ],
+   "fails": "Goes hard, shrinks and lifts at the corners."
+  },
+  "gl_ws_moulding_l": {
+   "name": "Windscreen moulding, left",
+   "group": "Windscreen",
+   "what": "The black strip that runs up the left A post and covers the gap between glass and frame.",
+   "how": "It hides and shades the edge of the adhesive and leads rain along the glass edge instead of into the gap. Mazda sells the moulding as one piece; it is shown in lengths here so that each side can be clicked.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen"
+   ],
+   "fails": "Goes hard, shrinks and lifts at the corners."
+  },
+  "gl_ws_moulding_r": {
+   "name": "Windscreen moulding, right",
+   "group": "Windscreen",
+   "what": "The black strip that runs up the right A post and covers the gap between glass and frame.",
+   "how": "It hides and shades the edge of the adhesive and leads rain along the glass edge instead of into the gap. Mazda sells the moulding as one piece; it is shown in lengths here so that each side can be clicked.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen"
+   ],
+   "fails": "Goes hard, shrinks and lifts at the corners."
+  },
+  "gl_ws_moulding_bottom": {
+   "name": "Windscreen moulding, lower",
+   "group": "Windscreen",
+   "what": "The rubber lip along the lower edge of the windscreen, above the cowl.",
+   "how": "It closes the gap between glass and cowl, so that water from the glass runs over the cowl panel and out through its drains and leaves do not collect on the adhesive.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_windscreen",
+    "gl_seal_cowl"
+   ]
+  },
+  "gl_inside_mirror_foot": {
+   "name": "Inside mirror foot",
+   "group": "Inside mirror and visors",
+   "what": "The mirror arm with its base, screwed to the middle of the windscreen header under a small cover.",
+   "how": "The arm ends in a ball that sits in the mirror case. The ball turns with some friction, so the mirror stays where the driver sets it. The foot is made to give way if a head strikes it.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_inside_mirror_case"
+   ]
+  },
+  "gl_inside_mirror_case": {
+   "name": "Inside mirror case",
+   "group": "Inside mirror and visors",
+   "what": "The black plastic shell of the inside mirror, with the day and night lever at the bottom.",
+   "how": "The shell holds the ball socket at the back and the glass at the front. The lever tips the glass by a few degrees against the shell; the bright picture then goes to the roof and only the weak reflection from the front face reaches the eye.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_inside_mirror_foot",
+    "gl_inside_mirror_glass"
+   ]
+  },
+  "gl_inside_mirror_glass": {
+   "name": "Inside mirror glass",
+   "group": "Inside mirror and visors",
+   "what": "The wedge-shaped glass of the inside mirror, silvered on its back.",
+   "how": "Front and back face are not parallel, so there are two reflections. By day one sees the strong one from the silver. With the lever tipped at night one sees the weak one from the bare front face, and headlights behind no longer dazzle.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_inside_mirror_case"
+   ]
+  },
+  "gl_visor_l": {
+   "name": "Sun visor, left",
+   "group": "Inside mirror and visors",
+   "what": "Padded flap on a rod, folded up against the windscreen header.",
+   "how": "The rod turns stiffly in its mount on the header, so the visor stays at any angle. Folded down it shades the upper part of the windscreen.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_seal_header"
+   ],
+   "fails": "The mount wears and the visor drops by itself."
+  },
+  "gl_visor_r": {
+   "name": "Sun visor, right",
+   "group": "Inside mirror and visors",
+   "what": "Padded flap on a rod, folded up against the windscreen header.",
+   "how": "The rod turns stiffly in its mount on the header, so the visor stays at any angle. Folded down it shades the upper part of the windscreen.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_seal_header"
+   ],
+   "fails": "The mount wears and the visor drops by itself."
+  },
+  "gl_door_glass_l": {
+   "name": "Door glass, left",
+   "group": "Side glass",
+   "what": "Curved, tempered glass of the door, without any frame round its upper edge.",
+   "how": "The glass is a piece of a large cylinder, and all its guides follow the same curve, so it slides down into the door along its own shape. Its front edge runs in the felt channel of the division bar, its rear lower corner in the rear guide, and the carrier of the regulator lifts it in the middle. Shut, its upper edge presses into the seals of the soft top frame.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_carrier_l",
+    "gl_run_front_l",
+    "gl_guide_rear_l",
+    "gl_belt_outer_l"
+   ],
+   "fails": "Loose stops or worn guides let the glass rattle and tip, with wind noise at the top.",
+   "specs": [
+    [
+     "Fastening to the regulator",
+     "3 bolts",
+     "Moss instructions"
+    ]
+   ],
+   "ride": "door_l",
+   "anim": {
+    "k": "swing",
+    "on": "window_l",
+    "axis": [
+     0.1116,
+     0.9641,
+     -0.241
+    ],
+    "at": [
+     -0.7042,
+     1.4,
+     0.4272
+    ],
+    "deg": [
+     0,
+     12.7
+    ]
+   }
+  },
+  "gl_door_glass_r": {
+   "name": "Door glass, right",
+   "group": "Side glass",
+   "what": "Curved, tempered glass of the door, without any frame round its upper edge.",
+   "how": "The glass is a piece of a large cylinder, and all its guides follow the same curve, so it slides down into the door along its own shape. Its front edge runs in the felt channel of the division bar, its rear lower corner in the rear guide, and the carrier of the regulator lifts it in the middle. Shut, its upper edge presses into the seals of the soft top frame.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_carrier_r",
+    "gl_run_front_r",
+    "gl_guide_rear_r",
+    "gl_belt_outer_r"
+   ],
+   "fails": "Loose stops or worn guides let the glass rattle and tip, with wind noise at the top.",
+   "specs": [
+    [
+     "Fastening to the regulator",
+     "3 bolts",
+     "Moss instructions"
+    ]
+   ],
+   "ride": "door_r",
+   "anim": {
+    "k": "swing",
+    "on": "window_r",
+    "axis": [
+     0.1116,
+     -0.9641,
+     0.241
+    ],
+    "at": [
+     0.7042,
+     1.4,
+     0.4272
+    ],
+    "deg": [
+     0,
+     12.7
+    ]
+   }
+  },
+  "gl_glass_knobs_l": {
+   "name": "Glass stops and guide pin, left",
+   "group": "Side glass",
+   "what": "Small fittings clamped through holes near the lower edge of the door glass.",
+   "how": "One of them runs in the rear guide rail and keeps the glass from tipping. The others meet the stops in the door when the window is fully shut and so set how high the glass goes.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_l",
+    "gl_window_stop_front_l",
+    "gl_window_stop_rear_l"
+   ],
+   "ride": "gl_door_glass_l"
+  },
+  "gl_glass_knobs_r": {
+   "name": "Glass stops and guide pin, right",
+   "group": "Side glass",
+   "what": "Small fittings clamped through holes near the lower edge of the door glass.",
+   "how": "One of them runs in the rear guide rail and keeps the glass from tipping. The others meet the stops in the door when the window is fully shut and so set how high the glass goes.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_r",
+    "gl_window_stop_front_r",
+    "gl_window_stop_rear_r"
+   ],
+   "ride": "gl_door_glass_r"
+  },
+  "gl_quarter_glass_l": {
+   "name": "Quarter glass, left",
+   "group": "Side glass",
+   "what": "The small fixed three-cornered glass in front of the door window.",
+   "how": "It does not move. It fills the corner between the A post and the division bar, so that the moving glass can have a straight front edge to be guided by.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_seal_l",
+    "gl_quarter_frame_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_quarter_glass_r": {
+   "name": "Quarter glass, right",
+   "group": "Side glass",
+   "what": "The small fixed three-cornered glass in front of the door window.",
+   "how": "It does not move. It fills the corner between the A post and the division bar, so that the moving glass can have a straight front edge to be guided by.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_seal_r",
+    "gl_quarter_frame_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_quarter_seal_l": {
+   "name": "Quarter glass rubber, left",
+   "group": "Side glass",
+   "what": "The rubber that holds the quarter glass in its frame.",
+   "how": "A groove grips the glass and the outside of the rubber is pressed into the metal frame. It seals and takes up vibration, so nothing hard touches the glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_glass_l",
+    "gl_quarter_frame_l"
+   ],
+   "fails": "Dries out and cracks; water then drips on the door card.",
+   "ride": "door_l"
+  },
+  "gl_quarter_seal_r": {
+   "name": "Quarter glass rubber, right",
+   "group": "Side glass",
+   "what": "The rubber that holds the quarter glass in its frame.",
+   "how": "A groove grips the glass and the outside of the rubber is pressed into the metal frame. It seals and takes up vibration, so nothing hard touches the glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_glass_r",
+    "gl_quarter_frame_r"
+   ],
+   "fails": "Dries out and cracks; water then drips on the door card.",
+   "ride": "door_r"
+  },
+  "gl_quarter_frame_l": {
+   "name": "Quarter window frame, left",
+   "group": "Side glass",
+   "what": "The black metal frame round the quarter glass, one piece with the division bar that reaches down into the door.",
+   "how": "It is bolted to the door. Its sloping front edge meets the seal on the A post, and the division bar at the back holds the run channel for the front edge of the door glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_glass_l",
+    "gl_run_front_l",
+    "gl_seal_apost_l"
+   ],
+   "fails": "Leaning on the open door bends it; the glass then binds or the seal gapes.",
+   "ride": "door_l"
+  },
+  "gl_quarter_frame_r": {
+   "name": "Quarter window frame, right",
+   "group": "Side glass",
+   "what": "The black metal frame round the quarter glass, one piece with the division bar that reaches down into the door.",
+   "how": "It is bolted to the door. Its sloping front edge meets the seal on the A post, and the division bar at the back holds the run channel for the front edge of the door glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_glass_r",
+    "gl_run_front_r",
+    "gl_seal_apost_r"
+   ],
+   "fails": "Leaning on the open door bends it; the glass then binds or the seal gapes.",
+   "ride": "door_r"
+  },
+  "gl_run_front_l": {
+   "name": "Front glass run, left",
+   "group": "Side glass",
+   "what": "A felt-lined channel in the division bar.",
+   "how": "The front edge of the door glass slides in it. The felt lets the glass move with little friction and keeps water and draughts out.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_l",
+    "gl_quarter_frame_l"
+   ],
+   "fails": "Dirt or dry felt makes the window slow and loads the motor and the cable.",
+   "ride": "door_l"
+  },
+  "gl_run_front_r": {
+   "name": "Front glass run, right",
+   "group": "Side glass",
+   "what": "A felt-lined channel in the division bar.",
+   "how": "The front edge of the door glass slides in it. The felt lets the glass move with little friction and keeps water and draughts out.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_r",
+    "gl_quarter_frame_r"
+   ],
+   "fails": "Dirt or dry felt makes the window slow and loads the motor and the cable.",
+   "ride": "door_r"
+  },
+  "gl_guide_rear_l": {
+   "name": "Rear glass guide, left",
+   "group": "Side glass",
+   "what": "A steel rail in the rear part of the door, bolted at its top and bottom.",
+   "how": "A pin on the glass runs in the rail, which follows the curve of the glass. Together with the front channel it keeps the glass from tipping while the single carrier in the middle lifts it. Moving its lower end sets how hard the glass leans on the top seals.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_l",
+    "gl_door_glass_l"
+   ],
+   "specs": [
+    [
+     "Nut torque",
+     "22–27 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "door_l"
+  },
+  "gl_guide_rear_r": {
+   "name": "Rear glass guide, right",
+   "group": "Side glass",
+   "what": "A steel rail in the rear part of the door, bolted at its top and bottom.",
+   "how": "A pin on the glass runs in the rail, which follows the curve of the glass. Together with the front channel it keeps the glass from tipping while the single carrier in the middle lifts it. Moving its lower end sets how hard the glass leans on the top seals.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_r",
+    "gl_door_glass_r"
+   ],
+   "specs": [
+    [
+     "Nut torque",
+     "22–27 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "door_r"
+  },
+  "gl_belt_outer_l": {
+   "name": "Outer belt weatherstrip, left",
+   "group": "Side glass",
+   "what": "The rubber strip along the top edge of the outer door skin.",
+   "how": "Its lip rests on the glass and wipes off water and dust as the window goes down. What gets past runs down inside the door and out of the drain holes at the bottom.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_l",
+    "gl_belt_inner_l"
+   ],
+   "fails": "Hardened lips scratch the glass and let more water into the door.",
+   "ride": "door_l"
+  },
+  "gl_belt_outer_r": {
+   "name": "Outer belt weatherstrip, right",
+   "group": "Side glass",
+   "what": "The rubber strip along the top edge of the outer door skin.",
+   "how": "Its lip rests on the glass and wipes off water and dust as the window goes down. What gets past runs down inside the door and out of the drain holes at the bottom.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_r",
+    "gl_belt_inner_r"
+   ],
+   "fails": "Hardened lips scratch the glass and let more water into the door.",
+   "ride": "door_r"
+  },
+  "gl_belt_inner_l": {
+   "name": "Inner belt weatherstrip, left",
+   "group": "Side glass",
+   "what": "The strip on the inner edge of the window slot, against the inside of the glass.",
+   "how": "It steadies the glass from the inner side and closes the slot, so that damp air and noise from the door do not come into the cabin.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_l",
+    "gl_belt_outer_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_belt_inner_r": {
+   "name": "Inner belt weatherstrip, right",
+   "group": "Side glass",
+   "what": "The strip on the inner edge of the window slot, against the inside of the glass.",
+   "how": "It steadies the glass from the inner side and closes the slot, so that damp air and noise from the door do not come into the cabin.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_r",
+    "gl_belt_outer_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_window_stop_front_l": {
+   "name": "Front window stop, left",
+   "group": "Side glass",
+   "what": "An adjustable rubber-faced bracket at the top of the door, forward.",
+   "how": "The fitting on the glass runs against it when the window is fully shut. Its slotted hole sets the height of the front of the glass against the soft top seal.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_l",
+    "gl_window_stop_rear_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_window_stop_front_r": {
+   "name": "Front window stop, right",
+   "group": "Side glass",
+   "what": "An adjustable rubber-faced bracket at the top of the door, forward.",
+   "how": "The fitting on the glass runs against it when the window is fully shut. Its slotted hole sets the height of the front of the glass against the soft top seal.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_r",
+    "gl_window_stop_rear_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_window_stop_rear_l": {
+   "name": "Rear window stop, left",
+   "group": "Side glass",
+   "what": "The second adjustable stop at the top of the door, towards the rear.",
+   "how": "It sets the height of the rear of the glass. With both stops touching at the same time the upper edge of the glass is level with the seals of the roof.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_l",
+    "gl_window_stop_front_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_window_stop_rear_r": {
+   "name": "Rear window stop, right",
+   "group": "Side glass",
+   "what": "The second adjustable stop at the top of the door, towards the rear.",
+   "how": "It sets the height of the rear of the glass. With both stops touching at the same time the upper edge of the glass is level with the seals of the roof.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_glass_knobs_r",
+    "gl_window_stop_front_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_regulator_rail_l": {
+   "name": "Regulator rail, left",
+   "group": "Window regulator",
+   "what": "The pressed steel rail in the middle of the door on which the glass is lifted.",
+   "how": "It is bolted to the door at the top and at the bottom and is curved like the glass. The carrier slides on its flanges; the cable runs along it between the two guide wheels.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_carrier_l",
+    "gl_regulator_pulley_top_l",
+    "gl_regulator_pulley_bottom_l"
+   ],
+   "fails": "Old grease goes stiff; the window slows down and the cable is overloaded.",
+   "specs": [
+    [
+     "Nut torque",
+     "22–27 N·m",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Motor and frame, left",
+     "NA02-59-590",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Motor and frame, right",
+     "NA02-58-590",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_l"
+  },
+  "gl_regulator_rail_r": {
+   "name": "Regulator rail, right",
+   "group": "Window regulator",
+   "what": "The pressed steel rail in the middle of the door on which the glass is lifted.",
+   "how": "It is bolted to the door at the top and at the bottom and is curved like the glass. The carrier slides on its flanges; the cable runs along it between the two guide wheels.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_carrier_r",
+    "gl_regulator_pulley_top_r",
+    "gl_regulator_pulley_bottom_r"
+   ],
+   "fails": "Old grease goes stiff; the window slows down and the cable is overloaded.",
+   "specs": [
+    [
+     "Nut torque",
+     "22–27 N·m",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Motor and frame, left",
+     "NA02-59-590",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Motor and frame, right",
+     "NA02-58-590",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_r"
+  },
+  "gl_regulator_carrier_l": {
+   "name": "Regulator carrier, left",
+   "group": "Window regulator",
+   "what": "The steel plate with plastic shoes that ties the glass to the cable.",
+   "how": "Both cable ends are hooked into it: one pulls it up, the other pulls it down. The shoes slide on the rail and three bolts hold the glass, so carrier and glass always move together.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_l",
+    "gl_regulator_wire_l",
+    "gl_regulator_rail_l"
+   ],
+   "ride": "gl_door_glass_l"
+  },
+  "gl_regulator_carrier_r": {
+   "name": "Regulator carrier, right",
+   "group": "Window regulator",
+   "what": "The steel plate with plastic shoes that ties the glass to the cable.",
+   "how": "Both cable ends are hooked into it: one pulls it up, the other pulls it down. The shoes slide on the rail and three bolts hold the glass, so carrier and glass always move together.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_door_glass_r",
+    "gl_regulator_wire_r",
+    "gl_regulator_rail_r"
+   ],
+   "ride": "gl_door_glass_r"
+  },
+  "gl_regulator_pulley_top_l": {
+   "name": "Upper cable guide wheel, left",
+   "group": "Window regulator",
+   "what": "A small grooved plastic wheel at the upper end of the rail.",
+   "how": "The lifting cable comes from the drum, goes over this wheel and down to the carrier. The wheel turns the sideways pull of the drum into an upward pull on the glass.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_wire_l",
+    "gl_regulator_rail_l"
+   ],
+   "fails": "When the plastic breaks, the cable jumps off and the window drops.",
+   "ride": "door_l",
+   "anim": {
+    "k": "swing",
+    "on": "window_l",
+    "axis": [
+     0.9717,
+     -0.0551,
+     0.2297
+    ],
+    "at": [
+     0.6945,
+     1.3953,
+     0.7271
+    ],
+    "deg": [
+     0,
+     -1512.0
+    ]
+   }
+  },
+  "gl_regulator_pulley_top_r": {
+   "name": "Upper cable guide wheel, right",
+   "group": "Window regulator",
+   "what": "A small grooved plastic wheel at the upper end of the rail.",
+   "how": "The lifting cable comes from the drum, goes over this wheel and down to the carrier. The wheel turns the sideways pull of the drum into an upward pull on the glass.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_wire_r",
+    "gl_regulator_rail_r"
+   ],
+   "fails": "When the plastic breaks, the cable jumps off and the window drops.",
+   "ride": "door_r",
+   "anim": {
+    "k": "swing",
+    "on": "window_r",
+    "axis": [
+     0.9717,
+     0.0551,
+     -0.2297
+    ],
+    "at": [
+     -0.6945,
+     1.3953,
+     0.7271
+    ],
+    "deg": [
+     0,
+     -1512.0
+    ]
+   }
+  },
+  "gl_regulator_pulley_bottom_l": {
+   "name": "Lower cable guide wheel, left",
+   "group": "Window regulator",
+   "what": "The matching wheel at the lower end of the rail.",
+   "how": "The pull-down cable goes round it and up to the carrier. It lets the same drum that lifts the glass also pull it down, so the glass never has to fall by its own weight.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_wire_l",
+    "gl_regulator_rail_l"
+   ],
+   "ride": "door_l",
+   "anim": {
+    "k": "swing",
+    "on": "window_l",
+    "axis": [
+     0.9931,
+     -0.1171,
+     -0.0083
+    ],
+    "at": [
+     0.7237,
+     1.3142,
+     0.4028
+    ],
+    "deg": [
+     0,
+     -1512.0
+    ]
+   }
+  },
+  "gl_regulator_pulley_bottom_r": {
+   "name": "Lower cable guide wheel, right",
+   "group": "Window regulator",
+   "what": "The matching wheel at the lower end of the rail.",
+   "how": "The pull-down cable goes round it and up to the carrier. It lets the same drum that lifts the glass also pull it down, so the glass never has to fall by its own weight.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_wire_r",
+    "gl_regulator_rail_r"
+   ],
+   "ride": "door_r",
+   "anim": {
+    "k": "swing",
+    "on": "window_r",
+    "axis": [
+     0.9931,
+     0.1171,
+     0.0083
+    ],
+    "at": [
+     -0.7237,
+     1.3142,
+     0.4028
+    ],
+    "deg": [
+     0,
+     -1512.0
+    ]
+   }
+  },
+  "gl_regulator_drum_l": {
+   "name": "Cable drum, left",
+   "group": "Window regulator",
+   "what": "The grooved plastic drum on the output shaft of the window motor.",
+   "how": "Both cables are wound on it in opposite senses. When it turns, it winds in one cable and pays out the other by the same length, so the loop stays tight. One turn moves the glass by the circumference of the drum; the movement you see here is computed from that.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_window_motor_wheel_l",
+    "gl_regulator_wire_l",
+    "gl_regulator_drum_cover_l"
+   ],
+   "fails": "Frayed strands jam in the grooves; one hears crunching, then the window stops.",
+   "specs": [
+    [
+     "Part number",
+     "NA02-59-563",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Turns of the upper cable",
+     "3",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Turns of the lower cable",
+     "2",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_l",
+   "anim": {
+    "k": "swing",
+    "on": "window_l",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.7335,
+     0.925,
+     0.575
+    ],
+    "deg": [
+     0,
+     -883.8
+    ]
+   }
+  },
+  "gl_regulator_drum_r": {
+   "name": "Cable drum, right",
+   "group": "Window regulator",
+   "what": "The grooved plastic drum on the output shaft of the window motor.",
+   "how": "Both cables are wound on it in opposite senses. When it turns, it winds in one cable and pays out the other by the same length, so the loop stays tight. One turn moves the glass by the circumference of the drum; the movement you see here is computed from that.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_window_motor_wheel_r",
+    "gl_regulator_wire_r",
+    "gl_regulator_drum_cover_r"
+   ],
+   "fails": "Frayed strands jam in the grooves; one hears crunching, then the window stops.",
+   "specs": [
+    [
+     "Part number",
+     "NA02-59-563",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Turns of the upper cable",
+     "3",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Turns of the lower cable",
+     "2",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_r",
+   "anim": {
+    "k": "swing",
+    "on": "window_r",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.7335,
+     0.925,
+     0.575
+    ],
+    "deg": [
+     0,
+     -883.8
+    ]
+   }
+  },
+  "gl_regulator_drum_cover_l": {
+   "name": "Drum cover, left",
+   "group": "Window regulator",
+   "what": "The thin steel cover over the drum, held by two screws.",
+   "how": "It keeps the windings in their grooves when the cable goes slack for a moment, and keeps dirt out of the grease.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_drum_l"
+   ],
+   "specs": [
+    [
+     "Fastening",
+     "2 screws",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_l"
+  },
+  "gl_regulator_drum_cover_r": {
+   "name": "Drum cover, right",
+   "group": "Window regulator",
+   "what": "The thin steel cover over the drum, held by two screws.",
+   "how": "It keeps the windings in their grooves when the cable goes slack for a moment, and keeps dirt out of the grease.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_drum_r"
+   ],
+   "specs": [
+    [
+     "Fastening",
+     "2 screws",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_r"
+  },
+  "gl_regulator_adjusters_l": {
+   "name": "Cable adjusters, left",
+   "group": "Window regulator",
+   "what": "Two threaded sleeves with nuts and springs where the cables leave the drum housing.",
+   "how": "The outer casings of the cables end here. Screwing a sleeve out makes the casing path longer and so takes up slack in the wire inside. The springs keep a steady tension as the cable stretches with age.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_cable_up_l",
+    "gl_regulator_cable_down_l"
+   ],
+   "specs": [
+    [
+     "Distance A at the adjuster",
+     "0.5–7.5 mm",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_l"
+  },
+  "gl_regulator_adjusters_r": {
+   "name": "Cable adjusters, right",
+   "group": "Window regulator",
+   "what": "Two threaded sleeves with nuts and springs where the cables leave the drum housing.",
+   "how": "The outer casings of the cables end here. Screwing a sleeve out makes the casing path longer and so takes up slack in the wire inside. The springs keep a steady tension as the cable stretches with age.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_cable_up_r",
+    "gl_regulator_cable_down_r"
+   ],
+   "specs": [
+    [
+     "Distance A at the adjuster",
+     "0.5–7.5 mm",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "ride": "door_r"
+  },
+  "gl_regulator_cable_up_l": {
+   "name": "Upper cable casing, left",
+   "group": "Window regulator",
+   "what": "The flexible casing that leads the lifting cable from the drum to the top of the rail.",
+   "how": "The casing stays still and takes the push while the wire inside it takes the pull. That is how the force gets round the bends in the narrow door.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_wire_l",
+    "gl_regulator_adjusters_l"
+   ],
+   "fails": "Kinks and lost grease make the wire saw through the casing.",
+   "ride": "door_l"
+  },
+  "gl_regulator_cable_up_r": {
+   "name": "Upper cable casing, right",
+   "group": "Window regulator",
+   "what": "The flexible casing that leads the lifting cable from the drum to the top of the rail.",
+   "how": "The casing stays still and takes the push while the wire inside it takes the pull. That is how the force gets round the bends in the narrow door.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_wire_r",
+    "gl_regulator_adjusters_r"
+   ],
+   "fails": "Kinks and lost grease make the wire saw through the casing.",
+   "ride": "door_r"
+  },
+  "gl_regulator_cable_down_l": {
+   "name": "Lower cable casing, left",
+   "group": "Window regulator",
+   "what": "The casing that leads the pull-down cable from the drum to the bottom of the rail.",
+   "how": "It works like the upper one, for the opposite direction. Its length is fixed by the clips and end stops, so the wire inside can move without the glass moving by itself.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_wire_l",
+    "gl_regulator_adjusters_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_regulator_cable_down_r": {
+   "name": "Lower cable casing, right",
+   "group": "Window regulator",
+   "what": "The casing that leads the pull-down cable from the drum to the bottom of the rail.",
+   "how": "It works like the upper one, for the opposite direction. Its length is fixed by the clips and end stops, so the wire inside can move without the glass moving by itself.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_regulator_wire_r",
+    "gl_regulator_adjusters_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_regulator_wire_l": {
+   "name": "Regulator wire, left",
+   "group": "Window regulator",
+   "what": "The thin stranded steel cable: windings on the drum and the two runs along the rail.",
+   "how": "Drum, upper wheel, carrier and lower wheel are linked by it into one closed loop. It is always pulled, never pushed. The picture shows it with the window shut; the windings are not redrawn while the glass moves.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_drum_l",
+    "gl_regulator_carrier_l"
+   ],
+   "fails": "The usual fault of this window: single strands break, the window goes slowly and crooked, then not at all.",
+   "ride": "door_l"
+  },
+  "gl_regulator_wire_r": {
+   "name": "Regulator wire, right",
+   "group": "Window regulator",
+   "what": "The thin stranded steel cable: windings on the drum and the two runs along the rail.",
+   "how": "Drum, upper wheel, carrier and lower wheel are linked by it into one closed loop. It is always pulled, never pushed. The picture shows it with the window shut; the windings are not redrawn while the glass moves.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_regulator_drum_r",
+    "gl_regulator_carrier_r"
+   ],
+   "fails": "The usual fault of this window: single strands break, the window goes slowly and crooked, then not at all.",
+   "ride": "door_r"
+  },
+  "gl_window_motor_l": {
+   "name": "Window motor, left",
+   "group": "Window regulator",
+   "what": "A small direct-current motor with a worm gearbox, bolted beside the cable drum in the door.",
+   "how": "The window switch feeds it with 12 V one way round or the other way round, and it turns forwards or backwards. The worm gives a large reduction and cannot be driven backwards, so the glass stays where it is without any brake. Both wires of the motor lie at ground while the switch rests.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_armature_l",
+    "gl_regulator_drum_l"
+   ],
+   "fails": "Worn brushes or a stiff cable: the window crawls, and more so when it is cold.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "2.0–2.9 N·m",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Part number, left",
+     "NA02-59-58X",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Part number, right",
+     "NA02-58-58X",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "wire": [
+    "wlm"
+   ],
+   "ride": "door_l"
+  },
+  "gl_window_motor_r": {
+   "name": "Window motor, right",
+   "group": "Window regulator",
+   "what": "A small direct-current motor with a worm gearbox, bolted beside the cable drum in the door.",
+   "how": "The window switch feeds it with 12 V one way round or the other way round, and it turns forwards or backwards. The worm gives a large reduction and cannot be driven backwards, so the glass stays where it is without any brake. Both wires of the motor lie at ground while the switch rests.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_window_motor_wheel_r",
+    "gl_window_motor_armature_r",
+    "gl_regulator_drum_r"
+   ],
+   "fails": "Worn brushes or a stiff cable: the window crawls, and more so when it is cold.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "2.0–2.9 N·m",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Part number, left",
+     "NA02-59-58X",
+     "Mazda bulletin 015/98"
+    ],
+    [
+     "Part number, right",
+     "NA02-58-58X",
+     "Mazda bulletin 015/98"
+    ]
+   ],
+   "wire": [
+    "wrm"
+   ],
+   "ride": "door_r"
+  },
+  "gl_window_motor_wheel_l": {
+   "name": "Worm wheel, left",
+   "group": "Window regulator",
+   "what": "The plastic gear inside the motor housing, with the output shaft.",
+   "how": "The worm on the armature turns it slowly and with much force. Its shaft carries the cable drum, so wheel and drum always turn together.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "gl_window_motor_armature_l",
+    "gl_regulator_drum_l"
+   ],
+   "ride": "door_l",
+   "anim": {
+    "k": "swing",
+    "on": "window_l",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.7335,
+     0.925,
+     0.575
+    ],
+    "deg": [
+     0,
+     -883.8
+    ]
+   }
+  },
+  "gl_window_motor_wheel_r": {
+   "name": "Worm wheel, right",
+   "group": "Window regulator",
+   "what": "The plastic gear inside the motor housing, with the output shaft.",
+   "how": "The worm on the armature turns it slowly and with much force. Its shaft carries the cable drum, so wheel and drum always turn together.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "gl_window_motor_armature_r",
+    "gl_regulator_drum_r"
+   ],
+   "ride": "door_r",
+   "anim": {
+    "k": "swing",
+    "on": "window_r",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.7335,
+     0.925,
+     0.575
+    ],
+    "deg": [
+     0,
+     -883.8
+    ]
+   }
+  },
+  "gl_window_motor_armature_l": {
+   "name": "Motor armature, left",
+   "group": "Window regulator",
+   "what": "The turning part of the window motor: iron core, copper commutator and the worm on one shaft.",
+   "how": "Current through the brushes and the commutator makes the core a magnet that keeps turning in the field of the fixed magnets. Swapping plus and minus reverses it. Many turns of the armature make one turn of the drum.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "gl_window_motor_l",
+    "gl_window_motor_wheel_l"
+   ],
+   "wire": [
+    "wlm"
+   ],
+   "ride": "door_l",
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 4,
+    "axis": [
+     0.0,
+     0.3229,
+     0.9464
+    ],
+    "at": [
+     0.7635,
+     0.9188,
+     0.5956
+    ]
+   }
+  },
+  "gl_window_motor_armature_r": {
+   "name": "Motor armature, right",
+   "group": "Window regulator",
+   "what": "The turning part of the window motor: iron core, copper commutator and the worm on one shaft.",
+   "how": "Current through the brushes and the commutator makes the core a magnet that keeps turning in the field of the fixed magnets. Swapping plus and minus reverses it. Many turns of the armature make one turn of the drum.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_r"
+   ],
+   "wire": [
+    "wrm"
+   ],
+   "ride": "door_r",
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 4,
+    "axis": [
+     0.0,
+     -0.3229,
+     -0.9464
+    ],
+    "at": [
+     -0.7635,
+     0.9188,
+     0.5956
+    ]
+   }
+  },
+  "gl_seal_header": {
+   "name": "Header weatherstrip",
+   "group": "Body seals",
+   "what": "The rubber on the painted windscreen header against which the front edge of the soft top is pulled.",
+   "how": "The two latches pull the roof header forward and down on to it. The rubber is squeezed by a few millimetres and takes up the unevenness between the two parts.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_seal_header"
+   ],
+   "fails": "Flattened rubber drips on the knees of driver and passenger."
+  },
+  "gl_seal_apost_l": {
+   "name": "A post weatherstrip, left",
+   "group": "Body seals",
+   "what": "The seal along the windscreen post, on the body side.",
+   "how": "The front edge of the quarter window frame closes against it when the door shuts. At its top it meets the seals of the soft top; the joint in this corner is the critical place for leaks.",
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_frame_l",
+    "gl_top_seal_front_l"
+   ],
+   "fails": "Leaks in the upper corner drip on the door sill."
+  },
+  "gl_seal_apost_r": {
+   "name": "A post weatherstrip, right",
+   "group": "Body seals",
+   "what": "The seal along the windscreen post, on the body side.",
+   "how": "The front edge of the quarter window frame closes against it when the door shuts. At its top it meets the seals of the soft top; the joint in this corner is the critical place for leaks.",
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_quarter_frame_r",
+    "gl_top_seal_front_r"
+   ],
+   "fails": "Leaks in the upper corner drip on the door sill."
+  },
+  "gl_seal_door_l": {
+   "name": "Door weatherstrip, left",
+   "group": "Body seals",
+   "what": "The hollow rubber round the edge of the door, held by plastic clips.",
+   "how": "It is pressed flat between door and body when the door shuts. Being hollow, it gives way easily and still springs back. The clips sit in holes round the door inner frame.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_welt_l"
+   ],
+   "fails": "Torn or flattened spots whistle and let water on to the sill.",
+   "ride": "door_l"
+  },
+  "gl_seal_door_r": {
+   "name": "Door weatherstrip, right",
+   "group": "Body seals",
+   "what": "The hollow rubber round the edge of the door, held by plastic clips.",
+   "how": "It is pressed flat between door and body when the door shuts. Being hollow, it gives way easily and still springs back. The clips sit in holes round the door inner frame.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_welt_r"
+   ],
+   "fails": "Torn or flattened spots whistle and let water on to the sill.",
+   "ride": "door_r"
+  },
+  "gl_welt_l": {
+   "name": "Door opening welt, left",
+   "group": "Body seals",
+   "what": "The trim strip pushed over the flange of the body round the door opening.",
+   "how": "A metal core inside the rubber grips the welded flange. The welt covers the sharp edge and holds the edges of carpet and side trim.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_seal_door_l"
+   ]
+  },
+  "gl_welt_r": {
+   "name": "Door opening welt, right",
+   "group": "Body seals",
+   "what": "The trim strip pushed over the flange of the body round the door opening.",
+   "how": "A metal core inside the rubber grips the welded flange. The welt covers the sharp edge and holds the edges of carpet and side trim.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_seal_door_r"
+   ]
+  },
+  "gl_seal_trunk": {
+   "name": "Boot weatherstrip",
+   "group": "Body seals",
+   "what": "The hollow rubber ring on the upright flange round the boot opening.",
+   "how": "The boot lid presses on it all round when shut. The gutter outside it takes the water away to the rear. The rubber also holds the lid under slight tension so that it does not rattle in its latch.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [],
+   "fails": "Leaks here collect in the well next to the battery and rust it."
+  },
+  "gl_seal_cowl": {
+   "name": "Cowl weatherstrip",
+   "group": "Body seals",
+   "what": "The rubber along the front of the cowl, under the rear edge of the bonnet.",
+   "how": "The shut bonnet rests on it. It keeps hot air and fumes of the engine bay away from the fresh-air inlet of the heater at the foot of the windscreen.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "gl_ws_moulding_bottom"
+   ]
+  },
+  "gl_mirror_housing_l": {
+   "name": "Door mirror housing, left",
+   "group": "Door mirrors",
+   "what": "The body-coloured shell of the outside mirror.",
+   "how": "It shields the glass and its drive from wind and rain. It stands on the slim neck and can give way on it if something strikes it.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_base_l",
+    "gl_mirror_glass_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_housing_r": {
+   "name": "Door mirror housing, right",
+   "group": "Door mirrors",
+   "what": "The body-coloured shell of the outside mirror.",
+   "how": "It shields the glass and its drive from wind and rain. It stands on the slim neck and can give way on it if something strikes it.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_base_r",
+    "gl_mirror_glass_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_mirror_base_l": {
+   "name": "Door mirror foot, left",
+   "group": "Door mirrors",
+   "what": "The painted neck and foot of the mirror on the top of the door, with its rubber pad and fixing bolts.",
+   "how": "Two studs go through the door skin and are tightened from inside. The rubber pad seals the hole. The wires for the mirror drive run down through the hollow neck.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_housing_l"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_base_r": {
+   "name": "Door mirror foot, right",
+   "group": "Door mirrors",
+   "what": "The painted neck and foot of the mirror on the top of the door, with its rubber pad and fixing bolts.",
+   "how": "Two studs go through the door skin and are tightened from inside. The rubber pad seals the hole. The wires for the mirror drive run down through the hollow neck.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_housing_r"
+   ],
+   "ride": "door_r"
+  },
+  "gl_mirror_glass_l": {
+   "name": "Door mirror glass, left",
+   "group": "Door mirrors",
+   "what": "The mirror glass on its plastic backing plate.",
+   "how": "The plate is clipped to a ball joint in the middle and to two push rods at the side and at the bottom. Moving one rod tips the glass up or down, moving the other turns it in or out.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_actuator_l"
+   ],
+   "fails": "Pressing on the glass by hand can break the clips.",
+   "ride": "door_l"
+  },
+  "gl_mirror_glass_r": {
+   "name": "Door mirror glass, right",
+   "group": "Door mirrors",
+   "what": "The mirror glass on its plastic backing plate.",
+   "how": "The plate is clipped to a ball joint in the middle and to two push rods at the side and at the bottom. Moving one rod tips the glass up or down, moving the other turns it in or out.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_mirror_actuator_r"
+   ],
+   "fails": "Pressing on the glass by hand can break the clips.",
+   "ride": "door_r"
+  },
+  "gl_mirror_actuator_l": {
+   "name": "Mirror drive, left",
+   "group": "Door mirrors",
+   "what": "The plastic case behind the glass with the ball joint, two small motors and their gears.",
+   "how": "It is screwed into the housing and carries the glass. Three wires are enough for two motors: they share one, and the mirror switch decides which motor gets current and in which direction.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_motor_tilt_l",
+    "gl_mirror_motor_pan_l",
+    "gl_mirror_glass_l"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_actuator_r": {
+   "name": "Mirror drive, right",
+   "group": "Door mirrors",
+   "what": "The plastic case behind the glass with the ball joint, two small motors and their gears.",
+   "how": "It is screwed into the housing and carries the glass. Three wires are enough for two motors: they share one, and the mirror switch decides which motor gets current and in which direction.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_motor_tilt_r",
+    "gl_mirror_motor_pan_r",
+    "gl_mirror_glass_r"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_r"
+  },
+  "gl_mirror_motor_tilt_l": {
+   "name": "Mirror motor, up and down, left",
+   "group": "Door mirrors",
+   "what": "A tiny motor with a gear and a threaded push rod in the mirror drive.",
+   "how": "The motor turns a nut, the nut moves the rod in or out below the ball joint. It tips the glass up and down. At the end of the way a slip clutch lets the gear click over, so the motor is not harmed when the switch is held. In this model the glass itself stays still.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_actuator_l"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_motor_tilt_r": {
+   "name": "Mirror motor, up and down, right",
+   "group": "Door mirrors",
+   "what": "A tiny motor with a gear and a threaded push rod in the mirror drive.",
+   "how": "The motor turns a nut, the nut moves the rod in or out below the ball joint. It tips the glass up and down. At the end of the way a slip clutch lets the gear click over, so the motor is not harmed when the switch is held. In this model the glass itself stays still.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_actuator_r"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_r"
+  },
+  "gl_mirror_motor_pan_l": {
+   "name": "Mirror motor, left and right, left",
+   "group": "Door mirrors",
+   "what": "A tiny motor with a gear and a threaded push rod in the mirror drive.",
+   "how": "The motor turns a nut, the nut moves the rod in or out beside the ball joint. It turns the glass in and out. At the end of the way a slip clutch lets the gear click over, so the motor is not harmed when the switch is held. In this model the glass itself stays still.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_actuator_l"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_l"
+  },
+  "gl_mirror_motor_pan_r": {
+   "name": "Mirror motor, left and right, right",
+   "group": "Door mirrors",
+   "what": "A tiny motor with a gear and a threaded push rod in the mirror drive.",
+   "how": "The motor turns a nut, the nut moves the rod in or out beside the ball joint. It turns the glass in and out. At the end of the way a slip clutch lets the gear click over, so the motor is not harmed when the switch is held. In this model the glass itself stays still.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_mirror_actuator_r"
+   ],
+   "wire": [
+    "mirror"
+   ],
+   "ride": "door_r"
+  },
+  "gl_top_cloth_front": {
+   "name": "Soft top cloth, front part",
+   "group": "Soft top cloth",
+   "what": "The black cover from the header to the first bow behind it.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. The front edge is stuck round the header with double-sided tape and clamped there. When the header is thrown back, this part turns over with it.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_bow_2",
+    "gl_top_cloth_mid"
+   ],
+   "ride": "gl_top_rail_front_l"
+  },
+  "gl_top_cloth_mid": {
+   "name": "Soft top cloth, middle part",
+   "group": "Soft top cloth",
+   "what": "The cover over the seats, with the two long seams and the cross seams at the bows.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Loops sewn to its inner side are held on the second and third bow, so it is lifted off the heads and cannot balloon in the wind. The seams join the centre panel to the side panels.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_2",
+    "gl_top_bow_3",
+    "gl_top_cable_l"
+   ],
+   "fails": "Wears through where it is pinched by the frame when folded, first beside the rear corner of the side windows.",
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_cloth_rear": {
+   "name": "Soft top cloth, rear part",
+   "group": "Soft top cloth",
+   "what": "The part round the rear window, from the rear bow down to the body.",
+   "how": "Cloth and window are one sewn cover on the car; it is split here into pieces so that the folding can be shown, and the pieces stay stiff while they move. Its lower edge is clamped to the body together with the rain rail. The rear bow stretches it when the roof is latched.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window",
+    "gl_top_rain_rail",
+    "gl_top_clamp_c"
+   ],
+   "fails": "Tears at the clamp when the roof is latched with stiff, shrunken cloth in the cold.",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     40.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_window": {
+   "name": "Rear window",
+   "group": "Soft top cloth",
+   "what": "A sheet of clear soft plastic sewn into its border. It has no heater wires.",
+   "how": "It bends, so it can be laid down with the roof. It must be unzipped and laid flat before the roof is folded; otherwise it is creased and cracks. The glass window with heater belongs to other covers and to the hardtop.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window_border",
+    "gl_top_zip_teeth"
+   ],
+   "fails": "Goes yellow and cloudy, and cracks along creases, above all when folded in the cold.",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     42.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_window_border": {
+   "name": "Rear window border",
+   "group": "Soft top cloth",
+   "what": "The cloth frame to which the plastic window is sewn.",
+   "how": "Its outer edge carries one half of the zip. Opening the zip frees the window on the top and sides; along the bottom it stays joined to the cover and works as a hinge.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_window",
+    "gl_top_zip_tapes"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     42.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_zip_tapes": {
+   "name": "Zip tapes",
+   "group": "Soft top cloth",
+   "what": "The two woven tapes that carry the zip teeth, one sewn to the window border, one to the cover.",
+   "how": "They pass the pull of the stretched cover on to the window border when the zip is shut, and part from each other when it is open.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_zip_teeth",
+    "gl_top_window_border"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     42.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_zip_teeth": {
+   "name": "Zip teeth",
+   "group": "Soft top cloth",
+   "what": "The plastic teeth of the window zip, in a line round the top and the sides of the window.",
+   "how": "Teeth of both rows sit alternately in each other’s gaps. Only the wedge of the slider can bend them far enough to go in or out.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_zip_slider",
+    "gl_top_zip_tapes"
+   ],
+   "fails": "Missing teeth let the zip burst open at speed.",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     42.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_zip_slider": {
+   "name": "Zip slider",
+   "group": "Soft top cloth",
+   "what": "The metal slider with its pull tab, reached from inside the car.",
+   "how": "Pulled one way it presses the two rows of teeth together; pulled back, its middle wedge parts them. It starts at one lower corner of the window and ends at the other.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_zip_teeth"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.0,
+     2.3665,
+     0.8829
+    ],
+    "deg": [
+     0,
+     42.0
+    ],
+    "span": [
+     0.08,
+     0.3
+    ]
+   }
+  },
+  "gl_top_rain_rail": {
+   "name": "Rain rail",
+   "group": "Soft top cloth",
+   "what": "The rubber gutter under the lower edge of the cloth, all round the rear.",
+   "how": "Water that gets through between cloth and body falls into it and runs to both sides, into drain tubes behind the doors and out under the car.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_clamp_c",
+    "gl_top_cloth_rear",
+    "sh_top_drain_l",
+    "sh_top_drain_r"
+   ],
+   "fails": "Torn rails or blocked drains flood the shelf and the floor behind the seats."
+  },
+  "gl_top_clamp_c": {
+   "name": "Set plate, middle",
+   "group": "Soft top cloth",
+   "what": "A steel strip with nuts that clamps the lower edge of cloth and rain rail to the body.",
+   "how": "Studs in the body go through the rail, the cloth and the strip. The strip spreads the force of the nuts, so the cloth is held along its whole length and not only at the holes.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_rain_rail",
+    "gl_top_cloth_rear"
+   ],
+   "specs": [
+    [
+     "Nut torque",
+     "8.8–12 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_top_clamp_l": {
+   "name": "Set plate, left",
+   "group": "Soft top cloth",
+   "what": "A steel strip with nuts that clamps the lower edge of cloth and rain rail to the body.",
+   "how": "Studs in the body go through the rail, the cloth and the strip. The strip spreads the force of the nuts, so the cloth is held along its whole length and not only at the holes.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_rain_rail",
+    "gl_top_cloth_rear"
+   ],
+   "specs": [
+    [
+     "Nut torque",
+     "8.8–12 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_top_clamp_r": {
+   "name": "Set plate, right",
+   "group": "Soft top cloth",
+   "what": "A steel strip with nuts that clamps the lower edge of cloth and rain rail to the body.",
+   "how": "Studs in the body go through the rail, the cloth and the strip. The strip spreads the force of the nuts, so the cloth is held along its whole length and not only at the holes.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_rain_rail",
+    "gl_top_cloth_rear"
+   ],
+   "specs": [
+    [
+     "Nut torque",
+     "8.8–12 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_moulding_rear": {
+   "name": "Belt moulding, rear",
+   "group": "Soft top cloth",
+   "what": "The black strip on the body along the lower edge of the soft top.",
+   "how": "It closes the line between cloth and paint, keeps the cloth from rubbing on the body and sheds water to the outside.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_rear"
+   ]
+  },
+  "gl_moulding_rear_l": {
+   "name": "Belt moulding, left end",
+   "group": "Soft top cloth",
+   "what": "The black strip on the body along the lower edge of the soft top.",
+   "how": "It closes the line between cloth and paint, keeps the cloth from rubbing on the body and sheds water to the outside.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_rear"
+   ]
+  },
+  "gl_moulding_rear_r": {
+   "name": "Belt moulding, right end",
+   "group": "Soft top cloth",
+   "what": "The black strip on the body along the lower edge of the soft top.",
+   "how": "It closes the line between cloth and paint, keeps the cloth from rubbing on the body and sheds water to the outside.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_cloth_rear"
+   ]
+  },
+  "gl_top_header": {
+   "name": "Soft top header",
+   "group": "Soft top frame",
+   "what": "The stiff front beam of the roof, curved like the windscreen header.",
+   "how": "Order of folding: open both latches, unzip the window and lay it flat, lift the header; the front rail folds back over the rear rail, and then the whole frame sinks back behind the seats. The header carries the latches and the front edge of the cloth. The latches centre it on the windscreen frame.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_front_l",
+    "gl_top_rail_front_r",
+    "gl_top_latch_base_l",
+    "gl_top_seal_header"
+   ],
+   "fails": "Rusts from inside where water stands under the cloth.",
+   "ride": "gl_top_rail_front_l"
+  },
+  "gl_top_seal_header": {
+   "name": "Soft top header seal",
+   "group": "Soft top frame",
+   "what": "The rubber strip under the front edge of the soft top header.",
+   "how": "It is pressed on the windscreen header by the latches and is the second barrier behind the front fold of the cloth.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_seal_header"
+   ],
+   "ride": "gl_top_header"
+  },
+  "gl_top_pull": {
+   "name": "Header pull cup",
+   "group": "Soft top frame",
+   "what": "The recessed grip in the middle of the header, on the inside.",
+   "how": "With both latches open one pushes the roof up here from the seat, and pulls it down again here when closing.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "gl_top_header"
+   ],
+   "ride": "gl_top_header"
+  },
+  "gl_top_rail_front_l": {
+   "name": "Front side rail, left",
+   "group": "Soft top frame",
+   "what": "The steel rail above the front half of the side window.",
+   "how": "It joins the header to the middle joint. When the roof opens it turns by almost half a turn and lies over the rear rail. Its lower side carries a weatherstrip for the glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_rail_rear_l",
+    "gl_top_pin_c_l",
+    "gl_top_link_front_l"
+   ],
+   "ride": "gl_top_rail_rear_l",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.544,
+     1.472,
+     1.14
+    ],
+    "deg": [
+     0,
+     -168.0
+    ],
+    "span": [
+     0.12,
+     0.8
+    ]
+   }
+  },
+  "gl_top_rail_front_r": {
+   "name": "Front side rail, right",
+   "group": "Soft top frame",
+   "what": "The steel rail above the front half of the side window.",
+   "how": "It joins the header to the middle joint. When the roof opens it turns by almost half a turn and lies over the rear rail. Its lower side carries a weatherstrip for the glass.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_rail_rear_r",
+    "gl_top_pin_c_r",
+    "gl_top_link_front_r"
+   ],
+   "ride": "gl_top_rail_rear_r",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.544,
+     1.472,
+     1.14
+    ],
+    "deg": [
+     0,
+     -168.0
+    ],
+    "span": [
+     0.12,
+     0.8
+    ]
+   }
+  },
+  "gl_top_rail_rear_l": {
+   "name": "Rear side rail, left",
+   "group": "Soft top frame",
+   "what": "The steel rail above the rear half of the side window.",
+   "how": "It joins the middle joint to the top of the pillar. While the pillar swings back, the rail turns the other way about the pillar joint, so it stays nearly level as it sinks behind the seats.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_front_l",
+    "gl_top_pillar_l",
+    "gl_top_pin_b_l"
+   ],
+   "ride": "gl_top_pillar_l",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.556,
+     1.706,
+     1.112
+    ],
+    "deg": [
+     0,
+     89.5
+    ],
+    "span": [
+     0.25,
+     0.95
+    ]
+   }
+  },
+  "gl_top_rail_rear_r": {
+   "name": "Rear side rail, right",
+   "group": "Soft top frame",
+   "what": "The steel rail above the rear half of the side window.",
+   "how": "It joins the middle joint to the top of the pillar. While the pillar swings back, the rail turns the other way about the pillar joint, so it stays nearly level as it sinks behind the seats.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_front_r",
+    "gl_top_pillar_r",
+    "gl_top_pin_b_r"
+   ],
+   "ride": "gl_top_pillar_r",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.556,
+     1.706,
+     1.112
+    ],
+    "deg": [
+     0,
+     89.5
+    ],
+    "span": [
+     0.25,
+     0.95
+    ]
+   }
+  },
+  "gl_top_pillar_l": {
+   "name": "Soft top pillar, left",
+   "group": "Soft top frame",
+   "what": "The upright leg of the frame behind the door glass.",
+   "how": "It turns on the main pivot at the body and carries the whole roof. In the shut position the pull of the latches holds it upright against the stretched cloth; folding, it swings back by about a quarter turn.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_top_foot_l",
+    "gl_top_pin_a_l",
+    "gl_top_rail_rear_l",
+    "gl_top_bow_4"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.655,
+     1.748,
+     0.8
+    ],
+    "deg": [
+     0,
+     -92.0
+    ],
+    "span": [
+     0.3,
+     1
+    ]
+   }
+  },
+  "gl_top_pillar_r": {
+   "name": "Soft top pillar, right",
+   "group": "Soft top frame",
+   "what": "The upright leg of the frame behind the door glass.",
+   "how": "It turns on the main pivot at the body and carries the whole roof. In the shut position the pull of the latches holds it upright against the stretched cloth; folding, it swings back by about a quarter turn.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_top_foot_r",
+    "gl_top_pin_a_r",
+    "gl_top_rail_rear_r",
+    "gl_top_bow_4"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.655,
+     1.748,
+     0.8
+    ],
+    "deg": [
+     0,
+     -92.0
+    ],
+    "span": [
+     0.3,
+     1
+    ]
+   }
+  },
+  "gl_top_pin_a_l": {
+   "name": "Main pivot, left",
+   "group": "Soft top frame",
+   "what": "The riveted pin at the foot of the pillar.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_foot_l"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut."
+  },
+  "gl_top_pin_a_r": {
+   "name": "Main pivot, right",
+   "group": "Soft top frame",
+   "what": "The riveted pin at the foot of the pillar.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_foot_r"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut."
+  },
+  "gl_top_pin_b_l": {
+   "name": "Rear joint pin, left",
+   "group": "Soft top frame",
+   "what": "The riveted pin between pillar and rear rail.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_l"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_pin_b_r": {
+   "name": "Rear joint pin, right",
+   "group": "Soft top frame",
+   "what": "The riveted pin between pillar and rear rail.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_r"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_pin_c_l": {
+   "name": "Middle joint pin, left",
+   "group": "Soft top frame",
+   "what": "The riveted pin between the two side rails.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_rear_l"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_pin_c_r": {
+   "name": "Middle joint pin, right",
+   "group": "Soft top frame",
+   "what": "The riveted pin between the two side rails.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_rear_r"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_rail_rear_r"
+  },
+  "gl_top_pin_4_l": {
+   "name": "Rear bow pin, left",
+   "group": "Soft top frame",
+   "what": "The riveted pin between rear bow and pillar.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_l"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_pin_4_r": {
+   "name": "Rear bow pin, right",
+   "group": "Soft top frame",
+   "what": "The riveted pin between rear bow and pillar.",
+   "how": "The parts turn on it through plastic washers. The pin takes the pull of the stretched cloth across its section, so any play in it shows directly as a loose, rattling roof.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_r"
+   ],
+   "fails": "Dry pins squeak, wear oval and make the roof hard to shut.",
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_bow_2": {
+   "name": "Second bow",
+   "group": "Soft top frame",
+   "what": "The first steel bow behind the header, close to the middle joint.",
+   "how": "It holds the cloth up between header and third bow, and folds with the rear rail. The cloth is fastened to it by a curled strip.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_clamp_2",
+    "gl_top_cloth_mid",
+    "gl_top_rail_rear_l"
+   ],
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_bow_3": {
+   "name": "Third bow",
+   "group": "Soft top frame",
+   "what": "The steel bow over the heads, near the upper end of the pillars.",
+   "how": "It sets the highest part of the roof. A curled strip on it holds the loop of the cloth, so wind cannot lift the cover.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_clamp_3",
+    "gl_top_cloth_mid",
+    "gl_top_rail_rear_l"
+   ],
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_bow_4": {
+   "name": "Rear bow",
+   "group": "Soft top frame",
+   "what": "The bow at the upper edge of the rear window, with its own long legs.",
+   "how": "It pivots on the pillars and is held back only by the cloth. Its push backwards and upwards tightens roof and rear window at once. When the roof folds it comes down with the pillars and stays nearly upright.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_velcro",
+    "gl_top_pin_4_l",
+    "gl_top_pin_4_r",
+    "gl_top_cloth_rear"
+   ],
+   "ride": "gl_top_pillar_l",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.612,
+     1.762,
+     1.0
+    ],
+    "deg": [
+     0,
+     78.0
+    ],
+    "span": [
+     0.3,
+     1
+    ]
+   }
+  },
+  "gl_top_bow_clamp_2": {
+   "name": "Bow retainer, bow 2",
+   "group": "Soft top frame",
+   "what": "A curled metal strip rolled round the bow.",
+   "how": "It grips a loop that is sewn to the inner side of the cloth. To change the cover it is bent open and squeezed shut again.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_2",
+    "gl_top_cloth_mid"
+   ],
+   "ride": "gl_top_bow_2"
+  },
+  "gl_top_bow_clamp_3": {
+   "name": "Bow retainer, bow 3",
+   "group": "Soft top frame",
+   "what": "A curled metal strip rolled round the bow.",
+   "how": "It grips a loop that is sewn to the inner side of the cloth. To change the cover it is bent open and squeezed shut again.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_3",
+    "gl_top_cloth_mid"
+   ],
+   "ride": "gl_top_bow_3"
+  },
+  "gl_top_bow_velcro": {
+   "name": "Rear bow Velcro",
+   "group": "Soft top frame",
+   "what": "The hook-and-loop strip round the rear bow.",
+   "how": "A flap on the cloth is wrapped round the bow and closes on itself. It keeps the bow under the seam above the window, and it can be opened to get at the frame.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_bow_4",
+    "gl_top_cloth_rear"
+   ],
+   "ride": "gl_top_bow_4"
+  },
+  "gl_top_link_rear_l": {
+   "name": "Rear control link, left",
+   "group": "Soft top frame",
+   "what": "The flat link beside the pillar, up to the rear rail.",
+   "how": "Pillar and link form a four-bar linkage: because their pivots do not coincide, the rail is forced to turn against the pillar as this swings. That is why one movement of the hand folds all joints together. In this model it goes with the pillar.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "gl_top_pillar_l",
+    "gl_top_rail_rear_l"
+   ],
+   "fails": "Links machined out of tolerance were a cause of leaks at the header, says Mazda.",
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_link_rear_r": {
+   "name": "Rear control link, right",
+   "group": "Soft top frame",
+   "what": "The flat link beside the pillar, up to the rear rail.",
+   "how": "Pillar and link form a four-bar linkage: because their pivots do not coincide, the rail is forced to turn against the pillar as this swings. That is why one movement of the hand folds all joints together. In this model it goes with the pillar.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "gl_top_pillar_r",
+    "gl_top_rail_rear_r"
+   ],
+   "fails": "Links machined out of tolerance were a cause of leaks at the header, says Mazda.",
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_link_front_l": {
+   "name": "Front control link, left",
+   "group": "Soft top frame",
+   "what": "The short link under the rear rail, from the pillar joint to the front rail.",
+   "how": "It passes the turning of the rear joint on to the front rail, so the front rail folds back while the rear one sinks. In this model it goes with the rear rail.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "gl_top_rail_rear_l",
+    "gl_top_rail_front_l"
+   ],
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_link_front_r": {
+   "name": "Front control link, right",
+   "group": "Soft top frame",
+   "what": "The short link under the rear rail, from the pillar joint to the front rail.",
+   "how": "It passes the turning of the rear joint on to the front rail, so the front rail folds back while the rear one sinks. In this model it goes with the rear rail.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "gl_top_rail_rear_r",
+    "gl_top_rail_front_r"
+   ],
+   "ride": "gl_top_rail_rear_r"
+  },
+  "gl_top_foot_l": {
+   "name": "Frame bracket, left",
+   "group": "Soft top frame",
+   "what": "The steel bracket that bolts the soft top frame to the body behind the door.",
+   "how": "It holds the main pivot and the lower end of the control link. All forces of the roof go into the body here.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_top_pin_a_l",
+    "gl_top_pillar_l",
+    "sh_belt_tower_l"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "19–25 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_top_foot_r": {
+   "name": "Frame bracket, right",
+   "group": "Soft top frame",
+   "what": "The steel bracket that bolts the soft top frame to the body behind the door.",
+   "how": "It holds the main pivot and the lower end of the control link. All forces of the roof go into the body here.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "gl_top_pin_a_r",
+    "gl_top_pillar_r",
+    "sh_belt_tower_r"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "19–25 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_top_open_stopper_l": {
+   "name": "Open stopper, left",
+   "group": "Soft top frame",
+   "what": "A rubber block on a small bracket at the back of the pillar.",
+   "how": "When the top is folded, the pillar lies back and comes to rest on this block, so steel does not strike steel and the frame does not rattle when driving open.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_top_foot_l",
+    "gl_top_pillar_l"
+   ],
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_open_stopper_r": {
+   "name": "Open stopper, right",
+   "group": "Soft top frame",
+   "what": "A rubber block on a small bracket at the back of the pillar.",
+   "how": "When the top is folded, the pillar lies back and comes to rest on this block, so steel does not strike steel and the frame does not rattle when driving open.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "gl_top_foot_r",
+    "gl_top_pillar_r"
+   ],
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_end_plate_l": {
+   "name": "End plate, left",
+   "group": "Soft top frame",
+   "what": "A small angle plate behind the top of the door opening.",
+   "how": "It clamps the front end of the lower cloth edge and the end of the rain rail at the corner, where the strip of the set plate stops.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_top_cloth_rear",
+    "gl_top_rain_rail"
+   ]
+  },
+  "gl_top_end_plate_r": {
+   "name": "End plate, right",
+   "group": "Soft top frame",
+   "what": "A small angle plate behind the top of the door opening.",
+   "how": "It clamps the front end of the lower cloth edge and the end of the rain rail at the corner, where the strip of the set plate stops.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "gl_top_cloth_rear",
+    "gl_top_rain_rail"
+   ]
+  },
+  "gl_top_cable_l": {
+   "name": "Side tension cable, left",
+   "group": "Soft top frame",
+   "what": "A thin steel cable in the hem of the cloth above the side window, with a spring at its rear end.",
+   "how": "The front end is riveted to the frame at the front, the rear end is hooked to a spring. Tight cable pulls the hem inwards against the seals, so the cloth does not flutter and lift at speed. The slack is taken up by the spring when the roof folds.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_cable_guide_l",
+    "gl_top_cloth_mid"
+   ],
+   "fails": "A broken cable lets the edge flap above the side window.",
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_cable_r": {
+   "name": "Side tension cable, right",
+   "group": "Soft top frame",
+   "what": "A thin steel cable in the hem of the cloth above the side window, with a spring at its rear end.",
+   "how": "The front end is riveted to the frame at the front, the rear end is hooked to a spring. Tight cable pulls the hem inwards against the seals, so the cloth does not flutter and lift at speed. The slack is taken up by the spring when the roof folds.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_cable_guide_r",
+    "gl_top_cloth_mid"
+   ],
+   "fails": "A broken cable lets the edge flap above the side window.",
+   "ride": "gl_top_rail_rear_r"
+  },
+  "gl_top_cable_guide_l": {
+   "name": "Cable guide, left",
+   "group": "Soft top frame",
+   "what": "A small plastic roller near the upper end of the pillar.",
+   "how": "The tension cable changes its direction here from the roof line down to its spring, without rubbing on the frame.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "gl_top_cable_l",
+    "gl_top_pillar_l"
+   ],
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_cable_guide_r": {
+   "name": "Cable guide, right",
+   "group": "Soft top frame",
+   "what": "A small plastic roller near the upper end of the pillar.",
+   "how": "The tension cable changes its direction here from the roof line down to its spring, without rubbing on the frame.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "gl_top_cable_r",
+    "gl_top_pillar_r"
+   ],
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_seal_front_l": {
+   "name": "Side weatherstrip, front, left",
+   "group": "Soft top seals",
+   "what": "The rubber under the front rail, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_front_l",
+    "gl_door_glass_l"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_rail_front_l"
+  },
+  "gl_top_seal_front_r": {
+   "name": "Side weatherstrip, front, right",
+   "group": "Soft top seals",
+   "what": "The rubber under the front rail, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_front_r",
+    "gl_door_glass_r"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_rail_front_r"
+  },
+  "gl_top_seal_rear_l": {
+   "name": "Side weatherstrip, middle, left",
+   "group": "Soft top seals",
+   "what": "The rubber under the rear rail, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_rear_l",
+    "gl_door_glass_l"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_rail_rear_l"
+  },
+  "gl_top_seal_rear_r": {
+   "name": "Side weatherstrip, middle, right",
+   "group": "Soft top seals",
+   "what": "The rubber under the rear rail, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_rail_rear_r",
+    "gl_door_glass_r"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_rail_rear_r"
+  },
+  "gl_top_seal_pillar_l": {
+   "name": "Side weatherstrip, rear, left",
+   "group": "Soft top seals",
+   "what": "The rubber on the pillar, down to the belt line, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_l",
+    "gl_door_glass_l"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_pillar_l"
+  },
+  "gl_top_seal_pillar_r": {
+   "name": "Side weatherstrip, rear, right",
+   "group": "Soft top seals",
+   "what": "The rubber on the pillar, down to the belt line, held in a metal strip.",
+   "how": "The edge of the door glass presses into it from below and outside. The strips are separate at the joints, so that the frame can fold; their ends press on each other when the roof is shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_pillar_r",
+    "gl_door_glass_r"
+   ],
+   "fails": "Gaps at the joints between the strips whistle and drip.",
+   "ride": "gl_top_pillar_r"
+  },
+  "gl_top_latch_base_l": {
+   "name": "Latch bracket, left",
+   "group": "Soft top latches",
+   "what": "The black bracket of the latch on the underside of the header.",
+   "how": "It holds the pivot of the lever and passes the pull of the hook on to the header.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_latch_lever_l"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "4.2–6.2 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "gl_top_header"
+  },
+  "gl_top_latch_base_r": {
+   "name": "Latch bracket, right",
+   "group": "Soft top latches",
+   "what": "The black bracket of the latch on the underside of the header.",
+   "how": "It holds the pivot of the lever and passes the pull of the hook on to the header.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_latch_lever_r"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "4.2–6.2 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "ride": "gl_top_header"
+  },
+  "gl_top_latch_lever_l": {
+   "name": "Latch lever, left",
+   "group": "Soft top latches",
+   "what": "The black hand lever above the visor. Shut, its broad end points to the rear.",
+   "how": "The hook hangs on the lever a little beside its pivot. Turning the lever moves the hook to and fro and pulls the header on to the seal. In the last bit of its way it goes past the dead centre, so the pull of the roof keeps it shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_base_l",
+    "gl_top_latch_hook_l"
+   ],
+   "ride": "gl_top_header",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.44,
+     1.2224,
+     1.1309
+    ],
+    "deg": [
+     0,
+     -165.0
+    ],
+    "span": [
+     0,
+     0.12
+    ]
+   }
+  },
+  "gl_top_latch_lever_r": {
+   "name": "Latch lever, right",
+   "group": "Soft top latches",
+   "what": "The black hand lever above the visor. Shut, its broad end points to the rear.",
+   "how": "The hook hangs on the lever a little beside its pivot. Turning the lever moves the hook to and fro and pulls the header on to the seal. In the last bit of its way it goes past the dead centre, so the pull of the roof keeps it shut.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_base_r",
+    "gl_top_latch_hook_r"
+   ],
+   "ride": "gl_top_header",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.44,
+     1.2224,
+     1.1309
+    ],
+    "deg": [
+     0,
+     -165.0
+    ],
+    "span": [
+     0,
+     0.12
+    ]
+   }
+  },
+  "gl_top_latch_hook_l": {
+   "name": "Latch hook, left",
+   "group": "Soft top latches",
+   "what": "The threaded hook in front of the latch lever.",
+   "how": "It grips the striker on the windscreen header. Its nut makes it longer or shorter; that sets how hard the roof is pulled on to its seals.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_lever_l",
+    "gl_top_striker_l"
+   ],
+   "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
+   "ride": "gl_top_latch_lever_l",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     0.44,
+     1.2164,
+     1.1339
+    ],
+    "deg": [
+     0,
+     177.0
+    ],
+    "span": [
+     0,
+     0.12
+    ]
+   }
+  },
+  "gl_top_latch_hook_r": {
+   "name": "Latch hook, right",
+   "group": "Soft top latches",
+   "what": "The threaded hook in front of the latch lever.",
+   "how": "It grips the striker on the windscreen header. Its nut makes it longer or shorter; that sets how hard the roof is pulled on to its seals.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_lever_r",
+    "gl_top_striker_r"
+   ],
+   "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
+   "ride": "gl_top_latch_lever_r",
+   "anim": {
+    "k": "swing",
+    "on": "top",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "at": [
+     -0.44,
+     1.2164,
+     1.1339
+    ],
+    "deg": [
+     0,
+     177.0
+    ],
+    "span": [
+     0,
+     0.12
+    ]
+   }
+  },
+  "gl_top_striker_l": {
+   "name": "Latch striker, left",
+   "group": "Soft top latches",
+   "what": "The steel loop screwed to the underside of the windscreen header.",
+   "how": "The latch hook catches behind its bar and pulls. The hardtop uses the same strikers.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_hook_l"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "9.8–15 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_top_striker_r": {
+   "name": "Latch striker, right",
+   "group": "Soft top latches",
+   "what": "The steel loop screwed to the underside of the windscreen header.",
+   "how": "The latch hook catches behind its bar and pulls. The hardtop uses the same strikers.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_hook_r"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "9.8–15 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "gl_tow_hook_front_l": {
+   "name": "Front tie-down hook, left",
+   "group": "Tow hooks and plate",
+   "what": "A steel loop under the front end, bolted to the body.",
+   "how": "It is there to lash the car down or to pull it a short way. The load goes into the front rail of the body, not into the plastic bumper.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": []
+  },
+  "gl_tow_hook_front_r": {
+   "name": "Front tie-down hook, right",
+   "group": "Tow hooks and plate",
+   "what": "A steel loop under the front end, bolted to the body.",
+   "how": "It is there to lash the car down or to pull it a short way. The load goes into the front rail of the body, not into the plastic bumper.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": []
+  },
+  "gl_tow_hook_rear": {
+   "name": "Rear tie-down hook",
+   "group": "Tow hooks and plate",
+   "what": "A steel loop under the tail.",
+   "how": "The car can be lashed down here for transport. It is bolted to the body behind the rear axle.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": []
+  },
+  "gl_licence_plate": {
+   "name": "Licence plate",
+   "group": "Tow hooks and plate",
+   "what": "An American-size plate in the recess of the tail panel, between the rear lamps; the lettering is made up.",
+   "how": "Aluminium sheet with pressed letters. Two lamps in the recess above light it whenever the tail lamps are on.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_licence_plate_screws"
+   ]
+  },
+  "gl_licence_plate_screws": {
+   "name": "Licence plate screws",
+   "group": "Tow hooks and plate",
+   "what": "The screws that hold the plate.",
+   "how": "They go through the upper holes of the plate into plastic nuts in the tail panel, so nothing can rust there.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_licence_plate"
+   ]
+  }
+ }
+}

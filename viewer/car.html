@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1996–97 Miata in 3D, every piece – Singularity Boards</title>
+<meta name="description" content="A whole 1996–97 Miata in 3D. Click any piece to see what it is, how it works and how it is wired. Take it apart, start it, watch it run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
+<style>
+/* Same look as electrical.html: black on white, Jost, hairlines, square corners. The only colours are the car's own. */
+:root{--black:#000;--white:#fff;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;--red:#d3221a;--font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--white);color:var(--black);font:400 16px/1.4 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow:hidden}
+button,input,select{font:inherit;color:inherit} button{border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0} ul{list-style:none} [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--black);outline-offset:2px} a{color:inherit;text-underline-offset:.2em}
+.top{display:flex;align-items:center;gap:20px;min-height:52px;padding:0 20px;border-bottom:1px solid var(--black)}
+.top h1{font-size:1.0625rem;font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;margin-right:auto}
+.back{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-underline-offset:.25em}
+.seg{display:flex;border:1px solid var(--black);background:var(--white)} .seg button{flex:1 1 auto;min-height:36px;padding:0 10px;text-align:center;line-height:1.1;font-size:.9375rem;white-space:nowrap} .seg button+button{border-left:1px solid var(--black)}
+.seg button:hover,.tog:hover,.mini:hover{background:var(--hover)} .seg button[aria-pressed=true],.tog[aria-pressed=true],.mini[aria-pressed=true]{background:var(--black);color:var(--white)}
+.seg button:focus-visible,.tabs button:focus-visible{outline-offset:-5px} button[aria-pressed=true]:focus-visible{outline-color:#fff}
+.tog{border:1px solid var(--black);min-height:36px;padding:0 6px;text-align:center;font-size:.875rem;line-height:1.1;background:var(--white)} .togs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini{border:1px solid #000;min-height:32px;padding:0 10px;font-size:.8125rem;white-space:nowrap;background:var(--white)} button:disabled{opacity:.35;cursor:default}
+input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
+.lab{display:flex;justify-content:space-between;font-size:.875rem;margin-top:8px} .lab span:last-child{color:var(--muted)}
+
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0} .app.pick{grid-template-columns:288px minmax(0,1fr) 372px}
+.left{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-right:1px solid var(--black)} .pages{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tabs{display:flex;border-bottom:1px solid var(--black)} .tabs button{flex:1;min-height:44px;text-align:center;border-right:1px solid var(--black)} .tabs button:last-child{border-right:0} .tabs [aria-selected=true]{background:#000;color:#fff} .tabs button:hover:not([aria-selected=true]){background:var(--hover)} .tabs .t-piece{display:none}
+.page{padding:14px 16px 28px}
+.page h2{font-size:.8125rem;font-weight:700;margin:18px 0 6px;letter-spacing:.06em;text-transform:uppercase} .page>div:first-child>h2:first-child{margin-top:0}
+.page .seg+.seg,.page .seg+.togs,.page .togs+.seg,.page .togs+.togs,.page .lab+.seg,.page input+.seg,.page input+.togs{margin-top:6px} .page .seg button{padding:0 4px;font-size:.875rem} .key button{min-height:46px!important;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);margin-bottom:12px} .nums div{padding:6px 8px} .nums div+div{border-left:1px solid var(--rule)} .nums b{display:block;font-size:1.125rem;line-height:1.1} .nums span{font-size:.75rem;color:var(--muted)}
+
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff} #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none} #c:focus-visible{box-shadow:inset 0 0 0 2px #000}
+.bar{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;pointer-events:none;z-index:2} .bar>*{pointer-events:auto} .bar .sp{flex:1;pointer-events:none}
+.foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));z-index:2;pointer-events:none} .foot>*{pointer-events:auto}
+.foot .mini{min-height:36px} .apart{display:flex;align-items:center;gap:10px;border:1px solid #000;background:#fff;min-height:36px;padding:0 12px;flex:0 1 380px;font-size:.875rem;white-space:nowrap} .apart input{margin:0;min-width:0}
+.load{position:absolute;left:0;right:0;top:0;height:3px;z-index:4;background:var(--rule)} .load i{display:block;height:100%;width:0;background:#000;transition:width .2s}
+.tip{position:absolute;left:0;top:0;z-index:3;background:#000;color:#fff;font-size:.875rem;line-height:1.2;padding:5px 9px;pointer-events:none;max-width:260px}
+.msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;z-index:1;color:var(--muted)}
+
+.find{width:100%;min-height:40px;border:1px solid #000;padding:0 10px;background:#fff;border-radius:0;margin-bottom:10px;-webkit-appearance:none;appearance:none} .find::placeholder{color:var(--muted)}
+.tree li{border-bottom:1px solid var(--rule)} .row{display:flex;align-items:stretch} .row>button:first-child{flex:1;min-height:36px;padding:4px 0;line-height:1.2;min-width:0} .row .eye{width:52px;text-align:center;font-size:.75rem;color:var(--muted)} .row .eye:hover{background:var(--hover)} .row.gone>button:first-child{color:#8a8a8a}
+.tree ul{padding-left:14px;border-left:1px solid var(--rule);margin-left:4px} .tree ul li:last-child{border-bottom:0} .tree .s>.row>button:first-child{font-weight:700} .tree small{color:var(--muted);font-weight:400;margin-left:6px;font-size:.8125rem} .tree .cur>.row>button:first-child{font-weight:700;text-decoration:underline;text-underline-offset:.2em} .tree .row>button:first-child:hover{background:var(--hover)}
+
+.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;border-left:1px solid var(--black)}
+.side section{padding:16px 20px 18px;border-bottom:1px solid var(--black)} .side h2{font-size:1.375rem;line-height:1.1;font-weight:700} .side h3{font-size:1rem;margin:0 0 6px} .side p+h3,.side .chain+h3,.side .acts+h3{margin-top:16px}
+.head{position:relative} .head .x{position:absolute;right:8px;top:8px;width:44px;height:44px;text-align:center;font-size:1.5rem;line-height:1} .head h2{padding-right:36px} .crumb{font-size:.875rem;color:var(--muted);margin-top:4px} .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px} .acts a.mini{display:inline-flex;align-items:center;text-decoration:none}
+.kv>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.3} .kv dt{color:var(--muted)} .kv small{display:block;color:var(--muted);font-size:.8125rem}
+.links{display:flex;flex-wrap:wrap;gap:6px} .links .mini{white-space:normal;padding:5px 9px;line-height:1.15} .muted{color:var(--muted);font-size:.9375rem}
+
+/* the circuit, from the battery to ground */
+.chain{margin-top:12px} .el{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;border:1px solid #9a9a9a;background:#fff;padding:4px 10px 4px 6px;line-height:1.15;font-size:.9375rem} .el svg{display:block} .el b{font-size:.875rem;white-space:nowrap;font-weight:400;color:var(--muted)} .el.on{border-color:#000} .el.on b{color:#000;font-weight:700} .el.me{box-shadow:inset 0 0 0 1px #000;border-color:#000;font-weight:700} button.el:hover{background:var(--hover)} .el small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
+.wi{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:0 10px 0 7px;font-size:.8125rem;color:var(--muted);min-height:36px;line-height:1.15} .wi i{justify-self:center;align-self:stretch;width:9px;border:1px solid #6d6d6d;border-block:0;position:relative;overflow:hidden} .wi.on i::after{content:"";position:absolute;left:-1px;right:-1px;top:-12px;bottom:0;background:radial-gradient(circle at 50% 6px,#fff 0 1.8px,#000 2px 3px,transparent 3.2px) 0 0/100% 12px;animation:flow var(--d,1s) linear infinite} @keyframes flow{to{transform:translateY(12px)}} .wi b{font-weight:400} .wi.on b{color:#000;font-weight:700}
+.sym{fill:none;stroke:#000;stroke-width:1.4} .strokes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;font-size:.75rem;text-align:center} .strokes span{border:1px solid #000;padding:5px 1px;line-height:1.1} .strokes b{display:block;font-size:.875rem}
+.paints{display:flex;flex-wrap:wrap;gap:8px} .paints button{width:38px;height:38px;border:1px solid #000} .paints button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
+
+@media (min-width:1500px){.app{grid-template-columns:310px minmax(0,1fr)} .app.pick{grid-template-columns:310px minmax(0,1fr) 420px}}
+@media (max-width:1179px){.app{grid-template-columns:250px minmax(0,1fr)} .app.pick{grid-template-columns:250px minmax(0,1fr) 310px}}
+@media (max-width:899px){
+  .top{padding:0 14px;gap:12px} .top h1{font-size:.9375rem} .app,.app.pick{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56fr) auto minmax(0,44fr)}
+  .stage{grid-row:1;grid-column:1} .left{display:contents} .tabs{grid-row:2;grid-column:1;border-top:1px solid #000} .app.pick .tabs .t-piece{display:block} .pages,.side{grid-row:3;grid-column:1;border:0} .app .side{display:none} .app[data-tab=piece] .side{display:block} .app[data-tab=piece] .pages{display:none}
+  .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px;pointer-events:auto} .bar .seg{flex:none} .bar .sp{display:none} .seg button,.tog,.mini,.foot .mini,.row>button:first-child{min-height:44px} .top .seg button{min-height:38px;padding:0 8px;font-size:.875rem} .foot{padding:8px 10px;gap:6px} .apart{flex:1;min-width:0;min-height:44px} .tip{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wi.on i::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>1996–97 Miata</h1>
+  <div class="seg" id="ecu" role="group" aria-label="ECU"><button type="button" data-v="stock" aria-pressed="true">Stock ECU</button><button type="button" data-v="ours" aria-pressed="false">Our ECU</button></div>
+  <a class="back" id="back" href="index.html?board=1996-97">3D board</a>
+</header>
+<main class="app" id="app" data-tab="drive">
+  <div class="left">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Panel"><button type="button" role="tab" data-tab="drive" aria-selected="true">Drive</button><button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button><button type="button" role="tab" data-tab="look" aria-selected="false">Look</button><button type="button" role="tab" data-tab="piece" aria-selected="false" class="t-piece">Piece</button></div>
+    <div class="pages">
+      <div class="page" id="p-drive"></div>
+      <div class="page" id="p-parts" hidden><input class="find" id="find" type="search" placeholder="Search" aria-label="Search all parts" autocomplete="off" spellcheck="false"><ul class="tree" id="tree"></ul></div>
+      <div class="page" id="p-look" hidden></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="c" tabindex="0" aria-label="The car in 3D. Drag to turn, scroll to zoom, click a piece."></canvas>
+    <div class="load" id="load"><i></i></div>
+    <div class="bar"><div class="seg" id="views" role="group" aria-label="View"></div><span class="sp"></span><div class="seg" id="skin" role="group" aria-label="Body"></div></div>
+    <div class="tip" id="tip" hidden></div><div class="msg" id="msg" hidden></div>
+    <div class="foot"><label class="apart">Take apart <input type="range" id="apart" min="0" max="100" value="0"></label><button type="button" class="mini" id="undo" disabled>Undo</button><button type="button" class="mini" id="all" hidden>Show all</button></div>
+  </div>
+  <aside class="side" id="side" aria-label="Piece" hidden></aside>
+</main>
+<script>/* a broken connection: load the page again by itself, three times, then say so */
+function moduleFailed(net=true){if(window.carReady)return;const K='car-again';let n=3;try{n=+sessionStorage.getItem(K)||0;sessionStorage.setItem(K,n+1);}catch{}
+if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStorage.removeItem(K);}catch{}const m=document.getElementById('msg');m.hidden=false;m.textContent='The 3D view did not load. It needs WebGL 2 and the internet.';}</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="car.js?v=1" onerror="moduleFailed()"></script>
+</body>
+</html>

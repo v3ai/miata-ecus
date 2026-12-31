@@ -1,0 +1,1803 @@
+{
+ "parts": {
+  "sh_rail_f_l": {
+   "name": "Front side member, left",
+   "group": "Body: engine bay",
+   "what": "The main beam at the front of the body: a U of thick sheet, closed on top by the engine bay’s plate.",
+   "how": "It carries the front subframe on two studs, and the engine’s and suspension’s loads go through it. Behind the wheel it slopes down and runs on as the floor rail. In a crash from the front it folds first and takes up the energy.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_rail_plate_l",
+    "sh_floor_rail_l",
+    "sh_front_member"
+   ],
+   "fails": "Rust inside, where water stands, or a bend after a crash. Measure the holes in its underside: they are Mazda’s reference points.",
+   "specs": [
+    [
+     "Distance between the reference holes at the front, left to right",
+     "800 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ],
+    [
+     "Between the subframe’s bolts, left to right",
+     "812 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_rail_f_r": {
+   "name": "Front side member, right",
+   "group": "Body: engine bay",
+   "what": "The main beam at the front of the body: a U of thick sheet, closed on top by the engine bay’s plate.",
+   "how": "It carries the front subframe on two studs, and the engine’s and suspension’s loads go through it. Behind the wheel it slopes down and runs on as the floor rail. In a crash from the front it folds first and takes up the energy.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_rail_plate_r",
+    "sh_floor_rail_r",
+    "sh_front_member"
+   ],
+   "fails": "Rust inside, where water stands, or a bend after a crash. Measure the holes in its underside: they are Mazda’s reference points.",
+   "specs": [
+    [
+     "Distance between the reference holes at the front, left to right",
+     "800 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ],
+    [
+     "Between the subframe’s bolts, left to right",
+     "812 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_rail_plate_l": {
+   "name": "Upper plate of the side member, left",
+   "group": "Body: engine bay",
+   "what": "The flat land you see along the lower edge of the engine bay.",
+   "how": "It closes the side member to a box and widens to a shelf in front of the firewall. Brackets, pipe clips and harness clips are bolted to its holes. Rubber plugs close the holes the paint ran out of.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_rail_f_l",
+    "sh_apron_l",
+    "sh_dash_lower"
+   ]
+  },
+  "sh_rail_plate_r": {
+   "name": "Upper plate of the side member, right",
+   "group": "Body: engine bay",
+   "what": "The flat land you see along the lower edge of the engine bay.",
+   "how": "It closes the side member to a box and widens to a shelf in front of the firewall. Brackets, pipe clips and harness clips are bolted to its holes. Rubber plugs close the holes the paint ran out of.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_rail_f_r",
+    "sh_apron_r",
+    "sh_dash_lower"
+   ]
+  },
+  "sh_apron_l": {
+   "name": "Inner wing, left",
+   "group": "Body: engine bay",
+   "what": "The inner wall of the engine bay above the front wheel.",
+   "how": "It is one deep pressing with round swellings that make the thin sheet stiff. The spring tower stands in its opening. The front wing is bolted to nuts along its upper edge.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_tower_f_l",
+    "sh_apron_upper_l",
+    "sh_rail_plate_l"
+   ],
+   "fails": "Ripples in the sheet are a sign of an old crash.",
+   "specs": [
+    [
+     "Between the wing bolts behind the headlights, left to right",
+     "1250 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_apron_r": {
+   "name": "Inner wing, right",
+   "group": "Body: engine bay",
+   "what": "The inner wall of the engine bay above the front wheel.",
+   "how": "It is one deep pressing with round swellings that make the thin sheet stiff. The spring tower stands in its opening. The front wing is bolted to nuts along its upper edge.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_tower_f_r",
+    "sh_apron_upper_r",
+    "sh_rail_plate_r"
+   ],
+   "fails": "Ripples in the sheet are a sign of an old crash.",
+   "specs": [
+    [
+     "Between the wing bolts behind the headlights, left to right",
+     "1250 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_tower_f_l": {
+   "name": "Front spring tower, left",
+   "group": "Body: engine bay",
+   "what": "The strong cup that the upper end of the front spring and damper is bolted to.",
+   "how": "The damper’s mount sits under its top plate with two studs through the holes. The wheel’s whole load comes up here. Two upright gussets lead it into the side member.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_apron_l",
+    "sh_rail_plate_l"
+   ],
+   "specs": [
+    [
+     "Between the tower centres, left to right",
+     "981 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_tower_f_r": {
+   "name": "Front spring tower, right",
+   "group": "Body: engine bay",
+   "what": "The strong cup that the upper end of the front spring and damper is bolted to.",
+   "how": "The damper’s mount sits under its top plate with two studs through the holes. The wheel’s whole load comes up here. Two upright gussets lead it into the side member.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_apron_r",
+    "sh_rail_plate_r"
+   ],
+   "specs": [
+    [
+     "Between the tower centres, left to right",
+     "981 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_apron_upper_l": {
+   "name": "Upper wing beam, left",
+   "group": "Body: engine bay",
+   "what": "A box-shaped strip outside along the inner wing’s top edge.",
+   "how": "It makes the edge stiff and leads loads from the front to the hinge pillar. The wing hides it. Its nuts hold the front wing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_apron_l",
+    "sh_hinge_pillar_l"
+   ]
+  },
+  "sh_apron_upper_r": {
+   "name": "Upper wing beam, right",
+   "group": "Body: engine bay",
+   "what": "A box-shaped strip outside along the inner wing’s top edge.",
+   "how": "It makes the edge stiff and leads loads from the front to the hinge pillar. The wing hides it. Its nuts hold the front wing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_apron_r",
+    "sh_hinge_pillar_r"
+   ]
+  },
+  "sh_lamp_bracket_l": {
+   "name": "Gusset behind the headlight, left",
+   "group": "Body: engine bay",
+   "what": "A small triangular shelf on the inner wing, just behind the headlight.",
+   "how": "It stiffens the inner wing where the headlight and the wing are bolted on, so the thin sheet does not shake.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_apron_l",
+    "sh_rad_support"
+   ]
+  },
+  "sh_lamp_bracket_r": {
+   "name": "Gusset behind the headlight, right",
+   "group": "Body: engine bay",
+   "what": "A small triangular shelf on the inner wing, just behind the headlight.",
+   "how": "It stiffens the inner wing where the headlight and the wing are bolted on, so the thin sheet does not shake.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_apron_r",
+    "sh_rad_support"
+   ]
+  },
+  "sh_rad_support": {
+   "name": "Radiator support, upper",
+   "group": "Body: engine bay",
+   "what": "The painted bar across the front above the radiator, with a box at each end for the headlights.",
+   "how": "The radiator’s upper brackets, the bonnet lock and the bonnet’s rubber stops are fixed to it. The two big holes in its front plates save weight and let air through.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_latch_stay",
+    "sh_bonnet_stop_l",
+    "sh_front_member"
+   ],
+   "fails": "Even a light bump pushes it back. Then the bonnet gap is uneven."
+  },
+  "sh_bonnet_stop_l": {
+   "name": "Bonnet stop, left",
+   "group": "Body: engine bay",
+   "what": "A rubber foot on the radiator support.",
+   "how": "The shut bonnet rests on it. The rubber takes the shake out of the bonnet and sets how high its front edge stands.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_rad_support"
+   ],
+   "fails": "Old rubber gets hard and the bonnet rattles."
+  },
+  "sh_bonnet_stop_r": {
+   "name": "Bonnet stop, right",
+   "group": "Body: engine bay",
+   "what": "A rubber foot on the radiator support.",
+   "how": "The shut bonnet rests on it. The rubber takes the shake out of the bonnet and sets how high its front edge stands.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_rad_support"
+   ],
+   "fails": "Old rubber gets hard and the bonnet rattles."
+  },
+  "sh_front_member": {
+   "name": "Front cross member",
+   "group": "Body: engine bay",
+   "what": "The lower beam between the front ends of the side members.",
+   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_rail_f_l",
+    "sh_under_cover"
+   ]
+  },
+  "sh_bumper_bracket_l": {
+   "name": "Front bumper bracket, left",
+   "group": "Body: engine bay",
+   "what": "A short box with a plate at the tip of the side member.",
+   "how": "The front bumper beam is fixed to it with bolts. In a small bump the box folds before the side member does, and it can be unbolted.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_f_l"
+   ]
+  },
+  "sh_bumper_bracket_r": {
+   "name": "Rear towing plate",
+   "group": "Body: rear",
+   "what": "The thick plate at the end of the rear side member.",
+   "how": "The rear bumper’s bracket and the tie-down hook are bolted to it, so their pull goes into the side member and not into the thin tail panel.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "measured",
+   "with": [
+    "sh_rail_r_l",
+    "sh_tail_panel"
+   ]
+  },
+  "sh_latch_stay": {
+   "name": "Bonnet lock stay",
+   "group": "Body: engine bay",
+   "what": "A black upright strip in the middle in front of the radiator.",
+   "how": "It holds up the middle of the radiator support, where the bonnet lock pulls. It is bolted on, so the radiator and condenser can come out to the front.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_rad_support",
+    "sh_front_member"
+   ]
+  },
+  "sh_dash_lower": {
+   "name": "Firewall",
+   "group": "Body: engine bay",
+   "what": "The wall between engine bay and cabin, with the sloping toe board below.",
+   "how": "Everything that goes from the engine bay into the cabin passes a hole in it: steering column, brake booster rod, clutch cylinder, throttle cable, heater pipes, wiring and the air conditioning. The shallow swellings and grooves keep it from humming.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "sh_dash_grommets",
+    "sh_dash_pad",
+    "sh_cowl_front",
+    "sh_tunnel"
+   ]
+  },
+  "sh_dash_grommets": {
+   "name": "Firewall grommets and plugs",
+   "group": "Body: engine bay",
+   "what": "The rubber rings and plugs in the firewall.",
+   "how": "They seal round pipes and cables, so no water, fumes or noise get into the cabin. A ring also keeps the sheet’s edge from cutting a cable.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_dash_lower"
+   ],
+   "fails": "A hard or missing ring lets water run onto the carpet."
+  },
+  "sh_dash_pad": {
+   "name": "Firewall felt",
+   "group": "Body: engine bay",
+   "what": "A thick felt mat on the cabin side of the firewall.",
+   "how": "It swallows engine noise and keeps the footwell cool. It has cut-outs at every hole of the wall.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_dash_lower"
+   ],
+   "fails": "It soaks up water from a leak and stays wet for weeks."
+  },
+  "sh_cowl_front": {
+   "name": "Cowl front panel",
+   "group": "Body: engine bay",
+   "what": "The upper strip of the firewall, below the bonnet’s rear edge.",
+   "how": "It is spot-welded to the firewall and closes the water box under the windscreen to the front. The aluminium plate of the car sits on it.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_dash_lower",
+    "sh_cowl_box"
+   ]
+  },
+  "sh_cowl_box": {
+   "name": "Cowl water box",
+   "group": "Body: engine bay",
+   "what": "The trough below the windscreen, under the grille.",
+   "how": "Rain from the windscreen runs into it and out at both ends behind the front wings. Fresh air for the heater comes from here through the raised holes, so the water stays out.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_cowl_front",
+    "sh_cowl_side_l"
+   ],
+   "fails": "Leaves block the ends and water comes through the heater into the footwell."
+  },
+  "sh_toe_box_l": {
+   "name": "Side member cover, left",
+   "group": "Body: engine bay",
+   "what": "The sheets that close the sloping rear part of the front side member.",
+   "how": "Here the side member bends down to the floor. The closed box keeps it from kinking. On the left the steering shaft’s joint passes through an opening.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_f_l",
+    "sh_dash_lower",
+    "sh_torque_box_l"
+   ]
+  },
+  "sh_toe_box_r": {
+   "name": "Side member cover, right",
+   "group": "Body: engine bay",
+   "what": "The sheets that close the sloping rear part of the front side member.",
+   "how": "Here the side member bends down to the floor. The closed box keeps it from kinking. On the left the steering shaft’s joint passes through an opening.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_f_r",
+    "sh_dash_lower",
+    "sh_torque_box_r"
+   ]
+  },
+  "sh_torque_box_l": {
+   "name": "Torque box, left",
+   "group": "Body: engine bay",
+   "what": "A box between the side member and the front end of the sill, behind the front wheel.",
+   "how": "An open car has no roof to keep it stiff, so the sills must do it. This box leads the twist from the front of the car into the sill.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_l",
+    "sh_rail_f_l"
+   ],
+   "fails": "Dirt from the front wheel collects here. Keep the drain hole open or it rusts from inside."
+  },
+  "sh_torque_box_r": {
+   "name": "Torque box, right",
+   "group": "Body: engine bay",
+   "what": "A box between the side member and the front end of the sill, behind the front wheel.",
+   "how": "An open car has no roof to keep it stiff, so the sills must do it. This box leads the twist from the front of the car into the sill.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_r",
+    "sh_rail_f_r"
+   ],
+   "fails": "Dirt from the front wheel collects here. Keep the drain hole open or it rusts from inside."
+  },
+  "sh_tunnel": {
+   "name": "Tunnel",
+   "group": "Body: floor and sides",
+   "what": "The long hump in the middle of the floor.",
+   "how": "The gearbox, the shaft and the exhaust run below it. As a closed shape it is also the car’s backbone. The big opening is for the gear lever, the pocket on the driver’s side for the parking brake lever.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "sh_floor_l",
+    "sh_floor_r",
+    "sh_dash_lower",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_console_bracket": {
+   "name": "Console plate",
+   "group": "Body: floor and sides",
+   "what": "A flat plate welded across the top of the tunnel, ahead of the gear lever.",
+   "how": "It doubles the thin tunnel sheet where the lower end of the dash and the centre console are fastened, so the screws do not tear out.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_tunnel"
+   ]
+  },
+  "sh_floor_l": {
+   "name": "Floor pan, left",
+   "group": "Body: floor and sides",
+   "what": "The floor under the seat, one pressing on each side of the tunnel.",
+   "how": "The long beads keep the thin sheet stiff and quiet. It is welded to the tunnel, the sill and the rail below. The round plugs close holes that let the paint run out at the factory.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_plugs_l",
+    "sh_seat_member_l",
+    "sh_floor_rail_l",
+    "sh_tunnel",
+    "sh_sill_inner_l"
+   ],
+   "fails": "Water from a leaking top or blocked drains stands under the carpet and rusts it from inside.",
+   "specs": [
+    [
+     "Paint drain plugs",
+     "65 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "sh_floor_r": {
+   "name": "Floor pan, right",
+   "group": "Body: floor and sides",
+   "what": "The floor under the seat, one pressing on each side of the tunnel.",
+   "how": "The long beads keep the thin sheet stiff and quiet. It is welded to the tunnel, the sill and the rail below. The round plugs close holes that let the paint run out at the factory.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_plugs_r",
+    "sh_seat_member_r",
+    "sh_floor_rail_r",
+    "sh_tunnel",
+    "sh_sill_inner_r"
+   ],
+   "fails": "Water from a leaking top or blocked drains stands under the carpet and rusts it from inside.",
+   "specs": [
+    [
+     "Paint drain plugs",
+     "65 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "sh_floor_plugs_l": {
+   "name": "Floor plugs, left",
+   "group": "Body: floor and sides",
+   "what": "Rubber plugs in the drain holes of the floor.",
+   "how": "At the factory the whole body is dipped in primer, and the holes let it run out. Afterwards the plugs keep road water out. After a flood you can pull them to drain the car.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_l"
+   ]
+  },
+  "sh_floor_plugs_r": {
+   "name": "Floor plugs, right",
+   "group": "Body: floor and sides",
+   "what": "Rubber plugs in the drain holes of the floor.",
+   "how": "At the factory the whole body is dipped in primer, and the holes let it run out. Afterwards the plugs keep road water out. After a flood you can pull them to drain the car.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_r"
+   ]
+  },
+  "sh_seat_member_l": {
+   "name": "Seat cross member, left",
+   "group": "Body: floor and sides",
+   "what": "The raised beam across the floor under the front of the seat.",
+   "how": "The front seat bolts screw into nuts inside it. It also stiffens the floor between tunnel and sill against a blow from the side.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_l",
+    "sh_tunnel",
+    "sh_sill_inner_l"
+   ]
+  },
+  "sh_seat_member_r": {
+   "name": "Seat cross member, right",
+   "group": "Body: floor and sides",
+   "what": "The raised beam across the floor under the front of the seat.",
+   "how": "The front seat bolts screw into nuts inside it. It also stiffens the floor between tunnel and sill against a blow from the side.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_r",
+    "sh_tunnel",
+    "sh_sill_inner_r"
+   ]
+  },
+  "sh_seat_bracket_in_l": {
+   "name": "Rear seat mount, inner, left",
+   "group": "Body: floor and sides",
+   "what": "A pad with a nut beside the tunnel for the seat’s inner rear bolt.",
+   "how": "The seat and the person’s weight pull on it when the car brakes, so it is made of thicker sheet and spreads the pull over the floor.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_l"
+   ]
+  },
+  "sh_seat_bracket_in_r": {
+   "name": "Rear seat mount, inner, right",
+   "group": "Body: floor and sides",
+   "what": "A pad with a nut beside the tunnel for the seat’s inner rear bolt.",
+   "how": "The seat and the person’s weight pull on it when the car brakes, so it is made of thicker sheet and spreads the pull over the floor.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_r"
+   ]
+  },
+  "sh_seat_bracket_out_l": {
+   "name": "Rear seat mount, outer, left",
+   "group": "Body: floor and sides",
+   "what": "A pad with a nut beside the sill for the seat’s outer rear bolt.",
+   "how": "Like the inner one it spreads the load of the seat over the floor. All four seat bolts sit in raised places, so the rails clear the carpet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_l"
+   ]
+  },
+  "sh_seat_bracket_out_r": {
+   "name": "Rear seat mount, outer, right",
+   "group": "Body: floor and sides",
+   "what": "A pad with a nut beside the sill for the seat’s outer rear bolt.",
+   "how": "Like the inner one it spreads the load of the seat over the floor. All four seat bolts sit in raised places, so the rails clear the carpet.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_floor_r"
+   ]
+  },
+  "sh_floor_rail_l": {
+   "name": "Floor rail, left",
+   "group": "Body: floor and sides",
+   "what": "The hat-shaped beam under the floor, from the front to the rear side member.",
+   "how": "It closes the gap between the front and rear side members, so both ends of the car push against one straight beam. The holes in its underside are Mazda’s measuring points.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "sh_floor_l",
+    "sh_rail_f_l",
+    "sh_rail_r_l"
+   ],
+   "fails": "Jacks set on the rail flatten it. That looks bad but is only serious when it is kinked. Lift the car at the jacking points.",
+   "specs": [
+    [
+     "Between the reference holes, left to right",
+     "790 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_floor_rail_r": {
+   "name": "Floor rail, right",
+   "group": "Body: floor and sides",
+   "what": "The hat-shaped beam under the floor, from the front to the rear side member.",
+   "how": "It closes the gap between the front and rear side members, so both ends of the car push against one straight beam. The holes in its underside are Mazda’s measuring points.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "measured",
+   "with": [
+    "sh_floor_r",
+    "sh_rail_f_r",
+    "sh_rail_r_r"
+   ],
+   "fails": "Jacks set on the rail flatten it. That looks bad but is only serious when it is kinked. Lift the car at the jacking points.",
+   "specs": [
+    [
+     "Between the reference holes, left to right",
+     "790 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_sill_inner_l": {
+   "name": "Inner sill, left",
+   "group": "Body: floor and sides",
+   "what": "The inner half of the box below the door.",
+   "how": "Together with the outer half it is the strongest beam of an open car. The step on top carries the sill plate and the door seal.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_reinf_l",
+    "sh_floor_l",
+    "sh_torque_box_l"
+   ],
+   "fails": "It rusts from inside at the rear, where the top’s rain water runs down."
+  },
+  "sh_sill_inner_r": {
+   "name": "Inner sill, right",
+   "group": "Body: floor and sides",
+   "what": "The inner half of the box below the door.",
+   "how": "Together with the outer half it is the strongest beam of an open car. The step on top carries the sill plate and the door seal.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_reinf_r",
+    "sh_floor_r",
+    "sh_torque_box_r"
+   ],
+   "fails": "It rusts from inside at the rear, where the top’s rain water runs down."
+  },
+  "sh_sill_reinf_l": {
+   "name": "Sill reinforcement, left",
+   "group": "Body: floor and sides",
+   "what": "A thick plate with four large round holes, standing inside the sill box.",
+   "how": "It divides the sill into two cells and stops it from folding. The drawn edges round the holes keep the plate stiff although it is light. You see it only when the outer sill is cut away.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_sill_inner_l"
+   ]
+  },
+  "sh_sill_reinf_r": {
+   "name": "Sill reinforcement, right",
+   "group": "Body: floor and sides",
+   "what": "A thick plate with four large round holes, standing inside the sill box.",
+   "how": "It divides the sill into two cells and stops it from folding. The drawn edges round the holes keep the plate stiff although it is light. You see it only when the outer sill is cut away.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_sill_inner_r"
+   ]
+  },
+  "sh_jack_point_f_l": {
+   "name": "Front jacking point, left",
+   "group": "Body: floor and sides",
+   "what": "A doubled piece of the sill’s welded seam with two notches.",
+   "how": "The car’s own jack grips the seam between the notches. Here the sheet is thicker than elsewhere, so it does not fold.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_l"
+   ],
+   "fails": "A trolley jack without a slotted pad bends the seam."
+  },
+  "sh_jack_point_f_r": {
+   "name": "Front jacking point, right",
+   "group": "Body: floor and sides",
+   "what": "A doubled piece of the sill’s welded seam with two notches.",
+   "how": "The car’s own jack grips the seam between the notches. Here the sheet is thicker than elsewhere, so it does not fold.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_r"
+   ],
+   "fails": "A trolley jack without a slotted pad bends the seam."
+  },
+  "sh_jack_point_b_l": {
+   "name": "Rear jacking point, left",
+   "group": "Body: floor and sides",
+   "what": "A doubled piece of the sill’s welded seam in front of the rear wheel.",
+   "how": "The jack grips here to lift the rear corner. The two notches show the place when you feel under the car.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_l"
+   ],
+   "fails": "When the sill rusts from inside, the jack pushes it in here first."
+  },
+  "sh_jack_point_b_r": {
+   "name": "Rear jacking point, right",
+   "group": "Body: floor and sides",
+   "what": "A doubled piece of the sill’s welded seam in front of the rear wheel.",
+   "how": "The jack grips here to lift the rear corner. The two notches show the place when you feel under the car.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_r"
+   ],
+   "fails": "When the sill rusts from inside, the jack pushes it in here first."
+  },
+  "sh_cowl_side_l": {
+   "name": "Footwell side panel, left",
+   "group": "Body: floor and sides",
+   "what": "The side wall of the footwell in front of the door.",
+   "how": "It joins firewall, sill and hinge pillar. The carpet and a plastic trim cover it. Its openings lead cables to the wing and the door.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_hinge_pillar_l",
+    "sh_dash_lower",
+    "sh_sill_inner_l"
+   ]
+  },
+  "sh_cowl_side_r": {
+   "name": "Footwell side panel, right",
+   "group": "Body: floor and sides",
+   "what": "The side wall of the footwell in front of the door.",
+   "how": "It joins firewall, sill and hinge pillar. The carpet and a plastic trim cover it. Its openings lead cables to the wing and the door.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_hinge_pillar_r",
+    "sh_dash_lower",
+    "sh_sill_inner_r"
+   ]
+  },
+  "sh_hinge_pillar_l": {
+   "name": "Hinge pillar, left",
+   "group": "Body: floor and sides",
+   "what": "The post in front of the door that carries both door hinges.",
+   "how": "The door hangs on bolts in the thick nuts behind it. It also ties the windscreen frame to the sill, which matters in a car without a roof.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_cowl_side_l",
+    "sh_sill_inner_l"
+   ],
+   "fails": "Sagging doors usually come from worn hinge pins, not from this post."
+  },
+  "sh_hinge_pillar_r": {
+   "name": "Hinge pillar, right",
+   "group": "Body: floor and sides",
+   "what": "The post in front of the door that carries both door hinges.",
+   "how": "The door hangs on bolts in the thick nuts behind it. It also ties the windscreen frame to the sill, which matters in a car without a roof.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_cowl_side_r",
+    "sh_sill_inner_r"
+   ],
+   "fails": "Sagging doors usually come from worn hinge pins, not from this post."
+  },
+  "sh_lock_pillar_l": {
+   "name": "Lock pillar, left",
+   "group": "Body: floor and sides",
+   "what": "The post behind the door that the door’s striker is bolted to.",
+   "how": "The striker pulls the shut door against its seal. The post also leads load from the rear side wall into the sill.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_belt_tower_l",
+    "sh_quarter_inner_l"
+   ]
+  },
+  "sh_lock_pillar_r": {
+   "name": "Lock pillar, right",
+   "group": "Body: floor and sides",
+   "what": "The post behind the door that the door’s striker is bolted to.",
+   "how": "The striker pulls the shut door against its seal. The post also leads load from the rear side wall into the sill.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_belt_tower_r",
+    "sh_quarter_inner_r"
+   ]
+  },
+  "sh_belt_tower_l": {
+   "name": "Belt tower, left",
+   "group": "Body: floor and sides",
+   "what": "The stiff box behind the seat for the seat belt.",
+   "how": "In a crash the belt pulls here with great force, so the sheet is thick and the nut large. The belt’s roller sits at its foot.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_lock_pillar_l",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_belt_tower_r": {
+   "name": "Belt tower, right",
+   "group": "Body: floor and sides",
+   "what": "The stiff box behind the seat for the seat belt.",
+   "how": "In a crash the belt pulls here with great force, so the sheet is thick and the nut large. The belt’s roller sits at its foot.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_lock_pillar_r",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_bulkhead": {
+   "name": "Rear bulkhead",
+   "group": "Body: floor and sides",
+   "what": "The leaning wall behind the seats.",
+   "how": "It separates the cabin from the fuel tank behind it. The pressed squares make it stiff. Floor, sills and rear side members all meet at it.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_floor_rear",
+    "sh_cross_member_3",
+    "sh_shelf_cover"
+   ]
+  },
+  "sh_cross_member_3": {
+   "name": "Rear floor cross member",
+   "group": "Body: floor and sides",
+   "what": "A beam under the car at the foot of the bulkhead, bent over the tunnel.",
+   "how": "It joins both sills and both floor rails into one frame, and holds the tunnel’s open bottom together. The brake and fuel lines pass it through holes.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_rail_l",
+    "sh_tunnel",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_park_cable_bracket": {
+   "name": "Parking brake cable bracket",
+   "group": "Body: floor and sides",
+   "what": "A small bracket in the roof of the tunnel’s rear end.",
+   "how": "The outer sleeves of both parking brake cables are held in its holes. Only then can the inner cables pull the brakes on.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_tunnel",
+    "sh_cross_member_3"
+   ]
+  },
+  "sh_tunnel_gusset": {
+   "name": "Tunnel gusset",
+   "group": "Body: floor and sides",
+   "what": "A corner plate between tunnel roof and bulkhead.",
+   "how": "It stops the joint of tunnel and bulkhead from working when the body twists. It is welded in, seen only from below.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_tunnel",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_floor_rear": {
+   "name": "Rear floor",
+   "group": "Body: rear",
+   "what": "The large pressing from the bulkhead to the tail, with a hump over the fuel tank and a well behind.",
+   "how": "The tank hangs under the hump. The opening in its top lets you reach the fuel pump. The well’s two plugs let water out of the boot.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "sh_pump_cover",
+    "sh_rail_r_l",
+    "sh_tail_panel",
+    "sh_bulkhead"
+   ],
+   "fails": "Water in the well comes from the tail lamp seals or the boot seal.",
+   "specs": [
+    [
+     "Plug holes in the well",
+     "100 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "sh_tank_frame": {
+   "name": "Fuel tank frame",
+   "group": "Body: rear",
+   "what": "A frame of sheet round the opening the fuel tank sits in.",
+   "how": "The tank has no straps. The welded edge round its middle is bolted up against this frame, into nuts welded on its upper side.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_r_l",
+    "sh_floor_rear",
+    "sh_bulkhead"
+   ]
+  },
+  "sh_rail_r_l": {
+   "name": "Rear side member, left",
+   "group": "Body: rear",
+   "what": "The beam that rises over the rear axle and runs to the tail.",
+   "how": "The rear subframe hangs on two studs under each one. The boot floor closes it on top. It takes the blow in a crash from behind.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_floor_rail_l",
+    "sh_floor_rear",
+    "sh_brace_rear"
+   ],
+   "fails": "Mud sits on it above the axle. Rust here is serious, because the suspension hangs on it.",
+   "specs": [
+    [
+     "Between the subframe’s bolts, left to right",
+     "800 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ],
+    [
+     "Front to rear bolt of the subframe",
+     "374 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_rail_r_r": {
+   "name": "Rear side member, right",
+   "group": "Body: rear",
+   "what": "The beam that rises over the rear axle and runs to the tail.",
+   "how": "The rear subframe hangs on two studs under each one. The boot floor closes it on top. It takes the blow in a crash from behind.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_floor_rail_r",
+    "sh_floor_rear",
+    "sh_brace_rear"
+   ],
+   "fails": "Mud sits on it above the axle. Rust here is serious, because the suspension hangs on it.",
+   "specs": [
+    [
+     "Between the subframe’s bolts, left to right",
+     "800 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ],
+    [
+     "Front to rear bolt of the subframe",
+     "374 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_cross_member_4": {
+   "name": "Boot cross member",
+   "group": "Body: rear",
+   "what": "A beam under the boot floor between tank and silencer.",
+   "how": "It ties both rear side members together behind the axle and carries the weight of the spare wheel.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_r_l",
+    "sh_floor_rear"
+   ]
+  },
+  "sh_floor_side_l": {
+   "name": "Boot side floor, left",
+   "group": "Body: rear",
+   "what": "The part of the boot floor outside the side member.",
+   "how": "The battery stands on the right one, which puts its weight at the rear for balance. The plug at the rear is a paint drain.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_floor_rear",
+    "sh_quarter_inner_l",
+    "sh_tail_panel"
+   ],
+   "fails": "A leaking battery eats the paint and then the sheet."
+  },
+  "sh_floor_side_r": {
+   "name": "Boot side floor, right",
+   "group": "Body: rear",
+   "what": "The part of the boot floor outside the side member.",
+   "how": "The battery stands on the right one, which puts its weight at the rear for balance. The plug at the rear is a paint drain.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_floor_rear",
+    "sh_quarter_inner_r",
+    "sh_tail_panel"
+   ],
+   "fails": "A leaking battery eats the paint and then the sheet."
+  },
+  "sh_wheelhouse_l": {
+   "name": "Rear wheel arch, inner, left",
+   "group": "Body: rear",
+   "what": "The half-round shell over the rear wheel.",
+   "how": "It keeps water and stones out of the boot. Its outer edge is folded together with the rear wing’s edge. The spring tower stands in its opening.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_tower_r_l",
+    "sh_quarter_inner_l"
+   ],
+   "fails": "The folded edge at the wheel opening holds salt and rusts first."
+  },
+  "sh_wheelhouse_r": {
+   "name": "Rear wheel arch, inner, right",
+   "group": "Body: rear",
+   "what": "The half-round shell over the rear wheel.",
+   "how": "It keeps water and stones out of the boot. Its outer edge is folded together with the rear wing’s edge. The spring tower stands in its opening.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_tower_r_r",
+    "sh_quarter_inner_r"
+   ],
+   "fails": "The folded edge at the wheel opening holds salt and rusts first."
+  },
+  "sh_tower_r_l": {
+   "name": "Rear spring tower, left",
+   "group": "Body: rear",
+   "what": "The cup that the upper end of the rear spring and damper is bolted to.",
+   "how": "Two studs of the damper come up through its top plate. You reach the nuts from inside the boot. The load goes straight into the side member beside it.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_wheelhouse_l",
+    "sh_rail_r_l"
+   ],
+   "specs": [
+    [
+     "Between the tower centres, left to right",
+     "984 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_tower_r_r": {
+   "name": "Rear spring tower, right",
+   "group": "Body: rear",
+   "what": "The cup that the upper end of the rear spring and damper is bolted to.",
+   "how": "Two studs of the damper come up through its top plate. You reach the nuts from inside the boot. The load goes straight into the side member beside it.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "measured",
+   "with": [
+    "sh_wheelhouse_r",
+    "sh_rail_r_r"
+   ],
+   "specs": [
+    [
+     "Between the tower centres, left to right",
+     "984 mm",
+     "Mazda 1990 workshop manual, underbody dimensions"
+    ]
+   ]
+  },
+  "sh_quarter_inner_l": {
+   "name": "Inner rear side panel, left",
+   "group": "Body: rear",
+   "what": "The inner skin of the rear wing.",
+   "how": "Together with the outer wing it makes a hollow, stiff side. The openings let hands and cables in; the boot lining covers them. The left one has the hole for the fuel filler pipe.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_wheelhouse_l",
+    "sh_lock_pillar_l",
+    "sh_boot_partition"
+   ]
+  },
+  "sh_quarter_inner_r": {
+   "name": "Inner rear side panel, right",
+   "group": "Body: rear",
+   "what": "The inner skin of the rear wing.",
+   "how": "Together with the outer wing it makes a hollow, stiff side. The openings let hands and cables in; the boot lining covers them. The left one has the hole for the fuel filler pipe.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_wheelhouse_r",
+    "sh_lock_pillar_r",
+    "sh_boot_partition"
+   ]
+  },
+  "sh_boot_partition": {
+   "name": "Boot partition",
+   "group": "Body: rear",
+   "what": "The panel between the folded top and the boot.",
+   "how": "The top lies in the trough above it. It keeps rain that gets under the top out of the boot, and it stiffens the body behind the cabin.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_floor_rear",
+    "sh_quarter_inner_l"
+   ]
+  },
+  "sh_tail_panel": {
+   "name": "Tail panel",
+   "group": "Body: rear",
+   "what": "The upright end wall of the boot behind the bumper.",
+   "how": "The rear lamps, the boot lock’s striker and the bumper are fixed to it. The large openings are for the lamps’ bulbs.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_rear",
+    "sh_bumper_bracket_r",
+    "sh_tail_gusset_l"
+   ],
+   "fails": "Creases round the lamp openings show an old blow from behind."
+  },
+  "sh_tail_gusset_l": {
+   "name": "Tail corner stay, left",
+   "group": "Body: rear",
+   "what": "A slanting stay between boot floor and tail panel.",
+   "how": "It keeps the corner square when the boot lid is slammed or the bumper is pushed.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_tail_panel",
+    "sh_floor_rear"
+   ]
+  },
+  "sh_tail_gusset_r": {
+   "name": "Tail corner stay, right",
+   "group": "Body: rear",
+   "what": "A slanting stay between boot floor and tail panel.",
+   "how": "It keeps the corner square when the boot lid is slammed or the bumper is pushed.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_tail_panel",
+    "sh_floor_rear"
+   ]
+  },
+  "sh_bumper_bracket_r_l": {
+   "name": "Rear towing plate, left",
+   "group": "Body: rear",
+   "what": "The thick plate at the end of the rear side member.",
+   "how": "The rear bumper’s bracket and the tie-down hook are bolted to it, so their pull goes into the side member and not into the thin tail panel.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "measured",
+   "with": [
+    "sh_rail_r_l",
+    "sh_tail_panel"
+   ]
+  },
+  "sh_bumper_bracket_r_r": {
+   "name": "Rear towing plate, right",
+   "group": "Body: rear",
+   "what": "The thick plate at the end of the rear side member.",
+   "how": "The rear bumper’s bracket and the tie-down hook are bolted to it, so their pull goes into the side member and not into the thin tail panel.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "measured",
+   "with": [
+    "sh_rail_r_r",
+    "sh_tail_panel"
+   ]
+  },
+  "sh_shelf_cover": {
+   "name": "Shelf cover",
+   "group": "Body: rear",
+   "what": "A zinc-plated plate over the step behind the seats.",
+   "how": "It is bolted on, not welded, and hides under the carpet. It closes the gap between bulkhead and rear floor and protects the pipes on the tank.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_bulkhead",
+    "sh_pump_cover"
+   ]
+  },
+  "sh_pump_cover": {
+   "name": "Fuel pump cover",
+   "group": "Body: rear",
+   "what": "The dished, zinc-plated lid over the opening above the tank.",
+   "how": "Take it off to reach the fuel pump and the level sender without dropping the tank. A seal keeps petrol fumes out of the cabin.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_floor_rear"
+   ],
+   "fails": "A smell of petrol in the cabin: check the hoses and the seal under this lid."
+  },
+  "sh_cockpit_brace": {
+   "name": "Brace behind the seats",
+   "group": "Body: covers and braces",
+   "what": "A black tube across the car behind the seats.",
+   "how": "From 1994 on Mazda joined both belt towers with this tube. It keeps the sides of the open body from moving against each other, so the car shakes less on bad roads.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_belt_tower_l"
+   ]
+  },
+  "sh_under_cover": {
+   "name": "Under cover",
+   "group": "Body: covers and braces",
+   "what": "The black plastic tray below the radiator.",
+   "how": "It leads the air through the radiator instead of under the car, and keeps water off the belts. The openings let warm air and spilled oil out.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_front_member",
+    "sh_splash_engine"
+   ],
+   "fails": "Often missing after repairs. Then the engine can run hot in slow traffic."
+  },
+  "sh_liner_f_l": {
+   "name": "Front wheel liner, left",
+   "group": "Body: covers and braces",
+   "what": "The plastic shell in the front wheel arch.",
+   "how": "It keeps stones and spray from the wing and the headlight. Push-in clips hold it, and it comes out for work on the wing.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_apron_l",
+    "sh_torque_box_l"
+   ],
+   "fails": "Broken clips let it rub on the tyre at full lock."
+  },
+  "sh_liner_f_r": {
+   "name": "Front wheel liner, right",
+   "group": "Body: covers and braces",
+   "what": "The plastic shell in the front wheel arch.",
+   "how": "It keeps stones and spray from the wing and the headlight. Push-in clips hold it, and it comes out for work on the wing.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_apron_r",
+    "sh_torque_box_r"
+   ],
+   "fails": "Broken clips let it rub on the tyre at full lock."
+  },
+  "sh_splash_shield_r_l": {
+   "name": "Rear splash shield, left",
+   "group": "Body: covers and braces",
+   "what": "A small plastic panel in front of the rear wheel.",
+   "how": "It covers the corner behind the sill, where the drain hose of the top ends, from the spray of the tyre.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_end_l"
+   ]
+  },
+  "sh_splash_shield_r_r": {
+   "name": "Rear splash shield, right",
+   "group": "Body: covers and braces",
+   "what": "A small plastic panel in front of the rear wheel.",
+   "how": "It covers the corner behind the sill, where the drain hose of the top ends, from the spray of the tyre.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_end_r"
+   ]
+  },
+  "sh_splash_engine": {
+   "name": "Engine splash shield",
+   "group": "Body: covers and braces",
+   "what": "A plastic flap on the right side between wheel and engine.",
+   "how": "It keeps the water thrown up by the front wheel off the belts and the alternator.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_f_l"
+   ],
+   "fails": "Without it the belts squeal in the rain."
+  },
+  "sh_brace_rear": {
+   "name": "Rear brace",
+   "group": "Body: covers and braces",
+   "what": "Three black tubes under the car, from the rear subframe to the floor rails.",
+   "how": "Mazda added them from 1994. They hold the front of the rear subframe, so the axle does not steer by itself when it is pushed sideways.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_r_l",
+    "sh_floor_rail_l"
+   ]
+  },
+  "sh_top_drain_l": {
+   "name": "Rain drain of the top, left",
+   "group": "Body: covers and braces",
+   "what": "A hose behind each seat that leads rain from the folding top to the road.",
+   "how": "Water runs off the top into a rail behind the seats, and from its ends down these hoses. They end in front of the rear wheels.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_end_l"
+   ],
+   "fails": "Leaves block it. Then the water runs into the cabin and into the sill. Clean it with a soft wire once a year."
+  },
+  "sh_top_drain_r": {
+   "name": "Rain drain of the top, right",
+   "group": "Body: covers and braces",
+   "what": "A hose behind each seat that leads rain from the folding top to the road.",
+   "how": "Water runs off the top into a rail behind the seats, and from its ends down these hoses. They end in front of the rear wheels.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 0,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_end_r"
+   ],
+   "fails": "Leaves block it. Then the water runs into the cabin and into the sill. Clean it with a soft wire once a year."
+  },
+  "sh_sill_end_l": {
+   "name": "Rear corner panel, left",
+   "group": "Body: floor and sides",
+   "what": "The panel between the sill’s end, the bulkhead and the rear wheel arch.",
+   "how": "It closes the sill to the rear. The drain hose of the folding top ends in it.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_l",
+    "sh_bulkhead",
+    "sh_wheelhouse_l",
+    "sh_top_drain_l"
+   ],
+   "fails": "The usual rust place of this car: when the drain is blocked, water stands behind this panel."
+  },
+  "sh_sill_end_r": {
+   "name": "Rear corner panel, right",
+   "group": "Body: floor and sides",
+   "what": "The panel between the sill’s end, the bulkhead and the rear wheel arch.",
+   "how": "It closes the sill to the rear. The drain hose of the folding top ends in it.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_sill_inner_r",
+    "sh_bulkhead",
+    "sh_wheelhouse_r",
+    "sh_top_drain_r"
+   ],
+   "fails": "The usual rust place of this car: when the drain is blocked, water stands behind this panel."
+  }
+ }
+}

@@ -1,0 +1,604 @@
+"""Cylinder head of the 1996-97 BP: casting, valve train, cam cover, timing belt drive, water pump, thermostat, sensors.
+Local units here: millimetres; x as on the car, y with cylinder 1 at 75, z above the block's deck. P() turns them into car metres, so the engine may move."""
+from lib import *
+from engine_if import *
+import json
+reset()
+S25, C25 = math.sin(math.radians(VALVE_TILT)), math.cos(math.radians(VALVE_TILT))
+YO = CYL_Y[0] * 1e3 - 75                       # where the local y = 0 lies on the car
+P = lambda x, y, z: V((x / 1e3, (y + YO) / 1e3, DECK_Z + z / 1e3)); LY = lambda y: y * 1e3 - YO
+mm = lambda *a: [v / 1e3 for v in a]
+CY = [round(LY(y), 2) for y in CYL_Y]; CX = CAM_X[1] * 1e3; CZ = (CAM_Z - DECK_Z) * 1e3; TOP = (HEAD_TOP_Z - DECK_Z) * 1e3; Z0 = GASKET_T * 1e3
+BY = [LY(y) for y in BOLT_Y]; BX = BOLT_X * 1e3
+DV = 18.6                                    # valves stand this far before / behind the cylinder's middle
+SIDE = {'in': dict(s=-1, R=16.5, L=101.9, thr=13.7), 'ex': dict(s=1, R=14.0, L=102.0, thr=11.2)}
+CROWN, TIP, SPR = 18.0, 27.5, 72.75          # along the valve axis from the cam's axis: lifter crown, valve tip, spring seat
+FIRE = {1: 0, 3: 180, 4: 360, 2: 540}        # crank angle at which each cylinder fires
+PEAK = {'in': 471.5, 'ex': 249.0}            # full lift, crank degrees after the cylinder's own firing dead centre (5/48, 56/14 in Mazda's manual)
+LIFT = {'in': 8.094, 'ex': 8.600}; HALF = {'in': 233 / 4, 'ex': 250 / 4}; RB = 18.0      # lobe height minus the 36 mm base circle; half duration in cam degrees
+YV = Vector((0, 1, 0))
+
+# ---------------------------------------------------------------- helpers
+def va(side, y, t, r=0, up=None):
+    """Point on the valve axis, t mm below the cam's axis."""
+    s = SIDE[side]['s']; return P(s * CX - s * S25 * t, y, CZ - C25 * t)
+def vd(side): return V((-SIDE[side]['s'] * S25, 0, -C25))
+def weld(o, d=2e-6):
+    apply(o); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=d); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-7); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
+def openedges(o):
+    bm = bmesh.new(); bm.from_mesh(o.data); n = sum(len(e.link_faces) != 2 for e in bm.edges); bm.free(); return n
+def batches(tools):
+    """Joins tools that stand clear of each other, so that one boolean does the work of many."""
+    G = []; e = 1e-4
+    for t in tools:
+        c = [v.co for v in t.data.vertices]; b = [(min(p[i] for p in c) - e, max(p[i] for p in c) + e) for i in range(3)]
+        g = next((g for g in G if t['closed'] and g[2] and all(any(b[i][0] > q[i][1] or b[i][1] < q[i][0] for i in range(3)) for q in g[1])), None)
+        if g: g[0].append(t); g[1].append(b)
+        else: G.append(([t], [b], t['closed']))
+    out = []
+    for g in G:
+        o = g[0][0] if len(g[0]) == 1 else join(g[0], 'tools'); o['closed'] = g[2]; out.append(o)
+    return out
+def bo(o, tools, op='DIFFERENCE', keep=False):
+    """Boolean with the fast manifold solver, the exact one when a piece is not closed. Each piece is welded once only: merging points of a result would open it again."""
+    tools = tools if isinstance(tools, (list, tuple)) else [tools]
+    for t in [o] + tools:
+        if 'closed' not in t: weld(t); t['closed'] = int(not openedges(t))
+    if len(tools) > 1 and not keep: tools = batches(tools)
+    for t in tools:
+        fast = o['closed'] and t['closed']; mod(o, 'BOOLEAN', operation=op, object=t, solver='MANIFOLD' if fast else 'EXACT'); apply(o)
+        if not fast: o['closed'] = int(not openedges(o))
+        if not keep: bpy.data.objects.remove(t)
+    return o
+def add(o, *t): return bo(o, list(t), 'UNION')
+def sub(o, *t): return bo(o, list(t))
+def rod(a, b, r, seg=32, r2=None, material='cast_alu'): return cyl(P(*a), P(*b), r / 1e3, material, seg, r2=None if r2 is None else r2 / 1e3)
+def prism(pts, y0, y1, material='cast_alu', bev=0, holes=()):
+    """xz outline (mm) pulled along y."""
+    return weld(plate([(p[0] / 1e3, p[1] / 1e3) for p in pts], abs(y1 - y0) / 1e3, P(0, (y0 + y1) / 2, 0), (1, 0, 0), (0, 0, 1), [[(q[0] / 1e3, q[1] / 1e3) for q in h] for h in holes], material, bev / 1e3)) if bev else solid2([(p[0], None, p[1]) for p in pts], y0, y1, material)
+def solid2(pts, a, b, material='cast_alu'):
+    """Closed prism; the None in each point is the pulled axis."""
+    k = pts[0].index(None); f = lambda p, v: P(*[v if i == k else c for i, c in enumerate(p)]); return loft([[f(p, a) for p in pts], [f(p, b) for p in pts]], material)
+def slab(pts, z0, z1, material='cast_alu', bev=0, holes=(), seg=2):
+    """xy outline (mm) pulled along z."""
+    if not bev and not holes: return solid2([(p[0], p[1], None) for p in pts], z0, z1, material)
+    return weld(plate([(p[0] / 1e3, p[1] / 1e3) for p in pts], abs(z1 - z0) / 1e3, P(0, 0, (z0 + z1) / 2), (1, 0, 0), (0, 1, 0), [[(q[0] / 1e3, q[1] / 1e3) for q in h] for h in holes], material, max(bev, .05) / 1e3, seg=seg))
+def side(pts, x0, x1, material='cast_alu'): return solid2([(None, p[0], p[1]) for p in pts], x0, x1, material)
+def rp(pts, r, n=5): return round_poly(pts, r, n)
+def circ(x, y, r, n=32): return [(x + r * math.cos(TAU * k / n), y + r * math.sin(TAU * k / n)) for k in range(n)]
+def oval(x, y, a, b, n=10):
+    """Slot of half length a (first axis) and half width b."""
+    if a < b: return [(q[1] - y + x, q[0] - x + y) for q in oval(x, y, b, a, n)][::-1] if False else [(x + b0 * 1, y + a0) for a0, b0 in ((p[0], p[1]) for p in oval(0, 0, b, a, n))]
+    c = a - b; return [(x + c + b * math.cos(t), y + b * math.sin(t)) for t in [math.pi * (k / n - .5) for k in range(n + 1)]] + [(x - c + b * math.cos(t), y + b * math.sin(t)) for t in [math.pi * (k / n + .5) for k in range(n + 1)]]
+def offs(pts, d):
+    """Outline moved inwards by d (outwards when negative)."""
+    n = len(pts); ar = sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(n)); sg = 1 if ar > 0 else -1; out = []
+    for i in range(n):
+        a, b, c = V((*pts[i - 1], 0)), V((*pts[i], 0)), V((*pts[(i + 1) % n], 0)); u, w = (b - a).normalized(), (c - b).normalized(); n1, n2 = V((-u.y, u.x, 0)) * sg, V((-w.y, w.x, 0)) * sg; q = n1 + n2; k = d / max(.35, (1 + n1.dot(n2))); out.append((b.x + q.x * k, b.y + q.y * k))
+    return out
+def esweep(path, material='cast_alu', seg=22):
+    """Oval tube through [(x, y, z, half width along y, half height)] (mm), closed; path stays near a plane y = constant."""
+    pts = smooth_path([p[:3] for p in path], 4); n = len(path) - 1; secs = []
+    for i, p in enumerate(pts):
+        t = i / 4; k = min(int(t), n - 1); f = t - k; a, b = [path[k][j] + (path[k + 1][j] - path[k][j]) * f for j in (3, 4)]; T = (pts[min(i + 1, len(pts) - 1)] - pts[max(0, i - 1)]); T.y *= .3; T.normalize(); w = T.cross(YV).normalized()
+        q = oval(0, 0, a, b, seg // 2 - 1); secs.append([P(*(p + YV * u + w * v)) for u, v in q])
+    return loft(secs, material)
+def vlathe(side_, y, prof, material='steel', seg=32, closed=False):
+    """Turned part on a valve axis; profile [(t, radius)] in mm, t below the cam."""
+    return lathe([(t / 1e3, r / 1e3) for t, r in prof], va(side_, y, 0), vd(side_), seg, material, closed=closed)
+def tidy(o, deg=1.2):
+    """Melts the flat slivers that booleans leave and drops faces without area."""
+    apply(o); n = len(o.data.vertices); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(deg), verts=bm.verts, edges=bm.edges, use_dissolve_boundaries=False, delimit={'MATERIAL'}); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method='EAR_CLIP'); bm.to_mesh(o.data); bm.free(); o.data.validate(); return o
+def flatten(pid):
+    """Large flat faces keep their own normal, so that no streaks run across them from rounded corners."""
+    o = PARTS[pid]; mod(o, 'WEIGHTED_NORMAL', keep_sharp=True, weight=100); apply(o)
+def shine(o, test, m='mach_alu'):
+    """Machined faces: those for which test(centre in mm, normal) holds get the machined metal."""
+    me = o.data; me.materials.append(mat(m)); k = len(me.materials) - 1
+    for f in me.polygons:
+        c = f.center; q = (c.x * 1e3, LY(c.y), (c.z - DECK_Z) * 1e3)
+        if test(q, f.normal): f.material_index = k
+    return o
+def fb(at, axis, d=8, L=20, m='zinc_yellow'): return bolt(P(*at), axis, d / 1e3, L / 1e3, m)
+def lift(side_, phi):
+    """Valve lift in mm at cam angle phi (degrees, 0 = nose on the lifter): constant deceleration round the nose, constant acceleration on the flanks."""
+    L, h = LIFT[side_], math.radians(HALF[side_]); a = abs(math.radians(phi)); n = 22 if side_ == 'in' else 21; p1 = 2 * L / (n * h); q = n * p1 / (h - p1)
+    return 0 if a >= h else L - n * a * a / 2 if a <= p1 else q * (h - a) ** 2 / 2
+def dlift(side_, phi): return (lift(side_, phi + .05) - lift(side_, phi - .05)) / math.radians(.1)
+def roty(v, deg): return Matrix.Rotation(math.radians(deg), 3, 'Y') @ v
+
+# ---------------------------------------------------------------- cylinder head casting
+def rail():
+    """Outline of the cover joint, clockwise from the front left as seen from above (front = -y)."""
+    e = [(107, 0), (107, 8), (103, 20), (103, 60)]; bos = lambda s, y: [(s * 103, y - 13), (s * 110, y - 7), (s * 112, y), (s * 110, y + 7), (s * 103, y + 13)]
+    R = [(108, 0), (111, 6), (108, 16), (103, 30)] + bos(1, 150) + bos(1, 277) + [(103, 362), (111, 378), (111, 420)]
+    Lf = [(-111, 420), (-111, 378), (-103, 362)] + bos(-1, 271)[::-1] + bos(-1, 150)[::-1] + [(-103, 34), (-110, 16), (-111, 6), (-108, 0)]
+    return rp(R + Lf, 3, 3)
+RAIL = rail()
+COVER_BOLTS = [(106, 9), (107, 150), (107, 277), (105, 392), (-105, 14), (-107, 150), (-107, 271), (-105, 392)]; COVER_MID = [42 - 4, 211.5, 384]
+IN_UP = [30, 120.5, 211.5, 302.5, 393]; EX_UP = [52, 147.5, 275.5, 371]; EX_LO = [52, 108, 211.5, 315, 371]
+def port(kind, y, g=0):
+    """Tools for one cylinder's port: trunk and two arms to the valve throats; g = wall added round it."""
+    q = SIDE[kind]; s = q['s']; r = q['thr']; o = []; T = SPR + TIP - TIP
+    xf, zf, a, b = (84, 38, 25, 15) if kind == 'in' else (82, 43.5, 23, 15); e = 0 if g else 3
+    o.append(esweep([(s * (xf + e), y, zf, a + g, b + g), (s * 74, y, zf - 1.2 if kind == 'in' else 41, a + g, b + g), (s * 62, y, 35.6, a + 2 + g, 13.2 + g), (s * 54, y, 33.6, a + 1 + g, 12 + g)]))
+    for k in (-1, 1):
+        f = lambda t, w, h: (s * (CX - S25 * t), y + k * DV, CZ - C25 * t, w + g, h + g)
+        o.append(esweep([(s * 66, y + k * 11.5, 36, 12.5 + g, 12.8 + g), (s * 54, y + k * 14.5, 33.6, 12.6 + g, 12 + g), (s * 41, y + k * 17.6, 30.0, (r + 12.6) / 2 + g, 11.9 + g), f(110.5, r, r - .4), f(119, r, r), f(123 if not g else 124, r, r)]))
+        if not g: o.append(vlathe(kind, y + k * DV, [(118, 0), (118, r), (131.5, r), (131.5, 0)], 'cast_alu', 28))
+    return o
+def chamber(y, g=0):
+    z = lambda x: 8.7 + g + (18.8 - abs(x)) * S25 / C25; X0 = 18.8 + (8.7 + g + 3) * C25 / S25
+    a = prism([(-X0, -3), (X0, -3), (6, z(6)), (-6, z(6))], y - 60, y + 60); bo(a, rod((0, y, -4), (0, y, 45), 42.4 + g, 56 if not g else 32), 'INTERSECT'); return a
+def casting():
+    wait = []                                # cuts and additions are gathered and done together
+    def do(op):
+        if wait and wait[0][0] != op: bo(h, [t for w in wait for t in w[1]], wait[0][0]); wait.clear()
+    def add(o, *t): do('UNION'); wait.append(('UNION', t))
+    def sub(o, *t): do('DIFFERENCE'); wait.append(('DIFFERENCE', t))
+    dk = [(x * 1e3, LY(y) + (-6 if LY(y) < 30 else 0)) for x, y in DECK_OUTLINE]
+    h = slab(rp(dk, 3, 3), Z0, 16)
+    low = [(-66, Z0), (66, Z0), (69, 30), (73, 66), (78, 76), (-78, 76), (-73, 66), (-69, 30)]
+    up = [(-73, 60), (73, 60), (78, 74), (100, 88), (104, 97), (104, 128), (-104, 128), (-104, 97), (-100, 88), (-78, 74)]
+    add(h, prism(low, 13.5, 410.5), prism(up, .6, 419.4), slab(RAIL, 121, TOP))
+    for y in CY:         # manifold faces with their stud bosses
+        add(h, side(rp([(y - 34, 14), (y + 34, 14), (y + 34, 62), (y - 34, 62)], 20, 6), -84, -50), side(rp([(y - 31, 20), (y + 31, 20), (y + 31, 67), (y - 31, 67)], 20, 6), 50, 82), rod((-84, y, 11), (-50, y, 11), 8.5, 24), side([(y - 8.5, 11), (y + 8.5, 11), (y + 11, 25), (y - 11, 25)], -84, -50))
+    for y in IN_UP: add(h, rod((-84, y, 66), (-50, y, 66), 9, 24))
+    for y in EX_UP: add(h, rod((82, y, 67.5), (50, y, 67.5), 9, 24))
+    for y in EX_LO: add(h, rod((82, y, 19.5), (50, y, 19.5), 9, 24))
+    for y in (120.5, 211.5, 302.5): add(h, *[prism([(e * x, z) for x, z in ((66, 48), (72, 48), (103, 90), (103, 100), (66, 100))], y - 2.6, y + 2.6) for e in (-1, 1)])
+    # cam box
+    cav = [(-98, TOP + 5), (98, TOP + 5), (98, 103), (92, 95), (69, 75), (62, 66), (-62, 66), (-69, 75), (-92, 95), (-98, 103)]
+    sub(h, prism(cav, 21, 404))
+    # inside: lifter blocks, cam towers, plug wells, bolt bosses, cover posts
+    for y in CY:
+        for k, q in SIDE.items():
+            s = q['s']; f = lambda t, w: (s * (CX - S25 * t) + w * C25, CZ - C25 * t - s * w * S25 * 1)
+            blk = [f(23, -19), f(23, 19), f(80, 19), f(80, -19)]; add(h, prism(rp(blk, 2.5, 3), y - DV - 18.8, y + DV + 18.8))
+            add(h, prism(rp([(s * CX - 21, CZ), (s * CX + 21, CZ), (s * CX + 21, 90), (s * CX - 24, 70), (s * CX + 24 - 24, 66)] if s > 0 else [(s * CX - 21, CZ), (s * CX + 21, CZ), (s * CX + 24, 70), (s * CX, 66), (s * CX - 21, 90)], 1.5, 2), y - 8, y + 8))
+        add(h, rod((0, y, 40), (0, y, TOP), 17.6, 40, 16))
+        add(h, side([(y - 4, 86), (y + 4, 86), (y + 4, 113), (y - 4, 113)], -50, 50))
+    for x, y in [(p[0] * 1e3, LY(p[1])) for p in HEAD_BOLTS]: add(h, rod((x, y, 45), (x, y, 73), 13.5, 28))
+    for y in COVER_MID: add(h, rod((0, y, 60), (0, y, TOP), 7.5, 24, 6.8))
+    add(h, side([(.7, 60), (62, 60), (62, TOP), (.7, TOP)], -8.5, 8.5), side([(345, 60), (419.3, 60), (419.3, 112), (345, 112)], -4, 4), prism([(-34, 60), (34, 60), (24, TOP), (-24, TOP)], .7, 6))
+    for a, b in ((0, 1), (2, 3)): add(h, *[side([(CY[a], 60), (CY[b], 60), (CY[b], 127), (CY[a], 127)], *sorted((e * 11.5, e * 15.5))) for e in (-1, 1)])
+    for s in (-1, 1): add(h, prism([(s * CX - 30, 66), (s * CX + 28 * s + (0 if s > 0 else -0) if s > 0 else s * CX + 30, 66), (s * CX + 30, CZ), (s * CX - 30, CZ)] if s < 0 else [(s * CX - 30, 66), (s * CX + 28, 66), (s * CX + 30, CZ), (s * CX - 30, CZ)], .6, 21.5))
+    add(h, prism([(CX - 33, 82), (CX + 28, 82), (CX + 36, 96), (CX + 36, CZ), (CX - 36, CZ), (CX - 36, 96)], 397, 424), rod((CX, 397, CZ), (CX, 424, CZ), 30, 40))
+    sub(h, solid2([(CX - 45, None, CZ), (CX + 45, None, CZ), (CX + 45, None, 170), (CX - 45, None, 170)], 397, 430))          # its upper half is a cap
+    # front: pads for the seal plate, water outlet to the thermostat
+    add(h, prism(rp([(-24, 4), (30, 4), (30, 52), (-24, 52)], 14, 5), -.5, 20)); [add(h, rod((x, -.5, z), (x, 20, z), 8, 20)) for x, z in SEAL_BOLTS]
+    # rear: water outlet flange, sensor bosses, coil bracket and hanger bosses
+    add(h, prism(rp([(8, 8), (56, 8), (56, 60), (8, 60)], 14, 5), 405, 416), rod((-14, 405, 34), (-14, 417, 34), 11, 24), rod((-42, 405, 36), (-42, 417, 36), 10, 24)); [add(h, rod((x, 400, z), (x, 420.6, z), 8.5, 24)) for x, z in ((-84, 112), (-20, 118))]; add(h, rod((108, 27, 112), (112.2, 27, 112), 10, 24), rod((-108, 399, 112), (-112.2, 399, 112), 10, 24))
+    # ---- cuts
+    for y in CY:
+        for k in SIDE: sub(h, *port(k, y))
+        sub(h, chamber(y), rod((0, y, 5), (0, y, 40), 6.9, 28), rod((0, y, 33.6), (0, y, 150), 11.5, 32))
+        for k, q in SIDE.items():
+            for e in (-1, 1):
+                yy = y + e * DV; R = q['R']
+                sub(h, vlathe(k, yy, [(0, 0), (0, 15.03), (47, 15.03), (47, 15.4), (SPR, 15.4), (SPR, 0)], 'cast_alu', 28), vlathe(k, yy, [(70, 0), (70, 5.5), (115, 5.5), (115, 0)], 'cast_alu', 20), vlathe(k, yy, [(q['L'] + TIP - 9, 0), (q['L'] + TIP - 9, R + 1.8), (q['L'] + TIP + 4, R + 1.8), (q['L'] + TIP + 4, 0)], 'cast_alu', 28))
+                sub(h, rod((q['s'] * CX, yy - 11.5, CZ), (q['s'] * CX, yy + 11.5, CZ), 27.6, 28))
+    for x, y in [(p[0] * 1e3, LY(p[1])) for p in HEAD_BOLTS]: sub(h, rod((x, y, -2), (x, y, 90), 6.3, 24))
+    for x, y in DOWELS: sub(h, rod((x * 1e3, LY(y), -2), (x * 1e3, LY(y), 6.6), 8.35, 24))
+    for s in (-1, 1): sub(h, rod((s * CX, -5, CZ), (s * CX, 9.2, CZ), 24, 40), rod((s * CX, 5, CZ), (s * CX, 409, CZ), 13, 32), rod((s * CX, 21.4, CZ), (s * CX, 29, CZ), 20, 32))
+    sub(h, rod((CX, 396, CZ), (CX, 430, CZ), 23.5, 40))
+    # coolant jacket: what is left of a box after walls round ports, chambers, bolts, plugs, guides
+    j = slab([(-57, 23), (57, 23), (57, 400), (-57, 400)], 10, 49); W = []
+    for y in CY:
+        for k, q in SIDE.items():
+            W += port(k, y, 4.2)
+            for e in (-1, 1): W += [vlathe(k, y + e * DV, [(38, 0), (38, 20), (SPR + 5, 20), (SPR + 5, 0)], 'cast_alu', 18), vlathe(k, y + e * DV, [(70, 0), (70, 9.5), (118, 9.5), (118, 0)], 'cast_alu', 14)]
+        W += [chamber(y, 6), rod((0, y, 5), (0, y, 70), 16, 18)]
+    W += [rod((p[0] * 1e3, LY(p[1]), 0), (p[0] * 1e3, LY(p[1]), 70), 11, 16) for p in HEAD_BOLTS] + [rod((p[0] * 1e3, LY(p[1]), 0), (p[0] * 1e3, LY(p[1]), 70), max(p[2:]) * 500 + 4, 20) for p in DRAINS]
+    bo(j, W); sub(h, j)
+    for x, y, a, b in WATER: sub(h, slab(oval(x * 1e3, LY(y), b * 500, a * 500, 6), -2, 13))
+    for x, y, a, b in DRAINS: sub(h, slab(oval(x * 1e3, LY(y), b * 500, a * 500, 6), -2, 95))
+    sub(h, rod((OIL_FEED[0] * 1e3, LY(OIL_FEED[1]), -2), (OIL_FEED[0] * 1e3, LY(OIL_FEED[1]), 60), 2.5, 12))
+    sub(h, rod((3, -5, 28), (3, 30, 28), 16.5, 32), rod((32, 395, 34), (32, 420, 34), 17, 32), rod((-14, 395, 34), (-14, 420, 34), 6, 16), rod((-42, 395, 36), (-42, 420, 36), 5, 16))
+    # injector bores and threads
+    for y in CY:
+        a = V((-.53, 0, .85)); a.normalize(); c = V((-80, y, 53.5)); sub(h, rod(c - a * 12, c + a * 40, 7, 24), rod(c - a * 26, c, 4.6, 16), rod(c + a * 14, c + a * 74, 11.4, 24))
+        sub(h, rod((-86, y, 11), (-66, y, 11), 3.4, 12))
+    for y in IN_UP: sub(h, rod((-86, y, 66), (-66, y, 66), 3.4, 12))
+    for y in EX_UP: sub(h, rod((84, y, 67.5), (64, y, 67.5), 3.4, 12))
+    for y in EX_LO: sub(h, rod((84, y, 19.5), (64, y, 19.5), 3.4, 12))
+    for x, y in COVER_BOLTS + [(0, y) for y in COVER_MID]: sub(h, rod((x, y, 112), (x, y, 140), 2.6, 12))
+    for x, z in ((-84, 112), (-20, 118)): sub(h, rod((x, 408, z), (x, 430, z), 3.4, 12))
+    for x, z in SEAL_BOLTS: sub(h, rod((x, -5, z), (x, 14, z), 2.6, 12))
+    do(''); return h
+SEAL_BOLTS = [(-59, 42), (52, 42), (-88, 86), (92, 86)]
+
+def build_head():
+    h = tidy(casting()); shine(h, lambda c, n: (abs(n.z) > .99 and (c[2] < Z0 + .1 or abs(c[2] - TOP) < .1 or abs(c[2] - CZ) < .1 or abs(c[2] - 73) < .1)) or (abs(n.x) > .99 and (abs(c[0] + 84) < .1 or abs(c[0] - 82) < .1)) or (abs(n.y) > .99 and (c[1] < 0 or c[1] > 415.9)))
+    print('head casting: open edges', openedges(h)); part('hd_head', h, smooth=32)
+    # head gasket
+    dk = [(x * 1e3, LY(y)) for x, y in DECK_OUTLINE]; holes = [circ(0, y, GASKET_BORE * 500 + 1.6, 48) for y in CY] + [circ(p[0] * 1e3, LY(p[1]), 8.4 if p in DOWELS else 6.6, 24) for p in HEAD_BOLTS] + [oval(x * 1e3, LY(y), b * 460, a * 460, 6) for x, y, a, b in WATER] + [oval(x * 1e3, LY(y), b * 500, a * 500, 6) for x, y, a, b in DRAINS] + [circ(OIL_FEED[0] * 1e3, LY(OIL_FEED[1]), 5.4, 16)]
+    part('hd_head_gasket', slab(rp(dk, 2, 3), 0.05, Z0 - .05, 'gasket', .05, holes, 1), *[ring(P(0, y, Z0 / 2), (0, 0, 1), GASKET_BORE / 2 + .0019, GASKET_BORE / 2, .00115, 'steel', 48, .0002) for y in CY])
+    # head bolts
+    x, y = HEAD_BOLTS[0][0] * 1e3, LY(HEAD_BOLTS[0][1])
+    prof = [(0, 0), (0, 5.2), (1, 5.5), (45, 5.5), (45.5, 4.9), (134, 4.9), (134, 9.5), (136.4, 9.5), (136.4, 8.6), (146, 8.6), (147, 8), (147, 5), (142, 5), (142, 0)]
+    b = lathe([(a / 1e3, r / 1e3) for a, r in prof], P(x, y, 75.8 - 134), (0, 0, 1), 20, 'steel_dark')
+    for k in range(12): t = TAU * k / 12; bpy.context.view_layer.update(); b = join([b, box(P(x + 8.6 * math.cos(t), y + 8.6 * math.sin(t), 83.2), (.0016, .0016, .009), 'steel_dark', 0, 1, rot=Matrix.Rotation(t, 3, 'Z'))])
+    w = ring(P(x, y, 74.4), (0, 0, 1), .0110, .0058, .0027, 'steel', 32, .0004); part('hd_head_bolt_1', b); part('hd_head_washer_1', w)
+    for i, p in enumerate(HEAD_BOLTS[1:], 2): M = Matrix.Translation((p[0] - x / 1e3, p[1] - HEAD_BOLTS[0][1], 0)); same(f'hd_head_bolt_{i}', 'hd_head_bolt_1', M); same(f'hd_head_washer_{i}', 'hd_head_washer_1', M)
+
+# ---------------------------------------------------------------- valves, springs, lifters
+def build_valves():
+    y0 = CY[0] - DV
+    for k, q in SIDE.items():
+        R, L, tb = q['R'], q['L'], TIP + q['L']; f = lambda *p: [(TIP + a, r) for a, r in p]
+        tul = [(L - 26 + 20 * u, 2.99 + (R - 2.6 - 2.99) * (1 - math.sqrt(max(0, 1 - u ** 2.6))) ** 1.25) for u in [j / 10 for j in range(11)]]
+        v = vlathe(k, y0, f((0, 0), (0, 2.5), (.5, 2.98), (4.2, 2.98), (4.5, 2.35), (5.6, 2.35), (5.9, 2.98), (40, 2.98), *tul, (L - 3.4, R - 2.4), (L - 1.1, R), (L - .3, R), (L, R - .4), (L, R * .55), (L - .5, R * .5), (L - .5, 0)), 'steel' if k == 'in' else 'steel_dark', 28)
+        P_ = {'valve': v}
+        P_['seat'] = vlathe(k, y0, [(tb - 9, R - 2.8), (tb - 3.7, R - 2.8), (tb - 3.35, R - 2.35), (tb - 1.4, R - .4), (tb - .7, R + .4), (tb - .7, R + 1.8), (tb - 9, R + 1.8)], 'steel_dark', 28, True)
+        P_['guide'] = vlathe(k, y0, [(54.15, 3.02), (54.15, 4.6), (55, 5.1), (57, 5.1), (57.4, 4.6), (59, 4.6), (59.4, 5.5), (72, 5.5), (97, 5.5), (99.5, 4.4 if k == 'in' else 5.5), (99.5, 3.02)], 'brass', 24, True)
+        P_['guide_clip'] = ring(va(k, y0, 72.2), vd(k), .0066, .0054, .0011, 'steel', 16, .0003)
+        P_['seal'] = join([vlathe(k, y0, [(52.1, 3.05), (52.1, 4.6), (53.2, 5.8), (56, 6.6), (60, 6.7), (62.6, 6.7), (62.6, 5.15), (57.2, 5.15), (54, 4.0)], 'rubber', 20, True), vlathe(k, y0, [(58, 6.65), (58, 7.1), (62.8, 7.1), (62.8, 6.65)], 'steel', 20, True), ring(va(k, y0, 53.9), vd(k), .0067, .0054, .0012, 'steel', 18, .0004)] + ([] if k == 'in' else [ring(va(k, y0, 57), vd(k), .0070, .0060, .0008, 'rubber', 18, .0002)]))
+        P_['spring_seat'] = vlathe(k, y0, [(SPR - 1.0, 6.7), (SPR - 2.3, 7.6), (SPR - 2.3, 8.3), (SPR - 1.05, 8.6), (SPR - 1.05, 13.8), (SPR - .02, 13.8), (SPR - .02, 6.7)], 'steel', 24, True)
+        # spring wound closer near the head
+        n = 7 * 14; r = 10.65; wd = 3.6; t0, t1 = 32.25, SPR - 1.05; pts = []; a, u, w = (vd(k), YV, vd(k).cross(YV))
+        for i in range(n + 1):
+            z = i / n; c = 7 * z; m = min(1, max(0, (c - 1) / 5)); m = m + .13 * math.sin(math.pi * m); ad = wd * .92 * min(1, c) + wd * .92 * max(0, c - 6); t = t0 + wd / 2 + ad + (t1 - t0 - wd - 2 * .92 * wd) * m; pts.append(va(k, y0, t) + (u * math.cos(TAU * c) + w * math.sin(TAU * c)) * r / 1e3)
+        P_['spring'] = tube(pts, wd / 2e3, 'spring_paint', 8)
+        P_['retainer'] = vlathe(k, y0, [(29.6, 5.6), (29.6, 7.6), (30.6, 8.6), (30.6, 12.6), (32.2, 12.6), (32.2, 8.7), (36.5, 8.4), (37.2, 7.2), (37.2, 4.4)], 'steel', 28, True)
+        hk = vlathe(k, y0, [(30.2, 3.02), (30.2, 5.4), (36.8, 4.35), (36.8, 3.02), (33.3, 3.02), (33.1, 2.45), (32.1, 2.45), (31.9, 3.02)], 'steel_dark', 24, True)
+        c = va(k, y0, 33.5); bm = bmesh.new(); bm.from_mesh(hk.data); g = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=c + YV * .00025, plane_no=YV, clear_inner=True); ed = [e for e in g['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]; bmesh.ops.contextual_create(bm, geom=ed) if ed else None; bm.to_mesh(hk.data); bm.free(); fix_normals(hk); P_['keeper'] = hk
+        P_['lifter'] = join([vlathe(k, y0, [(CROWN + .05, 0), (CROWN + .12, 12), (CROWN + .5, 14.4), (CROWN + 1.1, 14.97), (28.6, 14.97), (28.9, 14.55), (31.6, 14.55), (31.9, 14.97), (43.4, 14.97), (44, 14.5), (44, 13.4), (21.6, 13.4), (21, 12.6), (21, 9), (25.2, 9), (25.8, 8.4), (25.8, 6.3), (TIP, 6.1), (TIP, 0)], 'steel_polished', 28)])
+        names = {'valve': 'valve', 'seat': 'seat', 'guide': 'guide', 'guide_clip': 'guide_clip', 'seal': 'seal', 'spring_seat': 'spring_seat', 'spring': 'spring', 'retainer': 'retainer', 'keeper': 'keeper', 'lifter': 'lifter'}
+        first = f'{k}_1a'
+        for a_, o in P_.items():
+            pid = f'hd_{a_}_{first}' + ('1' if a_ == 'keeper' else ''); part(pid, o)
+            for ci in range(4):
+                for e, l in ((-1, 'a'), (1, 'b')):
+                    M = Matrix.Translation((0, (CY[ci] + e * DV - y0) / 1e3, 0)); i = f'{k}_{ci + 1}{l}'
+                    if a_ == 'keeper':
+                        turn = Matrix.Translation(c) @ Matrix.Rotation(math.pi, 4, vd(k)) @ Matrix.Translation(-c)
+                        if i != first: same(f'hd_keeper_{i}1', pid, M)
+                        same(f'hd_keeper_{i}2', pid, M @ turn)
+                    elif i != first: same(f'hd_{a_}_{i}', pid, M)
+
+# ---------------------------------------------------------------- camshafts, caps, seals
+CAP_W = 15; FRONT_CAP = (.7, 21)
+def build_cams():
+    for k, q in SIDE.items():
+        s = q['s']; x = s * CX; a0 = P(x, 0, CZ); d = vd(k); end = 398 if k == 'in' else 404
+        J = [(-8, 0), (-8, 15.8), (-7, 16.95), (8.8, 16.95), (9.2, 14.8), (9.4, 12.96), (20.9, 12.96), (21.2, 19.2), (24.4, 19.2), (24.8, 12.2)]
+        for y in CY: J += [(y - 9, 12.2), (y - 8.6, 12.96), (y + 8.6, 12.96), (y + 9, 12.2)]
+        J += [(end - 1, 12.2), (end, 11.4), (end, 0)]; o = [lathe([(p / 1e3, r / 1e3) for p, r in J], a0, (0, 1, 0), 40, 'steel_dark')]
+        hx = [(14.6 * math.cos(TAU * i / 6), 14.6 * math.sin(TAU * i / 6)) for i in range(6)]; o.append(prism([(x + a, CZ + b) for a, b in rp(hx, 1, 2)], 113, 126, 'steel_dark', .6))
+        for c in range(4):
+            pk = PEAK[k] + FIRE[c + 1]; nose = roty(d, -pk / 2)
+            for e in (-1, 1):
+                yc = CY[c] + e * (DV + 1); pts = []
+                for i in range(80):
+                    th = 360 * i / 80 - 180; h, dh = RB + lift(k, th), dlift(k, th); n = roty(nose, th); t = roty(nose, th + 90); pts.append((n * h + t * dh) / 1e3)
+                f = lambda yy, sc: [P(x, yy, CZ) + p * sc for p in pts]
+                o.append(loft([f(yc - 6.6, .97), f(yc - 6, 1), f(yc + 6, 1), f(yc + 6.6, .97)], 'steel_polished'))
+        if k == 'ex': o[0] = sub(o[0], box(P(x, end, CZ), (.032, .012, .0055), 'steel_dark', 0))          # slot that turns the cam angle sensor
+        o.append(cyl(P(x, -8, CZ + 11), P(x, -14.5, CZ + 11), .0025, 'steel', 14, bevel=.0004)); part(f'hd_cam_{k}', *o, smooth=30)
+        part(f'hd_cam_seal_{k}', lathe([(p / 1e3, r / 1e3) for p, r in [(.8, 24), (8.6, 24), (8.6, 22.6), (2.6, 22.6), (2.6, 19), (4.4, 17), (3.2, 17.05), (1.6, 18.6), (.8, 18.8)]], a0, (0, 1, 0), 48, 'rubber', closed=True), ring(P(x, 3.6, CZ), (0, 1, 0), .0205, .0188, .0014, 'steel', 48, .0004))
+    # caps: five on each cam; 1 is the wide front cap round the oil seal
+    for k, q in SIDE.items():
+        x = q['s'] * CX
+        def cap(y0, y1, r, hw, boss):
+            top = [(x + r * math.cos(t), CZ + r * math.sin(t)) for t in [math.pi * i / 16 for i in range(17)]]; o = prism(top + [(x - hw, CZ + 9), (x - hw, CZ + .03), (x + hw, CZ + .03), (x + hw, CZ + 9)] if False else [(x + hw, CZ + .03), (x + hw, CZ + 9.5)] + [p for p in top if abs(p[0] - x) < hw - 1 and p[1] > CZ + 9.5] + [(x - hw, CZ + 9.5), (x - hw, CZ + .03)], y0, y1)
+            return o
+        fr = cap(*FRONT_CAP, 29, 30, 0); sub(fr, rod((x, -5, CZ), (x, 9.2, CZ), 24, 48), rod((x, 0, CZ), (x, 30, CZ), 13.03, 40)); bl = []
+        for e in (-1, 1): add(fr, rod((x + e * 21.5, 15, CZ + .03), (x + e * 21.5, 15, CZ + 17), 6.4, 24)); sub(fr, rod((x + e * 21.5, 15, CZ - 2), (x + e * 21.5, 15, CZ + 30), 3.1, 16))
+        sub(fr, rod((x, -5, CZ), (x, 9.2, CZ), 24, 48), rod((x, 0, CZ), (x, 30, CZ), 13.03, 40)); part(f'hd_cam_cap_{k}_1', shine(fr, lambda c, n: abs(n.y) > .99 or n.z < -.99))
+        y = CY[0]; c2 = prism(rp([(x - 29, CZ + .03), (x + 29, CZ + .03), (x + 29, CZ + 14.5), (x + 14, CZ + 16.5), (x + 10, CZ + 19.5), (x - 10, CZ + 19.5), (x - 14, CZ + 16.5), (x - 29, CZ + 14.5)], [0, 0, 2.5, 4, 3, 3, 4, 2.5], 4), y - CAP_W / 2, y + CAP_W / 2)
+        add(c2, *[rod((x + e * 21.5, y, CZ + .03), (x + e * 21.5, y, CZ + 17), 8.6, 24, 7.6) for e in (-1, 1)]); sub(c2, rod((x, 0, CZ), (x, 200, CZ), 13.03, 32), *[rod((x + e * 21.5, y, CZ - 2), (x + e * 21.5, y, CZ + 30), 3.1, 14) for e in (-1, 1)])
+        ar = plate([(-.0042, -.0035), (.0042, -.0035), (0, .0045)], .0008, P(x, y, CZ + 19.6), (-1, 0, 0), (0, -1, 0), material='cast_alu', bevel=.0002); mark = text(('I' if k == 'in' else 'E'), P(x + 6.5, y, CZ + 19.5), .005, (1, 0, 0), (0, 1, 0), .0003, 'cast_alu')
+        part(f'hd_cam_cap_{k}_2', shine(c2, lambda c, n: abs(n.y) > .99 or n.z < -.99), ar, mark)
+        for i in (1, 2, 3): same(f'hd_cam_cap_{k}_{i + 2}', f'hd_cam_cap_{k}_2', Matrix.Translation((0, (CY[i] - CY[0]) / 1e3, 0)))
+    n = 0; src = None
+    for k, q in SIDE.items():
+        for i, y in enumerate([15] + CY, 1):
+            for e, l in ((-1, 'r'), (1, 'l')):
+                pid = f'hd_cam_cap_bolt_{k}_{i}_{l}'; at = (q['s'] * CX + e * 21.5, y, CZ + 17)
+                if src is None: src = (pid, at); part(pid, fb(at, (0, 0, 1), 7, 35, 'steel_dark'))
+                else: same(pid, src[0], Matrix.Translation(P(*at) - P(*src[1])))
+    # cap over the seat of the cam angle sensor
+    t = [(CX + 36, CZ + .03), (CX + 36, CZ + 13)] + [(CX + 30 * math.cos(a), CZ + 30 * math.sin(a)) for a in [math.radians(38 + 104 * i / 14) for i in range(15)]] + [(CX - 36, CZ + 13), (CX - 36, CZ + .03)]
+    c = prism(t, 397, 424); add(c, *[rod((CX + e * 29.5, 416, CZ + .03), (CX + e * 29.5, 416, CZ + 21), 8.4, 24) for e in (-1, 1)]); sub(c, rod((CX, 390, CZ), (CX, 430, CZ), 23.5, 48), *[rod((CX + e * 29.5, 416, CZ - 1), (CX + e * 29.5, 416, CZ + 40), 4.2, 16) for e in (-1, 1)]); part('hd_cas_cap', shine(c, lambda c, n: abs(n.y) > .99))
+    part('hd_cas_cap_bolt_l', fb((CX + 29.5, 416, CZ + 21), (0, 0, 1), 8, 35)); same('hd_cas_cap_bolt_r', 'hd_cas_cap_bolt_l', Matrix.Translation((-.059, 0, 0)))
+
+# ---------------------------------------------------------------- belt drive
+RC, RK, PIT, NB = 46 * 8 / TAU, 23 * 8 / TAU, 8.0, 145
+KZ = (CRANK[1] - DECK_Z) * 1e3; BY0, BY1 = LY(TIMING_BELT_Y - TIMING_BELT_W / 2), LY(TIMING_BELT_Y + TIMING_BELT_W / 2); BM = (BY0 + BY1) / 2
+BACK = 1.4                                   # belt's back above its pitch line
+def loop(circles):
+    """Belt line round [(x, z, radius, +1 inside / -1 pressing on the back)]: runs [(angle, start, end)] and length."""
+    n = len(circles); T = []; L = 0; seg = []
+    for i in range(n):
+        x1, z1, r1, s1 = circles[i]; x2, z2, r2, s2 = circles[(i + 1) % n]; D = math.hypot(x2 - x1, z2 - z1); t = math.atan2(z2 - z1, x2 - x1) - math.asin((r2 * s2 - r1 * s1) / D); nx, nz = -math.sin(t), math.cos(t); T.append((t, (x1 - nx * r1 * s1, z1 - nz * r1 * s1), (x2 - nx * r2 * s2, z2 - nz * r2 * s2)))
+    for i in range(n):
+        t, a, b = T[i]; l = math.dist(a, b); seg.append(('l', a, b, l)); L += l; x, z, r, s = circles[(i + 1) % n]; w = ((T[(i + 1) % n][0] - t) * s) % TAU; w = 0 if w > 6.2 else w; seg.append(('a', (x, z), r, s, t, w)); L += w * r
+    return seg, L
+def along(seg, s):
+    """(x, z, outward normal) at length s of the belt line."""
+    for g in seg:
+        l = g[3] if g[0] == 'l' else g[2] * g[5]
+        if s <= l + 1e-9:
+            if g[0] == 'l': f = s / l; dx, dz = (g[2][0] - g[1][0]) / l, (g[2][1] - g[1][1]) / l; return g[1][0] + dx * s, g[1][1] + dz * s, dz, -dx
+            (x, z), r, sg, t, w = g[1], g[2], g[3], g[4], g[5]; a = t + sg * s / r; nx, nz = math.sin(a), -math.cos(a); return x + nx * r * sg, z + nz * r * sg, nx, nz
+        s -= l
+    return along(seg, 0)
+def belt_line():
+    lo, hi = -90.0, -74.0
+    for _ in range(60):
+        m = (lo + hi) / 2; C = [(0, KZ, RK, 1), (IDLER[0] * 1e3, (IDLER[1] - DECK_Z) * 1e3, IDLER_R * 1e3 + BACK, -1), (CX, CZ, RC, 1), (-CX, CZ, RC, 1), (m, (TENSIONER[1] - DECK_Z) * 1e3, TENSIONER_R * 1e3 + BACK, -1)]; seg, L = loop(C); lo, hi = (m, hi) if L > NB * PIT else (lo, m)
+        if L > NB * PIT: hi = m; lo = lo if lo < m else m - 5
+        else: lo = m
+    return seg, L, m
+def gearwheel(x, z, n, y0, y1, r_in, phase, material='steel_dark'):
+    """Toothed ring for the 8 mm round-tooth belt. phase: angle (degrees, from +x towards +z) of the middle of a gap."""
+    ro = n * PIT / TAU - .7; out = []; g = [(-.5, 0), (-.36, 0), (-.325, -.35), (-.27, -1.6), (-.17, -2.75), (0, -3.15), (.17, -2.75), (.27, -1.6), (.325, -.35), (.36, 0)]
+    for i in range(n):
+        for f, d in g: a = math.radians(phase) + TAU * (i + f) / n; out.append((a, ro + d))
+    c = P(x, 0, z); pt = lambda a, r, y: c + V((math.cos(a) * r, y, math.sin(a) * r)) / 1e3; m = len(out)
+    secs = [[pt(a, r_in, y0) for a, r in out], [pt(a, r - .6 if r > ro - .1 else r, y0) for a, r in out], [pt(a, r, y0 + .6) for a, r in out], [pt(a, r, y1 - .6) for a, r in out], [pt(a, r - .6 if r > ro - .1 else r, y1) for a, r in out], [pt(a, r_in, y1) for a, r in out]]
+    return loft(secs, material, closed=True)
+def build_belt():
+    seg, L, tx = belt_line(); print(f'belt: {L:.2f} mm for {NB} teeth, tensioner at x {tx:.2f}')
+    # the crank wheel has a tooth at 12 o'clock, so the belt's teeth stand half a pitch beside it
+    first = seg[-1]; cr = first; acc = L - cr[2] * cr[5]; ang = cr[4]; a0 = math.degrees(ang) - 90           # direction (from the crank's middle) where the belt touches the crank wheel
+    gap0 = 90 + 180 / 23; k = math.ceil((a0 - gap0) / (360 / 23)); s0 = acc + math.radians(gap0 + k * 360 / 23 - a0) * RK        # a belt tooth's middle sits here
+    w0, w1 = BY0 + .3, BY1 - .7; prof = [(-.5, 0), (-.33, 0), (-.3, .4), (-.25, 1.45), (-.15, 2.45), (0, 2.8), (.15, 2.45), (.25, 1.45), (.3, .4), (.33, 0)]; A, B, C_, D = [], [], [], []
+    for i in range(NB):
+        for f, h in prof:
+            x, z, nx, nz = along(seg, (s0 + (i + f) * PIT) % L); q = lambda o, y: P(x + nx * o, y, z + nz * o); A.append(q(BACK, w0)); B.append(q(BACK, w1)); C_.append(q(-.62 - h, w1)); D.append(q(-.62 - h, w0))
+    n = len(A); vs = A + B + C_ + D; fs = [(j * n + i, j * n + (i + 1) % n, ((j + 1) % 4) * n + (i + 1) % n, ((j + 1) % 4) * n + i) for j in range(4) for i in range(n)]; b = new('belt', vs, fs, 'rubber'); fix_normals(b)
+    xm, zm, nx, nz = along(seg, seg[0][3] + seg[1][2] * seg[1][5] + seg[2][3] + seg[3][2] * seg[3][5] + seg[4][3] * .5)          # lettering on the top run
+    lab = text('MAZDA  145 T  ▲'.replace('▲', '>'), P(xm, BM, zm + BACK + .03), .009, (1, 0, 0), (0, 1, 0), .00002, 'label_white'); part('hd_timing_belt', b, lab)
+    # both cam wheels are one part number: marks I and E a third of a turn apart
+    ph = []
+    for cx, si in ((-CX, 7), (CX, 3)):           # phase of the gaps where the belt lies on each wheel
+        g = seg[si]; s = sum(q[3] if q[0] == 'l' else q[2] * q[5] for q in seg[:si]); a = math.degrees(g[4]) - 90; j = math.ceil((s - s0) / PIT); ph.append(a + math.degrees((s0 + j * PIT - s) / RC))
+    for (k, x), phase in zip((('in', -CX), ('ex', CX)), ph):
+        o = [gearwheel(x, CZ, 46, BY0 - .1, BY1 + .4, 50.5, phase, 'steel')]; c = lambda r, a: (x + r * math.cos(math.radians(a)), CZ + r * math.sin(math.radians(a)))
+        win = []
+        for i in range(6):                        # six windows between six spokes
+            a = 60 * i + 30 + 90; w = [c(24, a - 19), c(46.5, a - 23.5), c(47.6, a - 12), c(47.8, a), c(47.6, a + 12), c(46.5, a + 23.5), c(24, a + 19), c(22, a)]; win.append(rp(w, 3.2, 4))
+        o.append(prism([c(51.5, 360 * i / 64) for i in range(64)], -17.5, -12.5, 'black_paint', .5, win + [circ(x, CZ, 5.2, 20)]))
+        o.append(sub(rod((x, -8.05, CZ), (x, -17.6, CZ), 19, 40, material='black_paint'), rod((x, 0, CZ), (x, -30, CZ), 5.2, 20)))
+        for i in range(6): a = 60 * i + 90; o.append(prism(rp([c(25, a - 8), c(39.5, a - 4.6), c(39.5, a + 4.6), c(25, a + 8)], 1.6, 3), -18.6, -17, 'black_paint', .4))
+        up, other, ot = ('I', 'E', -120) if k == 'in' else ('E', 'I', 120)
+        for l, a in ((up, 90), (other, 90 + ot), ('Z', 90 - ot)): t = math.radians(a - 90); q = c(45.4, a); o.append(text(l, P(q[0], -17.7, q[1]), .0062, (math.cos(t), 0, math.sin(t)), (-math.sin(t), 0, math.cos(t)), .0004, 'steel'))
+        part(f'hd_cam_pulley_{k}', *o, smooth=30)
+        part(f'hd_cam_pulley_bolt_{k}', ring(P(x, -18.9, CZ), (0, 1, 0), .0165, .0052, .0026, 'zinc_yellow', 36, .0004), fb((x, -20.2, CZ), (0, -1, 0), 10, 34))
+    # tensioner: roller on a swinging plate, its slot under the lock bolt
+    tz = (TENSIONER[1] - DECK_Z) * 1e3; ix, iz = IDLER[0] * 1e3, (IDLER[1] - DECK_Z) * 1e3; r = IDLER_R * 1e3; bx = TBX
+    def roller(x, z): return [lathe([(a / 1e3, q / 1e3) for a, q in [(BY0 + .3, r - 1), (BY0 + 1.3, r), (BY1 - 1.3, r), (BY1 - .3, r - 1), (BY1 - .3, r - 4), (BM + 6, r - 4.6), (BM + 6, 17.6), (BM + 5, 17.4), (BM - 5, 17.4), (BM - 6, 17.6), (BM - 6, r - 4.6), (BY0 + .3, r - 4)]], P(x, 0, z), (0, 1, 0), 64, 'steel', closed=True), ring(P(x, BM, z), (0, 1, 0), .01745, .0100, .0088, 'steel_dark', 40, .0006), ring(P(x, BM - 4.2, z), (0, 1, 0), .0162, .0112, .0010, 'rubber', 40, .0003)]
+    part('hd_idler_roller', *roller(ix, iz)); hub = lambda x, z, ho: [sub(rod((x, BM - 4.1, z), (x, BY1 + 2.2, z), 10, 32, material='steel'), *ho)]
+    part('hd_idler_hub', *hub(ix, iz, [rod((ix, -40, iz), (ix, 20, iz), 5.1, 20)]), ring(P(ix, BY1 + 1.2, iz), (0, 1, 0), .0145, .0101, .002, 'steel', 32, .0004)); part('hd_idler_bolt', fb((ix, BM - 4.1, iz), (0, -1, 0), 10, 34))
+    part('hd_tensioner_roller', *roller(tx, tz)); arm = rp([(tx - 14, tz + 10), (tx + 8, tz + 15), (tx + 33, tz + 9), (tx + 34, tz + 1), (tx + 20, tz - 6), (tx + 17, tz - 24), (tx + 24, tz - 38), (tx + 17, tz - 43), (tx + 10, tz - 39), (tx + 1, tz - 16), (tx - 13, tz - 11)], 3, 3)
+    sl = oval(tx, tz, 7.6, 5.2, 6)
+    part('hd_tensioner_arm', prism(arm, BY1 + 1.0, BY1 + 3.4, 'steel', .4, [sl, circ(tx + 17, tz - 38, 2.6, 14), circ(tx + 29.5, tz + 5, 2, 12)]), *hub(tx, tz, [prism(sl, -50, 30, 'steel')]))
+    part('hd_tensioner_bolt', fb((bx, BM - 4.1, tz), (0, -1, 0), 10, 34))
+    # spring from the arm's lug to a pin on the pump, in a rubber sleeve
+    a, b_ = V((tx + 29.5, BY1 + 2.4, tz + 5)), V((SPR_PIN[0], BY1 + 2.4, SPR_PIN[1])); d = (b_ - a).normalized(); m0, m1 = a + d * 12, b_ - d * 14; body = spring(P(*m0), P(*m1), .0044, .0014, 12, 'steel', 6)
+    hook = lambda e, o, s_: tube([P(*q) for q in smooth_path([o + V((0, 4.4, 0)) * 0, o - d * s_ * 6, e - d * s_ * 2 + V((0, 2.5, 0)), e + V((0, 2.4, 0)), e + d * s_ * 1.6, e + V((0, -2.4, 0))], 6)], .0007, 'steel', 8)
+    part('hd_tensioner_spring', body, hook(a, m0 - d * .5, -1), hook(b_, m1 + d * .5, 1)); part('hd_tensioner_spring_sleeve', tube([P(*(m0 + d * 3)), P(*(m1 - d * 3))], .0066, 'rubber', 20, wall=.0013))
+    json.dump(dict(path=[[round(v / 1e3 + (DECK_Z if i else 0), 5) for i, v in enumerate(along(seg, L * j / 290)[:2])] for j in range(290)], tensioner=[round(tx / 1e3, 4), TENSIONER[1]]), open(os.path.join(os.environ.get('CAR_OUT', '/tmp'), '.head_belt.json'), 'w'))
+SPR_PIN = (30.0, -24.0); TBX = -85.0          # the 145 teeth ask for the roller at x -87; its lock bolt stands 2 mm inside the slot's middle
+
+# ---------------------------------------------------------------- seal plate, timing covers
+def half(pts): return pts + [(-x, z) for x, z in pts[::-1]]
+def build_covers():
+    # seal plate: pressed steel behind the cam wheels
+    ol = half([(0, 131), (40, 131), (44, 128)]) if False else [(36, 131), (43, 118), (50, 105), (62, 98.6), (85, 98.6), (99, 107), (105, 122), (113, 122), (132, 96), (138, 84), (134, 76), (122, 74), (103, 30), (107, 14), (103, 5), (60, 3), (-60, 3), (-104, 5), (-109, 14), (-104, 30), (-121, 58), (-133, 61), (-137, 70), (-130, 80), (-113, 118), (-105, 122), (-99, 107), (-85, 98.6), (-62, 98.6), (-50, 105), (-43, 118), (-36, 131)]
+    hole = rp([(-34, 6), (38, 6), (46, 32), (12, 58), (-8, 58), (-42, 34)], 9, 5)
+    pl = prism(rp(ol, 4, 4), -2.4, -.9, 'black_paint', .3, [hole] + [circ(x, z, 3.4, 16) for x, z in SEAL_BOLTS] + [circ(x, z, 3.1, 16) for x, z in PLATE_EARS]); ribs = []
+    for a, b in (((0, 62), (0, 126)), ((-2, 66), (-30, 82)), ((2, 66), (30, 82)), ((-30, 60), (-6, 60)), ((6, 60), (30, 60)), ((-62, 34), (-90, 12)), ((62, 34), (90, 12))): ribs.append(tube([P(a[0], -2.2, a[1]), P(b[0], -2.2, b[1])], .0021, 'black_paint', 10))
+    t = [text('E', P(-22, -2.5, 96), .008, depth=.0004, material='label_white'), text('I', P(22, -2.5, 96), .008, depth=.0004, material='label_white')]
+    part('hd_seal_plate', pl, *ribs, *t, *[ring(P(x, -2.6, z), (0, 1, 0), .009, .0034, .001, 'black_paint', 24, .0002) for x, z in SEAL_BOLTS[:2]])
+    at = lambda i: (SEAL_BOLTS[i][0], -2.9 if i < 2 else -2.4, SEAL_BOLTS[i][1]); part('hd_seal_plate_bolt_1', fb(at(0), (0, -1, 0), 6, 14)); [same(f'hd_seal_plate_bolt_{i + 1}', 'hd_seal_plate_bolt_1', Matrix.Translation(P(*at(i)) - P(*at(0)))) for i in (1, 2, 3)]
+    rb = [(-34, 6), (38, 6), (46, 32), (12, 58), (-8, 58), (-42, 34)]; part('hd_seal_plate_rubber', tube([P(x, -3.0, z) for x, z in rp(rb, 9, 5)], .0022, 'rubber', 10, closed=True))
+    # plastic covers: shells, open to the rear
+    def hump(s, g=0):
+        q = rp([(s * CX - 38 + g, 131 + g), (s * CX + 38 - g, 131 + g), (s * CX + (30 if s > 0 else 34) - g, 84), (s * CX + 18, 52 + g), (s * CX - 18, 52 + g), (s * CX - (34 if s > 0 else 30) + g, 84)], [0, 0, 14, 14, 14, 14], 5); d = lambda z: 2 + 13.5 * min(1, max(0, (z - 50) / 60)); m = (s * CX, 95)
+        return loft([[P(x, -27.5 + g, z) for x, z in q], [P(m[0] + (x - m[0]) * .97, -30 + g - d(z) * .75, z if z > 130 else m[1] + (z - m[1]) * .97) for x, z in q], [P(m[0] + (x - m[0]) * .87, -30 + g - d(z), z if z > 130 else m[1] + (z - m[1]) * .87) for x, z in q]], 'black_plastic')
+    def shell(ol, y0, y1, w=2.0, cuts=(), extra=(), humps=0):
+        pts, rad = ol; o = prism(rp(pts, rad, 4), y0, y1, 'black_plastic'); inner = rp(offs(pts, w), [max(.6, q - w * .5) for q in rad], 4)          # offset first, then round: small corners would fold over
+        if humps: add(o, hump(-1), hump(1))
+        sub(o, prism(inner, y0 + w, y1 + 9, 'black_plastic'))
+        if humps: sub(o, hump(-1, 2), hump(1, 2))
+        if extra: add(o, *extra)
+        if cuts: sub(o, *cuts)
+        return bevel(tidy(o), .0007, 2, 50)          # tidy also splits the C-shaped rim, which a bevel would close with one false face
+    F = -30.0; R = -3.2
+    # upper: from the cam cover down both sides, arch over the thermostat housing
+    top = ([(-143, 132.6), (143, 132.6), (143, 122), (139, 86), (112, 26), (108, 1.5), (61, 1.5), (60.5, 24), (59, 48), (32, 70), (9, 76), (-9, 76), (-28, 68), (-42, 50), (-50, 22), (-57, 1.5), (-108, 1.5), (-114, 22), (-139, 82), (-143, 118)], [2, 2, 8, 8, 8, 6, 6, 6, 8, 10, 6, 6, 10, 8, 6, 6, 6, 8, 8, 8])
+    bs = [rod((x, F - .5, z), (x, R, z), 6.4, 20, material='black_plastic') for x, z in COVER_EARS]; web = [prism([(x * .955, z - 8), (x, z - 7), (x, z + 7), (x * .955, z + 8)], F + 2, R, 'black_plastic') for x, z in COVER_EARS]
+    ho = [rod((x, -40, z), (x, 5, z), 3.3, 14) for x, z in COVER_EARS] + [solid2([(a, None, -2), (b, None, -2), (b, None, 4), (a, None, 4)], F + 2, 9) for a, b in ((-93, -61), (60, 92))] + [solid2([(-150, None, 129.5), (150, None, 129.5), (150, None, 140), (-150, None, 140)], F + 2, 0)]
+    u = shell(top, F, R, 2, ho, bs + web, 1)
+    lip = tube([P(x, F - .3, 131) for x in (-141, 141)], .0016, 'black_plastic', 10); part('hd_timing_cover_upper', u, lip)
+    part('hd_timing_cover_gasket_upper', tube([P(x, R + .5, z) for x, z in [(-141, 131), (-141, 119), (-137, 83), (-112, 23), (-107, 4)]], .0014, 'rubber', 8), tube([P(x, R + .5, z) for x, z in [(141, 131), (141, 122), (137, 86), (110, 26), (107, 4)]], .0014, 'rubber', 8))
+    # middle: round the front of the water pump
+    wz = (WATER_PUMP[1] - DECK_Z) * 1e3; mid = ([(-112, .5), (-58, .5), (-52, -9), (-34, -14), (34, -14), (52, -9), (60, .5), (109, .5), (111, -30), (110, -66), (100, -76), (68, -77.5), (-62, -78.2), (-86, -81), (-103, -81), (-121, -64), (-121, -30)], [5, 4, 4, 8, 8, 4, 4, 5, 8, 6, 6, 8, 8, 8, 8, 8, 8])
+    gap = lambda x0, x1, z0, z1: solid2([(x0, None, z0), (x1, None, z0), (x1, None, z1), (x0, None, z1)], F + 2, 9); ears2 = [(-104, -12), (99, -66.5)]; mh = [rod((0, -50, wz), (0, 20, wz), 34, 40), gap(-97, -55, -6, 3), gap(55, 105, -6, 3), gap(-102, 78, -85, -74)] + [rod((x, F + 1.1, z), (x, F + 4, z), 11, 32) for x, z in ((IDLER[0] * 1e3, (IDLER[1] - DECK_Z) * 1e3), (TBX, (TENSIONER[1] - DECK_Z) * 1e3))] + [rod((x, -40, z), (x, 5, z), 3.3, 14) for x, z in ears2]; mb = [rod((x, F + .5, z), (x, R, z), 5.4, 20, material='black_plastic') for x, z in ears2]
+    part('hd_timing_cover_middle', shell(mid, F, R, 2, mh, mb)); part('hd_timing_cover_gasket_middle', tube([P(x, F + 1, z) for x, z in [(-107, 1), (-59, 1)]], .0012, 'rubber', 8), tube([P(x, F + 1, z) for x, z in [(65, 1), (107, 1)]], .0012, 'rubber', 8))
+    low = ([(-88, -82.6), (-62, -79.8), (66, -79), (67, -118), (72, -126), (84, -137), (94, -165), (97, KZ + 22), (70, KZ + 22), (0, KZ + 40), (-70, KZ + 42), (-84, KZ + 42), (-85, -150), (-88, -112)], [4, 6, 4, 6, 6, 10, 10, 5, 3, 3, 3, 5, 10, 10])
+    e3 = [(-77, -98), (81, -148), (86.5, KZ + 31)]; lb = [rod((x, F + .5, z), (x, R, z), 6, 20, material='black_plastic') for x, z in e3]; hole = [rod((0, -60, KZ), (0, 5, KZ), 75.5, 64), rod((0, -50, wz), (0, 20, wz), 34, 40), gap(-83, 62, -84, -76)] + [rod((x, -40, z), (x, 5, z), 3.3, 14) for x, z in e3]; tm = []
+    for i, a in enumerate((0, 10)):                          # ignition marks T and 10 beside the crank pulley's notch
+        q = math.radians(90 + a - 0); tm.append(prism([(math.cos(q + d) * rr, KZ + math.sin(q + d) * rr) for d, rr in ((-.012, 77), (.012, 77), (.012, 84), (-.012, 84))], F - 2.4, F + .4, 'black_plastic'))
+    t2 = [text('T', P(3 - 4, F - .2, KZ + 89), .006, depth=.0003, material='label_white'), text('10', P(-math.sin(math.radians(10)) * 90, F - .2, KZ + 89), .006, depth=.0003, material='label_white')]
+    part('hd_timing_cover_lower', shell(low, F, R, 2, hole, lb), *tm, *t2); part('hd_timing_cover_gasket_lower', tube([P(x, F + 1, z) for x, z in [(-85, -81.7), (-62, -79), (-37, -78.7)]], .0011, 'rubber', 8), tube([P(x, F + 1, z) for x, z in [(37, -78.3), (64, -78.2)]], .0011, 'rubber', 8))
+    for pid in ('hd_timing_cover_upper', 'hd_timing_cover_middle', 'hd_timing_cover_lower'): flatten(pid)
+    n = 0; pts = [(x, F - .5, z) for x, z in COVER_EARS] + [(x, F, z) for x, z in ears2 + e3]
+    for i, a in enumerate(pts, 1):
+        pid = f'hd_timing_cover_bolt_{i}'
+        if i == 1: part(pid, fb(a, (0, -1, 0), 6, 28.5))
+        elif i == len(COVER_EARS) + 1: part(pid, fb(a, (0, -1, 0), 6, 30)); src = (pid, a)
+        elif i <= len(COVER_EARS): same(pid, 'hd_timing_cover_bolt_1', Matrix.Translation(P(*a) - P(*pts[0])))
+        else: same(pid, src[0], Matrix.Translation(P(*a) - P(*src[1])))
+PLATE_EARS = [(-129, 70), (131, 85), (-101, 14), (99, 14)]; COVER_EARS = PLATE_EARS
+
+# ---------------------------------------------------------------- cam cover
+def cover_solid(g):
+    """Outer body of the cam cover (g = 0) or its hollow (g = wall)."""
+    b = TOP + (1 if not g else -4); f = 8.5 - g if not g else 8.5 - g
+    o = slab(RAIL if not g else offs(RAIL, 7), b, TOP + 9 - g)
+    def ridge(s, y1):
+        p = [(20, b), (21.5, 160), (27, 172.5), (38, 182), (53, 186.4), (68, 187), (83, 183), (94, 174), (100, 161), (103, 145), (104, b)]; p = rp(p, [0, 8, 12, 12, 9, 9, 9, 12, 12, 8, 0], 6); p = offs(p, g) if g else p; q = [(s * x, max(z, b) if g else z) for x, z in p]
+        c = [(s * 62, TOP + 14)] * len(q); mk = lambda y, k: [P(s * 62 + (x - s * 62) * k, y, TOP + (z - TOP) * k if z > b + .5 else z) for x, z in q]
+        return loft([mk(2, 1), mk(y1 - 14, 1), mk(y1 - 6, .985), mk(y1 - 1.8 - g, .95), mk(y1 - g, .88)], 'cast_alu')
+    add(o, ridge(-1, 411), ridge(1, 405.5))
+    if not g: add(o, slab([(-34, 2), (34, 2), (34, 412), (-34, 412)], b, 149))
+    else: add(o, slab([(-34, 2), (34, 2), (34, 408), (-34, 408)], b, 145.5))
+    r = 74 - g; arc = [(CX + r * math.cos(t), CZ + (r - 6) * math.sin(t)) for t in [math.pi / 2 * i / 12 for i in range(13)]]; arc = [(x, max(z, b)) for x, z in arc if z > b] ; box_ = [(CX + r - .4, b)] + arc; ol = box_ + [(-x, z) for x, z in box_[::-1]]
+    sec = lambda y, k: [P(x * (1 - k * .02), y, z if z <= b + .2 else z - k * 4) for x, z in ol]
+    if not g: add(o, loft([sec(-36, 1), sec(-33, .25), sec(-28, 0), sec(5, 0), sec(12, .25), sec(16, 1)], 'cast_alu'))
+    else: add(o, prism(ol, -36 + g, 2.5))
+    for s in (-1, 1):            # bulges over the cam bolts
+        w = [(s * CX + u, z) for u, z in rp([(-38, b), (38, b), (38, 158), (24, 176), (-24, 176), (-38, 158)], [0, 0, 12, 12, 12, 12], 4)]; w = offs(w, g) if g else w; w = [(x, max(z, b) if g else z) for x, z in w]
+        mk = lambda y, k: [P(s * CX + (x - s * CX) * k, y, TOP + (z - TOP) * k if z > b + .5 else z) for x, z in w]
+        add(o, loft([mk(-30, 1), mk(-42 + g, 1), mk(-45 + g, .95), mk(-46.5 + g, .87)], 'cast_alu'))
+    return o
+def logo(cx, cy, cz, tilt):
+    """The word MAZDA as cast on the cover: blocky letters 17 mm high, 97 mm long."""
+    H = 17; L = [([(0, 0), (4.4, 0), (4.4, 12.4), (7.6, 12.4), (7.6, 0), (12, 0), (12, 12.4), (15.2, 12.4), (15.2, 0), (19.6, 0), (19.6, 14.5), (17.4, 17), (0, 17)], []),
+        ([(21.6, 0), (38.8, 0), (38.8, 14.5), (36.6, 17), (21.6, 17), (21.6, 12.8), (34.4, 12.8), (34.4, 10.4), (21.6, 10.4)], [[(26, 3.8), (34.4, 3.8), (34.4, 6.6), (26, 6.6)]]),
+        ([(40.6, 0), (58.6, 0), (58.6, 4.4), (49.2, 4.4), (58.6, 13), (58.6, 17), (40.6, 17), (40.6, 12.6), (49.8, 12.6), (40.6, 4)], []),
+        ([(60.4, 0), (75.6, 0), (78.2, 2.8), (78.2, 14.2), (75.6, 17), (60.4, 17)], [[(65, 4.2), (73.6, 4.2), (73.6, 12.8), (65, 12.8)]]),
+        ([(80, 0), (97.2, 0), (97.2, 14.5), (95, 17), (80, 17), (80, 12.8), (92.8, 12.8), (92.8, 10.4), (80, 10.4)], [[(84.4, 3.8), (92.8, 3.8), (92.8, 6.6), (84.4, 6.6)]])]
+    c = math.cos(tilt); s = math.sin(tilt); v = (-c, 0, s); u = (0, 1, 0)
+    return [plate([(a / 1e3, b / 1e3) for a, b in l], .0024, P(cx, cy, cz) - V(u) * .0486 - V(v) * .0085, u, v, [[(a / 1e3, b / 1e3) for a, b in h] for h in hs], 'cast_alu', .0003) for l, hs in L]
+def build_cover():
+    o = cover_solid(0)
+    for x, y in COVER_BOLTS: add(o, rod((x, y, TOP + 1), (x, y, 152), 8, 24), slab(rp([(x - 7, y - 7), (x + 7, y - 7), (x + 7, y + 7), (x - 7, y + 7)], 2, 2), TOP + 1, 149) if False else rod((x * .96, y, TOP + 1), (x * .96, y, 150), 7.6, 24))
+    for y in COVER_MID: add(o, rod((0, y, TOP + 1), (0, y, 152.5), 9, 24))
+    for y in CY: add(o, rod((0, y, TOP + 1), (0, y, 150.5), 20, 40))
+    add(o, rod((OILCAP[0], OILCAP[1], 150), (OILCAP[0], OILCAP[1], 188), 25, 40), rod((88, NIP_Y, 171.5), (107.5, NIP_Y, 171.5), 8.5, 24), rod((-88, PCV_Y, 169), (-106, PCV_Y, 172), 12, 24))
+    ears = [(-4, 'front'), (133, 'left')]; add(o, rod((0, -40.5, TOP + 8), (0, -26, TOP + 8), 7.5, 24), side([(-40, TOP + 1), (-28, TOP + 1), (-28, TOP + 14), (-40, TOP + 12)], -7, 7), rod((143, -14, TOP + 1), (143, -14, TOP + 9), 8.5, 24))
+    i = cover_solid(3.6)
+    for y in CY: sub(i, rod((0, y, 100), (0, y, 170), 19, 36))
+    for y in COVER_MID: sub(i, rod((0, y, 100), (0, y, 170), 8.5, 20))
+    sub(i, rod((0, -45, TOP + 8), (0, -24, TOP + 8), 7, 20)); sub(o, i)
+    for s in (-1, 1): sub(o, rod((s * CX, 1, CZ), (s * CX, 22.5, CZ), 31.5, 48))
+    sub(o, rod((CX, 390, CZ), (CX, 440, CZ), 31.6, 48), solid2([(CX - 39, None, 120), (CX + 39, None, 120), (CX + 39, None, 140.5), (CX - 39, None, 140.5)], 396, 440), solid2([(CX - 41, None, 120), (150, None, 120), (150, None, 200), (CX - 41, None, 200)], 405.6, 440))
+    for x, y in COVER_BOLTS + [(0, y) for y in COVER_MID]: sub(o, rod((x, y, 120), (x, y, 170), 3.4, 14))
+    for y in CY: sub(o, rod((0, y, 120), (0, y, 170), 13.2, 36))
+    sub(o, rod((OILCAP[0], OILCAP[1], 140), (OILCAP[0], OILCAP[1], 210), 17, 32), rod((80, NIP_Y, 171.5), (120, NIP_Y, 171.5), 5, 16), rod((-70, PCV_Y, 166), (-120, PCV_Y, 174.3), 8.4, 20), rod((0, -45, TOP + 8), (0, -30, TOP + 8), 2.8, 12))
+    print('cam cover: open edges', openedges(o)); tidy(o); shine(o, lambda c, n: (n.z < -.99 and c[2] < TOP + 1.2) or (n.z > .99 and 151.5 < c[2] < 153) or (n.z > .99 and 187.8 < c[2] < 188.3))
+    cx = -61; tl = math.radians(6); L = 'DOHC 16-VALVE'; let = text(L, (0, 0, 0), .0155, (1, 0, 0), (0, 1, 0), .0015, 'cast_alu'); w = [v.co.x for v in let.data.vertices]; sx = .193 / (max(w) - min(w)); let.data.transform(Matrix.Diagonal((sx, 1.12, 1, 1))); R = Matrix((V((0, 1, 0)), V((-1, 0, 0)), V((0, 0, 1)))).transposed().to_4x4(); R.translation = P(cx, 205, 186.7); let.data.transform(R)
+    part('hd_cam_cover', o, let, *logo(cx=60, cy=214, cz=186.9, tilt=0), smooth=38)
+    part('hd_cover_nipple', tube([P(90, NIP_Y, 171.5), P(114, NIP_Y, 171.5), P(131, NIP_Y, 171.5)], .0066, 'zinc_yellow', 20, wall=.0016), ring(P(127.5, NIP_Y, 171.5), (1, 0, 0), .0076, .0060, .003, 'zinc_yellow', 24, .001), ring(P(108.6, NIP_Y, 171.5), (1, 0, 0), .0085, .0060, .002, 'zinc_yellow', 24, .0005))
+    # gasket: rubber cord in the cover's groove, arches over the front caps and the sensor's cap, rings round the plug wells
+    q = offs(RAIL, 5.5); z = TOP + .55; cord = []; F1 = [p for p in q if p[1] > 21 and not (p[1] > 395 and p[0] > 20)]; k0 = max(range(len(F1)), key=lambda i: math.dist(F1[i], F1[i - 1])); 
+    left = sorted([p for p in q if p[0] < -80 and 24 < p[1] < 412], key=lambda p: p[1]); right = sorted([p for p in q if p[0] > 80 and 24 < p[1] < 396], key=lambda p: p[1])
+    arch = lambda s, y, r: [P(s * CX + r * math.cos(t), y, CZ + r * math.sin(t)) for t in [math.pi * (.09 + .82 * i / 18) for i in range(19)]]
+    line = [P(x, y, z) for x, y in right[::-1]] + [P(104.5, 11.5, z)] + arch(1, 11.5, 30.3) + [P(CX - 31.5, 11.5, z), P(-CX + 31.5, 11.5, z)] + arch(-1, 11.5, 30.3) + [P(-104.5, 11.5, z)] + [P(x, y, z) for x, y in left] + [P(-96, 411.5, z), P(CX - 45, 411.5, z), P(CX - 42, 403, z), P(CX - 37.6, 401.5, z), P(CX - 37.6, 401.5, CZ + 14)] + [P(CX - 31 * math.cos(t), 401.5, CZ + 31.3 * math.sin(t)) for t in [math.radians(42 + 96 * i / 12) for i in range(13)]] + [P(CX + 37.6, 401.5, CZ + 14), P(CX + 36.5, 399.5, z)]
+    part('hd_cover_gasket', tube(line, .0019, 'rubber', 10, closed=True), *[ring(P(0, y, TOP + .6), (0, 0, 1), .0162, .0126, .0030, 'rubber', 40, .0008) for y in CY], tube([P(0, 12, z), P(0, 57, z)], .0015, 'rubber', 8), *[tube([P(0, a, z), P(0, b, z)], .0015, 'rubber', 8) for a, b in ((92, 149), (183, 240), (274, 331), (365, 411))])
+    # dome-headed cover bolts
+    for i, (x, y) in enumerate(COVER_BOLTS + [(0, y) for y in COVER_MID], 1):
+        z = 152 if x else 152.5; pid = f'hd_cover_bolt_{i}'
+        if i == 1: part(pid, fb((x, y, z), (0, 0, 1), 7, 34, 'zinc'), text('6', P(x, y, z + 4.55), .0045, (1, 0, 0), (0, 1, 0), .00012, 'zinc')); s0 = (x, y, z)
+        else: same(pid, 'hd_cover_bolt_1', Matrix.Translation(P(x, y, z) - P(*s0)))
+    # oil filler cap
+    zc = 188.7; lob = [(OILCAP[0] + (31 + 2.2 * math.cos(8 * t)) * math.cos(t), OILCAP[1] + (31 + 2.2 * math.cos(8 * t)) * math.sin(t)) for t in [TAU * i / 96 for i in range(96)]]
+    can = [plate([(a / 1e3, b / 1e3) for a, b in c], .0007, P(OILCAP[0], OILCAP[1], zc + 15.1), (0, 1, 0), (-1, 0, 0), material='black_plastic_gloss', bevel=.0001) for c in ([(-7, -5), (5, -5), (5, 2), (2, 4), (-7, 4)], [(5, -2), (13, 5), (12, 6.4), (5, 1.4)], [(-3, 4), (-1.6, 4), (-1.6, 7), (2, 7), (2, 8.2), (-6, 8.2), (-6, 7), (-3, 7)], [(-7, 3), (-11, 3), (-11, -3), (-7, -3), (-7, -1.7), (-9.6, -1.7), (-9.6, 1.7), (-7, 1.7)])]
+    part('hd_oil_cap', slab(lob, zc, zc + 15, 'black_plastic', 1.8), ring(P(OILCAP[0], OILCAP[1], zc + 15), (0, 0, 1), .0235, .0220, .0010, 'black_plastic', 48, .0003), rod((*OILCAP, zc - 14), (*OILCAP, zc + 1), 15.6, 32, material='black_plastic'), ring(P(*OILCAP, zc - 10), (0, 0, 1), .0167, .0150, .003, 'black_plastic', 32, .001), *can)
+    part('hd_oil_cap_seal', ring(P(*OILCAP, zc - .1), (0, 0, 1), .0235, .0165, .0022, 'rubber', 40, .0008))
+    # oil baffles under the two humps
+    def baffle(ol, z, screws, blisters, holes=(), top=183):
+        o = [slab(rp(ol, 4, 3), z, z + 1.1, 'zinc', .2, holes)]
+        for x_, y_ in screws: o += [rod((x_, y_, z + 1.1), (x_, y_, top), 3.6, 14, material='cast_alu'), lathe([(0, .0022), (0, .0040), (.0014, .0038), (.0022, .0022), (.0022, 0)], P(x_, y_, z), (0, 0, -1), 16, 'zinc_yellow'), box(P(x_, y_, z - 2.2), (.0042, .0008, .0005), 'steel_dark', 0), box(P(x_, y_, z - 2.2), (.0008, .0042, .0005), 'steel_dark', 0)]
+        for x_, y_ in blisters: o.append(lathe([(-.0002, .0095), (.0018, .0088), (.0034, .0062), (.0038, 0)], P(x_, y_, z), (0, 0, -1), 20, 'zinc'))
+        return o
+    part('hd_cover_baffle_ex', *baffle([(40, 98), (90, 98), (92, 286), (46, 286)], 164, [(45, 104), (84, 104), (84, 175), (50, 194), (50, 280), (84, 280)], [(64, 180), (58, 228), (60, 270)], top=175))
+    part('hd_cover_baffle_in', *baffle([(-92, 194), (-42, 194), (-42, 397), (-92, 397)][::-1], 164, [(-87, 200), (-48, 200), (-48, 286), (-86, 304), (-86, 390), (-48, 390)], [(-70, 286), (-80, 340), (-80, 380)], top=175))
+    part('hd_cover_baffle_mid', *baffle([(-37, 97), (37, 97), (37, 234), (-37, 234)], 139.5, [(-31, 103), (31, 103), (-31, 160), (31, 175), (-31, 228), (31, 228)], [], [circ(0, y, 21, 32) for y in (CY[1],)] + [circ(0, COVER_MID[1], 10, 24)], 146))
+    # PCV valve in its grommet
+    a = V((-1, 0, .16)).normalized(); c = P(-106, PCV_Y, 172); part('hd_pcv_grommet', lathe([(-.006, .0062), (-.006, .0086), (-.001, .0084), (-.0005, .0122), (.004, .0122), (.0046, .0110), (.0046, .0062)], c, a, 32, 'rubber', closed=True))
+    part('hd_pcv_valve', lathe([(-.012, .0030), (-.012, .0058), (.005, .0061), (.005, .0095), (.009, .0095), (.0095, .0070), (.0125, .0068), (.0130, .0052), (.026, .0052), (.0265, .0062), (.0285, .0058), (.031, .0048), (.031, .0030)], c, a, 32, 'zinc_yellow', closed=True))
+    # combs that hold the plug wires
+    for i, y in enumerate((227, 324), 1):
+        if i == 1:
+            t = [box(P(14, y - 6, 150.4), (.024, .016, .0024), 'black_plastic', .0008), box(P(0, y, 153), (.046, .0042, .0075), 'black_plastic', .0008)]
+            for j in range(5): t.append(box(P(-21 + 10.5 * j, y, 163), (.0030, .0042, .018), 'black_plastic', .0007)); t.append(box(P(-21 + 10.5 * j, y, 171.5), (.0044, .0042, .0026), 'black_plastic', .0008))
+            t.append(box(P(6, y - 2, 151.5), (.03, .008, .003), 'black_plastic', .0008)); part('hd_wire_comb_1', *t); part('hd_wire_comb_screw_1', lathe([(-.012, 0), (-.012, .0022), (0, .0022), (0, .0046), (.002, .0044), (.0028, .003), (.0028, 0)], P(17, y - 7, 151.7), (0, 0, 1), 20, 'zinc_yellow'), box(P(17, y - 7, 154.5), (.005, .0009, .0006), 'steel_dark', 0), box(P(17, y - 7, 154.5), (.0009, .005, .0006), 'steel_dark', 0))
+        else: M = Matrix.Translation((0, .097, 0)); same('hd_wire_comb_2', 'hd_wire_comb_1', M); same('hd_wire_comb_screw_2', 'hd_wire_comb_screw_1', M)
+OILCAP = (57, 64); NIP_Y = 96; PCV_Y = 235
+
+# ---------------------------------------------------------------- plugs, water side, sensors
+def build_plugs():
+    y = CY[0]; z = 33.6; f = lambda pr, m, c=False: lathe([(a / 1e3, r / 1e3) for a, r in pr], P(0, y, z), (0, 0, 1), 24, m, closed=c); th = [(-19, 5.6), (-18.5, 6.3)]
+    for i in range(12): th += [(-18 + i * 1.47, 6.95), (-17.3 + i * 1.47, 6.35)]
+    hx = [(9.24 * math.cos(TAU * k / 6), y + 9.24 * math.sin(TAU * k / 6)) for k in range(6)]
+    b = [f([(-19, 4.2)] + th + [(.2, 6.3), (.2, 10.2), (4, 10.2), (4.4, 9), (6.5, 9)] + [(6.5, 6), (-19, 4.2)][:1] + [(6.5, 4.2)], 'zinc', True), slab(rp(hx, 1, 2), z + 6.4, z + 17, 'zinc', .6), f([(17, 0), (17, 8.2), (18.6, 6.7), (19, 5.2)] + [(20 + i * 3 + d, r) for i in range(5) for d, r in ((0, 5.2), (.6, 5.6), (1.6, 5.6), (2.2, 5.0))] + [(36, 5), (41, 4.2), (41.5, 0)], 'white_plastic'), f([(41, 0), (41, 2.4), (42, 3.1), (43.5, 3.1), (44.3, 2.3), (46.5, 2.3), (47.2, 3.15), (49.6, 3.0), (50, 2.4), (50, 0)], 'steel'),
+         f([(-19.6, 0), (-19.6, 2.1), (-14, 2.6), (-14, 0)], 'white_plastic'), f([(-20.6, 0), (-20.6, 1.25), (-19, 1.25), (-19, 0)], 'steel'), tube([P(5.3, y, z - 18.8), P(5.3, y, z - 20.6), P(4.4, y, z - 21.9), P(2.5, y, z - 22.3), P(-1.4, y, z - 22.3)], .00115, 'steel', 8), text('NGK', P(0, y - 5.65, z + 30), .0040, depth=.00005, material='black_paint')]
+    part('hd_spark_plug_1', *b); part('hd_spark_plug_gasket_1', ring(P(0, y, z + .1), (0, 0, 1), .0098, .0069, .0018, 'steel', 32, .0006))
+    for i in (1, 2, 3): M = Matrix.Translation((0, (CY[i] - y) / 1e3, 0)); same(f'hd_spark_plug_{i + 1}', 'hd_spark_plug_1', M); same(f'hd_spark_plug_gasket_{i + 1}', 'hd_spark_plug_gasket_1', M)
+def build_water():
+    wx, wz = WATER_PUMP[0] * 1e3, (WATER_PUMP[1] - DECK_Z) * 1e3; TZ = (TENSIONER[1] - DECK_Z) * 1e3; IZ = (IDLER[1] - DECK_Z) * 1e3; pb = [(p[0] * 1e3, (p[1] - DECK_Z) * 1e3) for p in WATER_PUMP_BOLTS]; tx, ix = TBX, IDLER[0] * 1e3; lowz = KZ + WATER_PUMP_LOW * 1e3
+    iz = wz - 33; IFL = rp([(-18, iz + 2), (-14, iz + 16), (-4, iz + 19), (18.5, iz + 15), (18.5, iz - 12), (14, iz - 25), (2, iz - 25), (-16, iz - 9)], 5, 4); IB = [(-10, iz + 8), (8, iz - 17)]
+    ol = rp([(-96, -6), (-52, -5), (-30, -4), (60, -4), (82, -8), (84, -34), (82, -62), (76, -78), (48, -86), (34, lowz), (16, lowz), (8, -118), (-20, -112), (-40, lowz + 26), (-62, lowz + 24), (-66, -84), (-92, -70), (-101, -50), (-101, -24)], 7, 4)
+    duct = lambda q: loft([[P(x, 8 + a * math.cos(t) * (abs(math.cos(t)) + 1e-9) ** -.35, z + b_ * math.sin(t) * (abs(math.sin(t)) + 1e-9) ** -.35) for t in [TAU * i / 28 for i in range(28)]] for x, z, a, b_ in q], 'cast_alu')
+    b = prism(ol, 19.2, 10); y1 = 19.2; g0, g1 = 19.95, 19.25
+    add(b, rod((wx, 12, wz), (wx, 4.5, wz), 45, 48, 40), rod((wx, 6, wz), (wx, -9, wz), 21, 40, 17.5), rod((tx, 12, TZ), (tx, BY1 + 3.6, TZ), 13, 28), rod((ix, 12, IZ), (ix, BY1 + 2.4, IZ), 13, 28), *[rod((x, 14, z), (x, 6, z), 8.5, 24) for x, z in pb], rod((SPR_PIN[0], 12, SPR_PIN[1]), (SPR_PIN[0], BY1 + 6, SPR_PIN[1]), 5, 16))
+    add(b, duct([(18, wz - 27, 9, 16), (40, wz - 31, 9.5, 16), (60, wz - 33, 10.5, 15.5), (77, wz - 33, 11, 15.5)]), side(IFL, 70, 78))
+    for a in (20, 75, 130, 200, 250): t = math.radians(a); add(b, prism([(wx + 18 * math.cos(t - .12), wz + 18 * math.sin(t - .12)), (wx + 43 * math.cos(t - .04), wz + 43 * math.sin(t - .04)), (wx + 43 * math.cos(t + .04), wz + 43 * math.sin(t + .04)), (wx + 18 * math.cos(t + .12), wz + 18 * math.sin(t + .12))], 11, 3.8))
+    sub(b, rod((wx, 25, wz), (wx, 7.5, wz), 40, 48), rod((wx, 20, wz), (wx, -20, wz), 15, 32), duct([(20, wz - 26, 5.5, 11), (40, wz - 31, 6.5, 12), (60, wz - 33, 7.5, 12), (82, wz - 33, 8.5, 11)]), *[rod((x, 30, z), (x, -5, z), 4.3, 16) for x, z in pb], *[rod((x, 14, z), (x, -20, z), 4.6, 16) for x, z in ((tx, TZ), (ix, IZ))], *[rod((84, y, z), (66, y, z), 3.2, 12) for y, z in IB])
+    part('hd_water_pump', shine(b, lambda c, n: abs(n.y) > .99 and c[1] > 19 or n.x > .99 and c[0] > 77.9), cyl(P(*[SPR_PIN[0], BY1 + 7, SPR_PIN[1]]), P(SPR_PIN[0], BY1 + .2, SPR_PIN[1]), .0021, 'steel', 14, bevel=.0004))
+    part('hd_water_pump_gasket', prism(offs(ol, .3), g0, g1, 'gasket', .05, [circ(wx, wz, 46, 48)] + [circ(x, z, 4.4, 16) for x, z in pb]))
+    pr = [(24, 0), (24, 4.9), (-26, 4.9), (-27, 4.4), (-27, 0)]; part('hd_water_pump_shaft', lathe([(a / 1e3, r / 1e3) for a, r in pr], P(wx, 0, wz), (0, 1, 0), 28, 'steel_polished'))
+    part('hd_water_pump_bearing', lathe([(a / 1e3, r / 1e3) for a, r in [(3, 5), (3, 14.9), (-17, 14.9), (-17, 5)]], P(wx, 0, wz), (0, 1, 0), 40, 'steel', closed=True)); part('hd_water_pump_seal', lathe([(a / 1e3, r / 1e3) for a, r in [(4, 5.1), (4, 14.7), (7, 14.7), (7, 12), (11, 11.4), (11, 5.1)]], P(wx, 0, wz), (0, 1, 0), 40, 'rubber', closed=True))
+    im = [lathe([(a / 1e3, r / 1e3) for a, r in [(12, 5), (12, 36.5), (13.5, 36.5), (14.2, 12), (21, 10), (21, 5)]], P(wx, 0, wz), (0, 1, 0), 40, 'steel_dark', closed=True)]
+    for i in range(6): a = TAU * i / 6; pts = [(wx + r * math.cos(a - (r - 10) * .022 + e * .8 / r), wz + r * math.sin(a - (r - 10) * .022 + e * .8 / r)) for e, rs in ((1, (10, 18, 27, 36.5)), (-1, (36.5, 27, 18, 10))) for r in rs]; im.append(prism(pts, 13, 23, 'steel_dark'))
+    part('hd_water_pump_impeller', *im)
+    # hub with three arms, pulley with four ribs
+    hb = [(wx + r * math.cos(math.radians(a)), wz + r * math.sin(math.radians(a))) for i in range(3) for a, r in ((120 * i + 78, 27), (120 * i + 102, 27), (120 * i + 150, 15.5))]; hp = [(wx + 22 * math.cos(math.radians(120 * i + 90)), wz + 22 * math.sin(math.radians(120 * i + 90))) for i in range(3)]; PM = LY(ALT_BELT_Y); HF = PM + 6.2
+    part('hd_water_pump_hub', prism(rp(hb, 5, 4), HF, HF + 5, 'steel', .5, [circ(x, z, 2.7, 14) for x, z in hp]), rod((wx, -13, wz), (wx, HF + .2, wz), 9.5, 28, material='steel'))
+    R = 64; rim = [(PM - 5.8, R), (PM - 5.7, R)]
+    for i in range(4): c = PM + (i - 1.5) * RIB_PITCH * 1e3; rim += [(c - .55, R - .2), (c - .25, R - .2)] if False else [(c - 1.42, R - 2.6), (c - .5, R), (c + .5, R)]
+    rim += [(PM + 1.5 * RIB_PITCH * 1e3 + 1.42, R - 2.6), (PM + 5.75, R), (PM + 6.4, R), (PM + 6.4, R - 4.4), (PM - 5, R - 4.8), (PM - 5.4, R - 10), (HF - 2.4, 34), (HF - 2.4, 8), (HF - .05, 8), (HF - .05, 35), (PM - 5.8, R - 9)]
+    pu = lathe([(a / 1e3, r / 1e3) for a, r in rim], P(wx, 0, wz), (0, 1, 0), 72, 'black_paint', closed=True); part('hd_water_pump_pulley', sub(pu, *[rod((x, HF + 5, z), (x, HF - 12, z), 3.2, 14) for x, z in hp]))
+    for i, (x, z) in enumerate(hp, 1): part('hd_water_pump_pulley_bolt_1', fb((x, HF - 2.5, z), (0, -1, 0), 6, 10)) if i == 1 else same(f'hd_water_pump_pulley_bolt_{i}', 'hd_water_pump_pulley_bolt_1', Matrix.Translation(P(x, 0, z) - P(hp[0][0], 0, hp[0][1])))
+    for i, (x, z) in enumerate(pb, 1): part('hd_water_pump_bolt_1', fb((x, 6, z), (0, -1, 0), 8, 32)) if i == 1 else same(f'hd_water_pump_bolt_{i}', 'hd_water_pump_bolt_1', Matrix.Translation(P(x, 0, z) - P(pb[0][0], 0, pb[0][1])))
+    part('hd_water_pump_rubber', tube([P(-94, 14, -3.2), P(-40, 14, -2.2), P(40, 14, -2.2), P(88, 14, -4)], .0021, 'rubber', 10))
+    # inlet pipe: from the pump out past the steering pump, with the socket for the heater's return pipe
+    e = V((232, 4, .588 * 1e3 - DECK_Z * 1e3)); d = V((.97, -.24, -.10)).normalized(); so = V((98, 34, .488 * 1e3 - DECK_Z * 1e3))
+    path = [V((79, 8, iz)), V((89, 8, iz + 1)), V((97, 10, iz + 12)), V((99.5, 13.4, iz + 34)), V((99.5, 13.4, iz + 78)), V((104, 13.4, e.z - 4)), V((124, 13.4, e.z + 7)), V((165, 12.4, e.z + 7)), e - d * 30, e]; pth = smooth_path([P(*p) for p in path], 5)
+    p = join([tube(pth, [.0142 + .0016 * min(1, max(0, (i - 27) / 8)) for i in range(len(pth))], 'cast_alu', 28, wall=.0025), ring(P(*(e - d * 5)), d, .0172, .0150, .004, 'cast_alu', 32, .0014)]); fl = side(IFL, 79, 86); sub(fl, rod((70, 8, iz), (95, 8, iz), 11.7, 28), *[rod((70, y, z), (95, y, z), 4.2, 12) for y, z in IB])
+    sk = rod((98, 12, so.z), (98, 34, so.z), 12, 28); sub(sk, rod((98, 12, so.z), (98, 40, so.z), 8.6, 28)); part('hd_water_inlet', p, fl, sk, sub(rod((99, -3.1, -66.5), (99, 2.5, -66.5), 6.5, 20), rod((99, -5, -66.5), (99, 2, -66.5), 3, 12)))
+    part('hd_water_inlet_gasket', plate([(a / 1e3, b / 1e3) for a, b in IFL], .0009, P(78.5, 0, 0), (0, 1, 0), (0, 0, 1), [[(a / 1e3, b / 1e3) for a, b in h] for h in [circ(8, iz, 11.6, 24)] + [circ(y, z, 4.2, 12) for y, z in IB]], 'gasket', .0001))
+    part('hd_water_inlet_bolt_1', fb((86, *IB[0]), (1, 0, 0), 8, 16)); same('hd_water_inlet_bolt_2', 'hd_water_inlet_bolt_1', Matrix.Translation(P(0, *IB[1]) - P(0, *IB[0]))); part('hd_water_inlet_oring', ring(P(98, 27, so.z), (0, 1, 0), .0088, .0066, .0022, 'rubber', 32, .001))
+    # thermostat housing on the front of the head, thermostat, outlet cover with the hose neck
+    hx, h0, hz = 3, 28, 36; YJ = -39; f0 = [(-26, 6), (32, 6), (32, 50), (-26, 50)]; ha = [(-19, 44), (25, 12)]; hc = [(31, 55), (-25, 17)]
+    o = prism(rp([(-29, 10), (-14, 3), (22, 3), (35, 8), (35, 22), (24, 50), (-12, 54), (-29, 50)], 7, 4), -2.7, -11); add(o, rod((hx, -5, h0 + 1), (hx, YJ, hz), 21, 40, 24.5), prism(rp([(hx - 18, hz - 26), (hx + 14, hz - 28), (hc[0][0] + 9, hc[0][1] - 5), (hc[0][0] + 6, hc[0][1] + 8), (hx + 6, hz + 28), (hc[1][0] - 9, hc[1][1] + 5), (hc[1][0] - 7, hc[1][1] - 8)], 7, 4), YJ + 9, YJ))
+    NP = [((17, -19, 15), (36, -20, 11), (51, -23, 9)), ((21, -25, 27), (38, -26, 25), (53, -29, 23))]
+    for a, b, c in NP: add(o, rod(a, V(a) + (V(b) - V(a)) * .55, 6, 18))
+    sub(o, rod((hx, 6, h0 - 1), (hx, -34, hz), 16, 36), rod((hx, -30, hz), (hx, -50, hz), 20.5, 36, 21.5), rod((hx, YJ + 3.2, hz), (hx, YJ - 5, hz), 24, 36)); [sub(o, rod((x, 5, z), (x, -20, z), 4.3, 14)) for x, z in ha]; [sub(o, rod((x, YJ - 5, z), (x, YJ + 14, z), 3.3, 12)) for x, z in hc]
+    part('hd_thermostat_housing', o, *[tube(smooth_path([P(*(V(a) + (V(b) - V(a)) * .3)), P(*b), P(*c)], 4), .0043, 'zinc_yellow', 16, wall=.001) for a, b, c in NP]); part('hd_thermostat_oring', ring(P(hx, -1.2, h0), (0, 1, 0), .0196, .0168, .0028, 'rubber', 40, .0012))
+    for i, (x, z) in enumerate(ha, 1): part(f'hd_thermostat_housing_bolt_{i}', fb((x, -11, z), (0, -1, 0), 8, 24))
+    part('hd_thermostat', lathe([(a / 1e3, r / 1e3) for a, r in [(YJ + 1.0, 14), (YJ + 1.0, 23.6), (YJ + 2.6, 23.6), (YJ + 2.6, 17.4), (YJ + 5, 16.6), (YJ + 5, 14)]], P(hx, 0, hz), (0, 1, 0), 40, 'brass', closed=True), rod((hx, YJ + 1, hz), (hx, YJ + 3.4, hz), 14.4, 32, material='brass'), rod((hx, YJ + 3, hz), (hx, YJ + 24, hz), 6.5, 24, material='copper'), spring(P(hx, YJ + 5, hz), P(hx, YJ + 19, hz), .0105, .0016, 4, 'steel', 8), box(P(hx, YJ - 4.5, hz), (.028, .0016, .008), 'steel', .0004), *[tube([P(hx + e * 14, YJ + 1.4, hz), P(hx + e * 11, YJ - 4.5, hz)], .0018, 'steel', 8) for e in (-1, 1)], *[tube([P(hx + e * 15, YJ + 3, hz), P(hx + e * 14, YJ + 19.5, hz), P(hx + e * 5, YJ + 20, hz)], .0014, 'steel', 8) for e in (-1, 1)], ring(P(hx, YJ + 1.8, hz + 18.5), (0, 1, 0), .0022, .0008, .0036, 'brass', 14, .0003))
+    fo = rp([(hx - 18, hz - 26), (hx + 14, hz - 28), (hc[0][0] + 9, hc[0][1] - 5), (hc[0][0] + 6, hc[0][1] + 8), (hx + 6, hz + 28), (hc[1][0] - 9, hc[1][1] + 5), (hc[1][0] - 7, hc[1][1] - 8)], 7, 4); part('hd_thermostat_gasket', prism(fo, YJ - .05, YJ - .85, 'gasket', .05, [circ(hx, hz, 23.8, 40)] + [circ(x, z, 4.3, 14) for x, z in hc]))
+    YC = YJ - .9; E_ = V((-92, -70, .612e3 - DECK_Z * 1e3)); dn = V((-.86, -.5, 0)).normalized(); c = prism(fo, YC, YC - 7); add(c, rod((hx, YC - 3, hz), (hx, YC - 15, hz), 24.5, 40, 21)); bend = [V((hx, YC - 7, hz)), V((hx - 1, YC - 10, hz)), V((-10, YC - 15, hz + 3)), V((-28, YC - 15.5, hz + 6)), V((-48, -57, hz + 8)), E_ - dn * 28, E_]; pth = smooth_path([P(*p) for p in bend], 7)
+    neck = weld(tube(pth, [.0205 - .0045 * min(1, i / 18) for i in range(len(pth))], 'cast_alu', 32)); add(c, neck); sub(c, solid2([(-90, None, -30), (90, None, -30), (90, None, 100), (-90, None, 100)], YC, YC + 40)); add(c, rod((hx, YC - 10, hz), (hx, YC - 17, hz), 20.5, 36, 13)); core = smooth_path([P(*p) for p in bend[:-1] + [E_ + dn * 6]], 7); sub(c, weld(tube(core, [.0172 - .0040 * min(1, i / 18) for i in range(len(core))], 'cast_alu', 28)), rod((hx, YC + 2, hz), (hx, YC - 9, hz), 20.5, 36, 17), *[rod((x, 0, z), (x, -80, z), 4.3, 14) for x, z in hc])
+    part('hd_thermostat_cover', c, ring(P(*(E_ - dn * 5)), dn, .0172, .0150, .004, 'cast_alu', 32, .0014)); [part(f'hd_thermostat_cover_bolt_{i}', fb((x, YC - 7, z), (0, -1, 0), 8, 24)) for i, (x, z) in enumerate(hc, 1)]
+    # rear outlet to the heater
+    rx, rz = 32, 34; ho = [(14, 14), (50, 54)]; ro = rp([(8, 8), (30, 10), (56, 34), (56, 60), (34, 58), (8, 34)], 8, 4); part('hd_rear_outlet_gasket', prism(ro, 416.05, 416.9, 'gasket', .05, [circ(rx, rz, 17, 32)] + [circ(x, z, 4.2, 14) for x, z in ho]))
+    c = prism(ro, 417, 423); add(c, rod((rx, 420, rz), (rx, 431, rz), 19, 36, 13)); sub(c, *[rod((x, 400, z), (x, 440, z), 4.2, 14) for x, z in ho]); he = V((52, 440, .600e3 - DECK_Z * 1e3)); hd = V((.98, .2, 0)).normalized()
+    part('hd_heater_outlet', c, tube(smooth_path([P(rx - 1, 424, rz), P(rx - 1, 432, rz), P(rx + 3, 436.5, rz), P(*(he - hd * 10)), P(*he)], 7), .0085, 'cast_alu', 24, wall=.0016), ring(P(*(he - hd * 3)), hd, .0095, .0080, .003, 'cast_alu', 24, .001)); [part(f'hd_heater_outlet_bolt_{i}', fb((x, 423, z), (0, 1, 0), 8, 22)) for i, (x, z) in enumerate(ho, 1)]
+def build_sensors():
+    # coolant sensor for the ECU (two pins), sender for the gauge (one blade)
+    f = lambda pr, x, z, m, seg=28, c=False: lathe([(a / 1e3, r / 1e3) for a, r in pr], P(x, 417, z), (0, 1, 0), seg, m, closed=c); hexa = lambda x, z, af, y0, y1, m: prism([(x + af / 1.732 * math.cos(TAU * i / 6), z + af / 1.732 * math.sin(TAU * i / 6)) for i in range(6)], y0, y1, m, .4)
+    x, z = -14, 34; part('hd_ect_sensor', f([(-20, 0), (-20, 3.6), (-9, 4), (-9, 5.9), (0, 5.9), (0, 0)], x, z, 'brass'), hexa(x, z, 19, 418.6, 425, 'brass'), rod((x, 425, z), (x, 430, z), 7.2, 28, material='black_plastic'), sub(box(P(x, 437, z), (.019, .015, .013), 'black_plastic', .0015), box(P(x, 440, z), (.0155, .012, .0095), 'black_plastic', .0008)), box(P(x, 437, z + 7.4), (.006, .010, .0022), 'black_plastic', .0006), *[box(P(x + e * 3.2, 438.5, z), (.0022, .009, .0007), 'brass', .0002) for e in (-1, 1)])
+    part('hd_ect_washer', ring(P(x, 417.8, z), (0, 1, 0), .0095, .0061, .0014, 'copper', 28, .0004))
+    x, z = -42, 36; part('hd_temp_sender', f([(-22, 0), (-22, 3.4), (-10, 3.6), (-10, 4.6), (1, 4.9), (1, 0)], x, z, 'brass'), hexa(x, z, 12, 418, 424, 'brass'), rod((x, 424, z), (x, 428, z), 4, 20, material='black_plastic'), box(P(x, 434, z), (.0063, .013, .0008), 'brass', .0002))
+    # cam angle sensor: slotted tab, body, black cap with a four-pin socket, drive dog
+    z = CZ; b = lathe([(a / 1e3, r / 1e3) for a, r in [(405, 0), (405, 17), (406, 22.6), (411, 23.2), (411.2, 21.4), (414, 21.4), (414.2, 23.2), (424.6, 23.2), (424.6, 27), (430, 28.5), (434, 33.5), (446, 34.5), (452, 34.5), (452, 0)]], P(CX, 0, z), (0, 1, 0), 56, 'cast_alu'); sl = []
+    tab = [(CX - 26, z + 8), (CX - 40, z - 24), (CX - 32, z - 44), (CX - 14, z - 48), (CX + 14, z - 30)]; tb = prism(rp(tab, 7, 4), 424.5, 431); arc = [(CX + r_ * math.cos(math.radians(a)), z + r_ * math.sin(math.radians(a))) for r_, aa in ((45.4, range(222, 247, 3)), (37.4, range(246, 221, -3))) for a in aa]; sub(tb, prism(arc, 420, 440)); add(b, tb)
+    add(b, rod((CX - 20, 440, z + 24), (CX - 20, 452, z + 24), 6, 20), rod((CX + 22, 440, z - 22), (CX + 22, 452, z - 22), 6, 20), rod((CX - 24, 440, z - 20), (CX - 24, 452, z - 20), 6, 20)); cp = lathe([(a / 1e3, r / 1e3) for a, r in [(452.1, 0), (452.1, 34.3), (456, 34.3), (464, 32.5), (469, 27), (470, 22), (470, 0)]], P(CX, 0, z), (0, 1, 0), 56, 'cast_alu'); add(cp, box(P(CX + 1, 464, z + 14), (.044, .020, .026), 'cast_alu', .004))
+    sk = sub(box(P(CX + 1, 474, z + 16), (.034, .024, .017), 'black_plastic', .002), box(P(CX + 1, 480, z + 16), (.030, .022, .013), 'black_plastic', .001)); pins = [box(P(CX + 1 + (i - 1.5) * 6.4, 477, z + 16), (.0024, .014, .0008), 'brass', .0002) for i in range(4)]
+    dog = [rod((CX, 404.3, z), (CX, 407, z), 9, 28, material='steel'), box(P(CX, 402.4, z), (.022, .0056, .0050), 'steel', .0005)]
+    part('hd_cas', b, cp, sk, *pins, box(P(CX + 1, 474, z + 25.4), (.010, .012, .0025), 'black_plastic', .0006), *[fb((CX + a, 456 if a > -30 else 456, z + c), (0, 1, 0), 4, 6, 'zinc') for a, c in ((-20, 24), (22, -22), (-24, -20))]); part('hd_cas_drive', *dog, smooth=30); part('hd_cas_oring', tube([P(CX + 22.6 * math.cos(TAU * i / 48), 412.6, z + 22.6 * math.sin(TAU * i / 48)) for i in range(48)], .0014, 'rubber', 10, closed=True))
+    a = math.radians(234); part('hd_cas_bolt', fb((CX + 41.4 * math.cos(a), 431, z + 41.4 * math.sin(a)), (0, 1, 0), 8, 24), ring(P(CX + 41.4 * math.cos(a), 431.8, z + 41.4 * math.sin(a)), (0, 1, 0), .0095, .0043, .0016, 'zinc_yellow', 24, .0003))
+    # engine lifting eyes
+    for nme, x, y, zb, dy in (('front', 114, 27, 112, 1), ('rear', -114, 399, 112, 1)):
+        s = 1 if x > 0 else -1; o = plate([(q[0] / 1e3, q[1] / 1e3) for q in rp([(-10, -12), (10, -12), (14, 30), (13, 62), (-13, 62), (-14, 30)], [8, 8, 6, 10, 10, 6], 4)], .0045, P(s * 114.6, y, zb), (0, 1, 0), (0, 0, 1), [(0, 0, .0053), [(q[0] / 1e3, q[1] / 1e3) for q in oval(0, 42, 7.5, 13)]], 'zinc', .0008); part(f'hd_hanger_{nme}', o); part(f'hd_hanger_bolt_{nme}', fb((s * 116.9, y, zb), (s, 0, 0), 10, 24))
+
+build_head(); build_valves(); build_cams(); build_belt(); build_covers(); build_cover(); build_plugs(); build_water(); build_sensors()
+export('head')

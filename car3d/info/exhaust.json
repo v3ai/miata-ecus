@@ -1,0 +1,2201 @@
+{
+ "parts": {
+  "ex_manifold": {
+   "name": "Exhaust manifold",
+   "group": "Exhaust manifold",
+   "what": "Four bent steel pipes welded into one collector, on a thick flange at the left side of the cylinder head.",
+   "how": "Each cylinder pushes its burnt gas through its own pipe. The four pipes are bent so that they are nearly the same length and meet in the collector, so one cylinder disturbs the next one less. On the third pipe sits a threaded nipple: from there a little exhaust gas goes back to the intake through the exhaust gas recirculation valve.",
+   "fails": "The welds near the collector crack from heating and cooling. One hears ticking on a cold start that fades as the metal grows warm.",
+   "with": [
+    "ex_manifold_gasket",
+    "ex_manifold_nuts",
+    "ex_heat_shield_upper",
+    "ex_gasket_manifold_outlet",
+    "ex_front_pipe"
+   ],
+   "off": [
+    0.981,
+    0.0,
+    0.196
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_manifold_gasket": {
+   "name": "Exhaust manifold gasket",
+   "group": "Exhaust manifold",
+   "what": "Thin layered steel gasket between the cylinder head and the manifold flange, with a raised ring round each of the four ports.",
+   "how": "The nuts press the flange on the raised rings, which spring back a little and keep the joint tight while head and manifold grow by different amounts. The cut-outs between the ports let the flange slide without tearing the gasket.",
+   "fails": "When it blows, soot shows beside the port and the engine ticks. Air drawn in there also misleads the front oxygen sensor.",
+   "with": [
+    "ex_manifold",
+    "ex_manifold_nuts"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_manifold_nuts": {
+   "name": "Manifold studs and nuts",
+   "group": "Exhaust manifold",
+   "what": "Nine M8 studs in the head with nuts and washers, four above and five below the ports.",
+   "how": "The studs stay in the aluminium head and the nuts pull the manifold flange against the gasket. Studs are used instead of bolts so that the soft thread in the head is not worn each time the manifold comes off.",
+   "fails": "They rust to the studs. Turning one by force can break the stud in the head.",
+   "specs": [
+    [
+     "Tightening torque",
+     "39–46 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_manifold",
+    "ex_manifold_gasket"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_heat_shield_upper": {
+   "name": "Manifold heat shield, outer",
+   "group": "Exhaust manifold",
+   "what": "Pressed aluminium-coated cover over the manifold, stamped with a warning: hot, do not touch.",
+   "how": "The manifold gets hot enough to burn paint and cook hoses. The cover stands a finger's breadth away from the pipes, throws the radiated heat back and lets air rise between them. It also keeps heat from the steering shaft and the wiring beside it.",
+   "fails": "The bolt holes crack and the cover buzzes at certain engine speeds.",
+   "with": [
+    "ex_manifold",
+    "ex_heat_shield_bolts",
+    "ex_heat_shield_lower"
+   ],
+   "off": [
+    0.944,
+    0.0,
+    0.33
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_heat_shield_lower": {
+   "name": "Manifold heat shield, inner",
+   "group": "Exhaust manifold",
+   "what": "Smaller cover on the engine side of the collector, held by three ears.",
+   "how": "It closes the back of the collector, so that the engine block, the mount and the wiring there do not get the full heat. Together with the outer cover it makes a box round the hottest part of the manifold.",
+   "with": [
+    "ex_manifold",
+    "ex_heat_shield_upper",
+    "ex_heat_shield_bolts"
+   ],
+   "off": [
+    -0.287,
+    0.0,
+    -0.958
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_heat_shield_bolts": {
+   "name": "Heat shield bolts",
+   "group": "Exhaust manifold",
+   "what": "Small M6 flange bolts that hold both heat shields to tabs on the manifold.",
+   "how": "The bolts sit in tabs welded to the pipes, not in the engine. The tabs keep an air gap, so little heat is led into the cover.",
+   "fails": "They seize from heat and often break when loosened.",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.9–10.7 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_heat_shield_upper",
+    "ex_heat_shield_lower",
+    "ex_manifold"
+   ],
+   "off": [
+    0.944,
+    0.0,
+    0.33
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_gasket_manifold_outlet": {
+   "name": "Gasket, manifold to front pipe",
+   "group": "Exhaust manifold",
+   "what": "Three-hole gasket with a metal fire ring between the collector flange and the front pipe.",
+   "how": "The steel ring round the opening takes the hot gas, the softer body fills small unevenness of the flanges. It must seal well because the front oxygen sensor sits just behind it.",
+   "fails": "A leak here lets in air between the pulses, and the sensor then reports a lean mixture that is not there.",
+   "with": [
+    "ex_manifold",
+    "ex_front_pipe",
+    "ex_manifold_outlet_nuts"
+   ],
+   "off": [
+    0.202,
+    0.555,
+    -0.807
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_manifold_outlet_nuts": {
+   "name": "Manifold outlet studs and nuts",
+   "group": "Exhaust manifold",
+   "what": "Three studs in the collector flange with nuts and washers for the front pipe.",
+   "how": "They clamp the front pipe to the manifold. The three points always sit flat, even if the flanges are slightly bent by heat.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38–51 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_front_pipe",
+    "ex_manifold",
+    "ex_gasket_manifold_outlet"
+   ],
+   "off": [
+    0.202,
+    0.555,
+    -0.807
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_front_pipe": {
+   "name": "Front pipe",
+   "group": "Front pipe and catalyst",
+   "what": "Pipe from the manifold down beside the clutch housing and back to the catalyst. The part under the floor has an outer jacket of two pressed halves with a seam on each side.",
+   "how": "It leads the gas from the engine to the catalyst. The double wall holds the heat in the gas, so the catalyst is hot enough to work soon after a cold start. The front oxygen sensor is screwed into a boss on the sloping part, where the gas of all four cylinders has mixed.",
+   "fails": "The jacket rusts at its seams and rattles against the inner pipe.",
+   "with": [
+    "ex_gasket_manifold_outlet",
+    "ex_manifold_outlet_nuts",
+    "ex_gasket_cat_front",
+    "ex_front_pipe_bracket",
+    "ex_o2f_body"
+   ],
+   "off": [
+    0.0,
+    0.1,
+    -0.995
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_front_pipe_bracket": {
+   "name": "Front pipe bracket",
+   "group": "Front pipe and catalyst",
+   "what": "Steel bracket from the clutch housing to a lug on the front pipe.",
+   "how": "The engine rocks on its rubber mounts, and the pipe must rock with it. The bracket ties the pipe to the clutch housing, so the weight and the shaking do not bend the manifold flange. Behind it the rubber hangers take over.",
+   "specs": [
+    [
+     "Bolts to the housing",
+     "64–89 Nm",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Bolt to the pipe",
+     "19–25 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_front_pipe"
+   ],
+   "off": [
+    0.0,
+    0.447,
+    -0.894
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_gasket_cat_front": {
+   "name": "Gasket, front pipe to catalyst",
+   "group": "Front pipe and catalyst",
+   "what": "Two-hole gasket with a steel fire ring in front of the catalyst.",
+   "how": "It seals the flat two-bolt flange. The bolts pull at two points only, so the flanges are thick and the gasket is soft enough to fill the middle.",
+   "with": [
+    "ex_front_pipe",
+    "ex_cat_shell",
+    "ex_cat_nuts_front"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_cat_nuts_front": {
+   "name": "Bolts, front pipe to catalyst",
+   "group": "Front pipe and catalyst",
+   "what": "Two studs with nuts at the front flange of the catalyst.",
+   "how": "They hold front pipe and catalyst together. Undoing these two and the two behind lets the catalyst drop out alone.",
+   "fails": "They rust solid. Mechanics usually cut them and fit new ones.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38–51 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_gasket_cat_front",
+    "ex_front_pipe",
+    "ex_cat_shell"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    -0.958
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_cat_shell": {
+   "name": "Catalyst housing",
+   "group": "Front pipe and catalyst",
+   "what": "Flat oval steel can under the tunnel with a cone at each end and a flange on both sides.",
+   "how": "The front cone spreads the gas over the whole face of the honeycomb, the rear cone gathers it again. The can holds two ceramic blocks, wrapped in a mat that swells when hot and grips them.",
+   "fails": "A rattle on tapping it means that a ceramic block has broken loose.",
+   "with": [
+    "ex_cat_brick_front",
+    "ex_cat_brick_rear",
+    "ex_cat_mat",
+    "ex_gasket_cat_front",
+    "ex_gasket_cat_rear",
+    "ex_cat_shield_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_cat_brick_front": {
+   "name": "Honeycomb, front block",
+   "group": "Front pipe and catalyst",
+   "what": "A ceramic block full of fine straight channels, coated with a rough layer that carries platinum metals. The first of two.",
+   "how": "Hundreds of channels give the gas a very large wall to touch. On the coated wall unburnt fuel and carbon monoxide burn up with the oxygen in the gas, and nitrogen oxides give their oxygen away. This works only when the mixture swings closely round the ideal ratio, which is why the computer follows the front oxygen sensor.",
+   "fails": "Unburnt fuel from a misfire burns inside and melts the channels shut; the engine then loses power. Oil and lead coat the metal and stop it working.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_mat",
+    "ex_cat_brick_rear",
+    "ex_o2f_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "ex_cat_brick_rear": {
+   "name": "Honeycomb, rear block",
+   "group": "Front pipe and catalyst",
+   "what": "A ceramic block full of fine straight channels, coated with a rough layer that carries platinum metals. The second of two, behind a gap.",
+   "how": "In the gap the gas mixes again before it enters the second block, which finishes what the first one left. The coating also stores oxygen and gives it back. The rear sensor watches how steady the oxygen is behind the catalyst; if it swings like the front one, the store is worn out.",
+   "fails": "An aged coating gives fault code P0420: catalyst efficiency too low.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_mat",
+    "ex_cat_brick_front",
+    "ex_o2r_body"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "ex_cat_mat": {
+   "name": "Catalyst mat",
+   "group": "Front pipe and catalyst",
+   "what": "Fibre mat between each ceramic block and the steel can.",
+   "how": "Steel grows much more with heat than ceramic. The mat swells when it first gets hot and so fills the gap at every temperature. It also cushions the brittle blocks and keeps the can cooler.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_brick_front",
+    "ex_cat_brick_rear"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_cat_shield_lower": {
+   "name": "Catalyst cover, lower",
+   "group": "Front pipe and catalyst",
+   "what": "Pressed cover under the catalyst with rows of round holes.",
+   "how": "Dry grass under a parked car could catch fire on the hot can. The cover keeps a gap to it, and the holes let air through to cool it.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_shield_upper"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_cat_shield_upper": {
+   "name": "Catalyst cover, upper",
+   "group": "Front pipe and catalyst",
+   "what": "Closed cover over the catalyst, towards the tunnel.",
+   "how": "It turns the heat of the catalyst away from the floor, the gearbox and the propeller shaft above it.",
+   "with": [
+    "ex_cat_shell",
+    "ex_cat_shield_lower",
+    "ex_shield_tunnel"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_gasket_cat_rear": {
+   "name": "Gasket, catalyst to rear pipe",
+   "group": "Front pipe and catalyst",
+   "what": "Two-hole gasket with a steel fire ring behind the catalyst.",
+   "how": "It seals the joint just ahead of the rear oxygen sensor. Air drawn in through a leak here would make the catalyst look worse than it is.",
+   "with": [
+    "ex_cat_shell",
+    "ex_mid_pipe",
+    "ex_cat_nuts_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_cat_nuts_rear": {
+   "name": "Bolts, catalyst to rear pipe",
+   "group": "Front pipe and catalyst",
+   "what": "Two studs with nuts at the rear flange of the catalyst.",
+   "how": "They hold the catalyst to the pipe with the front silencer. Everything behind this joint hangs in rubber and comes off as one piece.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38–51 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_gasket_cat_rear",
+    "ex_cat_shell",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    0.0,
+    0.287,
+    -0.958
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_o2f_body": {
+   "name": "Oxygen sensor, front: body",
+   "group": "Oxygen sensors",
+   "what": "Steel plug with a thread, a hexagon and a long shell, screwed in in the front pipe ahead of the catalyst.",
+   "how": "The shell holds the ceramic finger and leads outside air to the inside of it. Rich gas makes the sensor give close to 1 volt, lean gas close to 0. The engine computer reads it to correct the fuel many times a minute.",
+   "fails": "With age it answers more slowly. Fuel use goes up and the idle hunts.",
+   "specs": [
+    [
+     "Tightening torque",
+     "30–49 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_o2f_element",
+    "ex_o2f_heater",
+    "ex_o2f_lead",
+    "ex_o2f_tube",
+    "ex_front_pipe"
+   ],
+   "wire": [
+    "o2f"
+   ],
+   "off": [
+    0.249,
+    0.2,
+    0.948
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_o2f_tube": {
+   "name": "Oxygen sensor, front: guard tube",
+   "group": "Oxygen sensors",
+   "what": "Two thin steel tubes with holes, one inside the other, over the tip of the sensor.",
+   "how": "The gas finds its way through the holes, but drops of water and flakes of soot do not hit the hot ceramic, which would crack.",
+   "with": [
+    "ex_o2f_body",
+    "ex_o2f_element"
+   ],
+   "ride": "ex_o2f_body",
+   "off": [
+    -0.249,
+    -0.2,
+    -0.948
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_o2f_element": {
+   "name": "Oxygen sensor, front: ceramic finger",
+   "group": "Oxygen sensors",
+   "what": "Hollow finger of zirconia ceramic, with a thin platinum skin inside and outside.",
+   "how": "Outside it stands in the exhaust gas, inside there is plain air. When hot, the ceramic lets oxygen ions through, and the difference in oxygen between the two sides makes a voltage. The voltage jumps just where fuel and air are in the right ratio.",
+   "fails": "Silicone sealer, lead or burnt oil seal the platinum skin, and the voltage no longer moves.",
+   "with": [
+    "ex_o2f_body",
+    "ex_o2f_heater"
+   ],
+   "wire": [
+    "o2f"
+   ],
+   "off": [
+    -0.249,
+    -0.2,
+    -0.948
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_o2f_heater": {
+   "name": "Oxygen sensor, front: heater",
+   "group": "Oxygen sensors",
+   "what": "Ceramic rod with a heating wire inside the finger.",
+   "how": "The ceramic only works when very hot. The rod warms it from inside after a cold start and at idle, when the exhaust gas alone is not hot enough. The engine computer switches its ground.",
+   "fails": "A broken heating wire sets a heater fault code; the sensor then works only after a long drive.",
+   "specs": [
+    [
+     "Heater resistance at 20 °C",
+     "13 Ω",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_o2f_element",
+    "ex_o2f_body"
+   ],
+   "wire": [
+    "o2f"
+   ],
+   "off": [
+    0.249,
+    0.2,
+    0.948
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_o2f_lead": {
+   "name": "Oxygen sensor, front: lead and plug",
+   "group": "Oxygen sensors",
+   "what": "Sleeved lead with four wires and a grey plug.",
+   "how": "Two wires feed the heater, one carries the signal and one is its ground. Air for the inside of the sensor also seeps in along the lead, so it must not be soaked in oil or solder flux.",
+   "fails": "It melts when it slips from its clip and touches the pipe.",
+   "with": [
+    "ex_o2f_body"
+   ],
+   "wire": [
+    "o2f"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "ex_o2r_body": {
+   "name": "Oxygen sensor, rear: body",
+   "group": "Oxygen sensors",
+   "what": "Steel plug with a thread, a hexagon and a long shell, screwed in in the pipe just behind the catalyst.",
+   "how": "The shell holds the ceramic finger and leads outside air to the inside of it. Rich gas makes the sensor give close to 1 volt, lean gas close to 0. The computer compares it with the front one to judge the catalyst.",
+   "fails": "A dead sensor lights the warning lamp, but the engine runs as before.",
+   "specs": [
+    [
+     "Tightening torque",
+     "30–49 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_o2r_element",
+    "ex_o2r_heater",
+    "ex_o2r_lead",
+    "ex_o2r_tube",
+    "ex_mid_pipe"
+   ],
+   "wire": [
+    "o2r"
+   ],
+   "off": [
+    0.552,
+    0.0,
+    0.834
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_o2r_tube": {
+   "name": "Oxygen sensor, rear: guard tube",
+   "group": "Oxygen sensors",
+   "what": "Two thin steel tubes with holes, one inside the other, over the tip of the sensor.",
+   "how": "The gas finds its way through the holes, but drops of water and flakes of soot do not hit the hot ceramic, which would crack.",
+   "with": [
+    "ex_o2r_body",
+    "ex_o2r_element"
+   ],
+   "ride": "ex_o2r_body",
+   "off": [
+    -0.552,
+    0.0,
+    -0.834
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_o2r_element": {
+   "name": "Oxygen sensor, rear: ceramic finger",
+   "group": "Oxygen sensors",
+   "what": "Hollow finger of zirconia ceramic, with a thin platinum skin inside and outside.",
+   "how": "Outside it stands in the exhaust gas, inside there is plain air. When hot, the ceramic lets oxygen ions through, and the difference in oxygen between the two sides makes a voltage. The voltage jumps just where fuel and air are in the right ratio.",
+   "fails": "Silicone sealer, lead or burnt oil seal the platinum skin, and the voltage no longer moves.",
+   "with": [
+    "ex_o2r_body",
+    "ex_o2r_heater"
+   ],
+   "wire": [
+    "o2r"
+   ],
+   "off": [
+    -0.552,
+    0.0,
+    -0.834
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_o2r_heater": {
+   "name": "Oxygen sensor, rear: heater",
+   "group": "Oxygen sensors",
+   "what": "Ceramic rod with a heating wire inside the finger.",
+   "how": "The ceramic only works when very hot. The rod warms it from inside after a cold start and at idle, when the exhaust gas alone is not hot enough. On 1996 cars it is on whenever the ignition is, on 1997 cars the computer switches it.",
+   "fails": "A broken heating wire sets a heater fault code; the sensor then works only after a long drive.",
+   "specs": [
+    [
+     "Heater resistance at 20 °C",
+     "13 Ω",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_o2r_element",
+    "ex_o2r_body"
+   ],
+   "wire": [
+    "o2r"
+   ],
+   "off": [
+    0.552,
+    0.0,
+    0.834
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_o2r_lead": {
+   "name": "Oxygen sensor, rear: lead and plug",
+   "group": "Oxygen sensors",
+   "what": "Sleeved lead with four wires and a grey plug.",
+   "how": "Two wires feed the heater, one carries the signal and one is its ground. Air for the inside of the sensor also seeps in along the lead, so it must not be soaked in oil or solder flux.",
+   "fails": "It melts when it slips from its clip and touches the pipe.",
+   "with": [
+    "ex_o2r_body"
+   ],
+   "wire": [
+    "o2r"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "ex_mid_pipe": {
+   "name": "Rear pipe",
+   "group": "Rear pipe",
+   "what": "Pipe from the catalyst past the propeller shaft and the left side of the differential to the silencer.",
+   "how": "It runs left of the shaft because the power plant frame needs the right side. Behind the axle it rises and turns into the left end of the silencer. The rods welded on it hang in rubber rings.",
+   "fails": "It rusts through at the bend behind the axle, where water stays.",
+   "with": [
+    "ex_gasket_cat_rear",
+    "ex_cat_nuts_rear",
+    "ex_resonator",
+    "ex_silencer_shell",
+    "ex_o2r_body",
+    "ex_hanger_front",
+    "ex_hanger_mid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "measured"
+  },
+  "ex_resonator": {
+   "name": "Front silencer",
+   "group": "Rear pipe",
+   "what": "Slim round can in the rear pipe behind the catalyst.",
+   "how": "The pipe runs straight through it, but its wall is full of small holes. Sound goes through the holes into the packing round it and dies away as heat, while the gas flows on without hindrance. It takes off the high, sharp notes.",
+   "with": [
+    "ex_resonator_core",
+    "ex_mid_pipe",
+    "ex_silencer_shell"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_resonator_core": {
+   "name": "Front silencer: pipe and packing",
+   "group": "Rear pipe",
+   "what": "Pipe with rows of holes and the heat-proof wool round it.",
+   "how": "High notes shake the air in the holes. The wool brakes that movement and turns it into heat. Low notes pass; the main silencer deals with them.",
+   "fails": "The wool burns out or gets wet, and the exhaust becomes louder.",
+   "with": [
+    "ex_resonator",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_mid_pipe_shield": {
+   "name": "Heat shield at the differential",
+   "group": "Rear pipe",
+   "what": "Thin steel half shell on the rear pipe, held by two band clamps.",
+   "how": "The pipe passes close to the differential and the rubber boots of the left half shaft. The shield leaves an air gap and keeps the heat off them.",
+   "fails": "The bands rust and the shell rattles at certain speeds.",
+   "with": [
+    "ex_mid_pipe"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_silencer_shell": {
+   "name": "Main silencer",
+   "group": "Main silencer",
+   "what": "Steel drum lying across the car behind the rear axle.",
+   "how": "Inside are three chambers with pipes that overlap. The gas must turn round twice before it can leave, and the chambers are tuned so that sound waves meet their own echo and cancel. Low engine notes are taken out here.",
+   "fails": "On short trips water stays inside and rusts it from within, first at the lowest seam.",
+   "with": [
+    "ex_silencer_baffles",
+    "ex_silencer_tube_in",
+    "ex_silencer_tube_mid",
+    "ex_silencer_tube_out",
+    "ex_mid_pipe",
+    "ex_tail_pipe",
+    "ex_hanger_silencer_l",
+    "ex_hanger_silencer_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "measured"
+  },
+  "ex_silencer_baffles": {
+   "name": "Silencer: inner walls",
+   "group": "Main silencer",
+   "what": "Two pressed walls that divide the drum into three chambers and carry the inner pipes.",
+   "how": "Holes in them join the chambers. Chamber length and hole size decide which notes are weakened. They also stop the drum from ringing.",
+   "fails": "A wall that has come loose rattles like stones in a tin.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_tube_in",
+    "ex_silencer_tube_mid",
+    "ex_silencer_tube_out"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_silencer_tube_in": {
+   "name": "Silencer: inlet pipe",
+   "group": "Main silencer",
+   "what": "Pipe from the left end through both walls to the right-hand chamber. Its middle part has many small holes.",
+   "how": "It carries the gas to the far end. On the way some of it, and most of the sound, spreads through the holes into the middle chamber.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_baffles",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_silencer_tube_mid": {
+   "name": "Silencer: return pipe",
+   "group": "Main silencer",
+   "what": "Pipe that joins the right-hand chamber with the left-hand one. Its middle part has many small holes.",
+   "how": "In the right-hand chamber the gas turns round and comes back through this pipe. The turn breaks up the pulses of the single cylinders.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_baffles"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_silencer_tube_out": {
+   "name": "Silencer: outlet pipe",
+   "group": "Main silencer",
+   "what": "Pipe from the left-hand chamber out through the right end. Its middle part has many small holes.",
+   "how": "After the second turn the gas leaves through this pipe to the tail pipe. By now the pulses have become an almost even stream.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_baffles",
+    "ex_tail_pipe"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_tail_pipe": {
+   "name": "Tail pipe",
+   "group": "Main silencer",
+   "what": "Pipe from the right end of the silencer, bent to the rear, with a wider end piece in the cut-out of the bumper.",
+   "how": "It leads the gas out behind the car, so that none is drawn up under the boot. White vapour from it on a cold morning is water from burnt petrol.",
+   "fails": "It could break off at the silencer; Mazda issued a repair notice with a stiffening plate.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_silencer_tube_out",
+    "ex_tail_stiffener",
+    "ex_hanger_tail"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "measured"
+  },
+  "ex_tail_stiffener": {
+   "name": "Tail pipe stiffener",
+   "group": "Main silencer",
+   "what": "Small welded plate between the end of the silencer and the tail pipe.",
+   "how": "The tail pipe sticks out and shakes. Without the plate all bending falls on one weld. The plate spreads it over the end wall.",
+   "with": [
+    "ex_tail_pipe",
+    "ex_silencer_shell"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "ex_silencer_hooks": {
+   "name": "Silencer hooks",
+   "group": "Main silencer",
+   "what": "Bent steel rods welded to the ends of the silencer and to the tail pipe.",
+   "how": "Each rod has a collar at its end, over which the rubber ring is pushed. The collar keeps the ring from walking off.",
+   "with": [
+    "ex_silencer_shell",
+    "ex_hanger_silencer_l",
+    "ex_hanger_silencer_r",
+    "ex_hanger_tail"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_hanger_front": {
+   "name": "Exhaust rubber, front",
+   "group": "Exhaust hangers",
+   "what": "Rubber block with two holes: the lower one sits on a rod of the exhaust, the upper one on a hook of the body. This one is behind the catalyst.",
+   "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
+   "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
+   "with": [
+    "ex_hanger_front_hook",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_hanger_front_hook": {
+   "name": "Body hook, front",
+   "group": "Exhaust hangers",
+   "what": "Bent rod on a small plate bolted to the underside of the body, behind the catalyst.",
+   "how": "It carries its share of the weight of the exhaust through the rubber. The rod points the way the exhaust grows, so the rubber can slide a little.",
+   "with": [
+    "ex_hanger_front"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_hanger_mid": {
+   "name": "Exhaust rubber, middle",
+   "group": "Exhaust hangers",
+   "what": "Rubber block with two holes: the lower one sits on a rod of the exhaust, the upper one on a hook of the body. This one is beside the front silencer.",
+   "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
+   "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
+   "with": [
+    "ex_hanger_mid_hook",
+    "ex_mid_pipe"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_hanger_mid_hook": {
+   "name": "Body hook, middle",
+   "group": "Exhaust hangers",
+   "what": "Bent rod on a small plate bolted to the underside of the body, beside the front silencer.",
+   "how": "It carries its share of the weight of the exhaust through the rubber. The rod points the way the exhaust grows, so the rubber can slide a little.",
+   "with": [
+    "ex_hanger_mid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_hanger_silencer_l": {
+   "name": "Exhaust rubber, silencer left",
+   "group": "Exhaust hangers",
+   "what": "Rubber block with two holes: the lower one sits on a rod of the exhaust, the upper one on a hook of the body. This one is at the left end of the silencer.",
+   "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
+   "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
+   "with": [
+    "ex_hanger_silencer_l_hook",
+    "ex_silencer_hooks"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_hanger_silencer_l_hook": {
+   "name": "Body hook, silencer left",
+   "group": "Exhaust hangers",
+   "what": "Bent rod on a small plate bolted to the underside of the body, at the left end of the silencer.",
+   "how": "It carries its share of the weight of the exhaust through the rubber. The rod points the way the exhaust grows, so the rubber can slide a little.",
+   "with": [
+    "ex_hanger_silencer_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_hanger_silencer_r": {
+   "name": "Exhaust rubber, silencer right",
+   "group": "Exhaust hangers",
+   "what": "Rubber block with two holes: the lower one sits on a rod of the exhaust, the upper one on a hook of the body. This one is at the right end of the silencer.",
+   "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
+   "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
+   "with": [
+    "ex_hanger_silencer_r_hook",
+    "ex_silencer_hooks"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_hanger_silencer_r_hook": {
+   "name": "Body hook, silencer right",
+   "group": "Exhaust hangers",
+   "what": "Bent rod on a small plate bolted to the underside of the body, at the right end of the silencer.",
+   "how": "It carries its share of the weight of the exhaust through the rubber. The rod points the way the exhaust grows, so the rubber can slide a little.",
+   "with": [
+    "ex_hanger_silencer_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_hanger_tail": {
+   "name": "Exhaust rubber, tail pipe",
+   "group": "Exhaust hangers",
+   "what": "Rubber block with two holes: the lower one sits on a rod of the exhaust, the upper one on a hook of the body. This one is at the tail pipe.",
+   "how": "The exhaust moves with the engine and grows longer when hot. The rubber lets it swing and keeps its shaking out of the body. The slots in the block make it softer.",
+   "fails": "The rubber cracks at the holes. Then the exhaust knocks against the floor over bumps.",
+   "with": [
+    "ex_hanger_tail_hook",
+    "ex_silencer_hooks"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_hanger_tail_hook": {
+   "name": "Body hook, tail pipe",
+   "group": "Exhaust hangers",
+   "what": "Bent rod on a small plate bolted to the underside of the body, at the tail pipe.",
+   "how": "It carries its share of the weight of the exhaust through the rubber. The rod points the way the exhaust grows, so the rubber can slide a little.",
+   "with": [
+    "ex_hanger_tail"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_shield_tunnel": {
+   "name": "Heat shield in the tunnel",
+   "group": "Heat shields",
+   "what": "Ribbed thin sheet under the tunnel, above the catalyst.",
+   "how": "The catalyst is the hottest part under the floor. The sheet reflects its heat and leaves a layer of air, so the carpet and the console above stay cool. The ribs keep the thin sheet from drumming.",
+   "fails": "The bolt holes rust out and the sheet hums or scrapes.",
+   "with": [
+    "ex_cat_shield_upper",
+    "ex_cat_shell"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_shield_silencer": {
+   "name": "Heat shield above the silencer",
+   "group": "Heat shields",
+   "what": "Thin pressed sheet under the boot floor, above the main silencer.",
+   "how": "It keeps the heat of the silencer from the boot floor, the spare wheel and the luggage.",
+   "with": [
+    "ex_silencer_shell"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_tank_lower": {
+   "name": "Fuel tank, lower half",
+   "group": "Fuel tank",
+   "what": "Pressed steel shell with a sump in front, a wide flange and the drain plug. The sump has two lobes; propeller shaft and power plant frame pass between them. The tank lies tilted behind the seats, ahead of the rear axle.",
+   "how": "Fuel runs forward down the slope to the sump, so the pump finds it even when the tank is nearly empty. There, between the axles, the weight of the fuel changes the balance of the car little. There are no straps: bolts through the flange hold the tank to the body.",
+   "fails": "Rust starts on the flange where dirt lies. To take the tank out, silencer and power plant frame come off and the rear crossmember is lowered.",
+   "specs": [
+    [
+     "Capacity",
+     "48 litres (12.7 US gal)",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Flange bolts",
+     "21–30 Nm",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Volume of this model",
+     "about 44 litres: the shape beside the shaft is read from drawings",
+     "computed from the model"
+    ]
+   ],
+   "with": [
+    "ex_tank_upper",
+    "ex_tank_plates",
+    "ex_tank_baffle_c",
+    "ex_tank_baffle_r",
+    "ex_tank_reservoir"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_tank_upper": {
+   "name": "Fuel tank, upper half",
+   "group": "Fuel tank",
+   "what": "Domed upper shell with the opening for the pump, the hole for the vapour valve, the filler port and a vent pipe.",
+   "how": "It is welded to the lower half all round. The dome keeps an air space above the fuel, so that warm fuel can expand and vapour can leave without liquid. The pump is reached from the cabin through a cover behind the seats.",
+   "with": [
+    "ex_tank_lower",
+    "ex_pump_plate",
+    "ex_vapor_valve",
+    "ex_filler_hose",
+    "ex_breather_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_tank_baffle_r": {
+   "name": "Tank baffle, right",
+   "group": "Fuel tank",
+   "what": "Upright steel wall with holes inside the tank.",
+   "how": "In a bend the fuel wants to rush to one side. The wall slows it and lets it through the holes only gradually. That keeps fuel at the pump and stops the slapping noise.",
+   "with": [
+    "ex_tank_lower",
+    "ex_tank_upper"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_tank_baffle_c": {
+   "name": "Tank baffle, middle",
+   "group": "Fuel tank",
+   "what": "Upright steel wall with holes inside the tank.",
+   "how": "In a bend the fuel wants to rush to one side. The wall slows it and lets it through the holes only gradually. That keeps fuel at the pump and stops the slapping noise.",
+   "with": [
+    "ex_tank_lower",
+    "ex_tank_upper"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_tank_reservoir": {
+   "name": "Tank reservoir",
+   "group": "Fuel tank",
+   "what": "Low open box in the sump round the foot of the fuel pump.",
+   "how": "Fuel that has come in stays there in a bend or on a slope. The return pipe also ends here, so warm fuel from the engine is used again first.",
+   "with": [
+    "ex_tank_lower",
+    "ex_pump_strainer",
+    "ex_pump_carrier"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_tank_plates": {
+   "name": "Tank bolts and plates",
+   "group": "Fuel tank",
+   "what": "M8 bolts through the tank flange, the front ones with small steel plates under their heads.",
+   "how": "The plates spread the force of the bolts, so the thin flange does not bend. The bolts go up into nuts in the body.",
+   "specs": [
+    [
+     "Tightening torque",
+     "21–30 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_tank_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_tank_pad": {
+   "name": "Tank foam strip",
+   "group": "Fuel tank",
+   "what": "Strip of foam glued on top of the tank.",
+   "how": "The tank lies close under the floor sheet behind the seats. The foam fills the gap at one place, so that the thin sheets cannot drum or rub on each other.",
+   "with": [
+    "ex_tank_upper"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "ex_pump_plate": {
+   "name": "Pump cover plate",
+   "group": "Fuel pump and sender",
+   "what": "Oval zinc-plated plate on top of the tank with two pipe ends and the white electric plug.",
+   "how": "All of the pump and the fuel gauge sender hang from this plate. One pipe takes fuel to the filter, the other brings back what the engine did not use. The plug carries pump current, sender signal and ground.",
+   "fails": "Smell of petrol in the cabin points to the gasket or the hoses here.",
+   "with": [
+    "ex_pump_gasket",
+    "ex_pump_screws",
+    "ex_pump_carrier",
+    "ex_hose_pump_feed",
+    "ex_hose_pump_return"
+   ],
+   "wire": [
+    "pump",
+    "fuels"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_pump_gasket": {
+   "name": "Pump plate gasket",
+   "group": "Fuel pump and sender",
+   "what": "Rubber ring between the plate and the tank.",
+   "how": "It keeps fuel and vapour in the tank. Ten screws press it evenly.",
+   "fails": "It swells once it has been in fuel; a new one is needed after each removal.",
+   "with": [
+    "ex_pump_plate",
+    "ex_tank_upper"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_pump_screws": {
+   "name": "Pump plate screws",
+   "group": "Fuel pump and sender",
+   "what": "Ten small screws round the edge of the plate.",
+   "how": "They are tightened crosswise, a little at a time, so that the plate stays flat and the rubber seals all round.",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.9–10.7 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_pump_plate",
+    "ex_pump_gasket"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_pump_carrier": {
+   "name": "Pump carrier and pipes",
+   "group": "Fuel pump and sender",
+   "what": "Steel channel from the plate down to the sump, with the feed and return pipes beside it.",
+   "how": "It holds the pump low in the sump, leaning forward to follow the tank. Steel pipes lead the fuel from the pump to the plate and back.",
+   "with": [
+    "ex_pump_plate",
+    "ex_pump_case",
+    "ex_pump_cushion",
+    "ex_tank_reservoir"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_pump_case": {
+   "name": "Fuel pump, case",
+   "group": "Fuel pump and sender",
+   "what": "Small metal cylinder in the sump, standing in the fuel.",
+   "how": "The electric pump runs whenever the engine turns. It draws fuel in at the bottom, pushes it past its own motor and out at the top. It always delivers more than the engine needs; the pressure regulator sends the rest back. Fuel cools the motor from inside.",
+   "fails": "A worn pump whines and loses pressure at high speed. Driving with a nearly empty tank wears it faster.",
+   "specs": [
+    [
+     "Greatest pressure",
+     "480–660 kPa (70–95 psi)",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Pressure at the engine, idling",
+     "216–264 kPa",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_pump_rotor",
+    "ex_pump_impeller",
+    "ex_pump_cap",
+    "ex_pump_magnets",
+    "ex_pump_strainer"
+   ],
+   "wire": [
+    "pump"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_pump_magnets": {
+   "name": "Fuel pump, magnets",
+   "group": "Fuel pump and sender",
+   "what": "Two curved permanent magnets glued inside the case.",
+   "how": "Their field pushes against the current in the rotor windings and turns the rotor.",
+   "with": [
+    "ex_pump_case",
+    "ex_pump_rotor"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "ex_pump_cap": {
+   "name": "Fuel pump, end cap",
+   "group": "Fuel pump and sender",
+   "what": "Black plastic cap with the outlet, the terminals and the brushes.",
+   "how": "Two spring-loaded carbon brushes in it lead the current to the rotor. A ball valve in the outlet shuts when the pump stops and keeps the pressure in the line, so the hot engine starts at once.",
+   "fails": "A leaking valve lets the pressure fall, and the engine must be cranked longer.",
+   "with": [
+    "ex_pump_case",
+    "ex_pump_rotor",
+    "ex_pump_wires"
+   ],
+   "wire": [
+    "pump"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "ex_pump_rotor": {
+   "name": "Fuel pump, rotor",
+   "group": "Fuel pump and sender",
+   "what": "Shaft with eight wound iron teeth and a copper commutator.",
+   "how": "The commutator switches the current from tooth to tooth so that the push always goes the same way round. The shaft drives the impeller at its lower end.",
+   "with": [
+    "ex_pump_magnets",
+    "ex_pump_impeller",
+    "ex_pump_cap"
+   ],
+   "wire": [
+    "pump"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1,
+    "axis": [
+     0.0,
+     0.2669,
+     0.9637
+    ],
+    "at": [
+     0.098,
+     1.9118,
+     0.3333
+    ]
+   },
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "ex_pump_impeller": {
+   "name": "Fuel pump, impeller",
+   "group": "Fuel pump and sender",
+   "what": "Flat plastic wheel with small vanes round its edge, below the motor.",
+   "how": "The vanes drag the fuel round a channel and raise its pressure step by step. It has no parts that rub on each other, so it runs quietly.",
+   "with": [
+    "ex_pump_rotor",
+    "ex_pump_case",
+    "ex_pump_strainer"
+   ],
+   "wire": [
+    "pump"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1,
+    "axis": [
+     0.0,
+     0.2669,
+     0.9637
+    ],
+    "at": [
+     0.098,
+     1.9118,
+     0.3333
+    ]
+   },
+   "off": [
+    0.0,
+    -0.271,
+    -0.963
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "ex_pump_strainer": {
+   "name": "Pump strainer",
+   "group": "Fuel pump and sender",
+   "what": "Bag of fine cloth on the inlet of the pump, lying on the floor of the sump.",
+   "how": "It holds back rust and dirt before the pump. Lying flat on the lowest place, it still draws fuel when little is left. The cloth lets water pass less easily than petrol.",
+   "fails": "Clogged with rust it starves the pump: the car cuts out at speed and runs again after a rest.",
+   "with": [
+    "ex_pump_case",
+    "ex_pump_cushion",
+    "ex_tank_reservoir"
+   ],
+   "off": [
+    0.0,
+    -0.271,
+    -0.963
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_pump_cushion": {
+   "name": "Pump rubber foot",
+   "group": "Fuel pump and sender",
+   "what": "Rubber ring under the pump, on the foot of the carrier.",
+   "how": "It takes the weight of the pump and keeps its hum from the tank, which would act as a sounding board.",
+   "with": [
+    "ex_pump_case",
+    "ex_pump_carrier"
+   ],
+   "off": [
+    0.0,
+    -0.271,
+    -0.963
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "ex_pump_wires": {
+   "name": "Wires inside the tank",
+   "group": "Fuel pump and sender",
+   "what": "Four wires from the plug to the pump and to the sender.",
+   "how": "They hang in the fuel. That is safe, because without air there is nothing to burn with, and above the fuel the vapour is far too rich to catch fire.",
+   "fails": "A burnt connector here is a common cause of a weak pump.",
+   "with": [
+    "ex_pump_plate",
+    "ex_pump_cap",
+    "ex_sender_body"
+   ],
+   "wire": [
+    "pump",
+    "fuels"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_sender_body": {
+   "name": "Fuel gauge sender",
+   "group": "Fuel pump and sender",
+   "what": "Small housing on its own strap under the plate, with the pivot of the float arm.",
+   "how": "It changes the fuel level into an electric resistance. The gauge in the dashboard sends a small current through it: much resistance means empty, little means full.",
+   "specs": [
+    [
+     "Resistance, full",
+     "7 Ω",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Resistance, half",
+     "33 Ω",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Resistance, empty",
+     "95 Ω",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_sender_card",
+    "ex_sender_float",
+    "ex_pump_plate"
+   ],
+   "wire": [
+    "fuels",
+    "g_fl"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_sender_card": {
+   "name": "Resistor card",
+   "group": "Fuel pump and sender",
+   "what": "Ceramic card with fine contact strips in an arc.",
+   "how": "A brass finger on the float arm slides over the strips. Each strip is another point on the resistance, so the value changes in small steps as the arm moves.",
+   "fails": "Worn or dirty strips make the needle jump or drop to empty.",
+   "with": [
+    "ex_sender_body",
+    "ex_sender_float"
+   ],
+   "wire": [
+    "fuels"
+   ],
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_sender_float": {
+   "name": "Float and arm",
+   "group": "Fuel pump and sender",
+   "what": "Bent wire arm with a block of closed plastic foam at its end.",
+   "how": "The float rides on the surface of the fuel and lifts the arm. The model shows it at its lowest place, with the tank empty. The arm turns the contact finger over the resistor card.",
+   "fails": "A bent arm makes the gauge read wrong over the whole range.",
+   "with": [
+    "ex_sender_body",
+    "ex_sender_card"
+   ],
+   "wire": [
+    "fuels"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "fuel",
+    "axis": [
+     0.0,
+     -0.9637,
+     0.2669
+    ],
+    "at": [
+     0.056,
+     1.9773,
+     0.4521
+    ],
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "off": [
+    0.0,
+    0.271,
+    0.963
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ex_vapor_valve": {
+   "name": "Fuel vapour valve",
+   "group": "Fuel vapour",
+   "what": "Round metal valve in the top of the tank, held by three small screws.",
+   "how": "Vapour leaves through it to the charcoal canister. A float inside shuts it when liquid fuel comes up, in a sharp bend or if the car lies on its roof.",
+   "specs": [
+    [
+     "Screws",
+     "1.1–1.6 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_tank_upper",
+    "ex_hose_vapor",
+    "ex_check_valve"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_check_valve": {
+   "name": "Two-way valve",
+   "group": "Fuel vapour",
+   "what": "Small plastic valve on the tank in the vapour line to the front.",
+   "how": "It holds a slight pressure in the tank and lets vapour go to the canister only above it. When the fuel cools and shrinks, it opens the other way and lets air back in, so the tank does not collapse.",
+   "specs": [
+    [
+     "Opens at side A",
+     "15 mm Hg",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Opens at side B",
+     "44 mm Hg",
+     "Mazda manual, 1996"
+    ],
+    [
+     "Bolt",
+     "4.0–5.8 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_vapor_valve",
+    "ex_hose_vapor",
+    "ex_hose_evap_tank"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_hose_vapor": {
+   "name": "Vapour hose on the tank",
+   "group": "Fuel vapour",
+   "what": "Short bent hose from the vapour valve to the two-way valve.",
+   "how": "It carries fuel vapour, not liquid. It is made of a rubber that petrol does not soften.",
+   "with": [
+    "ex_vapor_valve",
+    "ex_check_valve"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_evap_tank": {
+   "name": "Vapour hose to the line",
+   "group": "Fuel vapour",
+   "what": "Hose from the two-way valve to the steel vapour line.",
+   "how": "It leads the vapour to the line that runs under the floor to the canister in the engine bay. Spring clips hold it.",
+   "with": [
+    "ex_check_valve",
+    "ex_line_evap"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_line_evap": {
+   "name": "Vapour line",
+   "group": "Fuel vapour",
+   "what": "Steel pipe from the tank under the right floor to the engine bay.",
+   "how": "Vapour goes through it to the charcoal canister and is stored there. When the engine runs warm, the purge valve lets the intake draw it in and burn it.",
+   "fails": "A rusted hole here sets the evaporative system fault code on this car.",
+   "with": [
+    "ex_hose_evap_tank",
+    "ex_line_clips",
+    "ex_hose_evap_front"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_hose_evap_front": {
+   "name": "Vapour hose, front",
+   "group": "Fuel vapour",
+   "what": "Hose from the vapour line towards the charcoal canister.",
+   "how": "It joins the steel line on the body to the canister side of the vapour system and takes up small movements.",
+   "with": [
+    "ex_line_evap"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "ex_filler_neck": {
+   "name": "Filler neck",
+   "group": "Fuel filler",
+   "what": "Bent steel pipe under the fuel door on the left rear wing, with a thin vent pipe beside it.",
+   "how": "Fuel runs down through the wide pipe, and the air it pushes out of the tank comes up through the thin one. When fuel reaches the vent, the nozzle shuts off. The disc round the top catches drips.",
+   "fails": "A blocked vent makes the nozzle click off again and again.",
+   "specs": [
+    [
+     "Lower bolt",
+     "2.5–3.5 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_filler_cap",
+    "ex_filler_flap",
+    "ex_filler_hose",
+    "ex_breather_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "measured"
+  },
+  "ex_filler_flap": {
+   "name": "Filler flap",
+   "group": "Fuel filler",
+   "what": "Plate with a small opening and a sprung flap inside the neck.",
+   "how": "Only the narrow nozzle for unleaded petrol fits through the opening. Leaded petrol would ruin the catalyst. The spring shuts the flap when the nozzle is pulled out.",
+   "with": [
+    "ex_filler_neck",
+    "ex_filler_cap"
+   ],
+   "off": [
+    0.199,
+    0.09,
+    0.976
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_filler_cap": {
+   "name": "Fuel cap",
+   "group": "Fuel filler",
+   "what": "Black plastic screw cap with a ratchet, under the fuel door.",
+   "how": "The ratchet clicks when the seal is tight enough and stops anyone from overtightening it. A valve in the cap lets air in if the pressure in the tank falls too low.",
+   "fails": "A cracked seal ring lets vapour out and sets a leak code.",
+   "with": [
+    "ex_filler_neck"
+   ],
+   "off": [
+    0.199,
+    0.09,
+    0.976
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_filler_hose": {
+   "name": "Filler hose",
+   "group": "Fuel filler",
+   "what": "Thick rubber hose between the tank and the filler neck, with a screw clamp at each end.",
+   "how": "The tank is bolted to the floor and the neck to the wing. The hose takes up the movement between them.",
+   "fails": "It hardens and cracks with age, and the car smells of petrol after filling up.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "35 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_tank_upper",
+    "ex_filler_neck",
+    "ex_filler_guard"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_breather_hose": {
+   "name": "Filler vent hose",
+   "group": "Fuel filler",
+   "what": "Thin hose beside the filler hose, from the top of the tank to the neck.",
+   "how": "While the tank is being filled, the air inside leaves through it. Without it the fuel would gurgle and spit back.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_tank_upper",
+    "ex_filler_neck"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_filler_guard": {
+   "name": "Filler hose guard",
+   "group": "Fuel filler",
+   "what": "Pressed steel bracket below the filler hose.",
+   "how": "It shields the hose from stones and supports it where it crosses the frame rail.",
+   "with": [
+    "ex_filler_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_fuel_filter": {
+   "name": "Fuel filter",
+   "group": "Fuel filter and lines",
+   "what": "Black steel can lying across the car ahead of the tank, on the right side.",
+   "how": "All fuel for the engine passes through it under pressure. It holds back dirt that would clog the fine holes of the injectors.",
+   "fails": "A clogged filter shows as loss of power on long climbs or at full throttle.",
+   "specs": [
+    [
+     "Bracket bolts",
+     "7.9–10.7 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_fuel_filter_element",
+    "ex_fuel_filter_bracket",
+    "ex_hose_filter_in",
+    "ex_hose_filter_out",
+    "ex_fuel_filter_cover"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_fuel_filter_element": {
+   "name": "Fuel filter, paper",
+   "group": "Fuel filter and lines",
+   "what": "Pleated paper between two end discs inside the can.",
+   "how": "The fuel enters round the outside and goes inward through the paper to the pipe in the middle. The pleats give much surface in a small can.",
+   "fails": "It cannot be cleaned; the whole can is changed.",
+   "with": [
+    "ex_fuel_filter"
+   ],
+   "off": [
+    -0.995,
+    0.0,
+    0.1
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "ex_fuel_filter_bracket": {
+   "name": "Fuel filter bracket",
+   "group": "Fuel filter and lines",
+   "what": "Steel band with a plate, bolted to the wall behind the seats from below.",
+   "how": "It holds the filter clear of the tank and the prop shaft and connects its case to the body, so no static charge builds up.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9–10.7 Nm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_fuel_filter"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ex_fuel_filter_cover": {
+   "name": "Fuel filter cover",
+   "group": "Fuel filter and lines",
+   "what": "Ribbed sheet under the filter and its hoses.",
+   "how": "It keeps stones and salt water off the filter and the hoses, which hold fuel under pressure.",
+   "with": [
+    "ex_fuel_filter",
+    "ex_hose_filter_in",
+    "ex_hose_filter_out"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_line_feed": {
+   "name": "Fuel pipe, tank to filter",
+   "group": "Fuel filter and lines",
+   "what": "Steel pipe from the pump over the tank and down its right front corner to the filter.",
+   "how": "It carries fuel straight from the pump at full pressure. It passes the floor through a rubber grommet, so it cannot chafe.",
+   "with": [
+    "ex_hose_pump_feed",
+    "ex_hose_filter_in",
+    "ex_line_clips"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_line_supply": {
+   "name": "Fuel line to the engine",
+   "group": "Fuel filter and lines",
+   "what": "Steel pipe from the filter forward under the right floor, up the front wall and into the engine bay.",
+   "how": "It takes filtered fuel to the fuel rail. It runs beside the frame rail, away from the exhaust, which lies on the other side of the tunnel.",
+   "fails": "Road salt eats it at the plastic clips. The pressure must be let off before the line is opened.",
+   "specs": [
+    [
+     "Pressure with the regulator hose on, idling",
+     "216–264 kPa",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_hose_filter_out",
+    "ex_hose_rail_supply",
+    "ex_line_clips"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_line_return": {
+   "name": "Fuel return line",
+   "group": "Fuel filter and lines",
+   "what": "Thinner steel pipe from the engine bay back to the tank, beside the supply line.",
+   "how": "The regulator on the rail lets surplus fuel go back through it with almost no pressure. The steady flow keeps the rail cool and free of bubbles.",
+   "with": [
+    "ex_hose_rail_return",
+    "ex_hose_pump_return",
+    "ex_line_clips"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_line_clips": {
+   "name": "Line clips and grommet",
+   "group": "Fuel filter and lines",
+   "what": "Plastic clips that hold the pipes under the floor and in the engine bay, and the rubber grommet beside the tank.",
+   "how": "They keep the pipes apart from each other and from the body, so that they do not rattle or rub through.",
+   "with": [
+    "ex_line_supply",
+    "ex_line_return",
+    "ex_line_evap"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "ex_hose_filter_in": {
+   "name": "Hose, pipe to filter",
+   "group": "Fuel filter and lines",
+   "what": "Short hose from the tank pipe to the inlet of the filter.",
+   "how": "It bridges the gap between the pipe on the body and the filter, so the filter can be changed without bending a pipe. Spring clips hold both ends.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_line_feed",
+    "ex_fuel_filter"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_filter_out": {
+   "name": "Hose, filter to line",
+   "group": "Fuel filter and lines",
+   "what": "Hose from the bent outlet pipe of the filter to the line under the floor.",
+   "how": "It carries clean fuel at full pressure. The loop lets the filter come down on its hoses for changing.",
+   "fails": "Old hoses sweat fuel at the clips.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_fuel_filter",
+    "ex_line_supply"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_pump_feed": {
+   "name": "Hose, pump to pipe",
+   "group": "Fuel filter and lines",
+   "what": "Hose from the pump plate to the steel pipe on the tank.",
+   "how": "It carries the full pump pressure. It is reached through the cover behind the seats.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_pump_plate",
+    "ex_line_feed"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_pump_return": {
+   "name": "Hose, return to pump plate",
+   "group": "Fuel filter and lines",
+   "what": "Hose from the return line to the second pipe on the pump plate.",
+   "how": "Through it the surplus fuel flows back into the tank, down to the reservoir at the foot of the pump.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_pump_plate",
+    "ex_line_return"
+   ],
+   "off": [
+    0.0,
+    -0.19,
+    0.982
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_rail_supply": {
+   "name": "Hose, line to fuel rail",
+   "group": "Fuel filter and lines",
+   "what": "Hose in the engine bay between the steel line on the body and the fuel pipe on the engine.",
+   "how": "The engine moves on its mounts, the body does not. The hose takes up that movement while it holds the full fuel pressure.",
+   "fails": "A crack here sprays fuel on a hot engine. It should be changed when it feels hard.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_line_supply"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_hose_rail_return": {
+   "name": "Hose, engine to return line",
+   "group": "Fuel filter and lines",
+   "what": "Hose in the engine bay from the engine's return pipe to the steel line.",
+   "how": "Fuel that the regulator let go starts its way back to the tank here. There is little pressure in it.",
+   "specs": [
+    [
+     "Pushed on by at least",
+     "25 mm",
+     "Mazda manual, 1996"
+    ]
+   ],
+   "with": [
+    "ex_line_return"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}
