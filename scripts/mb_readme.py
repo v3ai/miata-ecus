@@ -152,8 +152,7 @@ o.append('**Switch inputs (R20-R22):** the A/C request and clutch switches close
 if any(p['ref'] == 'R28' for p in C.parts):
     o.append('**Throttle position sensor (manual cars):** the 1989-93 manual cars have no throttle position sensor, only '
              'a two-contact switch. The ECU calculates fuel from the MAP sensor, so the car runs without one, but rusEFI '
-             'then flags the throttle sensor as failed and drops closed-loop idle, throttle-based acceleration fuel and '
-             'overrun fuel cut. A 0-5 V sensor fits on the stock wiring, as on rusEFI\'s Hellen NA6 and MRE boards: the '
+             'then flags the throttle sensor as failed and drops closed-loop idle. A 0-5 V sensor fits on the stock wiring, as on rusEFI\'s Hellen NA6 and MRE boards: the '
              'switch plug has three wires, the idle contact (1N), ground (2D) and the full-throttle contact (2L), and a '
              'sensor needs 5 V, ground and a signal. **Board links:** fit R28 (0R 0805) to put the protected 5 V on 1N, '
              'and move the 0R from R29 to R30 so that 2L goes to the TPS input instead of AUX1. Until R28 is fitted, 1N '
@@ -176,8 +175,8 @@ if getattr(M, 'JUMPERS', None):
     o.append('**Injectors (1989-93):** the stock harness has two injectors on each of 2U and 2V (about 1.8 A per wire). R38 and R39 are '
              'not fitted: one daughterboard driver works each wire (INJ1 on 2U, INJ2 on 2V), as on rusEFI\'s and Speeduino\'s boards for these '
              'cars, and rusEFI\'s batch mode opens each wire once per revolution. The INJ3 and INJ4 drivers switch with nothing connected. '
-             'For a car rewired with one wire per injector (new wires to 2Y/2Z) solder a 0R 0805 (or a wire) on R38 and R39; the firmware '
-             'can then be set to sequential. **Never fit R39 on a 1989-93 automatic: 2Z goes to the A/T control unit.** D3/D4 (SMCJ30A, not '
+             "1993 California cars have one wire per injector (Mazda's 1993 diagram: injector 3 on 2Y, injector 4 on 2Z) and need both links, or cylinders 3 and 4 get no fuel; a car rewired that way too: solder a 0R 0805 (or a wire) on R38 and R39; the firmware "
+             'can then be set to sequential. **Never fit R39 on any other 1989-93 automatic: 2Z goes to the A/T control unit there.** D3/D4 (SMCJ30A, not '
              'fitted) are the paired wires\' clamps for a rev 0.9 daughterboard, which does not fit this board.\n')
     o.append('**Tachometer (1989-95):** cavity 2I is the igniter\'s signal into the ECU; the igniter drives the tachometer itself. JP5 '
              'is left open and the firmware has no tach output on these years. Only after a coil-on-plug conversion with the igniter '

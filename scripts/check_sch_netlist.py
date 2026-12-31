@@ -1,4 +1,4 @@
-"""Compare the schematic's exported netlist to design.py, pad by pad."""
+"""Compare the schematic's exported netlist to design.py, pad by pad, and every part's value and LCSC number."""
 import sys, re, collections
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,5 +38,9 @@ for k, v in list(mix.items())[:5]: print('  MERGED', k, v)
 
 import json
 json.dump(FULL, open(sys.argv[1] + '.names.json', 'w'), indent=0)
+import sch_values
+vals = sch_values.differences(txt, design.parts)
+print('parts checked', len(design.parts), 'value or LCSC differences', len(vals))
+for v in vals[:20]: print('  VALUE', v)
 # a release must stop on any difference (reexport.sh, daughter_release.sh)
-sys.exit(1 if bad or extra or mix or split else 0)
+sys.exit(1 if bad or extra or mix or split or vals else 0)

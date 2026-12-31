@@ -1,4 +1,4 @@
-"""Compare an exported motherboard schematic netlist with the year module, pad by pad.
+"""Compare an exported motherboard schematic netlist with the year module, pad by pad, and every part's value and LCSC number.
 usage: check_mb_netlist.py <year module> net.net"""
 import sys, os, re, collections, importlib, json
 sys.path.insert(0, os.path.dirname(__file__))
@@ -23,5 +23,9 @@ for b in bad[:20]: print('  BAD', b)
 for e in extra[:10]: print('  EXTRA', e)
 for k, v in list(mix.items())[:5]: print('  MERGED', k, v)
 json.dump(FULL, open(sys.argv[2] + '.names.json', 'w'), indent=0)
+import sch_values
+vals = sch_values.differences(txt, parts)
+print('parts checked', len(parts), 'value or LCSC differences', len(vals))
+for v in vals[:20]: print('  VALUE', v)
 # a release must stop on any difference (reexport.sh, mb_release.sh)
-sys.exit(1 if bad or extra or mix else 0)
+sys.exit(1 if bad or extra or mix or vals else 0)
