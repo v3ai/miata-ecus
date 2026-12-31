@@ -333,7 +333,9 @@ with `MIATA_REF` and `RUSEFI_LIBS`. The generated footprints are already in `mb/
 The firmware build is described in [`firmware/README.md`](firmware/README.md).
 
 The viewer also holds an electrical simulator of the whole 1996–97 car, stock ECU or ours (`viewer/electrical.html`; the circuit itself is
-`viewer/electrical.js`, checked by `node scripts/test_electrical.mjs`).
+`viewer/electrical.js`, checked by `node scripts/test_electrical.mjs`). Its "Our board" view shows the currents on our 1996–97 board in 3D
+(`viewer/board_*.js`, checked by `node scripts/test_board_flow.mjs`). After a change to that board, rebuild its copper network with
+`python3 scripts/board_flow_net.py <board.kicad_pcb> n9697_`.
 
 The viewer is a static page. To open it, run `cd viewer && python3 -m http.server`, then browse to `http://localhost:8000`.
 `viewer/pcb3d.py` rebuilds its assets from a board; it also needs `trimesh`, `cascadio`, `Pillow` and `gltfpack`.

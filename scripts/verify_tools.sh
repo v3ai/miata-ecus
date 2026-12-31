@@ -86,6 +86,7 @@ draft() {   # <year tag>
 for y in 8993 9495 9697 9900 0105; do draft $y & done; wait
 # the car's circuit behind the viewer's electrical simulator (needs Node 22 or newer)
 if command -v node >/dev/null; then run electrical_simulator node scripts/test_electrical.mjs; else say "$(printf '%-34s %s' electrical_simulator 'NOT RUN')"; fi
+if command -v node >/dev/null; then run board_currents node scripts/test_board_flow.mjs; else say "$(printf '%-34s %s' board_currents 'NOT RUN')"; fi
 say ""
 AFTER=$(cd "$ROOT" && git status --short 2>/dev/null)
 if [ "$BEFORE" = "$AFTER" ]; then say "repository unchanged: yes"; else say "repository unchanged: NO"; echo "$AFTER" | tee -a "$OUT/summary.txt"; exit 1; fi
