@@ -96,7 +96,7 @@ const charge = (pin) => {
     ${t(px(14) + 56, 338, '1 kΩ', { s: 17 })}${t(px(14) + 122, 338, '1N4148', { s: 17, a: 'start' })}`);
 };
 
-const washers = () => svg(170, 'Three M4 washers under the board at the top left hole', `
+const washers = () => svg(170, 'Three M4 washers between the case and the board at the top left hole', `
     <path d="M60 140h150V122h60v18h150" fill="none" stroke-width="5"/>${t(60, 160, 'case', { a: 'start', s: 17 })}
     <g fill="${RED}" stroke="#fff" stroke-width="2"><rect x="206" y="108" width="68" height="13"/><rect x="206" y="95" width="68" height="13"/><rect x="206" y="82" width="68" height="13"/></g>
     <rect x="70" y="68" width="340" height="13" fill="#111"/><rect x="216" y="48" width="48" height="20" rx="5" fill="#fff"/><path d="M232 81v42M248 81v42" stroke-width="2"/>

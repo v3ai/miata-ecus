@@ -15,7 +15,7 @@ VARIANTS = [('Board only', '350.00', ''), ('Complete kit', '550.00', '-kit')]   
 INCLUDED = ('Done before it ships: rusEFI loaded with your year\'s base tune, the on-board wideband controller programmed, '
             'the board tested on the bench, the add-on header fitted, and on 1989–95 the year settings made. It reads your '
             'car\'s own sensors, so there is nothing to add for air temperature')
-YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole) and its lead, a vacuum hose to the intake manifold, '
+YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole), a lead made up for the board\'s Molex Micro-Fit plug (AEM\'s ready-made harness does not fit), a vacuum hose to the intake manifold, '
 KIT_ADDS = ('A Bosch LSU 4.9 sensor with a lead made up for this board, 3 m of 4 mm silicone vacuum hose and a tee, '
             'a 3 m USB cable and case washers. You add ')
 
@@ -29,9 +29,11 @@ NO_CASE = ('<p><strong>This board does not bolt into the stock ECU case.</strong
 
 YEARS = [
     dict(key='8993', years='1989–93', title='Plug-in ECU 1989–93', chassis='NA · 1.6', connector='Stock 48-pin (2 plugs)',
-         fits='1989–93 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN,
-         extra='<p>The 1989–93 manual cars have a throttle switch rather than a throttle position sensor. For closed-loop idle '
-               'and throttle-based acceleration fuel, add a 0–5 V sensor on the stock plug: two 0 Ω links on the board.</p>'),
+         fits='1989–93 MX-5 Miata, manual and manual-swapped (1993 California cars: write to us first)', status='Prototype', tested=NOT_RUN,
+         extra='<p>The 1989–93 manual cars have a throttle switch rather than a throttle position sensor. For closed-loop idle, '
+               'add a 0–5 V sensor on the stock plug: two 0 Ω links on the board.</p>'
+               '<p><strong>1993 California cars</strong> have one wire per injector and need the board set up for that: write to us '
+               'before you order.</p>'),
     dict(key='9495', years='1994–95', title='Plug-in ECU 1994–95', chassis='NA · 1.8', connector='Stock 48-pin (2 plugs)',
          fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN, extra=''),
     dict(key='9697', years='1996–97', title='Plug-in ECU 1996–97', chassis='NA · 1.8 OBD-II', connector='Stock 76-pin',
@@ -39,7 +41,9 @@ YEARS = [
     dict(key='9900', years='1999–2000', title='Plug-in ECU 1999–2000', chassis='NB · 1.8', connector='Stock 64-pin',
          fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=NO_CASE, case=False),
     dict(key='0105', years='2001–05', title='Plug-in ECU 2001–05', chassis='NB · 1.8 VVT', connector='Stock 72-pin (3 rows)',
-         fits='2001–05 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=NO_CASE, case=False),
+         fits='2001–05 MX-5 Miata, manual and manual-swapped. Not the 2004–05 Mazdaspeed', status='Prototype', tested=NOT_RUN + CASE,
+         extra=NO_CASE + '<p><strong>2003–05 cars without an immobiliser:</strong> Mazda\'s diagrams run the fuel pump relay from another wire '
+                         '(cavity 2O), which this board does not drive. Check your car\'s plug, or write to us, before you order.</p>', case=False),
 ]
 
 
