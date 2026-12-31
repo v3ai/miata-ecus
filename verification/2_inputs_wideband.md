@@ -409,7 +409,8 @@ Part of the verification checklist. How to read an item, what the states mean an
   would change the pump loop). What is missing is the owner's decision to keep it, which would make this ACCEPTED, and
   the repair written into the build notes. In the 24 V case Q20 is also loaded above its published rating until R108
   opens (PWR-18).
-- **WB-10 Sensor resistance reads 27 % low, so the sensor runs at about 740 C instead of 780 C (N12).** The effect on
+- **WB-10 (withdrawn 2026-12-29: the 27 % came from a wrong 1.2 ms in the simulation; with the firmware's about 0.2 ms the sensor runs at about 776 C. No calibration)
+  Sensor resistance reads 27 % low, so the sensor runs at about 740 C instead of 780 C (N12).** The effect on
   lambda accuracy is not stated, yet trim and protection use the reading. In the repo: recorded for temperature only,
   open. Raised in 3 of 3 reviews.
   **State: BENCH** (2026-12-21, 7ea0412): Not checkable at the desk in this run (the circuit simulation needs ngspice,

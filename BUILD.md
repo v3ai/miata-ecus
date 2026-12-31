@@ -49,7 +49,7 @@ stands in the way of the lands or the heat.
 2. **Lands:** a motherboard assembled by JLCPCB usually arrives with the lands tinned, because its paste stencil
    covers them though nothing is placed there. Clean them and flux them. For reflow on bare lands, add solder paste:
    a thin, even line along each row, or a stencil.
-3. **Place the module** with J1 (its edge with the processor) over JD1, the row nearest the harness header. The
+3. **Place the module** with J1 (the edge with the eight large drivers, Q1 to Q8; the processor sits nearer the other edge, J2) over JD1, the row nearest the harness header. The
    silkscreen marks the module's corners. Each half-hole sits on the middle of its land; the lands reach 1.8 mm out
    past the module's edge.
 4. **Solder, one of two ways:**
@@ -94,12 +94,13 @@ Unpowered, under a loupe or magnifier, then with a meter:
 2. Every castellated joint: a fillet, no bridge between neighbouring pins on either row.
 3. Meter, the board unpowered, on the motherboard's land rows (JD1 = the module's J1, JD2 = its J2; pin 1 of each is the left end, by the JD1 / JD2 label):
    JD1 pins 4 and 5 read as ground, and there is no short between neighbouring pins along both rows, especially from
-   12 V (JD1 pins 1 and 2) to ground.
+   12 V (JD1 pins 1 and 2) to ground. These neighbours are joined on a good board: JD1 1-2, 4-5, 20-21, 23-24, 26-27, 29-30, 32-33, 35-36, 38-39 and
+   JD2 37-38, 39-40.
 
 ## 4. Power up over USB (bench check)
 
 1. Plug in USB-C, with nothing else connected. The **PWR** light (green) comes on, and **ERR** (red) stays off. The lights are named on the daughterboard from rev 0.14: RUN (green), COMM (blue), WARN (yellow), ERR (red), PWR (green).
-2. The board shows up as a USB device. If it does not, go back to the continuity checks.
+2. Nothing shows up on the computer yet: a blank processor does not answer on USB. That comes with the first flash, section 5.
 3. When you test the wideband itself, power the board from 12 V, not from USB alone.
 
 ## 5. First flash over USB (DFU mode)
@@ -114,6 +115,8 @@ A blank board has no firmware. Put the main processor in ST's DFU mode:
    ```
    dfu-util -a 0 -s 0x08000000:leave -D rusefi_miata-ecu.bin
    ```
+
+The board now shows up as a USB device. If it does not, in step 3 or here, go back to the continuity checks.
 
 Details, and the later updates (no buttons: the rusEFI console's update button, through the OpenBLT bootloader), are in
 [firmware/README.md, Flashing the main MCU (USB-C)](firmware/README.md#flashing-the-main-mcu-usb-c).

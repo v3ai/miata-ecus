@@ -266,7 +266,7 @@ mismatch in `mpn.json:138-145`. The design's C80165 is correct.
 
 **Open weaknesses not on the old list** (from the docs; decide whether rev 0.11 addresses them):
 - **Wideband front end:** an IP/RT/VM wire shorted to battery destroys R108-R110 (`VERIFICATION.md:527, 573`). ESR
-  also reads 27% low, so the sensor runs about 740 °C (`:514`).
+  also reads 27% low, so the sensor runs about 740 °C (`:514`). **Withdrawn 2026-12-29:** about 776 °C, a wrong time in the simulation.
 - **Analog clamp diodes:** leak 26-260 mV at 85 °C. The docs said to change the type; rev 0.10 did not
   (`VERIFICATION.md:526, 688`).
 - **Shunt-clamp transistor Q20:** 1.22 W against 1 W in the worst fault (`VERIFICATION.md:574`).

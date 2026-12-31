@@ -159,10 +159,8 @@ static void miataNoTachOutput() {
 }
 
 // A/C request and clutch switch: the stock ECU's terminal tables give B+ with the switch open and under 2.5 V with it
-// closed (1989-95 1Q / 1V, 1996-97 1K, 2001-05 4F / 4I; the 1999-2000 wiring diagram shows 3I switched to ground), so
-// the switch pulls the wire to ground and the ECU supplies the pull-up. 1996-97's clutch wire 1L and 1999-2000's A/C
-// wire 1P have no table and are taken to be the same (VERIFICATION.md, "Daughterboard rev 0.11, 0.12 and 0.14"): if one of them is driven to 12 V
-// instead, the pull-up holds it high and the input never reads active, which is safe. On the motherboard that pull-up is R21 (A/C) and R22 (clutch), 4.7k to
+// closed (1989-95 1Q / 1V, 1996-97 1K A/C and 1L clutch, 1999-2000 1P A/C, 2001-05 4F / 4I; the 1999-2000 wiring diagram
+// shows 3I switched to ground), so the switch pulls the wire to ground and the ECU supplies the pull-up. On the motherboard that pull-up is R21 (A/C) and R22 (clutch), 4.7k to
 // VBAT_IN, fitted from motherboard rev 0.15 (1989-95) / 0.11 (1996-2005); the input then reads high with the switch open, so both inputs are active low.
 // rusEFI inverts the A/C input only for PI_PULLUP (hw_layer/debounce.cpp), and the clutch input for the PI_INVERTED_*
 // modes (hw_layer/io_pins.cpp); the processor's own pull-up is weak against the board's 10k divider and does nothing.
@@ -187,6 +185,21 @@ static void setNaIdlePid() {
 	engineConfiguration->idleRpmPid.maxValue = 20;
 	engineConfiguration->idlerpmpid_iTermMin = -15;
 	engineConfiguration->idlerpmpid_iTermMax = 30;
+}
+
+// 1989-97: rusEFI's NA fuel table asks for about 125 % filling at full load near the red line, a third more fuel than these
+// engines are estimated to need. That takes the stock injectors past rusEFI's duty limits (96 % for 0.5 s, 110 % at once), and
+// that fuel cut lasts until the driver lifts. Take fuel out of that corner only: nothing below 60 kPa or 4700 rpm, the
+// full amount from 82 kPa and 5800 rpm. It stays on the rich side of the estimate: 0.82 on the 1.6, 0.90 on the 1.8, whose
+// injectors have more room. To be confirmed with a wideband log at full throttle.
+static void trimNaFuelTable(float atFullLoad) {
+	for (int l = 0; l < VE_LOAD_COUNT; l++) {
+		for (int r = 0; r < VE_RPM_COUNT; r++) {
+			float byLoad = clampF(0, (config->veLoadBins[l] - 60.0f) / (82.0f - 60.0f), 1);
+			float byRpm = clampF(0, (config->veRpmBins[r] - 4700.0f) / (5800.0f - 4700.0f), 1);
+			config->veTable[l][r] = config->veTable[l][r] * (1 - (1 - atFullLoad) * byLoad * byRpm);
+		}
+	}
 }
 
 // Protections for a fresh tune, after the year preset (the rev limit they scale from is the preset's):
@@ -296,7 +309,10 @@ static void setMiataNbCommon() {
 	engineConfiguration->idlerpmpid_iTermMin = -15;
 	engineConfiguration->idlerpmpid_iTermMax = 30;
 
+	// Both fans run with the A/C, as on the stock car: Mazda's 2000 terminal table has the condenser fan's wire 1I low with
+	// the A/C on, its 2001 test expects both fans, and its 2005 diagram gives the condenser fan (2C) the A/C clutch.
 	engineConfiguration->fan1AcMode = fan_ac_mode_e::Relay;
+	engineConfiguration->fan2AcMode = fan_ac_mode_e::Relay;
 	engineConfiguration->tachPulsePerRev = 2;
 
 	// The NB charging voltage is set by the engine computer: harness pin 1O (NB1) / 3M (NB2) is a logic-level PWM
@@ -379,20 +395,21 @@ void miataApplyYearPreset(engine_type_e engineType) {
 		// 1989-95 motherboard, links R38 / R39 not fitted (its 1989-93 version; up to rev 0.18 JP1 / JP2 without shunts): INJ1 works
 		// 2U and INJ2 works 2V, one driver for the two injectors on each wire, as on rusEFI's Hellen NA6 and
 		// Speeduino's NA6 boards; INJ3 / INJ4 switch with nothing connected. With R38 / R39 fitted (JP1 / JP2 on SEQ) they reach
-		// 2Y / 2Z (a car with one wire per injector; 2Z is the A/T unit on automatics).
+		// 2Y / 2Z (1993 California cars and cars rewired to one wire per injector; 2Z is the A/T unit on the other automatics).
 		// JP1 / JP2 on PAIR (rev 0.12 to 0.18), and the 1989-93 motherboards rev 0.6 to 0.11 with their fixed links: INJ4 is in parallel
 		// with INJ1 on 2U and INJ3 with INJ2 on 2V. Batch mode switches the two drivers of a wire together, so this
 		// preset is right for those boards too; sequential mode would not be (twice the fuel).
 		// The "cylinder" numbers below are rusEFI's output slots, not the injectors on each wire: in the car 2U feeds
 		// injectors 1 and 3 and 2V feeds 2 and 4. In batch mode that doesn't matter.
 		setMazdaMiataNA6();
+		trimNaFuelTable(0.82f);
 		setNaIdlePid();
 		miataNoTachOutput();
 		engineConfiguration->injectionMode = IM_BATCH;
 		engineConfiguration->injectionPins[0] = MIATA_INJ1;   // slot 1 -> 2U
 		engineConfiguration->injectionPins[1] = MIATA_INJ2;   // slot 2 -> 2V
-		engineConfiguration->injectionPins[2] = MIATA_INJ3;   // slot 3 -> nothing (2Y with R38 fitted)
-		engineConfiguration->injectionPins[3] = MIATA_INJ4;   // slot 4 -> nothing (2Z with R39 fitted)
+		engineConfiguration->injectionPins[2] = MIATA_INJ3;   // slot 3 -> 2Y with R38 (R238) fitted: injector 3 on 1993 California cars
+		engineConfiguration->injectionPins[3] = MIATA_INJ4;   // slot 4 -> 2Z with R39 (R239) fitted: injector 4 on 1993 California cars
 		// Fuel pump: on these cars a contact in the vane airflow meter switches the circuit opening relay, and the
 		// harness has no wire in the ECU's pump cavity 2T. The meter stays plugged in (its air-temperature sensor is
 		// the one the ECU reads), so the stock pump circuit works as it always has and the FP output (2T) switches
@@ -404,12 +421,14 @@ void miataApplyYearPreset(engine_type_e engineType) {
 	case engine_type_e::MAZDA_MIATA_NA94:
 		// 1994-95: four injector wires (2U/2V/2Y/2Z), sequential like rusEFI's own 1994 preset.
 		setMazdaMiataNA94();
+		trimNaFuelTable(0.90f);
 		setNaIdlePid();
 		miataNoTachOutput();
 		break;
 	case engine_type_e::MAZDA_MIATA_NA96:
 		// 1996-97: sequential; the VVT driver runs the front O2 heater (harness pin 3M).
 		setMazdaMiata96();
+		trimNaFuelTable(0.90f);
 		engineConfiguration->o2heaterPin = MIATA_VVT;
 		break;
 	case engine_type_e::MAZDA_MIATA_NB1:

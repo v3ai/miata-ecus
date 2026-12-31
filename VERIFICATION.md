@@ -523,7 +523,7 @@ changed for each, and what remains, is in [Rev 0.7](#rev-07-fixes-for-the-2026-1
 | N9 | Low | **Switch inputs in a 35 V load dump** (battery-fed switch closed): 8.1 V on the FT pin, against 7.3 V abs max | 1N4148WS to +3V3, as on the hall inputs |
 | N10 | Low | **AUX header J5:** UART TX/RX (PC6/PC7) and the AFR input (PC4) have no protection | Series resistors and clamps if the header is used with car wiring; fine for bench use |
 | N11 | Low | **1989-93 2L** (manual-transmission idle switch, ground-switching) has no pull-up, so it can't be read. **1994-95 2L** (electrical-load signal), if it switches to battery, over-drives PC5 | 1989-93: a manual car has no throttle position sensor for the firmware to read instead; rusEFI treats the TPS as failed (open-loop idle, no TPS acceleration fuel, no overrun cut). Fixed by the stock-plug sensor conversion in motherboard rev 0.11 (see below); fit R27 only to keep the stock switch. 1994-95: check the signal level on a car before wiring it |
-| N12 | Low (inherited from FOME) | **ESR reads 27 % low** (C102 droops within each ESR half period), so the sensor runs at about 740 °C instead of 780 °C | A firmware calibration in our wideband port, or leave it as FOME and rusEFI do |
+| N12 | **Wrong, withdrawn 2026-12-29: the simulation assumed 1.2 ms per half cycle, the firmware takes about 0.2 ms, so the sensor runs at about 776 °C, not 740. Do not apply a calibration.** Was: low (inherited from FOME) | **ESR reads 27 % low** (C102 droops within each ESR half period), so the sensor runs at about 740 °C instead of 780 °C | A firmware calibration in our wideband port, or leave it as FOME and rusEFI do |
 | N13 | Low | **+5V at 3.9 V in a level II crank pulse:** the TC4427 and the SN74LVC4245A port A are rated from 4.5 V. Both still switch, with less drive | None needed; noted |
 
 ## Rev 0.7: fixes for the 2026-11-02 findings
@@ -543,7 +543,7 @@ was simulated again on the rev 0.7 design and its routed board: `circuit_sim_ful
 | N7 | **Fixed** | **R138** (2.2k) ahead of the knock coupling cap C44 | Knock wire shorted to battery: 5.4 mA peak into the LMV321's input diode (was about 1.2 A). The 2.2k adds to the amplifier's input resistance: gain at 6.9 kHz now 4.52; 1 g gives 118 mV at the ADC, clipping above 14 g |
 | N8 | **Improved, still a limit; wider than first reported** | OUT_INJ1-4 copper zones on both outer layers around Q1-Q4's tabs, stitched with 19-21 thermal vias each (`scripts/tab_copper.py`): 86-90 mm² per driver, about 65 mm² effective. The injectors are driven from the daughterboard on every year, so this applies to all five | Estimated RthJA 109 °C/W (was 130). **1989-93** (batch, two injectors per driver, TVS-clamped), 90 % duty: Tj 123 °C at 60 °C ambient (was 142 °C); thermal shutdown at 85 °C ambient. **Sequential years: the first report missed these.** Each driver absorbs its injector's turn-off energy in its own clamp (6 mJ per pulse, 0.36 W at 7200 rpm, with 8 mH injectors assumed). At 90 % duty and 7200 rpm a driver reaches thermal shutdown even at 60 °C ambient; at 80 % duty, typical Rds(on), 60 °C, it is still above 150 °C (128 °C if the injectors are 4 mH). Steady state; a short burst at full load is shorter than the board's thermal time constant. Proposed, not made: a TVS on each injector output on the sequential motherboards (as 1989-93 has), which takes the clamp energy off the drivers. Measure the injectors' inductance before deciding |
 | N9 | **Fixed** | **D27-D29** (1N4148WS) from each switch input to +3V3, as on the hall inputs | Switch input at 35 V (load dump): 3.88 V at the FT pin (was 8.1 V; 7.3 V allowed); 24 V: 3.86 V |
-| N10-N13 | Unchanged | As listed above: the AUX header is for bench use; 2L needs checking on a car; N12 is inherited from FOME; N13 needs nothing | — |
+| N10-N13 | Unchanged | As listed above: the AUX header is for bench use; 2L needs checking on a car; N12 was wrong (see its row); N13 needs nothing | — |
 
 **Board checks on rev 0.7:**
 
@@ -591,7 +591,7 @@ while the fault lasts).
 
 **Still CHECK in `circuit_sim_full.py`:** ISO 16750-2 level II/III cranks (level II: +5V 3.91 V, below the TC4427 and
 shifter rating; level III resets the ECU cleanly), the NB alternator field (M5), the GM-type CLT/IAT option, the
-analog clamps' leakage when hot (N2), the 1989-93 and 1994-95 harness inputs that need a car (2L), N12 (ESR, inherited
+analog clamps' leakage when hot (N2), the 1989-93 and 1994-95 harness inputs that need a car (2L), N12 (ESR, since withdrawn; inherited
 from FOME), the shunt clamp's 3.93 V peak, the LSU drive resistors above, and the 1989-93 TVS temperature above.
 
 **Board checks on rev 0.8:**
@@ -1599,7 +1599,7 @@ The firmware's code is unchanged, so the full-firmware emulation was not run aga
 The 2026-11-02 findings N1-N13 are listed in [New hardware findings](#new-hardware-findings-2026-11-02); what rev 0.7
 fixed is in [Rev 0.7](#rev-07-fixes-for-the-2026-11-02-findings) and what rev 0.8 fixed in
 [Rev 0.8](#rev-08-driver-temperature-and-protected-outputs). Still open from that list: the LSU drive resistors in an
-IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 now takes a sensor on the stock plug), N12 (ESR, inherited) and N13 (noted).
+IP or RT short (N3, the ICs are protected), N11 (1994-95 2L on a car; 1989-93 now takes a sensor on the stock plug), N12 (ESR, since withdrawn) and N13 (noted).
 
 | # | Issue | What to do |
 |---|---|---|
@@ -1663,7 +1663,7 @@ None of these exceed their path's rating, but the heater's warm-up is at the 3 A
 | Relay, CEL or tach output shorted to battery | Rev 0.8: ZXMS6004FF current limit and thermal shutdown (the ULN2003 before had no limit) | OK |
 | Ignition output shorted to battery | Rev 0.8: the B5819W in each channel blocks it; the ZXMS6004FF pull-down limits (before: R15-R18 burnt) | OK |
 | Reverse battery | See below | Low risk; no change |
-| Load dump, ISO pulse 2a, jump start | D6 on the input, then F1 and D12 after the series diodes: +12V peaks at 36.4 V (simulated, buck limit 44 V) | OK |
+| Load dump, ISO pulse 2a, jump start | D6 on the input, then F1 and D12 after the series diodes: +12V peaks at 36.4 V (simulated, buck limit 44 V). **Corrected 2026-12-30:** that is before the coil L1. Behind it, at U2's own pin, newer calculations give 32 to 48 V for a +50 V pulse 2a and 59 to 82 V for +112 V, for a few microseconds. The rev 0.9 boards ordered in November 2026 have a coil with more resistance: 44 V at worst | **Not OK for a severe pulse 2a**; load dump and jump start OK. Fix in [TODO](TODO.md#known-faults-on-the-boards) |
 | Sustained overvoltage (failed regulator) | Up to about 37 V nothing on +12V conducts. Above that D12 conducts and F1 trips. While tripped F1 sees most of the overvoltage, within its 33 V rating up to the 36.7 V D12 clamp; it is the same part Hellen uses on its 12 V input, and a sustained 39 V on a car with a battery connected is unlikely | OK |
 | Key-off drain on 2003-05 | No path into the ECU: the relay drivers have no common clamp pin since rev 0.8 (the ULN2003 had one) | OK |
 | Internal short on the daughterboard 12 V rail | F1 trips (2.2 A) | OK |

@@ -75,7 +75,7 @@
         "s6": {
           "type": "item",
           "settings": {
-            "text": "Stock case & plug"
+            "text": "Stock plug"
           }
         }
       },
@@ -103,7 +103,7 @@
           "type": "column",
           "settings": {
             "title": "The adapter",
-            "text": "<p>A motherboard for your model year fits the stock ECU case and takes the stock harness plug. It carries the MAP sensor, the wideband sensor plug, an add-on header and USB-C, and it reads the car's own sensors.</p>"
+            "text": "<p>A motherboard for your model year takes the stock harness plug. On 1989–95 cars it fits the stock ECU case; the 1996–2005 boards need another enclosure. It carries the MAP sensor, the wideband sensor plug, an add-on header and USB-C, and it reads the car's own sensors.</p>"
           }
         },
         "c3": {
@@ -136,7 +136,7 @@
           "type": "feature",
           "settings": {
             "title": "Plug in",
-            "text": "Fits the stock ECU case and the stock harness plug. Add a wideband sensor and a vacuum hose."
+            "text": "Fits the stock harness plug, and on 1989–95 cars the stock ECU case. Add a wideband sensor and a vacuum hose."
           }
         },
         "f2": {
@@ -205,14 +205,14 @@
           "type": "question",
           "settings": {
             "question": "Which cars does it fit?",
-            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one motherboard per model-year range. Cars swapped from automatic to manual are covered.</p>"
+            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one motherboard per model-year range. Cars swapped from automatic to manual are covered. The 2004–05 Mazdaspeed is not.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "What else do I need?",
-            "answer": "<p>A Bosch LSU 4.9 wideband sensor and its lead (the sensor screws into the stock front oxygen sensor's hole), a vacuum hose from the board's MAP sensor to the intake manifold, and your car's stock ECU case.</p>"
+            "answer": "<p>A Bosch LSU 4.9 wideband sensor and its lead (the sensor screws into the stock front oxygen sensor's hole), a vacuum hose from the board's MAP sensor to the intake manifold, and a case: your stock ECU's on 1989–95 cars, another enclosure on 1996–2005.</p>"
           }
         },
         "q3": {

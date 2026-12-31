@@ -103,6 +103,9 @@ ul{list-style:none}
   font-weight:700;font-size:.875rem;letter-spacing:.14em;text-transform:uppercase}
 .btn:hover{background:var(--white);color:var(--black)}
 
+.sim-open{width:100%;justify-content:center;margin-top:16px;padding:0 12px;min-height:44px} .sim-open.other{background:none;border:0;padding:0;min-height:0;width:auto;margin-top:10px;font:inherit;letter-spacing:0;text-transform:none;color:var(--black);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sim{position:fixed;inset:0;z-index:50;width:100%;height:100%;border:0;background:var(--white)}
+
 /* ---- the panel ---- */
 aside{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--black);background:var(--white)}
 .pick{flex:none;border-bottom:1px solid var(--black)}
@@ -151,6 +154,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 .row.on .ref::after{content:"\00d7";display:inline-block;margin-left:12px;font-weight:400;font-size:1.5rem;line-height:0;vertical-align:-.12em}
 .part{padding:14px var(--pad) 22px}
 .part p+p{margin-top:6px}
+.btn.sheet{min-height:44px;width:100%;justify-content:center;margin-bottom:14px}
 .part .value{font-weight:700;font-size:1.125rem;line-height:1.25;overflow-wrap:anywhere}
 .part .link.in{display:inline;min-height:0;padding:0;font:inherit;text-align:left}
 .part .path{line-height:1.8} .part .path span{white-space:nowrap} .part .path i{font-style:normal;color:var(--muted)}
@@ -270,6 +274,7 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
         <h1 id="title">1989–93 ECU</h1>
         <p id="subtitle"></p>
         <p class="sale" id="sale"></p>
+        <button type="button" class="btn sim-open" id="sim-open">Car electrics simulator</button>
         <details class="facts">
           <summary>Specifications</summary>
           <dl class="kv" id="specs"></dl>
@@ -416,7 +421,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-135';
+const ASSET_V = '?v=one-136';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -884,6 +889,7 @@ function overlay(){
 function renderModel(){
   const M = model();
   for (const b of document.querySelectorAll('#years button')) b.setAttribute('aria-pressed', b.dataset.y === year);
+  $('sim-open').classList.toggle('other', year !== '9697'); $('sim-open').textContent = year === '9697' ? 'Car electrics simulator' : 'See the electrics of a 1996–97 car work';
   document.title = M.page + ' – Singularity Boards';
   $('title').textContent = M.title; $('subtitle').textContent = M.sub; $('sale').innerHTML = M.sale; $('notes').textContent = M.notes;
   $('specs').innerHTML = M.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -934,6 +940,19 @@ function reveal(focus){
   if (!fits) box.scrollTo({top:box.scrollTop + top, behavior:reduced.matches ? 'auto' : 'smooth'});
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// data sheets: LCSC shows the maker's PDF for an order code. Codes whose page has none, and parts without a code in the board file, have their own address here.
+const SHEETS = {
+  C132141:'https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/MWSA_2D00_S-series-of-SMD-Power-Inductor_2D00_1.pdf',  // coil, Sunlord's series sheet
+  C132227:'https://www.electrokit.com/upload/quick/d2/2f/9f17_41038377-tds.pdf',          // CAN chip, NXP
+  C164170:'https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf',
+  C90152:'https://www.st.com/resource/en/datasheet/mpx5700ap.pdf',                        // MAP sensor, an ST part now
+  'TE 353830-5':'https://www.te.com/usa-en/product-353830-5.datasheet.pdf'};
+const CODES = {'TE 174917-6':'C592838', 'TE 178780-1':'C5166246', 'S16B-PUDSS-1':'C545744', 'AEM 30-3427':'C412098'};   // the plugs, by value
+function sheetUrl(p){
+  const code = p.lcsc || CODES[p.value];
+  return SHEETS[code] || SHEETS[p.value] || (code ? `https://www.lcsc.com/datasheet/${encodeURIComponent(code)}.pdf` : '');
+}
+const sheetLink = p => { const u = sheetUrl(p); return u ? `<a class="btn sheet" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Datasheet<span class="visually-hidden"> of ${esc(p.mpn || p.value)}, opens in a new tab</span></a>` : ''; };
 // part listings: LCSC/JLCPCB by LCSC number, distributors by manufacturer part number
 function shopLinks(p){
   const q = encodeURIComponent(p.mpn || '');
@@ -1005,7 +1024,7 @@ function partHtml(p){
   if (p.mpn) kv.push(['Part number', p.mpn]);
   if (p.lcsc) kv.push(['LCSC number', p.lcsc]);
   kv.push(['Footprint', p.fp], ['Position', `${((p.x0+p.x1)/2).toFixed(1)}, ${((p.y0+p.y1)/2).toFixed(1)} mm from the top left`]);
-  return '<div class="part">' + (selPin && p.pcb.traces ? pinHtml(p) : '') + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (textOf(p.ref) ? textHtml(textOf(p.ref), p.ref) : it && it.note ? `<p>${esc(it.note)}</p>` : '')
+  return '<div class="part">' + sheetLink(p) + (selPin && p.pcb.traces ? pinHtml(p) : '') + (!it || it.name === p.value ? '' : `<p class="value">${esc(p.value)}</p>`) + (textOf(p.ref) ? textHtml(textOf(p.ref), p.ref) : it && it.note ? `<p>${esc(it.note)}</p>` : '')
     + (p.desc ? `<p class="desc">${esc(p.desc)}</p>` : '') + shopLinks(p)
     + `<dl class="kv">${kv.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b).replace(/_/g, '_<wbr>')}</dd></div>`).join('')}</dl>${pinsHtml(p)}</div>`;
 }
@@ -1144,6 +1163,18 @@ async function switchYear(y){
   await bring();
   saveLink();
 }
+/* the 1996-97 car's electrical simulator (electrical.html) opens over the board; its "3D board" button closes it */
+function openSim(ecu){
+  if (document.querySelector('.sim')) return;
+  const f = document.createElement('iframe'); f.className = 'sim'; f.title = '1996–97 Miata electrical simulator'; f.src = 'electrical.html?framed' + (ecu ? '&ecu=' + ecu : '');
+  f.onload = () => f.contentWindow.focus();
+  document.body.append(f); $('app').inert = true; setSimUrl(true);
+}
+function closeSim(){ document.querySelector('.sim')?.remove(); $('app').inert = false; setSimUrl(false); $('sim-open').focus(); }
+function setSimUrl(on){ const u = new URL(location); if (on) u.searchParams.set('electrics', ''); else u.searchParams.delete('electrics'); try { history.replaceState(null, '', u); } catch {} }
+$('sim-open').onclick = () => openSim('ours');
+addEventListener('message', e => { if (e.origin === location.origin && e.data === 'electrical:close') closeSim(); });
+if (new URLSearchParams(location.search).has('electrics')) openSim('ours');
 $('years').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (b) switchYear(b.dataset.y); });
 async function setCase(){
   if ($('t-case').checked && $('t-layers').checked) { $('t-layers').checked = false; spreading = null; spread = 0; solo = ''; layerButtons(); layerNote(); }

@@ -1,9 +1,14 @@
 # Ordering the boards
 
-How to order the current boards: **daughterboard rev 0.16** (the castellated module) and **motherboards rev 0.27
+How to order the current boards: **daughterboard rev 0.17** (the castellated module) and **motherboards rev 0.27
 (1989-95), 0.22 (1996-97), 0.24 (1999-2000) and 0.23 (2001-05)**, which have its lands. These go together only: an earlier,
 socketed board fits neither. Read it with [Things to know before ordering](README.md#things-to-know-before-ordering)
 and the board READMEs. Stock figures are JLCPCB's and LCSC's as read on the dates given; check them again on the day.
+
+> **Do not order these boards now (2026-12-30).** Two daughterboard parts are at 0 at both JLCPCB and LCSC: **TLS115B0EJ** (U3, U14: C3743696, and its other code C540240) and
+> **ZXMS6004FFTA** (Q9 to Q19: C95063). JLCPCB would leave them off, and the board does not work without them. Wait for stock, or buy them elsewhere and consign them.
+>
+> Also open on rev 0.17: a severe spike on the car's 12 V wire can take the 5 V regulator U2 past its 44 V limit ([TODO](TODO.md#known-faults-on-the-boards)).
 
 **The supported path is an assembled unit until a board of this series has been built.** One board of the earlier,
 socketed series runs a car (a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard). No person has reviewed the
@@ -105,12 +110,13 @@ The parts with the least stock, against one board set each:
 
 | Part | LCSC | Per board | Stock | Enough for |
 |---|---|---|---|---|
-| microSD socket J4 (daughterboard) | C164170 | 1 | 110 (2026-11-17) | 110 |
-| MPX5700AP MAP sensor (motherboard, by hand) | C90152 | 1 | 155 (2026-11-17) | 155 |
-| TLS115B0EJ, U3 / U14 | C3743696 | 2 | 554 (2026-11-17) | 277 |
-| STM32F407VGT6, U1 | C12345 | 1 | 7,790 (2026-12-28) | 7,790 |
-| 1.5SMC16A injector clamps | C1973780 | 4 | 1,699 (2026-11-17) | 424 |
-| VND7NV04TR-E injector and coil drivers, Q1-Q8 | C155605 | 8 | 2,386 (2026-11-23; 0 on 2026-11-21) | 298 |
+| TLS115B0EJ, U3 / U14 | C3743696, C540240 | 2 | **0 (2026-12-30)** | **0** |
+| ZXMS6004FFTA relay, lamp and pull-down drivers, Q9-Q19 | C95063 | 11 | **0 (2026-12-30)** | **0** |
+| MPX5700AP MAP sensor (motherboard, by hand) | C90152 | 1 | 421 (2026-12-30) | 421 |
+| STM32F407VGT6, U1 | C12345 | 1 | 4,025 (2026-12-30) | 4,025 |
+| microSD socket J4 (daughterboard) | C164170 | 1 | 6,117 (2026-12-30) | 6,117 |
+| 1.5SMC16A injector clamps | C1973780 | 4 | 1,694 (2026-12-30) | 423 |
+| VND7NV04TR-E injector and coil drivers, Q1-Q8 | C155605 | 8 | 1,482 (2026-12-30; 0 on 2026-11-21) | 185 |
 
 **Processor U1:** if C12345 is out of stock, use the first of these that is not. All are the same chip inside, on the same pads, and take the same firmware:
 
@@ -147,7 +153,7 @@ Harness headers: see [section 1](#1-before-you-order).
 
 ## 6. Not in this release
 
-These need the board re-routed. None stops a rev 0.16 board from working; they are in
+These need the board re-routed. None stops a rev 0.17 board from working; they are in
 [NEXT-REV.md](review/2026-11/NEXT-REV.md).
 
 | Item | What it means for a board ordered now |
@@ -158,7 +164,7 @@ These need the board re-routed. None stops a rev 0.16 board from working; they a
 ## 7. Cost
 
 Parts per board, as priced on 2026-11-17 for the revisions named, **all older than the current ones**: the costed BOMs have not been run
-for rev 0.16 / 0.27 / 0.22 / 0.24 / 0.23. J5 is a different part there ($0.89 at LCSC on 2026-12-23); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
+for rev 0.17 / 0.27 / 0.22 / 0.24 / 0.23. J5 is a different part there ($0.89 at LCSC on 2026-12-23); J2 is the JST header again ($0.36 at LCSC on 2026-12-21). The figures cover parts only; the board itself and assembly fees are
 not included (for the daughterboard's Standard assembly, see section 2). Complete sets per year, with the in-car parts,
 are in [bom/README.md](bom/README.md).
 

@@ -3,7 +3,8 @@
 otherwise). Copper clearances themselves are KiCad DRC's job (the boards' 0.15 mm rule is above JLC's 0.09/0.10 mm);
 this covers what the DRC rule set doesn't: track width, via and hole sizes, PTH annular ring, hole-to-hole spacing,
 copper to the board edge, silkscreen line width and text height, and no via in or within 0.1 mm of an SMD pad
-(the boards are ordered without via fill). Exit status 1 if anything is below a minimum."""
+(the boards are ordered without via fill). Exit status 1 if anything is below a minimum. With --draft the silkscreen is listed
+but does not fail the check (the combined board drafts, whose print is not finished)."""
 import sys, math
 import pcbnew
 
@@ -189,11 +190,11 @@ def check(path):
 
 
 if __name__ == '__main__':
-    fail = False
-    for path in sys.argv[1:]:
+    fail, draft = False, '--draft' in sys.argv
+    for path in [a for a in sys.argv[1:] if a != '--draft']:
         layers, edge, bad = check(path)
         print(f'{path}: {layers} layers, copper {edge[0]:.2f} mm from the edge at closest: ' + ('OK' if not bad else f'{len(bad)} issues'))
         for x in bad:
             print('   ', x)
-        fail |= bool(bad)
+        fail |= any(not (draft and 'silkscreen' in x) for x in bad)
     sys.exit(1 if fail else 0)

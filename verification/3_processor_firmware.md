@@ -276,7 +276,7 @@ Part of the verification checklist. How to read an item, what the states mean an
   exercised. The ignition-sense cut is outside the unit-test build (VERIFICATION.md line 158). Missing: a recorded run
   of the unit tests at this commit.
 - **FW-04 Protections and trims act on an unproven wideband from the first start:** lambda protection (WB-25) and
-  closed-loop fuel (+/-10 %, -5 % under load) on a sensor running 40 C cold. In the repo: recorded as a decision; the
+  closed-loop fuel (+/-10 %, -5 % under load) on a sensor running 40 C cold (withdrawn 2026-12-29, see WB-10: it runs at about 776 C). In the repo: recorded as a decision; the
   hazard is not examined. Raised in 2 of 3 reviews.
   **State: CAR** (2026-12-21, 7ea0412): Facts confirmed: miata_board.cpp miataBoardDefaultConfiguration() sets
   fuelClosedLoopCorrectionEnabled = true, maxAdd 10 in every region, maxRemove 10 (idle, cruise) and 5 (power);
@@ -398,6 +398,8 @@ Part of the verification checklist. How to read an item, what the states mean an
   is 0.82-0.90 and part-load 0.97-1.03 across 1000-6500 rpm before any trim.
 - **FW-19 Default tune asks for over 95 % injector duty at 6500 rpm on 1989-95.** In the repo: recorded (CHECK rows).
   Raised in 2 of 3 reviews.
+  **2026-12-30:** confirmed in the unit tests (up to 110 % at 7150 rpm on 1989-93, where rusEFI cuts all fuel) and the tables trimmed at full load: 92, 90 and 88 % at most
+  (test `MiataLimits.FullThrottleStaysUnderTheInjectorDutyCut`). The measurement on a car stays.
   **State: CAR** (2026-12-21, 7ea0412): Recorded only in the 2026-11 emulation (VERIFICATION.md lines 415-418: 9.8 ms
   against a 9.2 ms window on 1989-93, 17.6 against 18.5 ms on 1994-95), which is stale (FW-02). Measure on a 1989-95
   car with the default tune: log injector duty and lambda at full throttle to 6500 rpm; passes if duty stays at or

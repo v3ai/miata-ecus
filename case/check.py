@@ -2,11 +2,12 @@
 
   goes in    the board, the daughterboard and every part, each as its box, moved in from below: nothing may touch the frame or shell on the way
   lids       the same boxes and the board screws' heads (M4, 8 x 3 mm) against the lids; room = the smallest gap to a part, lid or body
+             combined boards (one-*): also every real part near the board's edge or over 15 mm high, from viewer/n<year>_parts.json (viewer/build_all.sh)
   plugs      a straight way from outside to the header, the sensor plug, USB-C and the hose
   brackets   the M5 inserts for the stock brackets: whole wall round each, clear of other inserts and of the board's parts
   print      one closed solid a piece, fits a 180 mm bed, walls at least 1.5 mm (0.8 mm at the thin spot and where edges run out)
 """
-import os, sys
+import json, os, sys
 import cadquery as cq, numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import case as C
@@ -44,6 +45,18 @@ def things(key, dx_map=0):
     dz = 1.6 if age == 'new' else 12.6; dx, dy = b['row1'][0] - d['row1'][0], b['row1'][1] - d['row1'][1]; w, h = d['size']
     out['daughterboard'] = (dx, dy, dz, dx + w, dy + h, dz + 1.6); top = max(p[5] for p in d['parts'].values())
     out['its parts'] = (dx, dy, dz + 1.6, dx + w, dy + h, dz + top)
+    return out
+
+
+def real_parts(name, key):
+    """the combined board's own parts near its edge, or tall: {ref: box}. The big ones (harness header, MAP sensor, plugs) are in things()"""
+    out = {}
+    for y in {'new-1989-95': ('8993', '9495'), 'new-1996-97': ('9697',), 'new-1999-2000': ('9900',), 'new-2001-05': ('0105',)}[key] if name.startswith('one-') else ():
+        d = json.load(open(os.path.join(HERE, '..', 'viewer', f'n{y}_parts.json'))); cx, cy = d['centre']; W, H = C.DATA[key]['size']
+        for p in d['parts']:
+            x0, z0, y0, x1, z1, y1 = p['box']; q = (x0 + cx, y0 + cy, z0, x1 + cx, y1 + cy, z1)
+            if p['ref'] not in ('J201', 'U202', 'J202', 'J205') and (q[0] < 14 or q[1] < 14 or q[3] > W - 14 or q[4] > H - 14 or z1 > 15):
+                out[f"{p['ref']} ({y})"] = q
     return out
 
 
@@ -90,6 +103,12 @@ def run(name):
         for w, s in ways.items():
             if any(vol(s, p) > .01 for p in parts.values()):
                 bad.append(f'{key}: the way of the {w} is blocked')
+        real = real_parts(name, key)                                                         # half a millimetre round every one: all at once, then one by one if they touch
+        whole = body.val().fuse(*(l.val() for l in lids)) if real else None
+        if real and vol(cq.Workplane(cq.Compound.makeCompound([solid(q, .5).val() for q in real.values()])), cq.Workplane(whole)) > .01:
+            bad += [f'{key}: {r} is less than 0.5 mm from the case' for r, q in real.items() if vol(solid(q, .5), cq.Workplane(whole)) > .01]
+        if real:
+            print(f'{name:18s} {key:18s} {len(real)} real parts near the edge or tall, 0.5 mm round each')
         near = sorted(room.items(), key=lambda kv: kv[1])[:4]; print(f'{name:18s} {key:18s} least room: ' + ', '.join(f'{r} {v:.2f}' for r, v in near))
     # the stock brackets' M5 inserts: open to the outside, held all round, clear of the other holes and of everything on the board
     holes = {f'lid screw {x}, {y}': C.cyl(x, y, C.INSERT / 2, z0, z0 + c.lid_deep(x, y, z0)) for x, y in c.lid_at for z0 in [C.T if not c.frame and c.lid_at is not C.NOTCH else c.bottom]}

@@ -90,8 +90,8 @@ up with it, press 2001-02 again after updating.
   (1 with 4, 3 with 2), so each output opens once per revolution. On the 1989-95 motherboard the links R38 and R39 are
   not fitted on the 1989-93 version (up to rev 0.18: no shunts on JP1 and JP2, since 2026-11-15): INJ1 works 2U and INJ2 works 2V, one driver for the two injectors on each wire, as
   rusEFI's Hellen NA6 and Speeduino's NA6 boards do, and the INJ3 and INJ4 outputs switch with nothing connected.
-  For a car with one wire per injector (new wires to 2Y and 2Z) fit R38 and R39; the injection mode can then be set
-  to sequential. Never R39 on an automatic, where 2Z is the A/T control unit.
+  For a car with one wire per injector (1993 California cars, and rewired ones: 2Y and 2Z) fit R38 and R39; the injection mode can then be set
+  to sequential. Never R39 on an automatic, where 2Z is the A/T control unit (1993 California automatics have it on 1I).
   - **Injector clamps.** A rev 0.10 or later daughterboard clamps each injector itself (a diode and a 16 V TVS back to the
     battery input). The injector current takes about 0.16 ms longer to fall than with the drivers' own clamp: check
     the injector dead time on the car. On a stock-wired 1989-93 car one clamp takes both injectors of its wire, twice
@@ -112,9 +112,9 @@ on this board, and the tables were made on other people's cars, so treat it as a
 
 | Year button | Fuel (VE) table | Ignition table | Stock injectors set |
 |---|---|---|---|
-| 1989-93 | rusEFI's 1.6 table, from a running MAP-based 1.6 (2020) | rusEFI's NA Miata table, with timing pulled above 100 kPa | 212 cc/min |
-| 1994-95 | the same 1.6 table (rusEFI uses it for the 1.8 too) | the same NA table | 254 cc/min |
-| 1996-97 | the same 1.6 table | the same NA table | 265 cc/min |
+| 1989-93 | rusEFI's 1.6 table, from a running MAP-based 1.6 (2020), with 18 % taken out at full load and high rpm | rusEFI's NA Miata table, with timing pulled above 100 kPa | 212 cc/min |
+| 1994-95 | the same 1.6 table (rusEFI uses it for the 1.8 too), with 10 % taken out there | the same NA table | 254 cc/min |
+| 1996-97 | the same 1.6 table, with 10 % taken out there | the same NA table | 265 cc/min |
 | 1999-2000 | rusEFI's NB table, from a running 2001-05 car (2017) | rusEFI's NB table | 256 cc/min |
 | 2001-05 | the same NB table, plus rusEFI's VVT target table | rusEFI's NB table | 265 cc/min |
 
@@ -139,7 +139,12 @@ on this board, and the tables were made on other people's cars, so treat it as a
     about 40 % lean at full throttle.
 - **Idle (1989-95):** rusEFI's presets for these years limit the closed-loop idle correction to exactly +20 %, so it
   never follows rpm. These presets use rusEFI's 1996-97 idle settings instead (correction -20 to +20 %).
+- **Injector duty (1989-97):** rusEFI cuts all fuel above 96 % duty for 0.5 s, or 110 % at once, until the driver lifts. The untrimmed 1.6 table reached
+  that near the red line at full throttle (1989-93: 110 % at 7150 rpm). The trim (above 60 kPa and 4700 rpm, in full from 82 kPa and 5800 rpm) leaves 92, 90 and 88 %,
+  calculated at 100 kPa and 25 °C air. It should still be on the rich side: confirm it with a wideband log.
 - **Where it is weakest:**
+  - **1999-2005 at full throttle may be lean, not checked:** the NB table asks for about 77 % filling at 5000 rpm and 69 % at 7000, air for
+    roughly 100 hp from an engine that makes about 140. The wideband can add 10 % and lambda protection cuts beyond that. Log lambda in short, light pulls first, and correct the table before holding full throttle.
   - The 1994-97 years run a fuel table made on a 1.6. Expect the wideband to do more correcting there.
   - Above about 100 kPa (boost) the NB fuel table is a flat 80 %, and the NA table stops at 128 kPa. Nobody has
     tuned these tables under boost: a turbo car needs a tuner before it sees full throttle.
@@ -147,6 +152,7 @@ on this board, and the tables were made on other people's cars, so treat it as a
 - **Always:** check base timing with a timing light before the first drive (step 11 below).
 
 ### Same on every year
+- **Fans:** both run with the A/C on, on every year, as on the stock cars.
 - **Outputs:** fuel pump (on 1989-93 the cavity 2T has no wire and the airflow meter's contact runs the pump; with the meter out, move it to the BOOST driver: INSTALL.md), A/C relay, radiator fan, second fan (LS7), check engine lamp, tach (1996-2005), idle valve, INJ1-4,
   IGN1 (coil 1&4) and IGN2 (coil 2&3) in wasted spark.
 - **COP conversion:** IGN3/IGN4 are assigned too (cylinder 2 on IGN3, cylinder 4 on IGN4), ready for coil-on-plug.
@@ -156,7 +162,7 @@ on this board, and the tables were made on other people's cars, so treat it as a
 - **Sensors:** TPS, MAP (on-board MPX5700AP), CLT and IAT (stock Mazda sensors; a GM air-temperature sensor's curve is entered in TunerStudio), AUX3 spare (the old airflow meter input; unused). External 0-5 V wideband on AFR, used
   only if the CAN wideband is switched off.
   - **1989-93 manual cars have no TPS**, only a throttle switch: the TPS input reads 0 V and rusEFI reports the sensor
-    failed (open-loop idle, no TPS acceleration fuel, no overrun cut). For a sensor on the stock plug, fit R28 and move
+    failed (open-loop idle). TPS acceleration fuel and overrun fuel cut need the sensor too, and are off in the base tune either way. For a sensor on the stock plug, fit R28 and move
     R29 to R30 on the 1989-95 motherboard (see `boards/mother/1989-95/README.md`), then calibrate closed and
     wide-open throttle in TunerStudio. No firmware setting changes: the sensor arrives on the usual TPS input.
 - **Wideband:** the on-board unit, over CAN.

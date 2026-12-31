@@ -1697,9 +1697,10 @@ record('Wideband', 'virtual ground and Nernst sense',
        'OK')
 
 # W2: ESR injection: 0/3.3 V square on WB_ESR_49 (PB7) through R106 22k and C102 100 nF; the firmware toggles it after
-# every ADC sample (sampling_thread: 1 ms sleep + conversion, assumed 1.2 ms half period) and computes
+# every burst of ADC samples (24 x 4 samples of 20 cycles at 12 MHz = 160 us, plus the arithmetic: about 0.2 ms half period; an
+# earlier version assumed 1.2 ms and wrongly found the sensor 40 C cold) and computes
 # ESR = 22k / (3.3 / AC - 1) - 10 from the AC amplitude of Un.
-HALF = 1.2e-3
+HALF = 0.2e-3
 esr_rows = []
 for ri in (300.0, 1000.0, 3000.0):
     drive = f'Vesr esr49 0 PULSE(0 3.3 0 1u 1u {HALF - 2e-6} {2 * HALF})'
@@ -1723,7 +1724,7 @@ bias = r300[2] / r300[0]
 LSU49_T = ([80, 100, 150, 200, 250, 300, 350, 400, 450, 550, 650, 800, 1000, 1200, 2500, 4500],
            [1030, 972, 888, 840, 806, 780, 761, 744, 729, 703, 686, 665, 642, 628, 567, 500])
 t_true = float(np.interp(300 / bias, *LSU49_T))
-record('Wideband', 'ESR injection (22k, 3.3 V square, 1.2 ms half period) into a 300 ohm Nernst cell',
+record('Wideband', 'ESR injection (22k, 3.3 V square, 0.2 ms half period) into a 300 ohm Nernst cell',
        f'AC {r300[1] * 1000:.1f} mV at the cell = {r300[1] * 2.7 / LSB:.0f} LSB at PA0; firmware ESR {r300[2]:.0f} ohm '
        f'(cold 1k / 3k: {esr_rows[1][2]:.0f} / {esr_rows[2][2]:.0f} ohm); cell current {r300[3] * 1e6:.0f} uA peak (Bosch max 250 uA)',
        'OK' if r300[1] * 2.7 / LSB > 20 and r300[3] < 250e-6 and abs(bias - 1) < 0.1 else 'CHECK',

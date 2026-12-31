@@ -47,16 +47,16 @@ def write(Y):
     for i in range(1, 5):
         net, w = f'OUT_INJ{i}', wire(f'OUT_INJ{i}')
         q, rn, dr, cl = f'Q{i}', 'RN5', f'D{41 + i}', f'D{45 + i}'
-        p = path(Y.cpu(f'INJ{i}_CTL'), 'U11', rn, q, Y.end(net), inj[i] if w else 'no wire on this car')
+        p = path(Y.cpu(f'INJ{i}_CTL'), 'U11', rn, q, Y.end(net), inj[i]) if w else path(Y.cpu(f'INJ{i}_CTL'), 'U11', rn, q, f'R{235 + i}', f'J201 pin {"2Y" if i == 3 else "2Z"}')
         if w:
             does = (f'Opens {inj[i]}. The injector gets battery voltage from the main relay whenever the key is on; this transistor grounds the other end, {w}, and fuel sprays for as long as it stays on, a few thousandths of a second. '
                     + mode)
         else:
             link = f'R{235 + i}'
-            does = (f'A spare on 1989–93 cars, which have only two injector wires for four injectors. The firmware still pulses it, but nothing is connected. '
-                    f'If a car is rewired with one wire per injector, link {link} joins it to harness pin {"2Y" if i == 3 else "2Z"}.')
+            does = (f'Opens injector {i} on 1993 California cars, which have one wire per injector, through link {link} and harness pin {"2Y" if i == 3 else "2Z"}. '
+                    'The other 1989–93 cars have only two injector wires for four injectors: there it is a spare. The firmware still pulses it.')
         add(q, f'Injector driver {i}', does + ' ' + LOW, p, f'When it switches off, {dr} and {cl} absorb the kick of the injector’s coil.' if w else '')
-        what = f'the injector wire {w}' if w else 'this spare output'
+        what = f'the injector wire {w}' if w else 'this output (used on 1993 California cars only)'
         add(dr, f'Injector {i} clamp, blocking diode', f'Works with {cl} on {what}. It lets the coil’s kick into {cl} when {q} switches off, and blocks at all other times, so current cannot run backwards from the battery supply into the wire.', path(q, dr, cl, 'battery supply'))
         add(cl, f'Injector {i} clamp', f'Absorbs the energy left in the injector’s coil when {q} switches off, on {what}. It lets the wire rise only about 20 V above battery voltage. That is high enough to close the injector quickly and low enough to protect {q}.',
             path(q, dr, cl, 'battery supply'), 'Each clamp takes the energy of two injectors on these cars, so it runs hot. The wide copper round it carries the heat away.' if f8993 and i < 3 else '')
@@ -289,8 +289,8 @@ def write(Y):
     add('C46', 'Knock output capacitor', 'With R50 it filters the amplified knock signal, and holds it steady while the processor takes each sample.', path('R50', 'C46', 'ground'))
     add('C47', 'Knock amplifier supply capacitor', 'Steadies the 3.3 V of the knock amplifier U8.', path('U8', 'C47', 'ground'))
     add('R228', 'Throttle sensor 5 V feed', 'Feeds 5 V to the kit’s throttle sensor on harness pin 1N, the wire of the factory idle switch. If the factory switch is still connected and grounds the wire, this 270 Ω resistor limits the current and no harm is done.', path('U14', 'R228', 'J201 pin 1N', 'throttle sensor'))
-    add('R238', 'Injector 3 link', 'Left empty as supplied. Fit it only on a car rewired with one wire per injector: it joins driver Q3 to harness pin 2Y.', path('Q3', 'R238', 'J201 pin 2Y'))
-    add('R239', 'Injector 4 link', 'Left empty as supplied. Fit it only on a car rewired with one wire per injector: it joins driver Q4 to harness pin 2Z.', path('Q4', 'R239', 'J201 pin 2Z'), 'Never fit it on an automatic: there 2Z goes to the gearbox computer.')
+    add('R238', 'Injector 3 link', 'Joins driver Q3 to harness pin 2Y: injector 3 on 1993 California cars, which have one wire per injector. On the other cars 2Y has no wire, and the link does nothing.', path('Q3', 'R238', 'J201 pin 2Y'))
+    add('R239', 'Injector 4 link', 'Joins driver Q4 to harness pin 2Z: injector 4 on 1993 California cars, which have one wire per injector. On the other manual cars 2Z has no wire, and the link does nothing.', path('Q4', 'R239', 'J201 pin 2Z'), 'Take it off for an automatic that is not a 1993 California car: there 2Z goes to the gearbox computer.')
     add('JP206', 'Airflow meter wire jumper', 'Chooses what harness pin 2O does. As supplied it brings in the airflow meter’s signal. If the meter has been removed, cutting that link and bridging the other pair lets driver Q7 use the wire to run the fuel pump.', path('J201 pin 2O', 'JP206', 'R43'), 'The rewiring it needs in the car is in the installation guide.')
 
     # ---- CAN, USB, SD ----
