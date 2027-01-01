@@ -77,7 +77,7 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] **1993, manual:** confirm 2Y = injector 3 and 2Z = injector 4 with a meter on a real car. Our guides quote Mazda's 1993 wiring diagram and terminal table without saying where to find them: add the source.
   - [ ] **1993, the rest of the plug:** these cars have a different ECU, so compare all 48 cavities. Found so far: 1T carries the rear defroster's relay wire on them and is empty on the others
     ([1993 diagrams](https://www.miataforumz.com/1990-200-Miata-Wiring/93sys.pdf), page 2, "California 1993 only"). Our board leaves 1T open, so that one does no harm.
-  - [ ] **1993, automatic:** confirm that its gearbox computer is on 1I and not on 2Z. The whole rule for the injector 4 link on automatics rests on it.
+  - [x] **1993, automatic:** settled 2026-12-31: its gearbox computer is on 1I, and on 2Z on federal and Canadian cars ([1993 diagrams](https://www.miataforumz.com/1990-200-Miata-Wiring/93sys.pdf), page 11). So the injector 4 link may be closed on it.
   - [ ] **If 1989-93 and 1994-95 become one board:** the injector 4 link must be closed on a 1993 California car and open on every other 1989-93 automatic. Say so on the board, in INSTALL and at order time.
   - [ ] **Injection mode:** the 1989-93 button fires in pairs (batch). Decide whether these cars get sequential injection, as Mazda fitted it, by a setting in the guide or a button of their own.
   - [ ] **The other years:** look for California differences. Found so far: 1990's 2H is a link to ground on California cars and open on the others (1990 workshop manual, page F-129; our board does not read it), and on 1999-2000
