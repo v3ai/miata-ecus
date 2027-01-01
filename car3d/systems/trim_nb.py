@@ -215,22 +215,33 @@ def edge_vinyl(o):                                      # the skin of the card i
     bm.to_mesh(o.data); bm.free(); return o
 bx = lambda P: ((min(p[0] for p in P), max(p[0] for p in P)), (min(p[1] for p in P), max(p[1] for p in P)))
 def door_lip(T):                                        # the card's upper edge reaches over the door's inner flange to the seal, so that no paint shows (cabin/ae99_046, trim/b99_034)
-    D_ = metal('bd_door_shell_l'); S_ = metal('gl_belt_inner_l', 'gl_quarter_frame_l', 'gl_quarter_seal_l'); rw = []
+    D_ = metal('bd_door_shell_l'); F_ = metal('gl_quarter_frame_l', 'gl_quarter_seal_l'); S_ = metal('gl_belt_inner_l', 'gl_quarter_frame_l', 'gl_quarter_seal_l'); rw = []
     if not D_ or not S_: print('no lip on the door card: body or glass not built'); return []
     for k in range(108):
         y = .848 + .008 * k; tp = [(x, D_.ray_cast(V((x, y, .86)), -Z, .09)[0]) for x in [.662 + .0005 * i for i in range(50)]]; tp = [(x, h.z) for x, h in tp if h]
         if not tp: continue
         zf = max(z for _, z in tp); xe = max(x for x, z in tp if z > zf - .003); xi = [h.x for h in (D_.ray_cast(V((.62, y, zf - d)), X, .06)[0] for d in (.004, .006, .008, .010)) if h]; xs = [h.x for h in (S_.ray_cast(V((.645, y, zf + d)), X, .06)[0] for d in (-.001, .0005, .002, .0035, .005)) if h]; c = T.ray_cast(V((.6585, y, .86)), -Z, .12)[0]
-        if xi and c: rw.append([y, zf, min(xi), xe, min(xs, default=.70), c.z, BELT(y) - CZ1])
+        fb = [h.z for h in (F_.ray_cast(V((x, y, zf - .012)), Z, .05)[0] for x in (min(xs, default=.70) + d for d in (.0015, .004, .007, .010))) if h] if F_ and y < 1.122 else []      # underside of the quarter window's frame
+        if xi and c: rw.append([y, zf, min(xi), xe, min(xs, default=.70), c.z, BELT(y) - CZ1, min(fb, default=zf + .0045)])
     if len(rw) < 20: print('no lip on the door card: flange not found'); return []
     r0 = [r[4] for r in rw]
-    for _ in range(2): rw = [[r[0]] + [sum(q[j] for q in rw[max(0, i - 2):i + 3]) / len(rw[max(0, i - 2):i + 3]) for j in range(1, 7)] for i, r in enumerate(rw)]
+    for _ in range(2): rw = [[r[0]] + [sum(q[j] for q in rw[max(0, i - 2):i + 3]) / len(rw[max(0, i - 2):i + 3]) for j in range(1, 8)] for i, r in enumerate(rw)]
     near = lambda i: min(r0[max(0, i - 3):i + 4]); g = []
-    for i, (y, zf, xi, xe, xs, zc, up) in enumerate(rw):
+    for i, (y, zf, xi, xe, xs, zc, up, fb) in enumerate(rw):
         xs = near(i); zf -= up; xd = max(xi + .0055, min(xe + .0030, xs - .0026)); g.append([V((x, y, z)) for x, z in ((.6583, zc), (min(.6586, xi - .0016), max(zf - .0055, zc + .0016)), (xi + .0002, zf - .0008), (xi + .0036, zf + .0012), (xd - .0006, zf + .0012), (xd, zf + .0002))])
+        w = ss(1.142, 1.133, y); dn = min(zf + .0002, fb - up - .0034); g[-1] += [V((xd + .0005 + ((xs + d if y < 1.100 else xs - .0005 + .05 * d) - xd) * w, y, zf + .0002 + (dn - zf - .0002) * w - .0003)) for d in (.0020, .0100)]      # beside the quarter window it runs on under the frame, so that nobody looks down into the door
     o = grid_mesh('dl', g, False, False, 'vinyl_dash'); q = min(o.data.polygons, key=lambda q: -abs(q.normal.z))
     if q.normal.z < 0: o.data.flip_normals()
-    mod(o, 'SOLIDIFY', thickness=.0011, offset=1); apply(o); print('lip of the door card: y', round(rw[0][0], 3), 'to', round(rw[-1][0], 3)); return [o]
+    mod(o, 'SOLIDIFY', thickness=.0011, offset=1); apply(o); print('lip of the door card: y', round(rw[0][0], 3), 'to', round(rw[-1][0], 3)); g = []
+    for k in range(9):                                        # in front of the lip, where the frame stands on the flange: a strip before the painted face
+        y = (.7975, .8012, .8050)[k] if k < 3 else .8050 + .0075 * (k - 2); yq = max(y, .8004); tp = [h.z for h in (D_.ray_cast(V((x, yq, .86)), -Z, .09)[0] for x in [.660 + .001 * i for i in range(20)]) if h]; c = T.ray_cast(V((.6585, yq, .86)), -Z, .12)[0]
+        if not tp or not c: continue
+        up = BELT(y) - CZ1; zf = max(tp); xi = [h.x for h in (D_.ray_cast(V((.62, yq, zf - d)), X, .06)[0] for d in (.0022, .004, .006, .008)) if h]; xq = [h.x for h in (F_.ray_cast(V((.645, yq, zf + d)), X, .03)[0] for d in (.0006, .0018, .0030)) if h] if F_ else []
+        if xi: x0 = min(xi) - .0022; zt = max(c.z + .0030, zf - up - .0030); xq = max(x0 + .0016, min(xq, default=.668) - .0006); g.append([V((x, y, z)) for x, z in ((min(.6583, x0 + .0004), c.z - .0006), (x0, c.z + .0014), (x0, .5 * (c.z + zt)), (x0 + .0002, zt), (x0 + .0012, zf - up + .0002), (.5 * (x0 + .0012 + xq), zf - up + .0006), (xq, zf - up + .0006))])
+    if len(g) < 3: print('no strip in front of the lip'); return [o]
+    f_ = grid_mesh('dl2', g, False, False, 'vinyl_dash'); q = max(f_.data.polygons, key=lambda q: abs(q.normal.x))
+    if q.normal.x > 0: f_.data.flip_normals()
+    mod(f_, 'SOLIDIFY', thickness=.0010, offset=1); apply(f_); print('strip in front of the lip:', len(g), 'sections'); return [o, f_]
 def door():
     N_ = lambda y, z, up=0: V((XD(z) - card_nb(y, z) - up, y, z)); ring_ = lambda P, d: round_poly([(p[0], p[1]) for p in P], 0) if not d else [(a, b) for a, b in inset_(P, d)]
     def inset_(P, d):                                        # outline moved inwards
@@ -437,9 +448,21 @@ def boot_nb():
                 u = j / 36; z = zb + (zt - zb) * u; b = float(np.interp(z, (.565, .590, .620, .650, .680, .712, .742), (0, .06, .20, .385, .60, .84, 1))); sw = .008 * sin(pi * min(1, u * 1.2)) * (1 - fr) * (1 + .7 * sin(p.y * 38))      # soft pressed swellings
                 back = fr * (.022 * ss(.735, .800, z)) - (1 - fr) * .030 * ss(.745, .776, z) ** 2; r.append(V((W1[i][0] * (1 - b) + p.x * b, W1[i][1] * (1 - b) + p.y * b, z)) + out * (-sw + (-back if fr > .5 else back)))
             g.append(r)
-        slot = plate([(2.385, .668), (2.440, .669), (2.460, .673), (2.480, .681), (2.500, .694), (2.520, .721), (2.538, .780), (2.538, .900), (2.385, .900)], .0410, (s * .4450, 0, 0), Y, Z, [], FELT, 0)      # for the arm of the lid's hinge, which swings up from here (photos ae99_066, b99_023)
+        slot = plate([(2.385, .668), (2.440, .669), (2.460, .673), (2.480, .681), (2.500, .694), (2.520, .721), (2.538, .780), (2.538, .900), (2.385, .900)], .0600, (s * .4590, 0, 0), Y, Z, [], FELT, 0)      # for the arm of the lid's hinge (x .435 to .483 on its whole way, measured), which swings up from here (photos ae99_066, b99_023)
         kn = [pr_(niche, lambda a, b, d: V((-.59 - .11 * d, a, b)))] if s < 0 else []; kn.append(slot); eye = lambda p, n: V((max(-.30, min(.30, p.x)), 2.60, max(.600, min(.740, p.z))))
-        pn = []; o = cut(rug(g, .0048, seed=9 + s, bump=.0016, material=FELT, on=(BOOT_METAL, eye, .0066, .0067)), kn); T = LT[s] = bvh(o)
+        pn = []; o = rug(g, .0048, seed=9 + s, bump=.0016, material=FELT, on=(BOOT_METAL, eye, .0066, .0067))
+        if s < 0:                                             # flap over the arch: the same sheet laid in front of the lining, 6 mm larger than the opening all round
+            FLAP = copy(o, 'flap'); pth = [V((x, y, 0)) for x, y in W1]
+            for v_ in FLAP.data.vertices:
+                i_ = min(range(1, n_ - 1), key=lambda i: (pth[i].x - v_.co.x) ** 2 + (pth[i].y - v_.co.y) ** 2); t = (pth[i_ + 1] - pth[i_ - 1]).normalized(); d_ = V((t.y, -t.x, 0)); v_.co += d_ * (.0068 if d_.dot(V((-.30, 2.60, 0)) - pth[i_]) > 0 else -.0068)
+            bm = bmesh.new(); bm.from_mesh(FLAP.data)
+            for co_, no_ in (((0, 2.515, 0), (0, -1, 0)), ((0, 2.775, 0), (0, 1, 0)), ((0, 0, MZ - .0035), (0, 0, -1))):      # trimmed by planes in front, behind and at the mat, each cut face closed again
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co_, plane_no=no_, clear_outer=True, dist=1e-6); bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(FLAP.data); bm.free()
+            big = inset(niche, -.0060); k_ = max(range(len(big)), key=lambda i: big[i][1]); up_, dn_ = [q for q in big if q[0] <= big[k_][0] and q[1] > .570], [q for q in big if q[0] > big[k_][0] and q[1] > .570]; up_.sort(key=lambda q: q[1]); dn_.sort(key=lambda q: -q[1])
+            frame = [(2.400, .500), (up_[0][0], .500)] + up_ + dn_ + [(dn_[-1][0], .500), (2.950, .500), (2.950, .950), (2.400, .950)]; cut(FLAP, [loft([[V((-.40 - .40 * d, a, b)) for a, b in frame] for d in (0, 1)], FELT)])
+            vf = FLAP.data; vf.calc_loop_triangles(); print('flap: volume cm3 %.1f' % (1e6 * abs(sum(vf.vertices[t.vertices[0]].co.dot(vf.vertices[t.vertices[1]].co.cross(vf.vertices[t.vertices[2]].co)) for t in vf.loop_triangles)) / 6), 'box', [[round(f(v.co[k] for v in vf.vertices), 3) for k in range(3)] for f in (min, max)])
+        LT[s] = bvh(o); o = cut(o, kn); T = bvh(o)
         for a, d in ([(V((.36, 2.60, .752)), -Y), (V((.30, 2.700, .735)), X), (V((.40, 2.56, .742)), V((.6, -.8, 0)))] if s > 0 else [(V((-.36, 2.60, .752)), -Y), (V((-.40, 2.56, .742)), V((-.6, -.8, 0))), (V((-.30, 2.822, .748)), -X)]):
             h = T.ray_cast(a, d.normalized())
             if h[0]: pn.append(pin(h[0], -d.normalized()))
@@ -476,9 +499,8 @@ def boot_nb():
         return r
     MO = [(-x, y) for x, y in half[:0:-1]] + half + [(.345, 2.862), (.362, 2.838), (.392, 2.816), (.430, 2.805), (.4700, 2.802), (.4700, 2.5150), (.5140, 2.5150)] + [q for q in along(1)[::-1] if q[1] < 2.506] + [q for q in along(-1)[1:] if q[1] < 2.735] + [(-.620, 2.752), (-.574, y_(.574)), (-.520, y_(.52)), (-.450, y_(.45)), (-.40, y_(.40))]
     wob = lambda x, y: .0014 * noise.noise(V((x * 7, y * 7, 2))) + .0006 * noise.noise(V((x * 40, y * 40, 5)))
-    bo = inset(round_poly([(x, min(y, 2.846)) for x, y in MO if not (abs(x) < .04 and y > 2.84) and x < .4701], .006, 3), .010); tz = [(2.562, 0), (2.562, .030), (2.606, .084), (2.656, .1480), (2.691, .1610), (2.733, .1570), (2.768, .1210), (2.775, .100), (2.775, 0)]
-    tg = plate(round_poly(tz, .012, 5), .0044, (-.6315, 0, MZ - .004), Y, V((-.10, 0, .995)), (), FELT, .0006)
-    part('tr_boot_mat', lying(round_poly(MO, .006, 3), MZ - .0050, .0050, wob), tg, smooth=60)
+    bo = inset(round_poly([(x, min(y, 2.846)) for x, y in MO if not (abs(x) < .04 and y > 2.84) and x < .4701], .006, 3), .010)
+    part('tr_boot_mat', lying(round_poly(MO, .006, 3), MZ - .0050, .0050, wob), FLAP, smooth=60)
     hk = [loft([[V((.345 + a, 2.5085 + sy * .011 + b, z)) for a, b in ((-w, -t_), (w, -t_), (w, t_), (-w, t_))] for z, w, t_ in ((MZ - .0082, .009, .0026), (.5590, .0075, .0020), (.5530, .0055, .0014))], 'natural_plastic') for sy in (1, -1)]
     part('tr_boot_mat_board', lying(bo, MZ - .0082, .0026, wob, 'leather_tan', .05), *hk, smooth=50)
     # bin in the left corner
@@ -529,10 +551,10 @@ def ws_trim():
             if o.type == 'MESH' and n in names: b = len(vs); vs += [o.matrix_world @ v.co for v in o.data.vertices]; fs += [[b + i for i in q.vertices] for q in o.data.polygons]
         for o in new_: bpy.data.objects.remove(o, do_unlink=True)
         for m in [m for m in bpy.data.materials if m not in mats]: bpy.data.materials.remove(m)
-        return (vs, BVHTree.FromPolygons(vs, fs)) if fs else None
+        return (vs, BVHTree.FromPolygons(vs, fs), fs) if fs else None
     fr = mesh_of('body', ('bd_ws_frame',)); gl = mesh_of('glass', ('gl_windscreen', 'gl_windscreen_seal', 'gl_ws_moulding_top', 'gl_ws_moulding_l', 'gl_ws_moulding_bottom', 'gl_seal_apost_l', 'gl_seal_header', 'gl_quarter_seal_l', 'gl_quarter_frame_l'))
     if not fr or not gl: print('no lining of the windscreen frame: body or glass not built'); return
-    P, T = fr; G = gl[1]; GS = mesh_of('glass', ('gl_windscreen_seal',))[1]; Q_ = mesh_of('glass', ('gl_seal_apost_l', 'gl_seal_header', 'gl_quarter_seal_l', 'gl_quarter_frame_l'))[1]
+    P, T = fr[:2]; G = gl[1]; GS = mesh_of('glass', ('gl_windscreen_seal',))[1]; Q_ = mesh_of('glass', ('gl_seal_apost_l', 'gl_seal_header', 'gl_quarter_seal_l', 'gl_quarter_frame_l'))[1]
     cw = mesh_of('shell', ('sh_cowl_box', 'sh_cowl_side_l')); CW = cw[1] if cw else Q_      # the foot of the cover goes down to the dash and stays clear of the cowl
     free_ = lambda p: (CW.find_nearest(p)[3] or 1) > .0060 and (G.find_nearest(p)[3] or 1) > .0027 and (Q_.find_nearest(p)[3] or 1) > (.0055 if p.z < .87 else .0027)
     def mid(sel):                                          # middle of the tube where the test holds
@@ -631,12 +653,23 @@ def ws_trim():
             for p in q: v = [m[i] + (p[i] - m[i]) * k[i] for i in range(3)]; bm.verts.new((s_ * v[0], v[1], v[2])); bm.verts.new((s_ * v[0], v[1], v[2] + .004))
             bmesh.ops.convex_hull(bm, input=list(bm.verts)); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS'); me = bpy.data.meshes.new('lp'); bm.to_mesh(me); bm.free(); c = bpy.data.objects.new('lp', me); bpy.context.scene.collection.objects.link(c); c.data.materials.append(o.data.materials[0]); fix_normals(c); r_.append(c)
         return r_
-    def foot_cut(o):                                          # the mirror's foot stands through the lining: cut along its own outline, 1.2 mm of room
-        ft = mesh_of('glass', ('gl_inside_mirror_foot',)); q = [p for p in (ft[0] if ft else []) if p.z > 1.150]
-        if len(q) < 8: print('no mirror foot found'); return
-        m = V([(min(p[i] for p in q) + max(p[i] for p in q)) / 2 for i in range(3)]); bm = bmesh.new()
-        for p in q: d = V((p.x - m.x, p.y - m.y, 0)); k = d.normalized() * .0012 if d.length > 1e-6 else d; [bm.verts.new(p + k + Z * h) for h in (-.006, .004)]
-        bmesh.ops.convex_hull(bm, input=list(bm.verts)); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS'); me = bpy.data.meshes.new('fc'); bm.to_mesh(me); bm.free(); c = bpy.data.objects.new('fc', me); bpy.context.scene.collection.objects.link(c); c.data.materials.append(o.data.materials[0]); fix_normals(c); cut(o, [c]); print('mirror foot', [round(a, 4) for a in m], len(q))
+    def foot_cut(o):                                          # the mirror's foot stands through the lining: cut along plate and stem, each by itself, half a millimetre of room
+        ft = mesh_of('glass', ('gl_inside_mirror_foot',)); P_ = ft[0] if ft else []
+        if len(P_) < 8: print('no mirror foot found'); return
+        key = lambda p: tuple(round(a, 5) for a in p); up = {}
+        def root(a):
+            while up.setdefault(a, a) != a: a = up[a]
+            return a
+        for t in ft[2]:
+            for a, b in zip(t, t[1:]): up[root(key(P_[a]))] = root(key(P_[b]))
+        isl = {}
+        for p in P_: isl.setdefault(root(key(p)), []).append(p)
+        for q in isl.values():
+            q = [p for p in q if p.z > 1.140]
+            if len(q) < 4 or max(p.z for p in q) < 1.158: continue
+            m = V([(min(p[i] for p in q) + max(p[i] for p in q)) / 2 for i in range(3)]); bm = bmesh.new()
+            for p in q: d = p - m; bm.verts.new(p + V([.0005 * (1 if a > 1e-5 else -1 if a < -1e-5 else 0) for a in d]))
+            bmesh.ops.convex_hull(bm, input=list(bm.verts)); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS'); me = bpy.data.meshes.new('fc'); bm.to_mesh(me); bm.free(); c = bpy.data.objects.new('fc', me); bpy.context.scene.collection.objects.link(c); c.data.materials.append(o.data.materials[0]); fix_normals(c); cut(o, [c]); print('mirror foot', [round(a, 4) for a in m], len(q))
     def skin(name, g, closed_mirror=False):
         if closed_mirror: g = g + [[V((-p.x, p.y, p.z)) for p in r] for r in g[-2::-1]]
         o = grid_mesh(name, g, False, False, 'vinyl_dash'); fix_normals(o); q = o.data.polygons[len(o.data.polygons) // 2]; c_ = ref
@@ -644,7 +677,26 @@ def ws_trim():
         v_ = o.vertex_groups.new(name='t'); v_.add([k for k in range(len(o.data.vertices)) if k % NC not in (0, NC - 1)], 1.0, 'REPLACE'); mod(o, 'SOLIDIFY', thickness=.0022, offset=1, vertex_group='t', thickness_vertex_group=.3); apply(o); return o      # the long edges run out thin under the rubber
     print('lining of the windscreen frame:', len(grid), 'sections, cut at', cut_, 'pillar z', round(grid[0][15].z, 3), 'to', round(grid[cut_ - 1][15].z, 3))
     hd = skin('hd', grid[cut_:], True); holes = plate_holes(hd); cut(hd, holes); foot_cut(hd); part('tr_header_trim', hd, smooth=45)
-    pl = skin('pl', grid[:cut_] + [[p.lerp(q, 1 - .0005 / max((q - p).length, .002)) for p, q in zip(grid[cut_ - 1], grid[cut_])]]); cut(pl, [box((.660, .690, .7765), (.080, .0890, .0340), 'vinyl_dash', 0)]); part('tr_pillar_trim_l', pl, smooth=45); both(['tr_pillar_trim'])      # its foot leaves room for the edge of the cowl box
+    dz_ = lambda z: .0035 * ss(.800, .828, z); ft_ = [[V((x - (dz_(z) if x > .640 else 0), y, z)) for x, y in ((.6090, .7190), (.6165, .7245), (.6250, .7315), (.6340, .7395), (.6405, .7465), (.6435, .7525), (.6445, .7580))] for z in (.7780, .7900, .8030, .8160, .8280)]      # foot: closes the way between the end of the dash, the cowl's edge and the frame, down to the door's welt
+    fb_ = [[V((x, y, z)) for x, y in q] for z, q in ((.7450, ((.6528, .7560), (.6530, .7590), (.6560, .7622), (.6630, .7645), (.6720, .7655))), (.7640, ((.6548, .7545), (.6556, .7590), (.6575, .7622), (.6630, .7645), (.6720, .7655))), (.7780, ((.6440, .7520), (.6455, .7580), (.6520, .7625), (.6620, .7645), (.6720, .7655))), (.7900, ((.6440, .7520), (.6455, .7580), (.6515, .7645), (.6620, .7705), (.6730, .7740))), (.8030, ((.6435, .7520), (.6440, .7600), (.6480, .7720), (.6570, .7835), (.6690, .7900))), (.8130, ((.6446, .7520), (.6452, .7640), (.6488, .7795), (.6560, .7900), (.6650, .7945))))]; foot_ = []
+    for g_ in (ft_, fb_):
+        o_ = grid_mesh('pf', g_, False, False, 'vinyl_dash'); q_ = o_.data.polygons[len(o_.data.polygons) // 2]
+        if q_.normal.y < 0: o_.data.flip_normals()
+        mod(o_, 'SOLIDIFY', thickness=.0014, offset=0); apply(o_); foot_.append(o_)
+    DG = metal('gl_quarter_frame_l', 'gl_quarter_seal_l', 'gl_seal_apost_l'); tk_ = []      # the edge at the door tucks in between frame and weatherstrip, so that no line of paint stays
+    for i in range(cut_ if DG else 0):
+        q = grid[i]; a_, b_ = (q[30], q[29]) if fr_ == 0 else (q[0], q[1]); r_ = [a_ + (b_ - a_).normalized() * .0012, a_]
+        for _ in range(9):
+            s_ = (r_[-1] - r_[-2]).normalized(); h, n, _, _ = T.find_nearest(r_[-1] + s_ * .0012); cn = min(cs, key=lambda c: (c - h).length); n = n if n.dot(h - cn) > 0 else -n; w_ = h + n * .0010
+            if DG.find_nearest(w_)[3] < .0014 or (w_ - r_[-1]).length < .0004: break
+            r_.append(w_)
+        tk_.append(resample(r_, 7))
+    print('edge at the door runs on by', [round(1000 * sum((b - a).length for a, b in zip(r_, r_[1:])), 1) for r_ in tk_[::6]], 'mm')
+    if len(tk_) > 3:
+        o_ = grid_mesh('pt', tk_, False, False, 'vinyl_dash'); q_ = o_.data.polygons[len(o_.data.polygons) // 2]; h_, n_, _, _ = T.find_nearest(q_.center); cn = min(cs, key=lambda c: (c - h_).length)
+        if q_.normal.dot(h_ - cn) < 0: o_.data.flip_normals()
+        mod(o_, 'SOLIDIFY', thickness=.0009, offset=0); apply(o_); foot_.append(o_)
+    pl = skin('pl', grid[:cut_] + [[p.lerp(q, 1 - .0005 / max((q - p).length, .002)) for p, q in zip(grid[cut_ - 1], grid[cut_])]]); cut(pl, [box((.660, .690, .7765), (.080, .0890, .0340), 'vinyl_dash', 0)]); part('tr_pillar_trim_l', pl, *foot_, smooth=45); both(['tr_pillar_trim'])      # its foot leaves room for the edge of the cowl box
 if 'belt' in DO: ws_trim()
 if PARTS.get('tr_boot_side_l'): cut(PARTS['tr_boot_side_l'], box((-.100, 2.470, .7995), (.0660, .060, .0370), FELT, 0))      # round the boot lamp
 if PARTS.get('tr_boot_end_trim'): cut(PARTS['tr_boot_end_trim'], cyl((.0605, 2.890, .7470), (.0605, 2.925, .7470), .0095, FELT, 20))      # switch of the boot lamp

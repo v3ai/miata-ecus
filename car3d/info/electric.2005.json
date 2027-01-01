@@ -1,0 +1,384 @@
+{
+ "parts": {
+  "el_ground_9": {
+   "name": "Ground point 9",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals in the middle of the trunk’s rear wall.",
+   "how": "The black wires of these pieces end here: fuel pump and level sender, leak test pump, left rear lamp, left licence plate lamp, right rear lamp, right licence plate lamp, high brake light, trunk light, trunk light switch, power antenna, trunk opener motor. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 154 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_rear": {
+   "name": "Rear harness, cabin: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 26 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_sill": {
+   "name": "Front harness, along the left sill: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 26 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 21 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_p_cdcv": {
+   "name": "Leak test pump plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: leak test pump.",
+   "how": "Wires in it: white with a red stripe, black, yellow with a black stripe, red with a green stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_leak_pump"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_horn2": {
+   "name": "Second horn plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: second horn.",
+   "how": "Wires in it: brown. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "li_horn2_terminals"
+   ],
+   "off": [
+    -0.892,
+    0.0,
+    0.451
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_w_g9_2": {
+   "name": "Ground wires to point 9, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the rear harness, cabin.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 9, in the middle of the trunk’s rear wall. In this harness they reach: fuel pump and level sender, leak test pump.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Fuel pump and level sender",
+   "to": "Leak test pump, rear harness, trunk"
+  },
+  "el_w_hrn_1": {
+   "name": "Horn wire, brown",
+   "group": "Wiring: engine bay",
+   "what": "Brown wire in the front harness, left side of the engine bay.",
+   "how": "Live while the horn sounds. In this harness it reaches: horn, second horn.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "BR",
+   "from": "Horn",
+   "to": "Second horn, front harness, behind the dash"
+  },
+  "el_w_ldp_1": {
+   "name": "Leak test pump wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to run the small air pump that puts a little pressure into the tank. The pump’s current tells it whether anything leaks. Here it only passes through, from the emission harness, to the ECU to the front harness, along the left sill.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "emission harness, to the ECU",
+   "to": "front harness, along the left sill"
+  },
+  "el_w_ldp_2": {
+   "name": "Leak test pump wire, yellow with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a black stripe wire in the rear harness, cabin.",
+   "how": "The ECU grounds it to run the small air pump that puts a little pressure into the tank. The pump’s current tells it whether anything leaks. In this harness it reaches: leak test pump.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "Leak test pump",
+   "to": "front harness, along the left sill"
+  },
+  "el_w_ldp_3": {
+   "name": "Leak test pump wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to run the small air pump that puts a little pressure into the tank. The pump’s current tells it whether anything leaks. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_ldp_4": {
+   "name": "Leak test pump wire, yellow with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a black stripe wire in the front harness, along the left sill.",
+   "how": "The ECU grounds it to run the small air pump that puts a little pressure into the tank. The pump’s current tells it whether anything leaks. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "el_w_ldv_1": {
+   "name": "Leak test valve wire, red with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a green stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to switch the valve in the leak test pump from fresh air to the tank. Here it only passes through, from the emission harness, to the ECU to the front harness, along the left sill.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "emission harness, to the ECU",
+   "to": "front harness, along the left sill"
+  },
+  "el_w_ldv_2": {
+   "name": "Leak test valve wire, red with a green stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a green stripe wire in the rear harness, cabin.",
+   "how": "The ECU grounds it to switch the valve in the leak test pump from fresh air to the tank. In this harness it reaches: leak test pump.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "Leak test pump",
+   "to": "front harness, along the left sill"
+  },
+  "el_w_ldv_3": {
+   "name": "Leak test valve wire, red with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a green stripe wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to switch the valve in the leak test pump from fresh air to the tank. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_ldv_4": {
+   "name": "Leak test valve wire, red with a green stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a green stripe wire in the front harness, along the left sill.",
+   "how": "The ECU grounds it to switch the valve in the leak test pump from fresh air to the tank. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "el_w_mr2_4": {
+   "name": "Main relay output wire, white with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "White with a red stripe wire in the rear harness, cabin.",
+   "how": "Live while the main relay is closed. Feeds the ECU, the cam and crank sensors, the airflow meter and the valves on the engine: if it is dead, nothing in the engine bay moves. In this harness it reaches: leak test pump.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/R",
+   "from": "Leak test pump",
+   "to": "front harness, along the left sill"
+  },
+  "el_w_sgnd_5": {
+   "name": "Sensor ground wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the front harness, behind the dash.",
+   "how": "The clean ground of the sensors. It goes back to the ECU and not to the body, so that the current of motors and lamps cannot disturb the readings. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_sgnd_6": {
+   "name": "Sensor ground wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the emission harness, to the ECU.",
+   "how": "The clean ground of the sensors. It goes back to the ECU and not to the body, so that the current of motors and lamps cannot disturb the readings. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "ECU",
+   "to": "emission harness, engine, front harness, behind the dash"
+  },
+  "el_w_vref_2": {
+   "name": "Sensor supply, 5 volts wire, light green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a red stripe wire in the emission harness, to the ECU.",
+   "how": "The 5 volt supply that the ECU makes for the sensors of throttle and pressure. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  }
+ },
+ "drop": [],
+ "years": [
+  2005,
+  2005
+ ]
+}

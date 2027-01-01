@@ -1,14 +1,19 @@
-# Outside of the Mazdaspeed car of 2004-05, run by body_nb.py: lip under the nose, lip and dark insert under the tail, wing on the boot lid, letters. Shapes read from photos of one car; the wing, the rear lip and the letters with solved cameras in four of them (wing within about 8 mm, lip within about 5 mm), the front lip by eye.
+# Outside of the Mazdaspeed car of 2004-05, run by body_nb.py: lip under the nose, lip and dark insert under the tail, wing on the boot lid, letters. Shapes read from photos of one car; the wing, the rear lip and the letters with solved cameras in four of them (wing within about 8 mm, lip within about 5 mm), the front lip after one straight photo with a solved camera (within about 8 mm seen from the front; how far it stands out is an estimate).
 b_ = K.CURVES['bot_f']; b_ = b_[np.argsort(b_[:, 0])]
 def lip_front():
-    """Painted lip under the nose: about 19 mm further forward, a fin on each side that runs up to the corner of the mouth."""
-    e = b_[b_[:, 0] < .752]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(e, axis=0), axis=1))]; u = np.linspace(0, l[-1], 90); e = np.stack([np.interp(u, l, e[:, i]) for i in range(3)], 1); T = np.gradient(e[:, :2], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; n = np.stack([T[:, 1], -T[:, 0]], 1); R = [[] for _ in range(9)]
-    for (x, y, z), m in zip(e, n):
-        fin = math.exp(-((x - .475) / .050) ** 2); zt = .250 + .034 * fin + .010 * float(ss((x - .60) / .10)); ys = float(K.front_y(x, zt)) if x < .66 else None; end = float(ss((x - .700) / .045)); o = .019 * (1 - .6 * end)
-        top_ = A([x, ys, zt]) if ys is not None and abs(ys - y) < .06 else A([x + m[0] * .012, y + m[1] * .012, zt]); base = A([x, y, z])
-        P = [top_ + A([m[0], m[1], 0]) * .0008, top_ + A([m[0], m[1], 0]) * .0040 - A([0, 0, .004]), base + A([m[0], m[1], 0]) * (o * .75 + .012 + .006 * fin) + A([0, 0, .006]), base + A([m[0], m[1], 0]) * (o + .014) + A([0, 0, -.012]), base + A([m[0], m[1], 0]) * (o + .014) + A([0, 0, -.022]), base + A([m[0], m[1], 0]) * (o + .008) + A([0, 0, -.028]), base + A([m[0], m[1], 0]) * .004 + A([0, 0, -.026]), base - A([m[0], m[1], 0]) * .010 + A([0, 0, -.018]), base - A([m[0], m[1], 0]) * .012 + A([0, 0, -.006])]
-        for r, q in zip(R, P): r.append(q)
-    R = [np.array(r) for r in R]
+    """Painted lip under the nose, from one straight photo with a solved camera: a rounded edge under the mouth, on each side a band that climbs between mouth and fog lamp to the height of the mouth's corner, outside it a wing that stands out below the lamp and rises to the wheel arch."""
+    lo = mouth[int(mouth[:, 0].argmax()):][::-1]; T = np.gradient(lo, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; lo = lo + np.stack([T[:, 1], -T[:, 0]], 1) * .003; lo[0, 0] = 0      # the mouth's lower edge, middle to corner
+    l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(lo, axis=0), axis=1))]; at = lambda q: np.stack([np.interp(q, l / l[-1], lo[:, i]) for i in (0, 1)], 1)
+    front = lambda *p: nose_pts(A(p)); side = lambda *p: par([[float(K.half_width(y, z)), y, z] for y, z in p])
+    up = np.vstack([at(np.linspace(0, .93, 12)), front((.440, .3765), (.480, .3780), (.512, .3765), (.5175, .3650), (.503, .3400), (.4895, .3130), (.478, .2880), (.487, .2730), (.530, .2690), (.580, .2670), (.630, .2660)), side((-.520, .2680), (-.480, .2740), (-.440, .2840), (-.400, .2980), (-.366, .3160))])
+    yb = lambda *x: [float(np.interp(v, b_[:, 0], b_[:, 1])) for v in x]; xs = [0, .035, .07, .105, .14, .175, .21, .245, .28, .315, .35, .385, .412, .426, .438, .450, .460, .470, .480, .495, .530, .580, .630]
+    e = b_[:b_[:, 0].argmax() + 1]; base = A([[x, y, float(np.interp(x, e[:, 0], e[:, 2]))] for x, y in zip(xs, yb(*xs))] + [[float(K.half_width(y, .226)), y, .222 + dz] for y, dz in ((-.520, .0), (-.480, .004), (-.440, .012), (-.400, .024), (-.366, .040))])
+    assert len(up) == len(base), (len(up), len(base)); dn = par(base); k = np.arange(len(up)); s = np.linspace(0, k[-1], 210); wv = np.exp(-.5 * (np.arange(-8, 9) / 3.2) ** 2); wv /= wv.sum(); soft = lambda q: np.stack([np.convolve(np.r_[2 * q[0, i] - q[8:0:-1, i], q[:, i], 2 * q[-1, i] - q[-2:-10:-1, i]], wv, 'valid') for i in range(q.shape[1])], 1); G = lambda q: soft(np.stack([np.interp(s, k, q[:, i]) for i in range(q.shape[1])], 1)); U, D = G(up), G(dn); U[0, 0] = D[0, 0] = 0
+    H = G(A([[.0010, .0022, .0060, .0120, .0180, .0210, .0200]] * 11 + [[.0010, .0060, .0100, .0130, .0170, .0215, .0200]] + [[.0010, .0080, .0115, .0140, .0175, .0220, .0205]] * 5 + [[.0010, .0050, .0100, .0170, .0220, .0250, .0230]] + [[.0010, .0040, .0150, .0270, .0300, .0305, .0270]] * 8 + [[.0010, .0030, .0090, .0160, .0185, .0190, .0170]] * 2))
+    tk = [0, .05, .20, .45, .70, .92, 1]; R = []
+    for t in (0, .02, .05, .09, .14, .20, .28, .36, .45, .54, .62, .70, .78, .86, .92, .96, 1):
+        q = U + (D - U) * t; q[:, 0] = np.maximum(q[:, 0], 0); h = A([np.interp(t, tk, r) for r in H]); N = K.normals(q[:, 0], q[:, 1]); N[:, 2] *= .35; N /= np.linalg.norm(N, axis=1)[:, None]; R.append(K.surf(q[:, 0], q[:, 1]) + N * h[:, None] - A([0, 0, .011]) * max(0, (t - .60) / .40) ** 1.5)
+    for h, z in ((.012, -.0135), (.002, -.0120), (-.008, -.0060), (-.010, .0020)): R.append(K.surf(D[:, 0], D[:, 1]) + N * h + A([0, 0, z]))
     for r in R: r[0, 0] = 0
     return strip([full(r) for r in R], 'paint', thick=.002)
 part('bd_lip_front', lip_front(), smooth=40)

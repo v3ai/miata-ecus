@@ -116,6 +116,8 @@ def mouth_duct():
     if not LATE:      # the duct narrows from the wide edge to its inner end
         e = even(nose_pts(MI), 13); ln = lambda p: np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; h = ln(q); g = ln(e); e = np.stack([np.interp(h / h[-1], g / g[-1], e[:, k]) for k in (0, 1)], 1); inner = K.surf(e[:, 0], e[:, 1]) - X; inner[[0, -1], 0] = 0
     for t in (0, .15, .4, .7, 1): d = np.stack([-.035 * t * (X[:, 0] / .39), t * (.060 + .015 * w), -.012 * w * t ** 1.3 - .004 * (1 - w) * t], 1); inw = np.stack([X[:, 0] * 0, X[:, 0] * 0, w - .5], 1) * .0045; rows.append(X - N * (.0030 if t == 0 else .002) + d + wide * max(1 - t / .4, 0) + (0 if LATE else inner * A([1, 0, 1]) * t ** .8))
+    if TURBO:      # the Mazdaspeed's floor runs on to the lower edge of the charge air cooler (straight photo, solved camera)
+        r = rows.pop(); w = ss((.352 - r[:, 2]) / .05)[:, None]; end = np.stack([r[:, 0], np.full(len(r), -.629), np.interp(r[:, 0], [0, .10, .22, .33, .368, .41], [.2555, .2570, .2700, .2870, .3040, .3420])], 1); r = r + (rows[-1] - r) * w; rows += [r + (end - r) * w * [1, u, u ** 1.6] for u in (.12, .26, .42, .58, .74, .88, 1)]
     f_ = [np.vstack([r, (r * [-1, 1, 1])[::-1][1:]]) for r in rows]; m = len(f_[0]); return new('duct', [tuple(p) for r in f_ for p in r], [(i * m + k, i * m + k + 1, (i + 1) * m + k + 1, (i + 1) * m + k) for i in range(len(rows) - 1) for k in range(m - 1)], 'paint')
 def rim_at(x):      # rear edge of the cover's underside, 2001-05: from the loose cover, 15 mm higher as it hangs lower off the car
     a = np.interp(abs(x), [0, .125, .213, .326, .42, .472, .532], [-.590, -.586, -.580, -.562, -.531, -.500, -.445]); return float(a), .205

@@ -1,0 +1,356 @@
+{
+ "years": [
+  2001,
+  2002
+ ],
+ "parts": {
+  "op_torsen2_case": {
+   "name": "Torsen unit: case",
+   "group": "Limited slip (option)",
+   "what": "A closed steel drum with a flange for the ring gear.",
+   "how": "It turns with the ring gear and pushes on eight small gears that lie in pockets round the shafts. The slanted teeth press the gears against the walls of their pockets, and that friction holds the two wheels together when one starts to slip. In a bend the gears roll on each other and let the outer wheel run faster. Mazda sells the unit only whole and shows only its outside; the inside here is the usual build of this type.",
+   "fails": "It hardly wears. If one wheel hangs in the air it helps little, because some grip is needed on both sides.",
+   "specs": [
+    [
+     "Fitted",
+     "1999 to 2002 with the anniversary car and with suspension and sport packages; the Mazdaspeed car of 2004 and 2005 has a unit of the same maker",
+     "Mazda US brochures; one specialist's differential guide"
+    ],
+    [
+     "Bolts to the ring gear",
+     "10, 69 to 83 N·m",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "dr_ring_gear",
+    "dr_ring_gear_bolts",
+    "op_torsen2_cap",
+    "op_torsen2_pinions"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen2_cap": {
+   "name": "Torsen unit: cover",
+   "group": "Limited slip (option)",
+   "what": "The round cover in the flange, with three hollows between its spokes and the seat of the left bearing.",
+   "how": "It closes the drum and carries the case in the left side bearing. The thrust of the slanted gears also presses on it.",
+   "specs": [
+    [
+     "Outside",
+     "three spokes",
+     "Mazda 1999 workshop manual, page 03-14-5"
+    ],
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen2_case",
+    "dr_side_bearing_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen2_gear_l": {
+   "name": "Torsen unit: left side gear",
+   "group": "Limited slip (option)",
+   "what": "A gear with slanted teeth on the splined end of the left half shaft.",
+   "how": "Four of the small gears run round it. On a straight road nothing in here moves; in a bend one side gear turns forwards in the case and the other backwards.",
+   "specs": [
+    [
+     "Teeth",
+     "20",
+     "this model; estimate"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen2_pinions",
+    "op_torsen2_case",
+    "dr_inner_housing_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen2_gear_r": {
+   "name": "Torsen unit: right side gear",
+   "group": "Limited slip (option)",
+   "what": "A gear with slanted teeth on the splined end of the right half shaft.",
+   "how": "Four of the small gears run round it. On a straight road nothing in here moves; in a bend one side gear turns forwards in the case and the other backwards.",
+   "specs": [
+    [
+     "Teeth",
+     "20",
+     "this model; estimate"
+    ],
+    [
+     "Spline",
+     "28 teeth",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen2_pinions",
+    "op_torsen2_case",
+    "dr_inner_housing_r"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen2_pinions": {
+   "name": "Torsen unit: small gears",
+   "group": "Limited slip (option)",
+   "what": "Four pairs of small gears with slanted teeth, parallel to the half shafts.",
+   "how": "One gear of a pair meshes with the left side gear, the other with the right one, and in the middle they mesh with each other. So the two sides can only move against each other, never both the same way.",
+   "specs": [
+    [
+     "Number",
+     "four pairs",
+     "this model; estimate"
+    ],
+    [
+     "Teeth",
+     "8",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen2_gear_l",
+    "op_torsen2_gear_r",
+    "op_torsen2_case"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_torsen2_washers": {
+   "name": "Torsen unit: washers and spacer",
+   "group": "Limited slip (option)",
+   "what": "Two thin washers behind the side gears and a ring between them.",
+   "how": "The slanted teeth push the side gears against these washers. Their friction is part of the locking.",
+   "specs": [
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_torsen2_gear_l",
+    "op_torsen2_gear_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_f",
+    "dr_spider_washer_b",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  }
+ }
+}

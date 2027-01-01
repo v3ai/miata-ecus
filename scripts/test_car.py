@@ -83,7 +83,7 @@ with sync_playwright() as p:
             m = lambda: J('l => l.map(i => i ? car.g.mode[car.ID.get(i)] : -1)', [new, old]); a = m(); click(f'[data-m={k}]'); b_ = m(); click(f'[data-m={k}]'); ok(f'option {k}', a[0] == 0 and a[1] and b_[0] == 1 and b_[1] == (0 if old else -1) and m() == a, f'{a} -> {b_}')
         o.context.close()
     # ---- zoom from the whole car to 5 mm: tail lamp, ignition lock, plug lead, gearbox from below, wheel nut
-    z = page(480, 300, 'load=lights,cabin,intake,gearbox,brakes', reduced_motion='reduce'); J = z.evaluate
+    z = page(640, 400, 'load=lights,cabin,intake,gearbox,brakes', reduced_motion='reduce'); J = z.evaluate
     for i, view in (('li_rear_lens_l', 'car'), ('ca_key_plate', 'car'), ('in_lead_3', 'car'), ('gb_drain_plug', 'under'), ('br_lugnuts_fl', 'car')):
         if i not in ids: continue
         q = J("""async ([id, view]) => { car.setView(view); await new Promise(r => setTimeout(r, 200)); const el = document.querySelector('#c'), R = el.getBoundingClientRect(), I = car.ID.get(id), g = car.g;

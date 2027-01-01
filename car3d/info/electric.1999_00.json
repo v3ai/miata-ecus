@@ -1,73 +1,5 @@
 {
  "parts": {
-  "el_batt_case": {
-   "name": "Battery case",
-   "group": "Battery",
-   "what": "The plastic box of the battery, with five walls that make six cells.",
-   "how": "Each of the six cells gives about 2.1 volts; in line they make 12.6 volts. The battery stands in a pocket of the boot floor, on the right under the mat; its top is level with the floor, to put weight on the rear wheels and to keep it cool.",
-   "with": [
-    "el_batt_tray",
-    "el_batt_lid"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "specs": [
-    [
-     "Type",
-     "S46A24L(S), 12 V, 32 Ah",
-     "Mazda 1999 workshop manual"
-    ],
-    [
-     "Size",
-     "235 x 125 x 160 mm",
-     "retailer data for the Panasonic original"
-    ],
-    [
-     "Depth of the pocket",
-     "about 180 mm",
-     "measured in photos"
-    ]
-   ],
-   "fails": "A cracked case leaks acid onto the boot floor, which then rusts from inside."
-  },
-  "el_batt_holddown": {
-   "name": "Battery hold-down",
-   "group": "Battery",
-   "what": "A black double rod from the side wall over the battery to the floor beside it.",
-   "how": "Its upper end hooks into a bracket on the wall, one bolt at its foot pulls it down. In a crash or on a bad road the battery must not move.",
-   "with": [
-    "el_batt_lid",
-    "el_batt_bracket"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "photos"
-  },
-  "el_batt_tray": {
-   "name": "Battery tray",
-   "group": "Battery",
-   "what": "A plastic tray under the battery, on the floor of its pocket.",
-   "how": "It catches acid before that reaches the painted floor of the boot. Rinse it with water and baking soda if it is white with crust.",
-   "with": [
-    "el_batt_case"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "estimate"
-  },
   "el_bracket_dash": {
    "name": "Relay bracket behind the dash",
    "group": "Fuses and relays",
@@ -1091,6 +1023,21 @@
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 18 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
   "el_p_acr": {
    "name": "A/C relay plug",
    "group": "Plugs",
@@ -1642,57 +1589,6 @@
     0.0,
     1.0,
     0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_tail_l": {
-   "name": "Left rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: left rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_l"
-   ],
-   "off": [
-    -1.0,
-    0.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_tail_r": {
-   "name": "Right rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: right rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_r"
-   ],
-   "off": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_trunkl": {
-   "name": "Trunk light plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: trunk light.",
-   "how": "Wires in it: black, red with a white stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "li_boot_base"
-   ],
-   "off": [
-    0.94,
-    0.0,
-    0.34
    ],
    "step": 2,
    "sure": "estimate",

@@ -71,6 +71,35 @@
    ],
    "step": 6,
    "sure": "photos"
+  },
+  "co_rad_drain": {
+   "name": "Drain plug",
+   "group": "Radiator",
+   "what": "Plastic screw plug in the middle of the bottom tank, turned in from below. Its flat round head has a cross slot for a screwdriver.",
+   "how": "Turned out from under the car it opens the lowest point of the radiator, so that the old coolant runs out. A rubber ring seals it, so it needs very little force.",
+   "fails": "Forced too hard, the plastic thread strips.",
+   "specs": [
+    [
+     "Tightening torque",
+     "0.7 to 1.1 N·m (7 to 10 in·lb)",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Whole cooling system holds",
+     "6.0 L (6.3 US qt); Mazdaspeed 6.2 L",
+     "Mazda owner's manual 2005"
+    ]
+   ],
+   "with": [
+    "co_rad_tank_bottom"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos"
   }
  }
 }

@@ -55,8 +55,9 @@ def cone_unit():
     for tag, s in (('l', 1), ('r', -1)):
         part(f'op_cone_gear_{tag}', bevel_gear(X * s, Y, 14, 10, .0041, .0135, .0323, .0225, 0, .0142, spline(.0139, 28, .0009, True)))
         part(f'op_cone_ring_{tag}', lathe([(.0326, .0162), (.0326, .0330), (.0332, .0329), (.0444, .0264), (.0448, .0258), (.0448, .0162)], C, X * s, 96, 'steel_dark', closed=True))
-torsen2()
-if YEAR >= 2001: cone_unit()
+MS = os.environ.get('CAR_TURBO') == '1'          # the Mazdaspeed of 2004-05
+if YEAR <= 2002 or MS: torsen2()
+else: cone_unit()
 
 # ================= Mazdaspeed 2004-05: three-armed roller joints at the differential, stronger shafts (2005 manual, figures 20 to 25)
 def ms_shafts():
@@ -75,8 +76,8 @@ def ms_shafts():
     part('op_ms_halfshaft_l', polar([(-.0165, .0105), (-.0155, s26), (.0150, s26), (.0160, .0122)], IC, H, 156, 'steel', u=Y), polar([(SL - .0160, .0122), (SL - .0150, s26), (SL + .0135, s26), (SL + .0145, .0105)], IC, H, 156, 'steel', u=Y),
          lathe([(.0155, 0), (.0155, .0118), (.0180, .0128), (.040, .0130), (.066, .0130), (.068, .0140), (.071, .0140), (.073, .0128), (.080, .0128), (.082, .0140), (.090, .0142), (SL - .098, .0142), (SL - .090, .0140), (SL - .088, .0128), (SL - .081, .0128), (SL - .079, .0140), (SL - .076, .0140), (SL - .070, .0130), (SL - .018, .0128), (SL - .0155, .0118), (SL - .0155, 0)], IC, H, 48, 'steel_dark'))
     outof('op_ms_halfshaft_l', 'dr_inner_snap_ring_l', 'dr_outer_snap_ring_l')
-if YEAR >= 2001: ms_shafts()
+if MS: ms_shafts()
 flush()
-if YEAR >= 2001:
+if MS:
     for k in ('op_ms_tripod_ring', 'op_ms_tripod', 'op_ms_halfshaft'): part(k + '_r', mirror(PARTS[k + '_l'], 'tmp_mirror'), raw=True)
     flush()

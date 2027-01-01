@@ -99,6 +99,8 @@ def strip_part(s):
     for v in o.data.vertices:                              # flat pad for the arm of the headlamp, top at z .6755
         w = 1 - ss(0, .008, inn(v.co)); q = S.at(v.co.x, v.co.y); zs = S.p(q).z
         if w > 0: v.co.z += w * (.6755 - zs)
+    if YEAR == 2004 and os.environ.get('CAR_TURBO'):       # round recess for the charge air pipe that goes down through the strip, 5 mm of room
+        o = cut(o, [hole((x, y, z), d, .0305, .045) for x, y, z, d in (((.4894, -.3453, .6346, (-.21, 0, .977)), (.4819, -.3455, .6580, (-.47, 0, .885)), (.4700, -.3460, .6750, (-.75, 0, .66))) if s > 0 else ((.4852, -.3440, .6195, (-.41, .05, .91)), (.4767, -.3415, .6340, (-.63, .05, .77)), (.4620, -.3400, .6463, (-.93, .02, .37))))])
     return [o, weldnut(V((.606, -.290 - YS, .6755 - .0076)), (0, 0, 1), .006), spots(S, at(.345, -.470), at(.345, -.508), .02), spots(S, at(.646, -.292), at(.646, -.212), .025)]
 both_('sh_lamp_bracket', strip_part)
 k_ = (.7315 - STOP.z) / .022

@@ -70,6 +70,30 @@
   "op_abs_w_wsh_2"
  ],
  "parts": {
+  "el_f_cfan": {
+   "name": "FAN fuse, 40 A",
+   "group": "Fuses and relays",
+   "what": "The FAN fuse in the main fuse block.",
+   "how": "Always live. Feeds both fans at the radiator and the compressor clutch through their relays. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "40 A",
+     "Mazda owner’s manual 2005, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: both radiator fans and the A/C compressor. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
   "el_f_abs": {
    "name": "ABS fuse, 20 A",
    "group": "Fuses and relays",
@@ -230,29 +254,6 @@
    "step": 5,
    "sure": "estimate"
   },
-  "el_dlc2": {
-   "name": "OBD-II socket",
-   "group": "Fuses and relays",
-   "what": "The 16-pin test socket under the dash, in every US car since 1996. It sits behind the lower edge of the dash, under the gauges.",
-   "how": "A scan tool plugged in here talks to the ECU over one wire, reads fault codes and live values, and clears the check-engine lamp. It has battery voltage all the time.",
-   "with": [
-    "el_p_dlc2"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    -0.287
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "specs": [
-    [
-     "Place",
-     "under the left side of the dash",
-     "Mazda 2000 wiring diagram, section U; the exact spot is an estimate"
-    ]
-   ]
-  },
   "el_p_cfan2r": {
    "name": "Second fan relay plug",
    "group": "Plugs",
@@ -287,16 +288,18 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_dlc2": {
-   "name": "OBD-II plug plug",
+  "el_p_o2f": {
+   "name": "Front oxygen sensor plug",
    "group": "Plugs",
-   "what": "The black plug of the harness for: OBD-II plug.",
-   "how": "Wires in it: black, green with a white stripe, blue with a red stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [],
+   "what": "The grey plug of the harness for: front oxygen sensor.",
+   "how": "Wires in it: black with a white stripe, black with an orange stripe, blue, black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_o2f_lead"
+   ],
    "off": [
     0.0,
-    -0.349,
-    0.937
+    0.401,
+    0.916
    ],
    "step": 2,
    "sure": "estimate",
@@ -375,7 +378,9 @@
    "group": "Plugs",
    "what": "The black plug of the harness for: left rear wheel speed sensor.",
    "how": "Wires in it: brown with a red stripe, light green. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [],
+   "with": [
+    "br_abssensor_rl"
+   ],
    "off": [
     0.0,
     0.196,
@@ -390,7 +395,9 @@
    "group": "Plugs",
    "what": "The black plug of the harness for: right rear wheel speed sensor.",
    "how": "Wires in it: blue, green with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [],
+   "with": [
+    "br_abssensor_rr"
+   ],
    "off": [
     0.0,
     0.196,
@@ -518,44 +525,6 @@
    "color": "B",
    "from": "Airflow meter",
    "to": "Cam sensor, Crank sensor, Ignition coil, cylinders 1 and 4, Ignition coil, cylinders 2 and 3, Radiator fan, Vacuum switch of the intake flaps, Wastegate valve, ground point 5, emission harness, to the ECU"
-  },
-  "el_w_g8_1": {
-   "name": "Ground wires to point 8, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the instrument panel harness.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: fog light switch, cruise main switch, dash light dimmer, instrument cluster, left, instrument cluster, middle, OBD-II plug.",
-   "with": [
-    "el_loom_ins"
-   ],
-   "off": [
-    0.0,
-    0.6,
-    0.8
-   ],
-   "step": 8,
-   "sure": "estimate",
-   "color": "B",
-   "from": "Fog light switch",
-   "to": "Cruise main switch, Dash light dimmer, Instrument cluster, left, Instrument cluster, middle, OBD-II plug, ground point 8, front harness, console branch"
-  },
-  "el_w_g8_2": {
-   "name": "Ground wires to point 8, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the front harness, console branch.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: switch for the passenger’s air bag, fan switch, defroster button, hazard switch, radio, cigarette lighter, window switches.",
-   "with": [
-    "el_loom_con"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 7,
-   "sure": "estimate",
-   "color": "B",
-   "from": "Switch for the passenger’s air bag",
-   "to": "Fan switch, Defroster button, Hazard switch, Radio, Cigarette lighter, Window switches, instrument panel harness"
   },
   "el_w_ab_1": {
    "name": "Air bag supply wire, blue with a white stripe",
@@ -918,43 +887,24 @@
    "from": "OBD-II plug",
    "to": "front harness, behind the dash"
   },
-  "el_w_room_2": {
-   "name": "Always-on supply wire, blue with a red stripe",
+  "el_w_kln_5": {
+   "name": "Diagnosis line wire, green with a white stripe",
    "group": "Wiring: dash",
-   "what": "Blue with a red stripe wire in the instrument panel harness.",
-   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: instrument cluster, left, OBD-II plug.",
+   "what": "Green with a white stripe wire in the emission harness, to the ECU.",
+   "how": "The diagnosis data line (K-line) to the 16-pin plug under the dash and to the box in the engine bay. In this harness it reaches: ECU.",
    "with": [
-    "el_loom_ins"
-   ],
-   "off": [
-    0.0,
-    0.6,
-    0.8
-   ],
-   "step": 8,
-   "sure": "photos",
-   "color": "L/R",
-   "from": "Instrument cluster, left",
-   "to": "OBD-II plug, front harness, behind the dash, front harness, console branch"
-  },
-  "el_w_room_3": {
-   "name": "Always-on supply wire, blue with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a red stripe wire in the front harness, console branch.",
-   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: radio.",
-   "with": [
-    "el_loom_con"
+    "el_loom_em"
    ],
    "off": [
     0.0,
     0.0,
     1.0
    ],
-   "step": 7,
+   "step": 8,
    "sure": "photos",
-   "color": "L/R",
-   "from": "Radio",
-   "to": "instrument panel harness"
+   "color": "G/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_sgnd_2": {
    "name": "Sensor ground wire, black with a red stripe",
@@ -1245,7 +1195,7 @@
    "name": "ABS wire wire, brown with a red stripe",
    "group": "Wiring: floor and rear",
    "what": "Brown with a red stripe wire in the rear harness, cabin.",
-   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: left rear wheel speed sensor.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, along the left sill to the rear harness, trunk.",
    "with": [
     "el_loom_rear"
    ],
@@ -1257,8 +1207,27 @@
    "step": 8,
    "sure": "photos",
    "color": "BR/R",
+   "from": "front harness, along the left sill",
+   "to": "rear harness, trunk"
+  },
+  "el_w_abrl1_4": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the rear harness, trunk.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "BR/R",
    "from": "Left rear wheel speed sensor",
-   "to": "front harness, along the left sill"
+   "to": "rear harness, cabin"
   },
   "el_w_abrl1_6": {
    "name": "ABS wire wire, brown with a red stripe",
@@ -1321,7 +1290,7 @@
    "name": "ABS wire wire, light green",
    "group": "Wiring: floor and rear",
    "what": "Light green wire in the rear harness, cabin.",
-   "how": "The return of the left rear wheel speed sensor. In this harness it reaches: left rear wheel speed sensor.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the front harness, along the left sill to the rear harness, trunk.",
    "with": [
     "el_loom_rear"
    ],
@@ -1333,8 +1302,27 @@
    "step": 8,
    "sure": "photos",
    "color": "LG",
+   "from": "front harness, along the left sill",
+   "to": "rear harness, trunk"
+  },
+  "el_w_abrl2_4": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the rear harness, trunk.",
+   "how": "The return of the left rear wheel speed sensor. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "LG",
    "from": "Left rear wheel speed sensor",
-   "to": "front harness, along the left sill"
+   "to": "rear harness, cabin"
   },
   "el_w_abrl2_6": {
    "name": "ABS wire wire, light green",
@@ -1519,36 +1507,6 @@
     1.0
    ],
    "step": 5,
-   "sure": "photos",
-   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
-  },
-  "el_loom_con": {
-   "name": "Front harness, console branch: tape",
-   "group": "Harness covers",
-   "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 39 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
-  },
-  "el_loom_trunk": {
-   "name": "Rear harness, trunk: tape",
-   "group": "Harness covers",
-   "what": "The black tape round the bundle. Mazda calls this harness R.",
-   "how": "It holds 16 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },

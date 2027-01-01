@@ -486,7 +486,7 @@ def fco(s, t):
     e = min(1, min(s, 1 - s) / .10) * min(1, min(1 - t, .5) / .14); r = -.0045 * e * max(math.exp(-((s - c) / .030) ** 2) for c in (.22, .40, .58, .76)) * (.22 < t < .80); return V((-.338 + .212 * s + .010 * (1 - t) * (.5 - s), 1.670 + .145 * t, .1760 - .0160 * e + r))
 part('ex_fuel_filter_cover', tray(fco, 26, 10, .0010, 'zinc'), *[bolt((x, y, .1745), -Z, .006, .012) for x, y in ((-.330, 1.69), (-.136, 1.69), (-.330, 1.802), (-.136, 1.802))])
 # steel lines under the right floor beside the rail, from the filter forward, up the toe board and firewall and forward beside the inlet pipes (the brake line beside them belongs to the brakes)
-LX = {'evap': -.297, 'supply': -.325, 'return': -.337}; LZ = .1900; TOP = {}; FEED_END = V((-.345, CYL_Y[0] + .031, .596)); RET_END = V((-.345, CYL_Y[0] + .113, .596))
+LX = {'evap': -.3005 if YEAR >= 1999 else -.297, 'supply': -.325, 'return': -.337}; LZ = .1900; TOP = {}; FEED_END = V((-.345, CYL_Y[0] + .031, .596)); RET_END = V((-.345, CYL_Y[0] + .113, .596))
 def line(k):       # inboard under the brake pipe ahead of the front seat, up inside the mouth of the tunnel, then along the firewall, each line 12 mm above and behind the last
     x = LX[k]; i = {'return': 0, 'supply': 1, 'evap': 2}[k]; e = {'supply': (-.3255, .115), 'return': (-.362, .170), 'evap': (-.348, .190)}[k]; yj = .616 + .012 * i; yf = FIREWALL_Y - .042 + .012 * i; h = .541 + .012 * i; zd = LZ - .012
     return fillet_path([(x, 1.658, LZ), (x, .800, LZ), (x, .760, zd), (x, yj, zd), (-.232, yj, zd), (-.226, yj - .030, .260), (-.204, .470 + .012 * i, .420), (-.188, yf + .020, .500), (-.188, yf, h), (e[0], yf, h), (*e, h)], .020, 6)
@@ -507,7 +507,7 @@ part('ex_line_feed', ln(fdl, .0040))
 part('ex_hose_filter_in', fuel_hose([fdl[-1] + (fdl[-2] - fdl[-1]).normalized() * .016, fdl[-1], fin + fa_ * .014 + V((0, .002, .010)), fin + fa_ * .002, fin - fa_ * .018], .0068))
 for k, pid, b, r in (('feed', 'ex_hose_pump_feed', FB, .0072), ('ret', 'ex_hose_pump_return', RB, .0066)):
     e, d = ends[k]; part(pid, fuel_hose([e - d * .018, e, lerp(e, b, .55) + d * .006, b + V((.012, .001, .001)), b, b - X * .016], r))
-cl = [plate(round_poly([(-.022, -.018), (.022, -.018), (.022, .018), (-.022, .018)], .010, 5), .010, (-.299, 1.835, .5480), X, Y, [(-.0095, .003, .0034), (.0005, -.006, .0042), (.0105, .003, .0042)], 'rubber', .002)]
+cl = [plate(round_poly([(-.022, -.018), (.022, -.018), (.022, .018), (-.022, .018)], .010, 5), .010, (-.299, 1.835, .5480), X, Y, [(-.0095, .003, .0060 if YEAR >= 1999 else .0034), (.0005, -.006, .0042), (.0105, .003, .0042)], 'rubber', .002)]
 for y in (1.560, 1.36, 1.18, .96): cl += [box((-.3190, y, .1945), (.056, .016, .0050), 'black_plastic', .0012, 2), box((-.3190, y, .1840), (.056, .014, .0016), 'zinc', .0005, 1), *[box((x, y, .1895), (.0024, .014, .0100), 'black_plastic', .0008, 1) for x in (-.3455, -.3315, -.3190, -.2915)], bolt((-.3040, y, .1832), -Z, .006, .010)]
 part('ex_line_clips', *cl, box((-.2110, .5400, .340), (.013, .048, .016), 'black_plastic', .0015, 2), box((-.2030, .5400, .340), (.003, .060, .018), 'zinc', .0008, 1), box((-.34975 if YEAR >= 1999 else -.344, .230, .554), (.0385 if YEAR >= 1999 else .050, .012, .040), 'black_plastic', .0015, 2))
 def bay(k, pts, E, r): a, d = TOP[k]; return fuel_hose([a - d * .018, a] + pts + [E + V((-.020, .003, -.001)), E + X * .002, E + X * .018], r)

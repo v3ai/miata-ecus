@@ -80,26 +80,6 @@
    ],
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_sw_pb": {
-   "name": "Parking brake switch plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: parking brake switch.",
-   "how": "Wires in it: blue with a yellow stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "br_switch_parking"
-   ],
-   "off": [
-    0.577,
-    -0.577,
-    0.577
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "wire": [
-    "sw_pb"
-   ],
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_tfb": {
    "name": "Trunk fuse box plug",
    "group": "Plugs",
@@ -117,23 +97,6 @@
     "f_defog",
     "f_ant"
    ],
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_thsw": {
-   "name": "Fan thermoswitch plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: fan thermoswitch.",
-   "how": "Wires in it: black with a green stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "hd_fan_switch"
-   ],
-   "off": [
-    0.0,
-    0.243,
-    0.97
-   ],
-   "step": 2,
-   "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
   "el_tfb_body": {

@@ -30,29 +30,6 @@
     "sh_rad_support"
    ]
   },
-  "sh_under_cover_rear": {
-   "name": "Rear undertray",
-   "group": "Body: covers and braces",
-   "what": "A second black plastic plate behind the large tray under the engine. It reaches back to the front crossmember and hides the steering rack.",
-   "how": "Three screws hold it to the rear edge of the tray, two bolts to the crossmember. It keeps road spray off the rack and leads the air from the charge air cooler and the radiator out under the car.",
-   "specs": [
-    [
-     "Length",
-     "about 0.25 m",
-     "estimate after photos of a 2004 car from below; it follows the parts around it"
-    ]
-   ],
-   "off": [
-    0,
-    0,
-    -1
-   ],
-   "step": 1,
-   "sure": "photos",
-   "with": [
-    "sh_under_cover"
-   ]
-  },
   "sh_brace_rear": {
    "name": "Rear brace",
    "group": "Body: covers and braces",
@@ -69,6 +46,42 @@
     "sh_rail_r_l",
     "sh_cross_member_3",
     "sh_brace_tabs"
+   ]
+  },
+  "sh_under_cover": {
+   "name": "Under cover",
+   "group": "Body: covers and braces",
+   "what": "The large black plastic tray under the front of the engine.",
+   "how": "It closes the engine bay from below, from the radiator back to the steering rack. It leads the air out of the bay and keeps water off the belts. Through the round opening one reaches the radiator’s drain plug. Outline and place come from photos of the car’s underside; the heights are estimates.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_front_member",
+    "sh_splash_engine",
+    "sh_air_plate"
+   ],
+   "fails": "Often missing after repairs. Then the engine can run hot in slow traffic."
+  },
+  "sh_front_member": {
+   "name": "Front cross member",
+   "group": "Body: engine bay",
+   "what": "The lower beam between the front ends of the side members.",
+   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black. On the Mazdaspeed it lies about 40 mm lower, because the charge air cooler and its hoses stand in full view behind the mouth. Its top is measured from a photo, its own height is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_rail_f_l",
+    "sh_under_cover"
    ]
   }
  }

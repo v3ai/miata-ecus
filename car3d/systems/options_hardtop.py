@@ -34,8 +34,8 @@ def hardtop():
         q = A([np.interp(-z, -c, qc) for c in Zc]); Q = np.stack([pc, q], 1); ok = pk.inside(Q, win) & (abs(pk.poly_dist(Q, np.vstack([win, win[:1]]))[0]) > .032); m = len(pc) // 2; a = m
         if not ok[m]: continue
         while ok[a - 1]: a -= 1
-        Q = Q[a:len(pc) - a]; X, N = place(Q, -.0060); t_ = np.gradient(X, axis=0); t_ /= np.linalg.norm(t_, axis=1)[:, None]; T = np.cross(t_, N); heat.append(pk.strip([X - T * .0005, X + T * .0005], 'grey_plastic', 'line')); ends.append((X[0], X[-1], N[0], N[-1]))
-    for s in (0, 1): P = A([e[s] for e in ends]); N = A([e[2 + s] for e in ends]); o = A([-1. if s == 0 else 1., 0, 0]); heat.append(pk.strip([P, P + o * .006], 'grey_plastic', 'bar'))
+        Q = Q[a:len(pc) - a]; X, N = place(Q, -.0067); t_ = np.gradient(X, axis=0); t_ /= np.linalg.norm(t_, axis=1)[:, None]; T = np.cross(t_, N); heat.append(pk.strip([X - T * .0005, X + T * .0005], 'grey_plastic', 'line')); ends.append((X[0], X[-1], *place(Q[[0, -1]] + [[-.006, 0], [.006, 0]], -.0067)[0]))
+    for s in (0, 1): heat.append(pk.strip([A([e[s] for e in ends]), A([e[2 + s] for e in ends])], 'grey_plastic', 'bar'))
     a, b = V(ends[0][1]) + V((.003, 0, 0)), V(W3[np.argmin(abs(W3[:, 0] - .52) + (W3[:, 1] < 2.1) * 9)]); heat += [tube(smooth_path([a, a + (b - a) * .5 + V((0, -.010, -.010)), b + V((0, -.030, -.012)), b + V((-.010, -.050, -.045))], 6), .0016, 'hose', 10), box(b + V((-.010, -.050, -.056)), (.016, .011, .024), 'white_plastic', .001)]; part('op_ht_heater', *heat, smooth=40)
     part('op_ht_moulding', pk.strip([at(.0030, -.0085), at(-.0006, -.0030), at(-.0016, .0006), at(.0000, .0018), at(.0045, .0016), at(.0090, .0000), at(.0098, -.0016), at(.0060, -.0021)], 'rubber', 'moulding', .0010), smooth=60)
     # seals along the edges

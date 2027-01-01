@@ -10,8 +10,8 @@
   "bd_lip_front": {
    "name": "Front lip",
    "group": "Front bumper",
-   "what": "A painted lip below the nose of the turbo car, about 19 mm further forward, with a fin on each side that runs up to the corner of the mouth.",
-   "how": "It keeps part of the air from flowing under the car, so the front wheels are lifted less at high speed. The fins lead air past the front tyres.",
+   "what": "A painted lip around the lower nose of the turbo car. A band on each side climbs between the mouth and the fog lamp, and outside it a wing stands out below the lamp and rises to the wheel arch.",
+   "how": "It keeps part of the air from flowing under the car, so the front wheels are lifted less at high speed. The wings below the lamps lead air past the front tyres.",
    "off": [
     0.0,
     -0.9577,

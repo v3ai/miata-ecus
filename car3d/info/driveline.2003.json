@@ -1,0 +1,257 @@
+{
+ "years": [
+  2003,
+  2005
+ ],
+ "parts": {
+  "op_cone_case": {
+   "name": "Cone unit: case",
+   "group": "Limited slip (option)",
+   "what": "An iron case with a narrow rear and four hollows in the face of its flange.",
+   "how": "The small gears in it are those of an ordinary differential. When the engine pulls, the bevel gears push the side gears outwards, and each presses a cone into a seat in this case. The friction there slows the difference between the wheels, and the harder the pull, the stronger it is. Mazda shows only the outside; the inside here is the usual build of this type.",
+   "fails": "The cones wear with the years, and the unit then behaves like the open type.",
+   "specs": [
+    [
+     "Fitted",
+     "2003 to 2005 with the limited slip option",
+     "one specialist's differential guide"
+    ],
+    [
+     "Bolts to the ring gear",
+     "10, 69 to 83 N·m",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "dr_ring_gear",
+    "dr_ring_gear_bolts",
+    "op_cone_ring_l",
+    "op_cone_ring_r"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_cone_gear_l": {
+   "name": "Cone unit: left side gear",
+   "group": "Limited slip (option)",
+   "what": "A bevel gear with a splined hole, as in the open type.",
+   "how": "It drives the left half shaft. Under load the slanted flanks of the teeth push it outwards against its cone.",
+   "specs": [
+    [
+     "Teeth",
+     "14",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_cone_ring_l",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_inner_housing_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_cone_ring_l": {
+   "name": "Cone unit: left cone",
+   "group": "Limited slip (option)",
+   "what": "A steel ring with a slanted outside behind the side gear.",
+   "how": "It turns with the side gear. Pressed into the case it works like a small clutch.",
+   "fails": "Worn smooth it slips, and one wheel can spin again.",
+   "specs": [
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_cone_gear_l",
+    "op_cone_case"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_cone_gear_r": {
+   "name": "Cone unit: right side gear",
+   "group": "Limited slip (option)",
+   "what": "A bevel gear with a splined hole, as in the open type.",
+   "how": "It drives the right half shaft. Under load the slanted flanks of the teeth push it outwards against its cone.",
+   "specs": [
+    [
+     "Teeth",
+     "14",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_cone_ring_r",
+    "dr_spider_gear_f",
+    "dr_spider_gear_b",
+    "dr_inner_housing_r"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  },
+  "op_cone_ring_r": {
+   "name": "Cone unit: right cone",
+   "group": "Limited slip (option)",
+   "what": "A steel ring with a slanted outside behind the side gear.",
+   "how": "It turns with the side gear. Pressed into the case it works like a small clutch.",
+   "fails": "Worn smooth it slips, and one wheel can spin again.",
+   "specs": [
+    [
+     "Inside",
+     "numbers of teeth and all sizes",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "op_cone_gear_r",
+    "op_cone_case"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     2.265,
+     0.3
+    ]
+   },
+   "for": [
+    "dr_diff_case",
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r"
+   ]
+  }
+ }
+}

@@ -237,9 +237,10 @@ def apron(s):
     f = [F(at(x, y, None if x else .600), r, h=h, ramp=.012) for y, x, r, h in ((-.275, .575, .036, .005), (-.175, .535, .034, .006), (.195, .565, .036, -.006), (-.41, None, .018, .004))] + [bead(at(.622, -.06), at(.626, .18), .018, .004), F(at(None, .303, .646), .084, .038, .020, -.024, .018) if s > 0 else F(at(None, .230, .694), .094, .046, .020, -.036, .018), bead(at(None, .335, .57), at(None, .335, .71), .018, .004)]
     H += [F(at(.575, -.275), .020), F(at(.535, -.175), .006), F(at(None, -.41, .590), .006), F(at(None, -.50, .570), .007), F(at(.565, .195), .015 if s > 0 else .020), F(at(None, .238, .634), .027) if s < 0 else F(at(None, .285, .64), .011), F(at(None, .305, .575), .010), F(at(None, -.33, .640), .005), F(at(.612, .15), .005)]
     ys = (-.50, -.275, -.16, .06, .28); H += [F((y, ve - .010), .0042) for y in ys]
-    p0 = panel(S, oa, H, f, .0010, PU, US); o = [cut(p0, ([] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)]) + [box(tuple(V((.636, -.296, .686)) - V((0, YS, 0))), (.044, .044, .034), PU, .006)]), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.55, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]      # box: room for the raised headlight lid's corner
+    BP = [] if YEAR < 1999 else [((.579, .260, .6249), (.25, .92, .30), .0062)] + ([] if YEAR == 2004 and os.environ.get('CAR_TURBO') else [((.5522, .2106, .6528), (-.42, .20, .89), .0075)]) if s > 0 else [((.5386, .1654, .638), (.33, .48, .81), .0075)] if YEAR > 2000 else [((.5032, .1389, .6087), (-.24, .02, .97), .0075)]      # front brake pipes, with and without ABS, each through a rubber grommet (places measured on the pipes)
+    p0 = panel(S, oa, H, f, .0010, PU, US); o = [cut(p0, [hole(q, d, r, .018) for q, d, r in BP] + ([] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)]) + [box(tuple(V((.636, -.296, .686)) - V((0, YS, 0))), (.044, .044, .034), PU, .006)]), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.55, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]      # box: room for the raised headlight lid's corner
     vm = (v0 + v1) / 2; o.append(seal([S.p((T[1] + a, v)) for a, v in ((-.092, v0), (-.094, vm), (-.080, v1), (0, v1 + .008), (.080, v1), (.094, vm), (.092, v0))]))
-    return o + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
+    return o + [grommet(tuple(V(q) - V((0, YS, 0))), V(d).normalized(), r, tube_r=.0028) for q, d, r in BP] + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
 pair('sh_apron', apron)
 
 LIP_F = -.003                                          # collar round the hole, down
@@ -247,6 +248,8 @@ def tower_f(s):
     x, y, z = TOWER_F; z += .0033; zb = LZ + .0015; S = flat(z, x - .1, x + .1, y - .1, y + .1); q = lambda a, b: (x + a, b + .1); d = SI.F_TOP_STUDS_DIR; k = SI.F_TOP_STUDS_R; studs = [(d[0] * k * j, d[1] * k * j) for j in (1, -1)]; ho = max(SI.F_TOP_HOLE_R, .031)
     o = [panel(S, [q(a, b) for a, b in rr(0, 0, .061, .072, .036)], [F(q(0, 0), ho)] + [F(q(*p), .0053) for p in studs], [lipped(q(0, 0), ho, h=LIP_F, w=.006)] + [F(q(*p), .0115, h=.0015, ramp=.003) for p in studs], .0023, PU, US, .03)]
     R = [[(a, b, zz) for a, b in rr(x + dx, y, hx, hy, r)] for zz, dx, hx, hy, r in ((z, 0, .061, .072, .036), (z - .0025, 0, .0655, .0765, .040), (z - .010, 0, .0685, .0795, .042), (z - (z - zb) * .5, -.001, .0715, .0835, .043), (zb + .012, -.002, .0750, .0875, .045), (zb + .003, -.003, .0790, .0915, .048), (zb + .0008, -.004, .0900, .1025, .056))]
+    if YEAR > 2000:                                     # 16 inch tyre: towards the wheel the wall ends straight down, without a flare, so that the tyre passes at full lock
+        R = [[(min(a, .5572 if zz < .5265 + .0100 else 9), b, zz) for a, b, zz in r_] for r_ in R]
     o.append(cut(ringsheet(R, .0023), [box((.503, .1375 - YS, .520), (.050, .045, .060), PU, 0)]))      # foot free of the brake pipe behind the tower
     for y1, sg in ((y - .088, -1), (y + .088, 1)):       # stiffeners standing against the tower, front and rear, each with its folded edge
         zt = z - .010; xa, xb = .352, x - .050; pl = round_poly([(xa, zb), (xa, zb + .022), (.388, zb + .050), (xb - .012, zt), (xb, zt), (xb, zb)], [0, .006, .02, .012, .004, 0], 4); o.append(plate(pl, .0016, (0, y1, 0), (1, 0, 0), (0, 0, 1), [(.392, zb + .030, .006)], PU, .0004)); ed = sorted((a, b) for a, b in pl if b > zb + .016 and a < xb - .002)
@@ -254,6 +257,13 @@ def tower_f(s):
         o += [panel(Surf([[(a, y1, zb + .0012), (a, y1 + sg * .016, zb + .0012)] for a in (xa, xb)]), t=.0014, top=PU, bot=PU)]
     return o + [seal([(a, b, zb + .003) for a, b in rr(x - .003, y, .081, .094, .050)][8:24], .004)] + [cyl((x - .089, y - .05 + .02 * k, zb + .0008), (x - .089, y - .05 + .02 * k, zb + .0018), .0034, PU, 10, bevel=.0005) for k in range(6)]
 pair('sh_tower_f', tower_f)
+if YEAR > 1998:                                          # towards the wheel the tower is black with underseal (photo of a red 2004 from the side); towards the engine it stays painted
+    for i in ('sh_tower_f_l', 'sh_tower_f_r'):
+        o_ = PARTS[i]; m_ = o_.data.materials; k_ = next((k for k, m in enumerate(m_) if m and m.name.split('.')[0] == US), -1)
+        if k_ < 0: m_.append(lib.mat(US)); k_ = len(m_) - 1
+        for q in o_.data.polygons:
+            c = o_.matrix_world @ q.center; n = q.normal
+            if n.z < .5 and (abs(c.x) > .485 or (abs(c.x) > .425 and n.x * c.x > .6 * abs(c.x))): q.material_index = k_
 
 def upper(s):                                          # box along the top edge of the inner wing
     secs = []
@@ -298,6 +308,9 @@ def front_member():
     S = Surf([[(x, y + .012, .335 if e(x) else .312), (x, y, .330 if e(x) else .306), (x, y - (0 if e(x) else .014), .290), (x, y - (0 if e(x) else .014), .250), (x, y, .239), (x, y, .221), (x, y + .030, .217)] for x in xs], xs, rv=.007, ru=.012, up=(0, -1, 0)); at = S.at
     H = [F(at(s * x, z=z), r) for s in (1, -1) for x, z, r in ((.20, .270, .007), (.08, .270, .006), (.25, .230, .003), (.05, .230, .003))]; f = [bead(at(a, z=.270), at(b, z=.270), .016, .003) for a, b in ((-.29, -.23), (.23, .29), (-.05, .05))]
     B = Surf([[(x, y + .012, .312), (x, y + .055, .300), (x, y + .055, .231), (x, y + .030, .217)] for x in xs], xs, rv=.008, ru=.01, up=(0, 1, 0)); o = [panel(S, None, H, f, .0014, US, PU), panel(B, None, [F((s * x, B.vs[-1] / 2), .010) for s in (1, -1) for x in (.22, .07)], [], .0014, PU, US), spots(S, (-.32, S.vs[-1] - .006), (.32, S.vs[-1] - .006), .05, material=US)]
+    if YEAR == 2004 and os.environ.get('CAR_TURBO'):        # Mazdaspeed: lower, for through the mouth the cooler and its hoses are seen down to z .275 (msm04r_184, solved); how high the beam itself is remains an estimate
+        for q in o[:3]:
+            for v_ in q.data.vertices: v_.co.z = float(np.interp(v_.co.z, (.2475, .312, .335), (.2315, .270, .293)))
     for s in (1, -1):                                   # end plates with their windows, hanging from the side members
         T = Surf([[(s * x, y + .010, z), (s * x, y, z), (s * x, y, z2), (s * x, y + .008, z2 + .002)] for x, z, z2 in ((.330, .217, .433), (.400, .236, .433), (.462, .300, .433))], [0, .070, .132], rv=.004, ru=.012, up=(0, -1, 0)); w = lambda x, z: T.at(s * x, None, z)
         o.append(panel(T, None, [F(w(.372, .355), .015, .028, .005), F(w(.425, .365), .014, .022, .005), F(w(.372, .270), .007)], [lipped(w(.372, .355), .015, .028, .005, h=.004, w=.005), lipped(w(.425, .365), .014, .022, .005, h=.004, w=.005)], .0014, US, PU, .04))
@@ -357,7 +370,8 @@ def cowl_box():
         a, b = (.478 + CR(x), .799), (.498 + CR(x), .802)
         if YEAR < 1999: return [(x, *a), (x, *b)]
         k = ss(.635, .600, abs(x)); ys, zs = (float(np.interp(abs(x), (0, .30, .50, .60), t)) for t in ((.515 - YS, .553 - YS, .635 - YS, .700 - YS), (.852, .848, .833, .824))); m = lambda p, q: tuple(u * (1 - k) + w * k for u, w in zip(p, q))
-        return [(x, *m((a[0] - .0015, .792), (a[0], .790))), (x, *m((a[0] + .004, .8005), (ys - .009, zs - .010))), (x, *m(b, (ys + .007, zs - .0015)))]
+        gy = float(np.interp(abs(x), (0, .30, .50, .58), (.499, .536, .612, .654))) - YS + .0065; c = ss(.28, .20, abs(x))      # behind the grille's rear lip (measured); in the middle the flange ends before the dash pad
+        return [(x, *m((a[0] - .0015, .792), (max(a[0], gy - .004), .790))), (x, *m((a[0] + .004, .8005), (max(ys - .009 + .004 * c, gy + .0005), zs - .010 - .003 * c))), (x, *m(b, (ys + .007 - .009 * c, zs - .0015 - .005 * c)))]
     X_ = CX if YEAR < 1999 else [-.655, -.635, -.600, -.55, -.50, -.40, -.30, -.15, 0, .15, .30, .40, .50, .55, .600, .635, .655]
     S = Surf([[(x, FY - .010, CZ(x) + .0025), (x, FY + .010, CZ(x) + .0022), (x, FY + .018, .752), (x, .455 + CR(x) * .85, .744), (x, .472 + CR(x), .772)] + up_(x) for x in X_], X_, rv=[0, .004, .012, .012, .012] + ([.004, .005, 0] if YEAR > 1998 else [.005, 0]), ru=.08 if YEAR < 1999 else .012); yb = .430; at = lambda x, y: S.at(x, y, .748)
     H = [F(at(-.546, .515), .078, .052, .020), F(at(.42, .455), .014)] + [F(at(-.10, yb), .008, .006), F(at(.10, yb), .006), F(at(.585, .52), .012), F(at(0, yb), .007)]
@@ -609,6 +623,9 @@ def wheelhouse(s):
     uc = u(90) - (ty - RC[0]); H = [[(uc - .114, -.01), (uc + .114, -.01), (uc + .114, .035), (uc + .086, .098), (uc - .086, .098), (uc - .114, .035)]] + [F((u(a), v1 + .060), .011) for a in (14, 166)]
     f = [bead((u(a), v1 + .025), (u(a), e - .040), .022, .005) for a in (9, 40, 154, 176)] + [bead((u(60), v1 + .045), (u(140), v1 + .045), .020, .004), F((u(150), .07), .035, .03, .012, .004), F((u(28), .07), .035, .03, .012, .004)] + ([F(S.at(.590, 2.418 - YS, .625), .066, .046, .030, -.042, .024)] if s < 0 else [])
     B1, B2 = ((.490, 2.083, .489), (0, -.658, .753), .017), ((.5235, 1.985, .2437), (.86, .49, .12), .013); T = [hole(*B1), hole(*B2)] + ([hole((.475, 2.065, .470), (.05, .05, .034), .014, .045)] if s < 0 else [])      # brake hose, parking brake cable, cross pipe
+    if YEAR < 1999:                                       # lower rear corner follows the rounded corner of the bumper cover, 5 mm inside it (measured on the cover)
+        co = [(.628, .250), (.630, .2745), (.640, .2835), (.661, .2835), (.670, .2890), (.680, .2980), (.690, .3075), (.700, .3175), (.715, .3330), (.730, .3330), (.730, .250)]
+        T.append(loft([[(x, y, z) for x, z in co] for y in (2.600 - YS, 2.720 - YS)], US))
     return [cut(panel(S, None, H, f, .0010, PU, US, .045, paint=lambda p, n: US if p[2] < .52 else WELL if (p[0] > .583 and p[1] < 2.43 or p[1] < 2.115) and (n[2] > .1 or n[0] < -.1) else US if p[1] < 1.90 else None), T), *([rim(*B1)] if s > 0 else []), rim(*B2), spots(S, (u(0), e - .006), (u(189), e - .006), .045), seal([S.p((u(a), .003)) for a in range(40, 60, 6)], .005), seal([S.p((u(a), .003)) for a in range(122, 145, 6)], .005)] + [plug_at(S, (u(a), v1 + .060), .011) for a in (14, 166)]
 pair('sh_wheelhouse', wheelhouse)
 def tower_r(s):

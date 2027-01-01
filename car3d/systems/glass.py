@@ -231,7 +231,8 @@ def dens(P, m):
         k = max(1, round(math.dist(a, b) / m)); o += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(k)]
     return o
 wo = ws_ring(.0035, .0); wi = ws_ring(.0365, .052, .045)      # edge of the glass; inner edge of the printed black border
-glass = disc(lambda a, b: WS(a, b), wo, .0048, 'glass', 10)
+_c0 = np.mean(A(wi), axis=0); _mix = lambda p, q, r: (p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r)
+glass = shell([[WS(*(_c0 + (A(p) - _c0) * r)) for p in wi] for r in [max(.02, i / 10) for i in range(11)]] + [[WS(*_mix(q, p, r)) for p, q in zip(wo, wi)] for r in np.linspace(0, 1, 6)[1:]], .0048, 'glass', (0, 1.6, .5), True, True, None, 'disc')      # with the border's own points, so that the black always stands proud of the clear
 band = shell([[WS(p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r, .0005) for p, q in zip(wo, wi)] for r in np.linspace(0, 1, 6)], .0057, 'black_plastic_gloss', (0, 1.6, .5), True)
 n0 = WSN(.80, .10); ulab = unit(WS(.82, .1) - WS(.78, .1)); vlab = unit(np.cross(n0, ulab)); lab = [text(s, tv(WS(.80, .115, .0002) - vlab * .006 * i), .0048, tv(ulab), tv(vlab), .0001) for i, s in enumerate(('MAZDA', 'LAMINATED', 'AS1'))]
 part('gl_windscreen', glass, band, *lab)
@@ -481,9 +482,10 @@ def ray(P, q):          # point of the closed outline P seen from W0 in the dire
     return (W0[0] + math.cos(a) * best, W0[1] + math.sin(a) * best)
 zipo = [(rear_x(x, q), q) for x, q in dens(round_poly([(-.535, 1), (.535, 1), (.462, .085), (-.462, .085)], [0, 0, .10, .10], 8), .025)]
 full = [(-1, 1), (1, 1), (1, 0), (-1, 0)]
+if YEAR >= 1999: zip_, zipo = zipo, [(rear_x(x, q), q) for x, q in dens(round_poly([(-.375, 1), (.375, 1), (.415, .79), (.5095, .68), (.462, .085), (-.462, .085), (-.5095, .68), (-.415, .79)], [0, 0, .02, .02, .10, .10, .02, .02], 6), .025)]      # with the glass window the two lower corners of the cloth around it are pieces of their own: folded down they would lie in the pockets of the trunk hinges
 rim = sorted({(round(a, 5)): (a, b) for a, b in win + zipo + [(1, 1), (1, 0), (-1, 1), (-1, 0)] + [(s * t, q) for s in (-1, 1) for t in np.linspace(.6, .98, 12) for q in (0, 1)]}.items()); rim = [v for _, v in rim]
 allp = win + zipo + full + [(s * t, q) for s in (-1, 1) for t in np.linspace(.05, .98, 20) for q in (0, 1)] + [(s, q) for s in (-1, 1) for q in np.linspace(.05, .95, 14)]
-_ang = lambda t, q: math.atan2(q - W0[1], t - W0[0]); cut_t, cut_b = _ang(T_J, 0), _ang(rear_x(.535, 1), 1); keep_ = [cut_t, cut_b, _ang(-T_J, 0), _ang(-rear_x(.535, 1), 1)]
+_ang = lambda t, q: math.atan2(q - W0[1], t - W0[0]); cut_t, cut_b = _ang(T_J, 0), _ang(rear_x(.535, 1), 1); keep_ = [cut_t, cut_b, _ang(-T_J, 0), _ang(-rear_x(.535, 1), 1)] + ([_ang(*q) for q in [(rear_x(x, q), q) for x, q in ((.375, 1), (-.375, 1), (.5095, .68), (-.5095, .68))]] if YEAR >= 1999 else [])
 ang = sorted([a for a in set(round(_ang(t, q), 2) for t, q in allp) if min(abs(a - k) for k in keep_) > .006] + keep_); dirs = [(W0[0] + math.cos(a), W0[1] + math.sin(a)) for a in ang]
 rw = [ray(win, d) for d in dirs]; rz = [ray(zipo, d) for d in dirs]; ro = [ray(full, d) for d in dirs]
 def ann(a, b, n, th=.0013, m='soft_top'): return shell([[rf(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n) for p, q in zip(a, b)] for i in range(n + 1)], th, m, CR, True)
@@ -507,6 +509,9 @@ sm = lambda s: [(rear_x(s * (.478 + .030 * k), .885 + .108 * k), .885 + .108 * k
 bs = [(s * t, .004) for s in (1,) for t in np.linspace(-.99, .99, 120)]
 below = [[rail_pt(t) + A((0, 0, -.0) ) - unit((rail_pt(t) - A((0, 1.8, rail_pt(t)[2])))) * .004 * k - A((0, 0, .014 * k)) for t in np.linspace(-1, 1, 110)] for k in range(4)]
 def strip_(a0, a1, n, th=.0013): k = [i for i, a in enumerate(ang) if a0 - 1e-9 <= a <= a1 + 1e-9]; return shell([[rf(rz[j][0] + (ro[j][0] - rz[j][0]) * i / n, rz[j][1] + (ro[j][1] - rz[j][1]) * i / n) for j in k] for i in range(n + 1)], th, 'soft_top', CR)
+if YEAR >= 1999:
+    border_, rz = rz, [ray(zip_, d) for d in dirs]; k_ = [i for i, a in enumerate(ang) if _ang(rear_x(.5095, .68), .68) - .03 <= a <= _ang(rear_x(.375, 1), 1) + 1e-3]; k_ = [i for i in k_ if math.dist(border_[i], rz[i]) > 2e-3]; k_.append(k_[-1] + 1)
+    both('gl_top_cloth_corner', shell([[rf(border_[j][0] + (rz[j][0] - border_[j][0]) * i / 4, border_[j][1] + (rz[j][1] - border_[j][1]) * i / 4) for j in k_] for i in range(5)], .0013, 'soft_top', CR))
 part('gl_top_cloth_rear', strip_(keep_[2], cut_t, 5), *rear_cloth); clamped = shell(below, .0014, 'soft_top', CR)      # strip above the window; hem of the cloth, clamped under the rain rail
 both('gl_top_cloth_quarter', strip_(cut_t, cut_b, 14), roof(PK[3], 1, 24, T_J, 1.), *sides(PK[3], 1, 40, .80), ridge(rf, sm(1), .010), *seam(rf, sm(1), k=(.002,)), ridge(top_pt, q1(T_J, .995, 34), .013), *seam(top_pt, q1(T_J, .995, 34), k=(.0025, -.0025)))
 # zip on the inner side, along the line where the window part comes off

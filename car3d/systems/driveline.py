@@ -8,6 +8,7 @@ FACE = .1222 if SMALL else .1395                       # where output flange and
 KS = .1622 / .178 if SMALL else 1.                      # ring gear 162.16 mm (6 in) against 178 mm: the gears inside scale with it
 DX = .019 if SMALL else 0.                             # each side of the small unit is this much narrower (38 mm over the side flanges)
 MATS['joint_green'] = ('0f4a30', 0, .45, {})          # paint on the inner joints, as on photos of low-mileage 1997 cars
+MATS['joint_bare'] = MATS['steel']; JOINT = 'joint_green' if YEAR < 1999 else 'joint_bare'          # bare metal on a 2004 car seen from below; no photo of a 1999-2005 car shows the green
 reset()
 NOSE = 0. if SMALL else .048                     # the 7-inch unit of the 1.8 cars has a longer nose, its propeller shaft is shorter by as much (816 against 864 mm between the joints)
 A, DZ = DIFF[1], DIFF[2]; FL, PZ = DIFF_FLANGE[1] - NOSE, DIFF_FLANGE[2]; HZ = RW[2]     # axle line, companion flange face (hard.py has it for the 1.6), pinion height, hub height
@@ -310,7 +311,7 @@ def groove(rc, rg, base, inner):
         r = rc * math.cos(q) + (-1 if inner else 1) * math.sqrt(rg * rg - s * s); return min(base, r) if inner else max(base, r)
     return f
 gi = groove(.0268, .0086, .0338, False)
-def solid_housing(): part('dr_inner_housing_l', lathe([(.1293, .04025), (.1302, .0408), (.1792, .0409), (.1796, .0405), (.1600, .0405)], ci, X, 72, 'joint_green', closed=True), polar([(.1240, .0165), (.1240, .0300), (.1265, .0380), (.1290, .0402), (.1600, .0405), (.1900, .0405), (.1905, .0390), (.1935, .0390), (.1940, .0405), (.1975, .0405), (.1985, .0395), (.1985, .0375), (.1945, .0375), (.1940, .0383), (.1920, .0383), (.1915, gi), (.1310, gi), (.1290, .0300), (.1285, .0165)], ci, X, 144, 'steel', True, Y),
+def solid_housing(): part('dr_inner_housing_l', lathe([(.1293, .04025), (.1302, .0408), (.1792, .0409), (.1796, .0405), (.1600, .0405)], ci, X, 72, JOINT, closed=True), polar([(.1240, .0165), (.1240, .0300), (.1265, .0380), (.1290, .0402), (.1600, .0405), (.1900, .0405), (.1905, .0390), (.1935, .0390), (.1940, .0405), (.1975, .0405), (.1985, .0395), (.1985, .0375), (.1945, .0375), (.1940, .0383), (.1920, .0383), (.1915, gi), (.1310, gi), (.1290, .0300), (.1285, .0165)], ci, X, 144, 'steel', True, Y),
      lathe([(.0372, 0), (.0372, .0140), (.0960, .0145), (.0975, .0176), (.1200, .0176), (.1215, .0210), (.1245, .0240), (.1290, .0240), (.1290, 0)], ci, X, 48, 'steel'),
      polar([(.0092, .0118), (.0102, spline(.0137, 28, .0009)), (.0122, spline(.0137, 28, .0009)), (.0122, .0116), (.0142, .0116), (.0142, spline(.0137, 28, .0009)), (.0368, spline(.0137, 28, .0009)), (.0376, .0124)], ci, X, 168, 'steel', u=Y))
 def ears(base, tip, rb, re, low=0.):
