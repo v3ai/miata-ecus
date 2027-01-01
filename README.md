@@ -13,12 +13,45 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
 
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
 
-**Next design, not built yet:** [merged boards](boards/merged/README.md), the daughterboard's circuit and a year's motherboard on one 4-layer PCB. Everything is
-in [`boards/`](boards/README.md): `mother/`, `daughter/` and `merged/`.
+**Next design, not built yet:** [one board per year range](boards/drafts/one-board/README.md), with the motherboard's and the daughterboard's circuit on a single
+4-layer PCB. It is the design being worked on, and the one in the [3D viewer](https://singularityboards.com/viewer/). Everything is in [`boards/`](boards/README.md).
+
+## The next design: everything on one board
+
+<p align="center">
+<img src="images/one-board_1996-97.jpg" width="900" alt="Render of the 1996–97 combined board: harness plug at the back, the engine and wideband processors in the middle, oxygen sensor plug, add-on plug, USB-C and MAP sensor in front"><br>
+<sub>1996–97. Render of the draft: none of these boards has been built or tested, and they are not for ordering.</sub>
+</p>
+
+<table>
+<tr>
+<td width="50%"><img src="images/one-board_1989-93.jpg" alt="Render of the 1989–93 combined board"></td>
+<td width="50%"><img src="images/one-board_1994-95.jpg" alt="Render of the 1994–95 combined board"></td>
+</tr>
+<tr>
+<td align="center"><sub>1989–93</sub></td>
+<td align="center"><sub>1994–95</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/one-board_1999-2000.jpg" alt="Render of the 1999–2000 combined board"></td>
+<td width="50%"><img src="images/one-board_2001-05.jpg" alt="Render of the 2001–05 combined board"></td>
+</tr>
+<tr>
+<td align="center"><sub>1999–2000</sub></td>
+<td align="center"><sub>2001–05</sub></td>
+</tr>
+</table>
+
+<p align="center">
+<img src="images/one-board_layers.jpg" width="520" alt="The 1996–97 combined board taken apart: parts, top side, four copper layers, bottom side"><br>
+<sub>The 1996–97 board taken apart: the parts, the top, the four copper layers and the bottom. Turn it yourself in the <a href="https://singularityboards.com/viewer/">3D viewer</a>.</sub>
+</p>
+
+## The two-board design: built, and running a car
 
 <p align="center">
 <img src="images/ecu.png" width="540" alt="A built ECU: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard"><br>
-<sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard. The renders below show the current revisions.</sub>
+<sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard.</sub>
 </p>
 
 <p align="center">
@@ -26,14 +59,14 @@ in [`boards/`](boards/README.md): `mother/`, `daughter/` and `merged/`.
 <sub><a href="https://www.youtube.com/shorts/U_OP8xnMZmY">Video</a>: that board starting and running a 1996–97 Miata (rusEFI, tuned with <a href="https://github.com/v3ai/clibretune">clibretune</a>).</sub>
 </p>
 
-![The daughterboard soldered onto the 1989–95 motherboard](images/assembly_1989-95.jpg)
-
 <table>
 <tr>
-<td width="50%"><img src="images/assembly_lifted.jpg" alt="The daughterboard lifted off the motherboard's lands"></td>
-<td width="50%"><img src="images/daughterboard.jpg" alt="The daughterboard on its own"></td>
+<td width="33%"><img src="images/assembly_1989-95.jpg" alt="The daughterboard soldered onto the 1989–95 motherboard"></td>
+<td width="33%"><img src="images/assembly_lifted.jpg" alt="The daughterboard lifted off the motherboard's lands"></td>
+<td width="33%"><img src="images/daughterboard.jpg" alt="The daughterboard on its own"></td>
 </tr>
 <tr>
+<td align="center"><sub>Current revision, 1989–95</sub></td>
 <td align="center"><sub>Daughterboard lifted off its lands</sub></td>
 <td align="center"><sub>The universal daughterboard (rev 0.16)</sub></td>
 </tr>
@@ -342,7 +375,8 @@ The viewer is a static page. To open it, run `cd viewer && python3 -m http.serve
 
 The labelled pictures and pin maps in [INSTALL.md](INSTALL.md) come from the viewer and the board files:
 `scripts/annotate.py --three <unpacked three@0.160.0 package>` redraws them (needs Playwright with Chromium, and `Pillow`).
-`scripts/render_photos.py` renders the pictures at the top of this page and the shop's product photos the same way,
+`scripts/render_one_board.py` draws this page's pictures of the combined boards (`images/one-board_*.jpg`) from the viewer as it is.
+`scripts/render_photos.py` renders the two-board pictures and the theme's product photos the same way,
 from a black-mask build of the viewer's assets.
 
 ### Making a release
