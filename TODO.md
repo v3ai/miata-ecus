@@ -68,6 +68,10 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
     port (UART4, U1 pins 78 and 79). Firmware: ISO 9141-2 and KWP2000 start-up and messages; rusEFI's `kline.cpp` is for Honda only. Check on a car of each year which of the two the stock ECU speaks.
   - [ ] **1989-95, blink codes:** firmware only: translate rusEFI's codes to Mazda's two-digit ones (`custom_board_milCodeTranslator`); it already blinks its own on the check-engine lamp. Next board: connect the test pin
     of the diagnosis box as an input (1K on 1989-93, 2H on 1994-95), and on 1989-93 the fault-code wire 1F as an output for code readers.
+- [ ] **Act on the 1989-95 link check of 2026-12-31** ([findings](boards/drafts/one-board/verification/links-1989-95.md)): what was new, what our documents have wrong, and what is only suspected.
+  - [ ] **1994-95: the tachometer may stay dead,** because 2I has no pull-up on our boards. Fit R237, and try it on a car.
+  - [ ] **1994-95: the speed wire needs its pull-up** (R220): it is a switch to ground.
+  - [ ] **Correct the documents** listed there: the combine plan (2L's voltage is backwards, and a wrong setting can do damage), INSTALL's coil-on-plug tach wires for 1994-95, and the notes on JP205.
 - [ ] **Support California cars** (wanted 2026-12-31). Partly done: on 1993 California cars, which have one wire per injector, injectors 3 and 4 get their own drivers through R238 and R239 (R38 and R39 on the released
   board). Never tried on a car. Left:
   - [ ] **1993, manual:** confirm 2Y = injector 3 and 2Z = injector 4 with a meter on a real car. Our guides quote Mazda's 1993 wiring diagram and terminal table without saying where to find them: add the source.
@@ -312,7 +316,8 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **Try the daughterboard key:** measure D5's height on a real board (data sheets say 2.0-2.44 mm) and check that a module
   turned round cannot reach its lands.
 - [ ] **NB alternator control wire (M5):** whether it needs the pull-up (not fitted by default).
-- [ ] **1989-95 tach cavity 2I:** confirm from the wiring diagram that it is an output, not fed by the igniter.
+- [x] **1989-95 tach cavity 2I:** settled 2026-12-31 from the diagrams: on stock cars it is an input, fed by the igniter (1990-93) or the coils (1994-95), not an output. Late 1995 may differ
+  ([findings](boards/drafts/one-board/verification/links-1989-95.md)).
 - [ ] **Unchecked steps in INSTALL.md:** paired-injector options for track use, the J5 add-on header, the fuel pump
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 

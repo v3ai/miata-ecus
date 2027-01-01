@@ -1,5 +1,7 @@
 # One board for 1989-93 and 1994-95: plan
 
+**Parts of this plan are wrong** (checked 2026-12-31, not corrected below yet): the voltage on 2L, "no damage expected", dropping JP6, and the detour for a link in 2Z. See [the findings](verification/links-1989-95.md).
+
 Not built. The two drafts have the same outline, header and parts; nine harness wires differ. Six need nothing, three need a bridge.
 Wire functions: [review/2026-11/kb/pinouts](../../../review/2026-11/kb/pinouts) (1991 factory sheet, 1994 factory manual, rusEFI's tables).
 
