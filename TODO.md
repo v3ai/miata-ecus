@@ -68,6 +68,19 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
     port (UART4, U1 pins 78 and 79). Firmware: ISO 9141-2 and KWP2000 start-up and messages; rusEFI's `kline.cpp` is for Honda only. Check on a car of each year which of the two the stock ECU speaks.
   - [ ] **1989-95, blink codes:** firmware only: translate rusEFI's codes to Mazda's two-digit ones (`custom_board_milCodeTranslator`); it already blinks its own on the check-engine lamp. Next board: connect the test pin
     of the diagnosis box as an input (1K on 1989-93, 2H on 1994-95), and on 1989-93 the fault-code wire 1F as an output for code readers.
+- [ ] **Support California cars** (wanted 2026-12-31). Partly done: on 1993 California cars, which have one wire per injector, injectors 3 and 4 get their own drivers through R238 and R239 (R38 and R39 on the released
+  board). Never tried on a car. Left:
+  - [ ] **1993, manual:** confirm 2Y = injector 3 and 2Z = injector 4 with a meter on a real car. Our guides quote Mazda's 1993 wiring diagram and terminal table without saying where to find them: add the source.
+  - [ ] **1993, the rest of the plug:** these cars have a different ECU, so compare all 48 cavities. Found so far: 1T carries the rear defroster's relay wire on them and is empty on the others
+    ([1993 diagrams](https://www.miataforumz.com/1990-200-Miata-Wiring/93sys.pdf), page 2, "California 1993 only"). Our board leaves 1T open, so that one does no harm.
+  - [ ] **1993, automatic:** confirm that its gearbox computer is on 1I and not on 2Z. The whole rule for the injector 4 link on automatics rests on it.
+  - [ ] **If 1989-93 and 1994-95 become one board:** the injector 4 link must be closed on a 1993 California car and open on every other 1989-93 automatic. Say so on the board, in INSTALL and at order time.
+  - [ ] **Injection mode:** the 1989-93 button fires in pairs (batch). Decide whether these cars get sequential injection, as Mazda fitted it, by a setting in the guide or a button of their own.
+  - [ ] **The other years:** look for California differences. Found so far: 1990's 2H is a link to ground on California cars and open on the others (1990 workshop manual, page F-129; our board does not read it), and on 1999-2000
+    the rear oxygen sensor is wired differently. 1991, 1992 and 1994-97: nothing found yet.
+  - [ ] **Shop:** the 1989-93 page says "1993 California cars: write to us first". Make it a choice when ordering.
+  - [ ] **The law, apart from the wiring:** California wants an Executive Order from its Air Resources Board (CARB) for parts that change a car's emission controls
+    ([CARB's advisory](https://ww2.arb.ca.gov/sites/default/files/2020-07/Advisory_292_7.10.20.pdf)). We have none. Find out what that means for selling there before advertising California support.
 - [ ] **Confirm the base tune at full throttle with a wideband log** (2026-12-30). 1989-97: the fuel table is trimmed at high load and rpm, because rusEFI cut all fuel near the red line (110 % injector duty on 1989-93). 1999-2005: the
   table looks lean at full throttle (air for roughly 100 hp from a 140 hp engine); not changed, needs a log or a better table.
 - [ ] **Shop page text on PayPal** (not in this repository): add "not for Mazdaspeed cars", "2003-05 without an immobiliser: check the pump wire first" and that the wideband plug is a Molex Micro-Fit, not AEM's.
