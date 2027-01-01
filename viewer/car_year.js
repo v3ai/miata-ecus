@@ -4,8 +4,6 @@
 const J = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }, now = () => Math.floor(Date.now() / 6e4), KEEP = 'car-year';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const BASE = {crank: .345, rod: .133, deck: .5665, throw: .0425, bore: .083, final: 4.1, cyl: [-.045, .046, .137, .228]};          // the engine and final drive of 1996-97, from car3d/hard.py
-/* the board that fits, by year; there is none in this list for 1999-2005 */
-const BOARD = y => y < 1994 ? '1989-93' : y < 1996 ? '1994-95' : y < 1998 ? '1996-97' : null;
 /* controls that make no sense without these pieces */
 const NEEDS = [['[data-t=lidsUp]', /^bd_lid_/], ['[data-m=fogs]', /^li_fog_/], ['[data-t=ac]', /^co_ac_/]];
 
@@ -41,7 +39,6 @@ export async function loadYear(Q) {
 
 /* ---- the picker, the list of differences, and the view that was kept. c: what car_hooks.js gets, and {car, open, groups, tab, tree} */
 const CSS = `.yr{font:inherit;font-weight:700;border:1px solid #000;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;-webkit-appearance:none;appearance:none;min-height:36px;padding:0 27px 0 10px;margin-right:9px}
-@media (max-width:460px){.top:has(#ecu:not([hidden])){gap:8px} .top:has(#ecu:not([hidden])) h1 span{display:none} .top:has(#ecu:not([hidden])) .yr{margin-right:0}}
 .yr:hover{background-color:var(--hover)} .top h1{white-space:nowrap} #p-year>p{margin-bottom:4px} .dif{border-top:1px solid #000;margin-top:4px} .dif>li{border-bottom:1px solid var(--rule);padding:9px 0 8px} .dif h3{font-size:1rem;margin:0;line-height:1.25} .dif h3 button{font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px} .dif h3 button:hover{background:var(--hover)} .dif p{font-size:.9375rem;line-height:1.35;margin-top:2px}
 .dif details{font-size:.8125rem;color:var(--muted);margin-top:4px} .dif summary{cursor:pointer;min-height:24px} .dif details .links{margin:4px 0 6px} .dif details .mini{color:#000} .dif details a{color:inherit;overflow-wrap:anywhere} .dif details li{margin-top:2px}
 .was{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s} .was.go{opacity:0}
@@ -60,7 +57,6 @@ function start(yr, list, own, c) {
   yr.go = go;
   // what holds only for 1996-97
   if (own) {
-    $('ecu').hidden = true; if (car.s.ecu !== 'stock') $('ecu').querySelector('[data-v=stock]').click(); const b = BOARD(yr.y); if (b) $('back').href = 'index.html?board=' + b; else $('back').hidden = true;
     for (const [q, re] of NEEDS) if (!P.some(p => re.test(p.i))) for (const x of document.querySelectorAll('#p-drive ' + q)) x.hidden = true;
     document.querySelector('#p-drive .nums')?.insertAdjacentHTML('afterend', '<p class="muted" style="margin:-4px 0 12px">Worked out with the electrics of 1996–97.</p>');
     // what is different

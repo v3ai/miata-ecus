@@ -7,7 +7,7 @@ import {Gfx} from './car_gfx.js?v=3';
 import {Nav} from './car_nav.js?v=1';
 import {Apart} from './car_apart.js?v=1';
 import {makeHooks} from './car_hooks.js?v=1';
-import {loadYear} from './car_year.js?v=2';
+import {loadYear} from './car_year.js?v=3';
 import * as M from './electrical.js?v=2';
 
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -199,7 +199,7 @@ function place() {
 }
 
 /* ---------------------------------------------------------------- the car runs */
-var s = M.newCar(Q.get('ecu') === 'ours' ? 'ours' : 'stock'); let held = '', latch = 0, slow = .02, hand = 0, was = '', seen = null, simT = 0;
+var s = M.newCar('stock'); let held = '', latch = 0, slow = .02, hand = 0, was = '', seen = null, simT = 0;
 const MOTOR = DYN.filter(i => ANIM[i]?.some(a => a.k === 'spin' && (a.of === 'motor' || a.of === 'fan'))).map(i => { const w = (P[i].w || []).filter(x => BY[x]); const a = ANIM[i].find(a => a.with), q = a && P[ID.get(a.with)]?.a; return [i, w.length ? w : ['fan1'], q ? ([q].flat()[0].ratio ?? 1) / (a.ratio ?? 1) : 0]; });          // the last: driven by the engine through this pulley while its clutch has current
 const CLEAR = /^(h_|r_[lr]$|lp_|fog|dome|trunkl|ill|l_hi)/, AMBER = /^(t_|pk_|fm_|l_ret|l_mil|l_abs)/, DIM = /^(tl_|pk_|fm_|rm_)/;
 const bright = id => A(s.i[id]) < .002 ? 0 : Math.min(1, Math.pow(A(s.v[BY[id].a] - s.v[BY[id].b]) / 12.8, 3) * (DIM.test(id) ? .42 : 1));
@@ -314,7 +314,7 @@ function drawChain() {
   const box = e => `<button type="button" class="el${e.id === wireSel ? ' me' : ''}" data-el="${e.id}">${svg((SYM[e.type] || SYM.res) + (onPin(e) ? `<text x="21" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="none">${e.pin}</text>` : ''))}<span>${esc(e.name)}${e.amp ? `, ${e.amp} A` : ''}</span><b></b></button>`;
   const e0 = BY[wireSel], parts = circuit(wireSel), ids = new Set(parts.flat().map(e => e.id)), wires = P.map((p, i) => i).filter(i => kind(i) === 'electric' && i !== sel && P[i].w?.some(w => ids.has(w))).slice(0, 24); chainKey = [...ids].join();
   el.innerHTML = parts.map((c, k) => (k ? '<h3>Its coil</h3>' : '') + `<div class="chain" data-c="${k}">` + (c[0].a === 'BAT' ? `<div class="el">${svg('<path d="M4 14H17M17 4V24M24 9V19M24 14H38"/>')}<span>Battery</span><b data-bat></b></div>` : '') + c.map(e => wire(e.a) + box(e)).join('') + (c.at(-1).b === 'G' ? wire('G') + `<div class="el">${svg('<path d="M21 2V10M9 10H33M14 16H28M18 22H24"/>')}<span>Ground</span><b></b></div>` : '') + '</div>').join('')
-    + (e0.info ? `<p style="margin-top:12px">${esc(e0.info)}</p>` : '') + (e0.est ? '<p class="muted" style="margin-top:6px">The current is an estimate.</p>' : '') + `<div class="acts"><a class="mini" href="electrical.html?ecu=${s.ecu}&part=${wireSel}">Whole wiring diagram</a>${e0.type === 'fuse' ? '<button type="button" class="mini" id="pull"></button>' : ''}</div>`
+    + (e0.info ? `<p style="margin-top:12px">${esc(e0.info)}</p>` : '') + (e0.est ? '<p class="muted" style="margin-top:6px">The current is an estimate.</p>' : '') + `<div class="acts"><a class="mini" href="electrical.html?part=${wireSel}">Whole wiring diagram</a>${e0.type === 'fuse' ? '<button type="button" class="mini" id="pull"></button>' : ''}</div>`
     + (wires.length ? `<h3>Its wires and plugs</h3><div class="links">${wires.map(i => `<button type="button" class="mini" data-go="${i}">${esc(P[i].n)}</button>`).join('')}</div>` : '');
   parts.forEach((c, k) => { const root = el.querySelector(`[data-c="${k}"]`), wi = root.querySelectorAll('.wi'), bx = root.querySelectorAll('[data-el]'); c.forEach((e, q) => chainEls.push([e, wi[q], bx[q], e.a])); if (wi.length > c.length) chainEls.push([c.at(-1), wi[c.length], null, 'G']); });
   if ($('pull')) $('pull').onclick = () => { const f = wireSel; if (s.blown[f]) { delete s.blown[f]; delete s.short[f]; s.heat[f] = 0; } else if (s.pulled[f]) delete s.pulled[f]; else s.pulled[f] = true; M.solve(s); liveChain(); }; liveChain();
@@ -408,7 +408,6 @@ $('p-look').addEventListener('click', e => { const d = e.target.closest('button'
 /* ---------------------------------------------------------------- tabs, ECU, keys */
 function tab(t) { app.dataset.tab = t; for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab === t); for (const k of ['year', 'drive', 'parts', 'look']) if ($('p-' + k)) $('p-' + k).hidden = k !== t; if (t === 'parts') { tree(); treeMarks(true); } }
 $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) tab(t); };
-$('ecu').onclick = e => { const x = e.target.dataset.v; if (!x || x === s.ecu) return; s.ecu = x; s.ecuT = 0; s.f1 = s.f2 = false; M.solve(s); press('ecu', x); try { const u = new URL(location); u.searchParams.set('ecu', x); history.replaceState(null, '', u); } catch {} marks(); drawChain(); }; press('ecu', s.ecu);
 addEventListener('keydown', e => {
   const t = e.target, typing = t.id === 'find', k = e.key.toLowerCase();
   if (k === 'c' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { setCut(!cut.on); return; } if (k === 'escape' && hooks.active) { hooks.leave(); return; } if (k === 'escape') { if (typing && t.value) { t.value = ''; tree(); } else if (sel >= 0) select(-1); else if (v.only || v.hide.size) showAll(); else if (v.view !== 'car' || v.skin !== 'solid') { v.skin = 'solid'; setView('car'); } return; }
@@ -416,7 +415,6 @@ addEventListener('keydown', e => {
   if (k === '/') { e.preventDefault(); tab('parts'); $('find').focus(); } else if (k === 'f') sel >= 0 ? focus([sel]) : home(); else if (k === 'u') undo(); else if (k === 'h') act('hide'); else if (k === 'i') act('alone'); else if (k >= '1' && k <= '5' && k.length === 1) setView(Object.keys(VIEWS)[k - 1]);
   else if (t === canvas && /^arrow|^[-+=]$/.test(k)) { e.preventDefault(); fly = null; if (/arrow/.test(k)) ctl.turn({arrowleft: -.12, arrowright: .12}[k] || 0, {arrowup: -.1, arrowdown: .1}[k] || 0); else ctl.zoom(k === '-' ? .15 : -.15); }
 });
-if (Q.has('framed') && parent !== window) $('back').addEventListener('click', e => { e.preventDefault(); parent.postMessage('electrical:close', location.origin); });
 
 /* ---------------------------------------------------------------- for other scripts: car_hooks.js says what they can do */
 const INPUTS = ['key', 'keyIn', 'gear', 'clutch', 'brake', 'park', 'throttle', 'lights', 'high', 'fog', 'lidsUp', 'turn', 'hazard', 'horn', 'wiper', 'washer', 'blower', 'ac', 'radio', 'winL', 'winR', 'speed', 'clt'];
@@ -448,5 +446,7 @@ canvas.addEventListener('webglcontextlost', () => { if (left) return; try { cons
 window.car = {hooks, OPTS, mode, optHides, setOpt, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && sharp() && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
 yr.start({...env, car: window.car, open, groups, tab, need: l => need([...new Set(l.map(kind))]), alone: l => { putOn(l); change(v => { v.only = new Set(l); }); }, reveal: l => { putOn(l); change(v => { for (const i of l) v.hide.delete(i); if (v.only && !l.every(i => v.only.has(i))) v.only = null; }); }});
 await Promise.all(SYS.filter(S => only ? only.includes(S.k) : OUTSIDE.includes(S.k)).map(getSystem)); if (!only && !small) for (const S of SYS) await getSystem(S); window.car.ready = true;
+/* A telephone gets the whole car too, in its light form: one system after the other, first what shows through the windows, an open door or the folded top, then the engine bay and the rest. */
+if (!only && small) (async () => { const first = ['trim', 'cabin', 'shell', 'intake', 'head', 'cooling']; for (const S of [...first.map(k => SYS[sysOf(k)]), ...SYS].filter(Boolean)) { await getSystem(S); await breathe(30); } window.car.whole = true; })();
 if (!thrifty) (async () => { for (const S of SYS) if (S.state === 2 && !S.fstate) { S.quiet = true; await getFull(S); } })();          // the rest, for when one looks closer
 import('./car_explain.js?v=3').then(m => m.default?.(hooks)).catch(e => console.warn('explanations', e));

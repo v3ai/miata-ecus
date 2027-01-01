@@ -23,7 +23,7 @@ PLAY = '''() => { const r = R.run, n = r.def.steps.length, seen = new Set(); r.g
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for w in map(int, A.width.split(',')):
-        errs = []; c = b.new_context(viewport={'width': w, 'height': 720 if w > 600 else 844}, has_touch=w < 600, is_mobile=w < 600); g = c.new_page(); g.set_default_timeout(150000)
+        errs = []; c = b.new_context(viewport={'width': w, 'height': 720 if w > 600 else 844}, has_touch=w < 600, is_mobile=w < 600); g = c.new_page(); g.set_default_timeout(900000)
         g.on('console', lambda m: (m.type == 'error' or 'explain' in m.text) and 'favicon' not in str(m.location) and errs.append(m.text[:200])); g.on('pageerror', lambda e: errs.append(str(e)[:300]))
         g.goto(URL); g.wait_for_function('window.car&&car.ready&&car.explains', polling=300); g.evaluate("async()=>{window.R=(await import((await (await fetch('car_explain.js')).text()).match(/[.][/]car_explain_run[.]js[?]v=[0-9a-z]+/)[0])).test}"); g.wait_for_function('car.idle()&&!car.pending&&Object.entries(car.C).every(([k,v])=>k!=="park_brake"||v===1||v===0)', polling=300)
         y, there = g.evaluate('[window.carYear?.key || "1996", car.explains]'); ok(f'{w}: the year asked for is shown', y == (A.year or y), '' if y == (A.year or y) else f'{y} instead of {A.year}'); no = [k for k in A.keys if k not in there]; ok(f'{w}: this year has what was asked for', not no, ' '.join(no))
@@ -31,9 +31,10 @@ with sync_playwright() as p:
             n0 = len(errs); was = g.evaluate(STATE); g.evaluate('k=>void car.explain(k)', k); g.wait_for_function('k=>R.run&&R.run.key===k&&R.run.opened', arg=k, polling=200); g.evaluate('R.run.play(false)'); no = g.evaluate(IDS); n = g.evaluate('R.run.def.steps.length'); ok(f'{k} {w}: opens, all pieces exist', not no, str(no) if no else '')
             f = [f'step {i + 1} {x}' for i in range(n) for x in g.evaluate(STEP, i)]; ok(f'{k} {w}: {n} steps, labels in the window and apart', not f, '; '.join(f[:6])); m = g.evaluate(PLAY); ok(f'{k} {w}: plays through', m == n, '' if m == n else f'{m} of {n}')
             ok(f'{k} {w}: nothing wider than the window', g.evaluate("[document.documentElement.scrollWidth,...[...document.querySelectorAll('.ex-ctl *,.ex-vals *,.ex-say,.ex-note,.ex-top>*')].map(e=>e.getBoundingClientRect().right)].reduce((a,b)=>Math.max(a,b))") <= w + .5); g.evaluate("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))"); 
-            for _ in range(700):         # levers and lids glide back to where they were
-                g.wait_for_timeout(250); now = g.evaluate(STATE); a, z = json.loads(was), json.loads(now); z[0] = ''.join('0' if e == '0' else f for e, f in zip(a[0], z[0])); now = json.dumps(z, separators=(',', ':'), ensure_ascii=False)     # pieces of systems that were only fetched for the explanation do not count
+            for turn in range(6000):     # levers, lids and the camera glide back to where they were; on a busy machine one picture can take many seconds, so wait as long as something still moves
+                g.wait_for_timeout(250); still = turn > 700 and g.evaluate('car.idle()'); now = g.evaluate(STATE); a, z = json.loads(was), json.loads(now); z[0] = ''.join('0' if e == '0' else f for e, f in zip(a[0], z[0])); now = json.dumps(z, separators=(',', ':'), ensure_ascii=False)     # pieces of systems that were only fetched for the explanation do not count
                 if now == was: break
+                if still: break
             ok(f'{k} {w}: Esc leaves the page as it was', now == was, '' if now == was else '; '.join(f'{len(d)} pieces {x[d[0]]} -> {y[d[0]]}, like {g.evaluate("l=>l.map(i=>[...car.ID].find(e=>e[1]===i)?.[0])", d[:6])}' if isinstance(x, str) and len(x) > 999 and (d := [i for i, (e, f) in enumerate(zip(x, y)) if e != f]) else f'{str(x)[:200]} -> {str(y)[:200]}' for x, y in zip(json.loads(was), json.loads(now)) if x != y)); ok(f'{k} {w}: no errors', len(errs) == n0, ' | '.join(errs[n0:])[:600])
         c.close()
     b.close()

@@ -19,7 +19,6 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0} ul{list-style:none} [hidden]{display:non
 :focus-visible{outline:2px solid var(--black);outline-offset:2px} a{color:inherit;text-underline-offset:.2em}
 .top{display:flex;align-items:center;gap:20px;min-height:52px;padding:0 20px;border-bottom:1px solid var(--black)}
 .top h1{font-size:1.0625rem;font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;margin-right:auto}
-.back{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-underline-offset:.25em}
 .seg{display:flex;border:1px solid var(--black);background:var(--white)} .seg button{flex:1 1 auto;min-height:36px;padding:0 10px;text-align:center;line-height:1.1;font-size:.9375rem;white-space:nowrap} .seg button+button{border-left:1px solid var(--black)}
 .seg button:hover,.tog:hover,.mini:hover{background:var(--hover)} .seg button[aria-pressed=true],.tog[aria-pressed=true],.mini[aria-pressed=true]{background:var(--black);color:var(--white)}
 .seg button:focus-visible,.tabs button:focus-visible{outline-offset:-5px} button[aria-pressed=true]:focus-visible{outline-color:#fff}
@@ -76,8 +75,6 @@ input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
 <body>
 <header class="top">
   <h1>1996–97 Miata</h1>
-  <div class="seg" id="ecu" role="group" aria-label="ECU"><button type="button" data-v="stock" aria-pressed="true">Stock ECU</button><button type="button" data-v="ours" aria-pressed="false">Our ECU</button></div>
-  <a class="back" id="back" href="index.html?board=1996-97">3D board</a>
 </header>
 <main class="app" id="app" data-tab="drive">
   <div class="left">
@@ -114,6 +111,6 @@ if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStor
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js">
-<script type="module" src="car.js?v=9" onerror="moduleFailed()"></script>
+<script type="module" src="car.js?v=10" onerror="moduleFailed()"></script>
 </body>
 </html>
