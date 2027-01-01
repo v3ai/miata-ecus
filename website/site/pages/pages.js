@@ -74,7 +74,7 @@ const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <li><img src="assets/design-schematic.png" width="1200" height="732" alt="Part of a schematic: a 5 volt power supply"><span><strong>Schematic</strong></span></li>
 <li><img src="assets/design-layout-1200.png" width="1200" height="730" alt="The copper tracks and pads of a circuit board layout"><span><strong>Layout</strong></span></li>
 <li><img src="assets/design-board.jpg" width="1200" height="732" alt="Render of the board with its parts"><span><strong>The board in 3D</strong></span></li></ul>
-<p class="bd-note">All three are our own designs, from our Miata engine computer. The layout and the 3D picture are its newest version, not built yet. The prototype before it <a href="${VIDEO}">starts and runs a car</a>.</p>
+<p class="bd-note">All three are our own designs, from our Miata engine computer. The schematic and the layout are from the prototype, which <a href="${VIDEO}">starts and runs a car</a>. The 3D picture is its newest version, not built yet.</p>
 
 <div class="bd-cols"><section><h2>What ${PRICE} covers</h2>${list(['A board of up to 5 x 5 inches', 'The schematic', 'The board layout', 'A parts list with part numbers', 'The files a board factory needs: Gerbers, drill files and part positions', 'The KiCad design files. The design is yours.'])}</section>
 <section><h2>What costs extra</h2>${list(['A board bigger than 5 x 5 inches: ask us for a price', 'Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case'])}</section></div>
