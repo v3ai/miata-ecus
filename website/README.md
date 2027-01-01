@@ -10,12 +10,13 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 | `product-images/` | The renders to upload as product photos (`scripts/render_photos.py` redraws them and the theme's own copies from the current boards) |
 | `preview/` | `render.js` (static preview with liquidjs) and `prep_images.py` (fits viewer renders into the theme's frames) |
 | `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com), and its cart page; [`pages/`](site/pages/): the About and board design pages |
-| `shop/` | The shop's settings and PayPal links ([how it sells](shop/README.md)), and a checkout of our own, not in use |
+| `shop/` | The shop's settings ([closed; how it sells when open](shop/README.md)), and a checkout of our own, not in use |
 
 ## The website
 [singularityboards.com](https://singularityboards.com) is this theme rendered without a store (`render.js` with
-`SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. It sells
-through PayPal Payment Links ([shop/README.md](shop/README.md)); with `"open": false` there every product shows *Coming soon*. The email sign-ups and the store's
+`SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. The shop is
+closed since 2026-12-31 (`"open": false` in [shop/shop.json](shop/shop.json)): the boards shown are prototypes, without prices or *Buy now*. Only the board design
+service sells, through its PayPal link ([shop/README.md](shop/README.md)). The email sign-ups and the store's
 Contact / Shipping / Returns / Privacy links point at this repository instead (the texts are in `SITE_TEXT` in
 `render.js`).
 

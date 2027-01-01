@@ -1,4 +1,4 @@
-/* The installation pages at /install/: one per board, for the boards ordered in November 2026 (the ones on sale), plus an index.
+/* The installation pages at /install/: one per board, for the boards ordered in November 2026 (prototypes, not for sale), plus an index.
    The facts come from ordered-boards/2026-11/INSTALL.md and BRING-UP.md and from firmware/README.md: change them there too.
    Steps nobody has done on a car with that board say so. */
 const P = require('./pictures.js');
@@ -71,7 +71,7 @@ const openings = () => {
     ${[[26, '26 mm', 'sensor'], [54, '54 mm', 'air'], [80, '80 mm', 'USB-C'], [112, 'any', 'hose']].map(([mm, d, n]) => label(X(mm), wall + 164, d, 42) + `<text x="${X(mm)}" y="${wall + 208}" text-anchor="middle" font-size="38">${n}</text>`).join('')}</svg>`;
 };
 
-const index = (mail) => `${head('Installation', 'Pick your car. These guides are for the boards sold here now.')}<div class="install-years">
+const index = (mail) => `${head('Installation', 'Pick your car. These guides are for our prototypes, the boards made in November 2026. They are not for sale.')}<div class="install-years">
 ${YEARS.map((y) => `<a href="install/${y.id}.html"><img src="assets/install-${y.id}.jpg" width="${B[y.board].w}" height="${B[y.board].h}" loading="lazy" alt=""><strong>${y.years}</strong><span>${y.car}</span></a>`).join('\n')}</div>
 <p>Manual cars, and automatics swapped to manual. Automatics are untested. Stuck? Write to <a href="mailto:${mail}">${mail}</a>.</p></div>`;
 
@@ -79,13 +79,13 @@ const page = (y, mail) => {
   let n = 0;
   const step = (title, pic, lines, more) => `<section class="install-step"><div class="install-step__pic">${pic}</div><div class="install-step__text"><h2><span>${++n}</span>${title}</h2><ul>${lines.filter(Boolean).map((l) => `<li>${l}</li>`).join('')}</ul>${more || ''}</div></section>`;
   return `${head(`Install the ${y.years} board`, `For the ${y.years} Miata (${y.car}), manual or swapped to manual. Look through all the steps before you start.`)}
-<p class="install-note"><strong>This is a prototype.</strong> ${y.run
+<p class="install-note"><strong>This is a prototype, not for sale.</strong> ${y.run
     ? `This board has <a href="${VIDEO}">started and run a 1996–97 car</a>, but it does not bolt into the stock ECU case.`
     : y.stock === false ? 'This board has not been run in a car yet, and it does not bolt into the stock ECU case.' : 'This board has not been run in a car yet, and nobody has checked its fit in the stock case.'} If something does not match, stop and <a href="mailto:${mail}">write to us</a>. For off-road and competition use only.</p>
 ${y.notes.length ? `<div class="install-note"><strong>For your year:</strong><ul>${y.notes.map((l) => `<li>${l}</li>`).join('')}</ul></div>` : ''}
-<p class="install-need"><strong>You need:</strong> ${y.stock === false ? 'an enclosure (this board does not bolt into the stock ECU case)' : 'your stock ECU\'s case'} · Bosch LSU 4.9 oxygen sensor and its lead, made up for this board's Molex plug* · 3 m of silicone vacuum hose, 3–4 mm inside* · 4 mm tee* · small zip ties · USB-C cable* · laptop with <a href="https://www.tunerstudio.com/">TunerStudio</a> · multimeter · timing light · 10 mm socket · drill and file. <span class="muted">*In the complete kit.</span></p>
+<p class="install-need"><strong>You need:</strong> ${y.stock === false ? 'an enclosure (this board does not bolt into the stock ECU case)' : 'your stock ECU\'s case'} · Bosch LSU 4.9 oxygen sensor and its lead, made up for this board's Molex plug · 3 m of silicone vacuum hose, 3–4 mm inside · 4 mm tee · small zip ties · USB-C cable · laptop with <a href="https://www.tunerstudio.com/">TunerStudio</a> · multimeter · timing light · 10 mm socket · drill and file.</p>
 ${step('Know your board', board(y), [], `<ol class="install-parts">${PARTS.map(([, a, b]) => `<li><strong>${a}</strong>${b ? `: ${b}` : ''}</li>`).join('')}</ol>`)}
-${step('Check it on the desk', photo('jumper', 'The air sensor jumper on the two left pins, marked STOCK', B.jumper), ['Plug in USB-C. A green light comes on.', 'The jumper is on the <strong>two left pins, STOCK</strong> (red here).', 'Connect TunerStudio. It asks for this board\'s definition file (<code>.ini</code>): we send it with your order. Missing it? Write to us.'],
+${step('Check it on the desk', photo('jumper', 'The air sensor jumper on the two left pins, marked STOCK', B.jumper), ['Plug in USB-C. A green light comes on.', 'The jumper is on the <strong>two left pins, STOCK</strong> (red here).', 'Connect TunerStudio. It asks for this board\'s definition file (<code>.ini</code>). Missing it? Write to us.'],
     `<details><summary>Loading your year again</summary><p>Your year is already loaded. To start over, open <em>Popular Vehicles</em> and press <strong>${y.button}</strong>. That puts every setting back to the start.</p></details>`)}
 ${step('Take the old ECU out', P.car(y.where), ['<strong>Disconnect the battery\'s negative terminal first.</strong>', y.nuts, 'Unplug it. Pull the plugs, not the wires.', 'Keep the old board: it is your way back to stock.'])}
 ${step(y.stock === false ? 'Cut four openings in your enclosure' : 'Cut four openings in the case', openings(), [y.stock === false ? '<strong>Do not cut the stock case: this board does not bolt into it.</strong> Its outline and screw holes are different. Use another enclosure, closed and dry, with nothing metal touching the board.' : '<strong>Try the new board in the case first.</strong>', 'Mark the openings from the board itself. The numbers are a cross-check, from its left edge.', 'Take the board out, then cut. File the edges and clean out every metal chip.', 'You can leave out the air opening: it is only for an added sensor.'])}

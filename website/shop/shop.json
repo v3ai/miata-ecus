@@ -1,11 +1,11 @@
 {
-  "open": true,
+  "open": false,
   "payment_links": {
-    "8993": "https://www.paypal.com/ncp/payment/C35XTKFEEY6ZL",
-    "9495": "https://www.paypal.com/ncp/payment/CEARQWQRRDUQ4",
-    "9697": "https://www.paypal.com/ncp/payment/ZT5FV4FRNTW2E",
-    "9900": "https://www.paypal.com/ncp/payment/FZ6XVWNRQJQQA",
-    "0105": "https://www.paypal.com/ncp/payment/L2C9PAAMUE6EG"
+    "8993": null,
+    "9495": null,
+    "9697": null,
+    "9900": null,
+    "0105": null
   },
   "design_link": "https://www.paypal.com/ncp/payment/334PZW5VLP7TN",
   "currency": "USD",

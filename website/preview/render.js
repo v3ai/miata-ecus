@@ -4,7 +4,7 @@
    usage: node render.js <theme dir> <out dir>      (needs liquidjs: npm i liquidjs)
    SITE=1: the static website instead (singularityboards.com, scripts in website/site/): a page per product, and the email
    sign-ups and the store's Contact / Shipping / Returns / Privacy pages replaced by links to the project on GitHub.
-   "open" in website/shop/shop.json decides whether it sells: false, no cart and every product coming soon; true, Buy now
+   "open" in website/shop/shop.json decides whether it sells: false, no cart, no prices and every board shown as a prototype; true, Buy now
    buttons and the terms page: through PayPal Payment Links (payment_links), or without those the cart and website/shop/. */
 'use strict';
 const fs = require('fs');
@@ -19,6 +19,7 @@ const SHOP = JSON.parse(fs.readFileSync(process.env.SHOP_CONFIG || path.join(__d
 const SELLS = SITE && SHOP.open === true;
 // payment_links: the Buy now button opens the PayPal Payment Link of the chosen package: {"ecu": link, "kit": link} per board,
 // or one link for both, where the buyer chooses again at PayPal (null = sold out). Without them, the site's own cart.
+const PROTO = SITE && !SELLS;      // nothing for sale: the boards are shown as prototypes
 const LINKS = SELLS && SHOP.payment_links;
 const CART = SELLS && !LINKS;
 const SHIPS = SHOP.ships_text || `within ${SHOP.ships_within_days} days`;
@@ -151,34 +152,52 @@ function variantsOf(p, i) {
   };
 }
 const VIDEO_ID = JSON.parse(read('templates/index.json')).sections.video.settings.youtube_id;      // the first run, also on the homepage
+// the shop is closed. A board's text without what comes with an order, and a page without prices and the order form
+const prototypeText = (body) => body.replace(/<tr><th>(Included|Board only: you add|Complete kit adds)<\/th>[\s\S]*?<\/tr>/g, '')
+  .replace(/Check your car's plug, or write to us, before you order\./, 'Check your car\'s plug first.')
+  .replace(/ and need the board set up for that: write to us before you order\./, ' and need the board set up for that.').replace(' (1993 California cars: write to us first)', ' (1993 California cars need a change on the board)');
+const NOT_SOLD = '<div class="product__note rte"><p><strong>Prototype, not for sale.</strong> This board is from our first test run. The boards for sale will be a later version.</p></div>';
+const prototypePage = (html) => html.replace(/<form[^>]*data-product-form[\s\S]*?<\/form>/, NOT_SOLD)
+  .replace(/<div class="product__price" data-price-wrap[\s\S]*?<\/div>/, '').replace(/<span class="price" data-price>[\s\S]*?<\/span>/g, '')
+  .replace(/(<span class="card__badge status">)Coming soon/g, '$1Prototype').replace(/<meta property="og:price:[^>]*>\s*/g, '')
+  .replace(/<script type="application\/json" data-product-json>[\s\S]*?<\/script>/, '');
 const years = (p) => p.handle.replace('plug-in-ecu-', '').replace('-', '–');
 const firstRun = (p) => ({ media_type: 'external_video', external_id: VIDEO_ID, alt: 'the first start',
   caption: p.key === '9697' ? 'The first start: this board running a 1996–97 car.' : `The first start: the 1996–97 board, running a 1996–97 car. The ${years(p)} board has not been run in a car yet.` });
 const products = PRODUCTS.map((p, i) => {
   const img = { src: `assets/${p.image}-1200.jpg`, alt: p.title, media_type: 'image' };
   return {
-    id: i + 1, key: p.key, title: p.title, handle: p.handle, url: SITE ? `products/${p.handle}.html` : PAGES.product, type: p.type, description: p.body,
-    tags: p.tags.split(', ').concat(SITE && !SELLS ? ['coming-soon'] : []),
+    id: i + 1, key: p.key, title: p.title, handle: p.handle, url: SITE ? `products/${p.handle}.html` : PAGES.product, type: p.type, description: PROTO ? prototypeText(p.body) : p.body,
+    tags: p.tags.split(', ').concat(PROTO ? ['coming-soon'] : []),
     featured_media: img, media: [img, SITE ? firstRun(p) : { src: 'assets/render-assembly-lifted-1200.jpg', alt: 'Exploded', media_type: 'image' }],
     ...variantsOf(p, i),
   };
 });
-// the shop is closed: every product and variant unavailable, so the theme shows "Coming soon"
-if (SITE && !SELLS) for (const p of products) { p.available = false; for (const v of p.variants) v.available = false; }
+// the shop is closed: every product and variant unavailable, so the theme shows its badge ("Prototype", see prototypePage)
+if (PROTO) for (const p of products) { p.available = false; for (const v of p.variants) v.available = false; }
 products.forEach((p) => { p.selected_or_first_available_variant = p.variants[0]; });
-const collection = { title: 'Shop', url: PAGES.collection, products, products_count: products.length, description: '' };
+const collection = { title: PROTO ? 'The boards' : 'Shop', url: PAGES.collection, products, products_count: products.length, description: '' };
 const menus = {
-  'main-menu': { links: [['Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`], ...(OURS ? [['Install', 'install/'], ['Board design', 'design.html'], ['About', 'about.html']] : [])] },
+  'main-menu': { links: [[PROTO ? 'Boards' : 'Shop', `${PAGES.home}#shop`], ['How it works', `${PAGES.home}#how`], ['FAQ', `${PAGES.home}#faq`], ...(OURS ? [['Install', 'install/'], ['Board design', 'design.html'], ['About', 'about.html']] : [])] },
   footer: { links: SITE
-    ? [...(SELLS ? [['Shipping and returns', 'policies.html'], ['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', SHOP.contact_email ? 'install/' : `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
+    ? [...(SELLS ? [['Shipping and returns', 'policies.html']] : []), ...(SHOP.contact_email ? [['Contact', `mailto:${SHOP.contact_email}`]] : []), ['Source on GitHub', REPO], ['Install guide', SHOP.contact_email ? 'install/' : `${REPO}/blob/main/INSTALL.md`], ['Build guide', `${REPO}/blob/main/BUILD.md`], ['3D viewer', 'viewer/']]
     : [['Contact', '#'], ['Shipping', '#'], ['Returns', '#'], ['Privacy', '#']] },
 };
 // website: the texts that point at the store's email sign-up point at the project instead
 const SITE_TEXT = {
-  announcement: SELLS ? 'Boards are on sale' : 'Prototype run: not for sale yet',
-  ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>The first boards are being built and tested. Nothing is for sale until they pass on the bench and in a car: follow the project on GitHub for news.</p>',
+  announcement: SELLS ? 'Boards are on sale' : 'Prototypes: not for sale',
+  ship: SELLS ? `<p>${SHIPS[0].toUpperCase() + SHIPS.slice(1)} of your order. See <a href="policies.html">shipping and returns</a>.</p>` : '<p>No. The boards we have made so far are prototypes: we test on them and do not sell them. The boards for sale will be a later version, once it is built and tested. Follow the project on GitHub for news.</p>',
 };
-// the boards for sale are the ones ordered in November 2026: their module plugs onto sockets
+// the shop is closed: the homepage's texts that speak of a price or a sale
+const PROTO_TEXT = [
+  ['The most affordable\nMiata ECU', 'A plug-in\nMiata ECU'],
+  [/<p>\$350\. (A rusEFI engine computer[^<]*built in\.) No other[^<]*<\/p>/, '<p>$1 The boards shown here are prototypes and are not for sale.</p>'],
+  ['From $350', 'Prototype'], [/^When does it ship\?$/, 'Can I buy one?'], [/^Shop$/, 'The boards'],
+  ['so it is sold for off-road', 'so it is for off-road'], ['Sold for off-road and competition use only.', 'For off-road and competition use only.'],
+  ['so it is not for sale: the boards in the shop are the two-board version', 'so it is not for sale either: the prototypes on this site are the two-board version'],
+];
+const proto = (v) => (typeof v === 'string' ? PROTO_TEXT.reduce((t, [a, b]) => t.replace(a, b), v) : v);
+// the boards shown are the prototypes ordered in November 2026: their module plugs onto sockets
 const ORDERED = [[/one processor module, soldered flat onto a motherboard/, 'one processor module, plugged onto a motherboard']];
 const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
 const region = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -233,6 +252,8 @@ async function renderSection(type, data, id, scope) {
     if (type === 'footer') data.settings.show_newsletter = false;
     if (data.settings.announcement) data.settings.announcement = SITE_TEXT.announcement;
     if (type === 'hero' && SELLS) data.settings.button_label = 'Buy now';
+    if (PROTO) for (const o of [data, ...Object.values(data.blocks || {})]) for (const k in o.settings || {}) o.settings[k] = proto(o.settings[k]);
+    if (type === 'hero' && PROTO) data.settings.button_label = 'See the boards';
     if (data.settings.text) for (const [a, b] of ORDERED) data.settings.text = data.settings.text.replace(a, b);
     for (const b of Object.values(data.blocks || {}))
       if (b.settings && /sign up below/i.test(b.settings.answer || '')) b.settings.answer = SITE_TEXT.ship;
@@ -280,6 +301,7 @@ async function page(file, template, scopeExtra, overrides) {
     html = html.replace(/<form[^>]*data-product-form[\s\S]*?<\/form>/, () => linkBox(scope.product))
       .replace(/<div class="product__price" data-price-wrap[\s\S]*?<\/div>/, '');
   }
+  if (PROTO) html = prototypePage(html);
   if (SITE) {
     if (!CART) html = html.replace(/<a href="[^"]*" id="cart-link">[\s\S]*?<\/a>/, '');   // no cart
     if (CART) html = html.replace('</head>', '<script src="assets/shop.js" defer="defer"></script></head>');
@@ -298,21 +320,21 @@ async function page(file, template, scopeExtra, overrides) {
   for (const f of fs.readdirSync(path.join(THEME, 'assets'))) fs.copyFileSync(path.join(THEME, 'assets', f), path.join(OUT, 'assets', f));
   await page(PAGES.home, 'index', {});
   if (SITE) {
-    const install = require('../site/install/guide.js'), mail = SHOP.contact_email;     // the installation guides, for the boards on sale
+    const install = require('../site/install/guide.js'), mail = SHOP.contact_email;     // the installation guides, for the boards shown
     const player = (read('sections/video.liquid').match(/<style>[\s\S]*<\/script>/) || [''])[0];      // click to play, as on the homepage
     for (const p of products) {
       const y = mail && install.YEARS.find((x) => x.board === p.key);
       await page(p.url, 'product', { product: p, page_title: p.title, after_body: player + (y ? install.section(y, mail) : '') });
     }
-    await page(PAGES.collection, 'collection', { collection, page_title: 'Shop' });
+    await page(PAGES.collection, 'collection', { collection, page_title: collection.title });
     await page('404.html', '404', { page_title: 'Not found' });
     if (mail) {
       await page('install/index.html', 'page', { raw_body: install.index(mail), page_title: 'Installation' });
       for (const y of install.YEARS) await page(`install/${y.id}.html`, 'page', { raw_body: install.page(y, mail), page_title: `Install the ${y.years} board` });
     }
     if (OURS) {
-      await page('design.html', 'page', { raw_body: OURS.design(mail, SELLS && SHOP.design_link), page_title: 'Custom circuit board design', page_description: OURS.DESIGN, page_image_file: 'design-layout-1200.png' });
-      await page('about.html', 'page', { raw_body: OURS.about(mail), page_title: 'About us', page_description: OURS.ABOUT, page_image_file: 'photo-board-1996-97.jpg' });
+      await page('design.html', 'page', { raw_body: OURS.design(mail, SHOP.design_link), page_title: 'Custom circuit board design', page_description: OURS.DESIGN, page_image_file: 'design-layout-1200.png' });
+      await page('about.html', 'page', { raw_body: OURS.about(mail, PROTO), page_title: 'About us', page_description: OURS.ABOUT, page_image_file: 'photo-board-1996-97.jpg' });
     }
     if (SELLS) await page('policies.html', 'page', { raw_body: policies(), page_title: 'Shipping and returns' });
     if (CART) {

@@ -93,11 +93,11 @@ ${steps(buy)}</ol></section>
 
 <section class="bd-section"><h2>What to send us</h2>${list(ASK)}<p style="margin:24px 0 0">${button(mail, buy)}</p>${buy ? `<p class="muted" style="margin:16px 0 0">Or write to <a href="${write(mail)}">${mail}</a></p>` : ''}</section></div>`;
 
-const about = (mail) => `${STYLE}<div class="page-width bd">
+const about = (mail, proto) => `${STYLE}<div class="page-width bd">
 <header class="bd-head"><h1>About us</h1><div class="bd-head__copy"><p class="lede">${WHO} Our experience is in general-purpose embedded systems: the small computers built into machines to run them.</p></div></header>
 <div class="bd-cols bd-cols--about"><img class="bd-photo" src="assets/photo-board-1996-97.jpg" width="986" height="1142" alt="Photo of the 1996–97 Miata engine computer we built">
 <div class="rte"><h2>What we make</h2>
-<p>Plug-in engine computers for the 1989–2005 Mazda Miata. This is the first one we built. It <a href="${VIDEO}">starts and runs a 1996–97 car</a>.</p>
+<p>Plug-in engine computers for the 1989–2005 Mazda Miata. This is the first one we built. It <a href="${VIDEO}">starts and runs a 1996–97 car</a>.${proto ? ' It is a prototype: we test on it and do not sell it.' : ''}</p>
 <p>It is an embedded system like any other: a processor, power supplies, sensor inputs, drivers for valves and relays, USB, and the software that ties them together.</p>
 <p>It runs <a href="https://rusefi.com/">rusEFI</a>, an open-source engine controller. <a href="${REPO}">Our board designs are public too</a>.</p>
 <h2>What we can make for you</h2>

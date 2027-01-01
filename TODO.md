@@ -182,10 +182,13 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
 
-- [ ] **Shop, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
+- **Decided 2026-12-31: the boards ordered in November 2026 are prototypes, not to be sold to others.** The shop is closed and the website says so.
+  - [ ] **At PayPal: switch off the five boards' payment links** (they work without the website). Keep the board design link.
+  - [ ] If anyone has bought one, write to them: the wideband fault (R110) and the rest of [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md), and a refund.
+- [ ] **When boards go on sale, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
   checkout. Then put them in [shop.json](website/shop/shop.json) (that turns the package selector on), rename *Board only* to *ECU only*
   in [make_products.py](website/products/make_products.py), and switch the five shared links off.
-- [ ] **Shop, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
+- [ ] **When boards go on sale, at PayPal:** stock so that *Board only* and *Complete kit* together are no more than the boards there are; block non-US
   shipping addresses; an Alabama sales tax license
   ([website/shop/README.md](website/shop/README.md)).
 - [ ] **Check the new case outline and holes on a real 1996-2005 case before any board is ordered.** Motherboards rev 0.21 (1996-97) and 0.22
@@ -196,16 +199,16 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] 1999-2000 (rev 0.23): try the cut for the 76-position header on a real case, then correct the figures in [INSTALL.md](INSTALL.md), section 3, and add a picture.
     **Decided 2026-12-22:** no 64-position TE 176122-6 (hard to buy); the instructions say to cut the stock case.
 - [ ] **Boards already made for 1996-2005 (November 2026) do not bolt into the stock case:** decide how they are held (adapter plate, other
-  enclosure), what buyers are told, and put it in the [installation guides](website/site/install/README.md).
+  enclosure) for our own testing, and put it in the [installation guides](website/site/install/README.md).
 - [ ] **Try the edge add-on header on a real plug and case** (J5, JST PUD, motherboards rev 0.27 / 0.22 / 0.24 / 0.23): crimp a PUDP-20V-S plug,
   plug it in beside the wideband and USB-C plugs, reach both latches with a small screwdriver, and see whether the 2 mm strips between the case openings hold.
 - [ ] **Print the first case and try it** ([case/README.md](case/README.md), rev 0.2): the board, the harness plugs, the MAP hose (on the ordered
   boards it turns inside the case), the stock brackets (print `gauge.stl` first and hold it against a stock ECU: the M5 positions are from photographs), the space in the car, and how warm it gets inside.
 - [ ] **Oxygen sensor leads for the complete kits:** Molex 43025-0600 at the board's end, made and metered by hand.
-- [ ] **Make the ordered boards ready to ship:** the rework under *Known faults on the boards* (R110 above all), then
+- [ ] **Make the prototypes ready for testing** (not for shipping, decided 2026-12-31): the rework under *Known faults on the boards* (R110 above all), then
   flash and bench-test ([list](website/shop/README.md#before-you-ship-a-board)). Only the 1996-97 board has run in a car.
 - [ ] **Publish a firmware release:** the Releases page is empty, so nobody can download the TunerStudio definition (`.ini`) for a
-  board. Until then send the `.ini` with every order: the [installation guides](https://singularityboards.com/install/) say we do.
+  board. The [installation guides](https://singularityboards.com/install/) tell people to write to us for it.
 - [ ] **Installation guides on the website:** correct them after each year's first install, and swap in real photos
   ([website/site/install/](website/site/install/README.md)).
 - [ ] **Air-temperature connectors in the engine bay: make sure they are right, then put them on the BOMs.** Only for cars whose
@@ -229,7 +232,7 @@ tested yet are under *Build and test on hardware*.
 ### Current boards (daughterboard rev 0.17, motherboards rev 0.27 / 0.22 / 0.24 / 0.23)
 - [ ] **A severe spike on the car's 12 V wire can take the 5 V regulator U2 past its 44 V limit** (found 2026-12-30 for these boards; item 2 of the combined boards'
   [list](boards/drafts/one-board/verification/README.md)). Calculated at U2's pin: 32 to 48 V for a +50 V ISO 7637-2 pulse 2a, 59 to 82 V for +112 V, for 2 to 7 microseconds. How big the spike is in a Miata is not known. Fix: 100 uF 50 V electrolytic
-  from +12V_F to ground at U2 (C2983307): 30 to 34 V. Needs a new board revision. With it, decide on R7 (item 15 there). The sold rev 0.9 boards stay at 44 V or less. Items 7 (D8) and 11 (C61) of that list are on these boards too.
+  from +12V_F to ground at U2 (C2983307): 30 to 34 V. Needs a new board revision. With it, decide on R7 (item 15 there). The rev 0.9 prototypes stay at 44 V or less. Items 7 (D8) and 11 (C61) of that list are on these boards too.
 - [ ] **An ignition pin released while running is not held low** (IGN-01): fixed in the firmware on 2026-12-24
   (1e83e99), in no released build yet. Measure it on a board.
 - [ ] **A first Burn cut off after a firmware update can bring the car back as a 1989-93** (MCU-11): fixed by a patch
@@ -275,7 +278,7 @@ tested yet are under *Build and test on hardware*.
   start some analog pins sit at 3.6 to 3.9 V, just over what ST allows (no resistor is over its rating, N6); 1994-95 pin 2L needs
   checking on a car (N11) ([VERIFICATION.md](VERIFICATION.md#open-items)).
 
-### Boards ordered in November 2026 (daughterboard rev 0.9)
+### Prototypes: the boards ordered in November 2026 (daughterboard rev 0.9), not for sale
 The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **R110 is 0.62 ohm instead of 62 ohm** (NOV-01), so the wideband reads about lambda 1.0 whatever the mixture is. Replace it on every board (LCSC
   C17971), before lambda protection is used.

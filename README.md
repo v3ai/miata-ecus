@@ -8,7 +8,7 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
   wiring, the MAP sensor, the wideband sensor plug, the add-on header and USB-C. It goes in the stock ECU's case
   (1990–95; the 1996–2005 fit is unchecked) with three openings cut: the wideband plug, USB-C and the MAP hose.
 
-> **Bought a board from the shop?** The boards sold now are the ones made in November 2026 (daughterboard rev 0.9). Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
 > their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
 
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
@@ -51,7 +51,7 @@ The daughterboard is a castellated module: it lies flat on the motherboard, its 
 
 <p align="center">
 <img src="images/ecu.png" width="540" alt="A built ECU: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard"><br>
-<sub>A built board: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard.</sub>
+<sub>The prototype: the 1996–97 (NA8 OBD2) motherboard, rev 0.7, with its daughterboard. It is for testing, not for sale.</sub>
 </p>
 
 <p align="center">
@@ -303,11 +303,11 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `mb/ecu_mb.pretty/` | Project footprints (harness headers named by OEM terminal, the flat MPX5700AP, USB-C, M4 case hole) |
 | `research/` | Pinout research for 1996–2005 (sources compared per pin); the rev 0.10 design audit (every figure the board relies on, its source, and what could not be checked); ST's pin data files; the stock ECUs' outline and case screws, measured from photographs |
 | `bom/` | Complete BOMs with prices, one CSV per year range: daughterboard, motherboard and the extra parts for the car installation ([how to read them](bom/README.md)) |
-| `ordered-boards/2026-11/` | The board set ordered in November 2026 (daughterboard rev 0.9), as ordered |
+| `ordered-boards/2026-11/` | The board set ordered in November 2026 (daughterboard rev 0.9), as ordered: prototypes, not for sale |
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |
 | `viewer/` | Interactive 3D viewer: the newest combined board of each year range ([`boards/drafts/one-board/`](boards/drafts/one-board/README.md)), with its printed case on or off. `viewer/build_all.sh` redraws it from the boards. `viewer/all_boards.html` shows every older board too; it is not on the website. Click a part for its details and shop links |
 | `firmware/` | The rusEFI board definition, the wideband flasher, the simulation tests and the verification tools. rusEFI itself is a submodule in `firmware/ext/rusefi` |
-| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: how the website sells |
+| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: the shop, closed while the boards are prototypes |
 | `quickstart/` | One page per model-year range: what to add, the steps in order, the settings, the first-start checks |
 | `BUILD.md` | Building the boards yourself: soldering the module, the through-hole parts, bench check, first flash |
 | `INSTALL.md` | Fitting the ECU to a car: labelled pictures, header pin maps, the MAP hose and wideband per year, first start |

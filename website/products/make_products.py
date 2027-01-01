@@ -23,7 +23,7 @@ KIT_ADDS = ('A Bosch LSU 4.9 sensor with a lead made up for this board, 3 m of 4
 RUN = 'A prototype. This board has started and run a 1996–97 car'
 NOT_RUN = 'A prototype. Not run in a car yet'
 CASE = '. It does not bolt into the stock ECU case'
-# the 1996-2005 boards on sale (ordered in November 2026) have the 1989-95 outline: no stock screw meets a hole in them
+# the 1996-2005 prototypes (ordered in November 2026) have the 1989-95 outline: no stock screw meets a hole in them
 NO_CASE = ('<p><strong>This board does not bolt into the stock ECU case.</strong> Its outline and screw holes do not match the '
            'case of these years, and drilling the board does not help. You need another enclosure for it.</p>')
 

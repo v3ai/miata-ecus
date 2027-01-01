@@ -1,6 +1,6 @@
 # Installation guides (`/install/` on the website)
 
-One page per board on sale (the boards ordered in November 2026), in pictures: `guide.js` has the steps and what is special about
+One page per prototype (the boards ordered in November 2026, not for sale), in pictures: `guide.js` has the steps and what is special about
 each year, `pictures.js` the line drawings (schematic), `install-*.jpg` the renders of the boards, `boards.json` where the parts are
 in them. `preview/render.js` builds the pages, and puts the same guide under the product on its page.
 

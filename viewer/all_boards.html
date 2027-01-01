@@ -201,10 +201,10 @@ h1{font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase;text-wr
 <header class="top">
   <details class="menu" id="menu">
     <summary>Menu</summary>
-    <nav aria-label="Menu"><a href="../index.html#shop">Shop</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
+    <nav aria-label="Menu"><a href="../index.html#shop">Boards</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
   </details>
   <a class="logo" href="../index.html">Singularity Boards</a>
-  <nav class="nav" aria-label="Main"><a href="../index.html#shop">Shop</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
+  <nav class="nav" aria-label="Main"><a href="../index.html#shop">Boards</a><a href="../index.html#how">How it works</a><a href="../index.html#faq">FAQ</a><a href="../install/">Install</a><a href="../design.html">Board design</a><a href="../about.html">About</a></nav>
 </header>
 
 <main class="app" id="app">
@@ -373,7 +373,7 @@ const WBO = {name:'Wideband controller', note:`The second processor. It runs the
 const DAUGHTER = {
   title:'Daughterboard', page:'Daughterboard in 3D', size:'125 × 70.5 mm',
   sub:'The module that runs the engine. It is the same for every model year, and is soldered flat onto the motherboard for your car. The one-board design has the same circuit built in.',
-  sale:'This is the newest design, rev 0.17. The boards on sale are an earlier revision: <a href="../index.html#shop">see the shop</a>.',
+  sale:'This is the newest design, rev 0.17. The boards made so far are prototypes of an earlier revision, not for sale: <a href="../index.html#shop">see them</a>.',
   specs:[['Size','125 × 70.5 mm, 1.6 mm thick'],['Layers','4: signal, ground, 3.3 V, signal'],
          ['Processors','STM32F407VGT6 for the engine, STM32F103C8 for the wideband'],
          ['Outputs','8 low-side drivers (injectors, idle, VVT, boost, alternator), 7 protected relay, lamp and tach drivers, 4 ignition outputs'],
@@ -392,7 +392,7 @@ const DAUGHTER = {
         ['d:U10','CAN bus transceiver'],['d:U11','Level shifter'],['d:U15','3.3 V clamp']],
 };
 // one motherboard per harness family; all share the daughterboard and its position
-// slug: the board's name in a link (?board=1996-97). sold: the shop's products for these years
+// slug: the board's name in a link (?board=1996-97). sold: the website's pages for these years
 const YEARS = {
   '8995': {name:'1989–95', chassis:'NA6 / NA8', rev:'0.27', hdr:'TE 174917-6, 48 pins (plugs 1 and 2)', prov:false, box:'new-1989-95', boxSize:'160 × 172 × 35 mm',
            slug:'1989-95', car:'NA Miata', sold:[['1989–93','1989-93'],['1994–95','1994-95']],
@@ -414,7 +414,7 @@ function assembly(y){
     sub:`The complete ECU for the ${Y.car}: the daughterboard soldered onto its motherboard. `
       + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : '')
       + (Y.prov ? `The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
-    sale:`This is the newest design. The boards on sale are an earlier revision: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
+    sale:`This is the newest design. The boards made so far are prototypes of an earlier revision, not for sale: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
     specs:[['Motherboard', `Rev ${Y.rev} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, 2 layers, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')],
            ['Daughterboard', 'Rev 0.17, 125 × 70.5 mm, 4 layers. Lies flat, its edges soldered to two rows of 40 lands.'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],
@@ -439,7 +439,7 @@ function oneBoard(y){
   return {title:`${Y.name} ECU on one board`, page:`${Y.name} ECU on one board in 3D`, size:A.size,
     sub:`The next design for the ${Y.car}: the daughterboard’s circuit is built into the motherboard, so there is no module to solder on. The white outline shows where it is. `
       + (y === '8995' ? 'Small links on the board set it for 1989–93 or 1994–95.' : ''),
-    sale:`A design only: none has been built or tested yet, and it is not for sale. The boards on sale are two boards: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
+    sale:`A design only: none has been built or tested yet, and it is not for sale. The prototypes made so far are two boards: ${Y.sold.map(([n, s]) => `<a href="../products/plug-in-ecu-${s}.html">${n}</a>`).join(', ')}.`,
     specs:[['Board', `Rev ${ONE_REV[y]} (${Y.chassis}), 154 × ${Y.prov ? 159 : 161.5} mm, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')], ['Layers', layers],
            ['Test points', 'Two rows of 40 plated holes, J1 and J2, where the two halves of the circuit meet.'], ...A.specs.slice(2)],
     notes:A.notes,

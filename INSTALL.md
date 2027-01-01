@@ -9,7 +9,7 @@ How to fit the ECU to a 1989–2005 Miata and start the engine for the first tim
 >
 > The ECU replaces an emissions-certified engine computer. It is for off-road and competition use.
 
-> **Bought a board from the shop?** The boards sold now are the ones made in November 2026 (daughterboard rev 0.9). Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
 > their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
 
 **Contents:** [Before you start](#before-you-start) · [What's what](#whats-what) · [What you need](#what-you-need) ·
@@ -259,7 +259,7 @@ carpet up again.
   clamp inside its rating only while the air around the board is below about 25 °C, less than a warm cabin (at 5000 rpm,
   54 °C). With 8 mH injectors it is 82 °C at 7200 rpm. So measure one injector's inductance
   ([why](README.md#things-to-know-before-ordering)), and for track use do one of these, both **unchecked**:
-  - set the injection **Mode** to **Sequential** in TunerStudio (never on a motherboard older than rev 0.12, the ones sold in 2026
+  - set the injection **Mode** to **Sequential** in TunerStudio (never on a motherboard older than rev 0.12, the November 2026 prototypes
     included: twice the fuel). With R38 and R39 empty each wire then opens
     once per engine cycle with a full-length pulse: the same fuel, half the clamp heat. Check the idle afterwards;
   - or convert the car to one wire per injector

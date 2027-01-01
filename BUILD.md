@@ -1,13 +1,13 @@
 # Building the boards yourself
 
-For people who order the bare or JLCPCB-assembled boards and finish them at home. If you bought an assembled unit,
-skip this page: it arrives flashed and tested, and you go straight to [INSTALL.md](INSTALL.md).
+For people who order the bare or JLCPCB-assembled boards and finish them at home. No assembled units
+are for sale: the boards made so far are prototypes.
 
 > **Read this first.** One board has been built and runs a car, but it is the earlier, socketed kind (a 1996–97
 > motherboard rev 0.7 with a rev 0.9 daughterboard). Nobody has soldered down the castellated module these steps
 > describe (rev 0.13 on), so every step below is written from the design files and the firmware notes. Steps marked
-> **unchecked** are the ones to expect corrections to. Until a castellated board has been built, the supported path
-> is an assembled unit.
+> **unchecked** are the ones to expect corrections to. No castellated board
+> has been built yet.
 
 What to order and where: [ORDERING.md](ORDERING.md). The firmware: [firmware/README.md](firmware/README.md).
 
