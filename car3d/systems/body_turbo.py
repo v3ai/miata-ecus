@@ -28,10 +28,10 @@ _P, _N, _xb, _zb = tail_plan()
 def even(v, w=5):
     """Takes the small steps out of a row of values along the stations."""
     k = np.exp(-.5 * (np.arange(-3 * w, 3 * w + 1) / w) ** 2); k /= k.sum(); n = 3 * w; return np.convolve(np.r_[2 * v[0] - v[n:0:-1], v, v[-2:-n - 2:-1]], k, 'valid')
-_xb, _zb = even(_xb), even(_zb); _xb[-1] = 0
-def on_tail(off, z):
-    """Points off metres outside the cover at height z; below the cover's lower edge its face is continued straight down."""
-    z = np.broadcast_to(np.asarray(z, float), _xb.shape); zz = np.maximum(z, np.where(_xb < .69, _zb + .004, np.minimum(_zb + .004, .262))); d = np.zeros(len(zz))
+_xb, _zb = even(_xb), even(_zb); _xb[-1] = 0; STATIONS = (_P, _N, _xb, _zb)
+def on_tail(off, z, S=None):
+    """Points off metres outside the cover at height z; below the cover's lower edge its face is continued straight down. S: other stations (points, directions, x and height of the cover's edge)."""
+    _P, _N, _xb, _zb = S or STATIONS; z = np.broadcast_to(np.asarray(z, float), _xb.shape); zz = np.maximum(z, np.where(_xb < .69, _zb + .004, np.minimum(_zb + .004, .262))); d = np.zeros(len(zz))
     for _ in range(4): p = np.c_[_P + _N * d[:, None], zz]; a = K.param(p); q, m = K.surf(*a), K.normals(*a); d = d + ((q - p) * m).sum(1) / np.maximum((m[:, :2] * _N).sum(1), .3)      # to the face at this very height
     o = np.c_[_P + _N * (d + off)[:, None], z]; o[-1, 0] = 0; return o
 _zc = np.interp(_xb, [0, .27, .41, .53, .60, .65, .67, .685, .70, .735], [.354, .353, .350, .345, .340, .328, .318, .308, .309, .318]); _px = _P[:, 0]; _zc = even(_zc); _cor = ss((_px - .532) / .043)      # height of the painted edge; 0 over the insert, 1 in the corners
@@ -39,10 +39,23 @@ _zl = even(np.minimum(np.interp(_xb, [.57, .60, .65, .665, .68, .70, .735], [.28
 def lip_rear():
     e = lambda a, b: a * (1 - _cor) + b * _cor; zb = e(.3275, _zl); R = [(.0006, _zc + .012), (.0035, _zc + .0065), (.0085, _zc + .0025), (.0100, _zc - .001), (.0095, _zc - .005), (e(.0060, .0075), _zc * .5 + zb * .5), (e(.0035, .0035), zb + .0025), (e(.0030, .0010), zb), (e(.0014, -.012), zb - e(.0012, .002))]
     return strip([full(on_tail(o, z)[::-1]) for o, z in R], 'paint', thick=.002)
+def pipe_arch(x):
+    """Lower edge of the insert over the tail pipe (car's right): from the insert's lower edge beside the tip up to 7 mm under the painted edge, and along that down the painted corner. Read from three photos, within about 6 mm."""
+    return .288 + (.3205 - .288) * ss((x - .466) / .032)
 def insert_rear():
-    """Dark lower piece: two upright steps beside the silencer, its ends run up under the painted corners."""
-    k = _px < .572; up = ss((_px - .530) / .044); f = np.exp(-((_px - .24) / .018) ** 4) * .006; z = lambda q: q * (1 - up) + (_zl + .003 + (q - .288) * .35) * up; out = lambda o, h: np.where(z(h) > _zb - .003, np.maximum(o, .0010), o)      # never into the cover
-    return strip([full(on_tail(out(o, h), z(h))[k][::-1]) for o, h in ((.0008, .3262), (.0024 + f * .2, .3225), (-.002 + f * .8, .306), (-.012 + f, .2915), (-.018 + f * .5, .2880), (-.040, .2915))], 'black_plastic', thick=.002)
+    """Dark lower piece: two upright steps beside the silencer, its ends run up under the painted corners; on the right an arch over the tail pipe, its edge turned in like the lower edge."""
+    def half(right):
+        t = np.arange(len(_px)); u = np.unique(np.r_[t, np.linspace(t[0], t[-1], 4 * (len(t) - 1) + 1)[(lambda q: (q > .455) & (q < .580))(np.interp(np.linspace(t[0], t[-1], 4 * (len(t) - 1) + 1), t, _px))]]) if right else t.astype(float)
+        at = lambda a: np.interp(u, t, a) if a.ndim == 1 else np.stack([np.interp(u, t, a[:, i]) for i in range(a.shape[1])], 1); S = tuple(at(a) for a in STATIONS); px, zl, zb = at(_px), at(_zl), S[3]
+        k = px < .572; up = ss((px - .530) / .044); f = np.exp(-((px - .24) / .018) ** 4) * .006; cor = ss((px - .532) / .043); edge = even(np.minimum(.3275 * (1 - cor) + zl * cor - .007, np.maximum(zb, .3292 - 9.2 * (px - .495) ** 2) - .005), 2)      # edge: 7 mm under the painted lip and 5 mm under the notch that the cover has over the tail pipe
+        def z(h):
+            q = h * (1 - up) + (zl + .003 + (h - .288) * .35) * up
+            if not right: return q
+            lo, hi = (c * (1 - up) + (zl + .003 + (c - .288) * .35) * up for c in (.288, .3262)); a = np.maximum(lo, np.minimum(pipe_arch(px), edge)); a = np.minimum(a, hi - .0015); return a + (q - lo) * (hi - a) / (hi - lo)
+        w = ss((px - .462) / .022) if right else 0 * px; out = lambda o, h: np.where(z(h) > zb - .003, np.maximum(o, .0010), o)      # never into the cover
+        rows = [(.0008, .0008, .3262), (.0024 + f * .2, .0018, .3225), (-.002 + f * .8, .0010, .306), (-.012 + f, .0002, .2915), (-.018 + f * .5, -.0030, .2880), (-.040, -.016 + .006 * cor, .2890 if right else .2915)]      # offsets along the lower edge, in the arch, heights: the arch ends in a level shelf 16 mm deep that stays below the cover's own turned-in edge
+        return [on_tail(a * (1 - w) + b * w if right else out(a, h), z(h), S)[k][::-1] for a, b, h in rows]
+    return strip([np.vstack([l[::-1], (r * [-1, 1, 1])[1:]]) for l, r in zip(half(False), half(True))], 'black_plastic', thick=.002)
 part('bd_lip_rear', lip_rear(), insert_rear(), smooth=40)
 # --- wing: seen from four sides its trailing edge, its front edge on the lid and its foot above the letters are smooth curves over the whole width, 1.24 m
 def wing():

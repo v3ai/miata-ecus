@@ -370,7 +370,7 @@ def cowl_box():
     S = Surf([[(x, FY - .010, CZ(x) + .0025), (x, FY + .010, CZ(x) + .0022), (x, FY + .018, .752), (x, .455 + CR(x) * .85, .744), (x, .472 + CR(x), .772)] + up_(x) for x in X_], X_, rv=[0, .004, .012, .012, .012] + ([.004, .005, 0] if YEAR > 1998 else [.005, 0]), ru=.08 if YEAR < 1999 else .012); yb = .430; at = lambda x, y: S.at(x, y, .748)
     H = [F(at(-.546, .515), .078, .052, .020), F(at(.42, .455), .014)] + [F(at(-.10, yb), .008, .006), F(at(.10, yb), .006), F(at(.585, .52), .012), F(at(0, yb), .007)]
     f = [lipped(at(-.546, .515), .078, .052, .020, h=.010, w=.009)] + [bead(at(.18, .432), at(.31, .432), .014, .003), bead(at(-.31, .432), at(-.18, .432), .014, .003)]
-    return [cut(panel(S, None, H, f, .0010, PU, PU), [WMS(), cyl((-.512, .381 - YS, .797), (-.385, .381 - YS, .797), .0125, PU, 20)] + ([hole((-.6045, .4035, .7900), (.75, -.60, -.28), .0085, .016)] if not 1993 < YEAR < 1999 else [])), spots(S, (-.63, S.vs[-1] - .008), (.63, S.vs[-1] - .008), .05)]
+    return [cut(panel(S, None, H, f, .0010, PU, PU, **({} if YEAR < 1999 else dict(paint=lambda p, n: US if p[2] > .775 and n[1] > .15 else None))), [WMS(), cyl((-.512, .381 - YS, .797), (-.385, .381 - YS, .797), .0125, PU, 20)] + ([hole((-.6045, .4035, .7900), (.75, -.60, -.28), .0085, .016)] if not 1993 < YEAR < 1999 else [])), spots(S, (-.63, S.vs[-1] - .008), (.63, S.vs[-1] - .008), .05)]
 part('sh_cowl_box', *cowl_box())
 
 def toe_box(s):                                        # inner wall under the land and cover of the sloping side member: a closed box up to the firewall
@@ -741,9 +741,23 @@ def under_cover():                                        # places solved on she
     f += [F(q(.3175, -.468), .070, .078, .040, .003), F(q(.3175, -.482), .035, .050, .024, .003)] + [bead(at(x, -.418), at(x, -.408), .010, .004) for x in (.272, .100, -.108, -.288)]
     return [panel(S, out, H, f, .0025, PL, PL, .05)] + [bolt(S.p(k), S.n(k), .006, .014, 'zinc_yellow') for k in fb] + [bolt(S.p(k), S.n(k), .006, .012) for k in rb] + [bolt(S.p(at(.266, -.166)), S.n(at(.266, -.166)), .005, .012)]
 def air_plate(yf=-.589, zf=.2398, tx=(.329, .113, -.113, -.329)):                                          # ribbed plate between the bumper's lower edge and the tray (bat97_59_161); its height is an estimate
-    yl = (lambda x: ip(abs(x), [(0, -.625), (.04, -.6235), (.08, -.621), (.12, -.618), (.16, -.616), (.20, -.6145), (.28, -.6145), (.32, -.617), (.356, -.622)])) if YEAR < 1999 else (lambda x: yf)      # 1990-97: follows the bumper's lip, 8 mm short of it
-    xs = [-.356, -.345, -.32, -.24, -.16, -.08, 0, .08, .16, .24, .32, .345, .356] if YEAR < 1999 else [-.356, -.345, -.20, 0, .20, .345, .356]; e = lambda x: .010 * (abs(x) > .35); up_ = lambda x: ip(abs(x), [(.275, 0), (.302, .0052), (.356, .0052)]); S = Surf([[(x, yl(x), zf + e(x) + (up_(x) if YEAR < 1999 else 0)), *([(x, -.591, zf + e(x)), (x, -.555, zf + e(x))] if YEAR < 1999 else []), (x, -.500, (zf * .4 + .2368 * .6) + e(x)), (x, -.441, .2368 + e(x))] for x in xs], xs, rv=[0, .012, .012, .02, 0] if YEAR < 1999 else [0, .02, 0], ru=.005, up=(0, 0, -1)); at = S.at; e1 = S.us[-1]; v1 = S.vs[-1]
-    fb = [at(x, -.455) for x in (.216, 0, -.296)]; tb = [at(x, yf + .012) for x in tx]
+    old = YEAR < 1999; X_ = [0, .02, .04, .06, .08, .10, .12, .14, .16, .18, .20, .22, .24] + ([.252, .262, .275, .290, .302, .320, .345, .356] if YEAR < 2001 else [.26, .28, .30, .33, .356, .372]); xs = [-x for x in X_[:0:-1]] + X_; e = lambda x: .010 * (abs(x) > (.35 if YEAR < 2001 else .36))
+    # rear edge of the bumper cover's return and its height 6 and 12 mm in front of it, measured on the body: the plate's tip lies on it
+    RY = [(0, -.618), (.04, -.6175), (.08, -.615), (.16, -.610), (.20, -.608), (.26, -.608), (.30, -.612), (.356, -.622)] if old else [(0, -.6365), (.10, -.635), (.16, -.632), (.20, -.628), (.24, -.624), (.26, -.620), (.30, -.616), (.356, -.624)] if YEAR < 2001 else [(0, -.592), (.08, -.589), (.135, -.586), (.16, -.584), (.20, -.582), (.24, -.577), (.28, -.571), (.33, -.562), (.356, -.554), (.372, -.549)]
+    Z6, Z12 = ((.2303, .2304, .2307, .2311, .2318, .2329, .2345, .2364, .2388, .2417, .2451, .2491, .2538), (.2319, .2319, .2323, .2327, .2334, .2345, .2359, .2379, .2402, .2431, .2464, .2503, .2549)) if old else ((.2326, .2328, .2333, .2342, .2355, .2373, .2393, .2417, .2443, .2473, .2505, .2541, .2581), (.2336, .2338, .2343, .2351, .2364, .2380, .2399, .2421, .2447, .2475, .2505, .2539, .2578))
+    ry = lambda x: ip(abs(x), RY) - YS; up_ = lambda x: ip(abs(x), [(.275, 0), (.302, .0052), (.356, .0052)]) if old else 0
+    yl = (lambda x: ip(abs(x), [(0, -.625), (.04, -.6235), (.08, -.621), (.12, -.618), (.16, -.616), (.20, -.6145), (.28, -.6145), (.32, -.617), (.356, -.622)])) if old else (lambda x: yf) if YEAR < 2001 else (lambda x: ry(x) + .012)
+    zb = lambda y: ip(y, [(yf, zf), (-.500, zf * .4 + .2368 * .6), (-.441, .2368)])
+    def tip(x):                                             # the two rows in front of the flat part
+        a = abs(x); r = ry(x); q = yl(x)
+        if YEAR > 2000: return [(x, r - .018, .2104), (x, r - .004, .2122)]
+        if a < .2401: k = X_.index(round(a, 3)); return [(x, r - .012, Z12[k] + .0005), (x, r + (.001 if old else .0035), 2 * Z6[k] - Z12[k] + .0035)]
+        if a < .2521: return [(x, r + (.0015 if old else .0030), Z6[-1] + .0040 + (0 if old else .0015)), (x, r + (.005 if old else .0065), Z6[-1] + .0005)]
+        if a < .2621: return [(x, r + .004, Z6[-1] - .0015), (x, r + .007, Z6[-1] - .0060)]
+        if a < .2751: return [(x, r + .005, zf + .0060), (x, r + .008, zf + .0030)]
+        d = .002 if old else .004; return [(x, q - 2 * d, zf + e(x) + up_(x)), (x, q - d, zf + e(x) + up_(x))]
+    S = Surf([tip(x) + [(x, yl(x), zb(yl(x)) + e(x) + up_(x)), *([(x, -.591, zf + e(x)), (x, -.555, zf + e(x))] if old else []), (x, -.500, zb(-.500) + e(x)), (x, -.441, .2368 + e(x))] for x in xs], xs, rv=[0, .004, .006, .012, .012, .02, 0] if old else [0, .004, .008, .02, 0], ru=.004, up=(0, 0, -1)); at = S.at; e1 = S.us[-1]; v1 = S.vs[-1]
+    fb = [at(x, -.455) for x in (.216, 0, -.296)]; tb = [at(x, (yf if YEAR < 2001 else yl(x) - .005) + .012) for x in tx]
     H = [F(k, .0048) for k in fb + tb]; f = [bead(at(x, yl(x) + .007), at(x, -.470), .005, .0014) for x in (-.285, -.17, -.06, .06, .17, .285)] + [bead(at(-.335, y), at(.335, y), .005, .0014) for y in (-.500, -.540)] + [F(at(x, yl(x) + .023), .016, .013, .006, .003) for x in (-.215, 0, .215)] + [F(at(-.245, -.478), .052, .020, .006, .0016)]
     o = panel(S, None, H, f, .0020, PL, PL, .05)
     if YEAR < 1999: cut(o, [box((x, -.625, .240), (.0130, .040, .030), PL, 0) for x in (.135, -.135)])      # notches for the two posts of the mouth
