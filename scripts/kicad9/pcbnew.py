@@ -44,3 +44,19 @@ if int(_real.GetMajorMinorVersion().split('.')[0]) >= 9:
         return _via_width(self, *(args or (_copper_layer(self),)))
 
     _real.PAD.GetEffectivePolygon, _real.PCB_VIA.GetWidth = _GetEffectivePolygon, _GetWidth
+
+
+# KiCad 10: BOARD.GetBoardPolygonOutlines also wants to be told whether to guess a missing outline; earlier versions did not guess
+_outlines = _real.BOARD.GetBoardPolygonOutlines
+
+
+def _get_outlines(self, shape, *args):
+    try:
+        return _outlines(self, shape, *args)
+    except TypeError:
+        if args:
+            raise
+        return _outlines(self, shape, False)
+
+
+_real.BOARD.GetBoardPolygonOutlines = _get_outlines

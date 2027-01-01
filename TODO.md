@@ -330,6 +330,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   switching on NA6, the AUX plug ([INSTALL.md](INSTALL.md), each marked **Unchecked**).
 
 ## Hardware: next revisions
+- [ ] **The MAP sensor's barb is longer than its footprint shows.** NXP's case drawing 867B-04 puts the tip 19.4 to 20.3 mm from the line through the mounting holes
+  (half of 17.40-18.16, plus 10.67-11.18); the outline in `MPX5700AP_867B_Flat` ends at 18.9 mm. So the tip stands 0.1 to 1.0 mm past the board's bottom edge, not
+  0.4 mm inside it. The holes and pads are right, and the cases have room. Correct the outline in `scripts/mk_map_fp.py` and the silkscreen with the next revision.
 - [ ] **Decide whether to remove every shunt jumper (vibration problems):** a push-on shunt can work loose or go intermittent in a
   car.
   - [ ] Where they are: the current 1989-95 board only, JP5 (TACH COP, open on a stock car) and JP6 (2O: AFM or BOOST); the other

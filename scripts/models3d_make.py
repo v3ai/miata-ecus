@@ -7,7 +7,8 @@ Drawn for this project; no maker's CAD file is used. Sizes:
   TE 178780-1, 174917-6  TE customer drawings C-178780 and C-174917, as in viewer/connectors.py; pins and pegs from the footprint
   TE 353830-5            measured on TE's catalogue views, as in viewer/connectors.py; pins and pegs from the footprint
   JST PUD, lying         JST's drawing ePUD.pdf, as in viewer/connectors.py; latch details by eye
-  MPX5700AP, case 867B   NXP's case drawing 867B-04, as in viewer/pcb3d.py and scripts/mk_map_fp.py
+  MPX5700AP, case 867B   NXP's case drawing 867B-04; its notches, feet, barb, lead colour and marking measured on part photos
+                         (viewer/pcb3d.py uses this same model)
   Molex 47219-2001       a part photo on a 1 mm grid and KiCad's footprint, as in viewer/connectors.py; 1.9 mm high
   XKB TS-1187A           5.1 x 5.1 x 1.5 mm (distributor's listing); plunger and terminals from KiCad's footprint
   fuses 1812, 2920       4.5 x 3.2 x 1.3 and 7.4 x 5.4 x 1.6 mm (listings of BSMD1812-110-33V, 2920L500/30GR); terminals by eye
@@ -187,23 +188,78 @@ def jst_pud(n):
 
 
 # ------------------------------------------------------------------------------------------------ MPX5700AP
+MOULD, GLOSS, LASER, LEAD = (26, 26, 29), (21, 21, 24), (122, 122, 118), (181, 129, 54)      # viewer/index.html gives each its finish
+STROKE = {                                              # the laser's one-line letters, 0..1 wide, 0..1 high (several strokes each)
+    'M': ['0,0 0,1 .5,.3 1,1 1,0'], 'X': ['0,0 1,1', '0,1 1,0'], '5': ['.9,1 .15,1 .08,.57 .3,.64 .6,.64 .88,.5 .97,.3 .85,.1 .6,0 .32,0 .05,.14'],
+    '7': ['0,1 1,1 .4,0'], 'A': ['0,0 .5,1 1,0', '.18,.34 .82,.34'], 'P': ['0,0 0,1 .62,1 .9,.9 1,.73 .9,.55 .62,.46 0,.46'], '1': ['.2,.8 .55,1 .55,0'],
+    '0': ['.5,0 .2,.08 .04,.3 0,.5 .04,.7 .2,.92 .5,1 .8,.92 .96,.7 1,.5 .96,.3 .8,.08 .5,0'], 'K': ['0,0 0,1', '.95,1 0,.38', '.3,.58 1,0'],
+    'G': ['.95,.82 .72,.97 .45,1 .18,.88 .03,.65 0,.45 .06,.22 .25,.04 .55,0 .82,.06 1,.2 1,.45 .6,.45'],
+    '3': ['.05,.9 .35,1 .65,1 .9,.86 .88,.66 .65,.55 .4,.54', '.65,.55 .92,.42 .97,.22 .8,.05 .5,0 .25,.02 0,.14'],
+    '6': ['.85,1 .45,.8 .15,.5 .02,.28 .12,.08 .4,0 .68,.02 .93,.15 .97,.35 .82,.53 .55,.6 .3,.55 .08,.4'],
+    # the maker's three letters, in outline
+    'n': ['0,0 0,1 .38,1 1,.4 1,1 1.3,1 1.3,0 .92,0 .3,.6 .3,0 0,0'], 'x': ['0,0 .42,.5 0,1 .38,1 .68,.68 .98,1 1.36,1 .94,.5 1.36,0 .98,0 .68,.32 .38,0 0,0'],
+    'p': ['0,0 0,1 .95,1 1.25,.85 1.3,.62 1.25,.4 .95,.25 .3,.25 .3,0 0,0', '.3,.48 .3,.77 .85,.77 .98,.62 .85,.48 .3,.48']}
+
+
 def mpx5700():
-    P = Part(); YC, HX, PX, H = -3.81, 23.11 / 2, 4.0, 8.0; R, r = 8.85, 3.3
-    k = math.acos((R - r) / HX); q = [(s * (HX + r * math.cos(k)), YC + t * r * math.sin(k)) for s in (1, -1) for t in (1, -1)]
-    p = [(s * R * math.cos(k), YC + t * R * math.sin(k)) for s in (1, -1) for t in (1, -1)]
-    body = (cq.Workplane('XY').moveTo(*p[0]).lineTo(*q[0]).threePointArc((HX + r, YC), q[1]).lineTo(*p[1])
-            .threePointArc((0, YC - R), p[3]).lineTo(*q[3]).threePointArc((-HX - r, YC), q[2]).lineTo(*p[2]).threePointArc((0, YC + R), p[0]).close().extrude(H))
-    body = body.faces('>Z or <Z').edges().fillet(.4)
-    body = cut(body, [cyl(x, YC, -1, H + 1, 2.0) for x in (-HX, HX)])
-    edge = YC + math.sqrt(R * R - PX * PX); zc = 6.1
-    prof = [(0, -1.5), (2.0, -1.5), (2.0, 1.0), (1.65, 1.3), (1.65, 4.5), (2.3, 4.7), (2.3, 5.1), (1.65, 11.0), (.75, 11.0), (.75, 1.0), (0, 1.0)]
-    barb = cq.Workplane('XY').polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((PX, edge, zc))
-    P.add('body', BLACK, body.union(barb))
-    for i in range(6):                                                                              # flat leads, narrowed below the bend; pin 1 notched
-        x = -6.35 + 2.54 * i
-        P.add('leads', TIN, box(x - .6, x + .6, -14.6, -12.2, 1.4, 1.7).cut(cyl(x, -12.9, 1, 2, .25) if i == 0 else box(90, 91, 0, 1, 0, 1)),
-              bent(x, -14.5, -16.51, 1.55, -3.6, .6, .3, .8))
-    P.add('marking', WHITE, cq.Workplane('XY').text('MPX5700AP', 2.4, .03).translate((0, YC + 1.0, H)), cq.Workplane('XY').text('1', 1.3, .03).translate((-6.35, YC - 6.4, H)))
+    """NXP case 867B-04 (drawing 98ASB42796B, data sheet MPX5700 Rev 10, page 7), lying flat, marking up. What the drawing leaves out is
+    measured on photos of the part: LCSC's two of C90152, which stand on a 1 mm grid (scripts/map_photo_check.py lays this model over
+    them), and our own on the prototype. u to the right and v toward the barb from the middle between the holes, w up from the seat."""
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    P = Part(); YC, HX, H = -3.81, 23.11 / 2, 8.0
+    R, r, hole = 8.89, 3.18, 1.985                                                                  # 17.40-18.16 across, 29.08-29.85 long, holes 3.89-4.04
+    at = lambda s: s.translate((0, YC, 0))
+    k = math.acos((R - r) / HX); T = lambda s, t, rr, x: (x + s * rr * math.cos(k), t * rr * math.sin(k))
+
+    def wing(s, t, z0, z1):                                                                         # the straight side between the round middle and an ear
+        a, b = T(s, t, R, 0), T(s, t, r, s * HX)
+        return cq.Workplane('XY').polyline([(0, 0), a, b, (s * HX, 0)]).close().extrude(z1 - z0).translate((0, 0, z0))
+    # the marked face: two straight sides, and between them, on the other two, a round notch of radius f beside each ear
+    f = .45; cx = ((R + f) ** 2 - (r + f) ** 2 + HX ** 2) / (2 * HX); cy = math.sqrt((R + f) ** 2 - cx ** 2)
+    on = lambda x, rad, a: (x + rad * math.cos(a), rad * math.sin(a))
+    tn, td = math.atan2(cy, cx - HX), math.atan2(cy, cx); half = []                                 # where the notch meets the ear, and the middle
+    half = [('line', on(HX, r, -k)), ('arc', on(HX, r, (tn - k) / 2), on(HX, r, tn)),
+            ('arc', (cx * (1 - f / math.hypot(cx - HX / 2, cy)) + HX / 2 * f / math.hypot(cx - HX / 2, cy), cy - cy * f / math.hypot(cx - HX / 2, cy)), on(0, R, td)),
+            ('arc', on(0, R, (td + math.pi - k) / 2), on(0, R, math.pi - k))]
+    w = cq.Workplane('XY').moveTo(*on(0, R, -k))
+    for s in (1, -1):
+        for c, *pts in half:
+            pts = [(s * u, s * v) for u, v in pts]; w = w.lineTo(*pts[0]) if c == 'line' else w.threePointArc(*pts)
+    body = w.close().extrude(H - 5.9).translate((0, 0, 5.9)).faces('>Z').edges().fillet(.12)
+    body = body.union(cyl(0, 0, 3.6, 5.95, R - .01)).union(wing(1, 1, 3.6, 5.1)).union(wing(-1, -1, 3.6, 5.1))
+    for s in (-1, 1):
+        feet = box(s * HX - 4, s * HX + 4, 0, s * 4, -1, 6)                                          # half a tube under each ear
+        body = body.union(cyl(s * HX, 0, 0, 5.95, r - .01).intersect(feet))
+    block = box(1.66, 6.35, 4.6, 8.93, 3.6, H)                                                      # the block the barb stands on
+    body = body.union(block.faces('>Z').edges().fillet(.12).union(box(1.66, 5.5, 4.6, 8, 5, H)))
+    body = cut(body, [cyl(s * HX, 0, -1, H + 1, hole) for s in (-1, 1)])
+    # the sensing cell below: round, sloped, with a raised rim as its seat and a square vent
+    cell = cq.Workplane('XZ').polyline([(0, 3.7), (8.36, 3.7), (8.36, 2.6), (6.29, .38), (5.92, .38), (5.92, 0), (5.35, 0), (5.35, .15), (0, .15)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    cell = cut(cell, [box(-.5, .5, -.5, .5, -1, 1.2)])
+    P.add('body', MOULD, at(body.union(cell)))
+    # barb: a smooth cone, 4.62-4.93 across its shoulder (drawing), 3.35 at the tip (photo), 10.67-11.18 long, its axis 5.84-6.35 up
+    prof = [(0, .03), (2.3, .03), (2.3, .1), (1.95, .85), (1.95, 3.55), (2.28, 3.55), (2.36, 3.7), (1.8, 10.75), (1.65, 10.92), (.8, 10.92), (.8, 2), (0, 2)]
+    P.add('barb', GLOSS, at(cq.Workplane('XY').polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((HX - 7.495, R, 6.25))))
+    for i in range(6):                                                                              # leads: 1.43 wide, then .76; pin 1 has a nick at the step
+        x = -6.35 + 2.54 * i; y0 = -math.sqrt(max(R * R - x * x, 0)) + 1.2
+        flat = cq.Workplane('XY').polyline([(x - .715, y0), (x + .715, y0), (x + .715, -11.75), (x + .38, -12.0), (x + .38, -12.25), (x - .38, -12.25), (x - .38, -12.0), (x - .715, -11.75)]).close().extrude(.38).translate((0, 0, 2.85))
+        if i == 0:
+            flat = cut(flat, [cyl(x - .78, -11.3, 2, 4, .3)])
+        P.add('leads', LEAD, at(flat), bent(x, YC - 12.2, -16.51, 3.04, -2.5, .76, .38, .45))
+    # laser marking, read from the lead side toward the barb: the maker, the part, the lot (the lot of LCSC's photographed part)
+    def line(text, u0, v0, high, wide, pitch, pen=.065):
+        out = []
+        for i, c in enumerate(text):
+            for st in STROKE[c]:
+                out.append(LineString([(u0 - float(b) * high, v0 + i * pitch + float(a) * wide) for a, b in (q.split(',') for q in st.split())]).buffer(pen, quad_segs=3))
+        return out
+    ink = unary_union(line('nxp', -2.9, -3.2, 1.9, 1.75, 2.35, .045) + line('MPX5700AP', 1.45, -5.7, 1.95, 1.0, 1.4) + line('KGM1736A', 5.05, -5.1, 1.95, 1.0, 1.35))
+    for g in getattr(ink, 'geoms', [ink]):
+        s = cq.Workplane('XY').polyline(list(g.exterior.coords)[:-1]).close().extrude(.035)
+        for q in g.interiors:
+            s = s.cut(cq.Workplane('XY').polyline(list(q.coords)[:-1]).close().extrude(.035))
+        P.add('marking', LASER, at(s.translate((0, 0, H - .01))))
     return P
 
 

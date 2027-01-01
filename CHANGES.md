@@ -13,6 +13,10 @@ It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY))
 **The November 2026 boards are prototypes, not for sale (2026-12-31).** The shop is closed. The website now shows the combined boards
 ([boards/drafts/one-board/](boards/drafts/one-board/README.md)) as designs in development, in pictures, texts and installation guides, without prices or *Buy now*. Its one photo is still the prototype.
 
+**A true-to-life MAP sensor in the 3D viewer, the pictures and KiCad (2026-12-31).** The MPX5700AP model is drawn again from NXP's case drawing 867B-04 and
+checked against photos of the part (`scripts/map_photo_check.py`): the notched face, the half-round feet, the barb, the gold-plated leads and the laser marking.
+Looks only: no board file changed. It showed that the real barb is longer than the footprint's outline ([TODO.md](TODO.md)).
+
 **The website's 3D viewer shows only the newest combined board (2026-12-29),** one per year range. The released two-board sets and the earlier drafts
 stay in the repository.
 

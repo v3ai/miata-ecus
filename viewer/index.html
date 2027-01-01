@@ -441,7 +441,7 @@ function model(){
           ['Q9','Relay driver'],['U2','5 V supply'],['SW1','BOOT button'],['SW2','RESET button'],['J1','Test points, top row (J1)'],['J2','Test points, bottom row (J2)']].map(([r, n]) => ['m:' + r, n])};
 }
 // bump when the board assets change, so browsers don't keep showing cached older boards
-const ASSET_V = '?v=one-137';
+const ASSET_V = '?v=one-138';
 const PCBS = {};
 for (const y in YEARS) PCBS[y] = {pre:`n${y}_`};
 let year = '8993';
@@ -648,6 +648,27 @@ function placeAll(){
   renderer.shadowMap.needsUpdate = true; requestRender();
 }
 
+// the fine grain of a spark-eroded mould, 0.06 mm across, stronger on the flat top than on the sides: it tilts the surface a little and varies its shine. Worked out from the place on
+// the part, so it needs no picture, and it fades before it would flicker at a distance
+function grained(m){
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGrain;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrain = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vGrain;
+float gHash(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(gHash(i), gHash(i + vec3(1, 0, 0)), f.x), mix(gHash(i + vec3(0, 1, 0)), gHash(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(gHash(i + vec3(0, 0, 1)), gHash(i + vec3(1, 0, 1)), f.x), mix(gHash(i + vec3(0, 1, 1)), gHash(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+vec3 gP = vGrain * 17.; float gFade = 1. - smoothstep(.5, 1.6, length(fwidth(gP)));
+roughnessFactor += .1 * (gNoise(vGrain * .7) - .5) + .16 * gFade * (gNoise(gP * 1.7 + 31.) - .5);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+if (gFade > 0.) { float e = .35, c = gNoise(gP); vec3 g = vec3(gNoise(gP + vec3(e, 0, 0)) - c, gNoise(gP + vec3(0, e, 0)) - c, gNoise(gP + vec3(0, 0, e)) - c) / e;
+  float gFlat = abs(dot(normal, (viewMatrix * vec4(0, 1, 0, 0)).xyz)); normal = normalize(normal - mix(.025, .085, gFlat) * gFade * (viewMatrix * vec4(g, 0.)).xyz); }`);
+  };
+  return m;
+}
+
 // The KiCad models only carry flat colours; give each family a real surface finish.
 function partMaterial(src){
   const c = src.color, k = [c.r, c.g, c.b].map(v => Math.round(v * 255)), key = k.join(',');
@@ -655,6 +676,12 @@ function partMaterial(src){
   const metal = new Set(['165,163,146', '164,163,146', '198,196,160']);
   if (metal.has(key)) return new THREE.MeshPhysicalMaterial({color:srgb(196, 197, 194), metalness:1, roughness:0.26});   // tinned leads
   if (key === '181,129,54') return new THREE.MeshPhysicalMaterial({color:srgb(240, 196, 120), metalness:1, roughness:0.34});   // gold flash
+  // the MAP sensor, by eye from photos of the part: grainy matt moulding, a polished barb, a pale laser mark (scripts/models3d_make.py)
+  if (key === '26,26,29') return grained(new THREE.MeshPhysicalMaterial({color:srgb(21, 21, 24), roughness:0.5, clearcoat:0.12, clearcoatRoughness:0.5}));
+  if (key === '21,21,24') return new THREE.MeshPhysicalMaterial({color:srgb(20, 20, 23), roughness:0.3, clearcoat:0.35, clearcoatRoughness:0.22});
+  if (key === '122,122,118') return new THREE.MeshStandardMaterial({color:srgb(70, 70, 69), roughness:0.75});
+  if (key === '182,130,55') return new THREE.MeshPhysicalMaterial({color:srgb(236, 212, 160), metalness:1, roughness:0.36});   // its gold-plated leads
+  if (key === '44,44,47') return new THREE.MeshPhysicalMaterial({color:srgb(36, 36, 39), roughness:0.4, clearcoat:0.15, clearcoatRoughness:0.4});   // nylon cable tie
   if (key.startsWith('111,10')) return new THREE.MeshPhysicalMaterial({color:srgb(150, 128, 92), roughness:0.55, clearcoat:0.2});  // ceramic
   if (key === '24,107,42') return new THREE.MeshPhysicalMaterial({color:srgb(40, 170, 80), roughness:0.12, clearcoat:1, transmission:0});
   if (key === '114,3,1') return new THREE.MeshPhysicalMaterial({color:srgb(170, 20, 16), roughness:0.42, sheen:0.3});
