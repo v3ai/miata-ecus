@@ -73,8 +73,8 @@ const design = (mail, buy) => `${STYLE}<div class="page-width bd">
 <ul class="bd-pics">
 <li><img src="assets/design-schematic.png" width="1200" height="732" alt="Part of a schematic: a 5 volt power supply"><span><strong>Schematic</strong></span></li>
 <li><img src="assets/design-layout-1200.png" width="1200" height="730" alt="The copper tracks and pads of a circuit board layout"><span><strong>Layout</strong></span></li>
-<li><img class="fill" src="assets/design-board.jpg" width="746" height="454" alt="Photo of the finished circuit board"><span><strong>Finished board</strong></span></li></ul>
-<p class="bd-note">All three are our own design, the main board of our Miata engine computer. It <a href="${VIDEO}">starts and runs a car</a>.</p>
+<li><img src="assets/design-board.jpg" width="1200" height="732" alt="Render of the board with its parts"><span><strong>The board in 3D</strong></span></li></ul>
+<p class="bd-note">All three are our own designs, from our Miata engine computer. The layout and the 3D picture are its newest version, not built yet. The prototype before it <a href="${VIDEO}">starts and runs a car</a>.</p>
 
 <div class="bd-cols"><section><h2>What ${PRICE} covers</h2>${list(['A board of up to 5 x 5 inches', 'The schematic', 'The board layout', 'A parts list with part numbers', 'The files a board factory needs: Gerbers, drill files and part positions', 'The KiCad design files. The design is yours.'])}</section>
 <section><h2>What costs extra</h2>${list(['A board bigger than 5 x 5 inches: ask us for a price', 'Making the boards, the parts and shipping', 'Software for the board: we quote it separately', 'A case'])}</section></div>
@@ -95,9 +95,9 @@ ${steps(buy)}</ol></section>
 
 const about = (mail, proto) => `${STYLE}<div class="page-width bd">
 <header class="bd-head"><h1>About us</h1><div class="bd-head__copy"><p class="lede">${WHO} Our experience is in general-purpose embedded systems: the small computers built into machines to run them.</p></div></header>
-<div class="bd-cols bd-cols--about"><img class="bd-photo" src="assets/photo-board-1996-97.jpg" width="986" height="1142" alt="Photo of the 1996–97 Miata engine computer we built">
+<div class="bd-cols bd-cols--about"><img class="bd-photo" src="assets/render-assembly-9697-1200.jpg" width="1200" height="780" alt="Render of our new 1996–97 Miata engine computer">
 <div class="rte"><h2>What we make</h2>
-<p>Plug-in engine computers for the 1989–2005 Mazda Miata. This is the first one we built. It <a href="${VIDEO}">starts and runs a 1996–97 car</a>.${proto ? ' It is a prototype: we test on it and do not sell it.' : ''}</p>
+<p>Plug-in engine computers for the 1989–2005 Mazda Miata. The picture shows our newest one, drawn from its board files. The prototype before it <a href="${VIDEO}">starts and runs a 1996–97 car</a>.${proto ? ' The new one has not been built yet, and nothing is for sale.' : ''}</p>
 <p>It is an embedded system like any other: a processor, power supplies, sensor inputs, drivers for valves and relays, USB, and the software that ties them together.</p>
 <p>It runs <a href="https://rusefi.com/">rusEFI</a>, an open-source engine controller. <a href="${REPO}">Our board designs are public too</a>.</p>
 <h2>What we can make for you</h2>

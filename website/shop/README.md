@@ -1,11 +1,11 @@
 # Selling on singularityboards.com
 
 **The shop is closed (2026-12-31).** The boards ordered in November 2026 are prototypes and are not sold to others. `"open"` is `false` and the boards' links are
-taken out of [shop.json](shop.json), so the website shows the boards as prototypes, without prices. The board design service (`"design_link"`) still sells: it does not depend on `"open"`.
+taken out of [shop.json](shop.json), so the website shows boards without prices, as in development: the combined ones, which have not been built yet. The board design service (`"design_link"`) still sells: it does not depend on `"open"`.
 
 - **The old links work without the site:** switch the five boards' links off in PayPal too (Pay & Get Paid, Payment Links and Buttons). Keep the board design link.
-- **To open it again** with boards that are for sale: put their new links in `"payment_links"`, set `"open": true`, and redraw the photos, product texts and installation guides,
-  which all show the prototypes.
+- **To open it again** with boards that are for sale: put their new links in `"payment_links"`, set `"open": true`, and go through the product texts and installation guides,
+  which all say that the boards have not been built.
 
 The rest of this page is how it works when it is open.
 
@@ -35,7 +35,7 @@ into play only when `payment_links` is taken out of `shop.json`.
 # The website's own checkout (not in use)
 
 The website's own cart and checkout. Buyers pay with a PayPal account or a card, in PayPal's window. It needs
-`"open"` true and no `payment_links` in [shop.json](shop.json). While `"open"` is false every board is shown as a prototype.
+`"open"` true and no `payment_links` in [shop.json](shop.json). While `"open"` is false every board is shown as in development.
 
 | File | What it does |
 |---|---|

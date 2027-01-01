@@ -79,22 +79,11 @@ const airbox = () => svg(230, 'Leave the air temperature sensor in the filter bo
     <rect x="60" y="70" width="220" height="130" rx="10" fill="${GREY}"/><path d="M80 92h180M80 112h180M80 132h180" stroke="${MID}"/><path d="M280 110h150M280 170h150"/>
     ${t(170, 174, 'air filter box')}<rect x="150" y="46" width="40" height="34" fill="${RED}" stroke="${RED}"/><path d="M170 46V22H360" stroke-width="7"/>${t(210, 60, 'air sensor', { c: RED, a: 'start', s: 17 })}${yes(400, 26)}`);
 
-// the add-on header J5 as the board shows it, the plugs toward you: pin 1 top right, even pins in the lower row
-const charge = (pin) => {
-  const px = (n) => 60 + (8 - Math.ceil(n / 2)) * 36, py = (n) => (n % 2 ? 190 : 222);
-  let pins = ''; for (let n = 1; n <= 16; n++) pins += `<circle cx="${px(n)}" cy="${py(n)}" r="9" fill="${n === 14 || n === 4 ? RED : '#fff'}" stroke="${n === 14 || n === 4 ? RED : '#111'}" stroke-width="2"/>`;
-  return svg(360, `Measure ${pin}: 5 or 12 volts, switch alternator control on. Near 0 volts, add a resistor and a diode from pin 14 to pin 4 of the add-on header first`, `
+// what to do about the alternator's control wire
+const charge = (pin) => svg(190, `Measure ${pin}: 5 or 12 volts, switch alternator control on. Near 0 volts, the board needs two more parts first`, `
     <rect x="14" y="14" width="138" height="60" rx="8" fill="#111"/>${t(83, 52, pin + ' = ? V', { c: '#fff', s: 22 })}
-    <path d="M162 44h26m-9-8 9 8-9 8"/>${t(200, 38, '5 or 12 V: turn it on', { a: 'start' })}${t(200, 64, 'about 0 V: add this first', { a: 'start', c: RED })}
-    <path d="M300 78v26m-8-9 8 9 8-9" stroke="${RED}"/>
-    ${t(240, 138, 'add-on header J5', { s: 17, w: 400 })}<rect x="38" y="166" width="296" height="80" rx="4" fill="${GREY}"/>${pins}
-    ${t(px(1), 160, '1', { s: 17 })}
-    <path d="M${px(14)} 232V300h20M${px(4)} 232V300h-10" stroke="${RED}"/>
-    <path d="M${px(14)} 300h28" stroke="${RED}"/><rect x="${px(14) + 28}" y="288" width="56" height="24" fill="#fff" stroke="${RED}"/><path d="M${px(14) + 84} 300h22" stroke="${RED}"/>
-    <path d="M${px(14) + 106} 286v28l28-14Z" fill="${RED}" stroke="${RED}"/><path d="M${px(14) + 134} 284v32" stroke="${RED}" stroke-width="6"/><path d="M${px(14) + 134} 300H${px(4)}" stroke="${RED}"/>
-    ${t(px(14) - 14, 282, '14', { s: 17, c: RED, a: 'end' })}${t(px(4) + 14, 282, '4', { s: 17, c: RED, a: 'start' })}
-    ${t(px(14) + 56, 338, '1 kΩ', { s: 17 })}${t(px(14) + 122, 338, '1N4148', { s: 17, a: 'start' })}`);
-};
+    <path d="M166 38h40m-10-9 10 9-10 9" stroke="#1b8a3a"/>${t(220, 44, '5 or 12 V: turn it on', { a: 'start' })}
+    <path d="M83 84v46h123m-10-9 10 9-10 9" stroke="${RED}"/>${t(220, 130, 'about 0 V: D206 and R243', { a: 'start', c: RED })}${t(220, 154, 'have to be fitted first', { a: 'start', c: RED })}`);
 
 const washers = () => svg(170, 'Three M4 washers between the case and the board at the top left hole', `
     <path d="M60 140h150V122h60v18h150" fill="none" stroke-width="5"/>${t(60, 160, 'case', { a: 'start', s: 17 })}

@@ -15,35 +15,35 @@ VARIANTS = [('Board only', '350.00', ''), ('Complete kit', '550.00', '-kit')]   
 INCLUDED = ('Done before it ships: rusEFI loaded with your year\'s base tune, the on-board wideband controller programmed, '
             'the board tested on the bench, the add-on header fitted, and on 1989–95 the year settings made. It reads your '
             'car\'s own sensors, so there is nothing to add for air temperature')
-YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole), a lead made up for the board\'s Molex Micro-Fit plug (AEM\'s ready-made harness does not fit), a vacuum hose to the intake manifold, '
-KIT_ADDS = ('A Bosch LSU 4.9 sensor with a lead made up for this board, 3 m of 4 mm silicone vacuum hose and a tee, '
+YOU_ADD = 'A Bosch LSU 4.9 sensor (it fits the stock front oxygen sensor\'s hole), AEM\'s sensor harness 30-3427 from it to the board, a vacuum hose to the intake manifold, '
+KIT_ADDS = ('A Bosch LSU 4.9 sensor with AEM\'s harness 30-3427, 3 m of 4 mm silicone vacuum hose and a tee, '
             'a 3 m USB cable and case washers. You add ')
 
 # what has been proven so far, said on each product's page: keep it true
-RUN = 'A prototype. This board has started and run a 1996–97 car'
-NOT_RUN = 'A prototype. Not run in a car yet'
-CASE = '. It does not bolt into the stock ECU case'
-# the 1996-2005 prototypes (ordered in November 2026) have the 1989-95 outline: no stock screw meets a hole in them
-NO_CASE = ('<p><strong>This board does not bolt into the stock ECU case.</strong> Its outline and screw holes do not match the '
-           'case of these years, and drilling the board does not help. You need another enclosure for it.</p>')
+NOT_RUN = 'Not built or tested yet: drawn from its board files'
+RUN = NOT_RUN + '. Our prototype, an earlier version on two boards, has started and run a 1996–97 car'
+# the combined boards of 1996-2005 have the stock board's outline and screw holes, taken from photographs
+CASE = ('<p><strong>The fit in the stock ECU case has not been tried.</strong> The outline and screw holes are the stock board\'s, '
+        'measured from photographs.</p>')
+WIDEN = CASE.replace('</p>', ' The case\'s opening for the car\'s plugs has to be cut wider: this board\'s plug is 130 mm wide, the stock one 109 mm.</p>')
+
 
 YEARS = [
     dict(key='8993', years='1989–93', title='Plug-in ECU 1989–93', chassis='NA · 1.6', connector='Stock 48-pin (2 plugs)',
-         fits='1989–93 MX-5 Miata, manual and manual-swapped (1993 California cars: write to us first)', status='Prototype', tested=NOT_RUN,
+         fits='1989–93 MX-5 Miata, manual and manual-swapped', status='Draft', tested=NOT_RUN,
          extra='<p>The 1989–93 manual cars have a throttle switch rather than a throttle position sensor. For closed-loop idle, '
-               'add a 0–5 V sensor on the stock plug: two 0 Ω links on the board.</p>'
-               '<p><strong>1993 California cars</strong> have one wire per injector and need the board set up for that: write to us '
-               'before you order.</p>'),
+               'add a throttle position sensor: the board is wired for one.</p>'
+               '<p><strong>1993 California cars</strong> have one wire per injector. This board has all four injector wires connected.</p>'),
     dict(key='9495', years='1994–95', title='Plug-in ECU 1994–95', chassis='NA · 1.8', connector='Stock 48-pin (2 plugs)',
-         fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN, extra=''),
+         fits='1994–95 MX-5 Miata, manual and manual-swapped', status='Draft', tested=NOT_RUN, extra=''),
     dict(key='9697', years='1996–97', title='Plug-in ECU 1996–97', chassis='NA · 1.8 OBD-II', connector='Stock 76-pin',
-         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=RUN + CASE, extra=NO_CASE, case=False),
+         fits='1996–97 MX-5 Miata, manual and manual-swapped', status='Draft', tested=RUN, extra=CASE),
     dict(key='9900', years='1999–2000', title='Plug-in ECU 1999–2000', chassis='NB · 1.8', connector='Stock 64-pin',
-         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Prototype', tested=NOT_RUN + CASE, extra=NO_CASE, case=False),
+         fits='1999–2000 MX-5 Miata, manual and manual-swapped', status='Draft', tested=NOT_RUN, extra=WIDEN),
     dict(key='0105', years='2001–05', title='Plug-in ECU 2001–05', chassis='NB · 1.8 VVT', connector='Stock 72-pin (3 rows)',
-         fits='2001–05 MX-5 Miata, manual and manual-swapped. Not the 2004–05 Mazdaspeed', status='Prototype', tested=NOT_RUN + CASE,
-         extra=NO_CASE + '<p><strong>2003–05 cars without an immobiliser:</strong> Mazda\'s diagrams run the fuel pump relay from another wire '
-                         '(cavity 2O), which this board does not drive. Check your car\'s plug, or write to us, before you order.</p>', case=False),
+         fits='2001–05 MX-5 Miata, manual and manual-swapped. Not the 2004–05 Mazdaspeed', status='Draft', tested=NOT_RUN,
+         extra=CASE + '<p><strong>2003–05 cars without an immobiliser:</strong> Mazda\'s diagrams run the fuel pump relay from another wire '
+                         '(cavity 2O), which this board does not drive. Check your car\'s plug first.</p>'),
 ]
 
 
@@ -52,12 +52,9 @@ def table(rows):
 
 
 def ecu_body(y):
-    stock = y.get('case', True)
-    it = ('It fits the stock ECU case, with four small openings to cut for the plugs and hose, and plugs' if stock else 'It plugs')
-    own = 'your stock ECU case' if stock else 'an enclosure (the board does not bolt into the stock ECU case)'
-    return (f'<p>A rusEFI engine computer for the {y["years"]} Mazda MX-5 Miata ({y["chassis"]}). {it} '
-            f'into the stock harness connector. Two boards: the universal daughterboard that runs the '
-            f'engine, and a motherboard made for your model year.</p>'
+    own = 'your stock ECU case, with openings cut for the plugs and hose'
+    return (f'<p>A rusEFI engine computer for the {y["years"]} Mazda MX-5 Miata ({y["chassis"]}). It plugs '
+            f'into the stock harness connector. Everything is on one board, made for your model year.</p>'
             + y['extra']
             + table([('Fits', y['fits']), ('Tested', y['tested']), ('Connector', y['connector'])] + COMMON
                     + [('Included', INCLUDED), ('Board only: you add', YOU_ADD + own), ('Complete kit adds', KIT_ADDS + own)]))

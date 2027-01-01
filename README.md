@@ -8,7 +8,7 @@ A plug-in [rusEFI](https://rusefi.com) engine computer for the 1989–2005 Mazda
   wiring, the MAP sensor, the wideband sensor plug, the add-on header and USB-C. It goes in the stock ECU's case
   (1990–95; the 1996–2005 fit is unchecked) with three openings cut: the wideband plug, USB-C and the MAP hose.
 
-> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow [their own guide](ordered-boards/2026-11/INSTALL.md) and [rework list](ordered-boards/2026-11/BRING-UP.md), not this page or the website:
 > their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
 
 The daughterboard is a castellated module: it lies flat on the motherboard, its 80 edge pins soldered to two rows of lands.
@@ -307,7 +307,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |
 | `viewer/` | Interactive 3D viewer: the newest combined board of each year range ([`boards/drafts/one-board/`](boards/drafts/one-board/README.md)), with its printed case on or off. `viewer/build_all.sh` redraws it from the boards. `viewer/all_boards.html` shows every older board too; it is not on the website. Click a part for its details and shop links |
 | `firmware/` | The rusEFI board definition, the wideband flasher, the simulation tests and the verification tools. rusEFI itself is a submodule in `firmware/ext/rusefi` |
-| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: the shop, closed while the boards are prototypes |
+| `website/` | A black-and-white Shopify theme for selling the boards, draft product listings and product photos ([website/README.md](website/README.md)). `website/shop/`: the shop, closed until there are boards to sell |
 | `quickstart/` | One page per model-year range: what to add, the steps in order, the settings, the first-start checks |
 | `BUILD.md` | Building the boards yourself: soldering the module, the through-hole parts, bench check, first flash |
 | `INSTALL.md` | Fitting the ECU to a car: labelled pictures, header pin maps, the MAP hose and wideband per year, first start |
@@ -376,7 +376,7 @@ The viewer is a static page. To open it, run `cd viewer && python3 -m http.serve
 The labelled pictures and pin maps in [INSTALL.md](INSTALL.md) come from the viewer and the board files:
 `scripts/annotate.py --three <unpacked three@0.160.0 package>` redraws them (needs Playwright with Chromium, and `Pillow`).
 `scripts/render_one_board.py` draws this page's pictures of the combined boards (`images/one-board_*.jpg`) from the viewer as it is.
-`scripts/render_photos.py` renders the two-board pictures and the theme's product photos the same way,
+`scripts/render_site.py` draws the website's pictures of them, and `scripts/render_photos.py` renders the two-board pictures the same way,
 from a black-mask build of the viewer's assets.
 
 ### Making a release

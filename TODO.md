@@ -171,9 +171,9 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
     Suggested: yes; INV-01 and TOOL-03 first, then run the fault simulator again.
     **Decided 2026-12-22:** yes, the whole pass, in the suggested order.
     **Done 2026-12-24;** the Boards workflow has run green on GitHub.
-  - [ ] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
+  - [x] **Also to decide:** redraw the shop photos and the install-guide pictures now, or when these boards go on sale (*Shop
     pictures and text* under [Tooling and docs](#tooling-and-docs)).
-    **Decided 2026-12-22:** when the current boards go on sale.
+    **Decided 2026-12-22:** when the current boards go on sale. **Changed 2026-12-31:** done now, with the combined boards.
 - [ ] **Board design service** ([design.html](https://singularityboards.com/design.html), text in
   [website/site/pages/pages.js](website/site/pages/pages.js)):
   - [ ] Check what the page promises: what $5,000 covers and what costs extra, payment before we have seen the idea (money back if it needs more than $5,000), changes after
@@ -182,7 +182,7 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] Decide the About page's opening line (`WHO` in `pages.js`).
   - [ ] Advertise it outside the website.
 
-- **Decided 2026-12-31: the boards ordered in November 2026 are prototypes, not to be sold to others.** The shop is closed and the website says so.
+- **Decided 2026-12-31: the boards ordered in November 2026 are prototypes, not to be sold to others.** The shop is closed. The website shows the combined boards as designs in development.
   - [ ] **At PayPal: switch off the five boards' payment links** (they work without the website). Keep the board design link.
   - [ ] If anyone has bought one, write to them: the wideband fault (R110) and the rest of [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md), and a refund.
 - [ ] **When boards go on sale, at PayPal: ten links, one per board and package** (ECU only $350, Complete kit $550), so *Buy now* opens the exact
@@ -390,8 +390,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
       cannot rate; the motherboards' tracks are not covered at all.
     - [ ] **INV-03:** the extra CHECK `circuit_sim_full.py` gives since the last record (12, was 11): look at which
       row it is.
-- [ ] **Shop pictures and text** (`website/`) still show the boards before rev 0.21 / 0.17 / 0.18 (now 0.27 / 0.22 / 0.24 / 0.23), where J2 stands
-  elsewhere on the bottom edge and J5 is a ribbon-cable header: update them when these boards go on sale (`scripts/render_photos.py`).
+- [x] 2026-12-31: **Shop pictures and text** (`website/`) show the combined boards (`scripts/render_site.py`).
+- [ ] **Website, when the combined boards change or are built:** run `scripts/render_site.py` again, and correct the installation guides and the *Tested* lines
+  (`website/products/make_products.py`), which say that nothing has been built.
 - [ ] **cEFI** ([v3ai/cefi](https://github.com/v3ai/cefi)): switch from rusEFI when it is mature enough. Compared on
   2026-12-08 ([research/cefi_vs_rusefi.md](research/cefi_vs_rusefi.md)): pin map right (53 of 53 on rev 0.14), same
   year presets, builds, tests pass, but never run on hardware. Next: bench it (cEFI milestone M0), then the 1996-97

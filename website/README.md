@@ -7,7 +7,7 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 |---|---|
 | `theme/` | The theme (Online Store 2.0). Zipped as `mono-theme.zip` |
 | `products/` | `products.csv`: five draft products to import, one per model-year range, each with two options: board only at $350 or a complete kit at $550 (sensor, lead, vacuum hose, USB cable). Both ship flashed, set for the year and bench-tested; the ECU reads the car's own air-temperature sensor. Descriptions and spec tables included. `make_products.py` rebuilds it |
-| `product-images/` | The renders to upload as product photos (`scripts/render_photos.py` redraws them and the theme's own copies from the current boards) |
+| `product-images/` | Renders of the combined boards, to upload as product photos (`scripts/render_site.py` draws them, the theme's own copies and the website's) |
 | `preview/` | `render.js` (static preview with liquidjs) and `prep_images.py` (fits viewer renders into the theme's frames) |
 | `site/` | `build.sh`: the website at [singularityboards.com](https://singularityboards.com), and its cart page; [`pages/`](site/pages/): the About and board design pages |
 | `shop/` | The shop's settings ([closed; how it sells when open](shop/README.md)), and a checkout of our own, not in use |
@@ -15,7 +15,7 @@ board renders on white. [`preview/`](preview/) renders the same Liquid without a
 ## The website
 [singularityboards.com](https://singularityboards.com) is this theme rendered without a store (`render.js` with
 `SITE=1`) plus the 3D viewer at `/viewer/`. It is hosted on our own server (nginx), not GitHub Pages. The shop is
-closed since 2026-12-31 (`"open": false` in [shop/shop.json](shop/shop.json)): the boards shown are prototypes, without prices or *Buy now*. Only the board design
+closed since 2026-12-31 (`"open": false` in [shop/shop.json](shop/shop.json)): the boards shown are the combined ones in development, without prices or *Buy now*. Only the board design
 service sells, through its PayPal link ([shop/README.md](shop/README.md)). The email sign-ups and the store's
 Contact / Shipping / Returns / Privacy links point at this repository instead (the texts are in `SITE_TEXT` in
 `render.js`).

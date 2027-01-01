@@ -422,7 +422,7 @@ function model(){
   const Y = YEARS[year], size = `154 × ${Y.prov ? 159 : 161.5} mm`;
   return {title:`${Y.name} ECU`, page:`${Y.name} ECU in 3D`, size,
     sub:`The newest design for the ${Y.car}: the whole ECU on one board.` + (Y.prov ? ` The outline and screw holes are the stock board’s, measured from photographs and not yet checked on a ${Y.name} case.` : ''),
-    sale:`Work in progress: not built or tested, and not for sale. It will change. The prototypes made so far are an earlier, two-board design, also not for sale: <a href="../products/plug-in-ecu-${Y.slug}.html">${Y.name}</a>.`,
+    sale:`Work in progress: not built or tested, and not for sale. It will change. The prototype we have built is an earlier, two-board design: <a href="../index.html#photo">see the photo</a>. <a href="../products/plug-in-ecu-${Y.slug}.html">More about this board</a>.`,
     specs:[['Board', `Draft (${Y.chassis}), ${size}, ` + (Y.prov ? 'stock outline, from photographs' : 'stock NA case outline')], ['Layers','4: signal, ground, 3.3 V and ground, signal'],
            ['Processors','STM32F407VGT6 for the engine, STM32F103C8 for the wideband'],
            ['Harness plug', Y.hdr], ['Bottom edge','Oxygen sensor plug, add-on plug, USB-C, MAP sensor (left to right)'],

@@ -1,13 +1,10 @@
 # Installation guides (`/install/` on the website)
 
-One page per prototype (the boards ordered in November 2026, not for sale), in pictures: `guide.js` has the steps and what is special about
-each year, `pictures.js` the line drawings (schematic), `install-*.jpg` the renders of the boards, `boards.json` where the parts are
+One page per combined board ([boards/drafts/one-board/](../../../boards/drafts/one-board/README.md)), in pictures. **Drafts:** none of these boards has been built, so nobody has done the steps.
+`guide.js` has the steps and what is special about each year, `pictures.js` the line drawings (schematic), `install-*.jpg` the renders of the boards, `boards.json` where the parts are
 in them. `preview/render.js` builds the pages, and puts the same guide under the product on its page.
 
-The facts come from [ordered-boards/2026-11/](../../../ordered-boards/2026-11/) (INSTALL.md and BRING-UP.md) and
-[firmware/README.md](../../../firmware/README.md): change them there too. When newer boards go on sale, the case openings, the jumper
-and the plugs are different, and so are the pictures.
+The facts come from [INSTALL.md](../../../INSTALL.md), [firmware/README.md](../../../firmware/README.md), the combined boards' README and the case openings in [case/case.py](../../../case/case.py): change them there too.
+The guide for the boards ordered in November 2026 is [ordered-boards/2026-11/INSTALL.md](../../../ordered-boards/2026-11/INSTALL.md); the website showed a picture guide for them until 2026-12-31 (in git: commit `3b7cca7`).
 
-**The renders:** `render_boards.py` takes them from the 3D viewer, with the hose, zip tie, jumper cap and plugs added. It needs the
-viewer of the ordered state (`git archive 5e8cde8 viewer scripts mb motherboards daughterboard`), its board models built by
-today's `viewer/pcb3d.py` and `viewer/connectors.py` with `MASK=black FINISH=enig`, three.js 0.160.0 and Playwright; `crop.py` then makes the JPEGs and `boards.json`.
+**The renders:** `scripts/render_site.py` takes them from the 3D viewer as it is, with the hose, zip tie, sensor lead and USB cable added, and writes `boards.json`.

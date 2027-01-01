@@ -9,7 +9,7 @@ How to fit the ECU to a 1989–2005 Miata and start the engine for the first tim
 >
 > The ECU replaces an emissions-certified engine computer. It is for off-road and competition use.
 
-> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow the [guide on the website](https://singularityboards.com/install/) for them, not this page:
+> **Have one of the November 2026 boards (daughterboard rev 0.9)?** They are prototypes and are not sold. Follow [their own guide](ordered-boards/2026-11/INSTALL.md) and [rework list](ordered-boards/2026-11/BRING-UP.md), not this page or the website:
 > their wideband plug, add-on header and links are different, AEM's harness 30-3427 does not fit them, and on 1989–93 they must never be set to Sequential injection.
 
 **Contents:** [Before you start](#before-you-start) · [What's what](#whats-what) · [What you need](#what-you-need) ·

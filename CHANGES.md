@@ -10,8 +10,8 @@ Current boards: daughterboard rev 0.17; motherboards rev 0.27 (1989–95), rev 0
 One board has been built: a 1996–97 motherboard rev 0.7 with a rev 0.9 daughterboard, from the November 2026 order.
 It starts and runs its car ([video](https://www.youtube.com/shorts/U_OP8xnMZmY)). None of the current revisions has been built.
 
-**The November 2026 boards are prototypes, not for sale (2026-12-31).** The shop is closed: the website shows them without prices or *Buy now* and says so. What goes on
-sale will be a later version.
+**The November 2026 boards are prototypes, not for sale (2026-12-31).** The shop is closed. The website now shows the combined boards
+([boards/drafts/one-board/](boards/drafts/one-board/README.md)) as designs in development, in pictures, texts and installation guides, without prices or *Buy now*. Its one photo is still the prototype.
 
 **The website's 3D viewer shows only the newest combined board (2026-12-29),** one per year range. The released two-board sets and the earlier drafts
 stay in the repository.

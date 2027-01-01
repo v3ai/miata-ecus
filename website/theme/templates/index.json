@@ -96,21 +96,21 @@
           "type": "column",
           "settings": {
             "title": "The brain",
-            "text": "<p>One daughterboard runs the engine on every year: an STM32F407 running rusEFI, 8 low-side drivers, 7 protected relay and lamp outputs, 4 ignition outputs and a built-in LSU 4.9 wideband controller.</p>"
+            "text": "<p>The same on every year: an STM32F407 running rusEFI, 8 low-side drivers, 7 protected relay and lamp outputs, 4 ignition outputs and a built-in LSU 4.9 wideband controller.</p>"
           }
         },
         "c2": {
           "type": "column",
           "settings": {
-            "title": "The adapter",
-            "text": "<p>A motherboard for your model year takes the stock harness plug. On 1989–95 cars it fits the stock ECU case; the 1996–2005 boards need another enclosure. It carries the MAP sensor, the wideband sensor plug, an add-on header and USB-C, and it reads the car's own sensors.</p>"
+            "title": "The plugs",
+            "text": "<p>The back edge takes your car's stock harness plug. On the front edge are the oxygen sensor plug, an add-on plug, USB-C and the MAP sensor with its vacuum hose. It reads the car's own sensors.</p>"
           }
         },
         "c3": {
           "type": "column",
           "settings": {
-            "title": "Same brain, every year",
-            "text": "<p>Every model year gets the same daughterboard, so a fix or a feature lands on all of them.</p>"
+            "title": "Your model year",
+            "text": "<p>Five boards, each wired for its years and shaped like the stock ECU's board. Nobody has tried one in a stock case yet.</p>"
           }
         }
       },
@@ -126,7 +126,7 @@
         "invert": false,
         "eyebrow": "",
         "heading": "How it works",
-        "text": "<p>Every unit is two boards: one processor module, soldered flat onto a motherboard for your model year.</p>"
+        "text": "<p>Everything is on one board, made for your model year. Here it is taken apart: the parts, the top, the four copper layers and the bottom.</p>"
       }
     },
     "features": {
@@ -136,7 +136,7 @@
           "type": "feature",
           "settings": {
             "title": "Plug in",
-            "text": "Fits the stock harness plug, and on 1989–95 cars the stock ECU case. Add a wideband sensor and a vacuum hose."
+            "text": "Fits the stock harness plug and is shaped like the stock ECU's board. Add a wideband sensor and a vacuum hose."
           }
         },
         "f2": {
@@ -205,14 +205,14 @@
           "type": "question",
           "settings": {
             "question": "Which cars does it fit?",
-            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one motherboard per model-year range. Cars swapped from automatic to manual are covered. The 2004–05 Mazdaspeed is not.</p>"
+            "answer": "<p>The 1989–2005 Mazda MX-5 Miata, NA and NB, with one board per model-year range. Cars swapped from automatic to manual are covered. The 2004–05 Mazdaspeed is not.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "What else do I need?",
-            "answer": "<p>A Bosch LSU 4.9 wideband sensor and its lead (the sensor screws into the stock front oxygen sensor's hole), a vacuum hose from the board's MAP sensor to the intake manifold, and a case: your stock ECU's on 1989–95 cars, another enclosure on 1996–2005.</p>"
+            "answer": "<p>A Bosch LSU 4.9 wideband sensor and AEM's sensor harness 30-3427 (the sensor screws into the stock front oxygen sensor's hole), a vacuum hose from the board's MAP sensor to the intake manifold, and your stock ECU's case, with openings cut for the plugs. Nobody has tried the board in a stock case yet.</p>"
           }
         },
         "q3": {
@@ -246,8 +246,8 @@
         "q7": {
           "type": "question",
           "settings": {
-            "question": "Is a new version coming?",
-            "answer": "<p>Yes. We have designed one that puts everything on a single board, for every model year. It has not been built or tested yet, so it is not for sale: the boards in the shop are the two-board version. You can <a href=\"https://singularityboards.com/viewer/?board=1996-97&amp;design=one-board\">see the new one in 3D</a>.</p>"
+            "question": "Has it been built?",
+            "answer": "<p>Not this version. The prototype we built, an earlier version on two boards, starts and runs a 1996–97 car. The new one has everything on one board and has not been built or tested yet. You can <a href=\"https://singularityboards.com/viewer/\">see it in 3D</a>.</p>"
           }
         }
       },
@@ -287,7 +287,7 @@
         "short": true,
         "eyebrow": "It runs",
         "heading": "First start.",
-        "text": "<p>A 1996–97 MX-5 Miata starting and running on the first board we built, with rusEFI, tuned with <a href=\"https://github.com/v3ai/clibretune\">clibretune</a>.</p>",
+        "text": "<p>A 1996–97 MX-5 Miata starting and running on our prototype, an earlier version of these boards, with rusEFI, tuned with <a href=\"https://github.com/v3ai/clibretune\">clibretune</a>.</p>",
         "invert": true
       }
     },
@@ -300,7 +300,7 @@
         "invert": false,
         "eyebrow": "The real thing",
         "heading": "More than renders.",
-        "text": "<p>This is a photo of the 1996–97 board we built: the motherboard with its harness plug and MAP sensor, and the daughterboard screwed on top. It is the board in the video above.</p><p>The other board pictures on this site are renders.</p>"
+        "text": "<p>This is a photo of our 1996–97 prototype, the board in the video above. It is an earlier version, made of two boards: one with the harness plug and the MAP sensor, and the processor board screwed on top.</p><p>The other board pictures on this site are renders of the new version, which has everything on one board and has not been built yet.</p>"
       }
     }
   },
