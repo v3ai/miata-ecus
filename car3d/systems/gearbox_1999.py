@@ -116,10 +116,23 @@ for q, dm, sd, n, rt in (('5', S56, -1, 42, 38), ('6', S56, 1, 42, 38), ('4', S3
 # --- rails, forks, gates: four in all, the reverse rail lowest
 for t, (a, b) in RAILD.items(): x, z = RL[t]; part('gb_rail_' + t, C(a, b, 7, 'steel_polished', x, z, 24, 1), *[R(g - 2.6, g + 2.6, 7.12, 6.6, 'steel_dark', x, z, 24, .4) for g in (400.8, 408, 415.2)][1:2])
 for t, dm, rg, ro in (('56', S56, 40.8, 45.5), ('34', S34, 40.8, 45.5), ('12', S12, 43.8, 48.5), ('r', SR, 37.6, 42)): fork(t, dm, rg, ro, 80 if t == 'r' else 92)
-gate('12', RZ + ZG, [(34, 485, 65, 6, 3), (35, 497, 67, 6, 3), (37, 508, RZ + ZG, 3, 3.6), (37, 530, RZ + ZG, 3, 3.6)]); gate('34', RZ, [(56, 485, 46, 3, 5), (54, 500, 49, 3, 5), (43, 511, RZ - 1, 4, 3), (37, 519, RZ, 3, 3.6), (37, 530, RZ, 3, 3.6)])
-gate('56', RZ - ZG, [(63, 485, 33, 5, 3), (62, 508, 35, 4, 3), (46, 518, 47, 4, 2.6), (37, 521, RZ - ZG, 3, 3.4), (37, 530, RZ - ZG, 3, 3.4)])
+part('gb_gate_12', R(484.5, 496, 9.8, 7.05, 'steel', *RL['12'], 28, 1), Bx(GX + 9, DF - 1.25, RZ + ZG, 4, 22.7, 6, 'steel', .8),       # slim at the rear: the roof comes down there
+     *[loft([[P(x, DF + c + e, RZ + ZG + h) for e, h in ((-w, -3), (w, -3), (w, 3), (-w, 3))] for x in (GX + 10.5, GX - 5)], 'steel') for c, w in ((-9.6, 3), (8.35, 1.75))],
+     loft([[P(cx + a, d, cz + b_) for a, b_ in ((-w, -h), (w, -h), (w, h), (-w, h))] for cx, d, cz, w, h in ((34, 484, 65, 6, 3), (35, 494.5, 70.8, 6, 3), (37, 508, RZ + ZG, 2, 2.9), (37, 528, RZ + ZG, 2, 2.9))], 'steel')); gate('34', RZ, [(56, 485, 46, 3, 5), (54, 500, 49, 3, 5), (43, 511, RZ - 1, 4, 3), (37, 519, RZ, 3, 3.6), (37, 530, RZ, 3, 3.6)])
+# fifth sits in front of sixth, so this rail has to run against the finger: a rocking lever on a fixed pin stands between the two. U6 along the lever, N6 along its pin, t along the car
+M6, U6, N6, A6 = (44.9, 41.9), (.8073, -.5902), (.5902, .8073), 19.4
+def at6(u, t, n): return P(M6[0] + u * U6[0] + n * N6[0], DF, M6[1] + u * U6[1] + n * N6[1]) + V((0, t * MM, 0))
+half = [(-24.5, 6.8), (-24.5, 9.5), (-20, 10.5), (-12, 9.5), (-5, 6.5), (6, 6), (14, 6.2), (24, 6), (24, 3.2), (15, 3.2)]; inner = [(-20.3, 5.2), (-17, 6.2), (-14, 5)]
+OU6 = half + [(14.2, 0)] + [(a, -b) for a, b in half[::-1]] + [(a, -b) for a, b in inner] + [(-13, 0)] + inner[::-1]
+part('gb_rocker_56', loft([[at6(a, b, n) for a, b in OU6] for n in (-2, 2)], 'steel'))
+part('gb_rocker_pin', cyl(at6(0, 0, -2.6), at6(0, 0, 35), .003, 'steel_polished', 24, bevel=.0003), cyl(at6(0, 0, 2.15), at6(0, 0, 4), .0046, 'steel', 24, bevel=.0003), cyl(at6(0, 0, -3.2), at6(0, 0, -2.15), .0044, 'steel', 24, bevel=.0003))
+part('gb_gate_56', R(484.5, 496, 9.8, 7.05, 'steel', *RL['56'], 28, 1), cyl(at6(A6, 0, -2.6), at6(A6, 0, 6), .003, 'steel', 24, bevel=.0003), loft([[at6(A6 + a, t, n + b) for a, b in ((-w, -h), (w, -h), (w, h), (-w, h))] for t, n, w, h in ((-31, 4.5, 3.4, 2.6), (-22, 5.6, 2.8, 1.8), (3, 5.6, 2.8, 1.8))], 'steel'))
+for o in PEND['op_six_extension'][0]:                                                     # shallow pocket inside the roof for the 1/2 gate in first gear
+    if len(o.data.polygons) > 2000: cut(o, box(V((.0311, .7853, .4178)), (.0172, .0194, .0074), 'cast_alu', .001))
+# the control rod reaches further forward than the five-speed's; finger with a rounder tip, it has to turn in the rocking lever's fork
+part('gb_rod', C(510, DV + 14, 8.2, 'zinc_yellow', 0, RZ, 28, 1)); part('gb_rod_finger', R(512.5, 525.5, 13.5, 8.25, 'steel', 0, RZ, 32, 1), loft([[P(x, d, RZ + h) for d, h in ((DF - w, -t), (DF + w, -t), (DF + w, t), (DF - w, t))] for x, w, t in ((10, 5, 6), (20, 4.7, 4.5), (GX, 4.7, 4), (FL + 1.4, 3.2, 3))], 'steel'), pinr(P(0, DF, RZ), (0, 0, .0138), 3))
 x, z = RL['r']; zr = RZ - 2 * ZG - .8; GX_ = GX; GX = 19.; DFr = DF; part('gb_gate_r', R(484.5, 496, 9.8, 7.05, 'steel', x, z, 28, 1), Bx(GX + 9, DF, zr, 5, 25.2, 7, 'steel', 1.2), *[loft([[P(GX - 5 if k else GX + 11, DF + s * 9.6 + e, zr + h) for e, h in ((-3, -3.5), (3, -3.5), (3, 3.5), (-3, 3.5))] for k in (0, 1)], 'steel') for s in (-1, 1)],
-     loft([[P(cx + a, d, cz + b_) for a, b_ in ((-w, -h), (w, -h), (w, h), (-w, h))] for cx, d, cz, w, h in ((66, 485, 8.5, 5, 3), (63, 500, 9, 4, 3), (45, 516, 33, 4, 2.6), (29, 521, zr, 3, 3), (29, 530, zr, 3, 3))], 'steel')); GX = GX_
+     loft([[P(cx + a, d, cz + b_) for a, b_ in ((-w, -h), (w, -h), (w, h), (-w, h))] for cx, d, cz, w, h in ((66, 485, 8.5, 5, 3), (62, 507, 8.8, 4, 2.6), (45, 517, 30.5, 4, 2.6), (29, 521, zr, 3, 3), (29, 530, zr, 3, 3))], 'steel')); GX = GX_
 pin6 = lambda t, d: pinr(P(RL[t][0], d, RL[t][1]), V((-.62, 0, .78)) * .0098); part('gb_fork_pins', *[pin6(t, d) for t, dm in (('56', S56), ('34', S34), ('12', S12), ('r', SR)) for d in (dm + 8, 490)])
 def det6(t, a):
     x, z = RL[t]; a = V(a).normalized(); c = P(x, 408, z); at = lambda q: c + a * q * MM; return [ball(at(8.9), 2.9, seg=16), spring(at(12), at(19), .0024, .0008, 5, 'steel', 8), bolt(at(24.5), a, .0065, .005, 'zinc_yellow', False)]
@@ -142,7 +155,7 @@ part('gb_loom', tube(la, .0035, 'rubber', 10), tube(lb, .0035, 'rubber', 10), *[
 part = PART5
 for h, *g in (('bell', 'gb_bell_bolts', 'gb_bell_dowels', 'gb_front_cover', 'gb_front_cover_bolts', 'gb_front_gasket', 'gb_slave_bolts', 'gb_input_bearing', 'gb_input_bearing_ring', 'gb_counter_brg_front', 'gb_counter_brg_ring', 'filler_plug', 'case_bolts', 'case_dowels'),
               ('middle_case', 'case_bolts', 'case_dowels', 'drain_plug', 'case_plug', 'switch_neutral', 'centre_bearing', 'counter_brg_centre', 'idler_shaft', 'interlock_pins', 'rail_12', 'rail_34', 'rail_56', 'rail_r', 'detents'),
-              ('extension', 'case_bolts', 'case_dowels', 'switch_reverse', 'vent', 'turret_bolts', 'gb_rod_seals', 'gb_rod_bushes', 'gb_output_seal', 'gb_tail_bush', 'gb_speedo_bolt', 'gb_tail_bracket_bolts', 'rear_bearing', 'counter_brg_rear', 'rod_plug'), ('turret', 'turret_bolts', 'lever_bolts', 'gb_lever_pins', 'gb_seat'),
+              ('rocker_56', 'rocker_pin'), ('extension', 'rocker_pin', 'case_bolts', 'case_dowels', 'switch_reverse', 'vent', 'turret_bolts', 'gb_rod_seals', 'gb_rod_bushes', 'gb_output_seal', 'gb_tail_bush', 'gb_speedo_bolt', 'gb_tail_bracket_bolts', 'rear_bearing', 'counter_brg_rear', 'rod_plug'), ('turret', 'turret_bolts', 'lever_bolts', 'gb_lever_pins', 'gb_seat'),
               ('mainshaft', 'gb_speedo_rings', 'gb_speedo_ball', 'rear_rings', 'gb_rear_ring'), ('counter_shaft', 'gb_counter_front_ring', 'rear_rings'), ('input_shaft', 'gb_input_ring'), *[('hub_' + t, 'key_springs_' + t, 'keys_' + t) for t in RL], *[('sleeve_' + t, 'keys_' + t) for t in RL],
               *[('rail_' + t, 'fork_pins', 'detents', 'interlock_pins') for t in RL], *[(f'{q}_{t}', 'fork_pins', 'rail_' + t) for q in ('fork', 'gate') for t in RL], ('gb_lever_boot', 'lever_retainer')): carve(*[i if i.startswith('gb_') else 'op_six_' + i for i in (h, *g)])
 clean('op_six_input_shaft', 'op_six_mainshaft', 'op_six_counter_shaft')

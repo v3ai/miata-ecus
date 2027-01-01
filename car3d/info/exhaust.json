@@ -1238,7 +1238,7 @@
   "ex_tank_lower": {
    "name": "Fuel tank, lower half",
    "group": "Fuel tank",
-   "what": "Pressed steel shell with a sump in front, a wide flange and the drain plug. The sump has two lobes; propeller shaft and power plant frame pass between them. The tank lies tilted behind the seats, ahead of the rear axle.",
+   "what": "Pressed steel tray with the lower flange, the drain plug and a sump of two lobes in front; propeller shaft and power plant frame pass between them. The tank lies tilted behind the seats, ahead of the rear axle.",
    "how": "Fuel runs forward down the slope to the sump, so the pump finds it even when the tank is nearly empty. There, between the axles, the weight of the fuel changes the balance of the car little. There are no straps: bolts through the flange hold the tank to the body.",
    "fails": "Rust starts on the flange where dirt lies. To take the tank out, silencer and power plant frame come off and the rear crossmember is lowered.",
    "specs": [
@@ -1254,8 +1254,8 @@
     ],
     [
      "Volume of this model",
-     "about 40 litres: the shape beside the shaft is read from drawings",
-     "computed from the model"
+     "49 litres on the outside, about 48 inside the 1 mm sheet",
+     "computed from the model; outline from a picture of a new tank and Mazda’s side elevation of 1995"
     ]
    ],
    "with": [
@@ -1276,8 +1276,8 @@
   "ex_tank_upper": {
    "name": "Fuel tank, upper half",
    "group": "Fuel tank",
-   "what": "Domed upper shell with the opening for the pump, the hole for the vapour valve, the filler port and a vent pipe. Its right rear corner is a low shoulder, because the spare wheel lies above it.",
-   "how": "It is welded to the lower half all round. The dome keeps an air space above the fuel, so that warm fuel can expand and vapour can leave without liquid. The pump is reached from the cabin through a cover behind the seats.",
+   "what": "Deep pressing that makes the whole body of the tank above the flange, with the opening for the pump, the hole for the vapour valve, the filler stub at the cut left rear corner and a vent pipe beside it. Its right rear corner is a low shoulder, because the spare wheel lies above it.",
+   "how": "Its flange is welded to the one of the lower half all round. The domed top keeps an air space above the fuel, so that warm fuel can expand and vapour can leave without liquid. The pump is reached from the cabin through a cover behind the seats.",
    "with": [
     "ex_tank_lower",
     "ex_pump_plate",
@@ -1346,10 +1346,10 @@
    "sure": "estimate"
   },
   "ex_tank_plates": {
-   "name": "Tank bolts and plates",
+   "name": "Tank bolts",
    "group": "Fuel tank",
-   "what": "M8 bolts through the tank flange, the front ones with small steel plates under their heads.",
-   "how": "The plates spread the force of the bolts, so the thin flange does not bend. The bolts go up into nuts in the body.",
+   "what": "Five M8 bolts through the edge of the tank’s flange: two in front, three behind.",
+   "how": "They go up into nuts in the body and carry the whole weight of tank and fuel.",
    "specs": [
     [
      "Tightening torque",
@@ -1366,7 +1366,7 @@
     -1.0
    ],
    "step": 4,
-   "sure": "estimate"
+   "sure": "photos"
   },
   "ex_tank_pad": {
    "name": "Tank foam strip",
@@ -1413,7 +1413,7 @@
    "name": "Pump plate gasket",
    "group": "Fuel pump and sender",
    "what": "Rubber ring between the plate and the tank.",
-   "how": "It keeps fuel and vapour in the tank. Ten screws press it evenly.",
+   "how": "It keeps fuel and vapour in the tank. Ten screws press it evenly on a ring that is welded to the tank.",
    "fails": "It swells once it has been in fuel; a new one is needed after each removal.",
    "with": [
     "ex_pump_plate",
@@ -1824,7 +1824,7 @@
   "ex_check_valve": {
    "name": "Two-way valve",
    "group": "Fuel vapour",
-   "what": "Small plastic valve on the tank in the vapour line to the front.",
+   "what": "Small plastic valve in the vapour line to the front, bolted to a welded bracket on top of the tank.",
    "how": "It holds a slight pressure in the tank and lets vapour go to the canister only above it. When the fuel cools and shrinks, it opens the other way and lets air back in, so the tank does not collapse.",
    "specs": [
     [
@@ -1989,7 +1989,7 @@
   "ex_filler_hose": {
    "name": "Filler hose",
    "group": "Fuel filler",
-   "what": "Thick rubber hose between the tank and the filler neck, with a screw clamp at each end.",
+   "what": "Thick rubber hose from the stub at the tank’s left rear corner over the frame rail to the filler neck, with a screw clamp at each end.",
    "how": "The tank is bolted to the floor and the neck to the wing. The hose takes up the movement between them.",
    "fails": "It hardens and cracks with age, and the car smells of petrol after filling up.",
    "specs": [
@@ -2010,7 +2010,7 @@
     -1.0
    ],
    "step": 3,
-   "sure": "photos"
+   "sure": "estimate"
   },
   "ex_breather_hose": {
    "name": "Filler vent hose",
@@ -2039,7 +2039,7 @@
   "ex_filler_guard": {
    "name": "Filler hose guard",
    "group": "Fuel filler",
-   "what": "Pressed steel bracket below the filler hose.",
+   "what": "Pressed steel tray below the filler hose, behind the tank’s left rear corner.",
    "how": "It shields the hose from stones and supports it where it crosses the frame rail.",
    "with": [
     "ex_filler_hose"

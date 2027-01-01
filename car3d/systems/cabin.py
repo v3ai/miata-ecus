@@ -957,21 +957,24 @@ def g_shift(bt=None):
     T_ = [k / 34 for k in range(35)]; wob = lambda q, t: (.0018 * math.sin(5 * q + 9 * t + .6) + .0024 * math.sin(3 * q - 13 * t + 1.9) + .0013 * math.sin(9 * q + 15 * t) + .0007 * math.sin(17 * q - 21 * t)) * math.sin(math.pi * min(1, t * 1.02)) ** 1.5
     def P(j, t, d=0):
         q = TAU * j / M_; da = min(abs((q - c + math.pi) % TAU - math.pi) for c in cor); s = ss(1 - da / .50); zz = lerp(t1(ZP, t), t1(ZS, t), s); k = t1(RS, t); r0 = E0[j % M_]; rn = .0168; r = lerp(rn, r0, (k - .150) / .85); c = ce.lerp(V((top.x, top.y, 0)), ss(t * 1.15)); w = wob(q, t) * (1 - .6 * s); r += w * .6 - (1 - s) * .006 * math.sin(math.pi * t) ** 2 * (1 + .5 * math.sin(2 * q + 1)); return V((c.x + math.cos(q) * r, c.y + math.sin(q) * r, zz + w))
-    grid = [[P(j, t) for j in range(M_)] for t in T_]; n_ = []
-    for i in range(len(T_)):
-        for j in range(M_): a = grid[min(i + 1, len(T_) - 1)][j] - grid[max(i - 1, 0)][j]; b = grid[i][(j + 1) % M_] - grid[i][j - 1]; n_.append(-(a.cross(b)).normalized())
-    m = len(T_); q = m * M_; flip = 1 if n_[12 * M_].z > 0 else -1; vs = [p for r in grid for p in r] + [p - n_[i] * flip * .0011 for i, p in enumerate(p for r in grid for p in r)]; f = [(i * M_ + j, i * M_ + (j + 1) % M_, (i + 1) * M_ + (j + 1) % M_, (i + 1) * M_ + j) for i in range(m - 1) for j in range(M_)]; fs = f + [tuple(k + q for k in x)[::-1] for x in f] + [(i * M_ + j, i * M_ + (j + 1) % M_, q + i * M_ + (j + 1) % M_, q + i * M_ + j) for i in (0, m - 1) for j in range(M_)]
-    o = [fix_normals(new('bt', vs, fs, 'vinyl_dash'))]; nrm = lambda i, j: n_[i * M_ + j % M_] * flip
-    for c in cor:                                                 # seams: a welt and two rows of stitches
-        j0 = round(c / TAU * M_) % M_; wl = [grid[i][j0] + nrm(i, j0) * .0002 for i in range(1, m)]; o.append(tube(wl, .0008, 'vinyl_dash', 6))
-        for dj in (-1, 1):
-            pt = lambda i: grid[i][j0].lerp(grid[i][(j0 + dj) % M_], min(1, .0026 / max(1e-5, (grid[i][(j0 + dj) % M_] - grid[i][j0]).length))) + nrm(i, j0) * .0003
-            line = smooth_path([pt(i) for i in range(1, m - 1)], 3); L_ = [0]
-            for a, b in zip(line, line[1:]): L_.append(L_[-1] + (b - a).length)
-            def at(s): i = next((k for k in range(1, len(L_)) if L_[k] >= s), len(L_) - 1); return line[i - 1].lerp(line[i], (s - L_[i - 1]) / max(1e-9, L_[i] - L_[i - 1]))
-            s = .002
-            while s + .0028 < L_[-1]: o.append(tube([at(s), at(s + .0028)], .00040, 'leather_tan', 4)); s += .0042
-    part('ca_shift_boot', *o, smooth=60)
+    def ring(a, b, first):                                         # one ring of leather from t = a to b; below a and above b it runs on under its neighbours, so that no gap opens when the lever moves
+        n = max(4, round((b - a) * 34)); lap = .125 + .065 * ss((a - .30) / .40); up = .17 if first else .10; rows = ([] if first else [(a - lap * q / 4, .0015 + .0030 * max(0, lap * q / 4 - .1) / .15) for q in range(4, 0, -1)] + [(a, .0006)]) + [(a + (b - a) * k / n, 0) for k in range(0 if first else 1, n + 1)] + ([] if b == 1 else [(b + up * q / 3, .0006 + .0019 * q / 3) for q in range(1, 4)])
+        def nn(j, t): e = 1 / 34; d = (P(j, min(1, t + e)) - P(j, max(0, t - e))).cross(P(j + 1, t) - P(j - 1, t)).normalized(); return d
+        up_ = 1 if nn(12, .35).z > 0 else -1; nm = lambda j, t: nn(j, t) * up_; m = len(rows); q = m * M_; base = [[P(j, t) for j in range(M_)] for t, _ in rows]; N = [[nm(j, t) for j in range(M_)] for t, _ in rows]
+        vs = [p - N[i][j] * rows[i][1] for i in range(m) for j, p in enumerate(base[i])] + [p - N[i][j] * (rows[i][1] + .0011) for i in range(m) for j, p in enumerate(base[i])]
+        fo = [(i * M_ + j, i * M_ + (j + 1) % M_, (i + 1) * M_ + (j + 1) % M_, (i + 1) * M_ + j) for i in range(m - 1) for j in range(M_)]; o = [fix_normals(new('bt', vs, fo + [tuple(k + q for k in x)[::-1] for x in fo] + [(i * M_ + j, i * M_ + (j + 1) % M_, q + i * M_ + (j + 1) % M_, q + i * M_ + j) for i in (0, m - 1) for j in range(M_)], 'vinyl_dash'))]
+        ts = [max(a, .03) + (b - max(a, .03)) * k / 9 for k in range(10)]
+        for c in cor:                                              # seams: a welt and two rows of stitches
+            j0 = round(c / TAU * M_) % M_; o.append(tube([P(j0, t) + nm(j0, t) * .0002 for t in ts], .0008, 'vinyl_dash', 6))
+            for dj in (-1, 1):
+                pt = lambda t: P(j0, t).lerp(P(j0 + dj, t), min(1, .0026 / max(1e-5, (P(j0 + dj, t) - P(j0, t)).length))) + nm(j0, t) * .0003
+                line = smooth_path([pt(min(t, .97)) for t in ts], 3); L_ = [0]
+                for u, v in zip(line, line[1:]): L_.append(L_[-1] + (v - u).length)
+                def at(s): i = next((k for k in range(1, len(L_)) if L_[k] >= s), len(L_) - 1); return line[i - 1].lerp(line[i], (s - L_[i - 1]) / max(1e-9, L_[i] - L_[i - 1]))
+                s = .0007
+                while s + .0028 < L_[-1]: o.append(tube([at(s), at(s + .0028)], .00040, 'leather_tan', 4)); s += .0042
+        return o
+    for pid, a, b in (('ca_shift_boot_7', 0, .13), ('ca_shift_boot_6', .13, .244), ('ca_shift_boot_5', .244, .358), ('ca_shift_boot_4', .358, .472), ('ca_shift_boot_3', .472, .586), ('ca_shift_boot_2', .586, .70), ('ca_shift_boot', .70, 1)): part(pid, *ring(a, b, a == 0), smooth=60)
     K = Frame((0, SHIFT[1], .5375), u=(-1, 0, 0), v=(0, -1, 0)); pr = [(0, .0066), (0, .0128), (.0044, .0148), (.0060, .0151), (.0200, .0156), (.0340, .0178), (.0470, .0198), (.0560, .0205), (.0630, .0199), (.0690, .0172), (.0725, .0128), (.0742, .0070), (.0748, 0)]
     pr = [(z, 0 if r == 0 else r) for z, r in [(p.x, p.y) for p in smooth_path([(a, b, 0) for a, b in pr[2:]], 4)]]; pr[-1] = (pr[-1][0], 0); kb = K.lathe([(.0692, 0), (.0692, .0052), (.0600, .0054), (.0425, .0073), (.0225, .0096), (.0044, .0131)] + pr, material='vinyl_dash', seg=48)
     dome = lambda a, b: next(z0_ + (z1_ - z0_) * (r0_ - r) / max(1e-9, r0_ - r1_) for (z0_, r0_), (z1_, r1_) in zip(pr[-24:], pr[-23:]) for r in (math.hypot(a, b),) if r1_ <= r <= r0_) if math.hypot(a, b) < .0195 else .06

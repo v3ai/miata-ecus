@@ -518,7 +518,7 @@
   "ex_tank_lower": {
    "name": "Fuel tank, lower half",
    "group": "Fuel tank",
-   "what": "Pressed steel shell with a sump in front, a wide flange and the drain plug. The sump has two lobes; propeller shaft and power plant frame pass between them. The tank lies tilted behind the seats, ahead of the rear axle.",
+   "what": "Pressed steel tray with the lower flange, the drain plug and a sump of two lobes in front; propeller shaft and power plant frame pass between them. The tank lies tilted behind the seats, ahead of the rear axle.",
    "how": "Fuel runs forward down the slope to the sump, so the pump finds it even when the tank is nearly empty. There, between the axles, the weight of the fuel changes the balance of the car little. There are no straps: bolts through the flange hold the tank to the body.",
    "fails": "Rust starts on the flange where dirt lies. To take the tank out, silencer and power plant frame come off and the rear crossmember is lowered.",
    "specs": [
@@ -534,8 +534,8 @@
     ],
     [
      "Volume of this model",
-     "about 40 litres: the shape beside the shaft is read from drawings",
-     "computed from the model"
+     "49 litres on the outside, about 48 inside the 1 mm sheet, as the later tank",
+     "computed from the model; outline from a picture of a new tank and Mazda’s side elevation of 1995"
     ],
     [
      "Shape",

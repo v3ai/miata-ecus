@@ -3,7 +3,7 @@ import os, sys
 if int(os.environ.get('CAR_YEAR', 1996)) >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'block_nb.py')).read(), 'block_nb.py', 'exec')); sys.exit(0)          # second generation: block_nb.py
 import time, os
 import hard
-YR = int(os.environ.get('CAR_YEAR', 1996)); B6 = YR < 1994; THIN = YR < 1991          # short crank nose: 1990 and the first 1991 cars, to engine no. 209445
+YR = int(os.environ.get('CAR_YEAR', 1996)); OSY = .215 if YR < 1994 else .218 if YR == 1994 else .212; B6 = YR < 1994; THIN = YR < 1991          # short crank nose: 1990 and the first 1991 cars, to engine no. 209445
 if B6: hard.RAW = True; hard.CYL_Y, hard.BLOCK_Y, hard.PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.2055          # 1990-93: written in the 1.8's lengths too, and closed up piece by piece (see "shorter" below)
 EY = hard.CYL_Y[0] - .075                                                   # built with cylinder 1 at y .075 and moved to its place on export
 hard.CYL_Y = [y - EY for y in hard.CYL_Y]; hard.BLOCK_Y = tuple(y - EY for y in hard.BLOCK_Y); hard.BELL_Y -= EY; hard.PULLEY_FRONT_Y -= EY
@@ -193,7 +193,7 @@ def block():
     c.add(s_cap((-.070, .3035, .215), (-.070, .3035, .075), .0145, .012), .010); c.add(s_cap((-.069, .3865, .215), (-.069, .3865, .07), .0125), .010); c.add(s_cap((-.0615, .2175, .215), (-.074, .2175, .07), .0085), .008)
     fx, fy, fz = OIL_FILTER; fz -= ZC
     c.add(s_cyl((-.050, fy, fz), (fx - .002, fy, fz), .0345, .002, .0335), .010)
-    c.add(s_cyl((-.060, .212, .116), (-.092, .212, .116), .0135, .001), .006)                    # oil pressure switch boss
+    c.add(s_cyl((-.060, OSY, .116), (-.092, OSY, .116), .0135, .001), .006)                    # oil pressure switch boss
     LB = ((.047, .178), (.103, .186), (.200, .172), (.130, .135)); RB = ((.040, .110), (.098, .108), (.150, .060), (.052, .055), (.390, .125))
     for y, z in LB: c.add(s_cyl((-.045, y, z), (-.080, y, z), .0092, .001), .006)               # alternator strap, manifold bracket
     for y, z in RB: c.add(s_cyl((.045, y, z), (.082 if z < .1 else .074, y, z), .0092, .001), .006)   # exhaust side bosses
@@ -246,7 +246,7 @@ def block():
     T += [cyl(w(fx - .01, fy, fz), w(-.074, fy, fz), .0095, 'steel', 24), cyl(w(-.076, fy, fz + .003), w(-.076, fy, .066), .0055, 'steel', 12), lathe([(0, .0150), (0, .0235), (.0175, .0235), (.0175, .0150)] if B6 else [(0, .0235), (0, .0295), (.012, .0295), (.012, .0235)], w(fx + (.0115 if B6 else .006), fy, fz), (-1, 0, 0), 40, closed=True)]
     T += [cyl(w(x, y, .025), w(x, y, .0585), .0042, 'steel', 14) for x, y in JET] + [cyl(w(x, y, .056), w(-.076, y, .066), .0028, 'steel', 10) for x, y in JET]
     T += [cyl(w(.0960, .345, -.0315), w(.1172, .345, -.0113), .0062, 'black_paint', 16), cyl(w(.1160, .345, -.0125), w(.1240, .356, .0230), .0062, 'black_paint', 16)]          # room for the dipstick tube
-    T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14), cyl(w(-.077, .212, .116), w(-.076, .212, .066), .003, 'steel', 10)]
+    T += [cyl(w(-.10, OSY, .116), w(-.076, OSY, .116), .0048, 'steel', 14), cyl(w(-.077, OSY, .116), w(-.076, .212, .066), .003, 'steel', 10)]
     T += [cyl(w(s * .040, y, -.01), w(s * .040, y, .056), .0044, 'steel', 14) for s in (-1, 1) for y in MAIN_Y] + [cyl(w(s * .0905, y, -.03), w(s * .0905, y, .012), .0036, 'steel', 12) for s in (-1, 1) for y in PAN_BOLT_Y]
     T += [cyl(w(s * .050, y, .150), w(s * .08, y, .150), .0158, 'steel', 32) for s, y in PLUGS] + [cyl(w(0, .398, .131), w(0, .43, .131), .0172, 'steel', 32)]
     T += [cyl(V((x, .01, z)), V((x, .045, z)), .0036, 'steel', 12) for x, z in OIL_PUMP_BOLTS[:4] + OIL_PUMP_BOLTS[5:]] + [cyl(V((x, .01, z)), V((x, .036, z)), .0036, 'steel', 12) for x, z in WATER_PUMP_BOLTS]
@@ -593,7 +593,7 @@ def filter():
     media = lathe([(d, r) for d, r in ((C + .0080, .0165), (C + .0080, .0318), (C + .0640, .0318), (C + .0640, .0165))], q(0), ax, 60, 'white_plastic', closed=True)
     part('bk_oil_filter', can, *fl, media, ring(q(C + .0016), ax, .0318, .0262, .0036, 'rubber', 48, .0010))
     # oil pressure switch
-    s = w(-.0905, .212, .116)
+    s = w(-.0920 if YR < 1995 else -.0905, OSY, .116)                                                     # the drum of 1990-94 needs room beside filter and cooler
     if YR < 1995:                                                                                                       # sender of the oil pressure gauge: a drum with a pressure cell, 48 mm across
         hx = lambda f0, f1, r: loft([[s + V((-d, math.cos(TAU * k / 6) * q_, math.sin(TAU * k / 6) * q_)) for k in range(6)] for d, q_ in ((f0, r), (f1 - .0006, r), (f1, r - .0007))], 'zinc')
         part('bk_oil_sender', lathe([(-.013, 0), (-.013, .0046), (0, .0048), (.0004, .0085), (.0010, .0085), (.0010, 0)], s, ax, 24, 'zinc'), hx(.0010, .0100, .0098), lathe([(.0100, 0), (.0100, .0150), (.0125, .0215), (.0140, .0232), (.0300, .0232), (.0318, .0240), (.0338, .0240), (.0346, .0228), (.0368, .0140), (.0372, 0)], s, ax, 48, 'zinc'), hx(.0372, .0412, .0092), lathe([(.0412, 0), (.0412, .0058), (.0445, .0052), (.0445, 0)], s, ax, 24, 'black_plastic'), box(s + V((-.0500, 0, 0)), (.0110, .0062, .0008), 'zinc', .0002))

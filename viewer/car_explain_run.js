@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import * as M from './electrical.js?v=2';
 import {Fx, Path, glass, helix, loop, clamp, mix, soft, part, mod, V, INK, lerp3, add3} from './car_explain_fx.js?v=2';
-import {LIST, FILES} from './car_explain.js?v=2';
+import {LIST, FILES} from './car_explain.js?v=3';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), set = (el, t) => { if (el && el._t !== t) el.textContent = el._t = t; };
 const CSS = `.app.explaining,.app.explaining.pick{grid-template-columns:minmax(0,1fr)} .explaining .left,.explaining .side,.explaining .tip{display:none!important} .explaining .stage{grid-column:1;grid-row:1/-1}

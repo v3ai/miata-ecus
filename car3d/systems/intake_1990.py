@@ -79,7 +79,7 @@ b_manifold()
 part('in_manifold_gasket', plate(flange_outline(-.0008), .0011, (PX - .00055, 0, 0), Y, Z, [port_oval(y, .0262, .0162) for y in CYL_Y] + [(y, z, .0045) for y, z in FB] + [round_poly([((a + b) / 2 - .008, PZ - .007), ((a + b) / 2 + .008, PZ - .007), ((a + b) / 2 + .008, PZ + .004), ((a + b) / 2 - .008, PZ + .004)], .003) for a, b in zip(CYL_Y, CYL_Y[1:])], 'gasket', .0001))
 part('in_manifold_bolts', *[o for k, (y, z) in enumerate(FB) for o in (([nut((PX - .0148, y, z), -X, .008), cyl((PX + .016, y, z), (PX - .028, y, z), .004, 'zinc_yellow', 12), ring((PX - .0152, y, z), X, .0085, .0042, .001, 'zinc_yellow', 20, .0002)]) if k in (0, 4) else [bolt((PX - .0148, y, z), -X, .008, .030)])])
 def b_brace():      # support from the front runners down to the block: a tapering alloy casting with a rib
-    y1 = yy(.2505); P = smooth_path([(FOOT.x, FOOT.y, .5515), (-.252, .064, .528), (-.205, .082, .496), (-.150, .108, .488), (-.105, y1 - .004, .508), (-.068, y1, .533)], 5); n = len(P) - 1; sec = []
+    y1 = yy(.2505); P = smooth_path([(FOOT.x, FOOT.y, .5515), (-.252, .064, .528), (-.205, .082, .503), (-.150, .108, .498), (-.105, y1 - .004, .513), (-.068, y1, .533)], 5); n = len(P) - 1; sec = []
     for i, p in enumerate(P):
         t = i / n; T = (P[min(i + 1, n)] - P[max(i - 1, 0)]).normalized(); N = Y.cross(T).normalized(); w = .024 - .006 * math.sin(math.pi * t); d = .005 + .012 * max(0, math.sin(math.pi * t)) ** .7; q = .0042
         sec.append([p + Y * a + N * b for a, b in ((-w, 0), (w, 0), (w, d), (w - q, d), (w - q, q), (-w + q, q), (-w + q, d), (-w, d))])

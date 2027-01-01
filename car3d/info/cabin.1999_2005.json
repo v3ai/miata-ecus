@@ -2583,7 +2583,8 @@
    "fails": "The leather dries and splits along the seams.",
    "with": [
     "ca_shift_knob",
-    "ca_shift_plate"
+    "ca_shift_plate",
+    "ca_shift_boot_2"
    ],
    "off": [
     0.0,
@@ -2593,7 +2594,7 @@
    "step": 3,
    "sure": "photos",
    "ride": "gb_lever",
-   "notes": "It rides on the lever as a whole; in the car its lower edge stays in the frame.",
+   "notes": "The leather is divided into seven rings here. The uppermost goes with the lever, the lowest stays in the frame, and those between follow with a part of its movement.",
    "specs": []
   },
   "ca_shift_knob": {
@@ -2622,7 +2623,8 @@
    "how": "It holds the edge of the boot and is clipped and screwed into the foot of the centre panel's frame from below. The boot can only be changed with the console off.",
    "with": [
     "ca_shift_boot",
-    "ca_console"
+    "ca_console",
+    "ca_shift_boot_7"
    ],
    "off": [
     0.0,

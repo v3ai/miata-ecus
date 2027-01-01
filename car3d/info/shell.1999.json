@@ -150,8 +150,8 @@
   "sh_under_cover": {
    "name": "Under cover",
    "group": "Body: covers and braces",
-   "what": "The black plastic tray below the radiator, shaped to the new nose.",
-   "how": "It leads the air through the radiator instead of under the car, and keeps water off the belts. The openings let warm air and spilled oil out.",
+   "what": "The large black plastic tray under the front of the engine.",
+   "how": "It closes the engine bay from below, from the radiator back to the steering rack. It leads the air out of the bay and keeps water off the belts. Through the round opening one reaches the radiator’s drain plug. Outline and place come from photos of the car’s underside; the heights are estimates.",
    "off": [
     0,
     0,
@@ -161,7 +161,8 @@
    "sure": "photos",
    "with": [
     "sh_front_member",
-    "sh_splash_engine"
+    "sh_splash_engine",
+    "sh_air_plate"
    ],
    "fails": "Often missing after repairs. Then the engine can run hot in slow traffic."
   },
@@ -408,10 +409,10 @@
    ]
   },
   "sh_cross_member_4": {
-   "name": "Boot cross member",
+   "name": "Wall behind the fuel tank",
    "group": "Body: rear",
-   "what": "A beam under the boot floor between tank and spare wheel well.",
-   "how": "It ties both rear side members together behind the axle. The well is longer than before, so the beam stands further forward.",
+   "what": "A low cross wall of sheet under the boot floor, between tank and spare wheel well.",
+   "how": "It stiffens the floor where the hump over the tank drops into the deep well. The well is longer than before, so there is room only for a narrow wall.",
    "off": [
     0,
     0,

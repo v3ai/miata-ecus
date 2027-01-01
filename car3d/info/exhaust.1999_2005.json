@@ -629,7 +629,7 @@
   "ex_tank_lower": {
    "name": "Fuel tank, lower half",
    "group": "Fuel tank",
-   "what": "Lower half of the steel tank with one deep pocket on the left. On the right, where the older tank had a second pocket, the charcoal canister hangs.",
+   "what": "Tray with the lower flange of the steel tank and one deep pocket on the left. On the right, where the older tank had a second pocket, the charcoal canister hangs.",
    "how": "Fuel runs forward down the slope to the sump, so the pump finds it even when the tank is nearly empty. There, between the axles, the weight of the fuel changes the balance of the car little. There are no straps: bolts through the flange hold the tank to the body.",
    "fails": "Rust starts on the flange where dirt lies. To take the tank out, silencer and power plant frame come off and the rear crossmember is lowered.",
    "specs": [
@@ -645,8 +645,8 @@
     ],
     [
      "Volume of this model",
-     "about 39 litres: the shape beside the shaft is read from drawings",
-     "computed from the model"
+     "46.8 litres, measured on the outside; the book says 48, and no source shows where the rest sits",
+     "computed from the model; outline from a picture of a new tank and Mazda’s side elevation of 1995"
     ]
    ],
    "with": [
@@ -666,10 +666,10 @@
    "sure": "photos"
   },
   "ex_tank_plates": {
-   "name": "Tank bolts and plates",
+   "name": "Tank bolts",
    "group": "Fuel tank",
-   "what": "M8 bolts through the tank flange, the front ones with small steel plates under their heads.",
-   "how": "The plates spread the force of the bolts, so the thin flange does not bend. The bolts go up into nuts in the body.",
+   "what": "Five M8 bolts through the edge of the tank’s flange: two in front, three behind.",
+   "how": "They go up into nuts in the body and carry the whole weight of tank and fuel.",
    "specs": [
     [
      "Tightening torque",
@@ -686,7 +686,7 @@
     -1.0
    ],
    "step": 4,
-   "sure": "estimate"
+   "sure": "photos"
   },
   "ex_tank_insulator": {
    "name": "Tank heat shield, inner sheet",
@@ -1334,7 +1334,7 @@
   "ex_filler_hose": {
    "name": "Filler hose",
    "group": "Fuel filler",
-   "what": "Thick rubber hose between the tank and the filler neck, with a screw clamp at each end.",
+   "what": "Thick rubber hose from the stub at the tank’s left rear corner over the frame rail to the filler neck, with a screw clamp at each end.",
    "how": "The tank is bolted to the floor and the neck to the wing. The hose takes up the movement between them.",
    "fails": "It hardens and cracks with age, and the car smells of petrol after filling up.",
    "specs": [
@@ -1356,7 +1356,7 @@
     -1.0
    ],
    "step": 3,
-   "sure": "photos"
+   "sure": "estimate"
   },
   "ex_filler_valve": {
    "name": "One-way valve in the filler",

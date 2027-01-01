@@ -101,7 +101,7 @@
   "co_rad_foam": {
    "name": "Foam strips of the radiator",
    "group": "Radiator",
-   "what": "Two strips of soft foam along the top and bottom tank.",
+   "what": "Two strips of soft foam along the top and bottom tank. The lower one bends forward in the middle to leave room for the drain plug.",
    "how": "They close the gap between the radiator and the body panel in front of it, so that the air from the nose has to go through the fins and not round them.",
    "fails": "Old foam crumbles away. The engine then runs a little hotter in slow traffic.",
    "with": [
@@ -135,8 +135,8 @@
   "co_rad_drain": {
    "name": "Drain plug",
    "group": "Radiator",
-   "what": "Plastic wing plug at the rear of the bottom tank, near the car's right end.",
-   "how": "Turned out by hand it opens the lowest point of the radiator, so that the old coolant runs out. A rubber ring seals it, so it needs only hand force.",
+   "what": "Plastic screw plug in the middle of the bottom tank, turned in from below. Its flat round head has a cross slot for a screwdriver.",
+   "how": "Turned out from under the car it opens the lowest point of the radiator, so that the old coolant runs out. A rubber ring seals it, so it needs very little force.",
    "fails": "Forced too hard, the plastic thread strips.",
    "specs": [
     [
@@ -150,8 +150,8 @@
    ],
    "off": [
     0,
-    1,
-    0
+    0,
+    -1
    ],
    "step": 1,
    "sure": "photos"

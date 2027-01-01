@@ -3561,7 +3561,8 @@
    "how": "It presses the edge of the boot against the console from below with four screws. The boot can only be changed with the console off.",
    "with": [
     "ca_shift_boot",
-    "ca_console"
+    "ca_console",
+    "ca_shift_boot_7"
    ],
    "off": [
     0.0,
@@ -3579,7 +3580,8 @@
    "fails": "The leather dries and splits along the seams.",
    "with": [
     "ca_shift_knob",
-    "ca_shift_plate"
+    "ca_shift_plate",
+    "ca_shift_boot_2"
    ],
    "off": [
     0.0,
@@ -3589,7 +3591,305 @@
    "step": 3,
    "sure": "photos",
    "ride": "gb_lever",
-   "notes": "It rides on the lever as a whole; in the car its lower edge stays in the frame."
+   "notes": "The leather is divided into seven rings here. The uppermost goes with the lever, the lowest stays in the frame, and those between follow with a part of its movement."
+  },
+  "ca_shift_boot_2": {
+   "name": "Gear lever boot, upper fold",
+   "group": "Console",
+   "what": "It lies round the collar and takes most of the movement.",
+   "how": "Leather cannot stretch much, so the boot has more of it than the opening needs. The folds give the lever its way.",
+   "with": [
+    "ca_shift_boot",
+    "ca_shift_boot_3"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "shift_x",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      -5.833,
+      5.833
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "shift_y",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      12.358,
+      -12.358
+     ]
+    }
+   ]
+  },
+  "ca_shift_boot_3": {
+   "name": "Gear lever boot, second fold",
+   "group": "Console",
+   "what": "A deep fold in the middle of the boot. It opens on one side and closes on the other when a gear is chosen.",
+   "how": "Leather cannot stretch much, so the boot has more of it than the opening needs. The folds give the lever its way.",
+   "with": [
+    "ca_shift_boot_2",
+    "ca_shift_boot_4"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "shift_x",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      -4.667,
+      4.667
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "shift_y",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      9.887,
+      -9.887
+     ]
+    }
+   ]
+  },
+  "ca_shift_boot_4": {
+   "name": "Gear lever boot, third fold",
+   "group": "Console",
+   "what": "A deep fold in the middle of the boot. It opens on one side and closes on the other when a gear is chosen.",
+   "how": "Leather cannot stretch much, so the boot has more of it than the opening needs. The folds give the lever its way.",
+   "with": [
+    "ca_shift_boot_3",
+    "ca_shift_boot_5"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "shift_x",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      -3.5,
+      3.5
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "shift_y",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      7.415,
+      -7.415
+     ]
+    }
+   ]
+  },
+  "ca_shift_boot_5": {
+   "name": "Gear lever boot, fourth fold",
+   "group": "Console",
+   "what": "A deep fold in the middle of the boot. It opens on one side and closes on the other when a gear is chosen.",
+   "how": "Leather cannot stretch much, so the boot has more of it than the opening needs. The folds give the lever its way.",
+   "with": [
+    "ca_shift_boot_4",
+    "ca_shift_boot_6"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "shift_x",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      -2.333,
+      2.333
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "shift_y",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      4.943,
+      -4.943
+     ]
+    }
+   ]
+  },
+  "ca_shift_boot_6": {
+   "name": "Gear lever boot, lower fold",
+   "group": "Console",
+   "what": "The fold next to the edge; it moves only a little.",
+   "how": "Leather cannot stretch much, so the boot has more of it than the opening needs. The folds give the lever its way.",
+   "with": [
+    "ca_shift_boot_5",
+    "ca_shift_boot_7"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece.",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "shift_x",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      -1.167,
+      1.167
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "shift_y",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      1.088,
+      0.452
+     ],
+     "deg": [
+      2.472,
+      -2.472
+     ]
+    }
+   ]
+  },
+  "ca_shift_boot_7": {
+   "name": "Gear lever boot, edge",
+   "group": "Console",
+   "what": "The edge of the leather, held in the frame.",
+   "how": "It stays still while the folds above it follow the lever, so the opening in the console is closed in every gear.",
+   "with": [
+    "ca_shift_boot_6",
+    "ca_shift_plate"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "notes": "Where one ring ends and the next begins is chosen for the movement; the real boot is one piece."
   },
   "ca_shift_knob": {
    "name": "Gear knob",

@@ -1055,57 +1055,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_alt": {
-   "name": "Alternator, control plug plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: alternator, control plug.",
-   "how": "Wires in it: grey, grey with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "co_alt_terminals"
-   ],
-   "off": [
-    -0.892,
-    0.0,
-    0.451
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_altb": {
-   "name": "Alternator, output cable eyes",
-   "group": "Plugs",
-   "what": "The cable eyes of the harness for: alternator, output.",
-   "how": "Wires in it: white. Bolted under a nut; take the battery off before touching it.",
-   "with": [
-    "co_alt_terminals"
-   ],
-   "off": [
-    -0.892,
-    0.0,
-    0.451
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_antenna": {
-   "name": "Power antenna plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: power antenna.",
-   "how": "Wires in it: black, grey with a black stripe, blue with a red stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "li_ant_plug"
-   ],
-   "off": [
-    -0.6,
-    0.0,
-    0.8
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_bagsw": {
    "name": "Switch for the passenger’s air bag plug",
    "group": "Plugs",
@@ -1447,12 +1396,12 @@
    "what": "The black plug of the harness for: left fog light.",
    "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
-    "li_fog_bulb_l"
+    "li_fog_housing_l"
    ],
    "off": [
     0.0,
-    0.981,
-    0.196
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1464,12 +1413,12 @@
    "what": "The black plug of the harness for: right fog light.",
    "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
-    "li_fog_bulb_r"
+    "li_fog_housing_r"
    ],
    "off": [
     0.0,
-    0.981,
-    0.196
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1594,42 +1543,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_mirl": {
-   "name": "Left mirror motor plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: left mirror motor.",
-   "how": "Wires in it: brown with a yellow stripe, brown with a black stripe, light green. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "gl_mirror_base_l"
-   ],
-   "off": [
-    -0.408,
-    -0.408,
-    -0.816
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "ride": "door_l",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_mirr": {
-   "name": "Right mirror motor plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: right mirror motor.",
-   "how": "Wires in it: brown with a black stripe, brown, light green with a red stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "gl_mirror_base_r"
-   ],
-   "off": [
-    0.408,
-    -0.408,
-    -0.816
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "ride": "door_r",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_o2f": {
    "name": "Front oxygen sensor plug",
    "group": "Plugs",
@@ -1698,59 +1611,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_spkl": {
-   "name": "Left door speaker plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: left door speaker.",
-   "how": "Wires in it: yellow with a red stripe, yellow with a black stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "tr_door_speaker_l"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "ride": "door_l",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_spkr": {
-   "name": "Right door speaker plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: right door speaker.",
-   "how": "Wires in it: yellow with a green stripe, green. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "tr_door_speaker_r"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "ride": "door_r",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_sw_bup": {
-   "name": "Reversing light switch plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: reversing light switch.",
-   "how": "Wires in it: black, red with a yellow stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "gb_switch_reverse"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_sw_clutch": {
    "name": "Clutch switch plug",
    "group": "Plugs",
@@ -1768,23 +1628,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_sw_neutral": {
-   "name": "Neutral switch plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: neutral switch.",
-   "how": "Wires in it: black, violet. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "gb_switch_neutral"
-   ],
-   "off": [
-    -0.958,
-    0.0,
-    0.287
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_vics": {
    "name": "Intake runner solenoid plug",
    "group": "Plugs",
@@ -1797,23 +1640,6 @@
     -0.8,
     0.6,
     0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_washer": {
-   "name": "Washer pump plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: washer pump.",
-   "how": "Wires in it: black, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_wash_pump"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -3927,7 +3753,7 @@
    "name": "ABS hydraulic unit plug",
    "group": "Plugs",
    "what": "The black plug of the harness for: ABS hydraulic unit.",
-   "how": "Wires in it: white with a red stripe, green, black, red with a yellow stripe, blue with an orange stripe, violet, red with a blue stripe, yellow with a black stripe, light green with a red stripe, yellow with a red stripe, yellow with a green stripe, brown, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "how": "Wires in it: white with a red stripe, green, black, red with a yellow stripe, blue with an orange stripe, violet, red with a blue stripe, yellow with a black stripe, light green with a red stripe, yellow with a red stripe, yellow with a green stripe, brown, black with a blue stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
     "op_abs_cover"
    ],
@@ -3935,57 +3761,6 @@
     0.0,
     -1.0,
     0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "op_abs_p_abssfl": {
-   "name": "Left front wheel speed sensor plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: left front wheel speed sensor.",
-   "how": "Wires in it: red, white. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "op_abs_sensor_fl"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "op_abs_p_abssfr": {
-   "name": "Right front wheel speed sensor plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: right front wheel speed sensor.",
-   "how": "Wires in it: orange, yellow. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "op_abs_sensor_fr"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "op_abs_p_abssrl": {
-   "name": "Left rear wheel speed sensor plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: left rear wheel speed sensor.",
-   "how": "Wires in it: brown with a red stripe, light green. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "op_abs_sensor_rl"
-   ],
-   "off": [
-    0.0,
-    0.196,
-    0.981
    ],
    "step": 2,
    "sure": "estimate",
@@ -4000,9 +3775,9 @@
     "op_abs_sensor_rr"
    ],
    "off": [
-    0.0,
-    0.196,
-    0.981
+    0.72,
+    -0.47,
+    0.51
    ],
    "step": 2,
    "sure": "estimate",
@@ -4024,27 +3799,6 @@
    "step": 2,
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "op_abs_p_washera": {
-   "name": "Washer pump of cars with ABS plug",
-   "group": "Plugs",
-   "what": "The black plug of the harness for: washer pump of cars with ABS.",
-   "how": "Wires in it: black, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "op_abs_wash_pump"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain.",
-   "fr": [
-    "el_p_washer",
-    "el_w_wsh_3"
-   ]
   },
   "op_abs_w_ab_1": {
    "name": "Air bag supply wire, blue with a white stripe",

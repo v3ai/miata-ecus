@@ -394,7 +394,7 @@ def outward():
     dy = lambda y: -max(0., .002 + .054 * (.183 - max(y, -.150))) * clamp((.222 - y) / .03); sm = lambda t: t * t * (3 - 2 * t)
     fx = lambda x, a=-.108, w=.038, e=-.340, v=.030: sm(clamp((a - x) / w)) if x > -.250 else clamp((x - e) / v)
     whole = ('in_tb_', 'in_bac_', 'in_tps', 'in_xover_clamp_tb'); near = ('in_cable_bracket', 'in_vics_can', 'in_vics_diaphragm', 'in_vics_spring', 'in_vtcs_can', 'in_vtcs_diaphragm', 'in_vtcs_spring', 'in_vtcs_delay', 'in_chamber_stay', 'in_iat')
-    stay = ('in_inj', 'in_rail', 'in_fuel', 'in_hose_fuel', 'in_coil', 'in_lead', 'in_box', 'in_maf', 'in_duct', 'in_purge', 'in_catch', 'in_boost', 'in_sol_bracket', 'in_vtcs_switch', 'in_turbo', 'in_wastegate', 'in_oil', 'in_ic', 'in_air_pipe_1', 'in_air_pipe_2', 'in_air_pipe_3', 'in_air_pipe_4', 'in_air_pipe_5', 'in_air_hose_7', 'in_hose_wastegate', 'in_hose_breather', 'in_hose_oil')
+    stay = ('in_inj', 'in_rail', 'in_fuel', 'in_hose_fuel', 'in_coil', 'in_lead', 'in_box', 'in_maf', 'in_duct', 'in_purge', 'in_catch', 'in_boost', 'in_sol_bracket', 'in_vtcs_switch', 'in_turbo', 'in_wastegate', 'in_oil', 'in_ic', 'in_air_pipe_1', 'in_air_pipe_2', 'in_air_pipe_3', 'in_air_pipe_4', 'in_air_pipe_5', 'in_air_hose_7', 'in_hose_wastegate', 'in_hose_breather', 'in_hose_oil', 'in_hose_tank_vapour')
     low = ('in_air_clamps', 'in_air_hose_8'); done = []
     for k, o in PARTS.items():
         if k.startswith(stay): continue

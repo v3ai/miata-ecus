@@ -186,20 +186,22 @@ drop('ex_shield_silencer'); part('ex_shield_silencer', tray(msn, 72, 34, sub=0),
 
 # ================================================================= fuel tank: only the left sump is left, the charcoal canister hangs where the right one was
 drop('ex_tank_lower', 'ex_tank_baffle_r', 'ex_check_valve', 'ex_hose_vapor', 'ex_hose_evap_tank', 'ex_line_evap', 'ex_hose_filter_out', 'ex_filler_hose')
-low = loft([rr(*s) for s in lowS] + skin_(lowS)[::-1], TK, closed=True); flg = tilt(plate(fo, .0016, (0, 0, 0), X, Y, [r0(.3110, 1.7975, 2.2390, .056)] + [(x, y, .0045) for x, y in TB], TK, .0004), FZ)
-pan = tilt(plate(r0(.2902, 1.8078, 2.2032, .045), .0011, (0, 0, -.0032), X, Y, [[(p.x, p.y) for p in lobe(0, 5)]], TK, .0002), FZ)
+low = loft([rbt(*s) for s in lowS[:3]] + skin_(lowS[:3])[::-1], TK, closed=True); flg = tilt(plate(fo, .0008, (0, 0, -.0004), X, Y, [b0(.3175, 1.8155, 2.2895, .056)] + [(x, y, .0045) for x, y in TB], TK, .0002), FZ)
+pan = tilt(plate(b0(.2982, 1.8178, 2.2562, .045), .0011, (0, 0, -.0032), X, Y, [[(p.x, p.y) for p in lobe(0, 5)]], TK, .0002), FZ)
 sump = [loft([lobe(0, i) for i in range(6)] + [lobe(0, i, .001) for i in range(5, 0, -1)] + [[p + Z * .0010 for p in lobe(0, 0, .001)]], TK, cap=False), fan(lobe(0, 0)), fan(lobe(0, 0, .001), .0010)]
-part('ex_tank_lower', corner(low), pan, *sump, flg, corner(rimz(lowS[-1], ((-.0008, -.002), (-.0008, .0080), (.0002, .0080)))), corner(rimz(lowS[4], ((-.001, -.002), (.0004, .0010), (.0034, .0010), (.0048, -.002)))), lathe([(0, 0), (0, .0095), (-.004, .0095), (-.0055, .008), (-.0055, 0)], (.17, 1.892, .2710), (0, -.29, .957), 6, 'zinc_yellow'), ring((.17, 1.892, .2716), (0, -.29, .957), .0125, .006, .0016, 'copper', 28))
+part('ex_tank_lower', low, pan, *sump, flg, lathe([(0, 0), (0, .0095), (-.004, .0095), (-.0055, .008), (-.0055, 0)], (.17, 1.892, .2622), (0, -.204, .979), 6, 'zinc_yellow'), ring((.17, 1.892, .2628), (0, -.204, .979), .0125, .006, .0016, 'copper', 28))
 part('ex_tank_baffle_r', baf(-.205, False))
 # heat insulator: two sheets one inside the other, a bowl round the sump above the exhaust pipe, flat to the right above the canister
+_xs = [-.322 + .352 * k / 18 for k in range(18)] + [.030 + .004 * k for k in range(5)] + [.0485 + .002 * k for k in range(18)] + [.088 + .182 * k / 10 for k in range(11)] + [.274 + .004 * k for k in range(12)]; _xs = _xs[::-1]
 def insu(g):
+    sm = lambda w: (w := max(0, min(1, w))) * w * (3 - 2 * w)
     def f(s, t):
-        x = .318 - .640 * s; y = 1.7930 + .2185 * t; hi = FZ(y) - .0100 - g; lo = .2600 + (y - 1.856) * .30 - .0060 - g; xl = lambda e: max(0, min(1, (x - .046 + g * .5) / e, (.291 + g * .3 - x) / e)); yl = max(0, min(1, (y - (1.8070 - g * .5)) / .016, (2.006 + g * .5 - y) / .022)); w = min(xl(.012), yl); w = w * w * (3 - 2 * w)
-        lo = max(lo, .2460 - g); return V((x, y, hi + (lo - hi) * w))
+        x = _xs[round(s * (len(_xs) - 1))]; y = 1.7930 + .2270 * t; hi = FZ(y) - .0100 - g; near = sm((y - 1.948) / .024); w = sm(min((x - .046 - .0165 * near + g * .5) / (.012 - .008 * near), (.291 + g * .3 - x) / .012, (y - (1.8070 - g * .5)) / .016))
+        lo = max(.2525 + (y - 1.842) * .2087 - .0074 - g, .2460 - g, .3010 + (y - 1.9885 - g * .9) / .523); return V((x, y, hi + (min(lo, hi) - hi) * w))
     return f
 IH = [(.302, 1.7965), (-.110, 1.7965)]
-for k, g in (('ex_tank_insulator', .0), ('ex_tank_insulator_outer', .0060)): part(k, cut(tray(insu(g), 88, 34, .0009, 'zinc'), cyl((.2450, 1.7740, .3090), (.3300, 1.8540, .2550), .0100, 'zinc', 24)))          # slot for the cable of the parking brake
-part('ex_tank_insulator_bolts', *[bolt(V((x, y, FZ(y) - .0172)), -Z, .006, .018) for x, y in ((.306, 1.930), (.306, 2.003), (-.306, 1.830), (-.306, 2.003))])
+for k, g in (('ex_tank_insulator', .0), ('ex_tank_insulator_outer', .0060)): part(k, cut(tray(insu(g), len(_xs) - 1, 44, .0009, 'zinc'), cyl((.2450, 1.7740, .3090), (.3300, 1.8540, .2550), .0100, 'zinc', 24)))          # slot for the cable of the parking brake
+part('ex_tank_insulator_bolts', *[bolt(V((x, y, FZ(y) - .0172)), -Z, .006, .018) for x, y in ((.306, 1.930), (.306, 2.003), (-.306, 1.900), (-.306, 2.003))])
 
 # ---------------------------------------------------------------- charcoal canister with its valves, hung below the insulator on the right
 CSL = .2531; CB = V((-.2350, 1.9350, FZ(1.9350) - .0665)); cw, cd_, ch = .090, .070, .0400          # middle; half length across the car, half depth, half height
@@ -222,16 +224,16 @@ def qc(at, d, r=.0042, mt='black_plastic'):          # quick connector at the en
     return [box(at + d * .003, (.0135, .017, .0135), mt, .0025, 2, rot=R), cyl(at - d * .017, at - d * .005, r + .0020, mt, 18, bevel=.0008), box(at + d * .0025 + w_ * .0068, (.0070, .0110, .0024), 'white_plastic', .0006, 1, rot=R)] + [ring(at - d * (.0125 + .003 * k), d, r + .0026, r + .0012, .0016, mt, 18, .0003) for k in range(3)]
 ph = lambda pts, r=.0042, n=8: tube(smooth_path(pts, n), r, 'black_plastic', 14, wall=.0010)          # hard plastic hose
 # ---------------------------------------------------------------- valves on the tank: rollover valve (as before), pressure control valve, pressure sensor
-TV = top(-.0935, 1.9760); tm = Matrix.Translation(TV) @ TR.to_4x4()
+TV = top(-.1380, 1.9750, .0100); tm = Matrix.Translation(TV) @ TR.to_4x4()
 put(tm, part('ex_tpcv', lathe([(.0060, 0), (.0060, .0098), (.0085, .0125), (.0165, .0130), (.0175, .0150), (.0205, .0150), (.0215, .0125), (.0265, .0110), (.0280, .0080), (.0280, 0)], (0, 0, 0), Z, 32, 'black_plastic'), tube([(-.008, 0, .0098), (-.030, 0, .0098)], .0038, 'black_plastic', 14, wall=.0010), tube([(.002, .008, .0098), (.002, .028, .0098)], .0038, 'black_plastic', 14, wall=.0010), box((0, .0030, .0030), (.018, .034, .0022), 'steel_dark', .0005, 2), bolt((0, .0165, .0042), Z, .004, .008)))
-TS = top(-.0680, 2.0560); ts = Matrix.Translation(TS) @ TR.to_4x4()
+TS = top(-.0550, 1.9900); ts = Matrix.Translation(TS) @ TR.to_4x4()
 put(ts, part('ex_tank_pressure_sensor', box((0, 0, .0135), (.024, .030, .013), 'black_plastic', .0020, 2), cyl((0, 0, 0), (0, 0, .008), .0060, 'black_plastic', 18), ring((0, 0, .0012), Z, .0105, .0058, .0024, 'rubber', 28, .0006), box((-.020, 0, .0140), (.018, .015, .0105), 'black_plastic', .0015, 2), *[box((-.0292, y, .0140), (.0030, .0009, .0022), 'brass', 0, 1) for y in (-.0045, 0, .0045)]))
 if YEAR > 2004: drop('ex_tank_pressure_sensor')          # 2005: the air pump tests the tank; no pressure sensor in the location drawing nor among the computer's places
 vp = lambda M, p: M @ V(p)
 part('ex_hose_vapor', fuel_hose([VV + X * -.018 + tn * .010, VV + X * -.034 + tn * .010, vp(tm, (.0045, .034, .0092)), vp(tm, (.002, .028, .0098)), vp(tm, (.002, .012, .0098))], .0058))
 drop('ex_hose_evap_front'); te_, td_ = TOP['evap']; part('ex_line_evap', ln(LN['evap'][:-1] + smooth_path([te_, te_ + td_ * .040, V((-.3400, .0900, .5690)), V((-.3370, .0300, .5700)), V((-.3370, .0140, .5700))], 6), .0040), ln(fillet_path([(LX['evap'], 1.6575, LZ), (-.2970, 1.676, LZ), (-.2970, 1.693, LZ), (-.316, 1.745, .205), (-.322, 1.775, .222)], .016, 6), .0040)); ev = V((-.322, 1.775, .222))
 part('ex_hose_purge', fuel_hose([ev + V((.004, -.020, -.0110)), ev, (-.3440, 1.812, .2440), (-.3580, 1.858, .272), (-.364, 1.902, .315), NE['purge'] - X * .012, NE['purge'], NE['purge'] + X * .018], .0066))
-part('ex_hose_evap_tank', fuel_hose([NE['tank'] + X * .018, NE['tank'], (-.3500, 1.891, .3165), (-.3330, 1.862, .3230), (-.3280, 1.830, .3290), (-.3310, 1.795, .3420), (-.3300, 1.7795, .3600), (-.3260, 1.792, .400), (-.3230, 1.822, .450), (-.3200, 1.849, .500), (-.3130, 1.868, .528), (-.3035, 1.896, .5510), (-.2890, 1.928, .5670), (-.2600, 1.957, .5850), (-.190, 1.9720, .5905), vp(tm, (-.042, 0, .0098)), vp(tm, (-.028, 0, .0098)), vp(tm, (-.012, 0, .0098))], .0062))
+part('ex_hose_evap_tank', fuel_hose([NE['tank'] + X * .018, NE['tank'], (-.3500, 1.891, .3165), (-.3330, 1.862, .3230), (-.3280, 1.830, .3290), (-.3310, 1.795, .3420), (-.3300, 1.7795, .3600), (-.3260, 1.792, .400), (-.3230, 1.822, .450), (-.3190, 1.832, .500), (-.3085, 1.838, .530), (-.3085, 1.838, .562), (-.3050, 1.862, .5895), (-.2920, 1.895, .6115), (-.2680, 1.947, .6235), (-.2400, 1.9690, .6245), (-.2050, 1.9725, .6246), vp(tm, (-.042, 0, .0098)), vp(tm, (-.028, 0, .0098)), vp(tm, (-.012, 0, .0098))], .0062))
 # fresh air: drain valve, filter, chamber
 VD = V((-.398, 1.962, .3520)); vb = V((0, -.35, .94)).normalized()
 part('ex_cdcv', cyl(VD - vb * .020, VD + vb * .012, .0150, 'black_plastic', 28, bevel=.0016), cyl(VD + vb * .012, VD + vb * .022, .0105, 'black_plastic', 24, bevel=.0012), tube([VD + X * .010 - vb * .012, VD + X * .030 - vb * .012], .0070, 'black_plastic', 18, wall=.0012), tube([VD - vb * .018 - X * .004, VD - vb * .036 - X * .004], .0070, 'black_plastic', 18, wall=.0012), box(VD - X * .020 + vb * .002, (.018, .016, .013), 'black_plastic', .0015, 2),
@@ -251,25 +253,25 @@ vh('ex_hose_filter_chamber', [AF + Y * .040, AF + Y * .050, (-.410, 2.108, .289)
 
 # ---------------------------------------------------------------- fuel lines: hard plastic hoses with quick connectors; a T at the filter leads what the engine does not take to the regulator in the tank
 drop('ex_line_feed', 'ex_hose_filter_in', 'ex_hose_pump_feed'); rv = lambda p: list(reversed(p)); e_, d_ = ends['feed']; r_, rd_ = ends['ret']
-f1 = [fin + fa_ * .002, fin + fa_ * .016 + Y * .004, (-.3060, 1.7660, .296), (-.3110, 1.7700, .345), (-.3110, 1.7780, .375), (-.3110, 1.7920, .400), (-.3110, 1.8190, .450), (-.3080, 1.8460, .500), (-.2985, 1.8650, .530), (-.2890, 1.8930, .5545), (-.2750, 1.9280, .5735), (-.2300, 1.9480, .5830), (-.1700, 1.9550, .5850), (-.0900, 1.9550, .5850), (-.0500, 1.9600, .5930), (-.0250, 1.9650, .6070), e_ + d_ * .033, e_ + d_ * .004]
+f1 = [fin + fa_ * .002, fin + fa_ * .016 + Y * .004, (-.3060, 1.7660, .296), (-.3110, 1.7700, .345), (-.3110, 1.7780, .375), (-.3110, 1.7920, .400), (-.3110, 1.8190, .450), (-.3060, 1.8240, .500), (-.2985, 1.8290, .530), (-.2985, 1.8290, .562), (-.2930, 1.8550, .5860), (-.2760, 1.8880, .6070), (-.2350, 1.9120, .6200), (-.1700, 1.9185, .6225), (-.1250, 1.9200, .6225), (-.0200, 1.9580, .6340), (.0200, 1.9680, .6380), e_ + d_ * .033, e_ + d_ * .004]
 part('ex_hose_pump_feed', ph(f1), *qc(fin + fa_ * .002 * 0, -fa_), *qc(e_, -d_))
 TJ = hs + hd * .012; tj = V((0, .92, .39)); part('ex_fuel_tee', *qc(hs, -hd), cyl(TJ, TJ + hd * .020, .0062, 'black_plastic', 18, bevel=.0010), cyl(TJ + hd * .010, TJ + hd * .010 + tj * .020, .0058, 'black_plastic', 18, bevel=.0010), *[ring(TJ + hd * .010 + tj * (.013 + .003 * k), tj, .0068, .0054, .0016, 'black_plastic', 18, .0003) for k in range(2)]); bt = TJ + hd * .010 + tj * .018
 part('ex_hose_filter_out', ph([TJ + hd * .016, TJ + hd * .030, (-.262, 1.752, .2010), (-.292, 1.748, .2005), sr[-1] + sd * .012, sr[-1] + sd * .002]), *qc(sr[-1], -sd))
-part('ex_hose_regulator', ph([bt, bt + tj * .012, (-.2380, 1.8000, .2160), (-.2760, 1.7960, .2260), (-.2960, 1.7830, .2600), (-.3000, 1.7750, .300), (-.3000, 1.7720, .345), (-.3000, 1.7800, .375), (-.3000, 1.7930, .400), (-.3000, 1.8200, .450), (-.2960, 1.8470, .500), (-.2840, 1.8650, .532), (-.2740, 1.8940, .5560), (-.2560, 1.9240, .5710), (-.2100, 1.9420, .5800), (-.1500, 1.9450, .5815), (-.0850, 1.9450, .5815), (-.0400, 1.9500, .5880), (-.0100, 1.9560, .6030), r_ + rd_ * .019, r_ + rd_ * .004], .0038), *qc(r_, -rd_))
+part('ex_hose_regulator', ph([bt, bt + tj * .012, (-.2380, 1.8000, .2160), (-.2760, 1.7960, .2260), (-.2960, 1.7830, .2600), (-.3000, 1.7750, .300), (-.3000, 1.7720, .345), (-.3000, 1.7800, .375), (-.3000, 1.7930, .400), (-.3000, 1.8200, .450), (-.2950, 1.8310, .500), (-.2885, 1.8380, .530), (-.2885, 1.8380, .562), (-.2770, 1.8560, .5860), (-.2600, 1.8800, .6080), (-.2130, 1.8990, .6195), (-.1500, 1.9040, .6215), (-.1000, 1.9120, .6215), (-.0150, 1.9430, .6320), (.0300, 1.9480, .6350), r_ + rd_ * .019, r_ + rd_ * .004], .0038), *qc(r_, -rd_))
 RG = lambda a, b, c: L(PMX + .030 + a, .006 + b, .500 + c); gx = X
 part('ex_regulator', lathe([(.008, 0), (.008, .0070), (.012, .0072), (.012, .0165), (.0205, .0170), (.0205, .0162), (.0130, .0158), (.0130, 0)], RG(0, 0, 0), gx, 36, 'zinc_yellow'), box(RG(.004, 0, 0), (.014, .013, .016), 'zinc', .002, 2), tube(fillet_path([RG(.004, .004, 0), RG(.004, .020, 0), RG(.004, .020, -.030)], .008, 5), .0042, 'zinc', 14, wall=.0009))
 part('ex_regulator_cap', lathe([(.0208, .0060), (.0208, .0178), (.0222, .0178), (.0250, .0150), (.0390, .0135), (.0400, .0120), (.0400, 0), (.0390, 0), (.0390, .0118), (.0380, .0125), (.0242, .0140), (.0218, .0160), (.0218, .0060)], RG(0, 0, 0), gx, 36, 'zinc_yellow'))
 part('ex_regulator_diaphragm', lathe([(.0200, 0), (.0200, .0155), (.0206, .0155), (.0206, .0080), (.0222, .0078), (.0222, 0)], RG(0, 0, 0), gx, 32, 'rubber')); part('ex_regulator_spring', spring(RG(.0226, 0, 0), RG(.0382, 0, 0), .0068, .0009, 6, 'steel', 8))
 
 # ---------------------------------------------------------------- filler: 40 mm higher over the taller rear damper, one-way valve at the lower end of the neck, breather hose
-drop('ex_filler_neck', 'ex_breather_hose'); nb = V((.506, 2.336, .6420))
-fnp = fillet_path([FC - fn * .004, FC - fn * .092, (.533, 2.462, .672), (.520, 2.405, .650), nb], .038, 9)
+drop('ex_filler_neck', 'ex_breather_hose'); nb = V((.456, 2.322, .6370))
+fnp = fillet_path([FC - fn * .004, FC - fn * .092, (.533, 2.462, .672), (.513, 2.338, .6460), nb], .034, 9)
 part('ex_filler_neck', tube(fnp, lambda t: .0265 - .0063 * min(1, max(0, (t - .08) / .22)), TK, 28, wall=.0012), lathe([(-.030, .0268), (-.004, .0300), (0, .0310), (.0015, .0295), (.0015, .0215), (-.018, .0205), (-.030, .0258)], FC - fn * .004, fn, 40, 'zinc', closed=True), lathe([(-.003, .0265), (-.003, .046), (.004, .049), (.005, .047), (-.001, .044), (-.001, .0265)], FC - fn * .042, fn, 48, TK, closed=True),
-     tube(fillet_path([FC - fn * .052 + V((-.014, -.012, 0)), FC - fn * .066 + V((-.030, -.036, 0)), (.506, 2.360, .682), (.492, 2.318, .674)], .02, 6), .0065, TK, 16, wall=.001), box((.482, 2.405, .5970), (.034, .022, .003), TK, .001, 1), box((.4975, 2.405, .6145), (.003, .022, .036), TK, .001, 1), bolt((.476, 2.405, .5987), Z, .006, .012))
-bd = (fnp[-2] - fnp[-1]).normalized(); fhp = smooth_path([nk - nd * .034, nk - nd * .002, (.420, 2.180, .6040), (.468, 2.262, .6300), nb - bd * .030, nb - bd * .002, nb + bd * .034], 7)
+     tube(fillet_path([FC - fn * .052 + V((-.014, -.012, 0)), FC - fn * .066 + V((-.030, -.036, 0)), (.510, 2.376, .692), (.503, 2.336, .6900), (.459, 2.328, .6830)], .02, 6), .0065, TK, 16, wall=.001), box((.485, 2.405, .5970), (.042, .022, .003), TK, .001, 1), box((.5045, 2.405, .6215), (.003, .022, .050), TK, .001, 1), bolt((.476, 2.405, .5987), Z, .006, .012))
+bd = (fnp[-2] - fnp[-1]).normalized(); fhp = smooth_path([nk - nd * .034, nk - nd * .002, (.270, 2.314, .5850), (.320, 2.334, .6020), (.376, 2.331, .6230), nb - bd * .030, nb - bd * .002, nb + bd * .034], 7)
 part('ex_filler_hose', tube(fhp, .0245, 'hose', 30, wall=.0035), *bigclamp(*near(fhp, nk - nd * .018), .0245), *bigclamp(*near(fhp, nb + bd * .018), .0245))
 part('ex_filler_valve', ring(nb - bd * .001, bd, .0208, .0150, .0035, 'black_plastic', 36, .0006), tube([nb - bd * .001, nb + bd * .016], .0165, 'black_plastic', 28, wall=.0014), plate(disc(.0145, 32), .0010, nb + bd * .0165, *(_frame(bd)[1:]), (), 'black_plastic', .0003), spring(nb + bd * .010 - _frame(bd)[1] * .006, nb + bd * .010 + _frame(bd)[1] * .006, .0014, .0005, 6, 'steel', 6))
-part('ex_breather_hose', fuel_hose([lerp(vt[-1], vt[-2], .9), vt[-1], (.445, 2.180, .648), (.476, 2.268, .668), V((.492, 2.318, .674)), V((.4965, 2.3325, .6768))], .0095))
+part('ex_breather_hose', fuel_hose([lerp(vt[-1], vt[-2], .9), vt[-1], (.312, 2.298, .6300), (.365, 2.320, .6560), V((.459, 2.328, .6830)), V((.4740, 2.3310, .6855))], .0095))
 b = bmesh.new(); _w = 0
-for q_ in [[rr(*s) for s in lowS + upS]] + [[lobe(0, i) for i in range(6)]]: m_ = corner(loft(q_, 'steel')); b.clear(); b.from_mesh(m_.data); _w += abs(b.calc_volume()) * 1000; bpy.data.objects.remove(m_)
+for q_ in [[rbt(*s) for s in lowS + upS[1:]]] + [[lobe(0, i) for i in range(6)]]: m_ = corner(loft(q_, 'steel')); b.clear(); b.from_mesh(m_.data); _w += abs(b.calc_volume()) * 1000; bpy.data.objects.remove(m_)
 b.free(); print('tank volume 1999-2005, litres:', round(_w, 1))

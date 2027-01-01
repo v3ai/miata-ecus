@@ -132,23 +132,18 @@ one_('sh_latch_stay', panel(S, None, [F(q_(x, z), .0045) for x in (-.022, .022) 
      panel(A_, round_poly([(-.062, .012), (-.040, .002), (.040, .002), (.062, .012), (.062, A_.vs[-1]), (.030, A_.vs[-1]), (.026, .035), (-.026, .035), (-.030, A_.vs[-1]), (-.062, A_.vs[-1])], .004, 3), [F(A_.at(s * .045, -.556 - YS), .0042) for s in (1, -1)], [], .0018, 'black_paint', 'black_paint', .03),
      *[bolt((s * .045, -.556 - YS, .5868), (0, 0, 1), .006, .014) for s in (1, -1)], *[bolt((x, -.6106 - YS, .264), (0, -1, 0), .006, .014) for x in (() if SHORT else (-.018, .018))])
 
-def tray():                                             # one flat plastic tray from the bumper to the front frame: pressed ribs like a fan, a hatch at the left rear, a round hole in front (1999 car and 2004 turbo from below)
-    xs = [-.392, -.374, -.20, 0, .20, .374, .392]; up_ = lambda x: .012 if abs(x) > .38 else 0; L_ = .0045 if YEAR > 2000 else 0; hb = -.0045 if L_ else .0045      # from 2001 the front edge lies on the lower flange of the new bumper cover
-    S = Surf([y3([(x, -.640, .2230 + up_(x)), (x, -.628, .2125 + L_ + up_(x)), (x, -.555, .2123 + L_ * .4 + up_(x)), (x, -.400, .2120 + up_(x)), (x, -.212, .2060 + up_(x)), (x, -.200, (.2060 if SHORT else .2130) + up_(x))]) for x in xs], xs, rv=[0, .006, .03, .03, .006, 0], ru=.008, up=(0, 0, -1)); at = lambda x, y: S.at(x, y - YS); B = lambda a, b, w=.016, h=.0045: bead(at(*a), at(*b), w, h)
+def tray():                                             # one flat plastic tray from the condenser to the steering rack: pressed ribs like a fan, a hatch at the left rear, a round hole in front (1999 car and 2004 turbo from below)
+    MY = lambda y: ip(y, [(-.640, -.468), (-.618, -.455), (-.560, -.355), (-.272, -.150), (-.200, -.066)])      # from the old drawing of the relief to its place: the same solved picture as 1990-97, as b99_065 and msm04r_201 show the same tray
+    xs = [-.392, -.374, -.20, 0, .20, .374, .392]; up_ = lambda x: .012 if abs(x) > .38 else 0; L_ = 0; hb = .0045
+    S = Surf([[(x, -.468, .2310), (x, -.440, .2305), (x, -.424, .2010 + up_(x)), (x, -.405, .1970 + up_(x)), (x, -.25, .1625 + up_(x)), (x, -.100, .1255 + up_(x)), (x, -.066, .1252 + up_(x))] for x in xs], xs, rv=[0, .006, .010, .02, .05, .03, 0], ru=.008, up=(0, 0, -1)); at = lambda x, y: S.at(x * .975, MY(y)); B = lambda a, b, w=.016, h=.0045: bead(at(*a), at(*b), w, h)
     f = [B((-.21, -.590), (-.075, -.590), h=hb), B((.075, -.590), (.21, -.590), h=hb), B((0, -.500), (0, -.235)), B((-.345, -.452), (-.170, -.452)), B((-.170, -.452), (-.035, -.262)), B((.170, -.452), (.035, -.262)), B((.170, -.452), (.215, -.452)), B((-.230, -.330), (-.060, -.245)), B((.205, -.330), (.060, -.245)), B((-.110, -.500), (-.060, -.500), .022), lipped(at(0, -.560), .024, h=-.004, w=.014), F(at(.295, -.375), .058, .090, .018, .0045, .008), F(at(.295, -.375), .038, .068, .012, -.0045, .008), bead(at(-.300, -.610), at(-.345, -.570), .016, hb * .9), bead(at(.300, -.610), at(.345, -.570), .016, hb * .9)]
-    H = [F(at(0, -.560), .024), F(at(0, -.618), .0042)] + [F(at(s * .340, y), .0042) for s in (1, -1) for y in (-.600, -.225)] + [F(at(.295, -.272), .0042)] + [F(at(x, -.219), .0042) for x in ((-.215, 0, .215) if SHORT else ())]
-    o = [panel(S, None, H, f, .0025, PL, PL, .05)] + [bolt(V(S.p(q)) - V((0, 0, d)), S.n(q), .006, .014 + d) for q, d in [(at(0, -.618), L_ * 2.2), (at(.295, -.272), 0)] + [(at(x, -.219), 0) for x in ((-.215, 0, .215) if SHORT else ())] + [(at(s * .340, y), L_ * 1.7 if y < -.5 else 0) for s in (1, -1) for y in (-.600, -.225)]]
+    H = [F(at(0, -.560), .024), F(at(0, -.618), .0042)] + [F(at(s * .340, y), .0042) for s in (1, -1) for y in (-.606, -.225)] + [F(at(.295, -.272), .0042)] + [F(at(x, -.219), .0042) for x in ((-.215, 0, .215) if SHORT else ())]
+    o = [panel(S, None, H, f, .0025, PL, PL, .05)] + [bolt(V(S.p(q)) - V((0, 0, d)), S.n(q), .006, .014 + d) for q, d in [(at(0, -.618), L_ * 2.2), (at(.295, -.272), 0)] + [(at(x, -.219), 0) for x in ((-.215, 0, .215) if SHORT else ())] + [(at(s * .340, y), L_ * 1.7 if y < -.5 else 0) for s in (1, -1) for y in (-.606, -.225)]]
     for s in (1, -1):
         for y in (-.55, -.40):                          # straps up to the side members
-            zb = S.p(at(s * .388, y)).z + .001; o += [panel(Surf([[(s * x, y - YS - w, z), (s * x, y - YS + w, z)] for x, w, z in ((.389, .020, zb), (.415, .018, zb + .030), (.4565, .016, .440), (.4565, .014, .478))], up=(s, 0, 0), ru=.012), t=.0025, top=PL, bot=PL), bolt((s * .4570, y - YS, .464), (s, 0, 0), .006, .012)]
+            y0_ = y; y = MY(y) + YS; zb = S.p(at(s * .388, y0_)).z + .001; o += [panel(Surf([[(s * x, y - YS - w, z), (s * x, y - YS + w, z)] for x, w, z in ((.389, .020, zb), (.415, .018, zb + .030), (.4565, .016, .440), (.4565, .014, .478))], up=(s, 0, 0), ru=.012), t=.0025, top=PL, bot=PL), bolt((s * .4570, y - YS, .464), (s, 0, 0), .006, .012)]
     return o
-one_('sh_under_cover', *tray())
-def tray_rear():                                        # Mazdaspeed: a second plate carries on from the tray to the front crossmember and covers the steering rack (msm04r_201, _203); its height follows our rack and crossmember
-    R_ = [(-.236, .2099, .270), (-.196, .2099, .270), (-.180, .2010, .266), (-.118, .1345, .252), (-.105, .1322, .250), (-.030, .1322, .236), (-.016, .1405, .232), (.020, .1405, .214)]
-    S = Surf([y3([(x * w, y, z) for y, z, w in R_]) for x in (-1, -.5, 0, .5, 1)], [-.25, -.125, 0, .125, .25], rv=[0, .008, .010, .012, .010, .008, .006, 0], up=(0, 0, -1)); at = lambda x, y: S.at(x, y - YS); H = [F(at(x, -.219), .0042) for x in (-.215, 0, .215)] + [F(at(s * .185, .006), .0052) for s in (1, -1)]
-    f = [bead(at(s * .150, -.165), at(s * .140, -.050), .016, .0035) for s in (1, -1)] + [bead(at(s * .050, -.165), at(s * .046, -.050), .016, .0035) for s in (1, -1)]
-    return [panel(S, None, H, f, .0025, PL, PL, .03)] + [bolt(S.p(at(s * .185, .006)), (0, 0, -1), .008, .012) for s in (1, -1)]
-if SHORT: one_('sh_under_cover_rear', *tray_rear())
+one_('sh_under_cover', *(under_cover() if SHORT else tray()))      # the Mazdaspeed has the older form with the cut-outs for the steering's boots (msm04r_203)
 
 # ------------------------------------------------------------------------------------------------ boot
 SPW = (.055, 2.640 - YS); WY = (2.352 - YS, 2.914 - YS); WZ = .4285          # the spare wheel lies flat (outside diameter 517 mm by its size): middle and well
@@ -156,17 +151,15 @@ wellring = lambda d: round_poly([(-WX + d, WY[0] + d * 1.2), (WX - d, WY[0] + d 
 _SP = (-.264, 2.370 - YS)                                 # the hump over the tank keeps its step on the right: tank, wall and well of the folded top are the old ones
 def rear_floor_nb():
     S = Surf([[(x, y, z) for y, z in ((1.805, T0), (2.000, T0), (2.480, T0), (2.900, .5465), (2.922, .546), (2.9255, .560))] for x in RX], RX, rv=[0, .02, .02, .02, .003, 0]); q = lambda x, y: S.at(x, y); a, y0, y1 = DOME
-    def lev(k):
-        r_ = .272 + .022 * k; yE = y1 - .104 * k; yF = _SP[1] - r_; xE = _SP[0] + math.sqrt(r_ * r_ - (yE - _SP[1]) ** 2); P = round_poly([(-a + .033 * k, y0 + .060 * k), (a - .033 * k, y0 + .060 * k), (a - .033 * k, yE), (xE, yE), (_SP[0], yF), (-a + .033 * k, yF)], [.022, .022, .022, 0, 0, .022], 6)
-        n = min(range(len(P)), key=lambda i: math.hypot(P[i][0] - xE, P[i][1] - yE)); a0 = math.atan2(yE - _SP[1], xE - _SP[0]); return P[:n + 1] + [(_SP[0] + r_ * math.cos(t), _SP[1] + r_ * math.sin(t)) for t in [a0 + (-math.pi / 2 - a0) * j / 18 for j in range(1, 18)]] + P[n + 1:]
+    lev = lambda k: dome(k, _SP)
     H = [[q(*p) for p in lev(0)], [q(*p) for p in wellring(0)]] + [F(q(s * TOWER_R[0], TOWER_R[1]), .058, .072, .034) for s in (1, -1)] + [F(q(x, y), r) for x, y, r in ((-.42, 1.90, .011), (.42, 1.90, .011), (-.41, 2.50, .009), (.41, 2.50, .009), (.41, 2.62, .011), (.41, 2.80, .006), (-.41, 2.82, .006))] + [F(q(-.300, 2.350 - YS), .015), F(q(-.300, 1.835 - YS), .0205, .0165, .008), F(q(.490, 2.405 - YS), .0034), F(q(-.400, 2.701 - YS), .0046)]
     f = [bead(q(s * .40, 1.95), q(s * .40, 2.12), .026, .005) for s in (1, -1)] + [F(q(s * .392, y), .026, .032, .010, -.003, .006) for s, y in ((-1, 2.560), (-1, 2.745), (1, 2.560), (1, 2.745))]
     o = [cut(panel(S, None, H, f, .0009, PU, US, .06), [box((-.4980, 2.697 - YS, .55), (.0800, .268, .05), PU, 0), box((.4980, 2.6695 - YS, .55), (.0800, .323, .05), PU, 0)])]      # open over the pockets of battery and bin
     R = [[(x, y, T0 + h * (HU(y) - T0)) for x, y in lev(k)] for h, k in ((0, -.04), (.02, .01), (.10, .10), (.35, .33), (.65, .62), (.88, .86), (.965, .95), (.995, 1.02), (1, 1.08))]; W = ringsheet(R, .0009, PU, US)
-    o.append(cut(W, [cyl((.24, 2.150 - YS, .593), (.36, 2.150 - YS, .593), .033, PU, 28), cyl((.24, 2.121 - YS, .622), (.36, 2.121 - YS, .622), .010, PU, 16)]))
-    B = Surf([[(x, 1.86, HU(1.86)), (x, 2.26, HU(2.26))] for x in (-.36, .36)], [-.36, .36]); b = lambda x, y: B.at(x, y); so = [b(*p) for p in round_poly([(-.120, 1.945 - YS), (.200, 1.945 - YS), (.200, 2.100 - YS), (.060, 2.100 - YS), (.040, 2.090 - YS), (-.072, 2.090 - YS), (-.120, 2.045 - YS)], [.02, .02, .03, .01, .01, .02, .02], 5)]
-    f = [bead(b(x, 1.935), b(x, ye), .024, .005) for x, ye in ((-.245, 2.030), (-.190, 2.030), (.245, 2.17))] + [bead(b(-.045, 2.135), b(.18, 2.135), .024, .005), bead(b(-.010, 2.175), b(.18, 2.175), .024, .005)]
-    o.append(panel(B, [b(*p) for p in lev(1.08)], [so] + [F(b(x, y), .003) for x, y in PCB], f, .0009, PU, US, .05))
+    o.append(cut(W, FILL()))
+    B = Surf([[(x, 1.86, HU(1.86)), (x, 2.32, HU(2.32))] for x in (-.36, .36)], [-.36, .36]); b = lambda x, y: B.at(x, y); so = [b(*p) for p in PUMPH]
+    f = [bead(b(-.262, 1.950), b(-.262, 2.010), .020, .005), bead(b(-.030, 2.165), b(.22, 2.165), .024, .005), bead(b(.005, 2.215), b(.20, 2.215), .024, .005)]
+    o.append(cut(panel(B, [b(*p) for p in lev(1.08)], [so] + [F(b(x, y), .003) for x, y in PCB], f, .0009, PU, US, .05), [cyl((-.262, 1.972 - YS, .6245), (-.172, 1.972 - YS, .6245), .0075, PU, 20)]))      # the canister hose lies half sunk in the sheet
     # flat well of the spare wheel, jack beside it: two round low places with the drains towards the tail (2004 car from below), a ring of beads under the tyre
     R = [[(x, y, z) for x, y in wellring(d)] for z, d in ((zat(S, 0, 2.7) - .0002, 0), (.5430, .0035), (.530, .006), (WZ + .030, .014), (WZ + .010, .021), (WZ + .001, .036))]; o.append(ringsheet(R, .0009, US, PU))
     y9 = 2.30; B = flat(WZ, -.36, .36, y9, 2.92); b = lambda x, y: (x, y - YS - y9); PG = [(-.115, 2.815), (.225, 2.815)]
@@ -188,9 +181,9 @@ for s_, zb_, P_ in ((-1, .3694, ((0, .6095), (.0126, .6180))), (1, WELL_L - .000
     xt_ = .6555 if s_ < 0 else .6295; fy = lambda z: 2.5668 if s_ < 0 else float(np.interp(z, (.3694, .4470, .4560, .583), (2.5668, 2.5393, 2.5118, 2.5083))); R_ = [[V((s_ * x, y - YS, z)) for x, y in ((.4530, fy(z)), (xa, fy(z)), (xa, 2.8255), (.4530, 2.8255))] for z, xa in [(zb_ + h, x) for h, x in P_] + [(z_, P_[1][1] + (xt_ - P_[1][1]) * (z_ - .382) / .201) for z_ in (.4470, .4560)] + [(.583, xt_), (.640, xt_)]]
     cut(PARTS['sh_wheelhouse_r' if s_ < 0 else 'sh_wheelhouse_l'], [fix_normals(loft(R_, PU))])
 one_('sh_jack_pocket', *jack_pocket()[:1])                   # no bracket for the jack in it any more: the jack lies beside the spare wheel
-def member4_nb():                                        # cross member between tank and well; the well is longer now, so it stands 0.17 m further forward
-    xs = [-.342, -.31, 0, .31, .342]; z = T0 - .0030; g = lambda y: y - .1645; S = Surf([[(x, g(2.436), z), (x, g(2.446), z - .001), (x, g(2.450), .492), (x, g(2.484), .492), (x, g(2.488), z - .001), (x, g(2.4955), z)] for x in xs], xs, rv=[0, .004, .010, .010, .004, 0], up=(0, 0, -1)); m = (S.vs[2] + S.vs[3]) / 2
-    return [panel(S, None, [F((x, m), .008) for x in (-.27, -.16, -.05, .05, .16, .27)], [], .0014, US, US, .06), spots(S, (-.33, .006), (.33, .006), .045, material=US)]
+def member4_nb():                                        # short wall between the tank's land and the well of the spare wheel: carries the land's rear edge
+    xs = [-.3368, 0, .3368]; b = 2.338 - YS; S = Surf([[(x, b - .010, LA(b - .010) + .0016), (x, b - .0005, LA(b) + .0020), (x, b + .0015, LA(b) + .0050), (x, b + .0020, T0 - .0050), (x, b + .0040, T0 - .0022), (x, b + .0130, T0 - .0020)] for x in xs], xs, rv=[0, .002, .003, .002, .002, 0], up=(0, 1, -.2)); m = (S.vs[2] + S.vs[3]) / 2
+    return [panel(S, None, [F((x, m), .008) for x in (-.27, -.16, -.05, .05, .16, .27)], [], .0014, US, US, .06), spots(S, (-.33, S.vs[-1] - .004), (.33, S.vs[-1] - .004), .045, material=US, side=-1)]
 one_('sh_cross_member_4', *member4_nb())
 
 def quarter_nb(s):                                       # inner side wall, longer: up to the lamp; its lower edge over the tyre is black

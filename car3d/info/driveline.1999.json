@@ -804,6 +804,72 @@
     "dr_side_gear_washer_l",
     "dr_side_gear_washer_r"
    ]
+  },
+  "dr_inner_housing_l": {
+   "name": "Inner joint housing, left",
+   "group": "Half shafts",
+   "what": "A deep steel cup with six straight grooves and a splined stub that plugs into the differential.",
+   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. The outside is bare metal, as a photo of a 2004 Mazdaspeed from below shows. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
+   "fails": "To pull it out, lever it with a short, sharp push; do not pull on the shaft, or the joint comes apart.",
+   "specs": [
+    [
+     "Balls",
+     "6",
+     "Mazda 1996 workshop manual"
+    ],
+    [
+     "Grease",
+     "75 to 95 g",
+     "Mazda 1990 workshop manual (1.6 car)"
+    ]
+   ],
+   "with": [
+    "dr_side_gear_l",
+    "dr_stub_clip_l",
+    "dr_output_seal_l",
+    "dr_inner_balls_l"
+   ],
+   "off": [
+    -0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "dr_diff_case"
+  },
+  "dr_inner_housing_r": {
+   "name": "Inner joint housing, right",
+   "group": "Half shafts",
+   "what": "A deep steel cup with six straight grooves and a splined stub that plugs into the differential.",
+   "how": "The side gear turns the stub, and the grooves push the six balls round. Because the grooves are straight, balls, cage and shaft can slide along inside the cup. That makes up for the change in length when the wheel goes up and down. A thin spring clip on the stub holds it in the differential. The outside is bare metal, as a photo of a 2004 Mazdaspeed from below shows. Some pictures in the manuals still show an older kind that is bolted to a flange with four nuts.",
+   "fails": "To pull it out, lever it with a short, sharp push; do not pull on the shaft, or the joint comes apart.",
+   "specs": [
+    [
+     "Balls",
+     "6",
+     "Mazda 1996 workshop manual"
+    ],
+    [
+     "Grease",
+     "75 to 95 g",
+     "Mazda 1990 workshop manual (1.6 car)"
+    ]
+   ],
+   "with": [
+    "dr_side_gear_r",
+    "dr_stub_clip_r",
+    "dr_output_seal_r",
+    "dr_inner_balls_r"
+   ],
+   "off": [
+    0.78087,
+    0.6247,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "dr_diff_case"
   }
  }
 }

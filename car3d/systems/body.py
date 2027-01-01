@@ -89,7 +89,14 @@ def mouth_duct():
         d = np.stack([-.035 * t * (X[:, 0] / .39), t * (.060 + .015 * w), -.016 * w * t ** 1.3 - .004 * (1 - w) * t], 1); inw = np.stack([X[:, 0] * 0, X[:, 0] * 0, w - .5], 1) * .0045; rows.append(X - N * (.0030 if t == 0 else .002) + d + wide * max(1 - t / .4, 0))
     full = [np.vstack([r, (r * [-1, 1, 1])[::-1][1:]]) for r in rows]; m = len(full[0]); vs = [tuple(p) for r in full for p in r]; fs = [(i * m + k, i * m + k + 1, (i + 1) * m + k + 1, (i + 1) * m + k) for i in range(len(rows) - 1) for k in range(m - 1)]
     o = new('duct', vs, fs, 'paint'); return o
-part('bd_bumper_cover_f', nose, mouth_duct(), smooth=50)
+def lip_tab(x, yl, zl):
+    """Painted tab of the lower lip under the black nose plate, with a hole for its bolt: place from one solved photo from below (+-20 mm), top face flush under the plate, held by the plate's bolts from below."""
+    ye, r, rows = -.5460, .012, []
+    for y in np.r_[np.linspace(yl - .005, ye - r, 12), ye - r + r * np.sin(np.linspace(.2, math.pi / 2, 8))]:
+        w = .0235 - r * (1 - math.sqrt(max(0, 1 - max(0, (y - ye + r) / r) ** 2))); u = float(np.clip((y - yl) / (-.578 - yl), 0, 1)); z = zl + (.2384 - zl) * u * u * (3 - 2 * u); rows.append([(x + k * w, y, z) for k in np.linspace(-1, 1, 9)])
+    from susp_if import _cut
+    return _cut(strip(rows, 'paint', 'lip_tab', thick=.0022), cyl((x, -.560, .20), (x, -.560, .27), .0035, seg=24))
+part('bd_bumper_cover_f', nose, mouth_duct(), *[lip_tab(s * x, y, z) for s in (1, -1) for x, y, z in ((.113, -.6110, .2323), (.329, -.6234, .2432))], smooth=50)
 blk = (lambda c: c[2] < LIP_Z and .3 < c[1] < 2.05, 'black_paint'); c_wj = seg(DFB, c_low[jf]); wj_gap = lambda q: np.where(abs(poly_dist(q, c_wj)[0]) < .0015, .0005 + .0015 * np.clip(1 - np.linalg.norm(q - DFB, axis=1) / .012, 0, 1), GAP / 2)      # the wing's joint on the sill: a fine line through the lip
 fen = cat(c_s, seg(HR, DFT), c_df, seg(DFB, c_low[jf]), c_low[:jf + 1][::-1], seg(low_f, RF), c_af[::-1], c_cf[:iNB + 1], c_nose[::-1]); both('bd_wing_f', panel('fender', fen, matfn=blk, gap=wj_gap, tie=True, fl_at=lambda q: np.where(abs(poly_dist(q, c_df)[0]) < .004, .0025, FL)))      # short return beside the door, whose front edge swings in behind it
 hnd = slot(K.OPENINGS['handle']['centre'], .1270, .0370); door_ln = cat(c_df, c_sill[i1:i2 + 1], c_dr[::-1], c_belt[::-1]); both('bd_door_skin', panel('door', door_ln, [hnd]))

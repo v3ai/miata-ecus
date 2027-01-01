@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Tries the moving explanations of viewer/car.html ("See how it works"): each one opens, all its pieces exist, it plays through all steps, the labels stay in the window
    and off each other, nothing goes wrong on the page, and afterwards the page is as it was.
-   python3 scripts/test_explain.py [key ...] [--year 1990] [--width 1100,390] [--list]      without keys: all that hold for that year. Several calls with different keys can run side by side.
+   python3 scripts/test_explain.py [key ...] [--year 1990 or 2004t] [--width 1100,390] [--list]      without keys: all that hold for that year. Several calls with different keys can run side by side.
    needs playwright with chromium; runs without a graphics card"""
 import json, argparse, functools, http.server, os, re, sys, threading
 from playwright.sync_api import sync_playwright
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = argparse.ArgumentParser(); A.add_argument('keys', nargs='*'); A.add_argument('--width', default='1100,390'); A.add_argument('--year', type=int); A.add_argument('--page', default=R + '/viewer', help='another folder with car.html'); A.add_argument('--list', action='store_true'); A = A.parse_args(); bad = []
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = argparse.ArgumentParser(); A.add_argument('keys', nargs='*'); A.add_argument('--width', default='1100,390'); A.add_argument('--year'); A.add_argument('--page', default=R + '/viewer', help='another folder with car.html'); A.add_argument('--list', action='store_true'); A = A.parse_args(); bad = []
 KEYS = re.findall(r"^  \['(\w+)', '", open(R + '/viewer/car_explain.js').read(), re.M)
 if A.list: print(' '.join(KEYS)); sys.exit()
 def ok(what, x, more=''): print('ok  ' if x else 'BAD ', what, more, flush=True); x or bad.append(what)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         errs = []; c = b.new_context(viewport={'width': w, 'height': 720 if w > 600 else 844}, has_touch=w < 600, is_mobile=w < 600); g = c.new_page(); g.set_default_timeout(150000)
         g.on('console', lambda m: (m.type == 'error' or 'explain' in m.text) and 'favicon' not in str(m.location) and errs.append(m.text[:200])); g.on('pageerror', lambda e: errs.append(str(e)[:300]))
         g.goto(URL); g.wait_for_function('window.car&&car.ready&&car.explains', polling=300); g.evaluate("async()=>{window.R=(await import((await (await fetch('car_explain.js')).text()).match(/[.][/]car_explain_run[.]js[?]v=[0-9a-z]+/)[0])).test}"); g.wait_for_function('car.idle()&&!car.pending&&Object.entries(car.C).every(([k,v])=>k!=="park_brake"||v===1||v===0)', polling=300)
-        y, there = g.evaluate('[window.carYear?.y || 1996, car.explains]'); ok(f'{w}: the year asked for is shown', y == (A.year or y), '' if y == (A.year or y) else f'{y} instead of {A.year}'); no = [k for k in A.keys if k not in there]; ok(f'{w}: this year has what was asked for', not no, ' '.join(no))
+        y, there = g.evaluate('[window.carYear?.key || "1996", car.explains]'); ok(f'{w}: the year asked for is shown', y == (A.year or y), '' if y == (A.year or y) else f'{y} instead of {A.year}'); no = [k for k in A.keys if k not in there]; ok(f'{w}: this year has what was asked for', not no, ' '.join(no))
         for k in [k for k in A.keys or there if k in there]:
             n0 = len(errs); was = g.evaluate(STATE); g.evaluate('k=>void car.explain(k)', k); g.wait_for_function('k=>R.run&&R.run.key===k&&R.run.opened', arg=k, polling=200); g.evaluate('R.run.play(false)'); no = g.evaluate(IDS); n = g.evaluate('R.run.def.steps.length'); ok(f'{k} {w}: opens, all pieces exist', not no, str(no) if no else '')
             f = [f'step {i + 1} {x}' for i in range(n) for x in g.evaluate(STEP, i)]; ok(f'{k} {w}: {n} steps, labels in the window and apart', not f, '; '.join(f[:6])); m = g.evaluate(PLAY); ok(f'{k} {w}: plays through', m == n, '' if m == n else f'{m} of {n}')

@@ -1048,7 +1048,7 @@ def boot():
             x = w * (-1 + 2 * k / 104); e = sdf(WELL, x, p.y) if p.y > 2.51 else -1; z = p.z + (WF - SH) * ss(.004, .040, e) if e > 0 else p.z; r.append(V((x, p.y, z + .012 * ss(w - .03, w, abs(x)))))
         rows.append(r)
     pn = [lathe([(0, .0105), (.0018, .0100), (.0028, .0070), (.0030, 0)], V((x, y, SH + .0030)), Z, 20, 'black_plastic') for x, y in ((-.44, 2.462), (.46, 2.44), (0, 2.462), (-.50, 2.83), (.50, 2.70), (.50, 2.86))]
-    part('tr_boot_mat', rug(rows, .0056, seed=5, on=(('sh_floor_rear', 'sh_floor_side', 'sh_wheelhouse', 'sh_tower_r', 'sh_boot_partition', 'ex_filler_hose', 'ex_breather_hose', 'ex_filler_guard', 'ex_tank_upper'), lambda p, n: p + Z * .105, .0085), holes=lambda c: (abs(c.x) > .388 and c.y > 2.785) or (-.605 < c.x < -.4265 and 2.535 < c.y < 2.808) or math.hypot(c.x + .302, c.y - 2.322) < .034 or (c.x > .470 and 2.345 < c.y < 2.440) or (c.x < -.500 and 2.410 < c.y < 2.470)), *pn, smooth=60)
+    part('tr_boot_mat', rug(rows, .0056, seed=5, on=(('sh_floor_rear', 'sh_floor_side', 'sh_wheelhouse', 'sh_tower_r', 'sh_boot_partition', 'ex_filler_hose', 'ex_breather_hose', 'ex_filler_guard', 'ex_tank_upper'), lambda p, n: p + Z * .128, .0085), holes=lambda c: (abs(c.x) > .388 and c.y > 2.785) or (-.605 < c.x < -.4265 and 2.535 < c.y < 2.808) or math.hypot(c.x + .302, c.y - 2.322) < .034 or (c.x > .470 and 2.345 < c.y < 2.440) or (c.x < -.500 and 2.410 < c.y < 2.470)), *pn, smooth=60)
     topz = curve([(2.10, .655), (2.20, .670), (2.35, .680), (2.43, .695), (2.48, .742), (2.60, .755), (2.72, .750), (2.86, .725)])
     def side(s, name):
         g = []
@@ -1120,7 +1120,7 @@ def boot():
         *[loft([[sz + X * s_ * a + Y * b * w_ + ax * (d + h_ * sin(TAU * k / 14) * .5) for b, k in ((cos(TAU * k / 14), k) for k in range(14))] for a, d, h_, w_ in ((.0035, -.0015, .0060, .0022), (.0090, .0010, .0075, .0018), (.0145, .0050, .0100, .0016), (.0185, .0085, .0080, .0014), (.0200, .0100, .0030, .0010))], 'zinc') for s_ in (1, -1)], smooth=40)
     # crank for the jack: hooked rod along the front of the floor, bent up along the lining on the left; three white clips (shell/bat97_66_112)
     TM, TS = bvh(PARTS['tr_boot_mat']), bvh(PARTS['tr_boot_side_l' if YEAR > 1993 else 'tr_boot_pipe_cover']); up_ = lambda x, y: (TM.ray_cast(V((x, y, .9)), -Z)[0] or V((x, y, SH + .006))).z; wl = lambda y, z: (TS.ray_cast(V((.30, y, z)), X)[0] or V((.50, y, z))).x
-    yr = 2.318; zr_ = max(up_(.165 + .235 * k / 24, yr) for k in range(25)) + .0068; p2 = V((wl(2.400, .672) - .0095, 2.400, .672)); p3 = V((wl(2.500, .700) - .0095, 2.500, .700)); cr = fillet_path([V((.182, yr - .020, zr_ + .020)), V((.160, yr - .012, zr_ + .014)), V((.150, yr, zr_ + .002)), V((.175, yr, zr_)), V((.412, yr, zr_)), p2, p3], .010, 6)
+    yr = 2.388; zr_ = max(up_(.165 + .235 * k / 24, yr) for k in range(25)) + .0068; p2 = V((wl(2.440, .672) - .0095, 2.440, .672)); p3 = V((wl(2.520, .700) - .0095, 2.520, .700)); cr = fillet_path([V((.182, yr - .020, zr_ + .020)), V((.160, yr - .012, zr_ + .014)), V((.150, yr, zr_ + .002)), V((.175, yr, zr_)), V((.412, yr, zr_)), p2, p3], .010, 6)
     lay3 = ((V((.235, yr, zr_)), X, V((0, -.45, -1))), (V((.355, yr, zr_)), X, V((0, -.45, -1))), (V((.412, yr, zr_)).lerp(p2, .70), p2 - V((.412, yr, zr_)), X))
     if YEAR < 1994:                                              # clipped to the steel cover, blue on the cars in the pictures
         def on(u, z, gap=.0070):

@@ -661,11 +661,11 @@ def g_shift_nb():
         return o
     def part(pid, *objs, **k):
         if pid == 'ca_shift_plate': return [bpy.data.objects.remove(q) for q in objs]
-        apply_ = [apply(q) or q for q in objs] if pid in ('ca_shift_boot', 'ca_shift_knob') else objs
+        apply_ = [apply(q) or q for q in objs] if pid.startswith('ca_shift_boot') or pid == 'ca_shift_knob' else objs
         for q in {q.data.name: q for q in apply_}.values():
             for i, m in enumerate(q.data.materials):
                 if m.name.startswith('leather_tan'): q.data.materials[i] = mat('grey_plastic')
-            if pid == 'ca_shift_boot': move_boot(q)
+            if pid.startswith('ca_shift_boot'): move_boot(q)
             elif pid == 'ca_shift_knob':
                 for v in q.data.vertices: v.co.z += .0125
         if pid == 'ca_shift_knob' and TURBO:                        # red seam on the driver's side of the knob

@@ -492,6 +492,15 @@ def corner(o, s, g=0):
         c = v.co; y = (c.y * 1e3 + 120.0); x = s * c.x * 1e3; l = 95.0 - .75 * g + .887 * (y + 76.0 - .66 * g); t = (l - x) / 3.0
         if t < 5: c.x = s * (l - 3.0 * (math.log1p(math.exp(t)) if t > -30 else 0) - .02 * max(0, -t)) / 1e3
     return o
+OLD_ = int(os.environ.get('CAR_YEAR', '1996')) < 1999          # the covers up to 1997
+def lx(y, d=0):
+    """Half width of the cam cover's box at y, seen from above: its four corners are cut off slantwise (1997 picture from above solved on nine bolts, 0.5 mm; the lower rim ends at y -3 +-1.5)."""
+    return min(134 - 1.05 * (y + 3), 133 + .95 * (y + 52)) - 1.45 * d if OLD_ else 999
+def wedges(d=0):
+    """What is cut off the upper timing cover at these corners, so that it stays below the box."""
+    w = [[(154.0, -22), (175, -22), (175, 6), (124.55, 6)], [(120.65, -65), (175, -65), (175, -30), (153.9, -30)]]
+    return [solid2([(s * (x - (1.45 * d if x < 170 else 0)), y, None) for x, y in q], -20, 150, 'black_plastic') for q in w for s in (-1, 1)] if OLD_ else []
+SIDE_ = [(132.7, -3.6), (141, -11.8), (141, -41.5)]          # the lip goes on round the cut corners and along the sides
 def build_covers():
     # seal plate: pressed steel behind the cam wheels
     ol = half([(0, 131), (40, 131), (44, 128)]) if False else [(36, 119), (43, 116), (50, 105), (62, 98.6), (85, 98.6), (99, 107), (105, 119), (113, 119), (132, 96), (138, 84), (134, 76), (122, 74), (103, 30), (107, 14), (103, 5), (60, 3), (-60, 3), (-104, 5), (-109, 14), (-104, 30), (-121, 58), (-133, 61), (-137, 70), (-130, 80), (-113, 118), (-105, 119), (-99, 107), (-85, 98.6), (-62, 98.6), (-50, 105), (-43, 116), (-36, 119)]
@@ -513,7 +522,9 @@ def build_covers():
         pts, rad = ol; o = prism(rp(pts, rad, 4), y0, y1, 'black_plastic'); inner = rp(offs(pts, w), [max(.6, q - w * .5) for q in rad], 4)          # offset first, then round: small corners would fold over
         if humps == 2: add(o, hump90(-1), hump90(1))
         elif humps: add(o, hump(-1), hump(1))
-        sub(o, prism(inner, y0 + w, y1 + 9, 'black_plastic'))
+        i_ = prism(inner, y0 + w, y1 + 9, 'black_plastic')
+        if humps and OLD_: sub(o, *wedges()); sub(i_, *wedges(w))
+        sub(o, i_)
         if humps == 2: sub(o, hump90(-1, 2), hump90(1, 2))
         elif humps: sub(o, hump(-1, 2), hump(1, 2))
         if extra: add(o, *extra)
@@ -525,14 +536,15 @@ def build_covers():
     bs = [rod((x, F - .5, z), (x, R, z), 6.4, 20, material='black_plastic') for x, z in COVER_EARS]; web = [prism([(x * .955, z - 8), (x, z - 7), (x, z + 7), (x * .955, z + 8)], F + 2, R, 'black_plastic') for x, z in COVER_EARS]
     ho = [rod((x, FU - 9, z), (x, 5, z), 3.3, 14) for x, z in COVER_EARS] + [solid2([(a, None, -2), (b, None, -2), (b, None, 4), (a, None, 4)], F + 2, 9) for a, b in ((-93, -61), (60, 92))] + [solid2([(-150, None, 129.5), (150, None, 129.5), (150, None, 140), (-150, None, 140)], F + 2, 0)]
     u = shell(top, F, R, 2, ho, bs + web, 2 if B6 else 1)
-    if B6: lip = tube([P(x, F - .3, 131) for x in (-141, 141)], .0016, 'black_plastic', 10)
+    if B6: lip = tube([P(x, F + y, 131.6) for x, y in [(-x, y - F) for x, y in SIDE_] + [(-132, -.3)] + [(s * CX + k * d * 1, y) for s in (-1, 1) for k, q_ in ((-1, 1), (1, -1)) for d, y in [(43.9, -.3), (43.5, -6), (41, -11), (37.5, -12), (35.5, -17.5), (32, -20)][::q_]] + [(132, -.3)] + [(x, y - F) for x, y in SIDE_[::-1]]], .0019, 'black_plastic', 10)          # follows the two bulges, no open slit under the cam cover
     else:          # its upper edge runs in steps: ends, bulge, a little back in the middle, bulge (photo of an open 1996 engine)
         add(u, side([(F + 1, 132.6), (-61, 132.6), (-61, 122), (F + 1, 90)], -37, 37, 'black_plastic')); sub(u, side([(F + 4, 140), (-59, 140), (-59, 122.6), (F + 4, 91.5)], -39, 39, 'black_plastic'))
-        h_ = [(141, F - .3), (117.4, F - .3), (100.2, F - 19.8), (40.2, F - 19.8), (36.8, F - 14.9), (36.2, -61.3)]; lip = tube([P(x, y, 131) for x, y in [(-x, y) for x, y in h_] + h_[::-1]], .0016, 'black_plastic', 10)
+        h_ = (SIDE_ + [(132, F - .3)] if OLD_ else [(141, F - .3)]) + [ (117.4, F - .3), (100.2, F - 19.8), (40.2, F - 19.8), (36.8, F - 14.9), (36.2, -61.3)]; lip = tube([P(x, y, 131.6 if OLD_ else 131) for x, y in [(-x, y) for x, y in h_] + h_[::-1]], .0019 if OLD_ else .0016, 'black_plastic', 10)
     if B6:                                                                       # silver on the 1.6 cars
         for o in (u, lip): o.data.materials.clear(); o.data.materials.append(mat('cast_alu'))
     part('hd_timing_cover_upper', u, lip)
-    part('hd_timing_cover_gasket_upper', tube([P(x, R + .5, z) for x, z in [(-141, 131), (-141, 119), (-137, 83), (-112, 23), (-107, 4)]], .0014, 'rubber', 8), tube([P(x, R + .5, z) for x, z in [(141, 131), (141, 122), (137, 86), (110, 26), (107, 4)]], .0014, 'rubber', 8))
+    if OLD_: part('hd_timing_cover_gasket_upper', *[tube([P(x, R + .5, z) for x, z in q], .0014, 'rubber', 8) for q in ([(-132.8, 131), (-132.8, 78), (-131.6, 70), (-112, 23), (-107, 4)], [(132.8, 131), (132.8, 97), (137, 91), (137, 86), (110, 26), (107, 4)])])
+    else: part('hd_timing_cover_gasket_upper', tube([P(x, R + .5, z) for x, z in [(-141, 131), (-141, 119), (-137, 83), (-112, 23), (-107, 4)]], .0014, 'rubber', 8), tube([P(x, R + .5, z) for x, z in [(141, 131), (141, 122), (137, 86), (110, 26), (107, 4)]], .0014, 'rubber', 8))
     F = FL
     # middle: round the front of the water pump
     wz = (WATER_PUMP[1] - DECK_Z) * 1e3; mid = ([(-112, .5), (-58, .5), (-52, -9), (-34, -14), (34, -14), (52, -9), (60, .5), (109, .5), (111, -30), (110, -66), (100, -76), (68, -77.5), (-62, -78.2), (-86, -81), (-103, -81), (-121, -64), (-121, -30)], [5, 4, 4, 8, 8, 4, 4, 5, 8, 6, 6, 8, 8, 8, 8, 8, 8])
@@ -573,8 +585,9 @@ def cover_solid(g):
     else: add(o, slab([(-34, 8.5), (34, 8.5), (34, ye - 4), (-34, ye - 4)], b, 145.5))
     r = 71 - g; arc = [(CX + r * math.cos(t), CZ + (r - 5) * math.sin(t)) for t in [math.pi / 2 * i / 18 for i in range(19)]]; arc = [p for p in arc if p[1] > b + 1]; ol = [(arc[0][0] + .1, b)] + arc; ol = ol + [(-x, z) for x, z in ol[::-1]]
     # wide box over the cam wheels, its edges rounded with 8 mm
-    sec = lambda y, k: [P(x * (1 - k * .0125 / 2), y, z if z <= b + .2 else b + (z - b) * (1 - k * .0125)) for x, z in ol]
-    if not g: add(o, loft([sec(y, k) for y, k in ((-52, 8), (-51.4, 5), (-50, 2.6), (-48, .9), (-45, 0), (-15, 0), (-11, .9), (-8, 2.6), (-5.6, 5), (-5, 8))], 'cast_alu'))
+    sec = lambda y, k: [P(max(-lx(y), min(lx(y), x * (1 - k * .0125 / 2))), y, z if z <= b + .2 else b + (z - b) * (1 - k * .0125)) for x, z in ol]
+    if not g: add(o, loft([sec(y, k) for y, k in (((-52, 8), (-51.4, 5), (-50, 2.6), (-48, .9), (-45, 0), (-40.9, 0), (-13.2, 0), (-9.2, .9), (-6.2, 2.6), (-3.8, 5), (-3.2, 8)) if OLD_ else ((-52, 8), (-51.4, 5), (-50, 2.6), (-48, .9), (-45, 0), (-15, 0), (-11, .9), (-8, 2.6), (-5.6, 5), (-5, 8)))], 'cast_alu'))
+    elif OLD_: add(o, loft([[P(max(-lx(y, g), min(lx(y, g), x)), y, z) for x, z in ol] for y in (-52 + g, -44, -39, -17, -13, -8.6)], 'cast_alu'))
     else: add(o, prism(ol, -52 + g, -8.6))
     for s in (-1, 1):            # half-moon bulges over the cam wheels' bolts, flat below
         w = [(math.copysign(abs(math.cos(t)) ** .86, math.cos(t)) * (45 - g), (abs(math.sin(t)) ** .86) * (43 - g)) for t in [math.pi * i / 32 for i in range(33)]]; z0_ = TOP + 1 if not g else b
@@ -814,7 +827,7 @@ def build_sensors():
     else:
         x, z = -14, 34; part('hd_ect_sensor', f([(-20, 0), (-20, 3.6), (-9, 4), (-9, 5.9), (0, 5.9), (0, 0)], x, z, 'brass'), hexa(x, z, 19, 418.6, 425, 'brass'), rod((x, 425, z), (x, 430, z), 7.2, 28, material='black_plastic'), sub(box(P(x, 437, z), (.019, .015, .013), 'black_plastic', .0015), box(P(x, 440, z), (.0155, .012, .0095), 'black_plastic', .0008)), box(P(x, 437, z + 7.4), (.006, .010, .0022), 'black_plastic', .0006), *[box(P(x + e * 3.2, 438.5, z), (.0022, .009, .0007), 'brass', .0002) for e in (-1, 1)])
         part('hd_ect_washer', ring(P(x, 417.8, z), (0, 1, 0), .0095, .0061, .0014, 'copper', 28, .0004))
-    x, z = -42, 36; part('hd_temp_sender', f([(-22, 0), (-22, 3.4), (-10, 3.6), (-10, 4.6), (1, 4.9), (1, 0)], x, z, 'brass'), hexa(x, z, 12, 418, 424, 'brass'), rod((x, 424, z), (x, 428, z), 4, 20, material='black_plastic'), box(P(x, 434, z), (.0063, .013, .0008), 'brass', .0002))
+    x, z = -42, 36; part('hd_temp_sender', f([(-15, 0), (-15, 3.4), (-9, 3.6), (-9, 4.6), (1, 4.9), (1, 0)], x, z, 'brass'), hexa(x, z, 12, 418, 424, 'brass'), rod((x, 424, z), (x, 428, z), 4, 20, material='black_plastic'), box(P(x, 434, z), (.0063, .013, .0008), 'brass', .0002))
     # cam angle sensor: slotted tab, body, black cap with a four-pin socket, drive dog
     z = CZ; n0 = set(PARTS); b = lathe([(a / 1e3, r / 1e3) for a, r in [(405, 0), (405, 17), (406, 22.6), (411, 23.2), (411.2, 21.4), (414, 21.4), (414.2, 23.2), (424.6, 23.2), (424.6, 27), (430, 28.5), (434, 33.5), (446, 34.5), (452, 34.5), (452, 0)]], P(CX, 0, z), (0, 1, 0), 56, 'cast_alu'); sl = []
     tab = [(CX - 26, z + 8), (CX - 40, z - 24), (CX - 32, z - 44), (CX - 14, z - 48), (CX + 14, z - 30)]; tb = prism(rp(tab, 7, 4), 424.5, 431); arc = [(CX + r_ * math.cos(math.radians(a)), z + r_ * math.sin(math.radians(a))) for r_, aa in ((45.4, range(222, 247, 3)), (37.4, range(246, 221, -3))) for a in aa]; sub(tb, prism(arc, 420, 440)); add(b, tb)

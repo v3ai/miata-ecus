@@ -6,7 +6,7 @@
    Run pack.py first: the packed 1996-97 car in viewer/car is what every year is compared with; its files are only read. How the layers work: car3d/YEARS.md. Needs numpy, scipy, numba, DracoPy.
    --same: these systems have not been built for the year yet, take them from the year before in the chain. --no-ways: leave out how it comes apart (takes minutes); for quick looks. --see: also work out what one sees of the closed car (inside.py, a quarter of an hour a year);
    without it the page draws everything there is in that year's closed car, which is slower but right. Needs meshoptimizer too."""
-import glob, gzip, hashlib, json, os, shutil, struct, sys, tempfile, time
+import glob, gzip, hashlib, json, os, re, shutil, struct, sys, tempfile, time
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 try: import DracoPy, meshoptimizer
@@ -170,7 +170,10 @@ def pack(y, ROOT, TO, skip, ways_on, see=False):
         for p in now:                                                         # `op` (not closed) belongs to the record: write it where it changed
             if p.get('op') != old.get(p['i'], {}).get('op') and not any(p['i'] == q['i'] for q in new['parts']): new['parts'].append(p)
     if see:
-        import inside; new['inside'] = inside.build({s: f'{work}/{s}.glb' for s in SYS}, f'{ROOT}/.light', lambda b, s: light.ready(b, s, f'{ROOT}/.light')[0][1])
+        import inside; keep = f'{ROOT}/.light'
+        if turbo(y):          # its six-speed and differential are standard: the pieces they stand in for are not on the car, so they hide nothing (kept apart, since the files alone do not tell)
+            gone = {i for p in now if re.match(r'op_(six|ms|torsen2)_', p['i']) for i in ([p['fr']] if isinstance(p.get('fr'), str) else p.get('fr') or [])}; keep += '/turbo'; inside.OPTION = re.compile(inside.OPTION.pattern + '|^(' + '|'.join(map(re.escape, sorted(gone))) + ')$')
+        new['inside'] = inside.build({s: f'{work}/{s}.glb' for s in SYS}, keep, lambda b, s: light.ready(b, s, f'{ROOT}/.light')[0][1])
     import explain
     want = {s: [i for i in l if i.split('#')[0] in at] for s, l in explain.WANT.items()}; moved = {i for s in new['sys'].values() for i in s.get('ids', [])}; lines = explain.lines(work, {s: [i for i in l if i.split('#')[0] in moved] for s, l in want.items()}, lambda *a: None)
     if lines: b = tidy(lines).encode(); open(to + '.new/explain.json', 'wb').write(b); new['explain'] = sha(b); bytes_ += len(b)

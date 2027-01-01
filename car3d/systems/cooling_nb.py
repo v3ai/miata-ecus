@@ -36,8 +36,10 @@ def fan_nb(sd, cx, main, tw=None, nb=5):          # tw: list that collects the f
         r1 = R + .0040; ln_ = r1 - .046; mid = pol(cc, (.046 + r1) / 2, a, ym - .008); o += [boxes([(mid + tg(a) * t * .0085, (ln_, .0125, .0020), ry(a)) for t in (-1, 1)] + [(mid - V((0, .0055, 0)), (ln_, .0016, .0170), ry(a))] + [(pol(cc, .046 + ln_ * f, a, ym - .008), (.0018, .0120, .0165), ry(a)) for f in (.02, .22, .42, .62, .82, .99)], M_)]
         if tw is not None: continue
         up_ = a < math.pi; e = V((cx + math.copysign(.1150, C(a)), 0, cz + (hh + .0160 if up_ else -hh - .006))); q0 = pol(cc, r1 - .002, a, 0); d_ = e - q0; L_ = d_.length; f_ = d_.normalized(); s_ = f_.cross(V(Y)); m3 = Matrix((f_, V(Y), s_)).transposed()
-        o += [boxes([(q0 + f_ * L_ / 2 + V((0, y0 + .0230, 0)) + s_ * t * .0085, (L_, .0300, .0020), m3) for t in (-1, 1)] + [(q0 + f_ * L_ * g + V((0, y0 + .0230, 0)), (.0018, .0290, .0170), m3) for g in (.05, .5, .95)], M_)]          # its foot runs on to the edge of the frame
-        if up_: o.append(plate([(e.x + x, e.z + z) for x, z in rrect(.020, .024, .005)], .0040, (0, y0 + .0060, 0), X, Z, [(e.x, e.z, .0032)], M_, .0006)); o.append(box((e.x, y0 + .0110, e.z - .0105), (.020, .0100, .0025), M_, .0005)); o.append(bolt((e.x, y0 + .0080, e.z), Y, .006, .014, 'zinc'))
+        ft_ = [(q0 + f_ * L_ / 2 + V((0, y0 + .0230, 0)) + s_ * t * .0085, (L_, .0300, .0020), m3) for t in (-1, 1)] + [(q0 + f_ * L_ * g + V((0, y0 + .0230, 0)), (.0018, .0290, .0170), m3) for g in (.05, .5, .95)]
+        if sd == 'l' and k == 3: o += [cut(box(c_, z_, M_, 0, rot=r_), cyl((hx, RY, hz), (hx, RY + .2, hz), .0245, M_, 32)) for c_, z_, r_ in ft_]          # recess for the lower hose
+        else: o += [boxes(ft_, M_)]          # its foot runs on to the edge of the frame
+        if up_: o.append(plate([(e.x + x, e.z + z) for x, z in rrect(.020, .024, .005)], .0040, (0, y0 + .0060, 0), X, Z, [(e.x, e.z, .0032)], M_, .0006)); o.append(box((e.x, y0 + .0110, e.z - .0105), (.020, .0100, .0025), M_, .0005)); o.append(bolt((e.x, y0 + .0080, e.z), Y, .006, .0078, 'zinc'))
         elif main: o.append(loft([[V((e.x + x * g, y0 + .0080 + y * g, z)) for x, y in rrect(.014, .012, .003, 3)] for z, g in ((cz - hh + .002, 1), (e.z - .004, 1), (e.z - .018, .30))], M_))          # pointed pin that drops into the bottom tank
         else: o += [box((e.x + t * .0070, y0 + .0080, e.z - .0050), (.0050, .014, .016), M_, .0008) for t in (-1, 1)] + [box((e.x, y0 + .0080, e.z + .0050), (.019, .014, .0040), M_, .0008)]          # fork
     o += [L(cc, [(ym - .015, .0400), (ym - .015, .0430), (ym + .001, .0430), (ym + .001, .0400)], M_, 56, True), L(cc, [(ym - .015, .0500), (ym - .015, .0525), (ym - .001, .0525), (ym - .001, .0500)], M_, 56, True), L(cc, [(ym - .015, .0425), (ym - .015, .0505), (ym - .0130, .0505), (ym - .0130, .0425)], M_, 56, True), boxes([(pol(cc, .0466, TAU * (g + .5) / 18, ym - .0075), (.0082, .0130, .0018), ry(TAU * (g + .5) / 18)) for g in range(18)], M_)]
@@ -59,7 +61,7 @@ def fan_nb(sd, cx, main, tw=None, nb=5):          # tw: list that collects the f
 _at[0] = TILT
 if TURBO:          # one frame for both fans, three bolts above, four forks below; seven blades on the right wheel (Mazda 2005, cooling system, Fig. 7 and 17)
     tw = []; fan_nb('l', .1665, True, tw); fan_nb('r', -.1665, False, tw, 7); y0 = RY + CD / 2 + .0080; zu_, zl_ = .424 + .1620, .424 - .1620
-    for x_ in (-.2815, .0515, .2815): tw += [plate([(x_ + x, zu_ + .0110 + z) for x, z in rrect(.020, .034, .005)], .0040, (0, y0 + .0060, 0), X, Z, [(x_, zu_ + .0160, .0032)], M_, .0006), bolt((x_, y0 + .0080, zu_ + .0160), Y, .006, .014, 'zinc')]
+    for x_ in (-.2815, .0515, .2815): tw += [plate([(x_ + x, zu_ + .0110 + z) for x, z in rrect(.020, .034, .005)], .0040, (0, y0 + .0060, 0), X, Z, [(x_, zu_ + .0160, .0032)], M_, .0006), bolt((x_, y0 + .0080, zu_ + .0160), Y, .006, .0078, 'zinc')]
     for x_ in (-.2815, -.0515, .0515, .2815): tw += [box((x_ + t * .0070, y0 + .0080, zl_ - .0090), (.0050, .014, .018), M_, .0008) for t in (-1, 1)] + [box((x_, y0 + .0080, zl_ - .0005), (.019, .014, .0040), M_, .0008)]
     part('co_shroud_twin', *tw)
 else: fan_nb('l', .1665, True); fan_nb('r', -.1665, False)

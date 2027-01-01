@@ -323,7 +323,7 @@
    "name": "Front cross member",
    "group": "Body: engine bay",
    "what": "The lower beam between the front ends of the side members.",
-   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black.",
+   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Its lower edge ends above the nose plate. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black.",
    "off": [
     0,
     -1,
@@ -1682,8 +1682,8 @@
   "sh_under_cover": {
    "name": "Under cover",
    "group": "Body: covers and braces",
-   "what": "The black plastic tray below the radiator.",
-   "how": "It leads the air through the radiator instead of under the car, and keeps water off the belts. Through the round opening with the raised ring one reaches the oil filter from below.",
+   "what": "The large black plastic tray under the front of the engine.",
+   "how": "It closes the engine bay from below, from the radiator back to the cross member under the steering rack. It leads the air out of the bay and keeps water off the belts. Two cut-outs at the rear leave room for the rubber boots of the steering. Through the round opening one reaches the radiator’s drain plug. Outline and place come from photos of the car’s underside; the heights are estimates.",
    "off": [
     0,
     0,
@@ -1693,7 +1693,8 @@
    "sure": "photos",
    "with": [
     "sh_front_member",
-    "sh_splash_engine"
+    "sh_splash_engine",
+    "sh_air_plate"
    ],
    "fails": "Often missing after repairs. Then the engine can run hot in slow traffic."
   },
@@ -1890,6 +1891,23 @@
     "sh_top_drain_r"
    ],
    "fails": "The usual rust place of this car: when the drain is blocked, water stands behind this panel."
+  },
+  "sh_air_plate": {
+   "name": "Lower nose plate",
+   "group": "Body: covers and braces",
+   "what": "A ribbed plate of black plastic that closes the floor of the nose, from the lower edge of the bumper to the radiator.",
+   "how": "It keeps the air that enters the mouth from escaping downwards, so that it goes through the condenser and the radiator. The under cover is screwed to its rear edge. Outline and place come from photos of the car’s underside; the heights are estimates.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_under_cover",
+    "sh_front_member"
+   ]
   }
  }
 }
