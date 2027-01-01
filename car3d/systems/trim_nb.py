@@ -391,7 +391,7 @@ def windblocker():
     part('tr_windblocker_mesh', mesh_grille(lambda y, z: abs(y) < .536 and .003 < z < .077, nt, .0125, ((-.540, .540), (0, .080)), 'cloth_rib', .30), *[strap([nt(-.541 + 1.082 * k / 12, z) for k in range(13)], .010, lambda t, tan: V((0, .25, .97)), .0022, 'cloth_seat') for z in (.0005, .0790)], *[strap([nt(s * .540, .080 * k / 4) for k in range(5)], .010, X, .0022, 'cloth_seat') for s in (1, -1)])
     part('tr_windblocker_mount_l', box(f(.5500, .031, .0015), (.0050, .030, .046), B_, .0012, rot=Matrix((X, Fw, U)).transposed()), cyl(f(.5440, .031), f(.5575, .031), .0045, 'zinc_yellow', 18, bevel=.0006), box(f(.5470, .031, .0140), (.0140, .0060, .058), B_, .0020, rot=Matrix((X, Fw, U)).transposed())); both(['tr_windblocker_mount'])
     if YEAR > 2003:                                          # small loudspeakers in both raised ends
-        c = f(.478, .108, .0074); part('tr_windblocker_speaker_l', lathe([(0, .0300), (.0030, .0300), (.0042, .0288), (.0042, .0262), (.0016, .0255), (0, .0255)], c, Fw, 48, B_, closed=True), lathe([(.0008, .0256), (.0030, .0150), (.0036, 0), (.0022, 0), (.0016, .0150), (-.0004, .0256), (.0008, .0256)], c, Fw, 40, 'gasket')); both(['tr_windblocker_speaker'])
+        c = f(.478, .108, .0074); part('tr_windblocker_speaker_l', lathe([(0, .0300), (.0030, .0300), (.0042, .0288), (.0042, .0262), (.0016, .0255), (0, .0255)], c, Fw, 48, B_, closed=True), lathe([(.0022, 0), (.0016, .0150), (-.0004, .0256), (.0008, .0256), (.0030, .0150), (.0036, 0)], c, Fw, 40, 'gasket')); both(['tr_windblocker_speaker'])
 def carpets():
     carpet()
     for e in '_l', '_r':                                      # side trim: post, tower and the large side panel beside the shelf are one moulding now

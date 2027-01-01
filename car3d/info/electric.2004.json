@@ -1,0 +1,100 @@
+{
+ "parts": {
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 18 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "op_abs_w_abrl1_3": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the rear harness, cabin.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "Left rear wheel speed sensor",
+   "to": "front harness, along the left sill"
+  },
+  "op_abs_w_abrl1_4": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the front harness, along the left sill.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrl2_3": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the rear harness, cabin.",
+   "how": "The return of the left rear wheel speed sensor. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Left rear wheel speed sensor",
+   "to": "front harness, along the left sill"
+  },
+  "op_abs_w_abrl2_4": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the front harness, along the left sill.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  }
+ },
+ "drop": [],
+ "years": [
+  2004,
+  2004
+ ]
+}

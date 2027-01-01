@@ -373,7 +373,7 @@ for u, d in UNITS.items():
     if u in ENDS: d['pos'] = V(ENDS[u]['p']); d['on'] = ENDS[u]['key'][1]; d['pos'] = d['pos'] + V(d.get('shift', (0, 0, 0)))
     d['node'] = min(d.get('alt', (d['node'],)), key=lambda q: (V(NODES[q]) - d['pos']).length)
     if d.get('fix'): d['on'] = d['fix']
-    if d.get('rel'): M = RPOS[d['rel']]; d['pos'] = LV(M, 0, 0, -.004); d['n'] = -(M.to_3x3() @ Z)
+    if d.get('rel'): M = RPOS[d['rel']]; d['pos'] = LV(M, 0, 0, -.0008); d['n'] = -(M.to_3x3() @ Z)          # the relay sits down on its socket
 print('plugs on built pieces:', len(ENDS), 'on estimated places:', sorted(u for u, d in UNITS.items() if not d.get('own') and not d.get('rel') and not d.get('fix') and u not in ENDS))
 
 # ================================================================ battery
@@ -951,7 +951,7 @@ for k, r in REC.items():
     if OPT: r['with'] = [x.replace('br_abssensor_', 'op_abs_sensor_').replace('br_abs_', 'op_abs_') for x in r['with'] if x]
     r['with'] = [x for x in dict.fromkeys(r['with']) if x and (not x.startswith(('el_', 'op_')) or x in PARTS or x.startswith('op_') and 'op_abs_p_' not in x)]
 export('electric')
-json.dump({'edges': [{'id': f'{e.sec}:{e.a}-{e.b}', 'p': np.round(e.p, 4).tolist(), 'r': np.round(e.R, 4).tolist()} for e in EDGES if e.R is not None], 'branches': [{'id': f'{c[0]}:branch', 'p': np.round(c[2], 4).tolist(), 'r': np.round(c[3], 4).tolist()} for c in COVER], 'clips': CLIPS, 'ways': {k: [np.round(v[0], 4).tolist(), round(v[1], 4), v[2], v[3]] for k, v in BRK.items()}, 'nodes': {n: np.round(NODES[n], 4).tolist() for n in NODES}, 'leaf': {**{'u:' + u: d['node'] for u, d in UNITS.items()}, **{f'g:{g_}': v[2] for g_, v in GND.items()}}, 'units': {u: [round(x, 4) for x in d['pos']] for u, d in UNITS.items()}}, open(os.path.join(OUT, '.electric_paths.json'), 'w'))     # for the clash check
+json.dump({'edges': [{'id': f'{e.sec}:{e.a}-{e.b}', 'p': np.round(e.p, 4).tolist(), 'r': np.round(e.R, 4).tolist()} for e in EDGES if e.R is not None], 'branches': [{'id': f'{c[0]}:branch', 'p': np.round(c[2], 4).tolist(), 'r': np.round(c[3], 4).tolist()} for c in COVER], 'clips': CLIPS, 'ways': {k: [np.round(v[0], 4).tolist(), round(v[1], 4), v[2], v[3]] for k, v in BRK.items()}, 'nodes': {n: np.round(NODES[n], 4).tolist() for n in NODES}, 'leaf': {**{'u:' + u: d['node'] for u, d in UNITS.items()}, **{f'g:{g_}': v[2] for g_, v in GND.items()}}, 'units': {u: [round(x, 4) for x in d['pos']] for u, d in UNITS.items()}, 'plugs': {u: {'n': [round(x, 4) for x in d['n']], 'to': None if d.get('own') or d.get('rel') else d.get('on', '')} for u, d in UNITS.items()}}, open(os.path.join(OUT, '.electric_paths.json'), 'w'))     # for the clash check
 import fcntl, tempfile; lk_ = open(os.path.join(tempfile.gettempdir(), 'electric_records.lock'), 'w'); fcntl.flock(lk_, fcntl.LOCK_EX)          # two years built at a time must not write the year files together
 if YEAR < 1996 or NB: write_year()
 else: f = os.path.join(HERE, '../info/electric.json'); json.dump({'parts': REC}, open(f + '.tmp', 'w'), ensure_ascii=False, indent=1); os.replace(f + '.tmp', f)

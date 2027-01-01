@@ -237,10 +237,9 @@ def apron(s):
     f = [F(at(x, y, None if x else .600), r, h=h, ramp=.012) for y, x, r, h in ((-.275, .575, .036, .005), (-.175, .535, .034, .006), (.195, .565, .036, -.006), (-.41, None, .018, .004))] + [bead(at(.622, -.06), at(.626, .18), .018, .004), F(at(None, .303, .646), .084, .038, .020, -.024, .018) if s > 0 else F(at(None, .230, .694), .094, .046, .020, -.036, .018), bead(at(None, .335, .57), at(None, .335, .71), .018, .004)]
     H += [F(at(.575, -.275), .020), F(at(.535, -.175), .006), F(at(None, -.41, .590), .006), F(at(None, -.50, .570), .007), F(at(.565, .195), .015 if s > 0 else .020), F(at(None, .238, .634), .027) if s < 0 else F(at(None, .285, .64), .011), F(at(None, .305, .575), .010), F(at(None, -.33, .640), .005), F(at(.612, .15), .005)]
     ys = (-.50, -.275, -.16, .06, .28); H += [F((y, ve - .010), .0042) for y in ys]
-    BP = [] if YEAR < 1999 else [((.579, .260, .6249), (.25, .92, .30), .0062)] + ([] if YEAR == 2004 and os.environ.get('CAR_TURBO') else [((.5522, .2106, .6528), (-.42, .20, .89), .0075)]) if s > 0 else [((.5386, .1654, .638), (.33, .48, .81), .0075)] if YEAR > 2000 else [((.5032, .1389, .6087), (-.24, .02, .97), .0075)]      # front brake pipes, with and without ABS, each through a rubber grommet (places measured on the pipes)
-    p0 = panel(S, oa, H, f, .0010, PU, US); o = [cut(p0, [hole(q, d, r, .018) for q, d, r in BP] + ([] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)]) + [box(tuple(V((.636, -.296, .686)) - V((0, YS, 0))), (.044, .044, .034), PU, .006)]), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.55, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]      # box: room for the raised headlight lid's corner
+    p0 = panel(S, oa, H, f, .0010, PU, US); o = [cut(p0, ([] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)]) + [box(tuple(V((.636, -.296, .686)) - V((0, YS, 0))), (.044, .044, .034), PU, .006)]), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.55, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]      # box: room for the raised headlight lid's corner
     vm = (v0 + v1) / 2; o.append(seal([S.p((T[1] + a, v)) for a, v in ((-.092, v0), (-.094, vm), (-.080, v1), (0, v1 + .008), (.080, v1), (.094, vm), (.092, v0))]))
-    return o + [grommet(tuple(V(q) - V((0, YS, 0))), V(d).normalized(), r, tube_r=.0028) for q, d, r in BP] + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
+    return o + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
 pair('sh_apron', apron)
 
 LIP_F = -.003                                          # collar round the hole, down
@@ -248,8 +247,10 @@ def tower_f(s):
     x, y, z = TOWER_F; z += .0033; zb = LZ + .0015; S = flat(z, x - .1, x + .1, y - .1, y + .1); q = lambda a, b: (x + a, b + .1); d = SI.F_TOP_STUDS_DIR; k = SI.F_TOP_STUDS_R; studs = [(d[0] * k * j, d[1] * k * j) for j in (1, -1)]; ho = max(SI.F_TOP_HOLE_R, .031)
     o = [panel(S, [q(a, b) for a, b in rr(0, 0, .061, .072, .036)], [F(q(0, 0), ho)] + [F(q(*p), .0053) for p in studs], [lipped(q(0, 0), ho, h=LIP_F, w=.006)] + [F(q(*p), .0115, h=.0015, ramp=.003) for p in studs], .0023, PU, US, .03)]
     R = [[(a, b, zz) for a, b in rr(x + dx, y, hx, hy, r)] for zz, dx, hx, hy, r in ((z, 0, .061, .072, .036), (z - .0025, 0, .0655, .0765, .040), (z - .010, 0, .0685, .0795, .042), (z - (z - zb) * .5, -.001, .0715, .0835, .043), (zb + .012, -.002, .0750, .0875, .045), (zb + .003, -.003, .0790, .0915, .048), (zb + .0008, -.004, .0900, .1025, .056))]
-    if YEAR > 2000:                                     # 16 inch tyre: towards the wheel the wall ends straight down, without a flare, so that the tyre passes at full lock
-        R = [[(min(a, .5572 if zz < .5265 + .0100 else 9), b, zz) for a, b, zz in r_] for r_ in R]
+    if YEAR > 2000:                                     # 16 inch tyre at full lock: towards the wheel the wall runs straight down without a flare, outside the spring, and both its corners are drawn in (shape: an estimate)
+        xl = lambda b: ip(b + YS, [(-.060, .5310), (-.037, .5422), (-.031, .5530), (-.012, .5668), (.081, .5668), (.090, .5550), (.096, .5480)]); k = next(i for i, r_ in enumerate(R) if r_[0][2] < .540); t_ = (.5485 - R[k][0][2]) / (R[k - 1][0][2] - R[k][0][2])
+        R.insert(k, [(a + (c - a) * t_, b + (d - b) * t_, .5485) for (a, b, _), (c, d, _) in zip(R[k], R[k - 1])]); R = [r_ + [tuple(V(r_[-1]).lerp(V(r_[0]), f_)) for f_ in (.15, .3, .5, .7, .85)] for r_ in R]      # more points along the side to the wheel
+        mid = lambda a, b: a > .530 and -.031 < b + YS < .090; R = [[((xl(b) if mid(a, b) else min(a, xl(b))) if zz < .549 else max(a, xl(b) - .0008) if zz < .600 and mid(a, b) and -.012 <= b + YS <= .081 else a, b, zz) for a, b, zz in r_] for r_ in R]
     o.append(cut(ringsheet(R, .0023), [box((.503, .1375 - YS, .520), (.050, .045, .060), PU, 0)]))      # foot free of the brake pipe behind the tower
     for y1, sg in ((y - .088, -1), (y + .088, 1)):       # stiffeners standing against the tower, front and rear, each with its folded edge
         zt = z - .010; xa, xb = .352, x - .050; pl = round_poly([(xa, zb), (xa, zb + .022), (.388, zb + .050), (xb - .012, zt), (xb, zt), (xb, zb)], [0, .006, .02, .012, .004, 0], 4); o.append(plate(pl, .0016, (0, y1, 0), (1, 0, 0), (0, 0, 1), [(.392, zb + .030, .006)], PU, .0004)); ed = sorted((a, b) for a, b in pl if b > zb + .016 and a < xb - .002)
@@ -257,13 +258,6 @@ def tower_f(s):
         o += [panel(Surf([[(a, y1, zb + .0012), (a, y1 + sg * .016, zb + .0012)] for a in (xa, xb)]), t=.0014, top=PU, bot=PU)]
     return o + [seal([(a, b, zb + .003) for a, b in rr(x - .003, y, .081, .094, .050)][8:24], .004)] + [cyl((x - .089, y - .05 + .02 * k, zb + .0008), (x - .089, y - .05 + .02 * k, zb + .0018), .0034, PU, 10, bevel=.0005) for k in range(6)]
 pair('sh_tower_f', tower_f)
-if YEAR > 1998:                                          # towards the wheel the tower is black with underseal (photo of a red 2004 from the side); towards the engine it stays painted
-    for i in ('sh_tower_f_l', 'sh_tower_f_r'):
-        o_ = PARTS[i]; m_ = o_.data.materials; k_ = next((k for k, m in enumerate(m_) if m and m.name.split('.')[0] == US), -1)
-        if k_ < 0: m_.append(lib.mat(US)); k_ = len(m_) - 1
-        for q in o_.data.polygons:
-            c = o_.matrix_world @ q.center; n = q.normal
-            if n.z < .5 and (abs(c.x) > .485 or (abs(c.x) > .425 and n.x * c.x > .6 * abs(c.x))): q.material_index = k_
 
 def upper(s):                                          # box along the top edge of the inner wing
     secs = []

@@ -1,0 +1,39 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [
+  "op_abs_armature",
+  "op_abs_body",
+  "op_abs_bracket",
+  "op_abs_ecu",
+  "op_abs_magnets",
+  "op_abs_mc_body",
+  "op_abs_motor",
+  "op_abs_pipe_fl",
+  "op_abs_pipe_fr",
+  "op_abs_pipe_in1",
+  "op_abs_pipe_in2",
+  "op_abs_pipe_rear",
+  "op_abs_pipeclips",
+  "op_abs_pumppistons",
+  "op_abs_ring_fl",
+  "op_abs_ring_fr",
+  "op_abs_ring_rl",
+  "op_abs_ring_rr",
+  "op_abs_sensor_fl",
+  "op_abs_sensor_fr",
+  "op_abs_sensor_rl",
+  "op_abs_sensor_rr",
+  "op_abs_valve_1",
+  "op_abs_valve_2",
+  "op_abs_valve_3",
+  "op_abs_valve_4",
+  "op_abs_valve_5",
+  "op_abs_valve_6"
+ ],
+ "parts": {}
+}

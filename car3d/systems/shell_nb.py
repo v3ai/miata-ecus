@@ -47,9 +47,11 @@ def apron_nb(s):
     oa = round_poly([(S.us[0], 0), (T[1] - .086, 0), (T[1] - .086, v1), (T[1] + .086, v1), (T[1] + .086, 0), (S.us[-1], 0), (S.us[-1], ve), (S.us[0], ve)], [0, .004, .03, .03, .004, 0, 0, 0], 6)
     f = [K(.575, -.275, None, .036, h=.005, ramp=.012), *([] if s > 0 else [K(.535, -.175, None, .034, h=.006, ramp=.012)]), K(.565, .195, None, .036, h=-.006, ramp=.012), bead(at(.622, -.06), at(.626, .18), .018, .004), F(at(None, .303, .646), .084, .038, .020, -.024, .018) if s > 0 else F(at(None, .230, .694), .094, .046, .020, -.036, .018), bead(at(None, .335, .57), at(None, .335, .71), .018, .004)]
     H = [K(.575, -.275, None, .020), F(at(None, -.134 - YS, .647), .061, .053, .036) if s > 0 else K(.535, -.175, None, .006), K(.565, .195, None, .015 if s > 0 else .020), F(at(None, .238, .634), .027) if s < 0 else F(at(None, .285, .64), .011), F(at(None, .305, .575), .010), F(at(.612, .15), .005)] + ([K(None, .2215 - YS, .638, .0046)] if s < 0 else []); ys = (-.21, -.06, .06, .28); H += [F((y, ve - .010), .0042) for y in ys]
-    o = [cut(panel(S, oa, H, f, .0010, PU, US), [] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)]), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.30, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]
+    TC = YEAR == 2004 and os.environ.get('CAR_TURBO')      # front brake pipes, with and without ABS (the Mazdaspeed has one way only), each through a rubber grommet; places measured on the pipes
+    BP = [((.579, .260, .6249), (.25, .92, .30), .0062)] + ([] if TC else [((.5522, .2106, .6528), (-.42, .20, .89), .0075)]) if s > 0 else [((.5026, .1385, .6070), (-.33, .09, .94), .0075)] + ([] if TC else [((.4888, .1697, .5702), (-.54, .78, -.31), .0062)])
+    o = [cut(panel(S, oa, H, f, .0010, PU, US), [hole(q, d, r, .018) for q, d, r in BP] + ([] if s > 0 else [hole((.545, .108, .663), (1, 0, 0), .021, .06)])), spots(S, (-.55, .012), (-.10, .012), .04), spots(S, (.12, .012), (.37, .012), .04), seal_uv(S, (-.30, S.vs[1] + .003), (-.09, S.vs[1] + .003)), seal_uv(S, (.11, S.vs[1] + .003), (.37, S.vs[1] + .003))]
     vm = (v0 + v1) / 2; o.append(seal([S.p((T[1] + a, v)) for a, v in ((-.092, v0), (-.094, vm), (-.080, v1), (0, v1 + .008), (.080, v1), (.094, vm), (.092, v0))]))
-    return o + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
+    return o + [grommet(tuple(V(q) - V((0, YS, 0))), V(d).normalized(), r, tube_r=.0028) for q, d, r in BP] + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
 both_('sh_apron', apron_nb if YEAR < 2001 else lambda s: notched(lambda: apron_nb(s), (.632, -.322 - YS, .620), (.085, .036, .090)))      # 2001: room for the rubber boot of the deeper headlamp (both sides are drawn at x > 0, the right one is mirrored)
 def upper_nb(s):                                       # box along the upper edge; it begins behind the lamp
     secs = []
@@ -69,6 +71,13 @@ def lean(pid, T, gx, gy):                              # the tops lean with the 
         for v in apply(PARTS[pid + e]).data.vertices:
             zt = T[2] + .0033; w = min(1, max(0, (v.co.z - zt + .055) / .043)) * min(1, max(0, 1 - (v.co.z - zt - .014) / .050)); v.co.z += w * (gx * max(-.068, min(.068, s * v.co.x - T[0])) + gy * max(-.085, min(.085, v.co.y - T[1])))
 lean('sh_tower_f', TOWER_F, .1451, -.0670); lean('sh_tower_r', TOWER_R, .1842, .0183)
+# towards the wheel the tower is black with underseal (photo of a red 2004 from the side); towards the engine it stays painted
+for i in ('sh_tower_f_l', 'sh_tower_f_r'):
+    o_ = PARTS[i]; m_ = o_.data.materials; k_ = next((k for k, m in enumerate(m_) if m and m.name.split('.')[0] == US), -1)
+    if k_ < 0: m_.append(lib.mat(US)); k_ = len(m_) - 1
+    for q in o_.data.polygons:
+        c = o_.matrix_world @ q.center; n = q.normal
+        if n.z < .5 and (abs(c.x) > .485 or (abs(c.x) > .425 and n.x * c.x > .6 * abs(c.x))): q.material_index = k_
 
 # upper cross panel in front of the radiator, closed downwards to the bar the bumper's brackets are screwed to: one flat face from lamp to lamp (maker's drawing 1999)
 SUP = .6275
@@ -184,12 +193,12 @@ def member4_nb():                                        # cross member between 
     return [panel(S, None, [F((x, m), .008) for x in (-.27, -.16, -.05, .05, .16, .27)], [], .0014, US, US, .06), spots(S, (-.33, .006), (.33, .006), .045, material=US)]
 one_('sh_cross_member_4', *member4_nb())
 
-def quarter_nb(s):                                       # inner side wall, longer: up to the lamp
+def quarter_nb(s):                                       # inner side wall, longer: up to the lamp; its lower edge over the tyre is black
     ys = [1.862, 2.00, 2.20, 2.40, 2.60, 2.69, 2.75, 2.783]
     def sec(y): zt = skin(.62, y) - .024; zz = [zt - .245, zt - .15, zt - .085, zt - .050, zt - .046]; x = [min(.752, skin_x(y, a) - .022) for a in zz]; return [(x[0], y, zz[0]), (x[1] - .004, y, zz[1]), (x[2] - .006, y, zz[2]), (x[3] - .020, y, zz[3]), (x[3] - .045, y, zz[4])]
     S = Surf([sec(y) for y in ys], ys, rv=.02, ru=.06, up=(-1, 0, 0)); v = lambda k: S.vs[-1] * k; H = [F((1.98, v(.35)), .040, .026, .014), F((2.20, v(.40)), .011), F((2.42, v(.35)), .050, .028, .016), F((2.66, v(.35)), .036, .028, .014), F((2.55, v(.62)), .006)]
     f = [F((1.98, v(.35)), .052, .038, .02, .004), F((2.42, v(.35)), .062, .040, .02, .004), F((2.66, v(.35)), .048, .040, .02, .004), bead((2.27, v(.2)), (2.27, v(.62)), .02, .004), bead((1.90, v(.80)), (2.05, v(.80)), .014, .003), bead((2.22, v(.80)), (2.72, v(.80)), .014, .003)]
-    return [panel(S, None, H, f, .0009, PU, US, .06, paint=lambda p, n: WELL if p[1] < (2.56 if p[2] > .66 else 2.43) else None), spots(S, (1.88, S.vs[-1] - .008), (2.77, S.vs[-1] - .008), .05)]
+    return [panel(S, None, H, f, .0009, PU, US, .06, paint=lambda p, n: WELL if p[1] < (2.56 if p[2] > .66 else 2.62 if p[2] < .625 else 2.43) else None), spots(S, (1.88, S.vs[-1] - .008), (2.77, S.vs[-1] - .008), .05)]
 both_('sh_quarter_inner', quarter_nb)
 
 # tail panel: middle as before (the boot's catch is there), at the sides it follows the back of the lamps, 2.5 mm in front of their housings; bulbs reach through three round holes, three nuts hold each lamp
