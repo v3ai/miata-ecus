@@ -5,6 +5,11 @@ Scan of 2026-12-31: 651 entries, one for each version in each year, in every mar
 
 - [years.md](years.md): the list, year by year
 - [variants.csv](variants.csv): the same rows, for a spreadsheet
+- [chart/](chart/index.html): the list as a page with filters. It loads its data, so serve it: `python3 -m http.server -d variants/chart`
+- [research/](research/): the ten reports behind it, and the script that builds the list (`python3 variants/research/merge.py`).
+  Reports: [1 US and Canada NA](research/1-us-canada-na.md), [2 US and Canada NB](research/2-us-canada-nb.md), [3 Japan NA](research/3-japan-na.md), [4 Japan NB](research/4-japan-nb.md),
+  [5 Europe NA](research/5-europe-na.md), [6 Europe NB](research/6-europe-nb.md), [7 rest of the world](research/7-rest-of-world.md), [8 ECU numbers and makers](research/8-ecu-numbers.md),
+  and the checks of [NA](research/9-check-na.md) and [NB](research/10-check-nb.md). Where a report and a check differ, the check holds
 
 | Verdict | Entries | Meaning |
 |---|---|---|

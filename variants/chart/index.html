@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Miata, 1989 to 2005</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181c);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5a626b,#a3abb4);--line:light-dark(#d9dde1,#30363d);--soft:light-dark(#f2f4f6,#1e2328);--blue:light-dark(#174f97,#12396d);--link:light-dark(#174f97,#8dbcf5);
+--works:light-dark(#008a17,#0aac23);--change:light-dark(#257de0,#338ced);--check:light-dark(#f2a600,#d28e05);--auto:light-dark(#6a4ce2,#9887ef);--unknown:light-dark(#a9b0b8,#68717b);--no:light-dark(#ec4647,#eb6263);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--blue);color:#fff}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:700;text-wrap:balance}
+header p{max-width:66ch;margin:0}h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 8px}h3{font-size:17px;margin:0 0 4px}
+p{max-width:70ch;margin:0 0 14px}.mute{color:var(--mute)}a{color:var(--link)}
+i.k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;flex:none;vertical-align:-1px}
+#key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--s1);outline-offset:1px}
+#key button{text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:baseline;padding:10px 12px}
+#key b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}#key span{grid-column:2}#key button[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:44px repeat(9,minmax(0,1fr));gap:3px;font-size:14px}
+#grid>*{min-height:30px;display:flex;align-items:center}#grid .h{font-weight:600;align-items:end;justify-content:center;text-align:center;font-size:13px;line-height:1.15;padding-bottom:4px}
+#grid button{padding:0;border:0;background:var(--soft);border-radius:4px;overflow:hidden;gap:2px;align-items:stretch;min-height:30px}
+#grid button i{display:block;min-width:3px}#grid button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:0}#grid .y{font-weight:600;font-variant-numeric:tabular-nums}#grid .z{justify-content:center;color:var(--mute)}
+.h .s{display:none}
+#f{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;margin:16px 0 10px}#f label{font-size:14px;color:var(--mute)}#f select,#f input{width:100%;display:block;color:var(--ink);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}.bar p{margin:0;max-width:none;flex:1 1 240px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}th{text-align:left;font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top;overflow-wrap:anywhere}
+#t th:nth-child(1){width:52px}#t th:nth-child(2){width:9%}#t th:nth-child(3){width:25%}#t th:nth-child(4){width:12%}#t th:nth-child(5){width:80px}#t th:nth-child(7){width:17%}#t{table-layout:fixed}
+td strong{font-weight:600}td small{display:block;font-size:13px;color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums}
+#more{margin-top:16px}.scroll{overflow-x:auto}
+#s td,#s th{white-space:nowrap}#s td:nth-child(2){min-width:260px;width:46%}.sb{display:flex;gap:2px;height:20px}.sb i{display:block}.sb i:last-child{border-radius:0 4px 4px 0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}.two p{margin:0}
+.soft{background:var(--soft)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;max-width:250px;white-space:pre-line}
+@media(max-width:860px){#f{grid-template-columns:repeat(2,minmax(0,1fr))}#f label:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}#key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.h .l{display:none}.h .s{display:inline}#t{table-layout:auto}#t td{font-size:15px}#t thead{display:none}#t tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}#t td{display:flow-root;border:0;padding:3px 0 3px 6.4em}#t td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.4em;color:var(--mute);font-size:13px}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Every Miata, 1989 to 2005, and which of our boards fits</h1>
+<p>Every MX-5, Miata and Eunos Roadster version we could find, in every market, with special editions listed separately. The verdicts come from wiring documents and our board files. No car was tested for this chart, so check the wires named in each row before you plug in.</p></div></header>
+<main><section class="band"><div class="in">
+<div id="key" role="group" aria-label="Filter by verdict"></div>
+<div id="grid" role="group" aria-label="Entries by year and market"></div>
+<p class="mute" style="margin:12px 0 0">Each block splits that year's entries by verdict. Select one to list its cars. A dash means no entry. Cars sold in both the UK and Europe count in both columns. North America had no 1998 model year.</p>
+</div></section>
+<section class="band" id="list" style="padding-top:0"><div class="in"><h2>The full list</h2>
+<div id="f"><label>Search<input id="q" type="search" placeholder="Edition, ECU number, chassis"></label>
+<label>Year<select id="year"></select></label><label>Market<select id="region"></select></label><label>Gearbox<select id="gb"><option value="">All</option><option value="m">Manual</option><option value="a">Automatic</option><option value="u">Not stated</option></select></label><label>Board<select id="board"></select></label><label>Verdict<select id="verdict"></select></label></div>
+<div class="bar"><p id="cnt" aria-live="polite">Loading the list…</p><button id="clr">Clear filters</button><button id="cp">Copy as CSV</button></div>
+<table id="t"><thead><tr><th>Year</th><th>Market</th><th>Version</th><th>ECU number</th><th>Board</th><th>Verdict and what to do</th><th>Source</th></tr></thead><tbody></tbody></table>
+<button id="more" hidden>Show 100 more</button></div></section>
+<section class="band soft"><div class="in"><h2>About half were sold in the USA and Canada</h2>
+<p>Mazda built 721,629 first and second generation cars. Bars show sales by region for each calendar year.</p>
+<div class="leg" id="leg"></div><div class="scroll"><table id="s"><thead><tr><th>Year</th><th>Sales</th><th class="n">Built</th><th class="n">USA</th><th class="n">Europe</th><th class="n">Japan</th><th class="n">Canada</th><th class="n">Australia</th><th class="n">Other</th></tr></thead><tbody></tbody></table></div>
+<p class="mute" style="margin-top:14px">Source: the yearly table on Wikipedia's Mazda MX-5 page. Europe includes the UK. In 1997 the 27,037 built include 2,457 second generation cars. In 2005 only 2,675 of the cars built were second generation; that year's sales include the third generation. Twelve pre-production cars are not shown. For 1996 the regions add up to four more than the total Wikipedia gives.</p></div></section>
+<section class="band"><div class="in"><h2>How to read it</h2><div class="two">
+<div><h3>An entry is one version in one year</h3><p>A car sold for five years has five rows, so the 651 rows are not 651 different cars. North American rows use model years, the others sales years. Manual and automatic are separate rows where both are known.</p></div>
+<div><h3>Limited editions follow their base car</h3><p>No source showed different engine wiring for a trim edition. Tuned, turbo and supercharged cars are judged on their own. Where a run spans several years, its number is repeated: count it once.</p></div>
+<div><h3>Automatics</h3><p>No automatic is marked as fitting. The engine side is known for most of them, but nobody has tried how the gearbox behaves with our board.</p></div>
+<div><h3>Used Japanese imports</h3><p>Many cars in the UK, Australia, New Zealand and elsewhere were first sold in Japan. Look those up under Japan, not under the country they are in now.</p></div>
+<div><h3>Numbers built</h3><p>These are mostly from clubs, dealers and press lists. "Unknown" means no figure was found. We did not estimate any.</p></div>
+<div><h3>Restricted source</h3><p>Rows with this note use at least one detail, such as a date or trim name, from a site that asks automated readers to stay out. No "fits" verdict rests only on such a site.</p></div>
+<div><h3>Gaps</h3><p>Nothing was found for the Gulf, Israel, Latin America, Thailand, Malaysia, Indonesia or the Philippines as new-car markets. Wiring is unknown for New Zealand, Taiwan, Hong Kong and South Africa.</p></div>
+<div><h3>ECU numbers</h3><p>Mostly shortened: B61P stands for B61P-18-881. Read the label on the ECU itself. An ECU may have been swapped.</p></div>
+</div></div></section></main><div id="tip" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V={works:'Fits',change:'Fits after a change',check:'Depends on the car',auto:'Gearbox untested',unknown:'Unknown',no:'Must not be used'};
+const M=[['USA','US'],['Canada','CA'],['Japan','JP'],['UK','UK'],['Europe','EU'],['Australia','AU'],['New Zealand','NZ'],['General export','Exp'],['Other','Oth']];
+const Y=Array.from({length:17},(_,i)=>1989+i),B=['1989-93','1994-95','1996-97','1999-2000','2001-05','none'];
+let D=[],lim=100,st={q:'',year:'',region:'',gb:'',board:'',verdict:''};
+const gbx=r=>/automatic/.test(r.gearbox)?'a':/manual/.test(r.gearbox)?'m':'u';
+const hit=(r,skip)=>Object.entries(st).every(([k,v])=>!v||k===skip||(k==='q'?v.toLowerCase().split(/\s+/).every(w=>r._t.includes(w)):k==='gb'?gbx(r)===v:(k==='region'?r.region.split(', ').includes(v):String(r[k])===v)));
+const opt=(id,a)=>$('#'+id).innerHTML='<option value="">All</option>'+a.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+opt('year',Y.map(y=>[y,y]));opt('region',M.map(m=>[m[0],m[0]]));opt('board',B.map(b=>[b,b==='none'?'Not decided':b]));opt('verdict',Object.entries(V));
+function draw(){
+ for(const k in st)if($('#'+k).value!==st[k])$('#'+k).value=st[k];
+ const base=D.filter(r=>hit(r,'verdict'));
+ $('#key').innerHTML=Object.entries(V).map(([k,l])=>`<button id="k-${k}" data-v="${k}" aria-pressed="${st.verdict===k}"><i class="k" style="background:var(--${k})"></i><b>${base.filter(r=>r.verdict===k).length}</b><span>${l}</span></button>`).join('');
+ const g=D.filter(r=>Object.entries(st).every(([k,v])=>!v||k==='year'||k==='region'||hit1(r,k,v)));
+ $('#grid').innerHTML='<div></div>'+M.map(m=>`<div class="h"><span class="l">${m[0]}</span><span class="s">${m[1]}</span></div>`).join('')+Y.map(y=>`<div class="y">${y}</div>`+M.map(([m])=>{const c=g.filter(r=>r.year===y&&r.region.split(', ').includes(m));if(!c.length)return'<div class="z">–</div>';
+  const p=Object.keys(V).map(k=>[k,c.filter(r=>r.verdict===k).length]).filter(x=>x[1]);
+  return`<button id="c-${y}-${m.replace(/ /g,'')}" data-y="${y}" data-m="${m}" aria-pressed="${st.year==y&&st.region===m}" data-tip="${m}, ${y}\n${p.map(([k,n])=>V[k]+': '+n).join('\n')}" aria-label="${m} ${y}: ${p.map(([k,n])=>V[k]+' '+n).join(', ')}">${p.map(([k,n])=>`<i style="flex:${n};background:var(--${k})"></i>`).join('')}</button>`}).join('')).join('');
+ const r=D.filter(x=>hit(x));$('#cnt').textContent=r.length+' of '+D.length+' entries'+(r.length>lim?', first '+lim+' shown':'');
+ $('#t tbody').innerHTML=r.slice(0,lim).map(x=>`<tr><td data-l="Year">${x.year}</td><td data-l="Market">${esc(x.market)}</td><td data-l="Version"><strong>${esc(x.variant)}</strong><small>${esc(x.chassis==='unknown'?'Chassis unknown':x.chassis)}. ${esc(x.engine==='unknown'?'Engine unknown':x.engine)}. ${esc(x.gearbox==='unknown'?'Gearbox not stated':x.gearbox)}.</small><small>Dates: ${esc(x.dates)}</small><small>Number: ${esc(x.number)}</small></td><td data-l="ECU">${esc(x.ecu)}</td><td data-l="Board">${x.board==='none'?'Not decided':x.board}</td><td data-l="Verdict"><strong><i class="k" style="background:var(--${x.verdict})"></i>${V[x.verdict]}</strong><br>${esc(x.action)}<small>Confidence: ${esc(x.conf.toLowerCase())}</small></td><td data-l="Source">${esc(x.source)}${x.restricted?'<small>Restricted source</small>':''}</td></tr>`).join('')||'<tr><td colspan="7">No entry matches. Clear a filter to see more.</td></tr>';
+ $('#more').hidden=r.length<=lim;
+}
+function hit1(r,k,v){return k==='q'?v.toLowerCase().split(/\s+/).every(w=>r._t.includes(w)):k==='gb'?gbx(r)===v:(k==='region'?r.region.split(', ').includes(v):String(r[k])===v)}
+const set=o=>{Object.assign(st,o);lim=100;draw()};
+for(const k in st)$('#'+k).addEventListener('input',e=>set({[k]:e.target.value}));
+$('#key').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set({verdict:st.verdict===b.dataset.v?'':b.dataset.v});$('#'+b.id).focus()}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=st.year==b.dataset.y&&st.region===b.dataset.m;set(on?{year:'',region:''}:{year:b.dataset.y,region:b.dataset.m});if(!on)$('#list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('#clr').onclick=()=>set({q:'',year:'',region:'',gb:'',board:'',verdict:''});$('#more').onclick=()=>{lim+=100;draw()};
+$('#cp').onclick=async e=>{const K=['year','market','variant','chassis','engine','gearbox','dates','number','ecu','board','verdict','action','conf','source'],c=v=>'"'+String(v).replace(/"/g,'""')+'"',b=e.target;
+ try{await navigator.clipboard.writeText([K.join(','),...D.filter(x=>hit(x)).map(x=>K.map(k=>c(k==='verdict'?V[x[k]]:x[k])).join(','))].join('\n'));b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy as CSV',1800)};
+const S=`1989 45266 23052 9307 4 2827 657
+1990 95640 35944 25226 9267 3906 1455
+1991 63434 31240 22594 14050 2956 698
+1992 52712 24964 18648 6632 2277 499
+1993 44743 21588 16779 4824 1501 453
+1994 39623 21400 10828 5019 1173 404
+1995 31886 20174 7171 7174 934 196
+1996 33610 18408 4413 9585 558 241
+1997 27037 17218 3537 10480 594 206
+1998 58682 19845 10174 16831 1045 1310
+1999 44851 17738 4952 21130 1198 1354 30
+2000 47496 18299 4644 19268 1328 1038 33
+2001 38870 16486 4211 16368 1271 924 6
+2002 40754 14392 2934 19670 1230 698 34
+2003 30106 10920 1520 18934 1079 540 11
+2004 24232 9356 1646 13885 1146 483 248
+2005 29950 9801 3657 9852 857 743 353`.split('\n').map(l=>l.split(' ').map(Number)).map(([y,b,u,j,e,c,a,o])=>({y,b,v:[u,e,j,c,a],o:o||0}));
+const N=['USA','Europe','Japan','Canada','Australia'],f=n=>n.toLocaleString('en-US'),mx=Math.max(...S.map(s=>s.v.reduce((a,b)=>a+b)));
+$('#leg').innerHTML=N.map((n,i)=>`<span><i class="k" style="background:var(--s${i+1})"></i>${n}</span>`).join('');
+$('#s tbody').innerHTML=S.map(s=>`<tr><td>${s.y}</td><td><div class="sb" data-tip="${s.y}\n${s.v.map((v,i)=>N[i]+': '+f(v)).join('\n')}">${s.v.map((v,i)=>`<i style="width:${v/mx*100}%;background:var(--s${i+1})"></i>`).join('')}</div></td><td class="n">${f(s.b)}</td>${s.v.map(v=>`<td class="n">${f(v)}</td>`).join('')}<td class="n">${s.o?f(s.o):'–'}</td></tr>`).join('');
+const tip=$('#tip');document.addEventListener('pointermove',e=>{const t=e.pointerType==='mouse'&&e.target.closest('[data-tip]');tip.hidden=!t;if(t){tip.textContent=t.dataset.tip;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'}});
+const go=()=>{fetch('variants.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;for(const r of D)r._t=[r.year,r.market,r.region,r.variant,r.chassis,r.engine,r.ecu,r.action,r.dates,r.source].join(' ').toLowerCase();draw()}).catch(()=>{$('#cnt').textContent='The list did not load. Reload the page to try again.'})};
+go();
+}
+</script></body></html>
