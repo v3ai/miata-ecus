@@ -72,6 +72,11 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] **1994-95: the tachometer may stay dead,** because 2I has no pull-up on our boards. Fit R237, and try it on a car.
   - [ ] **1994-95: the speed wire needs its pull-up** (R220): it is a switch to ground.
   - [ ] **Correct the documents** listed there: the combine plan (2L's voltage is backwards, and a wrong setting can do damage), INSTALL's coil-on-plug tach wires for 1994-95, and the notes on JP205.
+- [ ] **Act on the scan of every version, 1989-2005** (2026-12-31, [findings and list](variants/README.md)): 651 entries by year and market, from documents only.
+  - [ ] **Decide the board changes:** pump to 1V (1996-97), 3P (1999-2000) and 2O (2001-05); 2F as crank input and the tachometer on 1F (1989-95); a link in the 4D feed (2001-05).
+  - [ ] **Correct the documents** listed there. First: the Mazdaspeed hazard is 4D, not 4R, and the 2001-05 button goes by the voltage on 4AF, not by the year.
+  - [ ] **Shop:** ask for market, engine, gearbox, ECU number and, for a European 1.6, the label (B6HA must not be used as it is).
+  - [ ] **Check on cars:** a European or Japanese 72-pin car (4AF, 3H, 4S, 2M, 2O, 4D), a US car with three-wire coils (2I or 1F), and one automatic.
 - [ ] **Support California cars** (wanted 2026-12-31). Partly done: on 1993 California cars, which have one wire per injector, injectors 3 and 4 get their own drivers through R238 and R239 (R38 and R39 on the released
   board). Never tried on a car. Left:
   - [ ] **1993, manual:** confirm 2Y = injector 3 and 2Z = injector 4 with a meter on a real car. Our guides quote Mazda's 1993 wiring diagram and terminal table without saying where to find them: add the source.
@@ -81,7 +86,7 @@ R228 on 1989-93, marking the years so a 1999-2000 board cannot go into a 1996-97
   - [ ] **If 1989-93 and 1994-95 become one board:** the injector 4 link must be closed on a 1993 California car and open on every other 1989-93 automatic. Say so on the board, in INSTALL and at order time.
   - [ ] **Injection mode:** the 1989-93 button fires in pairs (batch). Decide whether these cars get sequential injection, as Mazda fitted it, by a setting in the guide or a button of their own.
   - [ ] **The other years:** look for California differences. Found so far: 1990's 2H is a link to ground on California cars and open on the others (1990 workshop manual, page F-129; our board does not read it), and on 1999-2000
-    the rear oxygen sensor is wired differently. 1991, 1992 and 1994-97: nothing found yet.
+    the rear oxygen sensor is wired differently, but not at the ECU plug. 2001-05: no difference found. 1991, 1992 and 1994-97: nothing found yet.
   - [ ] **Shop:** the 1989-93 page says "1993 California cars: write to us first". Make it a choice when ordering.
   - [ ] **The law, apart from the wiring:** California wants an Executive Order from its Air Resources Board (CARB) for parts that change a car's emission controls
     ([CARB's advisory](https://ww2.arb.ca.gov/sites/default/files/2020-07/Advisory_292_7.10.20.pdf)). We have none. Find out what that means for selling there before advertising California support.
