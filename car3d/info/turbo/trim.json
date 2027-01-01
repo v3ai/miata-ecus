@@ -1,0 +1,187 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [],
+ "parts": {
+  "tr_seat_cover_back_l": {
+   "name": "Left seat, backrest cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the left backrest with its fixed headrest, in black leather. The middle panel has fine rows of small holes, and the seams of the side bolsters are sewn with two rows of red thread.",
+   "how": "The pieces are sewn inside out, turned and pulled over the foam. Rings pull the seams down into the foam, and that gives the side bolsters their shape. The headrest of this generation has no loudspeakers, so there is no zip in the rear any more.",
+   "with": [
+    "tr_seat_foam_back_l",
+    "tr_seat_hog_rings_l"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Other trim",
+     "the car was also sold with black cloth, red middle panels and red fields in the door cards"
+    ]
+   ]
+  },
+  "tr_seat_cover_back_r": {
+   "name": "Right seat, backrest cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the right backrest with its fixed headrest, in black leather. The middle panel has fine rows of small holes, and the seams of the side bolsters are sewn with two rows of red thread.",
+   "how": "The pieces are sewn inside out, turned and pulled over the foam. Rings pull the seams down into the foam, and that gives the side bolsters their shape. The headrest of this generation has no loudspeakers, so there is no zip in the rear any more.",
+   "with": [
+    "tr_seat_foam_back_r",
+    "tr_seat_hog_rings_r"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Other trim",
+     "the car was also sold with black cloth, red middle panels and red fields in the door cards"
+    ]
+   ]
+  },
+  "tr_seat_cover_cushion_l": {
+   "name": "Left seat, cushion cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the left seat cushion in black leather: a middle panel with fine rows of small holes, smooth bolsters, and two rows of red stitching round the edge.",
+   "how": "It is drawn over the foam and hooked to the rim of the steel pan underneath. The seams on both sides of the middle panel are tied down, so the cushion keeps a hollow to sit in.",
+   "with": [
+    "tr_seat_foam_cushion_l",
+    "tr_seat_frame_cushion_l",
+    "tr_seat_hog_rings_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Other trim",
+     "the car was also sold with black cloth, red middle panels and red fields in the door cards"
+    ]
+   ]
+  },
+  "tr_seat_cover_cushion_r": {
+   "name": "Right seat, cushion cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the right seat cushion in black leather: a middle panel with fine rows of small holes, smooth bolsters, and two rows of red stitching round the edge.",
+   "how": "It is drawn over the foam and hooked to the rim of the steel pan underneath. The seams on both sides of the middle panel are tied down, so the cushion keeps a hollow to sit in.",
+   "with": [
+    "tr_seat_foam_cushion_r",
+    "tr_seat_frame_cushion_r",
+    "tr_seat_hog_rings_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Other trim",
+     "the car was also sold with black cloth, red middle panels and red fields in the door cards"
+    ]
+   ]
+  },
+  "tr_door_insert_l": {
+   "name": "Left door card, cloth field",
+   "group": "Door trim",
+   "what": "The black field in the rear half of the left door card, with a fine pattern and a pointed front end.",
+   "how": "It matches the seats and is glued into a shallow bed of the moulded card.",
+   "with": [
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l",
+   "specs": [
+    [
+     "Other trim",
+     "red field with the black and red cloth seats"
+    ]
+   ]
+  },
+  "tr_door_insert_r": {
+   "name": "Right door card, cloth field",
+   "group": "Door trim",
+   "what": "The black field in the rear half of the right door card, with a fine pattern and a pointed front end.",
+   "how": "It matches the seats and is glued into a shallow bed of the moulded card.",
+   "with": [
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r",
+   "specs": [
+    [
+     "Other trim",
+     "red field with the black and red cloth seats"
+    ]
+   ]
+  },
+  "tr_scuff_plate_l": {
+   "name": "Left scuff plate",
+   "group": "Hard trim",
+   "what": "The plate on the left door sill of the Mazdaspeed: black plastic with a bright steel sheet on top, two pairs of pressed ribs and an oval badge with the name.",
+   "how": "The plastic hooks over the upright edge of the sill, where the carpet ends. The steel sheet on it takes the scratches of the shoes.",
+   "with": [
+    "tr_carpet_main",
+    "tr_kick_panel_l",
+    "tr_quarter_trim_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_scuff_plate_r": {
+   "name": "Right scuff plate",
+   "group": "Hard trim",
+   "what": "The plate on the right door sill of the Mazdaspeed: black plastic with a bright steel sheet on top, two pairs of pressed ribs and an oval badge with the name.",
+   "how": "The plastic hooks over the upright edge of the sill, where the carpet ends. The steel sheet on it takes the scratches of the shoes.",
+   "with": [
+    "tr_carpet_main",
+    "tr_kick_panel_r",
+    "tr_quarter_trim_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

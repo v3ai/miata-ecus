@@ -85,4 +85,5 @@ if NB:                              # wheels of the other equipment lines, brace
     if YEAR < 2004: r['tower_brace']('op')
     if YEAR < 2004: sport()
 exec(compile(open(f'{HERE}/options_trim.py').read(), 'options_trim', 'exec'))          # window cranks to 1993 and 1999-2000, low seats 1995
+exec(compile(open(f'{HERE}/options_hardtop.py').read(), 'options_hardtop', 'exec'))          # removable hardtop, all years
 export('options')

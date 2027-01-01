@@ -1562,6 +1562,42 @@
    "with": [
     "br_pedal_clutch"
    ]
+  },
+  "br_pb_grip": {
+   "name": "Lever grip, leather",
+   "group": "Parking brake",
+   "what": "The front end of the lever, covered in black leather. Crossed red stitches close the seam along its top.",
+   "how": "It is pushed on the steel tube and glued by its own tight fit. A narrow gap behind it shows where the plastic cover of the arm begins.",
+   "off": [
+    -0.168,
+    -0.915,
+    0.366
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "ride": "br_pb_handle"
+  },
+  "br_pb_button": {
+   "name": "Release button, spring and rod",
+   "group": "Parking brake",
+   "what": "The bright button in the end of the grip, with its spring and the long rod inside the lever.",
+   "how": "Pressing the button moves the rod and lifts the pawl out of the teeth, so the lever can go down. The spring brings the button back. Pull the lever up a touch first: this takes the load off the teeth.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_handle",
+    "br_pb_bracket"
+   ],
+   "ride": "br_pb_handle"
   }
  }
 }

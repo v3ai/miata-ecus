@@ -1057,23 +1057,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_clock": {
-   "name": "Clock spring plug",
-   "group": "Plugs",
-   "what": "The yellow plug of the harness for: clock spring: horn and driver’s air bag.",
-   "how": "Wires in it: black, green with an orange stripe, yellow with a black stripe, yellow with a red stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "ca_clock_spring"
-   ],
-   "off": [
-    0.0,
-    -0.975,
-    -0.221
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_cluster": {
    "name": "Instrument cluster, left plug",
    "group": "Plugs",
@@ -1171,40 +1154,6 @@
     0.0,
     0.0,
     1.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_combo": {
-   "name": "Light and turn switch plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: light and turn switch (Mazda’s number: D-03).",
-   "how": "Wires in it: white, red, black, orange, red with a white stripe, red with a yellow stripe, green with a black stripe, light green, green with a white stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "ca_switch_light"
-   ],
-   "off": [
-    0.0,
-    -0.933,
-    -0.361
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_combow": {
-   "name": "Wiper switch plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: wiper switch.",
-   "how": "Wires in it: black, blue with a red stripe, blue, blue with a white stripe, blue with a yellow stripe, blue with an orange stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "ca_switch_wiper"
-   ],
-   "off": [
-    0.0,
-    -0.933,
-    -0.361
    ],
    "step": 2,
    "sure": "estimate",
@@ -1524,40 +1473,6 @@
    "off": [
     0.0,
     1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_tail_l": {
-   "name": "Left rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: left rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_l"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_tail_r": {
-   "name": "Right rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: right rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_r"
-   ],
-   "off": [
-    0.0,
-    -1.0,
     0.0
    ],
    "step": 2,
@@ -2113,25 +2028,6 @@
    "from": "ECU",
    "to": "emission harness, engine"
   },
-  "el_w_crzc_1": {
-   "name": "Cruise buttons wire, red with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a white stripe wire in the front harness, behind the dash.",
-   "how": "From the lever of the cruise control at the steering wheel. Each position puts another resistance to ground. In this harness it reaches: light and turn switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "R/W",
-   "from": "Light and turn switch",
-   "to": "Cruise control unit"
-  },
   "el_w_egr1_1": {
    "name": "EGR motor coil 1 wire, violet",
    "group": "Wiring: engine",
@@ -2245,25 +2141,6 @@
    "color": "R/G",
    "from": "ECU",
    "to": "front harness, behind the dash"
-  },
-  "el_w_flo_1": {
-   "name": "Flasher output wire, orange",
-   "group": "Wiring: dash",
-   "what": "Orange wire in the front harness, behind the dash.",
-   "how": "The flasher switches it on and off, about 85 times a minute. The turn switch sends it to one side, the hazard switch to both. In this harness it reaches: light and turn switch, flasher unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "O",
-   "from": "Light and turn switch",
-   "to": "Flasher unit, instrument panel harness"
   },
   "el_w_fog_1": {
    "name": "Fog lights wire, orange",
@@ -2606,25 +2483,6 @@
    "color": "W",
    "from": "Light and turn switch",
    "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
-  },
-  "el_w_hlc_2": {
-   "name": "Headlight relay, switch side wire, red with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "The light switch grounds it at the second click. It pulls in the headlight relay. In this harness it reaches: light and turn switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "R/Y",
-   "from": "Light and turn switch",
-   "to": "front harness, right side of the engine bay"
   },
   "el_w_hll_1": {
    "name": "Left headlight supply wire, red with a yellow stripe",
@@ -3329,63 +3187,6 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
-  "el_w_tl_2": {
-   "name": "Left turn wire, green with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a black stripe wire in the front harness, behind the dash.",
-   "how": "Live in the rhythm of the flasher while the left turn signal or the hazard lights are on. In this harness it reaches: light and turn switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "G/B",
-   "from": "Light and turn switch",
-   "to": "front harness, left side of the engine bay, front harness, along the left sill, instrument panel harness"
-  },
-  "el_w_tnsc_2": {
-   "name": "Light switch, first click wire, light green",
-   "group": "Wiring: dash",
-   "what": "Light green wire in the front harness, behind the dash.",
-   "how": "The light switch grounds it at the first click. It pulls in the relay of the parking lights. In this harness it reaches: light and turn switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "LG",
-   "from": "Light and turn switch",
-   "to": "front harness, right side of the engine bay"
-  },
-  "el_w_tr_2": {
-   "name": "Right turn wire, green with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a white stripe wire in the front harness, behind the dash.",
-   "how": "Live in the rhythm of the flasher while the right turn signal or the hazard lights are on. In this harness it reaches: light and turn switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "G/W",
-   "from": "Light and turn switch",
-   "to": "front harness, right side of the engine bay, front harness, along the left sill, instrument panel harness"
-  },
   "el_w_vics_1": {
    "name": "Intake runner solenoid wire, white with a blue stripe",
    "group": "Wiring: engine",
@@ -3423,167 +3224,6 @@
    "color": "W/L",
    "from": "ECU",
    "to": "emission harness, engine"
-  },
-  "el_w_whi_2": {
-   "name": "Wiper, high wire, blue with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
-   "how": "Live while the wipers run at high speed. In this harness it reaches: wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L/R",
-   "from": "Wiper switch",
-   "to": "front harness, along the firewall"
-  },
-  "el_w_wip_3": {
-   "name": "Wiper supply wire, blue",
-   "group": "Wiring: dash",
-   "what": "Blue wire in the front harness, behind the dash.",
-   "how": "Live in ON. Feeds the wipers, and the washer through the wiper switch. In this harness it reaches: cabin fuse block, wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L",
-   "from": "Cabin fuse block",
-   "to": "Wiper switch, front harness, along the firewall"
-  },
-  "el_w_wlo_2": {
-   "name": "Wiper, low wire, blue with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
-   "how": "Live while the wipers run at low speed or in intervals. In this harness it reaches: wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L/W",
-   "from": "Wiper switch",
-   "to": "front harness, along the firewall"
-  },
-  "el_w_wpk_2": {
-   "name": "Wiper park switch wire, blue with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "From the park switch in the wiper motor. It keeps the wipers running until the blades lie flat. In this harness it reaches: wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L/Y",
-   "from": "Wiper switch",
-   "to": "front harness, along the firewall"
-  },
-  "el_w_wsh_2": {
-   "name": "Washer wire, blue with an orange stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
-   "how": "Live while the washer runs. In this harness it reaches: wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L/O",
-   "from": "Wiper switch",
-   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
-  },
-  "el_x_x24": {
-   "name": "Harness connector X-08",
-   "group": "Plugs",
-   "what": "A connector with 34 places. It joins the front harness and the rear harness.",
-   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
-   "with": [],
-   "off": [
-    0.0,
-    0.927,
-    -0.374
-   ],
-   "step": 3,
-   "sure": "photos",
-   "specs": [
-    [
-     "Places",
-     "34",
-     "Mazda 2000 wiring diagram, connector list"
-    ]
-   ],
-   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
-  },
-  "el_x_x26": {
-   "name": "Harness connector X-12",
-   "group": "Plugs",
-   "what": "A connector with 16 places. It joins the front harness and the left door harness.",
-   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
-   "with": [],
-   "off": [
-    -1.0,
-    -0.011,
-    -0.007
-   ],
-   "step": 3,
-   "sure": "photos",
-   "specs": [
-    [
-     "Places",
-     "16",
-     "Mazda 2000 wiring diagram, connector list"
-    ]
-   ],
-   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
-  },
-  "el_x_x28": {
-   "name": "Harness connector X-13",
-   "group": "Plugs",
-   "what": "A connector with 16 places. It joins the front harness and the right door harness.",
-   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
-   "with": [],
-   "off": [
-    -1.0,
-    0.011,
-    0.007
-   ],
-   "step": 3,
-   "sure": "photos",
-   "specs": [
-    [
-     "Places",
-     "16",
-     "Mazda 2000 wiring diagram, connector list"
-    ]
-   ],
-   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
   },
   "op_abs_branch_f2": {
    "name": "Front harness, branch to the ABS computer: branches",
@@ -5088,25 +4728,6 @@
    "color": "B",
    "from": "ABS computer",
    "to": "front harness, behind the dash"
-  },
-  "op_abs_w_wsh_2": {
-   "name": "Washer wire, blue with an orange stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
-   "how": "Live while the washer runs. In this harness it reaches: wiper switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "L/O",
-   "from": "Wiper switch",
-   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
   }
  },
  "drop": [

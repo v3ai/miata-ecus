@@ -2301,7 +2301,7 @@
   "li_fog_lens_l": {
    "name": "Left fog light lens",
    "group": "Fog lights",
-   "what": "The round glass of the left fog light in the nose opening. In 1999 and 2000 fog lights were an option.",
+   "what": "The round glass of the left fog light in the nose opening. In 1999 and 2000 fog lights were an extra; a car without them had a closed front cover without openings.",
    "how": "Its broad upright ribs spread the beam wide and keep it low, so it lights the edge of the road under the fog instead of the fog itself.",
    "with": [
     "li_fog_housing_l"
@@ -2320,7 +2320,7 @@
   "li_fog_lens_r": {
    "name": "Right fog light lens",
    "group": "Fog lights",
-   "what": "The round glass of the right fog light in the nose opening. In 1999 and 2000 fog lights were an option.",
+   "what": "The round glass of the right fog light in the nose opening. In 1999 and 2000 fog lights were an extra; a car without them had a closed front cover without openings.",
    "how": "Its broad upright ribs spread the beam wide and keep it low, so it lights the edge of the road under the fog instead of the fog itself.",
    "with": [
     "li_fog_housing_r"
@@ -2390,7 +2390,7 @@
     0.0
    ],
    "step": 3,
-   "sure": "photos"
+   "sure": "estimate"
   },
   "li_fog_housing_r": {
    "name": "Right fog light housing",
@@ -2406,7 +2406,7 @@
     0.0
    ],
    "step": 3,
-   "sure": "photos"
+   "sure": "estimate"
   },
   "li_fog_bulb_l": {
    "name": "Left fog light bulb",

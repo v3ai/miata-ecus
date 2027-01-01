@@ -282,7 +282,7 @@ def dbeam():
         S.append(q)
     return loft(S, 'paint')
 if YEAR >= 1994: both('bd_door_beam', dbeam(), smooth=30)
-yl = float(np.interp(-.640, -K.CURVES['door_r'][:, 2], K.CURVES['door_r'][:, 1])) - .022; LZ = .640; door_hardware(yl, LZ)
+yl = float(np.interp(-.640, -K.CURVES['door_r'][:, 2], K.CURVES['door_r'][:, 1])) - .022; LZ = .640; door_hardware(yl, LZ, .656)
 hc_, hu, hv, hn = frame3(K.surf(*par(K.OPENINGS['handle']['centre'])[0]), (0, 1, 0)); hv = hv if hv.z > 0 else -hv
 stad = lambda w, h, n=14: [((w - h) / 2 * s + h / 2 * math.cos(t), h / 2 * math.sin(t)) for s, a in ((1, -math.pi / 2), (-1, math.pi / 2)) for t in np.linspace(a, a + math.pi, n)]
 hp = lambda q, d: [tuple(hc_ + hu * a + hv * b + hn * d) for a, b in q]
@@ -330,12 +330,18 @@ part('bd_badge_miata', *miata_plate(.271, .592, BADGE + .0015))
 def grown(P, k):
     q = A(P); d0 = q - np.roll(q, 1, 0); d1 = np.roll(q, -1, 0) - q; n = lambda d: np.stack([d[:, 1], -d[:, 0]], 1) / np.linalg.norm(d, axis=1)[:, None]; sg = 1 if area(q) > 0 else -1; a, b = n(d0) * sg, n(d1) * sg; m = (a + b) / np.maximum(1 + (a * b).sum(1), .35)[:, None]; return [tuple(v) for v in q + m * k]
 def nose_letters(xc=.429, zc=.4435, h=.0230, gr=.0013):
-    """1990-92: the maker's name flat on the left of the bumper cover, letters in body colour inside a pale outline."""
+    """1990-92: the maker's name flat on the left of the bumper cover, letters in body colour inside a grey outline (two red cars and a silver one: pale on red, dark on silver)."""
     x = -(1.75 + 1.05 + 1.10 + 1.10 + 1.05 + 4 * .11) / 2; o_ = []
     for c in 'mazda':
-        w_, ol, r_, hl = LETT[c]; q = [((x + a) * h, (b - .5) * h) for a, b in ol]; o_ += [plate(round_poly(grown(q, gr), [max(k * h + gr * .6, .0004) for k in r_], 4), .0006, (0, 0, 0), X_, Y_, material='label_white', bevel=0), plate(round_poly(q, [k * h for k in r_], 4), .0006, (0, 0, .0005), X_, Y_, material='paint', bevel=0)]; x += w_ + .11
+        w_, ol, r_, hl = LETT[c]; q = [((x + a) * h, (b - .5) * h) for a, b in ol]; o_ += [plate(round_poly(grown(q, gr), [max(k * h + gr * .6, .0004) for k in r_], 4), .0006, (0, 0, 0), X_, Y_, material='grey_plastic', bevel=0), plate(round_poly(q, [k * h for k in r_], 4), .0006, (0, 0, .0005), X_, Y_, material='paint', bevel=0)]
+        for m in hl:      # the eye of a and d has its own outline
+            e = [((x + a) * h, (b - .5) * h) for a, b in m]; o_ += [plate(round_poly(e, .07 * h, 4), .0006, (0, 0, .0010), X_, Y_, material='grey_plastic', bevel=0), plate(round_poly(grown(e, -gr * .8), .03 * h, 4), .0006, (0, 0, .0015), X_, Y_, material='paint', bevel=0)]
+        x += w_ + .11
     o_ = join(o_); bm = bmesh.new(); bm.from_mesh(o_.data); bmesh.ops.triangulate(bm, faces=bm.faces); bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > .009], cuts=2); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
-    for v in bm.verts: a, b, d = v.co; p = A([[xc + a, float(K.front_y(xc + a, zc + b)), zc + b]]); n = K.normal_at(p)[0]; v.co = V(tuple(p[0] + n * (d + .0005)))
+    L_ = A([v.co[:] for v in bm.verts]); p = np.stack([xc + L_[:, 0], np.full(len(L_), -.72), zc + L_[:, 1]], 1)
+    for _ in range(8): q = K.nearest(p); n = K.normal_at(p); p[:, 1] += ((q - p) * n).sum(1) / np.minimum(n[:, 1], -.2)      # straight on to the face of the nose, never on to the tail
+    assert p[:, 1].max() < -.5
+    for v, r in zip(bm.verts, p + n * (L_[:, 2:] + .0005)): v.co = V(tuple(r))
     bm.normal_update(); bm.to_mesh(o_.data); bm.free(); return o_
 if YEAR < 1993: part('bd_badge_nose', nose_letters(), smooth=20)
 part('bd_badge_mazda', maker_letters(-.293, .5975, BADGE + .0006))

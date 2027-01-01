@@ -1953,7 +1953,7 @@
    "with": [
     "br_pb_pushrod_rl",
     "br_pb_lspring_rl",
-    "br_pb_cable_rl"
+    "br_pb_cable_wire_rl_r"
    ],
    "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
    "anim": {
@@ -1971,7 +1971,7 @@
     ],
     "deg": [
      0,
-     16
+     20
     ]
    },
    "ride": "su_upright_rl"
@@ -2063,7 +2063,7 @@
    "step": 4,
    "sure": "photos",
    "with": [
-    "br_pb_cable_rl",
+    "br_pb_cable_rl_rear",
     "br_pb_lever_rl"
    ],
    "ride": "su_upright_rl"
@@ -2729,7 +2729,7 @@
    "with": [
     "br_pb_pushrod_rr",
     "br_pb_lspring_rr",
-    "br_pb_cable_rr"
+    "br_pb_cable_wire_rr_r"
    ],
    "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
    "anim": {
@@ -2747,7 +2747,7 @@
     ],
     "deg": [
      0,
-     16
+     20
     ]
    },
    "ride": "su_upright_rr"
@@ -2839,7 +2839,7 @@
    "step": 4,
    "sure": "photos",
    "with": [
-    "br_pb_cable_rr",
+    "br_pb_cable_rr_rear",
     "br_pb_lever_rr"
    ],
    "ride": "su_upright_rr"
@@ -4559,7 +4559,7 @@
     ],
     "deg": [
      0,
-     24
+     21.3
     ]
    }
   },
@@ -4696,7 +4696,7 @@
    "sure": "photos",
    "with": [
     "br_pb_handle",
-    "br_pb_cable_front"
+    "br_pb_cable_wire_front"
    ],
    "specs": [
     [
@@ -4710,8 +4710,8 @@
   "br_pb_cable_front": {
    "name": "Front parking brake cable",
    "group": "Parking brake",
-   "what": "One steel cable from the lever back to the equaliser in the tunnel.",
-   "how": "The inner wire is pulled, and the sheath, held at both ends, keeps the way constant round the bend. One cable runs to the middle of the car, and two go on from there.",
+   "what": "The sheath of the cable from the lever back to the equaliser in the tunnel, held by a clamp on the floor.",
+   "how": "The inner wire is pulled through it. The sheath is held at the floor and keeps the way constant round the bend, so the pull arrives at the equaliser in full length.",
    "off": [
     0.0,
     0.0,
@@ -4720,8 +4720,8 @@
    "step": 7,
    "sure": "photos",
    "with": [
-    "br_pb_adjustnut",
-    "br_pb_equaliser"
+    "br_pb_cable_wire_front",
+    "br_pb_cable_wire_eq"
    ],
    "fails": "Rust inside makes it stiff and it does not go back."
   },
@@ -4738,9 +4738,9 @@
    "step": 7,
    "sure": "photos",
    "with": [
-    "br_pb_cable_front",
-    "br_pb_cable_rl",
-    "br_pb_cable_rr",
+    "br_pb_cable_wire_eq",
+    "br_pb_cable_wire_rl_f",
+    "br_pb_cable_wire_rr_f",
     "br_pb_returnspring"
    ],
    "anim": {
@@ -4748,7 +4748,7 @@
     "on": "park_brake",
     "by": [
      0,
-     -0.009,
+     -0.0104,
      0
     ]
    }
@@ -4811,7 +4811,7 @@
   "br_pb_cable_rl": {
    "name": "Rear parking brake cable, left",
    "group": "Parking brake",
-   "what": "The black cable from the equaliser to the left rear caliper.",
+   "what": "The black sheath from the guide behind the equaliser to the clip under the floor, on its way to the left rear caliper.",
    "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
    "off": [
     0.0,
@@ -4821,23 +4821,16 @@
    "step": 6,
    "sure": "photos",
    "with": [
-    "br_pb_equaliser",
-    "br_pb_lever_rl",
-    "br_pb_cablebracket_rl"
+    "br_pb_cable_wire_rl_f",
+    "br_pb_cable_rl_rear",
+    "br_pb_guide"
    ],
-   "fails": "Split rubber lets water in; the wire rusts and the brake stays on.",
-   "specs": [
-    [
-     "Fixing nut",
-     "16–23 N·m",
-     "Mazda 1990 manual"
-    ]
-   ]
+   "fails": "Split rubber lets water in; the wire rusts and the brake stays on."
   },
   "br_pb_cable_rr": {
    "name": "Rear parking brake cable, right",
    "group": "Parking brake",
-   "what": "The black cable from the equaliser to the right rear caliper.",
+   "what": "The black sheath from the guide behind the equaliser to the clip under the floor, on its way to the right rear caliper.",
    "how": "Its wire pulls the lever on the caliper. The sheath hangs in a soft curve, so the wheel can move up and down without pulling the wire. A rubber bellows at each end keeps water out.",
    "off": [
     0.0,
@@ -4847,18 +4840,269 @@
    "step": 6,
    "sure": "photos",
    "with": [
-    "br_pb_equaliser",
-    "br_pb_lever_rr",
-    "br_pb_cablebracket_rr"
+    "br_pb_cable_wire_rr_f",
+    "br_pb_cable_rr_rear",
+    "br_pb_guide"
    ],
-   "fails": "Split rubber lets water in; the wire rusts and the brake stays on.",
+   "fails": "Split rubber lets water in; the wire rusts and the brake stays on."
+  },
+  "br_pb_cable_wire_front": {
+   "name": "Cable wire at the lever",
+   "group": "Parking brake",
+   "what": "The bare front end of the inner steel wire, from the screwed end at the lever to the sheath.",
+   "how": "The short lower arm of the hand lever pulls it forwards by about 10 mm over six notches. The nut on the screwed end in front of it sets how many notches the lever takes.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_adjustnut",
+    "br_pb_cable_front"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     "br_pb_adjustnut",
+     [
+      0.133,
+      1.278,
+      0.362
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.1313,
+      1.3088,
+      0.3592
+     ]
+    ]
+   }
+  },
+  "br_pb_cable_wire_eq": {
+   "name": "Cable wire at the equaliser",
+   "group": "Parking brake",
+   "what": "The bare rear end of the same wire, hooked into the middle of the equaliser.",
+   "how": "It comes out of the sheath and pulls the cross bar forwards against its return spring. Both rear cables hang on that bar.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_cable_front"
+   ],
+   "ride": "br_pb_equaliser"
+  },
+  "br_pb_cable_wire_rl_f": {
+   "name": "Cable wire at the equaliser, left",
+   "group": "Parking brake",
+   "what": "The bare front end of the inner wire of the left rear cable, with the pin that hangs in the end of the equaliser.",
+   "how": "The equaliser pulls it forwards out of the sheath. The sheath itself is held by the guide on the floor, so only the wire moves.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_cable_rl",
+    "br_pb_guide"
+   ],
+   "ride": "br_pb_equaliser"
+  },
+  "br_pb_cable_rl_rear": {
+   "name": "Rear parking brake cable, left, wheel end",
+   "group": "Parking brake",
+   "what": "The last piece of the black sheath, from the clip under the floor to the bracket on the caliper.",
+   "how": "The clip holds the sheath to the body, the bracket holds it to the caliper. In between it bends when the wheel moves up and down. The way of the wire inside stays equally long, so the brake does not come on over bumps.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rl",
+    "br_pb_cablebracket_rl",
+    "br_pb_cable_wire_rl_r"
+   ],
+   "fails": "A split rubber bellows lets water in; the wire rusts and the brake stays on.",
    "specs": [
     [
      "Fixing nut",
      "16–23 N·m",
      "Mazda 1990 manual"
     ]
-   ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.4189,
+      1.9231,
+      0.2412
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rl",
+     [
+      0.6115,
+      2.1199,
+      0.3123
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_pb_cable_wire_rl_r": {
+   "name": "Cable wire at the caliper, left",
+   "group": "Parking brake",
+   "what": "The bare end of the inner steel wire with a small cross pin, hooked into the lever on the caliper.",
+   "how": "It comes out of the sheath at the bracket and pulls the lever towards it, about 10 mm. The pin can turn in its hole while the lever swings, so the wire is not bent.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rl",
+    "br_pb_cable_rl_rear",
+    "br_pb_cablebracket_rl"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     "br_pb_lever_rl",
+     [
+      0.6115,
+      2.1669,
+      0.3138
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rl",
+     [
+      0.6115,
+      2.1199,
+      0.3123
+     ]
+    ]
+   }
+  },
+  "br_pb_cable_wire_rr_f": {
+   "name": "Cable wire at the equaliser, right",
+   "group": "Parking brake",
+   "what": "The bare front end of the inner wire of the right rear cable, with the pin that hangs in the end of the equaliser.",
+   "how": "The equaliser pulls it forwards out of the sheath. The sheath itself is held by the guide on the floor, so only the wire moves.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "br_pb_equaliser",
+    "br_pb_cable_rr",
+    "br_pb_guide"
+   ],
+   "ride": "br_pb_equaliser"
+  },
+  "br_pb_cable_rr_rear": {
+   "name": "Rear parking brake cable, right, wheel end",
+   "group": "Parking brake",
+   "what": "The last piece of the black sheath, from the clip under the floor to the bracket on the caliper.",
+   "how": "The clip holds the sheath to the body, the bracket holds it to the caliper. In between it bends when the wheel moves up and down. The way of the wire inside stays equally long, so the brake does not come on over bumps.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rr",
+    "br_pb_cablebracket_rr",
+    "br_pb_cable_wire_rr_r"
+   ],
+   "fails": "A split rubber bellows lets water in; the wire rusts and the brake stays on.",
+   "specs": [
+    [
+     "Fixing nut",
+     "16–23 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.4189,
+      1.9231,
+      0.2412
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rr",
+     [
+      -0.6115,
+      2.1199,
+      0.3123
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_pb_cable_wire_rr_r": {
+   "name": "Cable wire at the caliper, right",
+   "group": "Parking brake",
+   "what": "The bare end of the inner steel wire with a small cross pin, hooked into the lever on the caliper.",
+   "how": "It comes out of the sheath at the bracket and pulls the lever towards it, about 10 mm. The pin can turn in its hole while the lever swings, so the wire is not bent.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rr",
+    "br_pb_cable_rr_rear",
+    "br_pb_cablebracket_rr"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     "br_pb_lever_rr",
+     [
+      -0.6115,
+      2.1669,
+      0.3138
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rr",
+     [
+      -0.6115,
+      2.1199,
+      0.3123
+     ]
+    ]
+   }
   },
   "br_pedal_throttle_spring": {
    "name": "Accelerator pedal spring",

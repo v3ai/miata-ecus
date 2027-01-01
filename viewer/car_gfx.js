@@ -30,7 +30,7 @@ const CUT = `
 #endif
 `;
 const PARS_F = `
-uniform mediump sampler2DArray tDetail; uniform vec4 uDet, uCut; uniform float uLayer, uRib, uFlake, uEnvD, uSmudge, uGlass; uniform vec3 uSel, uGlow; uniform vec4 uTint[16];
+uniform mediump sampler2DArray tDetail; uniform vec4 uDet, uCut; uniform float uFacet, uLayer, uRib, uFlake, uEnvD, uSmudge, uGlass; uniform vec3 uSel, uGlow; uniform vec4 uTint[16];
 varying vec4 vSt; varying vec3 vOP, vON, vWP; varying mat3 vO2V;`;
 const DETAIL_F = `
 { vec3 w3 = pow(abs(vON), vec3(5.)); w3 /= w3.x + w3.y + w3.z + 1e-5;
@@ -42,7 +42,7 @@ const DETAIL_F = `
   vec2 u3 = w3.x > .5 ? vOP.zy : w3.y > .5 ? vOP.xz : vOP.xy;
   if (uSmudge > 0.) { float s3 = texture(tDetail, vec3(u3 / .55, 9.)).z * 2. - 1.; roughnessFactor = clamp(roughnessFactor + s3 * uSmudge, .03, 1.); diffuseColor.rgb *= 1. + s3 * uSmudge * .5; }
   if (uFlake > 0.) { vec3 f3 = texture(tDetail, vec3(u3 / uDet.x, 8.)).xyz * 2. - 1.; normal = normalize(normal + f3 * uFlake); } }
-{ float b3 = vSt.b * 255.; totalEmissiveRadiance += uGlow * dot(vSt.rg, uSel.xy) + uSel.z * (b3 > 127.5 ? vec3(5., 1.5, .05) * (b3 - 128.) / 127. : uGlow * b3 / 127.); }          // behind clear glass: a white bulb, or an amber one`;
+{ float b3 = vSt.b * 255., f3 = uFacet > .5 ? .25 + 1.5 * pow(abs(dot(normalize(normal), normalize(vViewPosition))), 6.) : 1.; totalEmissiveRadiance += uGlow * dot(vSt.rg, uSel.xy) + f3 * uSel.z * (b3 > 127.5 ? vec3(5., 1.5, .05) * (b3 - 128.) / 127. : uGlow * b3 / 127.); }          // behind clear glass: a white bulb, or an amber one`;
 const OUT_F = `
 #ifdef CUT
   if (uGlass < .5) { if (!gl_FrontFacing) outgoingLight = mix(diffuse, vec3(.9), .28) * .62 + .02; float d3 = uCut.w - dot(uCut.xyz, vWP), g3 = fwidth(d3); outgoingLight = mix(vec3(.004), outgoingLight, clamp(d3 / max(g3, 1e-9) - .6, 0., 1.)); }
@@ -101,6 +101,8 @@ export class Gfx {
     r.setPixelRatio(1); r.autoClear = false; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.info.autoReset = false;
     this.scene = new THREE.Scene(); this.pickScene = new THREE.Scene(); this.maskScene = new THREE.Scene();
     this.cam = camera(); this.tone = new Array(n); this.batches = []; this.belts = []; this.mats = new Map();
+    // every piece comes twice, light (few triangles) and full: off = how far the light one is off (m), has = 1 light there, 2 full there; full / fullS = which one is drawn, in the picture and in the shadows; want = pieces that should be full but are not there yet
+    this.off = new Float32Array(n); this.has = new Uint8Array(n); this.full = new Uint8Array(n); this.fullS = new Uint8Array(n); this.want = new Set(); this.sharp = this.small ? 1.1 : .6; this.closed = false; this.dirs = [];
     // per piece: matrix, glow and mark, what to draw (0 nothing, 1 solid, 2 see-through), its ball
     const H = Math.max(1, Math.ceil(n * 4 / W)), h2 = Math.max(1, Math.ceil(n / W)), data = (a, h, t) => { const x = new THREE.DataTexture(a, W, h, THREE.RGBAFormat, t); x.needsUpdate = true; return x; };
     this.mat = new Float32Array(W * H * 4); this.tMat = data(this.mat, H, THREE.FloatType); this.st = new Uint8Array(W * h2 * 4); this.tSt = data(this.st, h2, THREE.UnsignedByteType);
@@ -146,7 +148,7 @@ export class Gfx {
     this.res = pass(RESOLVE_F, {tCol: v(null), tAO: v(null), uPx: v2(), uBg: col(1), uAO: v(1), uAlpha: v(1), uExp: v(1.15)}, {transparent: true, blending: THREE.NormalBlending});
     this.fin = pass(FINAL_F, {tLive: v(null), tAcc: v(null), tMask: v(null), uMix: v(0), uHasMask: v(0), uPx: v2(), uLine: col(0), uHalo: col(1)});
     const B = THREE.UnsignedByteType, T = (o = {}) => new THREE.WebGLRenderTarget(4, 4, {type: THREE.HalfFloatType, depthBuffer: false, ...o}), near = {type: THREE.FloatType, depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter}; this.rt = {};
-    for (const k of ['a0', 'a1']) { this.rt[k] = T({depthBuffer: true, samples: this.soft ? 0 : 4}); this.rt[k].depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType); }
+    for (const k of ['a0', 'a1']) { this.rt[k] = T({depthBuffer: true, samples: this.soft || this.small && k === 'a1' ? 0 : 4}); this.rt[k].depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType); }
     Object.assign(this.rt, {ao0: T({type: B}), ao1: T({type: B}), live: T({type: B}), acc: T(), mask: T({type: B}), pick: T(near), see: T(near)}); this.rt.pick.setSize(9, 9);
   }
   special() {
@@ -167,7 +169,7 @@ void main() {
     this.mGhost = new THREE.ShaderMaterial({...D, uniforms: {...base, uG: {value: new THREE.Vector4(.2, .26, .32, 1)}}, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       fragmentShader: cut + `uniform vec4 uG; void main() { ${CUT} float f = 1. - abs(dot(normalize(vN), normalize(vV))); float a = (.035 + .4 * f * f * f) * uG.a; gl_FragColor = vec4(uG.rgb * a, a); }`});
     this.mDepth = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide}); this.mDepth.onBeforeCompile = s => { s.uniforms.uCut = this.u.uCut; s.vertexShader = 'varying vec3 vWP;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n#ifdef USE_BATCHING\nvWP = (batchingMatrix * vec4(position, 1.)).xyz;\n#endif'); s.fragmentShader = 'uniform vec4 uCut; varying vec3 vWP;\n' + s.fragmentShader.replace('void main() {', 'void main() {' + CUT); };
-    this.extra = [...Object.values(this.mTint), this.mPick, this.mMask, this.mGhost, this.mDepth];
+    this.mNone = new THREE.MeshBasicMaterial({side: THREE.DoubleSide, colorWrite: false, depthWrite: false, depthTest: false}); this.extra = [...Object.values(this.mTint), this.mPick, this.mMask, this.mGhost, this.mDepth];
   }
 
   /* ---- materials by the names of car3d/lib.py; colour, metal and gloss come with the model */
@@ -180,9 +182,11 @@ void main() {
     if (/^lens_(red|amber)/.test(name)) { P.opacity = /_reflex/.test(name) ? 1 : /_deep/.test(name) ? .5 : /_low/.test(name) ? .66 : /_mid/.test(name) ? .78 : .84; P.depthWrite = true; }
     if (coat) Object.assign(P, {clearcoat: paint ? 1 : .6, clearcoatRoughness: paint ? .025 : .12, specularIntensity: paint ? .25 : 1}); if (cloth) Object.assign(P, {sheen: .5, sheenRoughness: .6, sheenColor: c.clone().multiplyScalar(2.2).addScalar(.02)});
     m = coat || cloth ? new THREE.MeshPhysicalMaterial(P) : new THREE.MeshStandardMaterial(P); m.name = name; m.envMapIntensity = {gauge_face: .3, glass: .6}[name] ?? (/^lens_(red|amber)/.test(name) ? .3 : 1);          // little light gets to the gauges inside the car: they and their cover (glass_cover, uGlass 3) hardly shine
-    const sel = /amber/.test(name) ? [0, 1, 0] : /red/.test(name) ? [1, 0, 0] : /lens|glass_clear|reflector|filament|gauge_face|natural/.test(name) ? [0, 0, 1] : [0, 0, 0], glow = /amber/.test(name) ? [5, 1.5, .05] : /red/.test(name) ? [4.5, .1, .06] : name === 'filament' ? [30, 22, 12] : name === 'gauge_face' ? [.35, .3, .2] : [5, 4.4, 3.2];
+    const sel = /amber/.test(name) ? [0, 1, 0] : /red/.test(name) ? [1, 0, 0] : /lens|glass_clear|reflector|filament|gauge_face|natural/.test(name) ? [0, 0, 1] : [0, 0, 0], glow = /amber/.test(name) ? [2.1, .62, .01] : /red/.test(name) ? [1.9, .02, .012] : name === 'filament' ? [30, 22, 12] : name === 'gauge_face' ? [.35, .3, .2] : [5, 4.4, 3.2];
     { const q = /_(?:reflex_|g)(\d)/.exec(name); if (q) { const k = .04 + .96 * ((7 - q[1]) / 7) ** 2.2; if (sel[2]) sel[2] = k; else for (let i = 0; i < 3; i++) glow[i] *= k; } if (/_reflex$/.test(name)) for (let i = 0; i < 3; i++) glow[i] *= .1; }          // prisms further from the bulb are darker; a reflector catches only a little
-    const u = {...this.u, uDet: {value: new THREE.Vector4(d ? d[2] : 1, d ? d[3] : 0, d ? d[4] : 0, d ? d[5] : 0)}, uLayer: {value: d ? d[1] : 0}, uRib: {value: name === 'cloth_rib' ? .004 : 0}, uFlake: {value: 0}, uSmudge: {value: glass ? 0 : paint ? .015 : P.metalness > .5 ? .1 : .06}, uGlass: {value: name === 'glass_cover' ? 3 : /^glass/.test(name) ? 2 : glass ? 1 : 0}, uSel: {value: new V3(...sel)}, uGlow: {value: new V3(...glow)}};
+    // a white bulb: the filament is brightest, then its glass; the reflector shines where its facets face the viewer; a clear cover adds little, so that one sees through to them
+    const facet = /^reflector/.test(name) ? 1 : 0; if (sel[2] && !/_(?:reflex_|g)\d/.test(name)) sel[2] = name === 'filament' || name === 'gauge_face' ? 1 : facet ? .3 : /^lens_/.test(name) ? .07 : /^glass/.test(name) ? .16 : 1;
+    const u = {...this.u, uFacet: {value: facet}, uDet: {value: new THREE.Vector4(d ? d[2] : 1, d ? d[3] : 0, d ? d[4] : 0, d ? d[5] : 0)}, uLayer: {value: d ? d[1] : 0}, uRib: {value: name === 'cloth_rib' ? .004 : 0}, uFlake: {value: 0}, uSmudge: {value: glass ? 0 : paint ? .015 : P.metalness > .5 ? .1 : .06}, uGlass: {value: name === 'glass_cover' ? 3 : /^glass/.test(name) ? 2 : glass ? 1 : 0}, uSel: {value: new V3(...sel)}, uGlow: {value: new V3(...glow)}};
     m.userData.u = u; m.onBeforeCompile = s => {
       Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uGround, uTyre;' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>' + MAIN_V + TYRE_V);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + PARS_F).replace('#include <clipping_planes_fragment>', CUT).replace('#include <emissivemap_fragment>', DETAIL_F).replace('#include <lights_fragment_begin>', LIGHTS_F).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance *= uEnvD;').replace('#include <opaque_fragment>', OUT_F);
@@ -199,34 +203,60 @@ void main() {
   }
   setDark(on) { this.dark = on; this.scene.environment = on ? this.envDark : this.env; this.key.intensity = on ? .16 : 1.7; this.head.intensity = on ? .06 : .35; this.res.u.uBg.value.setScalar(on ? .004 : 1); this.fin.u.uLine.value.setScalar(on ? 1 : 0); this.fin.u.uHalo.value.setScalar(on ? 0 : 1); this.mGhost.uniforms.uG.value.set(...(on ? [.5, .6, .7, .7] : [.2, .26, .32, 1])); this.floor.material.opacity = on ? .2 : .55; this.stale = true; }
 
-  /* ---- pieces. prims: [{part, name, src, pos, nor, idx, m (Matrix4)}] of one system */
-  async add(prims, breathe) {
-    const by = new Map(); for (const p of prims) { const k = p.name + (p.belt ? '|' + p.part : ''), l = by.get(k); if (l) l.push(p); else by.set(k, [p]); }
-    const n3 = new THREE.Matrix3(), made = []; let t0 = performance.now();
-    for (const l of by.values()) { const name = l[0].name, belt = l[0].belt;
-      l.sort((a, b) => a.part - b.part); let nv = 0, ni = 0; for (const p of l) { nv += p.pos.count; ni += p.idx ? p.idx.count : p.pos.count; }
-      const P = new Float32Array(nv * 3), fine = /^(paint|glass|chrome|mirror)/.test(name), N = new (fine ? Int16Array : Int8Array)(nv * 4), unit = fine ? 32767 : 127, B = this.n > 65535 ? new Uint32Array(nv) : new Uint16Array(nv), I = new Uint32Array(ni), L = l.length, parts = new Int32Array(L), start = new Int32Array(L), count = new Int32Array(L); let v = 0, i = 0;
-      for (let q = 0; q < L; q++) {
-        const p = l[q], a = p.pos.array, na = p.nor.array, c = p.pos.count, e = p.m.elements, flip = p.m.determinant() < 0, s = p.nor.itemSize, m = p.idx ? p.idx.count : c, g = n3.getNormalMatrix(p.m).elements, ix = p.idx?.array;
-        for (let k = 0, o = v; k < c; k++, o++) {
-          const x = a[k * 3], y = a[k * 3 + 1], z = a[k * 3 + 2]; P[o * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[o * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[o * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
-          const X = na[k * s], Y = na[k * s + 1], Z = na[k * s + 2], U = g[0] * X + g[3] * Y + g[6] * Z, T = g[1] * X + g[4] * Y + g[7] * Z, R = g[2] * X + g[5] * Y + g[8] * Z, f = unit / (Math.sqrt(U * U + T * T + R * R) || 1); N[o * 4] = U * f; N[o * 4 + 1] = T * f; N[o * 4 + 2] = R * f;
+  /* ---- pieces. prims: [{part, name, src, pos, nor, idx, m (Matrix4)}]. All of them go into one pool: one buffer for the points, one for the triangles, sorted by material and piece. o.key: name of the
+     pool, o.light: these are the light meshes, off: how far each is off; o.room: how many points and triangles more to make room for, so that later calls with the same key can go into the same pool */
+  async add(prims, breathe, o = {}) {
+    const belts = new Map(), by = new Map(); for (const p of prims) { const m = p.belt ? belts : by, k = p.belt ? p.name + '|' + p.part : p.name, l = m.get(k); if (l) l.push(p); else m.set(k, [p]); }
+    const bit = o.light ? 1 : 2, done = new Set(prims.map(p => p.part)), made = []; if (o.light) for (const p of prims) this.off[p.part] = Math.max(this.off[p.part], p.off || 0);
+    const lists = [...by.values()]; if (lists.length) made.push(await this.pour(lists, breathe, o)); for (const l of belts.values()) made.push(await this.pour([l], breathe, {...o, key: null, belt: l[0].belt}));
+    for (const i of done) { this.has[i] |= bit; this.full[i] = this.fullS[i] = this.has[i] === 2 ? 1 : 0; this.want.delete(i); } this.stale = true;
+  }
+  async pour(lists, breathe, o) {
+    const n3 = new THREE.Matrix3(), gl = this.r.getContext(); let nv = 0, ni = 0, t0 = performance.now(), L = 0; for (const l of lists) { l.sort((a, b) => a.part - b.part); L += l.length; for (const p of l) { nv += p.pos.count; ni += p.idx ? p.idx.count : p.pos.count; } }
+    let b = o.key && this.batches.find(b => b.key === o.key && b.nv + nv <= b.maxV && b.ni + ni <= b.maxI); if (!b) b = this.store(o, o.belt ? nv : Math.max(nv, o.room?.[0] || 0), o.belt ? ni : Math.max(ni, o.room?.[1] || 0));
+    const v0 = b.nv, i0 = b.ni; b.nv += nv; b.ni += ni;          // the place is taken now: another system may be pouring at the same time
+    const P = new Float32Array(nv * 3), N = new Int16Array(nv * 4), B = this.n > 65535 ? new Uint32Array(nv) : new Uint16Array(nv), I = new Uint32Array(ni), more = {parts: [], start: [], count: [], mat: []}; let v = 0, i = 0;
+    for (const l of lists) { const name = l[0].name, mat = this.material(name, l[0].src);
+      for (const p of l) {
+        const a = p.pos.array, na = p.nor.array, c = p.pos.count, e = p.m.elements, flip = p.m.determinant() < 0, s = p.nor.itemSize, m = p.idx ? p.idx.count : c, g = n3.getNormalMatrix(p.m).elements, ix = p.idx?.array, w = v + v0;
+        for (let k = 0, q = v; k < c; k++, q++) {
+          const x = a[k * 3], y = a[k * 3 + 1], z = a[k * 3 + 2]; P[q * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[q * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[q * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+          const X = na[k * s], Y = na[k * s + 1], Z = na[k * s + 2], U = g[0] * X + g[3] * Y + g[6] * Z, T = g[1] * X + g[4] * Y + g[7] * Z, R = g[2] * X + g[5] * Y + g[8] * Z, f = 32767 / (Math.sqrt(U * U + T * T + R * R) || 1); N[q * 4] = U * f; N[q * 4 + 1] = T * f; N[q * 4 + 2] = R * f;
         }
-        B.fill(p.part, v, v + c); parts[q] = p.part; start[q] = i * 4; count[q] = m;
-        if (!ix) for (let k = 0; k < m; k++) I[i + k] = v + k; else if (flip) for (let k = 0; k < m; k += 3) { I[i + k] = ix[k] + v; I[i + k + 1] = ix[k + 2] + v; I[i + k + 2] = ix[k + 1] + v; } else for (let k = 0; k < m; k++) I[i + k] = ix[k] + v;
+        B.fill(p.part, v, v + c); more.parts.push(p.part); more.start.push((i + i0) * 4); more.count.push(m); more.mat.push(name); { const n = p.main ? 1e9 : m; if (n > (this.tone[p.part]?.n || 0)) this.tone[p.part] = {n, m: mat}; }
+        if (!ix) for (let k = 0; k < m; k++) I[i + k] = w + k; else if (flip) for (let k = 0; k < m; k += 3) { I[i + k] = ix[k] + w; I[i + k + 1] = ix[k + 2] + w; I[i + k + 2] = ix[k + 1] + w; } else for (let k = 0; k < m; k++) I[i + k] = ix[k] + w;
         v += c; i += m; if (performance.now() - t0 > 12) { await breathe(); t0 = performance.now(); }
       }
-      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); geo.setAttribute('batchId', new THREE.BufferAttribute(B, 1)); geo.setIndex(new THREE.BufferAttribute(I, 1)); geo.boundingSphere = new THREE.Sphere(new V3(), 100);
-      if (belt) { this.belts.push(this.belt(belt, geo)); geo.attributes.position.setUsage(THREE.DynamicDrawUsage); geo.attributes.normal.setUsage(THREE.DynamicDrawUsage); }
-      for (const at of belt ? [geo.attributes.batchId, geo.index] : [geo.attributes.position, geo.attributes.normal, geo.attributes.batchId, geo.index]) at.onUpload(function () { this.array = new this.array.constructor(1); });      // the graphics card has it now
-      const mat = this.material(name, l[0].src), glass = !!mat.userData.u.uGlass.value, list = () => ({s: new Int32Array(L), c: new Int32Array(L), n: 0}), b = {name, glass, parts, start, count, tris: ni / 3, solid: list(), ghost: list(), shadow: list(), mask: list(), cap: list()}; for (let q = 0; q < L; q++) if (count[q] > (this.tone[parts[q]]?.n || 0)) this.tone[parts[q]] = {n: count[q], m: mat};
-      const use = (o, li) => { o._multiDrawStarts = li.s; o._multiDrawCounts = li.c; o._multiDrawCount = li.n; }, mk = (mt, li, scene) => { const o = new THREE.Mesh(geo, mt); o.isBatchedMesh = true; o._matricesTexture = this.tMat; o.frustumCulled = false; o.matrixAutoUpdate = false; use(o, li); o.visible = false; scene.add(o); return o; };
-      const o = b.mSolid = mk(mat, b.solid, this.scene); b.mGhost = mk(this.mGhost, b.ghost, this.scene); b.mPick = mk(this.mPick, b.mask, this.pickScene); b.mMask = mk(this.mMask, b.mask, this.maskScene); b.mCap = mk(this.caps.mCount, b.cap, this.caps.scene); b.mGhost.renderOrder = 3; if (glass) o.renderOrder = /^lens_(red|amber)/.test(name) ? 1 : name === 'glass' ? 5 : 4;
-      if (/^lens_(red|amber)(?!_reflex)/.test(name)) { const t = mk(this.mTint[/amber/.test(name) ? 'amber' : 'red'], b.solid, o); t.visible = true; t.renderOrder = .5; t.onBeforeRender = () => use(t, b.solid); }          // drawn with its parent
-      o.receiveShadow = true; o.castShadow = !glass; o.customDepthMaterial = this.mDepth; o.onBeforeShadow = () => use(o, b.shadow); o.onBeforeRender = () => use(o, b.solid); made.push(b);
-      await breathe(); t0 = performance.now();
     }
-    this.batches.push(...made); this.stale = true;
+    if (o.belt) { const g = b.geo, dyn = (n, a, k, norm) => { const t = new THREE.BufferAttribute(a, k, norm); g.setAttribute(n, t); return t; }; dyn('position', P, 3).setUsage(THREE.DynamicDrawUsage); dyn('normal', N, 4, true).setUsage(THREE.DynamicDrawUsage); dyn('batchId', B, 1); g.setIndex(new THREE.BufferAttribute(I, 1)); b.belt = this.belt(o.belt, g); this.belts.push(b.belt); }
+    else for (const [k, a, at] of [['position', P, v0 * 12], ['normal', N, v0 * 8], ['batchId', B, v0 * B.BYTES_PER_ELEMENT], ['index', I, i0 * 4]]) { gl.bindBuffer(gl.COPY_WRITE_BUFFER, b.buf[k]); gl.bufferSubData(gl.COPY_WRITE_BUFFER, at, a); await breathe(); }          // straight to the graphics card, nothing stays here
+    b.tris += ni / 3; this.sort(b, more); return b;
+  }
+  /* An empty pool: its buffers, and the objects that draw from it: one for each material, and one each for see-through, picking, marking, cut faces and shadows, which take all materials at once. */
+  store(o, nv, ni) {
+    const gl = this.r.getContext(), geo = new THREE.BufferGeometry(), b = {key: o.key || null, light: !!o.light, geo, buf: {}, maxV: nv, maxI: ni, nv: 0, ni: 0, tris: 0, parts: [], start: [], count: [], mat: [], mats: new Map(), objs: []}; geo.boundingSphere = new THREE.Sphere(new V3(), 100);
+    if (!o.belt) { const big = this.n > 65535; for (const [k, size, type, el] of [['position', 3, gl.FLOAT, 4], ['normal', 4, gl.SHORT, 2], ['batchId', 1, big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, big ? 4 : 2], ['index', 1, gl.UNSIGNED_INT, 4]]) {
+      const x = b.buf[k] = gl.createBuffer(), n = k === 'index' ? ni : nv; if (k === 'index') { const old = gl.getParameter(gl.VERTEX_ARRAY_BINDING); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, x); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); gl.bindVertexArray(old); }          // what a buffer is for is settled the first time it is bound
+      gl.bindBuffer(gl.COPY_WRITE_BUFFER, x); gl.bufferData(gl.COPY_WRITE_BUFFER, n * size * el, gl.STATIC_DRAW); const at = new THREE.GLBufferAttribute(x, type, size, el, n); at.normalized = k === 'normal'; if (k === 'index') { at.array = new Uint32Array(1); geo.index = at; } else geo.attributes[k] = at; } }
+    const list = () => ({s: new Int32Array(1), c: new Int32Array(1), n: 0}); for (const [k, mt, scene] of [['Ghost', this.mGhost, this.scene], ['Pick', this.mPick, this.pickScene], ['Mask', this.mMask, this.maskScene], ['Cap', this.caps.mCount, this.caps.scene]]) { const li = k === 'Pick' ? 'mask' : k.toLowerCase(); b[li] ??= list(); b['m' + k] = this.obj(b, mt, b[li], scene); } b.mGhost.renderOrder = 3;
+    b.shadow = [list(), list()]; const o2 = b.mShadow = this.obj(b, this.mNone, b.shadow[0], this.scene), use = (o, li) => { o._multiDrawStarts = li.s; o._multiDrawCounts = li.c; o._multiDrawCount = li.n; }; o2.castShadow = o2.visible = true; o2.customDepthMaterial = this.mDepth; o2.renderOrder = -9;
+    o2.onBeforeShadow = (r, x, cam, sc) => use(o2, b.shadow[sc === this.sky.shadow.camera ? 1 : 0]); o2.onAfterShadow = () => { o2._multiDrawCount = 0; }; o2.onBeforeRender = () => { o2._multiDrawCount = 0; };          // it exists for the shadows only
+    if (this.batches[0]) b.mGhost.material = this.batches[0].mGhost.material; this.batches.push(b); return b;
+  }
+  obj(b, mt, li, parent) { const o = new THREE.Mesh(b.geo, mt); o.isBatchedMesh = true; o._matricesTexture = this.tMat; o.frustumCulled = false; o.matrixAutoUpdate = false; o.visible = false; o.list = li; parent.add(o); b.objs.push(o); return o; }
+  /* new pieces in a pool: the lists get longer */
+  sort(b, more) {
+    for (const k in more) b[k] = b[k].concat(more[k]); const L = b.parts.length, grow = li => { li.s = new Int32Array(L); li.c = new Int32Array(L); li.n = 0; };
+    for (const li of [b.ghost, b.mask, b.cap, ...b.shadow]) grow(li); b.opaque = new Uint8Array(L); for (const x of b.mats.values()) x.n = 0; b.mat.forEach((name, q) => {
+      let x = b.mats.get(name); if (!x) { const mat = this.mats.get(name), glass = !!mat.userData.u.uGlass.value, lens = /^lens_(red|amber)/.test(name); x = {name, glass, n: 0, s: null, c: null}; b.mats.set(name, x); const o = x.o = this.obj(b, mat, x, this.scene); if (glass) o.renderOrder = lens ? 1 : name === 'glass' ? 5 : 4; o.receiveShadow = true;
+        if (lens && !/_reflex/.test(name)) { const t = x.t = this.obj(b, this.mTint[/amber/.test(name) ? 'amber' : 'red'], x, o); t.visible = true; t.renderOrder = .5; } }          // drawn with its parent
+      x.n++; b.opaque[q] = x.glass ? 0 : 1; });
+    for (const x of b.mats.values()) { x.s = new Int32Array(x.n); x.c = new Int32Array(x.n); x.n = 0; } b.of = b.mat.map(n => b.mats.get(n)); for (const o of b.objs) { o._multiDrawStarts = o.list.s; o._multiDrawCounts = o.list.c; o._multiDrawCount = 0; }
+  }
+  /** Takes a pool away again (full meshes nobody looks at any more, on a telephone). */
+  drop(key) {
+    const gl = this.r.getContext(); this.batches = this.batches.filter(b => { if (b.key !== key && b.owner !== key) return true; for (const o of b.objs) o.removeFromParent(); b.geo.dispose(); for (const k in b.buf) gl.deleteBuffer(b.buf[k]); if (b.belt) this.belts = this.belts.filter(x => x !== b.belt);
+      for (const i of b.parts) { this.has[i] &= b.light ? 2 : 1; this.full[i] = this.fullS[i] = 0; } return false; }); this.stale = true;
   }
   /* A toothed belt runs along a closed line {path: [[x, height], ...]}: every point keeps its distance to the line and goes on along it. */
   belt(b, geo) {
@@ -254,20 +284,38 @@ void main() {
     for (let i = 0; i < this.n; i++) if (this.mode[i] === 1) { k++; const r = this.ball[i * 4 + 3], x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2]; lo.set(Math.min(lo.x, x - r), Math.min(lo.y, y - r), Math.min(lo.z, z - r)); hi.set(Math.max(hi.x, x + r), Math.max(hi.y, y + r), Math.max(hi.z, z + r)); }
     if (!k) { lo.set(-1, 0, -3.2); hi.set(1, 1.2, .8); } return {lo, hi, c: lo.clone().add(hi).multiplyScalar(.5), r: lo.distanceTo(hi) / 2};
   }
-  fill(li, b, test) { let n = 0, end = -1; const {parts, start, count} = b, S = li.s, C = li.c; for (let q = 0; q < parts.length; q++) if (test(parts[q])) { if (start[q] === end) C[n - 1] += count[q]; else { S[n] = start[q]; C[n++] = count[q]; } end = start[q] + count[q] * 4; } li.n = n; return n; }
-  /* which pieces are on screen and big enough to see */
-  cull(px, part) {
-    const c = this.cam, F = (this.fr ??= new THREE.Frustum()).setFromProjectionMatrix(tmpM.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)).planes, e = c.position, t2 = Math.tan(c.fov * Math.PI / 360), k = this.h / t2, flat = c.flat ? this.h / (t2 * c.focus) : 0, {pos, ball, mode, vis} = this;
+  /* the list of what to draw from a pool: pieces that pass the test and are drawn from this pool (light or full) */
+  fill(li, b, test, full = this.full, solid) { let n = 0, end = -1; const {parts, start, count, opaque} = b, S = li.s, C = li.c, L = b.light ? 0 : 1; for (let q = 0; q < parts.length; q++) if (full[parts[q]] === L && (!solid || opaque[q]) && test(parts[q])) { if (start[q] === end) C[n - 1] += count[q]; else { S[n] = start[q]; C[n++] = count[q]; } end = start[q] + count[q] * 4; } li.n = n; return n; }
+  /* which pieces are on screen and big enough to see, and which of them need their full mesh: where the light one is further off than a part of a point of the screen */
+  cull(px) {
+    const c = this.cam, F = (this.fr ??= new THREE.Frustum()).setFromProjectionMatrix(tmpM.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)).planes, e = c.position, t2 = Math.tan(c.fov * Math.PI / 360), k = this.h / t2, flat = c.flat ? this.h / (t2 * c.focus) : 0, {pos, ball, mode, vis, full, has, off, want} = this, K = this.pr / 2 / this.sharp;
+    const b = this.real || this.box, away = b ? Math.max(b.lo.x - e.x, e.x - b.hi.x, b.lo.y - e.y, e.y - b.hi.y, b.lo.z - e.z, e.z - b.hi.z) : 0, shut = this.closed && away > .3, cab = this.closed && this.cabin, air = cab && [e.x, e.y, e.z].every((x, q) => x > cab.lo[q] && x < cab.hi[q]) ? cab.out : null; want.clear();
     for (let i = 0; i < this.n; i++) {
-      vis[i] = 0; if (!mode[i]) continue; const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], r = ball[i * 4 + 3]; let q = 0; for (; q < 6; q++) { const p = F[q], n = p.normal; if (n.x * x + n.y * y + n.z * z + p.constant < -r) break; } if (q < 6) continue;
-      if (flat ? r * flat < px : false) continue; const d = flat ? 0 : Math.hypot(x - e.x, y - e.y, z - e.z) - r; if (d > 0 && r / d * k < px) continue; vis[i] = mode[i];
+      vis[i] = 0; if (!mode[i]) continue; const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], r = ball[i * 4 + 3], d = flat ? 0 : Math.max(1e-6, Math.hypot(x - e.x, y - e.y, z - e.z) - r), fine = off[i] * K * (flat || k / d) > 1; full[i] = has[i] === 2 || fine && has[i] > 1 ? 1 : 0;
+      if (air && air[i] || shut && r < d * .6 && !this.shows(i, x - e.x, y - e.y, z - e.z)) continue; let q = 0; for (; q < 6; q++) { const p = F[q], n = p.normal; if (n.x * x + n.y * y + n.z * z + p.constant < -r) break; } if (q < 6) continue;
+      if (r * (flat || k / d) < px) continue; vis[i] = mode[i]; if (fine && has[i] === 1) want.add(i);
     }
-    for (const b of this.batches) { b.mSolid.visible = this.fill(b.solid, b, i => vis[i] === 1) > 0; b.mGhost.visible = (b.mGhost._multiDrawCount = this.fill(b.ghost, b, i => vis[i] === 2)) > 0; if (this.stale && !part && !b.glass && this.fill(b.shadow, b, i => mode[i] === 1)) b.mSolid.visible = true; }
+    for (const b of this.batches) {
+      const {parts, start, count, of} = b, L = b.light ? 0 : 1; for (const x of b.mats.values()) { x.n = 0; x.end = -1; }
+      for (let q = 0; q < parts.length; q++) { const i = parts[q]; if (vis[i] !== 1 || full[i] !== L) continue; const x = of[q]; if (start[q] === x.end) x.c[x.n - 1] += count[q]; else { x.s[x.n] = start[q]; x.c[x.n++] = count[q]; } x.end = start[q] + count[q] * 4; }
+      for (const x of b.mats.values()) { x.o.visible = x.n > 0; x.o._multiDrawCount = x.n; if (x.t) x.t._multiDrawCount = x.n; } b.mGhost.visible = (b.mGhost._multiDrawCount = this.fill(b.ghost, b, i => vis[i] === 2)) > 0;
+    }
+  }
+  /** What shows of the closed car, by direction (car3d/inside.py): t = {d: the directions into the picture, m: {piece: bits}}. at: name -> number of a piece */
+  setInside(t, at) { this.dirs = t.d; const lo = this.maskLo = new Uint32Array(this.n).fill(-1), hi = this.maskHi = new Uint32Array(this.n).fill(-1); for (const k in t.m) { const i = at(k), h = t.m[k].padStart(16, '0'); if (i === undefined) continue; hi[i] = parseInt(h.slice(0, 8), 16); lo[i] = parseInt(h.slice(8), 16); } }
+  /* does this piece of the closed car show when one looks along x, y, z? */
+  shows(i, x, y, z) { const lo = this.maskLo[i], hi = this.maskHi[i]; if (!lo && !hi) return false; if ((lo & hi) >>> 0 === 0xffffffff) return true; const D = this.dirs; let k = 0, b = -9e9; for (let q = 0; q < D.length; q++) { const d = D[q], s = d[0] * x + d[1] * y + d[2] * z; if (s > b) { b = s; k = q; } } return !!(k < 32 ? lo >>> k & 1 : hi >>> (k - 32) & 1); }
+  /* deep (on a telephone): pieces inside the closed car that need no shadow of their own; */
+  /* which pieces throw a shadow into what this lamp (0 key, 1 sky) covers: within its beam and bigger than a point of its map, light ones where that is finer than the map */
+  casters(n, c, r, d, px) {
+    const {pos, ball, mode, has, off, closed, fullS} = this, v = this.casts ??= new Uint8Array(this.n), R = r * 1.4143;
+    for (let i = 0; i < this.n; i++) { v[i] = 0; if (mode[i] !== 1 || closed && (this.deep?.[i] || !this.shows(i, -d.x, -d.y, -d.z))) continue; const b = ball[i * 4 + 3]; if (b < px * .5) continue; const x = pos[i * 3] - c.x, y = pos[i * 3 + 1] - c.y, z = pos[i * 3 + 2] - c.z, t = x * d.x + y * d.y + z * d.z, q = R + b; if (x * x + y * y + z * z - t * t > q * q) continue; v[i] = 1; fullS[i] = has[i] === 2 || has[i] === 3 && off[i] > px * .75 ? 1 : 0; }
+    for (const b of this.batches) this.fill(b.shadow[n], b, i => v[i], fullS, true);
   }
   /* what the shadow maps have to cover: everything, or close up only what is near the point looked at, so that shadows stay sharp */
   fit() { const b = this.box, B = Math.min(b.r, 9), r = Math.max(.02, this.dist * 5); return r < B * .8 ? {c: this.aim.clone(), r} : {c: b.c, r: B}; }
   shadows(n) {
-    const b = this.box, B = Math.min(b.r, 9), f = this.fit(), r = f.r, c = f.c, away = B * 2.2 + (r < B ? c.distanceTo(b.c) : 0), put = (l, d) => { l.target.position.copy(c); l.position.copy(c).addScaledVector(d, away); l.target.updateMatrixWorld(); l.updateMatrixWorld(); const k = l.shadow.camera, far = away + r + B * 1.8 + .5; k.left = k.bottom = -r; k.right = k.top = r; k.near = B * .01; k.far = far; k.updateProjectionMatrix(); const px = r * 2 / l.shadow.mapSize.x; l.shadow.normalBias = px * 1.6; l.shadow.bias = -1.5 * px / far; };
+    const b = this.box, B = Math.min(b.r, 9), f = this.fit(), r = f.r, c = f.c, away = B * 2.2 + (r < B ? c.distanceTo(b.c) : 0), put = (l, d) => { l.target.position.copy(c); l.position.copy(c).addScaledVector(d, away); l.target.updateMatrixWorld(); l.updateMatrixWorld(); const k = l.shadow.camera, far = away + r + B * 1.8 + .5; k.left = k.bottom = -r; k.right = k.top = r; k.near = B * .01; k.far = far; k.updateProjectionMatrix(); const px = r * 2 / l.shadow.mapSize.x; this.casters(l === this.sky ? 1 : 0, c, r, d, px); l.shadow.normalBias = px * 1.6; l.shadow.bias = -1.5 * px / far; };
     const h = (i, b) => { let f = 1, x = 0; while (i) { f /= b; x += f * (i % b); i = Math.floor(i / b); } return x; };
     put(this.key, new V3(-.42 + (n ? (h(n, 5) - .5) * .5 : 0), 1, .5 + (n ? (h(n, 7) - .5) * .5 : 0)).normalize()); if (n) { const u = h(n, 2), a = 6.28318 * h(n, 3), s = Math.sqrt(u); put(this.sky, new V3(s * Math.cos(a), Math.sqrt(1 - u) + .06, s * Math.sin(a)).normalize()); }
     this.key.shadow.needsUpdate = this.r.shadowMap.needsUpdate = true; if (n || !this.skyOnce) this.sky.shadow.needsUpdate = this.skyOnce = true;
@@ -277,7 +325,7 @@ void main() {
   quad(p, to) { this.r.setRenderTarget(to); this.r.render(p.s, this.qc); }
   shoot(A, AO, out, n, aoK) {
     const {r, cam} = this, {near, far} = cam; if (this.cut) this.caps.draw(n ? 'acc' : 'live', A.width, A.height); else this.caps.hide(); r.setRenderTarget(A); r.setClearColor(0, 0); r.clear();
-    if (!cam.flat && near < .0025) for (const [a, b] of [[near * 1500, far], [near, near * 1505]]) { cam.near = a; cam.far = b; cam.updateProjectionMatrix(); this.cull(n ? .4 : 2, true); if (this.cut) this.caps.clip(); r.clearDepth(); r.render(this.scene, cam); }          // very close up: far and near things one after the other, or the depth would be too coarse for one of them
+    if (!cam.flat && near < .0025) for (const [a, b] of [[near * 1500, far], [near, near * 1505]]) { cam.near = a; cam.far = b; cam.updateProjectionMatrix(); this.cull(n ? .7 : 2); if (this.cut) this.caps.clip(); r.clearDepth(); r.render(this.scene, cam); }          // very close up: far and near things one after the other, or the depth would be too coarse for one of them
     else r.render(this.scene, cam); this.last = {...r.info.render};
     if (aoK) { const u = this.ao.u, e = cam.projectionMatrix.elements; u.tDepth.value = A.depthTexture; u.uP.value.set(e[0], e[5]); u.uPx.value.set(1 / A.width, 1 / A.height); u.uC.value.set(cam.near, cam.far); u.uFlat.value = cam.flat ? 1 : 0; u.uSeed.value = n; u.uR.value = Math.max(4e-5, Math.min(.16, this.dist * .035)); this.quad(this.ao, AO); }
     const u = this.res.u; u.tCol.value = A.texture; u.tAO.value = AO.texture; u.uPx.value.set(1 / A.width, 1 / A.height); u.uAO.value = aoK; u.uAlpha.value = n ? 1 / n : 1; this.quad(this.res, out); if (cam.near !== near || cam.far !== far) { cam.near = near; cam.far = far; cam.updateProjectionMatrix(); }
@@ -291,7 +339,7 @@ void main() {
       this.floor.visible = this.ground && cam.position.y > .02 && this.box.lo.y < .12; this.pool.visible = this.dark && this.floor.visible && this.pool.material.uniforms.uB.value.length() > .01; this.head.position.copy(cam.position); this.head.target.position.copy(target); this.head.target.updateMatrixWorld(); this.head.updateMatrixWorld();
       this.cull(2); this.u.uEnvD.value = 1; this.sky.intensity = 0; if (this.stale) { this.shadows(0); this.lit = this.fit(); } this.stale = false; this.count = 0; this.maskDirty = true; this.shoot(this.rt.a0, this.rt.ao0, this.rt.live, 0, this.dark ? .5 : this.soft ? 0 : .9);
     } else if (this.count < this.max) {
-      const n = ++this.count; if (n === 1) { this.stale = true; this.cull(.4); this.stale = false; }
+      const n = ++this.count; if (n === 1) this.cull(.7);
       cam.setViewOffset(this.W, this.H, n * .7549 % 1 - .5, n * .5698 % 1 - .5, this.W, this.H); const f = this.dark ? 0 : cam.position.y < .1 ? .3 : .5; this.u.uEnvD.value = 1 - f; this.sky.intensity = f * 3.6; this.shadows(n + 3); this.lit = this.fit();
       this.shoot(this.rt.a1, this.rt.ao1, this.rt.acc, n, this.dark ? .5 : .7); cam.clearViewOffset();
     }
@@ -317,5 +365,5 @@ void main() {
   look() { this.rt.see.setSize(200, Math.max(20, Math.round(200 * this.h / this.w))); this.cam.clearViewOffset(); const a = this.ids(null, this.rt.see), s = new Set(); for (let k = 0; k < a.length; k += 4) s.add(a[k] - 1); return s; }
   /** The live picture's sharpness follows the speed of the machine. dt: ms since the last frame while something moves. */
   tune(dt) { if (this.soft) return; const s = this.scale; this.ema = this.ema ? this.ema * .9 + dt * .1 : 16; if (this.ema > 42 && s > .5) { this.scale = Math.max(.5, s - .15); this.ema = 25; } else if (this.ema < 14 && s < 1) { this.scale = Math.min(1, s + .1); this.ema = 25; } if (s !== this.scale) this.sizeLive(); if (this.ema > 60) this.max = Math.min(this.max, 10); }
-  stats() { return {calls: this.last?.calls, triangles: this.last?.triangles, batches: this.batches.length, held: this.batches.reduce((n, b) => n + b.tris, 0)}; }
+  stats() { return {calls: this.last?.calls, triangles: this.last?.triangles, batches: this.batches.length, held: this.batches.reduce((n, b) => n + b.tris, 0), light: this.batches.reduce((n, b) => n + (b.light ? b.tris : 0), 0), bytes: this.batches.reduce((n, b) => n + b.maxV * 22 + b.maxI * 4, 0), shadow: this.batches.reduce((n, b) => n + [0, 1].reduce((n, k) => { for (let i = 0; i < b.shadow[k].n; i++) n += b.shadow[k].c[i] / 3; return n; }, 0), 0), wait: this.want.size}; }
 }

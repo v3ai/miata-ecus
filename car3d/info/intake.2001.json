@@ -673,7 +673,8 @@
    "with": [
     "in_inj_1",
     "in_rail_damper",
-    "in_rail_bolts"
+    "in_rail_bolts",
+    "in_hose_fuel_rail"
    ],
    "off": [
     -0.529,
@@ -760,7 +761,9 @@
     ]
    ],
    "with": [
-    "in_hose_fuel_feed"
+    "in_hose_fuel_feed",
+    "in_hose_fuel_rail",
+    "in_fuel_damper_inside"
    ],
    "off": [
     0.8,
@@ -775,7 +778,9 @@
    "group": "Fuel rail",
    "what": "Rubber disc and a coil spring inside the can.",
    "how": "Fuel presses on one side, the spring on the other. The disc moves a little with each pulse.",
-   "with": [],
+   "with": [
+    "in_fuel_damper"
+   ],
    "off": [
     0.8,
     0,
@@ -790,11 +795,13 @@
    "what": "Black plastic hose from the pipe on the body up to the first damper, with a quick connector at each end.",
    "how": "It brings the fuel from the tank, under pressure. A plastic hose lets less vapour through its wall than rubber.",
    "fails": "The pressure must be let off before it is pulled off.",
-   "with": [],
+   "with": [
+    "in_fuel_damper"
+   ],
    "off": [
-    0.6,
-    -0.3,
-    0.7
+    0.62,
+    -0.31,
+    0.72
    ],
    "step": 3,
    "sure": "estimate"
@@ -806,6 +813,7 @@
    "how": "It brings the fuel to the injectors and lets the engine move against the body.",
    "fails": "The pressure must be let off before a connector is pulled off. Mazda wants a new retainer in it each time.",
    "with": [
+    "in_fuel_damper",
     "in_rail"
    ],
    "off": [

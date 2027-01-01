@@ -65,8 +65,9 @@ onplug.steps[0].plot = onplug.steps[1].plot = {...coils.steps[0].plot, at: S => 
 /* ---- fuel injector */
 const T0 = 1, LIFT = .4;                                       // ms: opening delay as electrical.js reckons, time of the lift: an estimate
 const inj = (t, w) => { const f = q => .88 * (1 - Math.exp(-q / .75)); if (t < 0) return 0; const on = q => q < T0 ? f(q) : q < T0 + .22 ? f(T0) - .055 * Math.sin((q - T0) / .22 * Math.PI / 2) : f(T0) - .055 + (.88 - f(T0) + .055) * (1 - Math.exp(-(q - T0 - .22) / .9)); return t < w ? on(t) : t < w + .15 ? on(w) * (1 - (t - w) / .15) : 0; };
+const IY = window.carYear?.y || 1996, IB = window.car?.P[window.car.ID.get('in_inj_1')]?.b, FLAT = IY > 1998 && IB && IB[2] + IB[5] - IB[0] - IB[3] > 1.502;          // from 1999 they stand 9 mm higher and lie 9 degrees flatter
 const injector = {
-  knows: [1990, 1993], frame: (window.carYear?.y || 1996) < 1994 ? {at: [-.080, -.045, .620], to: [-.1019, -.024, .6359], turn: [[0, 1, 0], -13.12]} : undefined,          // the injectors of the 1.6 lie flatter
+  knows: IY > 1998 ? [1999, 2005] : [1990, 1993], frame: FLAT ? {at: [-.080, -.045, .620], to: [-.080, -.045, .629], turn: [[0, 1, 0], -9.40]} : IY < 1994 ? {at: [-.080, -.045, .620], to: [-.1019, -.024, .6359], turn: [[0, 1, 0], -13.12]} : undefined,          // the injectors of the 1.6 lie flatter
   tints: {coil: [INK.current, 'in_inj_coil_1'], needle: [INK.field, 'in_inj_needle_1']},
   glass: ['in_inj_1', 'in_inj_seal_1', 'in_inj_coil_1'], solid: ['in_inj_needle_1', 'in_inj_spring_1'], view: {dir: [-.12, -1, .1], fit: ['in_inj_1'], pad: .03, side: .3},
   ctl: [{kind: 'free', key: 'thr', label: 'Accelerator', init: .2, unit: x => Math.round(x * 100) + ' %'}],

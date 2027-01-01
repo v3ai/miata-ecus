@@ -126,8 +126,8 @@ def both(ids):                         # right-hand pieces are mirrored left-han
     for i in ids: slim(i + '_l')
     for i in ids:
         o = mirror(PARTS[i + '_l'], i + '_r'); PARTS[i + '_r'] = o
-        if i == 'tr_scuff_plate' and YEAR < 1999:          # the script is laid for the right side; turn it round on the left so that it reads from outside there, too
-            me = PARTS[i + '_l'].data; bm = bmesh.new(); bm.from_mesh(me); q = [f for f in bm.faces if me.materials[f.material_index].name.startswith('label_white')]; vs = {v for f in q for v in f.verts}; m2 = min(v.co.y for v in vs) + max(v.co.y for v in vs)
+        if i == 'tr_scuff_plate' and (YEAR < 1999 or YEAR >= 2004 and 'CAR_TURBO' in os.environ):          # the script is laid for the right side; turn it round on the left so that it reads from outside there, too
+            me = PARTS[i + '_l'].data; bm = bmesh.new(); bm.from_mesh(me); q = [f for f in bm.faces if me.materials[f.material_index].name.startswith('label_white' if YEAR < 1999 else 'black_paint')]; vs = {v for f in q for v in f.verts}; m2 = min(v.co.y for v in vs) + max(v.co.y for v in vs)
             for v in vs: v.co.y = m2 - v.co.y
             bmesh.ops.reverse_faces(bm, faces=q); bm.to_mesh(me); bm.free()
 
@@ -481,7 +481,7 @@ def over_wires(o, names=('el_loom_rear', 'el_w_g2_2', 'el_w_bck_2'), gap=.0015):
             x, y = .0 + i * .002, .860 + j * .002; h = W_.ray_cast(V((x, y, .245)), -Z, .05)[0]
             if not h: continue
             lo = K_.ray_cast(V((x, y, .190)), Z, .08)[0]
-            if lo and h.z + gap > lo.z: need.append((x, y, h.z + gap - lo.z))
+            if lo and lo.z + .0125 > h.z + gap > lo.z: need.append((x, y, h.z + gap - lo.z))
     if not need: return
     from mathutils.kdtree import KDTree
     T = KDTree(len(need)); [T.insert(V((x, y, 0)), i) for i, (x, y, _) in enumerate(need)]; T.balance(); n = 0
@@ -586,6 +586,13 @@ def door():
     sew(o, [(s4, .0014, .003)] if CARD == 0 else [(s2, .0016, .0025), (s4, .0014, .003)] if CARD == 1 else [(s1, .0014, .0025), (s2, .0016, .0025), (s3, .0016, .0025), (s4, .0014, .003)], None, ['vinyl_dash'], fine=.005, reach=.006, wrinkle=.0005); thin(o, .42); T = bvh(o)
     st = [stitches(s, T, 'grey_plastic', off=k, pitch=.0055, r=.0005) for s, k in ((), ((s2, .003), (s2, -.003)), ((s1, .003), (s2, .003), (s2, -.004), (s3, .003), (s3, -.003)))[CARD]]
     mod(o, 'SOLIDIFY', thickness=.0014, offset=-1); apply(o); part('tr_door_card_l', o, *st, smooth=60)
+    yf_ = {}                                                         # the upper part of the card starts behind the welt on the door post's edge (y .748 to .766); the door's painted sheet shows in front of it
+    for v in PARTS['tr_door_card_l'].data.vertices: q = round(v.co.z, 2); yf_[q] = min(yf_.get(q, 9), v.co.y)
+    def behind_welt(o_):
+        for v in o_.data.vertices:
+            k = ss(.596, .624, v.co.z); f = yf_.get(round(v.co.z, 2))
+            if k > 0 and f and f < .7705 and v.co.y < .90: v.co.y += (.7705 - f) * min(1, (.90 - v.co.y) / (.90 - f)) * k
+    behind_welt(PARTS['tr_door_card_l'])
     cy, cz = (CY0 + CY1) / 2, (CZ0 + CZ1) / 2; bo = [(cy + (y - cy) * .985, cz + (z - cz) * .972) for y, z in DOOR_OUT]
     clips = [Dp(*p) for p in [(1165, 470), (1125, 650), (1000, 700), (800, 700), (590, 695), (300, 690), (110, 685), (40, 600), (40, 420)]]; clips = [(cy + (y - cy) * .965, cz + (z - cz) * .95) for y, z in clips]
     bd = plate(bo, .0025, (.7005, 0, 0), Y, Z, [(SPK[0], SPK[1], .064 * KS), stadium(HDL[0], HDL[1], .0680, .0260, 32), (*Dp(440, 590), .012)], 'gasket', .0004)
@@ -595,6 +602,7 @@ def door():
         if f_.calc_center_median().z > zt_ - .012: f_.material_index = len(bd.data.materials) - 1
     bm.to_mesh(bd.data); bm.free()
     part('tr_door_board_l', bd, *[lathe([(-.001, .009), (.0015, .009), (.002, .004), (.005, .004), (.0075, .0062), (.0135, .0025), (.0140, 0)], (XD(z) - .0014, y, z), X, 16, 'white_plastic') for y, z in clips])
+    behind_welt(PARTS['tr_door_board_l'])
     # arm rest and pull: one moulding; padded upper part, hollow for the fingers behind it, lower part set back
     def sect(p, tdir, a, b, sq=3.0, n=30, dip=0, low=0):
         u = X.cross(tdir).normalized(); o = []
@@ -787,6 +795,9 @@ def console_edge():                    # where the console and the centre panel 
     T = metal('ca_console', 'ca_centre_panel', 'ca_centre_side')
     def e(y, s): return next((x * .001 for x in range(180, 4, -1) if T.ray_cast(V((s * x * .001, y, .470)), Z, .075)[0]), 0) if T else 0
     R_ = curve([(1.00, .1100), (1.07, .0965), (1.167, .0795), (1.25, .0735), (1.36, .0735), (1.45, .072), (1.75, .075), (1.80, .075)]); L_ = curve([(1.00, .109), (1.06, .103), (1.12, .0925), (1.160, .0855), (1.183, .055), (1.226, .0435), (1.335, .042), (1.356, .057), (1.38, .0635), (1.44, .0685), (1.75, .071), (1.80, .071)])      # foot of the console, measured by the cabin's builder on four photos
+    if YEAR > 1998:                    # narrower on the left beside the shift lever; the edge lies 2 mm inside the foot, and in front of the console the carpet runs right across the tunnel
+        L_ = curve([(1.00, .1080), (1.02, .1055), (1.04, .0995), (1.06, .0943), (1.10, .0815), (1.14, .0675), (1.16, .0603), (1.18, .0533), (1.20, .0485), (1.226, .0435), (1.335, .042), (1.356, .057), (1.38, .0635), (1.44, .0685), (1.75, .071), (1.80, .071)])
+        return (lambda y, s_: (L_ if s_ > 0 else R_)(max(y, 1.0))), 1.0030, 1.796
     on = [k * .002 for k in range(360, 500) if e(k * .002, 1) and e(k * .002, -1)]
     return (lambda y, s_: (L_ if s_ > 0 else R_)(y) if y >= 1.0 else max(e(y, s_), .109)), (min(on) if on else .86), 1.796
 BOXES = ('el_ecu_cover', 'el_ecu_case', 'el_ecu_bracket', 'el_ecu_lid', 'el_ecu_board', 'el_our_case', 'br_abs_ecu', 'el_branch_f2')
@@ -810,6 +821,15 @@ def rug(rows, thick, name='rug', holes=None, material='carpet', bump=.0012, seed
     """Thick soft carpet through a grid; holes: test(point) -> leave the face out."""
     o = grid_mesh(name, rows, False, False, material); bm = bmesh.new(); bm.from_mesh(o.data)
     if on: bm.free(); lay(o, *on); bm = bmesh.new(); bm.from_mesh(o.data)
+    if on:                             # corner behind the inner seat bracket: the tunnel's side was pushed out, the bracket's top not; calm the sheet there and lift it back over the bracket
+        B_ = metal('sh_seat_bracket_in', 'sh_tunnel', 'sh_floor'); w_ = lambda p: ss(.138, .150, abs(p.x)) * ss(.245, .215, abs(p.x)) * ss(1.515, 1.545, p.y) * ss(1.640, 1.612, p.y) * ss(.345, .310, p.z)
+        L_ = [(v, w_(v.co)) for v in bm.verts if w_(v.co) > 0]
+        for _ in range(40 if L_ else 0):
+            new = [(v, v.co.lerp(sum((e.other_vert(v).co for e in v.link_edges), V((0, 0, 0))) / len(v.link_edges), .6 * k)) for v, k in L_]
+            for v, q in new: v.co = q
+            for v, k in L_:
+                h = B_.ray_cast(V((v.co.x, v.co.y, .40)), -Z, .25)[0] if B_ else None
+                if h and v.co.z < h.z + .0052 * k: v.co.z = h.z + .0052 * k
     if on and YEAR < 1996: bm.free(); over_boxes(o); bm = bmesh.new(); bm.from_mesh(o.data)
     if snap:
         bm.verts.ensure_lookup_table()
@@ -843,6 +863,11 @@ def carpet():
         def side_(s):
             xe = max(.0008, XE(y, s) + .002 if YC0 < y < YC1 and z0 < .492 else 0); ze = float(np.interp(xe, [q[0] for q in half[:6]], [q[1] for q in half[:6]])); pts = [(xe, ze)] + [q for q in half if q[0] > xe + .008]
             P = [V((x + (.0150 * lv * ss(.118, .136, x) * ss(.24, .215, x) if s > 0 else 0) + .012 * ss(1.64, 1.70, y) * ss(.09, .12, x) * ss(.26, .18, x), y - .0165 * ss(1.735, 1.785, y) * ss(.180, .160, x), max(z, z0) + .0120 * ss(1.735, 1.785, y) * ss(.180, .160, x) + .010 * math.exp(-((y - .693) / .028) ** 2) * ss(t + .015, t + .04, x) + (b * ss(t + .015, t + .05, x) * (ss(.640, .628, x) if k0 < .5 else ss(.590, .560, x)) if z < .27 else 0))) for x, z in pts]; R_ = [V((s * q.x, q.y, max(q.z, seat_top(s * q.x, q.y)))) for q in resample(smooth_path(P, 4), 62)]
+            if 1.05 < y < 1.60:            # brackets and cross member climb the tunnel's wall: towards the tunnel the carpet may only rise, else it folds under itself
+                far = [i for i, q in enumerate(R_) if abs(q.x) < .255]; up = False
+                for i in far[-2::-1]:
+                    if R_[i].z < R_[i + 1].z + .0003 and abs(R_[i].x) > .135: R_[i].z = R_[i + 1].z + .0003; up = True
+                if up: n_ = len(far); R_[:n_] = resample(R_[:n_], n_)
             if s < 0 and ia < ip < ib and 1995 < YEAR < 1999:
                 for q in R_: k = ss(-.160, -.186, q.x); q.y += (box_[ip - ia].y - y) * k; q.z += (box_[ip - ia].z - max(z0, FL)) * k
             return R_
@@ -852,7 +877,7 @@ def carpet():
     def cabin(p, n):                   # from which side the carpet is seen
         q = V((math.copysign(.42, p.x) if abs(p.x) > .10 else 0, 1.1, .7)) - p; return p + n * (.075 if p.y < 1.6 else .115) * (1 if n.dot(q) > 0 else -1)
     feet = [(sx * a, b) for a, b, _ in SEAT_BOLTS for sx in (1, -1)]
-    hole = lambda c: (-.230 < c.x < .130 and c.y < .712 and c.z > .488) or (abs(c.x) < .206 and c.y < .520 and c.z > .425) or (abs(c.x) < .040 and YC0 < c.y < YC1 and .44 < c.z < .497) or (abs(c.x) > .548 and c.z > .500) or (YEAR < 1999 and abs(c.x) < .098 and .832 < c.y < .876 and c.z > .462) or (c.y < .56 and c.z > wave(c.x) and (c.x > .225 or c.y < .518 and c.x > .15)) or (math.hypot(abs(c.x) - .181, c.y - BY0 + .050) < .018 and c.z < .25)
+    hole = lambda c: (-.230 < c.x < .130 and c.y < .712 and c.z > .488) or (abs(c.x) < .206 and c.y < .520 and c.z > .425) or (abs(c.x) < .040 and YC0 < c.y < YC1 and .44 < c.z < .497) or (YEAR > 1998 and abs(c.x) < .112 and abs(c.y - YC0) < .0012 and c.z < .50) or (abs(c.x) > .548 and c.z > .500) or (YEAR < 1999 and abs(c.x) < .098 and .832 < c.y < .876 and c.z > .462) or (c.y < .56 and c.z > wave(c.x) and (c.x > .225 or c.y < .518 and c.x > .15)) or (math.hypot(abs(c.x) - .181, c.y - BY0 + .050) < .018 and c.z < .25)
     wave = lambda x: .452 + .010 * sin(x * 34) + .006 * sin(x * 71 + 1)      # cut edge of the carpet on the toe board
     def butt(i, c):                    # the inner edges end at the foot of the console
         if c.y < .50 and c.x > .20 and abs(c.z - wave(c.x)) < .0095: c.z = wave(c.x)
@@ -916,24 +941,31 @@ def carpet():
     # scuff plates
     if YEAR > 1998: scuff_nb()
     else:
-        y0, y1 = .702, 1.690; tz = lambda x: .3105 - (x - .662) * .1957                # tread of the steel step
+        y0, y1 = .8402, 1.690; tz = lambda x: .3105 - (x - .662) * .1957                # tread of the steel step
         pf = [(.6478, .3140), (.6476, .3270), (.6486, .3350), (.6520, .3388), (.6560, .3398), (.6595, .3386), (.6618, .3350), (.6628, .3270), (.6645, .3185), (.6680, .3142)] + [(x, tz(x) + .0032) for x in (.676, .690, .704, .718, .728)] + [(.7345, .3000), (.7378, .2965), (.7390, .2905)]
         ys = [y0, y0 + .003] + [y0 + .003 + (y1 - y0 - .006) * k / 16 for k in range(1, 17)] + [y1]
         sc = grid_mesh('sc', [[V((a, y, b - (.0022 if y in (y0, y1) else 0))) for a, b in pf] for y in ys], False, False, 'black_plastic'); mod(sc, 'SOLIDIFY', thickness=.0024, offset=0); apply(sc); o = [sc]
-        mid = (y0 + y1) / 2; zz = lambda x: tz(x) + .0044
+        mid = 1.196; zz = lambda x: tz(x) + .0044
         for j in range(13):                                          # fine ribs along the tread, left out round the name plate
             x = .6755 + .0044 * j
             for a, b in (((y0 + .012, mid - .125), (mid + .125, y1 - .012)) if .685 < x < .722 else ((y0 + .012, y1 - .012),)): o.append(tube([V((x, a, zz(x) - .0009)), V((x, a + .004, zz(x) + .0001)), V((x, b - .004, zz(x) + .0001)), V((x, b, zz(x) - .0009))], .0009, 'black_plastic', 6))
         o.append(tube([V((a, b, zz(a) - .0002)) for a, b in round_poly([(.687, mid - .118), (.7205, mid - .118), (.7205, mid + .118), (.687, mid + .118)], .0165)], .0008, 'black_plastic', 6, closed=True)); o += script(.0165, lambda a, b: V((.7110 - b, mid - a, zz(.7110 - b) + .0001)), .0010, 'label_white')
-        part('tr_scuff_plate_l', *o, *[screw(V((.6725, y, zz(.6725) - .0010)), Z, .0045, 'steel_dark', .014) for y in (.966, 1.156, 1.40, 1.640, .72)], *[box((.700, y, tz(.700) - .0045), (.0035, .009, .012), 'white_plastic', .001) for y in (.817, 1.097, 1.477)], smooth=32)
+        part('tr_scuff_plate_l', *o, *[screw(V((.6725, y, zz(.6725) - .0010)), Z, .0045, 'steel_dark', .014) for y in (.966, 1.156, 1.40, 1.640, .870)], *[box((.700, y, tz(.700) - .0045), (.0035, .009, .012), 'white_plastic', .001) for y in (.905, 1.097, 1.477)], smooth=32)
     # front side trim (kick panel): blade with a rolled rear edge and a foot that hooks under the scuff plate
     K = [(a - .075, b) for a, b in round_poly([(.565, .318), (.512, .410), (.520, .610), (.640, .645), (.798, .640), (.806, .560), (.806, .430), (.800, .300), (.784, .262), (.665, .262)], [.03, .04, .04, .05, .03, .06, .02, .02, .02, .02], 6)]; K = [(p.x, p.y) for p in resample([(a, b, 0) for a, b in K], 110, True)]; c = (.60, .42); rw = []
     box__ = lambda a, b: .0165 * ss(.588, .604, a) * ss(.722, .703, a) * ss(.297, .312, b) * ss(.648, .634, b)
     for k, d in ((1.0, .0060), (1.0, .0015), (.988, -.0008), (.965, -.0018)) + tuple((.93 - .06 * i, -.0020 - .0022 * i / 13) for i in range(14)): rw.append([V((.6190 + d - .006 * ss(.50, .25, b) - box__(c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k), c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k)) for a, b in K])
     ki = grid_mesh('ki', rw, True, True, 'black_plastic'); bm = bmesh.new(); bm.from_mesh(ki.data); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[len(rw) * len(rw[0])]], context='VERTS'); bm.to_mesh(ki.data); bm.free(); mod(ki, 'SOLIDIFY', thickness=.0024, offset=-1); apply(ki); kick = [ki]      # a sheet, open at the back
-    CS = metal('sh_cowl_side'); ye = lambda b: max([.70 + .001 * k for k in range(80) if CS.ray_cast(V((.60, .70 + .001 * k, b)), X, .10)[0]], default=.757) if CS else .757      # rear edge of the side wall, which the panel hooks round
-    kick.append(grid_mesh('kf', [[V((.6185, e_ - .032, b)), V((.6175, e_ - .024, b)), V((.6235, e_ - .012, b)), V((.6385, e_ + .0015, b)), V((.6500, e_ + .0045, b))] for b in (.640, .600, .550, .500, .440, .385, .326) for e_ in (ye(b),)], False, False, 'black_plastic')); mod(kick[1], 'SOLIDIFY', thickness=.0024, offset=0)
-    kick += [cyl((.616, a, b), (.641, a, b), .0045, 'white_plastic', 12, bevel=.001) for a, b in ((.655, .585), (.540, .330))] + [box((.650, .620, .330), (.016, .008, .018), 'steel', .001)]
+    # its rear edge runs round the side wall's edge (x .645, y .757) right up to the welt on the door post; below z .42 a web follows the post's curve down to the carpet, so that no paint shows from the seats (1996 car, post_zoom)
+    cv = [(.420, .7570), (.398, .7600), (.377, .7680), (.359, .7820), (.3455, .7990), (.337, .8200), (.331, .8396)]; yw = lambda b: .7588 if b >= .420 else min(.8392, max(.7588, float(np.interp(-(b + .002), [-a for a, _ in cv], [q for _, q in cv]))))
+    xe = lambda b: .6475 if YEAR < 1999 else float(np.interp(b, (.335, .345, .360, .368, .377, .400), (.6485, .6482, .6452, .6443, .6414, .6383)))      # 1999: the post stands 9 mm further in, and its welt with it
+    def edge_(b):
+        x_ = xe(b); a = [(.6185, .7250), (.6175, .7330), (.6220, .7380), (.6310, .7445), (.6385, .7458)] if YEAR < 1999 else [(.6185, .7250), (.6175, .7330), (.6220, .7375), (.6300, .7425), (.6365, .7455)] if b < .475 else [(.6240, .7300), (.6290, .7350), (.6330, .7395), (.6355, .7425), (.6365, .7455)] if b < .560 else [(.6362, .7440), (.6364, .7445), (.6366, .7450), (.6368, .7455), (.6370, .7460)]
+        if YEAR < 1999 or b < .372: a = a + [(.6418, .7530), (.6427, .7576), (min(.6440, x_ - .0004), .7588), (x_ - .0003, .7590)]; y0_ = .7592; y1_ = max(yw(b), .7606)
+        else: a = a + [(.6372, .7490), (x_ - .0005, .7510), (x_ - .0002, .7522), (x_, .7532)]; y0_ = .7534; y1_ = .7560 if b >= .405 else yw(b)      # stays in front of the side wall's edge
+        return [V((x, y, b)) for x, y in a] + [V((x_, y0_ + (y1_ - y0_) * k / 8, b)) for k in range(1, 9)]
+    kick.append(grid_mesh('kf', [edge_(b) for b in (.640, .620, .600, .575, .550, .525, .500, .480, .472, .440, .420, .409, .398, .387, .377, .368, .359, .352, .3455, .341, .337, .334, .331, .328, .3222)], False, False, 'black_plastic')); mod(kick[1], 'SOLIDIFY', thickness=.0016, offset=0)
+    kick += [cyl((.616, a, b), (.641, a, b), .0045, 'white_plastic', 12, bevel=.001) for a, b in ((.655, .585), (.540, .330))] + [box((.648, .620, .330), (.012, .008, .018), 'steel', .001)]
     part('tr_kick_panel_l', *kick, smooth=45)
     # quarter trim: lower corner beside the rear wall and the tower that hides the belt retractor
     QT = .826; D1 = min(DOOR_Y[1], DR(.65) + .008); sl = lambda zq: -(QT - zq) * .165 - .035 * ss(.55, .36, zq); rows = []
@@ -963,7 +995,7 @@ def pipe_cover():
         u = i / 96; p, n = pipe_way(u); h = SM.ray_cast(V((p.x, p.y, .74)) - n * .004, -Z)[0] if SM else None; zf = max(SH - .004, h.z + .0015 if h else 0); k = 1 - ss(.55, .68, u); top = .746 - .040 * ss(.50, .62, u) - .012 * ss(.0, .06, .06 - u); r = []; ce = [c_[0].z for w_ in (-.012, .035, .075, .098) for c_ in (CE.ray_cast(V((p.x + n.x * w_, p.y + n.y * w_, max(.60, zf + .012))), Z, .25),) if c_[0]] if CE else []; roof_ = min([top] + [c_ - .006 for c_ in ce])      # it ends below the shelf's sheet
         fl = .010 * (bump(u, .20, .035) + bump(u, .47, .03) + .8 * bump(u, .80, .04))                                            # upright flutes that stiffen the sheet
         for d, z in ((-.012, zf), (-.003, zf + .001), (0, zf + .006), (.001, zf + .030), (.002, .610), (.003, .628), (.006 + .002 * k, .642), (.010 + .012 * k, .660), (.010 + .034 * k, .690), (.011 + .048 * k, .712), (.012 + .054 * k, top - .012), (.014 + .058 * k, top - .003), (.022 + .062 * k, top), (.034 + .064 * k, top)):
-            z = max(z, zf + .002) if z > zf + .031 else z; z = z if z < .628 else .628 + (z - .628) * (roof_ - .628) / (top - .628); q = p + n * (d + fl * ss(zf + .02, zf + .05, z) * ss(top - .004, top - .03, z)); r.append(V((q.x, q.y, z)))
+            z = max(z, zf + .002) if z > zf + .031 else z; z = z if z < .628 else .628 + (z - .628) * (roof_ - .628) / (top - .628); q = p + n * (d + fl * ss(zf + .02, zf + .05, z) * ss(top - .004, top - .03, z)); h_ = SM.ray_cast(V((q.x, q.y, .74)), -Z)[0] if SM else None; r.append(V((q.x, q.y, max(z, h_.z + .0015) if h_ and h_.z + .0015 < roof_ else z)))      # every point over the sheet: the hump's side is steep
         rows.append(r)
     o = grid_mesh('pc', rows, False, False, 'black_paint'); bm = bmesh.new(); bm.from_mesh(o.data)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if (lambda c: c.z > .668 and c.x > .500 and c.y < 2.552)(f.calc_center_median())], context='FACES'); bm.to_mesh(o.data); bm.free()          # cut-out for the filler neck

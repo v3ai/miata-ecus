@@ -1,6 +1,6 @@
 """Outer painted body of 1999-2005 (second generation): panels cut from its own measured skin (skin_nb.json, read by skin.py from CAR_YEAR 1999 on) along its shut lines.
 Run by systems/body.py. Ids are those of the first body where the piece has the same job; only a piece without a counterpart has a new id."""
-import os
+import os, bpy
 import numpy as np
 from lib import *
 import skin as K
@@ -74,9 +74,13 @@ if LATE:      # sharp upper edge and rounded lower edge meet in a corner on each
     qt, qb = par(K.CURVES['mouth_t'])[::-1], par(K.CURVES['mouth_b']); d_ = np.linalg.norm(qt[:, None] - qb[None], axis=2); i_, j_ = np.unravel_index(d_.argmin(), d_.shape); mouth = np.vstack([qt[:i_], qb[j_ + 1:]]); mouth[[0, -1], 0] = 0
 _fl = np.vstack([mouth, (mouth * [-1, 1])[::-1][1:-1]]); _t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([_fl, _fl[:1]]), axis=0), axis=1))]; _t /= _t[-1]; _u = np.linspace(0, 1, 512, endpoint=False)
 _z = np.interp(_u, _t, np.r_[_fl[:, 0], _fl[0, 0]]) + 1j * np.interp(_u, _t, np.r_[_fl[:, 1], _fl[0, 1]]); _q = np.fft.fft(_z); _k = np.fft.fftfreq(512, 1 / 512); _q *= np.exp(-(_k / (24 if LATE else 13)) ** 4); _z = np.fft.ifft(_q)[:257]; mouth = np.stack([np.maximum(_z.real, 0), _z.imag], 1); mouth[0, 0] = mouth[-1, 0] = 0
-mk = lambda k: slot(K.OPENINGS[k]['centre'], *K.OPENINGS[k]['size'])
-nose_ln = cat(A([c_e[-1]]), c_e[::-1], lamp_low, c_nose, af_low[::-1], bot); nose_ln = np.vstack([nose_ln, mouth[::-1]]); near_m, near_b = from_(mouth, 1e-3), from_(bot, 1e-3)
-nose = panel('nose', nose_ln, [fog, mk('marker_f')], mirror_a0=True, hole_flange=.02, fl_at=lambda q: np.where(near_m(q), .002, np.where(near_b(q), .030, FL)))
+def mk(k, L=.1529, H=.0404, n=12):
+    """Hole of a side marker: a stadium 1.2 mm larger than the lens all round, laid out along the body's level line (not in the sheet's own plane, which is warped here)."""
+    c = K.nearest([K.OPENINGS[k]['centre']])[0]; y = np.linspace(c[1] - .095, c[1] + .095, 400); P = np.stack([K.half_width(y, y * 0 + c[2]), y], 1); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; l -= np.interp(c[1], y, l); r = H / 2 - 1e-5; t = np.radians(np.linspace(-90, 90, n + 1))
+    u = np.r_[np.linspace(-(L / 2 - r), L / 2 - r, 14)[1:-1], L / 2 - r + r * np.cos(t), np.linspace(L / 2 - r, -(L / 2 - r), 14)[1:-1], -(L / 2 - r) - r * np.cos(t)]; v = np.r_[np.full(12, -r), r * np.sin(t), np.full(12, r), -r * np.sin(t)]
+    return np.stack(K.param(np.stack([np.interp(u, l, P[:, 0]), np.interp(u, l, y), c[2] + v], 1), (1, 2)), 1)
+nose_ln = cat(A([c_e[-1]]), c_e[::-1], lamp_low, c_nose, af_low[::-1], bot); nose_ln = np.vstack([nose_ln, mouth[::-1]]); near_m, near_b = from_(mouth, 1e-3), from_(bot, 1e-3); near_n = from_(c_nose, 1e-3); tight = lambda q: np.where(near_n(q), .0014, panelkit.GAP / 2)      # cover and wing stand closer than the opening panels do
+nose = panel('nose', nose_ln, [fog, mk('marker_f')], mirror_a0=True, gap=tight, hole_flange=.02, fl_at=lambda q: np.where(near_m(q), .002, np.where(near_b(q), .030, FL)))
 def mouth_duct():
     q = mouth[::4]; tq = np.gradient(q, axis=0); tq[[0, -1], 1] = 0; tq /= np.linalg.norm(tq, axis=1)[:, None]; nq = np.stack([tq[:, 1], -tq[:, 0]], 1); nq *= np.sign((nq * (q - [0, q[:, 1].mean()])).sum(1).mean()); X0 = K.surf(q[:, 0] + nq[:, 0] * .0030, q[:, 1] + nq[:, 1] * .0030); X = K.surf(q[:, 0], q[:, 1]); wide = X0 - X; wide[[0, -1], 0] = 0; N = K.normals(q[:, 0], q[:, 1]); X[:, 0] = np.maximum(X[:, 0], 0); X[[0, -1], 0] = 0; w = ss((.365 - X[:, 2]) / .07); rows = []
     for t in (0, .15, .4, .7, 1): d = np.stack([-.035 * t * (X[:, 0] / .39), t * (.060 + .015 * w), -.012 * w * t ** 1.3 - .004 * (1 - w) * t], 1); inw = np.stack([X[:, 0] * 0, X[:, 0] * 0, w - .5], 1) * .0045; rows.append(X - N * (.0030 if t == 0 else .002) + d + wide * max(1 - t / .4, 0))
@@ -94,8 +98,12 @@ def fog_pocket(s):
     F_ = K.OPENINGS['fog_lamp']; c, r_ = F_['centre'], F_['radius']; X0 = K.surf(q[:, 0] - n[:, 0] * .0018, q[:, 1] - n[:, 1] * .0018) - K.normals(q[:, 0], q[:, 1]) * .0022; t = np.arctan2(X0[:, 2] - c[2], X0[:, 0] - c[0]); o_ = np.stack([np.cos(t), t * 0, np.sin(t)], 1); at = lambda r, y: A(c) + o_ * r + A([0, y, 0])
     E_ = at(r_ + .0050, .001); far = np.linalg.norm((X0 - E_)[:, [0, 2]], axis=1)[:, None]; R = [X0 + (E_ - X0) * A([1, 0, 1]) * u ** 1.15 + (E_ - X0) * A([0, 1, 0]) * (u ** (1 + 6 * np.minimum(far, .06))) for u in np.linspace(0, 1, 12)] + [at(r_ + .0035, -.0012), at(r_ + .0010, -.0012), at(r_, .0006), at(r_, .012)]
     return strip([np.vstack([r, r[:1]]) * [s, 1, 1] for r in R], 'paint', thick=.0016)
+def seam_strip(s):
+    """Black holder behind the seam between cover and wing: the two folds meet on it, so the seam is dark all along."""
+    q = c_nose; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; u = np.linspace(.008, d[-1] - .014, 40); q = np.stack([np.interp(u, d, q[:, 0]), np.interp(u, d, q[:, 1])], 1); T = np.gradient(q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; n = np.stack([T[:, 1], -T[:, 0]], 1)
+    return strip([(K.surf(q[:, 0] + n[:, 0] * o, q[:, 1] + n[:, 1] * o) - K.normals(q[:, 0], q[:, 1]) * (FL + .0025)) * [s, 1, 1] for o in (-.009, 0, .009)], 'black_plastic', thick=.0015)
 lip_flap = [] if LATE else [box((0, -.6335, .2310), (.200, .033, .002), 'black_plastic', .0005)]      # lengthens the fold of the lower lip over the gap to the under cover
-part('bd_bumper_cover_f', nose, mouth_duct(), *lip_flap, *([underside(), fog_pocket(1), fog_pocket(-1)] if LATE else []), smooth=50)
+part('bd_bumper_cover_f', nose, mouth_duct(), seam_strip(1), seam_strip(-1), *lip_flap, *([underside(), fog_pocket(1), fog_pocket(-1)] if LATE else []), smooth=50)
 # air guides: black plates from the corners of the mouth past the front member to the sides of the radiator
 both('bd_air_guide', box((.361, -.638, .3645), (.078, .002, .059), 'black_plastic', .0005), box((.361, -.6635, .3875 if LATE else .3935), (.078, .053, .002), 'black_plastic', .0005), box((.324, -.611, .3665), (.002, .054, .091), 'black_plastic', .0005), box((.324, -.572, .4117), (.012, .134, .0014), 'black_plastic', .0005), box((.324, -.537, .3665), (.002, .064, .091), 'black_plastic', .0005))
 def fog_ring(s):
@@ -106,7 +114,7 @@ def fog_ring(s):
     R = [row(.0085, .0004), row(.0080, .0028), row(.0068, .0036), row(.0005, .0036), row(-.0030, .0022)] + [X0 + (E_ - X0) * A([u ** 1.25, u, u ** 1.25]) for u in (0, .15, .35, .6, .85, 1)]
     return strip([np.vstack([r, r[:1]]) * [s, 1, 1] for r in R], 'paint', thick=.0016)
 if not LATE: part('bd_fog_ring_l', fog_ring(1), smooth=40); part('bd_fog_ring_r', fog_ring(-1), smooth=40)
-fen = cat(c_s, seg(HR, DFT), c_df, seg(DFB, c_low[jf]), c_low[:jf + 1][::-1], af_up[::-1], c_nose[::-1], lamp_out[::-1]); both('bd_wing_f', panel('fender', fen, fl_at=lambda q: np.where(near_df(q), .0025, FL)))
+fen = cat(c_s, seg(HR, DFT), c_df, seg(DFB, c_low[jf]), c_low[:jf + 1][::-1], af_up[::-1], c_nose[::-1], lamp_out[::-1]); both('bd_wing_f', panel('fender', fen, gap=tight, fl_at=lambda q: np.where(near_df(q), .0025, FL)))
 door_ln = cat(c_df, c_sill[i1:i2 + 1], c_dr[::-1], c_belt[::-1])
 sill = cat(c_sill[i1:i4 + 1], seg(RR_, low_r), c_low[jf:][::-1], seg(c_low[jf], DFB)); both('bd_sill', panel('sill', sill, weld=[wl]), smooth=50)
 quarter = cat(c_dr, wl, ar_up, c_sm, tail_out, c_ts[::-1], c_ditch, c_deck[:iDT + 1][::-1]); ant = K.POINTS['ant']
@@ -122,19 +130,27 @@ part('bd_quarter_l', panel('quarter_l', quarter, [fuel, slot(ant, .022, .022)], 
 fl_te = lambda q: np.where(near_te(q), .0035, FL)
 part('bd_rear_deck', panel('deck', cat(A([c_te[-1]]), c_te[::-1], c_ditch, c_deck[iDT:]), mirror_a0=True, weld=[c_ditch], fl_at=fl_te), strip([full(q[:_nc + 1]) for q in CHN], 'paint', 'channel'), smooth=50)
 BLZ = .802; bl = [((.075 - .0125 + .0125 * math.cos(t)), BLZ + .0125 * math.sin(t)) for t in np.linspace(math.pi / 2, -math.pi / 2, 15)]; bl = _zx([0] + [q[0] for q in bl] + [0], [BLZ + .0125] + [q[1] for q in bl] + [BLZ - .0125]); bl[[0, -1], 0] = 0; near_bl = from_(bl, .0005)
-trunk_ln = cat(A([c_te[-1]]), c_te[::-1], c_ts, tail_in, c_tb); trunk_ln = np.vstack([trunk_ln, bl[::-1]])
-part('bd_trunk_skin', panel('trunk', trunk_ln, mirror_a0=True, fl_at=lambda q: np.where(near_bl(q), .0015, fl_te(q)), n_at=lambda q, N: np.where(near_bl(q)[:, None], A([[0, 1., 0]]), N)), smooth=50)
+def softer(a_, b_, r):
+    """Joins line a_ to line b_ with a small round in place of the corner between them."""
+    la = np.linalg.norm(a_ - a_[-1], axis=1); lb = np.linalg.norm(b_ - b_[0], axis=1); a1, b1 = a_[la > r], b_[lb > r]; c_ = a_[-1]; p_, q_ = [c_ + (x - c_) / np.linalg.norm(x - c_) * r for x in (a1[-1], b1[0])]; t = np.linspace(0, 1, 9)[:, None]; return np.vstack([a1, p_ * (1 - t) ** 2 + 2 * c_ * t * (1 - t) + q_ * t * t, b1])
+trunk_ln = cat(A([c_te[-1]]), softer(c_te[::-1], c_ts, .007), tail_in, c_tb); trunk_ln = np.vstack([trunk_ln, bl[::-1]])      # round corner and short fold there: they swing past the deck's corner
+part('bd_trunk_skin', panel('trunk', trunk_ln, mirror_a0=True, fl_at=lambda q: np.where(near_bl(q) | (np.linalg.norm(q - TF, axis=1) < .022), .0015, fl_te(q)), n_at=lambda q, N: np.where(near_bl(q)[:, None], A([[0, 1., 0]]), N)), smooth=50)
 part('bd_fuel_door', panel('fuel', fuel, gap=.0015), smooth=50)
 _x = K.surf(c_tb[:, 0], c_tb[:, 1]); _lb = fold(c_tb, (0, 0, 1), at=place(_zx(_x[:, 0], _x[:, 2] - .006))[0] + A([0, 0, .006])); _bs = fold(c_sm, (0, 0, 1))      # behind the lid's lower edge and behind the seam under the quarter
-part('bd_bumper_cover_r', panel('rear', cat(A([c_tb[-1]]), c_tb[::-1], tail_low, c_sm[::-1], ar_low, bot_r), [mk('marker_r')], mirror_a0=True, sk=REAR, tie=True, hole_flange=.02, fl_at=lambda q: np.where(from_(bot_r, 1e-3)(q), .025, FL)), strip([full(q[::-1]) for q in _lb], 'paint', 'fold_lid'), strip(_bs, 'paint', 'fold_l'), strip([q * [-1, 1, 1] for q in _bs], 'paint', 'fold_r'), smooth=50)
-def pipe_notch(o):
-    """The lower edge rises over the tail pipe: from two photos x -0.445 to -0.555, 22 mm high, highest at -0.510."""
-    e = K.CURVES['bot_r']; e = e[e[:, 1] > 2.9]; i = np.argsort(e[:, 0]); M_ = o.matrix_world; Mi = M_.inverted()
-    for v in o.data.vertices:
-        c = M_ @ v.co
-        if c.y < 2.85 or not -.575 < c.x < -.425 or c.z > .52: continue
-        zb = float(np.interp(-c.x, e[i, 0], e[i, 2])); h = .022 * (float(ss((-.430 - c.x) / .075)) if c.x > -.508 else float(ss((c.x + .573) / .062))); c.z += h * (1 - float(ss((c.z - zb - .01) / .15))); v.co = Mi @ c      # only straight up: the edge is rolled, a change of depth would fold it
-import bpy; pipe_notch(bpy.data.objects['bd_bumper_cover_r'])
+PIPE_CUT = [(-.4285, .285), (-.4300, .3060), (-.4430, .3130), (-.4570, .3215), (-.4740, .3280), (-.4940, .3310), (-.5140, .3285), (-.5300, .3200), (-.5420, .3075), (-.5480, .285)]      # room for the tail pipe in the lower edge, x and z: read from a loose cover and a straight photo from behind
+def pipe_cut(o):
+    """Cuts the arch for the tail pipe out of the cover's lower edge (an open sheet, so by planes and not with a solid) and folds the cut's edge inwards."""
+    import bmesh
+    L = smooth_path([V((x, 0, z)) for x, z in PIPE_CUT], 5); L = [(q[0], q[2]) for q in L]; bm = bmesh.new(); bm.from_mesh(o.data); near_ = lambda f: f.calc_center_median().y > 2.90 and -.60 < f.calc_center_median().x < -.38 and f.calc_center_median().z < .37
+    for (x0, z0), (x1, z1) in zip(L, L[1:]):
+        g = [f for f in bm.faces if near_(f) and min(v.co.x for v in f.verts) < max(x0, x1) + .004 and max(v.co.x for v in f.verts) > min(x0, x1) - .004]
+        bmesh.ops.bisect_plane(bm, geom=g + list({e for f in g for e in f.edges}) + list({v for f in g for v in f.verts}), plane_co=(x0, 3, z0), plane_no=(z1 - z0, 0, -(x1 - x0)), dist=1e-6)
+    R = A(L); ins = lambda x, z: sum(((a_[1] > z) != (b_[1] > z)) and x < (b_[0] - a_[0]) * (z - a_[1]) / (b_[1] - a_[1]) + a_[0] for a_, b_ in zip(R, np.roll(R, -1, 0))) % 2 == 1
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if near_(f) and ins(f.calc_center_median().x, f.calc_center_median().z)], context='FACES'); bm.to_mesh(o.data); bm.free()
+    e_ = K.CURVES['bot_r'][::-1]; q = A([(-x, 3.06, z) for x, z in L if z > np.interp(-x, e_[:90, 0], e_[:90, 2]) + .0012])
+    for _ in range(10): r = K.nearest(q); m = K.normal_at(q); q[:, 1] += ((r - q) * m).sum(1) / np.maximum(m[:, 1], .3)
+    q = q * [-1, 1, 1]; return [o, strip([q + [0, -.0004, 0], q + [0, -.003, -.0008], q + [0, -.014, -.0012]], 'paint', 'pipe_edge', thick=.0012)]
+part('bd_bumper_cover_r', *pipe_cut(panel('rear', cat(A([c_tb[-1]]), c_tb[::-1], tail_low, c_sm[::-1], ar_low, bot_r), [mk('marker_r')], mirror_a0=True, sk=REAR, tie=True, hole_flange=.02, fl_at=lambda q: np.where(from_(bot_r, 1e-3)(q), .025, FL))), strip([full(q[::-1]) for q in _lb], 'paint', 'fold_lid'), strip(_bs, 'paint', 'fold_l'), strip([q * [-1, 1, 1] for q in _bs], 'paint', 'fold_r'), smooth=50)
 
 # ------------------------------------------------------------------ outer door handle: a flap over a drop shaped bowl, both in body colour, the key at the rear end. Traced from a straight close-up; the scale from the key's place and the bowl's 183 mm
 hpx = lambda q: sidep([(1.6296 + (a - 455) * .000407, .6720 + (1585 - b) * .000407) for a, b in q])
@@ -167,7 +183,7 @@ both('bd_door_shell', panel('door_in', door_ln, [circ(.869, .461, .080) if YEAR 
 def tbeam(z0, z1, r=.0155):      # the maker's drawing shows two tubes with flattened ends; they end in front of the window's rear guide
     P = [V((float(K.half_width(y, z0 + (z1 - z0) * (y - .70) / .96)) - .030, y, z0 + (z1 - z0) * (y - .70) / .96)) for y in np.linspace(.70, 1.578, 15)]; return join([tube(P, r, 'steel_dark', 18, wall=.002), *[box(tuple(p), (.004, .075, .060), 'steel_dark', .001) for p in (P[0], P[-1])]])
 both('bd_door_beam', tbeam(.455, .520), tbeam(.385, .415), smooth=30)
-yl = float(np.interp(-.640, -K.CURVES['door_r'][:, 2], K.CURVES['door_r'][:, 1])) - .022; LZ = .640; door_hardware(yl, LZ)
+yl = float(np.interp(-.640, -K.CURVES['door_r'][:, 2], K.CURVES['door_r'][:, 1])) - .022; LZ = .640; door_hardware(yl, LZ, .656, .6045, True)
 both('bd_door_handle_rod', tube(fillet_path([HP(-.062, .022, -.020), HP(-.044, .006, -.036), (.734, 1.632, .678), (.734, yl - .030, LZ + .046), (.734, yl - .026, LZ + .030)], .005), .0020, 'zinc', 10), tube(fillet_path([kc - hn * .0325 - hv * .018, kc - hn * .0400 - hv * .019, (.733, kc.y + .012, kc.z - .022), (.732, yl - .040, LZ + .040), (.730, yl - .034, LZ + .024)], .004), .0018, 'zinc', 10))
 
 # ------------------------------------------------------------------ bonnet: inner frame after a photo from below, hinges, latch, prop
@@ -221,19 +237,19 @@ trunk_in = np.vstack([cat(A([c_te[-1]]), c_te[::-1], c_ts, tail_in, c_tb), bl_in
 def seal_bead():      # low bead across the frame that presses on the rubber seal; the striker is bolted under it
     x = np.linspace(0, .43, 60); y = np.interp(x, *zip(*bootkit.SEAL_NB)); q = lambda dy, z: np.stack([x, y + dy, np.broadcast_to(z, x.shape)], 1); zf = np.array([float(np.ravel(K.top_z(a, b))[0]) for a, b in zip(x, y)]) - .023; return strip([full(k) for k in (q(-.042, zf), q(-.030, .7770), q(-.026, .7755), q(.014, .7755), q(.018, .7770), q(.030, np.where(x < .128, .7785, np.minimum(zf, .797))))], 'paint', 'bead')
 part('bd_trunk_frame', seal_bead(), panel('trunk_in', trunk_in, [ell((.455, 2.66), .007, .022), ell((.455, 2.74), .008, .010), ell((.12, 2.505), .024, .008)], gap=.012, roll=.001, flange=0, hole_flange=0, step=.0085, sk=PLAIN, mirror_a0=True, lift=rib_lift(TP, .020)), smooth=60)      # leaves room for the plate lamps at (+-.125, 3.016), z up to .745
-TAX = K.HINGES['trunk']['at']
+TAX = K.HINGES['trunk']['at']; TAB = (0, 2.360, .810)      # the lid's pin; the torsion bars are laid out from TAB
 ARM = [(0.444, 2.605, 0.8101), (0.4438, 2.5887, 0.8139), (0.4437, 2.5721, 0.8157), (0.4438, 2.5553, 0.8154), (0.444, 2.5389, 0.8121), (0.4441, 2.5241, 0.8044), (0.4437, 2.5158, 0.7903), (0.4436, 2.514, 0.7737), (0.4444, 2.5109, 0.7572), (0.4456, 2.5058, 0.7414), (0.447, 2.4985, 0.7263), (0.4484, 2.4888, 0.7128), (0.4496, 2.4763, 0.7018), (0.4505, 2.4614, 0.6942), (0.4513, 2.4454, 0.6895), (0.4523, 2.4289, 0.6869), (0.4539, 2.4122, 0.6862), (0.4583, 2.3964, 0.6885), (0.464, 2.3845, 0.6985), (0.467, 2.3754, 0.7122), (0.4689, 2.3687, 0.7275), (0.4703, 2.3642, 0.7435), (0.4716, 2.3613, 0.7599), (0.4728, 2.3597, 0.7766), (0.4739, 2.3594, 0.7933), (0.475, 2.36, 0.81)]
 def thinge():
     """Hinge arm: from the pin down behind the rain channel, a round bend that leans inboard and up again inside the rubber seal. Clear of all of them from 0 to 60 degrees."""
     e = V((.444, 2.505, K.top_z(.444, 2.505) - .024)); pv = V((.475, TAX[1], TAX[2]))
-    return join([tube(smooth_path([V(q) for q in ARM], 4), .0085, 'paint', 14), box(tuple(e + V((0, .055, -.005))), (.030, .095, .005), 'paint', .0015), ring(pv, X_, .012, .0055, .024, 'paint')] + [bolt(tuple(e + V((0, y, -.0065))), (0, 0, -1), .006, .012) for y in (.025, .085)])
+    return join([tube(smooth_path([V(q) for q in ARM] + [pv], 4), .0085, 'paint', 14), box(tuple(e + V((0, .055, -.005))), (.030, .095, .005), 'paint', .0015), ring(pv, X_, .012, .0055, .024, 'paint')] + [bolt(tuple(e + V((0, y, -.0065))), (0, 0, -1), .006, .012) for y in (.025, .085)])
 both('bd_trunk_hinge', thinge()); _hb = lambda x, y, z, *d: box((x, TAX[1] + y, TAX[2] + z), d, 'paint', .001)      # open below: the arm swings through between the two side plates
 both('bd_trunk_hinge_base', _hb(.475, -.0195, -.002, .052, .004, .040), _hb(.452, -.002, -.004, .003, .030, .032), _hb(.498, 0, -.004, .003, .034, .032), _hb(.505, 0, -.0185, .016, .034, .003), _hb(.4455, -.004, -.0185, .013, .026, .003), cyl((.448, TAX[1], TAX[2]), (.502, TAX[1], TAX[2]), .0052, 'steel', 16))
 def tbar(s):
     """Torsion bar: its lever presses from the front against its own hinge arm; the far end is a loop held by two saddles on the wall behind."""
-    y, z = (TAX[1] + .020, TAX[2] - .044) if s > 0 else (TAX[1] + .010, TAX[2] - .032); ye, ze = TAX[1] + (.0595 if s > 0 else .0570), TAX[2] - (.053 if s > 0 else .025)
+    y, z = (TAB[1] + .020, TAB[2] - .044) if s > 0 else (TAB[1] + .010, TAB[2] - .032); ye, ze = TAB[1] + (.0595 if s > 0 else .0570), TAB[2] - (.053 if s > 0 else .025)
     return join([tube(fillet_path([(s * .4835, 2.3479, .7670), (s * .452, 2.3479, .7670), (s * .428, y, z), (-s * .405, y, z), (-s * .405, ye, ze), (-s * .362, ye, ze)], .006), .0032, 'steel_dark', 12)] + [box((-s * x, ye + .0002, ze), (.008, .0078, .012), 'zinc_yellow', .001) for x in (.394, .370)])
-part('bd_trunk_bar_l', tbar(1)); part('bd_trunk_bar_r', tbar(-1)); part('bd_trunk_bar_clip', box((0, TAX[1] + .015, TAX[2] - .038), (.014, .022, .030), 'white_plastic', .003))
+part('bd_trunk_bar_l', tbar(1)); part('bd_trunk_bar_r', tbar(-1)); part('bd_trunk_bar_clip', box((0, TAB[1] + .015, TAB[2] - .038), (.014, .022, .030), 'white_plastic', .003))
 LT = V((0, 2.9300, .690)); part('bd_trunk_latch', plate(round_poly([(-.032, -.040), (.032, -.040), (.032, .034), (.010, .034), (.010, .004), (-.010, .004), (-.010, .034), (-.032, .034)], .004), .003, LT, X_, Z_, material='zinc_yellow'), plate(round_poly([(-.024, -.020), (.018, -.020), (.018, -.012), (-.010, -.006), (-.010, .010), (-.024, .010)], .003), .005, LT - Y_ * .005, X_, Z_, material='steel_dark'), cyl(LT + V((-.018, -.010, -.004)), LT + V((-.018, .003, -.004)), .005, 'steel', 14), spring(LT + V((.022, -.006, -.030)), LT + V((.022, -.006, .010)), .005, .0011, 9), *[cyl(LT + V((x, .0015, -.030)), LT + V((x, .0125, -.030)), .0055, 'zinc_yellow', 16) for x in (-.022, .022)], *[bolt(LT + V((x, -.0015, -.030)), (0, -1, 0), .006, .012) for x in (-.022, .022)])
 zt = .7735; part('bd_trunk_striker', tube(fillet_path([(-.013, 2.929, zt), (-.013, 2.929, .694), (.013, 2.929, .694), (.013, 2.929, zt)], .008), .0042, 'zinc_yellow', 14), plate(round_poly([(-.036, -.012), (.036, -.012), (.036, .010), (-.036, .010)], .006), .003, (0, 2.922, zt), X_, Y_, material='zinc_yellow'), *[bolt((x, 2.921, zt - .0015), (0, 0, -1), .006, .012) for x in (-.026, .026)])
 nk = V((-.058, 1., -.045)).normalized(); pk = V((-.200, float(floor_y(.200, .578)), .578)); _u = V((-1, 0, 0)); _u = (_u - nk * nk.dot(_u)).normalized(); _r = Matrix((_u, nk.cross(_u), nk)).transposed()

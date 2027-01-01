@@ -1439,6 +1439,76 @@
    ],
    "step": 1,
    "sure": "photos"
+  },
+  "tr_header_trim": {
+   "name": "Windscreen header trim",
+   "group": "Hard trim",
+   "what": "The black lining on the inner side of the windscreen frame, above the glass, with openings for the two roof latch strikers and the mirror.",
+   "how": "It is clipped to the frame. Strikers, sun visors and the lamp come off first, then it is pulled to the rear.",
+   "specs": [
+    [
+     "Fixing",
+     "clips and one pin",
+     "Mazda workshop manual 2005"
+    ]
+   ],
+   "with": [
+    "tr_pillar_trim_l",
+    "tr_pillar_trim_r"
+   ],
+   "off": [
+    0,
+    0.707,
+    -0.707
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_pillar_trim_l": {
+   "name": "Left windscreen pillar trim",
+   "group": "Hard trim",
+   "what": "The black lining on the inner side of the windscreen pillar.",
+   "how": "Two clips, a pin and a tab at the lower end hold it. It is pulled off towards the cabin.",
+   "specs": [
+    [
+     "Fixing",
+     "two clips, pin, tab",
+     "Mazda workshop manual 2005"
+    ]
+   ],
+   "with": [
+    "tr_header_trim"
+   ],
+   "off": [
+    -0.707,
+    0.707,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_pillar_trim_r": {
+   "name": "Right windscreen pillar trim",
+   "group": "Hard trim",
+   "what": "The black lining on the inner side of the windscreen pillar.",
+   "how": "Two clips, a pin and a tab at the lower end hold it. It is pulled off towards the cabin.",
+   "specs": [
+    [
+     "Fixing",
+     "two clips, pin, tab",
+     "Mazda workshop manual 2005"
+    ]
+   ],
+   "with": [
+    "tr_header_trim"
+   ],
+   "off": [
+    0.707,
+    0.707,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
   }
  }
 }

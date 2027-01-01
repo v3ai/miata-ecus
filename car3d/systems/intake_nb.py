@@ -167,7 +167,7 @@ base("part('in_cable_outer'", "# -----------------------------------------------
 
 # ------------------------------------------------------------------------------------------------ fuel rail on three bosses of the head, damper at its rear end, no return
 base("AX = V((-.53", "def b_rail()")
-AX = V((-.66, 0, .75)).normalized(); AP = Y.cross(AX).normalized(); ip = lambda y, d: V((-.080, y, .620 + DP)) + AX * d; RC = ip(0, .0765)        # lean: the rail is seen from above just outside the edge of the cam cover (photo of a turbo car)
+AX = V((-.66, 0, .75)).normalized(); AP = AX.cross(Y).normalized(); ip = lambda y, d: V((-.080, y, .620 + DP)) + AX * d; RC = ip(0, .0765)        # lean: the rail is seen from above just outside the edge of the cam cover (photo of a turbo car)
 RB = [CYL_Y[0] + d for d in (.039, .1345, .230)]; RF, RD = V((-.1380, 0, DECK_Z + .1035)), V((-.72, 0, .69)).normalized(); RQ = Y.cross(RD).normalized()
 if RQ.z < 0: RQ = -RQ                                                       # from the bolt towards the rail
 RY0, RY1 = (.049, .372) if N1 else (.048, .417)          # ends of the rail: used rails of 1999-2000 and of 2001-05, scaled on the injector cups, 91 mm apart
@@ -179,7 +179,7 @@ def b_rail():
         p = RF + Y * y
         o += [plate(rr(.030, .020, .003), .0026, p + RD * .0058, Y, RQ, [(0, 0, .0052)], q, .0005)] + [plate(round_poly([(-.010, 0), (.0125, 0), (.0125, .0125), (.004, .0125), (-.010, .004)], .0015), .0024, p + Y * k * .0142 + RD * .0050, RQ, RD, (), q, .0004) for k in (-1, 1)]
     e = RC + RD * .0124
-    if N1: f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .335, e + Y * .363 - RQ * .003, RC + V((-.0065, .379, .0055))]
+    if N1: f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .335, e + Y * .363 - RQ * .003, RC + V((-.0093, .379, .0055))]
     else:          # straight feed pipe beside the rail, held at the rail's rear end, then bent down; its bare tip takes the quick connector of the hose
         f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .400, e + Y * .425, e + V((-.0005, .441, -.0060)), TIP + Z * .034, TIP + Z * .016, TIP]
         o += [box(RC + Y * .4125 + RD * .0060, (.0215, .0110, .0170), q, .0012, rot=frame((0, 0, 0), RD, Y).to_3x3()), ring(TIP + Z * .0180, Z, .0060, .0040, .0016, q, 20, .0003)]
@@ -191,7 +191,7 @@ def b_rail():
 b_rail(); inj(0)
 for i in (1, 2, 3):
     for k in ('', 'seal_', 'coil_', 'needle_', 'spring_'): same(f'in_inj_{k}{i + 1}', f'in_inj_{k}1', Matrix.Translation((0, CYL_Y[i] - CYL_Y[0], 0)))
-DC, DA = RC + V((-.0246, .392, .0055)), V((-.25, .20, -.95)).normalized()
+DC, DA = RC + V((-.0274, .392, .0055)), V((-.25, .20, -.95)).normalized()
 def b_damper():
     q = 'steel_dark'
     if not N1:          # 2001-05: round can on the injectors' side, two bolts from above, blind (drawing of 2005, used rail)
@@ -226,7 +226,7 @@ else:
     kc = [cyl(T - e * .0105, T + e * .0010, .0020, 'brass', 12)]
 """ + ls[j_:].replace("if not sleeve:", "if sleeve is None: pass\n    elif not sleeve:"); exec(compile(ls, 'intake.py', 'exec'), globals())
     lead(1, CYL_Y[0], VALLEY_Z, (.50, .22, .82), TOW(4), (0, 1, .02), [(.0225, .0870, .7575), (.0315, .112, .7655), (.0340, .150, .7680), (.0300, .210, .7690), (.0300, .290, .7690), (.0300, .370, .7690), (.0290, .425, .7680), (.0180, .456, .7650), (.0030, .458, .7620)], None)
-    lead(3, CYL_Y[2], VALLEY_Z, (-.62, .76, .18), TOW(2), (-.42, .90, .05), [(-.0290, .2950, .7470), (-.0365, .2950, .7500), (-.0390, .2780, .7550), (-.0330, .2590, .7580)], None)
+    lead(3, CYL_Y[2], VALLEY_Z, (-.62, .76, .18), TOW(2), (-.42, .90, .05), [(-.0280, .2940, .7495), (-.0345, .2945, .7540), (-.0365, .2780, .7580), (-.0320, .2590, .7590)], None)
 # ------------------------------------------------------------------------------------------------ exhaust gas valve: a stepping motor on a cast body, upright on the rear end of the manifold
 EB = V((EGRP[0], EGRP[1] + .0235, EGRP[2])); EW = V((-.80, .60, 0)).normalized()
 def b_egr():
@@ -276,7 +276,7 @@ if N1:
 else:
     TE2, W1 = TIP + Y * EY, V((-.4180, .045, .6300))          # damper No. 1: on the wall of the right spring tower (place read off a drawing of 2005: estimate)
     a = X; c = W1 + X * .0035; q = 'steel_dark'; b1, b2 = c + X * .0110, c + V((.0060, .0250, .0))
-    part('in_fuel_damper', plate(round_poly([(-.018, -.024), (.034, -.024), (.034, .018), (-.018, .024)], .005), .0030, W1 + X * .0017, Y, Z, [(-.0120, -.0170, .0034), (.0270, -.0170, .0034)], q, .0005), lathe([(0, 0), (0, .0115), (.0185, .0115), (.0200, .0200), (.0250, .0200), (.0262, .0150), (.0430, .0146), (.0455, .0125), (.0455, 0), (.0442, 0), (.0442, .0118), (.0418, .0134), (.0252, .0138), (.0240, .0185), (.0212, .0185), (.0200, .0100), (.0015, .0100), (.0015, 0)], c, X, 44, q, closed=True), cyl(c + X * .0450, c + X * .0500, .0034, q, 12, bevel=.0005),
+    part('in_fuel_damper', plate(round_poly([(-.018, -.024), (.034, -.024), (.034, .018), (-.018, .024)], .005), .0030, W1 + X * .0017, Y, Z, [(-.0120, -.0170, .0034), (.0270, -.0170, .0034)], q, .0005), lathe([(0, .0030), (0, .0115), (.0185, .0115), (.0200, .0200), (.0250, .0200), (.0262, .0150), (.0430, .0146), (.0455, .0125), (.0455, .0030), (.0442, .0030), (.0442, .0118), (.0418, .0134), (.0252, .0138), (.0240, .0185), (.0212, .0185), (.0200, .0100), (.0015, .0100), (.0015, .0030)], c, X, 44, q, closed=True), cyl(c, c + X * .0014, .0032, q, 12), cyl(c + X * .0443, c + X * .0500, .0034, q, 12, bevel=.0005),
          tube(path([b1 + Z * .0100, b1 + Z * .0300, b1 + Z * .0600]), .0042, q, 14, wall=.0008), ring(b1 + Z * .0430, Z, .0060, .0040, .0016, q, 20, .0003), tube(path([b2 + V((0, -.0140, 0)), b2 + V((0, -.0040, .0015)), b2 + Z * .0100, b2 + Z * .0350, b2 + Z * .0680]), .0042, q, 14, wall=.0008), ring(b2 + Z * .0510, Z, .0060, .0040, .0016, q, 20, .0003), *[bolt(W1 + V((.0034, y, -.0170)), X, .006, .014, 'zinc') for y in (-.0120, .0270)])
     part('in_fuel_damper_inside', lathe([(-.0005, .0060), (-.0005, .0184), (.0004, .0184), (.0004, .0060)], c + X * .0228, X, 36, 'rubber', closed=True), cyl(c + X * .0214, c + X * .0238, .0064, 'steel', 24, bevel=.0003), spring(c + X * .0244, c + X * .0438, .0085, .0011, 4, 'steel', 8))
     B1, B2 = b1 + Z * .0560, b2 + Z * .0640
@@ -351,7 +351,7 @@ def b_xover():
 if TC: ft = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intake_turbo.py'); exec(compile(open(ft).read(), ft, 'exec'))
 else: BN, BND = b_xover()
 if not N1 and not TC:          # ribbed box under the hose: takes the hum out of the intake noise
-    RX, RY, RZ = .020, -.312, .6305; q_ = 'black_plastic'
+    RX, RY, RZ = .023, -.312, .6305; q_ = 'black_plastic'
     o = cast([box((RX, RY, RZ), (.150, .062, .060), bevel=.010), box((RX - .020, RY + .004, RZ + .034), (.044, .042, .020), bevel=.006)], .0022, 4, 7000, q_); cut(o, [box((RX, RY, RZ), (.144, .056, .054), bevel=.008), box((RX - .020, RY + .004, RZ + .035), (.036, .034, .030), bevel=.004)])
     part('in_resonator', o, *[box((RX - .060 + k * .0150, RY - .0305, RZ - .002), (.0030, .006, .052), q_, .0012, 1) for k in range(9)], *[box((RX - .060 + k * .0150, RY, RZ - .0295), (.0030, .052, .0045), q_, .0012, 1) for k in range(9)])
 if not TC: part('in_hose_breather', big([(.114, -.024, .738), (.131, -.024, .738), (.1455, -.0290, .738), (.1555, -.050, .737), (.1590, -.090, .735), (.1580, -.140, .731), *([(.1560, -.178, .729), (.1400, -.2035, .727), (.110, -.2110, .724), (.070, -.2130, .722)] if N1 else [(.1560, -.178, .729), (.1400, -.2035, .727), (.110, -.2110, .724), (.070, -.2130, .722)]), (.025, -.214, .721), BN + BND * .012 + V((.004, .002, .002)), BN + BND * .002, BN - BND * .012], .0094, 6), clip((.126, -.024, .738), X, .0094, Z), clip(BN - BND * .006, BND, .0094, X))

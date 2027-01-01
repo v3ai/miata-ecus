@@ -6,9 +6,6 @@
  ],
  "over": 2004,
  "drop": [
-  "in_fuel_damper",
-  "in_fuel_damper_inside",
-  "in_hose_fuel_rail",
   "in_resonator",
   "in_xover",
   "in_xover_clamp_maf",

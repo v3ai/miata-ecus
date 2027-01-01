@@ -105,6 +105,15 @@ if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStor
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
 "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
-<script type="module" src="car.js?v=2" onerror="moduleFailed()"></script>
+<link rel="modulepreload" href="car_gfx.js?v=3">
+<link rel="modulepreload" href="car_cut.js?v=1">
+<link rel="modulepreload" href="car_nav.js?v=1">
+<link rel="modulepreload" href="car_apart.js?v=1">
+<link rel="modulepreload" href="car_hooks.js?v=1">
+<link rel="modulepreload" href="electrical.js?v=2">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js">
+<script type="module" src="car.js?v=3" onerror="moduleFailed()"></script>
 </body>
 </html>

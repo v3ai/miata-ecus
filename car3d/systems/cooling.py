@@ -191,10 +191,11 @@ def radiator():
     for x in (-.2815, -.0515, .0515, .2815):          # forked brackets behind the tank; the fan shrouds are bolted between their two prongs
         o += [box((x + s * .0105, RY + .0275, zt + .0205), (.0026, .021, .026), 'black_plastic', .0008, rot=rotm('X', -12)) for s in (-1, 1)] + [box((x, RY + .0262, zt + .0140), (.022, .018, .0030), 'black_plastic', .0008), box((x, RY + .0215, zt + .0235), (.022, .0026, .018), 'black_plastic', .0008)]
     lb = lambda x, w, h, m, n, q=1.03: label((x, RY - (W2 := .0185) * C(q) * 1.012, zt + .0375 - W2 * .92 + W2 * .92 * S(q) + .0003), X, (0, S(q), C(q)), w, h, m, n)
-    o += [lb(.190, .052, .015, 'wire_Y', 3), lb(.088, .060, .017, 'label_white', 4)]; part('co_rad_tank_top', *o)
+    if not NB: o += [lb(.190, .052, .015, 'wire_Y', 3), lb(.088, .060, .017, 'label_white', 4)]          # from 1999 on they stick on the throat of the left fan frame
+    part('co_rad_tank_top', *o)
     zb = CZ[0] - .003; ox, oz = .262, zb - .0175; body_, void = tank(zb, False); cut(body_, [void, cyl((ox, RY, oz), (ox, RY + .03, oz), .0128, P_, 28), cyl((-.235, RY + .008, zb - .018), (-.235, RY + .040, zb - .018), .0060, P_, 20)]); o = [body_, neck(ox, oz), *foot(zb, -1)]
     o += [cyl((x, RY, zb - .045), (x, RY, zb - .0355), .008, 'black_plastic', 20, bevel=.002) for x in (-.27, .30)]; o.append(lathe([(.010, .0060), (.010, .0095), (.026, .0095), (.026, .0060)], (-.235, RY, zb - .018), Y, 24, 'black_plastic', closed=True)); part('co_rad_tank_bottom', *o)
-    part('co_rad_foam', *[box((0, RY - .0275 + e, z), (.632, d_, h), 'gasket', .003, 2) for e, z, d_, h in ((0, zt + .0230, .0160, .0150), (.0040, zb - .0200, .0080, .0200))])
+    part('co_rad_foam', *[box((0, RY - .0275 + e, z), (.632, d_, h), 'rubber' if NB else 'gasket', .003, 2) for e, z, d_, h in ((0, zt + .0230, .0160, .0150), (.0040, zb - .0200, .0080, .0200))])
     part('co_rad_feet', *[lathe([(0, .0085), (0, .016), (.003, .0185), (.012, .0185), (.012, .0085)], (x, RY, zb - .047), Z, 28, 'rubber', closed=True) for x in (-.27, .30)])
     d = V((-.235, RY + .026, zb - .018)); part('co_rad_drain', cyl(d, d + V((0, .010, 0)), .0085, 'black_plastic', 24, bevel=.001), cyl(d - V((0, .014, 0)), d + V((0, .001, 0)), .0057, 'black_plastic', 18), boxes([(d + V((0, .013, 0)), (.022, .010, .004))], 'black_plastic'), ring(d + V((0, .001, 0)), Y, .0092, .006, .002, 'rubber', 24, .0006))
     c = V((cx, RY, zt + .0482)); ears = [(.0215 + .0065 * abs(C(TAU * a / 48)) ** 14, TAU * a / 48) for a in range(48)]

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Opens viewer/car.html in a browser and tries it: loading, click, panel, search, taking apart (nothing may run through anything), cutting, pop-ups, zooming in to 5 mm, starting the engine, wiring, phone size.
-   python3 scripts/test_car.py [folder with parts.json, default viewer/car]      needs playwright with chromium; only some systems are drawn, so it also runs without a graphics card.
+   python3 scripts/test_car.py [folder with parts.json, default viewer/car] [--whole: the whole car too, some minutes]      needs playwright with chromium; only some systems are drawn, so it also runs without a graphics card.
    With numpy, numba, DracoPy and CAR_OUT it also checks with the real triangles, with the page's own positions, that no pieces cross while they come apart (the whole car: car3d/ways.py)"""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else R + '/viewer/car'; bad = []
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); args = [a for a in sys.argv[1:] if a[:2] != '--']; D = os.path.abspath(args[0]) if args else R + '/viewer/car'; bad = []
 doc = json.load(open(D + '/parts.json')); keys = [s['k'] for s in doc['systems']]
 def ok(what, x, more=''): print('ok  ' if x else 'BAD ', what, more); x or bad.append(what)
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, p): q = p.split('?')[0]; return D + q[11:] if q.startswith('/viewer/car/') and not q.startswith('/viewer/car/tex') else super().translate_path(p)
     def log_message(self, *a): pass
 http.server.ThreadingHTTPServer.request_queue_size = 128; srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=R)); threading.Thread(target=srv.serve_forever, daemon=True).start(); URL = f'http://127.0.0.1:{srv.server_port}/viewer/car.html'
-for s in doc['systems']: ok(s['k'], os.path.getsize(f"{D}/{s['k']}.glb.gz") == s['bytes'] and os.path.exists(f"{D}/text_{s['k']}.json"))
+for s in doc['systems']: ok(s['k'], os.path.getsize(f"{D}/{s['k']}.glb.gz") == s['bytes'] and os.path.getsize(f"{D}/{s['k']}.light.glb.gz") == s['lb'] and os.path.exists(f"{D}/text_{s['k']}.json"))
 ids = {p['i'] for p in doc['parts']}; rides = [p['i'] for p in doc['parts'] if p.get('r') and p['r'] not in ids and not any(q.get('a') and not q.get('r') and p['r'] in json.dumps(q['a']) for q in doc['parts'])]
 ok('everything that rides has something to ride on', not rides, str(rides[:6]) if rides else '')
 def crossings(posed, ids):
@@ -25,13 +25,13 @@ def crossings(posed, ids):
     for E in posed: e = np.array(E); e = np.stack([e[:, 0], -e[:, 2], e[:, 1]], 1).astype(float); out.append([(doc['parts'][ids[a]]['i'], doc['parts'][ids[b]]['i']) for a, b in Me.crossing(m, e, np.arange(n)).tolist() if (a, b) not in base])
     return out
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []
-    def page(w, h, q, **o):
-        c = b.new_context(**o, viewport={'width': w, 'height': h}, has_touch=w < 600, is_mobile=w < 600); g = c.new_page(); g.set_default_timeout(400000); g.on('console', lambda m: m.type == 'error' and 'favicon' not in m.location['url'] and errs.append(m.text)); g.on('pageerror', lambda e: errs.append(str(e))); 
+    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs, cdn = [], []
+    def page(w, h, q, patience=40, **o):
+        c = b.new_context(**o, viewport={'width': w, 'height': h}, has_touch=w < 600, is_mobile=w < 600); g = c.new_page(); g.set_default_timeout(400000); g.on('console', lambda m: m.type == 'error' and 'favicon' not in m.location['url'] and (cdn if 'net::ERR' in m.text and '//cdn.' in m.location['url'] else errs).append(m.text + ' ' + m.location['url'].split('/')[-1])); g.on('pageerror', lambda e: errs.append(str(e))); 
         for k in range(3):                    # three.js comes from a CDN: a connection that breaks is not the page's fault, so load again
             g.goto(URL + '?refine=0&' + q)
-            try: g.wait_for_function('window.car&&car.ready', timeout=40000, polling=300); return g
-            except Exception: net = [x for x in errs if 'net::ERR' in x]; print('     not ready, loading again', net[:1]); errs[:] = [x for x in errs if x not in net]
+            try: g.wait_for_function('window.car&&car.ready', timeout=patience * 1000, polling=300); return g
+            except Exception: net = [x for x in errs if 'net::ERR' in x]; print('     not ready, loading again', (cdn + net)[:1]); errs[:] = [x for x in errs if x not in net]
         raise SystemExit('BAD  the page does not get ready ' + str(errs[:3]))
     show = min((s for s in doc['systems'] if s['k'] in ('body', 'glass', 'lights', 'brakes', 'suspension')), key=lambda s: s['tris'])['k']; g = page(960, 560, 'load=' + show); J = g.evaluate; click = lambda s: J('s=>document.querySelector(s).click()', s)
     ok('system drawn', J('car.stats().held') > 0, str(J('car.stats()')))
@@ -68,6 +68,14 @@ with sync_playwright() as p:
     l = page(560 + 340, 420, 'load=lights'); J = l.evaluate; J("() => { const x = car.P.flatMap((p, i) => /^li_hl_/.test(p.i) ? [i] : []); car.v.only = new Set(x); return car.select(x[0], true); }"); ok('pop-ups are down', J('car.C.lids') < .01); click('#pops'); l.wait_for_function('car.C.lids > .98'); ok('Pop-ups button raises them with the key off', J("car.s.key === 'lock'")); click('#pops'); l.wait_for_function('car.C.lids < .02'); J('() => { car.s.lights = 2; }'); l.wait_for_function('car.C.lids > .98'); ok('they rise with the headlights', True); J('() => { car.s.lights = 0; }'); l.wait_for_function('car.C.lids < .02'); J("car.select(car.ID.get('li_hl_lens_l'))"); l.wait_for_selector('#side [data-do=pops]'); ok('the panel of a headlight has the button too', True)
     # ---- for other scripts (car_hooks.js)
     J("car.hooks.enter()"); J("car.hooks.look({li_hl_lens_l: {look: 'solid', tint: '#ff0000'}}, 'hidden')"); ok('hooks: only what is asked for is shown', J('car.g.mode.reduce((a, x) => a + (x > 0), 0)') == 1); J('car.hooks.leave()'); ok('hooks: everything is back', J('car.g.mode.reduce((a, x) => a + (x > 0), 0)') > 50 and not J('car.hooks.active')); l.context.close()
+    # ---- light meshes from further away, the full ones close up; nothing changes on the way
+    c = page(720, 420, 'load=brakes', reduced_motion='reduce'); J = c.evaluate; w = 'car.ID.get("br_caliper_fl")' if 'br_caliper_fl' in ids else '0'; c.wait_for_function('car.idle()'); a = J('car.stats()'); ok('from further away: light meshes only', a['held'] == a['light'] and J(f'car.g.full[{w}]') == 0, f"{a['held']:,.0f} triangles there")
+    J(f'(car.hooks.frame([car.P[{w}].i]), 1)'); c.wait_for_function('car.idle()'); b_ = J('car.stats()'); ok('close up: the full mesh', b_['held'] > a['held'] and J(f'car.g.full[{w}]') == 1 and b_['wait'] == 0, f"{b_['held'] - b_['light']:,.0f} more"); c.context.close()
+    if '--whole' in sys.argv:             # some minutes without a graphics card: what the whole closed car costs, and that what is left out of it does not show
+        c = page(900, 560, 'refine=1', 600, reduced_motion='reduce'); J = c.evaluate; c.wait_for_function('car.idle()'); a = J('car.stats()'); ok('whole car: under 4 million triangles and 400 calls', a['triangles'] < 4e6 and a['calls'] < 400, f"{a['triangles']:,.0f} in {a['calls']} calls")
+        for eye, to, deg in ([3.4, -3, 1.35], [0, 1.1, .45], 32), ([-3.2, 4.6, 1.6], [0, 1.1, .45], 32), ([.5, .9, 6.3], [0, 1.1, .45], 32), ([2.5, 1.1, -3], [0, 1.1, .45], 32), ([1.1, -1.9, 1.0], [.3, -.3, .55], 32), ([1.5, 1.4, .9], [.6, 1.2, .6], 32), ([.32, 1.74, 1.0], [.12, .86, .74], 58), ([-.3, 1.3, .9], [.2, 2.4, .7], 58), ([0, 1.5, 1.0], [.7, 1.2, .5], 58), ([.1, 1.85, .95], [-.6, .4, .3], 58):
+            J(f'(car.hooks.fly({eye},{to},{deg},true), 1)'); c.wait_for_function('car.idle()'); n = J("() => { const g = car.g, W = 200, H = Math.max(20, Math.round(W * g.h / g.w)); g.closed = false; g.cull(1); const v = g.vis.slice(); g.rt.see.setSize(W, H); g.cam.clearViewOffset(); const a = g.ids(null, g.rt.see), n = {}; g.closed = true; g.cull(1); for (let k = 0; k < a.length; k += 4) { const i = a[k] - 1; if (i >= 0 && v[i] && !g.vis[i]) n[car.P[i].i] = (n[car.P[i].i] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1]); }"); ok(f'nothing is missing from {eye}', not any(k > 2 for _, k in n), ' '.join(f'{i}: {k} of 31,200 points' for i, k in n[:6]))
+        c.context.close()
     # ---- options: hidden until switched on, then they stand in for the usual pieces
     if 'options' in keys:
         o = page(900, 420, 'load=lights,brakes,options,suspension'); J = o.evaluate
@@ -89,5 +97,5 @@ with sync_playwright() as p:
           const p = f.T.clone().project(car.cam); return {n, from, wide: wide(f.T), off: Math.hypot((p.x + 1) / 2 * R.width - f.x, (1 - p.y) / 2 * R.height - f.y)}; }""", [i, view])
         ok(f'zoom to {i}', 0 < q['n'] < 200 and 0 < q.get('wide', 0) <= .005 and q['off'] < 2, f"{q.get('from', 0):.1f} m -> {q.get('wide', 0) * 1000:.1f} mm in {q['n']} steps, {q.get('off', 0):.2f} px off")
     click('#whole'); z.wait_for_function('car.idle()', timeout=90000); ok('Whole view', J('car.ctl.dist') > 2); z.context.close()
-    m = page(390, 844, 'load=none'); ok('phone: nothing wider than the screen', m.evaluate('document.documentElement.scrollWidth') <= 390); ok('no errors', not errs, ' | '.join(errs)[:600]); b.close()
+    m = page(390, 844, 'load=none'); ok('phone: nothing wider than the screen', m.evaluate('document.documentElement.scrollWidth') <= 390); ok('no errors', not errs, ' | '.join(errs)[:1200]); cdn and print(f'     {len(cdn)} files of the CDN broke off and came at a later try: {cdn[:3]}'); b.close()
 srv.shutdown(); print('all good' if not bad else f'{len(bad)} bad'); sys.exit(bool(bad))

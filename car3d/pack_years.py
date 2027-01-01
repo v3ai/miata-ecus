@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Packs the other model years for the page: viewer/car/years.json (which years there are) and viewer/car/y<year>/ with only what that year has different.
-   CAR_YEARS=... python3 car3d/pack_years.py [--to FOLDER] [--same system,system] [--no-ways] [year ...]
+   CAR_YEARS=... python3 car3d/pack_years.py [--to FOLDER] [--same system,system] [--no-ways] [--see] [year ...]
    CAR_YEARS: the folder that holds the built years, out_<year>/<system>.glb and .json (the CAR_OUT of that year); without year numbers: every year that is there or that has texts of its own.
+   2004t is the Mazdaspeed of 2004-05: out_2004t over 2004, its texts in info/turbo/<system>.json on top of those of 2004.
    Run pack.py first: the packed 1996-97 car in viewer/car is what every year is compared with; its files are only read. How the layers work: car3d/YEARS.md. Needs numpy, scipy, numba, DracoPy.
-   --same: these systems have not been built for the year yet, take them from the year before in the chain. --no-ways: leave out how it comes apart (takes minutes); for quick looks."""
+   --same: these systems have not been built for the year yet, take them from the year before in the chain. --no-ways: leave out how it comes apart (takes minutes); for quick looks. --see: also work out what one sees of the closed car (inside.py, a quarter of an hour a year);
+   without it the page draws everything there is in that year's closed car, which is slower but right. Needs meshoptimizer too."""
 import glob, gzip, hashlib, json, os, shutil, struct, sys, tempfile, time
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-US = [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1999, 2000, 2001, 2002, 2003, 2004, 2005]
-OVER = {1990: None, 1991: 1990, 1992: 1991, 1993: 1992, 1994: None, 1995: 1994, 1997: None, 1999: None, 2000: 1999, 2001: None, 2002: 2001, 2003: 2002, 2004: 2003, 2005: 2004}        # what a year is laid over; None: the 1996-97 car
+try: import DracoPy, meshoptimizer
+except ImportError as e: sys.exit(f'{e.name} is missing, nothing has been packed. car3d/README.md says how to install it.')
+import light
+US = [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1999, 2000, 2001, 2002, 2003, 2004, '2004t', 2005]
+num = lambda y: int(str(y)[:4]); turbo = lambda y: str(y).endswith('t'); LABEL = {'2004t': '2004–05 Mazdaspeed'}          # a car beside the normal one of its year
+OVER = {1990: None, 1991: 1990, 1992: 1991, 1993: 1992, 1994: None, 1995: 1994, 1997: None, 1999: None, 2000: 1999, 2001: None, 2002: 2001, 2003: 2002, 2004: 2003, 2005: 2004, '2004t': 2004}        # what a year is laid over; None: the 1996-97 car
 BASE = [1996, 1997]
 # what the page's engine and wheels turn by: bore, crank throw, rod length (m), final drive. 1.6: 78 x 83.6 mm, 1.8: 83 x 85 mm (Mazda)
-ENGINE = {'16': dict(bore=.078, throw=.0418, final=4.3), '18': dict(bore=.083, throw=.0425, final=4.1), 'nb': dict(bore=.083, throw=.0425, final=4.3)}
-engine = lambda y: ENGINE['16' if y < 1994 else '18' if y < 1998 else 'nb']
+ENGINE = {'16': dict(bore=.078, throw=.0418, final=4.3), '18': dict(bore=.083, throw=.0425, final=4.1), 'nb': dict(bore=.083, throw=.0425, final=4.3), 't': dict(bore=.083, throw=.0425, final=4.1)}
+engine = lambda y: ENGINE['t' if turbo(y) else '16' if y < 1994 else '18' if y < 1998 else 'nb']
 TOL = .00025                                                                  # nearer than this everywhere: the same piece, only rounded another way
 SOLO = .75                                                                    # a year that changes more than this share of a system brings the whole system, and the page does not load the one below
 tidy = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')); sha = lambda b: hashlib.sha1(b).hexdigest()[:10]; r3 = lambda v: [round(x, 3) for x in v]
@@ -75,18 +81,21 @@ def alike(a, b, i):
     count = lambda m, names: sorted((names[k] if k < len(names) else '', int(c)) for k, c in zip(*np.unique(m, return_counts=True)))
     return count(m, na) == count(n, nb) and cKDTree(V).query(W)[0].max() < TOL and cKDTree(W).query(V)[0].max() < TOL
 
+def files(s, year):
+    """The year files of a system in the order in which they count, for the turbo car its own file last."""
+    l = [f'{D}/info/{f}' for f in sorted(os.listdir(f'{D}/info')) if f.startswith(s + '.') and f != s + '.json'] + ([f'{D}/info/turbo/{s}.json'] if turbo(year) else []); return [f for f in l if os.path.exists(f)]
+
 def info(s, year):
     """The records of a system for a model year and what that year does not have (the same rule as in check.py)."""
     r = dict(json.load(open(f'{D}/info/{s}.json'))['parts']); gone = set()
-    for f in sorted(os.listdir(f'{D}/info')):
-        if f.startswith(s + '.') and f != s + '.json':
-            d = json.load(open(f'{D}/info/{f}')); a, b = d['years']
-            if a <= year <= b: gone |= set(d.get('drop', [])); [r.pop(k, 0) for k in d.get('drop', [])]; r.update(d.get('parts', {})); gone -= d.get('parts', {}).keys()
+    for f in files(s, year):
+            d = json.load(open(f)); a, b = d['years']
+            if a <= num(year) <= b: gone |= set(d.get('drop', [])); [r.pop(k, 0) for k in d.get('drop', [])]; r.update(d.get('parts', {})); gone -= d.get('parts', {}).keys()
     return r, gone
 
 def own(s, year):
     """The ids that this year's files, not the base file, say something about."""
-    L = [json.load(open(f)) for f in glob.glob(f'{D}/info/{s}.*.json')]; return {i for d in L if d['years'][0] <= year <= d['years'][1] for i in [*d.get('parts', {}), *d.get('drop', [])]}
+    L = [json.load(open(f)) for f in files(s, year)]; return {i for d in L if d['years'][0] <= num(year) <= d['years'][1] for i in [*d.get('parts', {}), *d.get('drop', [])]}
 
 KEYS = (('off', 'o'), ('step', 't'), ('anim', 'a'), ('ride', 'r'), ('wire', 'w'), ('needle', 'nd'), ('lift', 'lf'), ('belt', 'bt'))           # as in pack.py
 def record(i, k, b, q):
@@ -100,7 +109,7 @@ def merge(systems, parts, layer):
     """A layer over a car: the same sum as in viewer/car_year.js. Changed pieces keep their place in the list, new ones follow at the end."""
     drop = set(layer['drop']); new = {p['i']: p for p in layer['parts']}; out = [new.pop(p['i'], p) for p in parts if p['i'] not in drop]; return out + list(new.values())
 
-def pack(y, ROOT, TO, skip, ways_on):
+def pack(y, ROOT, TO, skip, ways_on, see=False):
     """One year -> the report's numbers."""
     base = json.load(open(TO + '/parts.json')); SYS = [s['k'] for s in base['systems']]; chain = [y]
     while OVER[chain[-1]]: chain.append(OVER[chain[-1]])
@@ -120,7 +129,7 @@ def pack(y, ROOT, TO, skip, ways_on):
     for k, s in enumerate(SYS):
         f = f'{ROOT}/out_{y}/{s}'; f = f if s not in skip and os.path.exists(f + '.glb') and os.path.exists(f + '.json') else None; recs, gone = info(s, y); here = [p['i'] for p in old.values() if p['s'] == k]; S = {}
         keep = own(s, under[-1]) - own(s, y) if under and not f else set()          # not built for this year, and its texts end with the year below: they still hold
-        if f: G = Glb(open(f + '.glb', 'rb').read()); box = {i: b['min'] + b['max'] for i, b in json.load(open(f + '.json')).items()}
+        if f: G = Glb(light.ready(open(f + '.glb', 'rb').read(), s, f'{ROOT}/.light')[0][0]); box = {i: b['min'] + b['max'] for i, b in json.load(open(f + '.json')).items()}
         else: G = None; box = {i: old[i]['b'] for i in here}
         have = [i for i in box if i not in gone and (G is None or i in G.at)]; have = [i for i in have if not (i.startswith('el_our_') and (G is None and src.get(i) == 'base' or G is not None and i in packed('base', s).at and packed('base', s).mark(i) == G.mark(i)))]           # our board is another one in other years
         lost = [i for i in here if i not in set(have)]; changed, fresh, T, bare = [], [], {}, []
@@ -140,7 +149,8 @@ def pack(y, ROOT, TO, skip, ways_on):
         if miss: warn.append(f'{s}: texts without a piece: {" ".join(miss[:6])}{" ..." if len(miss) > 6 else ""} ({len(miss)})')
         if bare: warn.append(f'{s}: pieces without a text: {" ".join(bare[:6])}{" ..." if len(bare) > 6 else ""} ({len(bare)})')
         if ids and (len(ids) == len(have) or G.size(ids) > SOLO * G.size(have)): ids = have; S['solo'] = 1
-        if ids: z = gzip.compress(G.only(ids), 9, mtime=0); open(f'{to}.new/{s}.glb.gz', 'wb').write(z); S.update(h=sha(z), bytes=len(z), ids=ids); bytes_ += len(z)
+        if ids:
+            raw = G.only(ids); raw = [raw, light.light(raw, s)]; z = [gzip.compress(x, 9, mtime=0) for x in raw]; [open(f'{to}.new/{s}{x}.glb.gz', 'wb').write(b) for x, b in zip(('', '.light'), z)]; S.update(light.index(raw, z), h=sha(z[0]), ids=ids); bytes_ += len(z[0]) + len(z[1])
         if T: tj = tidy(T).encode(); open(f'{to}.new/text_{s}.json', 'wb').write(tj); S['th'] = sha(tj); bytes_ += len(tj)
         if S: new['sys'][s] = S
         whole[s] = (f + '.glb' if f else None, len(have)); tell.append((s, len(have) - len(changed) - len(fresh), len(changed), len(fresh), len(lost), len(T), S.get('bytes', 0), bool(S.get('solo')), f))
@@ -152,18 +162,21 @@ def pack(y, ROOT, TO, skip, ways_on):
         if g: os.symlink(g, t); continue
         q = L[-1]['year'] if L else 0; g = f'{ROOT}/pack_{q}/{s}.glb'
         if L and os.path.exists(g): os.symlink(os.path.realpath(g), t)
-        else: open(t, 'wb').write(packed('base', s).raw)
+        else: open(t, 'wb').write(open(f'{ROOT}/out/{s}.glb', 'rb').read() if os.path.exists(f'{ROOT}/out/{s}.glb') else packed('base', s).raw)
     if ways_on and (new['drop'] or new['parts'] or any('ids' in s for s in new['sys'].values())):
         import ways_year
         if os.path.exists(f'{to}/apart.json'): shutil.copy(f'{to}/apart.json', to + '.new/apart.json')
         new['apart'] = ways_year.build(now, full, work, to + '.new', work + '/.apart', [f'{ROOT}/out/.apart', *sorted(glob.glob(f'{ROOT}/pack_*/.apart'))], ROOT + '/pairs'); bytes_ += os.path.getsize(to + '.new/apart.json')
         for p in now:                                                         # `op` (not closed) belongs to the record: write it where it changed
             if p.get('op') != old.get(p['i'], {}).get('op') and not any(p['i'] == q['i'] for q in new['parts']): new['parts'].append(p)
+    if see:
+        import inside; new['inside'] = inside.build({s: f'{work}/{s}.glb' for s in SYS}, f'{ROOT}/.light', lambda b, s: light.ready(b, s, f'{ROOT}/.light')[0][1])
     import explain
     want = {s: [i for i in l if i.split('#')[0] in at] for s, l in explain.WANT.items()}; moved = {i for s in new['sys'].values() for i in s.get('ids', [])}; lines = explain.lines(work, {s: [i for i in l if i.split('#')[0] in moved] for s, l in want.items()}, lambda *a: None)
     if lines: b = tidy(lines).encode(); open(to + '.new/explain.json', 'wb').write(b); new['explain'] = sha(b); bytes_ += len(b)
-    ch = json.load(open(D + '/changes.json')); new['sum'] = ch['years'].get(str(y), ''); new['changes'] = [{**{k: v for k, v in c.items() if k != 'id'}, 'parts': [i for i in c['parts'] if i in at]} for c in ch['list'] if c['years'][0] <= y <= c['years'][1]]
-    new['paints'] = [[p['n'] + (f" ({p['only']})" if 'only' in p else ''), p['hex'], p['metal'], p['flake']] for p in json.load(open(D + '/paints.json')) if y in p['years']]
+    ch = json.load(open(D + '/changes.json')); new['sum'] = ch['years'].get(str(y), ''); y in LABEL and new.update(label=LABEL[y]); fits = lambda c: c['years'][0] <= num(y) <= c['years'][1] and c.get('turbo', turbo(y)) == turbo(y)          # "turbo": true only the Mazdaspeed, false not the Mazdaspeed, nothing: both
+    new['changes'] = [{**{k: v for k, v in c.items() if k != 'id'}, 'parts': [i for i in c['parts'] if i in at]} for c in ch['list'] if fits(c)]
+    new['paints'] = [[p['n'] + (f" ({p['only']})" if 'only' in p else ''), p['hex'], p['metal'], p['flake']] for p in json.load(open(D + '/paints.json')) if (num(y) in p['years'] or turbo(y) and 2005 in p['years']) and p.get('turbo', turbo(y)) == turbo(y)]
     b = tidy(new).encode(); open(to + '.new/index.json', 'wb').write(b); bytes_ += len(b); shutil.rmtree(to, ignore_errors=True); os.rename(to + '.new', to)
     print(f'\n{y}' + (f' over {", ".join(map(str, new["over"]))}' if L else ' over 1996-97') + f'\n  {"system":11} shared changed   new  gone texts     MB'); tot = np.zeros(6)
     for s, a, c, n, g, t, z, solo, f in tell:
@@ -171,15 +184,15 @@ def pack(y, ROOT, TO, skip, ways_on):
         if c or n or g or t: print(f'  {s:11} {a:6} {c:7} {n:5} {g:5} {t:5} {z / 1e6:6.2f}' + (' whole' if solo else ''))
     print(f'  {"all":11} {tot[0]:6.0f} {tot[1]:7.0f} {tot[2]:5.0f} {tot[3]:5.0f} {tot[4]:5.0f} {bytes_ / 1e6:6.2f} with texts and index'); [print('  !', w) for w in warn]
     if bytes_ > 25e6: print('  TOO BIG: over 25 MB'); sys.exit(1)
-    return {'h': sha(b), 'bytes': bytes_, 'parts': len(now), 'over': new['over']}
+    return {'h': sha(b), 'bytes': bytes_, 'parts': len(now), 'over': new['over'], **({'label': LABEL[y]} if y in LABEL else {})}
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; take = lambda k, d: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else d; TO = os.path.abspath(take('--to', D + '/../viewer/car')); skip = set(take('--same', '').split(',')); ways_on = '--no-ways' not in a; a = [int(x) for x in a if x.isdigit()]
-    ROOT = os.path.abspath(os.environ['CAR_YEARS']); f = TO + '/years.json'; Y = json.load(open(f)) if os.path.exists(f) else {'base': BASE, 'years': {}}; there = sorted(int(os.path.basename(x)[4:]) for x in glob.glob(ROOT + '/out_[12][0-9][0-9][0-9]'))
+    a = sys.argv[1:]; take = lambda k, d: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else d; TO = os.path.abspath(take('--to', D + '/../viewer/car')); skip = set(take('--same', '').split(',')); ways_on = '--no-ways' not in a; see = '--see' in a; a = [int(x) if x.isdigit() else x for x in a if x.isdigit() or x in LABEL]
+    ROOT = os.path.abspath(os.environ['CAR_YEARS']); f = TO + '/years.json'; Y = json.load(open(f)) if os.path.exists(f) else {'base': BASE, 'years': {}}; there = [int(x) if x.isdigit() else x for x in sorted(os.path.basename(x)[4:] for x in glob.glob(ROOT + '/out_[12][0-9][0-9][0-9]') + [f'{ROOT}/out_{k}' for k in LABEL if os.path.isdir(f'{ROOT}/out_{k}')])]
     before = {x: open(x, 'rb').read() for x in glob.glob(TO + '/*.*') if os.path.isfile(x) and not x.endswith('years.json')}
     for s in json.load(open(TO + '/parts.json'))['systems']:
         if sha(gzip.decompress(open(f"{TO}/{s['k']}.glb.gz", 'rb').read())) != s['h']: sys.exit(f"{s['k']}: the packed 1996-97 car does not fit its index; run pack.py to the end first")
-    for y in a or [y for y in US if y not in BASE and y in there]: Y['years'][str(y)] = pack(y, ROOT, TO, skip, ways_on)
+    for y in a or [y for y in US if y not in BASE and y in there]: Y['years'][str(y)] = pack(y, ROOT, TO, skip, ways_on, see)
     Y['years'] = dict(sorted(Y['years'].items())); open(f, 'w').write(tidy(Y))
     if any(open(x, 'rb').read() != b for x, b in before.items()): sys.exit('A file of the 1996-97 car has changed; that must not happen')
     print(f'\nyears.json: {" ".join(Y["years"])}; the 1996-97 car is untouched')

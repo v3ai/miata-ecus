@@ -18,11 +18,12 @@ export async function loadYear(Q) {
     const drop = new Set(l.drop), more = new Map(l.parts.map(p => [p.i, p])), out = []; for (const p of doc.parts) if (!drop.has(p.i)) { out.push(more.get(p.i) || p); more.delete(p.i); } doc.parts = [...out, ...more.values()];
     for (const s of Object.values(l.sys)) for (const i of s.ids || []) from.set(i, l);
   }
+  const pick = ({h, bytes, lh, lb, lr}) => ({h, bytes, lh, lb, lr}); if (own) doc.inside = own.inside;          // what shows of the closed car is another matter in another year
   const files = new Map(doc.systems.map((s, k) => {                             // where the meshes of a system come from: a file that has nothing of this year is not fetched
     const by = new Map(); for (const p of doc.parts) if (p.s === k) { const l = from.get(p.i) || null; by.has(l) ? by.get(l).add(p.i) : by.set(l, new Set([p.i])); }
-    return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}.glb.gz?v=${l.sys[s.k].h}`, bytes: l.sys[s.k].bytes, ids} : {u: `car/${s.k}.glb.gz?v=${s.h}`, bytes: s.bytes, ids})];
+    return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}`, ...pick(l.sys[s.k]), ids} : {u: `car/${s.k}`, ...pick(s), ids})];
   }));
-  for (const s of doc.systems) s.bytes = files.get(s.k).reduce((n, f) => n + f.bytes, 0);
+  for (const s of doc.systems) { const F = files.get(s.k), r = F.filter(f => f.lr).map(f => f.lr); s.bytes = F.reduce((n, f) => n + f.bytes, 0); s.lr = r.length ? r.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]) : undefined; }
   const label = own ? String(y) : list.base.join('–').replace(/–19/, '–'), Y = own ? y : list.base[0];
   const yr = {
     y: Y, base: !own, doc, label, was, engine: {...BASE, ...own?.engine}, paints: own?.paints?.length ? own.paints : null, files: k => files.get(k),

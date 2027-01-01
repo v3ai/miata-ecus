@@ -42,6 +42,11 @@ def fan_nb(sd, cx, main, tw=None, nb=5):          # tw: list that collects the f
         else: o += [box((e.x + t * .0070, y0 + .0080, e.z - .0050), (.0050, .014, .016), M_, .0008) for t in (-1, 1)] + [box((e.x, y0 + .0080, e.z + .0050), (.019, .014, .0040), M_, .0008)]          # fork
     o += [L(cc, [(ym - .015, .0400), (ym - .015, .0430), (ym + .001, .0430), (ym + .001, .0400)], M_, 56, True), L(cc, [(ym - .015, .0500), (ym - .015, .0525), (ym - .001, .0525), (ym - .001, .0500)], M_, 56, True), L(cc, [(ym - .015, .0425), (ym - .015, .0505), (ym - .0130, .0505), (ym - .0130, .0425)], M_, 56, True), boxes([(pol(cc, .0466, TAU * (g + .5) / 18, ym - .0075), (.0082, .0130, .0018), ry(TAU * (g + .5) / 18)) for g in range(18)], M_)]
     o += [boxes([(pol(cc, R + .0032, a_, y0 + .034), (.0022, .018, .0030), ry(a_)) for a_ in [TAU * (g + .5) / 24 for g in range(24)]], M_), label((cx + (hw - .034) * (1 if main else -1), y0 + .0155, cz + hh - .012), (-1, 0, 0), Z, .030, .010, 'label_white', 2)]
+    def stick(x0, x1, rows=3):          # yellow sticker bent round the throat, x0 to x1, with its lines of print
+        r_ = R + .0035; a0, a1 = (math.acos((x - cx) / r_) for x in (x0, x1)); band = lambda u0, u1, y_, y2, r2, m: thin(sheet([[pol(cc, r2, a0 + (a1 - a0) * (u0 + (u1 - u0) * i / 12), yy) for i in range(13)] for yy in (y_, y2)], 0, m, subdiv=0), .0002)
+        w_ = .0150; y1_ = y0 + .0250; return [band(0, 1, y1_, y1_ + w_, r_, 'wire_Y')] + [band(.06, .94 - .12 * (k % 2), y1_ + w_ * (k + .62) / (rows + .6), y1_ + w_ * (k + .84) / (rows + .6), r_ + .0003, 'black_plastic') for k in range(rows)]
+    if main:          # one sticker on the cars of 1999 and 2000, two from 2001 on (photos of four cars)
+        for x0, x1 in (((.092, .132), (.143, .200)) if YEAR >= 2001 else ((.143, .205),)): o += stick(x0, x1)
     part('co_shroud_' + sd, *o) if tw is None else tw.extend(o); yf = ym - .032; hub = .0500; bl = []
     for k in range(nb):          # each blade narrow at the hub, broad and swept at the tip
         g = []

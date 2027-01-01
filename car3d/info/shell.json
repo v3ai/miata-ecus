@@ -161,7 +161,7 @@
     1
    ],
    "step": 3,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "sh_apron_l",
     "sh_rail_plate_l"
@@ -185,7 +185,7 @@
     1
    ],
    "step": 3,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "sh_apron_r",
     "sh_rail_plate_r"

@@ -336,10 +336,13 @@ def g_dash():
     part('ca_dash_lower_l', lo, rec, wrap(flat([(.446, .004), (.427, .004), (.427, .240), (.446, .240)], .0012, -.0050, material='black_plastic', bevel=.0002, seg=1), L, .010, .010))
     # end panels beside the doors with the two bolt covers each
     for sx, n_ in ((1, 'l'), (-1, 'r')):
-        F = Frame((sx * .6305, 0, 0), u=(0, -sx, 0), v=(0, 0, 1)); q = -sx; ol = [dn(.760, .788)] + end_line(sx) + [dn(*p) for p in ((.862, .655), (.866, .620), (.846, .582) if sx > 0 else (.838, .566), (.818, .560) if sx > 0 else (.782, .512), (.758, .555), (.757, .620))]
+        F = Frame((sx * .6305, 0, 0), u=(0, -sx, 0), v=(0, 0, 1)); q = -sx; ol = [(.7632, .802)] + end_line(sx) + [dn(*p) for p in ((.862, .655), (.866, .620), (.846, .582) if sx > 0 else (.838, .566), (.818, .560) if sx > 0 else (.782, .512))] + [(.7632, .548), (.7628, .660)]      # front edge flush with the covers, right behind the welt
         ol = round_poly([(q * y, z) for y, z in ol], .012 if YEAR >= 1994 else [.012] + [0] * (len(ol) - 7) + [.012] * 6, 4); hs = [round_poly([(q * .765, a), (q * .795, a), (q * .795, a + .045), (q * .765, a + .045)], .003, 3) for a in (.575, .700)]
-        part('ca_dash_end_' + n_, F.plate(ol, .003, -.0015 , 'black_plastic', hs, .0008) if YEAR >= 1994 else cut(F.plate(ol, .003, -.0015, 'black_plastic', bevel=.0008), [F.plate(h, .012, 0, 'black_plastic', bevel=0) for h in hs]))
-        for k, a in enumerate((.700, .575)): part(f'ca_dash_side_cover_{n_}{k + 1}', F.plate(round_poly([(q * 0.7655, a + .0005), (q * 0.7945, a + .0005), (q * 0.7945, a + .0445), (q * 0.7655, a + .0445)], .003, 3), .003, .0008, 'black_plastic', bevel=.001), F.plate(round_poly([(q * 0.7690, a + .004), (q * 0.7910, a + .004), (q * 0.7910, a + .041), (q * 0.7690, a + .041)], .002, 2), .010, -.005, 'black_plastic', [round_poly([(q * 0.7710, a + .006), (q * 0.7890, a + .006), (q * 0.7890, a + .039), (q * 0.7710, a + .039)], .001, 1)], .0003))
+        # front edge bent outwards, its lip stands right behind the welt of the door opening (welt's rear end y .763; x .6485 to .6605, above z .67 x .6395 to .6515)
+        fe = [(.560, .7637, .6525), (.645, .7637, .6525), (.668, .7637, .6435), (.790, .7637, .6435)]
+        lip = loft([[V((sx * x, y, z)) for x, y in ((.6305, y0), (x1, y0), (x1, y0 + .002), (.6305, y0 + .002))] for z, y0, x1 in fe], 'black_plastic')
+        part('ca_dash_end_' + n_, F.plate(ol, .003, -.0015 , 'black_plastic', hs, .0008) if YEAR >= 1994 else cut(F.plate(ol, .003, -.0015, 'black_plastic', bevel=.0008), [F.plate(h, .012, 0, 'black_plastic', bevel=0) for h in hs]), lip)
+        for k, a in enumerate((.700, .575)): part(f'ca_dash_side_cover_{n_}{k + 1}', F.plate(round_poly([(q * 0.7655, a + .0005), (q * 0.7945, a + .0005), (q * 0.7945, a + .0445), (q * 0.7655, a + .0445)], .003, 3), .003, -.0030, 'black_plastic', bevel=.001), F.plate(round_poly([(q * 0.7690, a + .004), (q * 0.7910, a + .004), (q * 0.7910, a + .041), (q * 0.7690, a + .041)], .002, 2), .007, .0010, 'black_plastic', [round_poly([(q * 0.7710, a + .006), (q * 0.7890, a + .006), (q * 0.7890, a + .039), (q * 0.7710, a + .039)], .001, 1)], .0003))
     # knee panel under the column: wide, smooth, with a deep bay for the column that reaches up to the seam on both sides
     sg = lambda v, q: math.copysign(abs(v) ** q, v); sco = [(.33775 + .0788 * sg(math.cos(math.radians(a)), .50), .030 + .115 * sg(math.sin(math.radians(a)), .72)) for a in range(0, 181, 9)]
     kn = bent([(.4335, .004), (.4165, .004)] + sco + [(.259, .004), (.2445, .004), (.2445, .240), (.2525, .250), (.4255, .250), (.4335, .240)], [], L, .003, -.0015, .012, .010)
@@ -379,7 +382,7 @@ def frame():
     Pa = spath([(-.614, .825, .765), (-.55, .787, .748), (-.40, .763, .738), (-.24, .765, .735), (-.15, .775, .722), (-.07, .780, .702), (.07, .780, .702), (.15, .770, .722), (.22, .748, .738), (.35, .738, .740), (.52, .752, .748), (.614, .825, .765)], 9); o = [tube(Pa, .0175, 'zinc_yellow', 18)]
     for sx in (1, -1):
         F = Frame((sx * .6225, 0, 0), u=(0, -sx, 0), v=(0, 0, 1)); q = -sx; pl = round_poly([(q * y, z) for y, z in [(.800, .815), (.845, .815), (.862, .755), (.850, .600), (.788, .595), (.786, .70)]], .008, 4)
-        o += [cyl((sx * .6215, .7935, z), (sx * .6400, .7935, z), .0055, 'zinc_yellow', 18) for z in (.735, .655)]            # spacers to the body side
+        o += [cyl((sx * .6215, .7935, z), (sx * x1, .7935, z), .0055, 'zinc_yellow', 18) for z, x1 in ((.735, .6365), (.655, .6400))]            # spacers to the body side
         o += [F.plate(pl, .0025, 0, 'zinc_yellow', [(q * .825, .7595, .006), (q * .825, .6345, .006), (q * .828, .69, .008)], .0004), box((sx * .6105, .7885, .713), (.025, .0025, .225), 'zinc_yellow', .001), box((sx * .6105, .848, .690), (.025, .0025, .17), 'zinc_yellow', .001)]
     for sx in (1, -1):                                             # legs of the centre bracket
         q = [V((sx * .104, .775, .735)), V((sx * .106, .815, .640)), V((sx * .106, .905, .540))]; w = V((0, .017, .009))

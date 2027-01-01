@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks a system (or all): every part has a complete record and the other way round, ids are unique, wires and neighbours exist, boxes lie inside the car.
-   CAR_OUT=... python3 car3d/check.py [system ...]"""
+   CAR_OUT=... python3 car3d/check.py [system ...]          CAR_YEAR=2004 CAR_TURBO=1: the Mazdaspeed, info/turbo/<system>.json on top of the texts of 2004"""
 import json, os, re, sys, glob
 D = os.path.dirname(os.path.abspath(__file__)); O = os.environ['CAR_OUT']; W = set(re.findall(r"^\s*(?:for .*)?(?:add|fuse|lamp|relay|valve|pull|win)\('([a-z0-9_]+)'", open(D + '/../viewer/electrical.js').read(), re.M))
 idf = D + '/elec_ids.json'; W = set(json.load(open(idf))) if os.path.exists(idf) else W
@@ -9,8 +9,8 @@ allids = {}
 def info(s, year=int(os.environ.get('CAR_YEAR', 1996))):
     """The records of a system for a model year: the 1996 ones, changed by the file of that year (YEARS.md)."""
     r = dict(json.load(open(f'{D}/info/{s}.json'))['parts'])
-    for f in sorted(os.listdir(f'{D}/info')):
-        if f.startswith(s + '.') and f != s + '.json':
+    for f in [f for f in sorted(os.listdir(f'{D}/info')) if f.startswith(s + '.') and f != s + '.json'] + ([f'turbo/{s}.json'] if os.environ.get('CAR_TURBO') else []):
+        if os.path.exists(f'{D}/info/{f}'):
             d = json.load(open(f'{D}/info/{f}')); a, b = d['years']
             if a <= year <= b: [r.pop(k, 0) for k in d.get('drop', [])]; r.update(d.get('parts', {}))
     return r

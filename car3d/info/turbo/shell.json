@@ -1,0 +1,33 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [],
+ "parts": {
+  "sh_latch_stay": {
+   "name": "Bonnet lock stay",
+   "group": "Body: engine bay",
+   "what": "A short black plate in the middle below the bonnet lock. On the other cars it reaches down to the front cross member; here it ends above the charge air cooler.",
+   "how": "It stiffens the middle of the radiator support, where the bonnet lock pulls. In front of the cooler the way for the air stays free.",
+   "specs": [
+    [
+     "Lower end",
+     "estimate: photos from the front show nothing before the cooler, the end itself is hidden"
+    ]
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_rad_support"
+   ]
+  }
+ }
+}

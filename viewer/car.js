@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
-import {Gfx} from './car_gfx.js?v=2';
+import {Gfx} from './car_gfx.js?v=3';
 import {Nav} from './car_nav.js?v=1';
 import {Apart} from './car_apart.js?v=1';
 import {makeHooks} from './car_hooks.js?v=1';
@@ -29,23 +29,41 @@ let camMoved = true, dirty = true; const redraw = moved => { dirty = true; if (m
 const ctl = new Nav(cam, canvas, {pick: (x, y) => { g.depth(ctl.dist); return g.hit(x, y)?.d || 0; }, bounds: () => g.box || g.bounds(), quick: () => soft || calm.matches, onflat: () => { cutMarks(); camMoved = true; }});
 
 /* ---------------------------------------------------------------- loading */
-let loader; const newLoader = () => { loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/')); }; newLoader();
+let loader; const newLoader = () => { loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/').preload()); }; newLoader();
 const breathe = ms => new Promise(r => setTimeout(r, ms)), loaded = new Uint8Array(N); let wanted = 0, came = 0;
-const only = Q.get('load')?.split(','), OUTSIDE = ['body', 'glass', 'lights', 'brakes'];
-function getSystem(s, tries = 0) {
-  if (s.state) return s.ready; s.state = 1; wanted += s.bytes; bar();
-  return s.ready = (async () => {
-    const prims = []; for (const F of yr.files(s.k)) {
-      const r = await fetch(F.u, {priority: s.k === 'body' ? 'high' : 'auto'}); if (!r.ok) throw new Error(s.k + ' ' + r.status); const rd = r.body.getReader(), chunks = [];
-      for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); came += value.length; bar(); }
-      let b = new Blob(chunks); if (chunks[0][0] === 0x1f) b = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();         // some servers unpack it themselves
-      const f = await loader.parseAsync(await b.arrayBuffer(), ''); f.scene.updateMatrixWorld(true);
-      f.scene.traverse(o => { if (!o.isMesh) return; let q = o, i; while (q && i === undefined) { i = ID.get(q.userData.name); q = q.parent; } if (i === undefined || !F.ids.has(P[i].i)) return; const m = o.material, G = o.geometry; if (!G.attributes.normal) G.computeVertexNormals(); prims.push({part: i, belt: P[i].bt, name: m.name === 'glass_clear' && s.k === 'cabin' ? 'glass_cover' : m.name || 'steel', src: m, pos: G.attributes.position, nor: G.attributes.normal, idx: G.index, m: o.matrixWorld}); });
-    }
-    await g.add(prims, breathe); for (const i of s.list) loaded[i] = 1; s.state = 2; lamps(); show(); bar();
-  })().catch(e => { s.state = 0; wanted -= s.bytes; bar(); if (tries > 2) { console.error(e); return; } console.warn(s.k + ': again', e); return breathe(800 * (tries + 1)).then(() => { newLoader(); return getSystem(s, tries + 1); }); });          // a broken connection: try again
+const only = Q.get('load')?.split(','), OUTSIDE = ['body', 'glass', 'lights', 'brakes'], thrifty = small || soft || navigator.connection?.saveData;
+/* Every system comes twice: light (few triangles, all one sees from further away, and the shadows) and full, which is only fetched when something of it is so big on screen that the difference would show;
+   with a good computer and line the full ones follow by themselves. A telephone gives them back when they are no longer needed. A system without a light file (no lh) comes full at once. */
+const files = s => yr.files(s.k);
+let bodyHere; const bodyFirst = new Promise(r => { bodyHere = r; }); setTimeout(bodyHere, 15000);          // on a slow line the body comes alone, so that there is a car to see soon
+async function fetchPrims(url, s, ids, first) {
+  if (!first && OUTSIDE.includes(s.k) && (!only || only.includes('body'))) await bodyFirst; const r = await fetch(url, {priority: first ? 'high' : 'auto'}); if (!r.ok) throw new Error(url + ' ' + r.status); const rd = r.body.getReader(), chunks = [];
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); came += value.length; bar(); } if (first) bodyHere();
+  let b = new Blob(chunks); if (chunks[0][0] === 0x1f) b = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();         // some servers unpack it themselves
+  const f = await loader.parseAsync(await b.arrayBuffer(), ''), prims = []; f.scene.updateMatrixWorld(true);
+  f.scene.traverse(o => { if (!o.isMesh) return; let q = o, i, e = 0, main; while (q && i === undefined) { i = ID.get(q.userData.name); e = q.userData.e || e; main ??= q.userData.m; q = q.parent; } if (i === undefined || ids && !ids.has(P[i].i)) return; const m = o.material, G = o.geometry; if (!G.attributes.normal) G.computeVertexNormals(); prims.push({part: i, belt: P[i].bt, off: e, main: !!main && main === m.name, name: m.name === 'glass_clear' && s.k === 'cabin' ? 'glass_cover' : m.name || 'steel', src: m, pos: G.attributes.position, nor: G.attributes.normal, idx: G.index, m: o.matrixWorld}); });
+  return prims;
 }
-function bar() { const busy = SYS.some(s => s.state === 1); $('load').hidden = !busy; $('load').firstChild.style.width = Math.min(100, wanted ? came / wanted * 100 : 0) + '%'; }
+/* k: '' = the first of a system that comes, light if there is one, 'f' = the full one on top */
+function load(s, k, urls, bytes, add, tries = 0) {
+  if (s[k + 'state']) return s[k + 'ready']; s[k + 'state'] = 1; wanted += bytes; bar();
+  return s[k + 'ready'] = (async () => { for (const [u, ids, light] of urls) await add(await fetchPrims(u, s, ids, !k && s.k === 'body'), light); s[k + 'state'] = 2; lamps(); show(); bar(); })()
+    .catch(e => { s[k + 'state'] = 0; wanted -= bytes; bar(); if (tries > 2) { console.error(e); return; } console.warn(s.k + ': again', e); return breathe(800 * (tries + 1)).then(() => { newLoader(); return load(s, k, urls, bytes, add, tries + 1); }); });          // a broken connection: try again
+}
+const ROOM = [OUTSIDE, SYS.map(s => s.k).filter(k => !OUTSIDE.includes(k))].map(l => l.reduce((n, k) => { const r = SYS.find(s => s.k === k)?.lr || [0, 0]; return [n[0] + r[0] * 1.12 | 0, n[1] + r[1]]; }, [0, 0]));
+function getSystem(s) {
+  const F = files(s), out = OUTSIDE.includes(s.k); return load(s, '', F.map(f => f.lh ? [`${f.u}.light.glb.gz?v=${f.lh}`, f.ids, true] : [`${f.u}.glb.gz?v=${f.h}`, f.ids, false]), F.reduce((n, f) => n + (f.lh ? f.lb : f.bytes), 0), async (prims, light) => {
+    await g.add(prims, breathe, light ? {light, key: small && !out ? s.k + '.' : 'light' + +!out, room: small && !out ? null : ROOM[+!out]} : {key: s.k}); for (const p of prims) loaded[p.part] = 1; }).then(() => { for (const i of s.list) loaded[i] = 1; });
+}
+function getFull(s) { const F = files(s).filter(f => f.lh); return F.length ? load(s, 'f', F.map(f => [`${f.u}.glb.gz?v=${f.h}`, f.ids, false]), F.reduce((n, f) => n + f.bytes, 0), async prims => { await g.add(prims, breathe, {key: s.k}); s.used = performance.now(); force = true; }) : null; }
+/* after a picture: what has to be sharper? */
+let asked = 0; function sharpen(now) {
+  if (now - asked < 150) return; asked = now; const k = new Set(); for (const i of g.want) k.add(P[i].s); for (const j of k) { SYS[j].used = now; if (SYS[j].state === 2) getFull(SYS[j]); }
+  if (!small) return; for (let i = 0; i < N; i++) if (g.full[i] && g.vis[i]) SYS[P[i].s].used = now;
+  const l = SYS.filter(s => s.fstate === 2).sort((a, b) => a.used - b.used); let t = l.reduce((n, s) => n + s.tris, 0); for (const s of l) { if (t < 1.5e6 || now - s.used < 8000) break; g.drop(s.k); s.fstate = 0; t -= s.tris; redraw(true); }
+}
+const sharp = () => { for (const i of g.want) { const s = SYS[P[i].s]; if (s.fstate !== 2 && files(s).some(f => f.lh)) return false; } return true; };
+function bar() { const busy = SYS.some(s => s.state === 1 || s.fstate === 1 && !s.quiet); $('load').hidden = !busy; $('load').firstChild.style.width = Math.min(100, wanted ? came / wanted * 100 : 0) + '%'; }
 const need = ks => Promise.all(ks.map(k => SYS[sysOf(k)]).filter(Boolean).map(getSystem));
 
 /* ---------------------------------------------------------------- what is shown */
@@ -58,8 +76,11 @@ const VIEWS = {           // name, systems it needs, eye, what it looks at, angl
 let v = {view: 'car', skin: 'solid', hide: new Set(), only: null}, past = []; const mode = {strokes: false, flow: false};
 function change(f, keep) { if (!keep) { past.push({...v, hide: new Set(v.hide), only: v.only && new Set(v.only)}); if (past.length > 60) past.shift(); } f(v); show(); }
 /* pieces that were an option are hidden until asked for; a piece's `fr` lists what it stands in for, and that goes away then. out: which option hides a piece while it is off (0) or on (1) */
-const OPTS = [['fogs', 'Fog lights', /^(li_fog_|el_p_fog|el_fog_|el_w_fog_)/], ['steel', 'Steel wheels', /^op_\w+_steel/], ['manual', 'Manual steering', /^op_rack_/], ['lsd', 'Limited slip differential', /^op_(vlsd|torsen)/], ['other', 'Other options', /^op_/]], OUT = new Map();
+// from 1999 on the front cover has the holes for the fog lamps, so they are always there; before that they are an option that starts off
+const FOGS = parseInt(window.carYear?.y) >= 1999, OPTS = [...FOGS ? [] : [['fogs', 'Fog lights', /^(li_fog_|el_p_fog|el_fog_|el_w_fog_)/]], ['steel', 'Steel wheels', /^op_\w+_steel/], ['manual', 'Manual steering', /^op_rack_/], ['lsd', 'Limited slip differential', /^op_(vlsd|torsen)/], ['hardtop', 'Hard top', /^op_ht_/], ['other', 'Other options', /^op_/]], OUT = new Map();
 for (const o of OPTS) { P.forEach((p, i) => { if (o[2].test(p.i) && !OUT.has(i)) { OUT.set(i, [o[0], 0]); o.n = 1; for (const f of [p.fr || []].flat()) if (ID.has(f)) OUT.set(ID.get(f), [o[0], 1]); } }); mode[o[0]] = false; }
+if (FOGS) mode.fogs = true;
+const roof = raised => { if (!mode.hardtop) return; if (raised && !want.top) { mode.hardtop = false; show(); drawCtl(); } else { want.top = C.top = 1; force = true; openText(); } };          // the soft top lies folded below the hard top; raising it takes the hard top off
 const optHides = i => { const o = OUT.get(i); return !!o && !!mode[o[0]] === !!o[1]; };
 function shown(i) {
   const k = kind(i), id = P[i].i; if (!loaded[i]) return 0; const h = hooks._.shown(i); if (h !== null) return h; if (v.hide.has(i) || optHides(i)) return 0; if (v.only) return v.only.has(i) ? 1 : 0;
@@ -69,10 +90,14 @@ function shown(i) {
   return SKIN.includes(k) ? v.skin === 'solid' ? 1 : v.skin === 'glass' ? 2 : 0 : 1;
 }
 function show() {
-  for (let i = 0; i < N; i++) g.mode[i] = shown(i); onGround(); gas.visible = mode.strokes; g.res.u.uExp.value = v.view === 'inside' && !v.only ? 1.7 : 1.15; spread(); redraw(true); if (cut.on) { place(); cutBounds(true); cutMarks(); }
+  for (let i = 0; i < N; i++) g.mode[i] = shown(i); shut(); onGround(); gas.visible = mode.strokes; g.res.u.uExp.value = v.view === 'inside' && !v.only ? 1.7 : 1.15; spread(); redraw(true); if (cut.on) { place(); cutBounds(true); cutMarks(); }
   $('pops').hidden = ![...LIDS].some(i => g.mode[i]); $('undo').disabled = !past.length; $('all').hidden = !v.only && !v.hide.size; press('views', v.view); press('skin', v.skin); treeMarks();
   if (small && !only && !v.only) { const miss = VIEWS[v.view][1] || (v.skin === 'solid' && v.view === 'car' && !cut.on ? [] : SYS.map(s => s.k)); if (miss.length) need(miss); }
 }
+/* Is the car closed, as it stands there? Then nobody sees what doc.inside lists (car3d/inside.py), and it is not drawn. */
+const CLOSED = !!doc.inside; if (CLOSED) g.setInside({d: doc.inside.d.map(a => [a[0], a[2], -a[1]]), m: doc.inside.m}, k => ID.get(k)); if (CLOSED) { const lo = new V3(9e9, 9e9, 9e9), hi = lo.clone().negate(); for (const {b, s} of P) if (SYS[s].k !== 'options') { lo.min(new V3(b[0], b[2], -b[4])); hi.max(new V3(b[3], b[5], -b[1])); } g.real = {lo, hi}; } if (doc.inside?.cabin) { const out = new Set(doc.inside.cabin), [a, b] = doc.inside.box; g.cabin = {out: Uint8Array.from(P, p => out.has(p.i)), lo: [a[0], a[2], -b[1]], hi: [b[0], b[2], -a[1]]}; }
+if (small) g.deep = Uint8Array.from(P, p => !['body', 'glass', 'brakes', 'cabin'].includes(SYS[p.s].k));
+function shut() { const x = CLOSED && ['car', 'under', 'inside'].includes(v.view) && v.skin === 'solid' && !v.only && !v.hide.size && !apart && !cut.on && !hooks._.hold && !hooks.active && !mode.strokes && !mode.flow && OPTS.every(o => !mode[o[0]]) && ['body', 'shell', 'glass', 'trim'].every(k => SYS[sysOf(k)]?.state === 2) && ['hood', 'trunk', 'door_l', 'door_r', 'lids', 'top', 'window_l', 'window_r'].every(k => !(C[k] > 1e-4)) && ['steer', 'susp_fl', 'susp_fr', 'susp_rl', 'susp_rr'].every(k => A(C[k]) < 1e-3); if (x !== g.closed) { g.closed = x; redraw(true); } }
 function press(id, val) { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === String(val)); }
 $('views').innerHTML = Object.entries(VIEWS).map(([k, x]) => `<button type="button" data-v="${k}">${x[0]}</button>`).join(''); $('skin').innerHTML = [['solid', 'Body'], ['glass', 'See-through'], ['off', 'Off']].map(([k, t]) => `<button type="button" data-v="${k}">${t}</button>`).join('');
 $('views').onclick = e => { const k = e.target.dataset.v; if (k) setView(k); }; $('skin').onclick = e => { const k = e.target.dataset.v; if (!k) return; mode.strokes = mode.flow = false; tints(); change(v => { v.skin = k; v.only = null; if (v.view === 'engine' || v.view === 'gearbox') { v.view = 'car'; home('car'); } }); };
@@ -124,6 +149,7 @@ function setApart(x) {
 const C = {}, ONE = 'hood trunk door_l door_r lids top window_l window_r throttle clutch_pedal brake_pedal park_brake wiper antenna key tach speedo temp fuel oil'.split(' '), TWO = 'steer shift_x shift_y susp_fl susp_fr susp_rl susp_rr'.split(' '), CTL = [...ONE, ...TWO]; for (const k of CTL) C[k] = 0;
 const want = {hood: 0, trunk: 0, door_l: 0, door_r: 0, top: 0, steer: 0, ...Object.fromEntries(['fl', 'fr', 'rl', 'rr'].map(k => ['susp_' + k, 0]))}, {FIRE} = M, RATIO = {1: 3.1365079365079365, 2: 1.8881987577639752, 3: 1.330532212885154, 4: 1, 5: .8142857142857143, R: 3.758241758241758}, ang = {crank: 0, input: 0, output: 0, wheel: 0, six: 0, motor: {}}, BACK = {wiper: false, lids: false};          // BACK: these motors turn one way only; in the second half of their turn the piece they drive goes back
 const end = ([id, p]) => ({i: id === null ? -1 : ID.get(id) ?? -1, p: v3(p)});
+const ONEWAY = P.some(p => p.a && [p.a].flat().some(a => a.on === 'lids' && a.round));          // the lever of the headlamps goes on round on the way down
 const ANIM = P.map(p => p.a ? (Array.isArray(p.a) ? p.a : [p.a]).map(a => ({...a, ax: a.axis && v3(a.axis).normalize(), pt: a.at && v3(a.at), d: (a.dir || a.by) && v3(a.dir || a.by), ...(a.k === 'link' ? {f: end(a.from), to: end(a.to)} : {})})) : null);
 const lead = {}; P.forEach((p, i) => { if (p.a && !p.r) for (const a of ANIM[i]) if (a.on && !(a.on in lead)) lead[a.on] = i; });
 const RIDE = P.map((p, i) => { const j = p.r ? ID.get(p.r) ?? lead[p.r] ?? -1 : -1; return j === i ? -1 : j; });
@@ -149,7 +175,7 @@ function own(a, i, o, depth) {
     case 'piston': case 'rod': { const t0 = a.cyl === 1 || a.cyl === 4 ? 0 : Math.PI, t = ang.crank * rad + t0, h = q => THROW * Math.cos(q) + Math.sqrt(ROD * ROD - (THROW * Math.sin(q)) ** 2), dz = h(t) - h(t0); if (a.k === 'piston') return o.makeTranslation(0, dz, 0);
       about(o, FRONT, qa.set(0, CRANK_Z + h(t0), 0), -Math.asin(THROW * Math.sin(t) / ROD) / rad); o.elements[13] += dz; return o; }        // the small end goes with the piston, the big end stays on the crank pin
     case 'valve': { const l = valveLift(a.cyl, a.side); if (!a.squash) return o.makeTranslation(a.d.x * l, a.d.y * l, a.d.z * l); const b = P[i].b; let lo = 9, hi = -9; for (let q = 0; q < 8; q++) { const h = v3([b[q & 1 ? 3 : 0], b[q & 2 ? 4 : 1], b[q & 4 ? 5 : 2]]).dot(a.d); lo = Math.min(lo, h); hi = Math.max(hi, h); } return stretch(o, a.d, -l / Math.max(.01, hi - lo), qa.copy(a.d).multiplyScalar(hi)); }
-    case 'swing': case 'slide': { let x = C[a.on] ?? 0; if (a.round && BACK[a.on]) x = 2 - x; if (a.gear && !a.gear.some(q => { const p = GATE[q.toUpperCase()]; return p && A(C.shift_x - p[0]) <= .5 && p[1] * C.shift_y >= 0; })) x = 0; if (a.span) x = clamp((x - a.span[0]) / (a.span[1] - a.span[0])); if (a.ease === 'crank') x = (1 - Math.cos(Math.PI * x)) / 2; if (a.k === 'slide') return o.makeTranslation(a.d.x * x, a.d.y * x, a.d.z * x); const [f, t] = a.deg, T = P[i].nd?.table; return about(o, a.ax, a.pt, T?.length && NEEDLE[a.on] ? table(T, NEEDLE[a.on]()) : f + (t - f) * (TWO.includes(a.on) ? (x + 1) / 2 : x)); }
+    case 'swing': case 'slide': { let x = C[a.on] ?? 0; if (a.round && BACK[a.on]) x = 2 - x; if (a.gear && !a.gear.some(q => { const p = GATE[q.toUpperCase()]; return p && A(C.shift_x - p[0]) <= .5 && p[1] * C.shift_y >= 0; })) x = 0; if (a.span) x = clamp((x - a.span[0]) / (a.span[1] - a.span[0])); if (a.ease === 'crank') { const c = Math.cos(Math.PI * x); x = (1 - c) / 2 - (a.on === 'lids' ? (1 - c * c) * (BACK.lids && ONEWAY ? .0222 - .0179 * c : .0543 - .0221 * c) : 0); /* the headlamps' lever and rod are a four-bar linkage: this keeps the rod's length within .11 mm, up and down */ } if (a.k === 'slide') return o.makeTranslation(a.d.x * x, a.d.y * x, a.d.z * x); const [f, t] = a.deg, T = P[i].nd?.table; return about(o, a.ax, a.pt, T?.length && NEEDLE[a.on] ? table(T, NEEDLE[a.on]()) : f + (t - f) * (TWO.includes(a.on) ? (x + 1) / 2 : x)); }
     case 'link': { const p = a.f.p.clone(), q = a.to.p.clone(), d0 = q.clone().sub(p), L = d0.length() || 1; d0.divideScalar(L); if (a.f.i >= 0 && MAT[a.f.i]) p.applyMatrix4(matrix(a.f.i, depth + 1)); if (a.to.i >= 0 && MAT[a.to.i]) q.applyMatrix4(matrix(a.to.i, depth + 1)); const d1 = q.sub(p), l = d1.length() || 1; d1.divideScalar(l);
       o.makeRotationFromQuaternion(qt.setFromUnitVectors(d0, d1)); const e = o.elements, c = a.f.p; e[12] = p.x - e[0] * c.x - e[4] * c.y - e[8] * c.z; e[13] = p.y - e[1] * c.x - e[5] * c.y - e[9] * c.z; e[14] = p.z - e[2] * c.x - e[6] * c.y - e[10] * c.z; if (a.squash) o.multiply(stretch(m3, d0, l / L - 1, c)); return o; }
   }
@@ -223,7 +249,7 @@ function hovering(now) { if (!hover || now - hover.t < 70) return; const i = g.p
 async function select(i, quiet) {
   if (i === sel) return; sel = i; const w = i < 0 || !yr.base ? [] : (P[i].w || []).filter(x => BY[x]); wireSel = w.find(x => M.present(s, BY[x]) && BY[x].type !== 'coil') || w[0] || null; marks(); panel(); treeMarks(true); cutMarks(); if (!quiet) saveUrl(true); if (i < 0) return;
   if (!loaded[i]) await getSystem(SYS[P[i].s]); if (sel !== i || g.mode[i]) return;                    // hidden: bring it to light
-  if (optHides(i)) { const o = OUT.get(i); mode[o[0]] = !o[1]; drawCtl(); } if (v.only) change(v => v.only.add(i)); else { mode.strokes = mode.flow = false; tints(); change(v => { v.hide.delete(i); if (!shown(i)) { v.view = 'car'; if (!shown(i)) v.skin = 'solid'; } }); } marks();
+  if (optHides(i)) { const o = OUT.get(i); mode[o[0]] = !o[1]; roof(); drawCtl(); } if (v.only) change(v => v.only.add(i)); else { mode.strokes = mode.flow = false; tints(); change(v => { v.hide.delete(i); if (!shown(i)) { v.view = 'car'; if (!shown(i)) v.skin = 'solid'; } }); } marks();
 }
 function marks() { g.sel.fill(0); if (wireSel) { const c = new Set(circuit(wireSel).flat().map(e => e.id)); P.forEach((p, i) => { if (kind(i) === 'electric' && p.w?.some(w => c.has(w))) g.sel[i] = 2; }); } if (sel >= 0) g.sel[sel] |= 1; dirty = true; }
 function saveUrl(push) { const u = new URL(location), put = (k, x) => x ? u.searchParams.set(k, x) : u.searchParams.delete(k); put('part', sel >= 0 && P[sel].i); put('view', v.view !== 'car' && v.view); if (u.href !== location.href) try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch {} }
@@ -252,7 +278,7 @@ $('side').addEventListener('click', e => {
     case 'close': select(-1); break; case 'zoom': focus([i]); break; case 'alone': change(v => { v.only = new Set([i]); }); focus([i]); break;
     case 'group': { const l = SYS[P[i].s].list.filter(j => P[j].g === P[i].g); change(v => { v.only = new Set(l); }); focus(l); break; }
     case 'asm': change(v => { v.only = new Set(asmOf(i)); }); need([...new Set(asmOf(i).map(kind))]).then(() => { place(); focus(asmOf(i)); }); break; case 'cut': cut.on = true; cutShow(v.only?.has(i) ? cutWhat() || 'group' : 'group'); break;
-    case 'hide': change(v => { v.hide.add(i); v.only?.delete(i); if (v.only && !v.only.size) v.only = null; }); select(-1); break; case 'pops': pops(); break; case 'explain': hooks._.ask(P[i].i)(P[i].i); break; case 'open': want[d.on] = want[d.on] ? 0 : 1; openText(); break;
+    case 'hide': change(v => { v.hide.add(i); v.only?.delete(i); if (v.only && !v.only.size) v.only = null; }); select(-1); break; case 'pops': pops(); break; case 'explain': hooks._.ask(P[i].i)(P[i].i); break; case 'open': want[d.on] = want[d.on] ? 0 : 1; openText(); roof(true); break;
   }
 });
 
@@ -319,9 +345,9 @@ function drawCtl() {
   if (mode.flow) html($('flow'), [['Input', '#1a73ff', '#fff'], ['Counter', '#1f9d55', '#fff'], [s.gear === 'N' ? 'No gear' : 'Gear ' + s.gear, '#ff6b00', '#000'], ['Output', '#ffbf00', '#000']].map(([t, k, f]) => `<span style="background:${k};color:${f}">${t}</span>`).join(''));
 }
 CT.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.t) s[d.t] = !s[d.t]; if (d.o) { want[d.o] = want[d.o] ? 0 : 1; openText(); }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.t) s[d.t] = !s[d.t]; if (d.o) { want[d.o] = want[d.o] ? 0 : 1; openText(); roof(true); }
   if (d.k === 'key') { if (d.v !== 'start') { latch = 0; turnKey(d.v); } else if (!s.running) { s.clutch = true; turnKey('start'); latch = s.t + 4; } } else if (d.k) { s[d.k] = d.k === 'lights' || d.k === 'blower' ? +d.v : d.v; if (d.k === 'gear') tints(); }
-  if (OPTS.some(o => o[0] === d.m)) { mode[d.m] = !mode[d.m]; if (!mode.fogs) s.fog = false; show(); } else if (d.m) { const on = !mode[d.m]; setView(d.m === 'strokes' ? 'engine' : 'gearbox'); mode[d.m] = on; if (on && d.m === 'flow' && s.gear === 'N') s.gear = '1'; show(); tints(); gases(); if (on) { const t = d.m === 'strokes' ? new V3(0, .49, -.09) : new V3(0, .35, -.66); goTo(t.clone().add(new V3(1, .3, .35).multiplyScalar((d.m === 'strokes' ? 1 : 1.25) * fit())), t, 32); } } drawCtl();
+  if (OPTS.some(o => o[0] === d.m)) { mode[d.m] = !mode[d.m]; if (!mode.fogs) s.fog = false; roof(); show(); } else if (d.m) { const on = !mode[d.m]; setView(d.m === 'strokes' ? 'engine' : 'gearbox'); mode[d.m] = on; if (on && d.m === 'flow' && s.gear === 'N') s.gear = '1'; show(); tints(); gases(); if (on) { const t = d.m === 'strokes' ? new V3(0, .49, -.09) : new V3(0, .35, -.66); goTo(t.clone().add(new V3(1, .3, .35).multiplyScalar((d.m === 'strokes' ? 1 : 1.25) * fit())), t, 32); } } drawCtl();
 });
 CT.addEventListener('input', e => { const k = e.target.dataset.r, x = +e.target.value; if (k === 'throttle') s.throttle = x; if (k === 'clt') { s.clt = x; s.f1 = s.f2 = false; } if (k === 'steer') want.steer = -x / 100; if (k === 'susp') for (const q of ['fl', 'fr', 'rl', 'rr']) want['susp_' + q] = x / 100; if (k === 'slow') slow = 10 ** (x / 100 * 3 - 3); if (k === 'hand') { handOn = true; hand += (x - handAt) * 7.2; handAt = x; } });
 CT.addEventListener('change', e => { if (e.target.dataset.r === 'hand') { e.target.value = 0; handAt = 0; handOn = false; } e.target.blur(); });
@@ -390,7 +416,8 @@ function loop(now) {
   requestAnimationFrame(loop); const ms = now - last, dt = Math.min(.1, ms / 1000); last = now;
   if (fly) { const f = fly; f.t = Math.min(1, f.t + dt / .7); const k = f.t * f.t * (3 - 2 * f.t), to = (a, b) => a + (b - a) * k; cam.fov = to(f.f0, f.f1); ctl.put(f.c0.clone().lerp(f.c1, k), to(f.y0, f.y1), to(f.t0, f.t1), f.l0 * Math.pow(f.l1 / f.l0, k)); camMoved = true; if (f.t === 1) { fly = null; f.after?.(); } }
   hooks._.tick(dt, now / 1000); run(dt); if (ctl.update(dt)) camMoved = true; if (camMoved) seen = null;
-  if (camMoved || dirty) { camMoved = dirty = false; more = g.frame(true, ctl.target); if (!still) g.tune(ms); still = 0; } else { still++; if (more && still > (soft ? 1 : 5)) more = g.frame(false, ctl.target); hovering(now); }
+  shut(); if (camMoved || dirty) { camMoved = dirty = false; more = g.frame(true, ctl.target); if (!still) g.tune(ms); still = 0; } else { still++; if (more && still > (soft ? 1 : 5)) more = g.frame(false, ctl.target); hovering(now); }
+  sharpen(now);
   if (now - uiT > 100) { uiT = now; drawCtl(); if (wireSel && chainEls.length) { if (now - chainT > 700) { chainT = now; if (circuit(wireSel).flat().map(e => e.id).join() !== chainKey) { drawChain(); marks(); } } liveChain(); } }
 }
 
@@ -398,7 +425,12 @@ function loop(now) {
 M.step(s, .05); drawLook(); { const k = Q.get('view'); if (k in VIEWS) v.view = k; } resize(); new ResizeObserver(resize).observe($('stage')); show(); home(v.view, true); drawCtl(); requestAnimationFrame(loop);
 g.textures('car/tex/detail.webp?v=1').then(() => redraw(), () => {});
 if (ID.has(Q.get('part'))) { const i = ID.get(Q.get('part')); select(i, true).then(() => focus([i])); }
-window.car = {hooks, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
+/* Memory. A browser may keep a page that one has left (another model year loads the page anew), with everything the graphics card holds for it: give that back, and start afresh when somebody returns.
+   And a telephone short of memory may take the picture away: start again then, but not over and over. */
+let left = false; addEventListener('pagehide', e => { if (e.persisted) { left = true; g.r.forceContextLoss(); } }); addEventListener('pageshow', e => { if (e.persisted && left) location.reload(); });
+canvas.addEventListener('webglcontextlost', () => { if (left) return; try { const t = +sessionStorage.getItem('car-lost') || 0; sessionStorage.setItem('car-lost', Date.now()); if (Date.now() - t > 6e4) location.reload(); } catch {} });
+window.car = {hooks, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && sharp() && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
 yr.start({...env, car: window.car, open, groups, tab, need: l => need([...new Set(l.map(kind))]), alone: l => change(v => { v.only = new Set(l); }), reveal: l => change(v => { for (const i of l) v.hide.delete(i); if (v.only && !l.every(i => v.only.has(i))) v.only = null; })});
 await Promise.all(SYS.filter(S => only ? only.includes(S.k) : OUTSIDE.includes(S.k)).map(getSystem)); if (!only && !small) for (const S of SYS) await getSystem(S); window.car.ready = true;
+if (!thrifty) (async () => { for (const S of SYS) if (S.state === 2 && !S.fstate) { S.quiet = true; await getFull(S); } })();          // the rest, for when one looks closer
 import('./car_explain.js?v=1').then(m => m.default?.(hooks)).catch(e => console.warn('explanations', e));

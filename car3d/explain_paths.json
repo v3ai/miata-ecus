@@ -2,6 +2,6 @@
  "exhaust": ["ex_hose_pump_feed", "ex_hose_filter_out", "ex_hose_regulator",
   "ex_hose_evap_tank", "ex_hose_purge", "ex_hose_canister_air", "ex_hose_cdcv_filter", "ex_hose_filter_chamber", "ex_line_evap"],
  "gearbox": ["gb_line_body", "gb_line_hose", "gb_line_gearbox"],
- "brakes": ["br_pipe_mc_front", "br_pipe_mc_rear", "br_pipe_abs_in1", "br_pipe_abs_in2", "br_pipe_fl", "br_pipe_fl#1", "br_pipe_fr", "br_pipe_rear", "br_pipe_rearcross", "br_hose_fl", "br_hose_fr", "br_hose_rl", "br_hose_rr", "br_vacuum_hose1", "br_vacuum_pipe", "br_vacuum_hose2", "br_pb_cable_front", "br_pb_cable_rl", "br_pb_cable_rr"],
+ "brakes": ["br_pipe_mc_front", "br_pipe_mc_rear", "br_pipe_abs_in1", "br_pipe_abs_in2", "br_pipe_fl", "br_pipe_fl#1", "br_pipe_fr", "br_pipe_rear", "br_pipe_rearcross", "br_hose_fl", "br_hose_fr", "br_hose_rl", "br_hose_rr", "br_vacuum_hose1", "br_vacuum_pipe", "br_vacuum_hose2", "br_pb_cable_front", "br_pb_cable_rl", "br_pb_cable_rl_rear", "br_pb_cable_rr", "br_pb_cable_rr_rear"],
  "cooling": ["co_ac_hose_discharge", "co_ac_pipe_discharge", "co_ac_pipe_condenser_drier", "co_ac_pipe_liquid", "co_ac_pipe_suction", "co_ac_hose_suction", "co_ps_hose_pressure", "co_ps_cooler_pipe", "co_ps_hose_return", "co_ps_hose_suction"],
  "options": ["op_abs_pipe_in1", "op_abs_pipe_in2", "op_abs_pipe_fl", "op_abs_pipe_fl#1", "op_abs_pipe_fr", "op_abs_pipe_rear"]}

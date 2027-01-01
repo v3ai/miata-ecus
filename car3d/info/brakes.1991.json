@@ -1686,7 +1686,7 @@
    "with": [
     "br_pb_pushrod_rl",
     "br_pb_lspring_rl",
-    "br_pb_cable_rl"
+    "br_pb_cable_wire_rl_r"
    ],
    "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
    "anim": {
@@ -1704,7 +1704,7 @@
     ],
     "deg": [
      0,
-     16
+     20
     ]
    },
    "ride": "su_upright_rl"
@@ -1724,7 +1724,7 @@
    "with": [
     "br_pb_pushrod_rr",
     "br_pb_lspring_rr",
-    "br_pb_cable_rr"
+    "br_pb_cable_wire_rr_r"
    ],
    "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
    "anim": {
@@ -1742,10 +1742,176 @@
     ],
     "deg": [
      0,
-     16
+     20
     ]
    },
    "ride": "su_upright_rr"
+  },
+  "br_pb_cable_rl_rear": {
+   "name": "Rear parking brake cable, left, wheel end",
+   "group": "Parking brake",
+   "what": "The last piece of the black sheath, from the clip under the floor to the bracket on the caliper.",
+   "how": "The clip holds the sheath to the body, the bracket holds it to the caliper. In between it bends when the wheel moves up and down. The way of the wire inside stays equally long, so the brake does not come on over bumps.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rl",
+    "br_pb_cablebracket_rl",
+    "br_pb_cable_wire_rl_r"
+   ],
+   "fails": "A split rubber bellows lets water in; the wire rusts and the brake stays on.",
+   "specs": [
+    [
+     "Fixing nut",
+     "16–23 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.4189,
+      1.9231,
+      0.2412
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rl",
+     [
+      0.6115,
+      2.1299,
+      0.3126
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_pb_cable_wire_rl_r": {
+   "name": "Cable wire at the caliper, left",
+   "group": "Parking brake",
+   "what": "The bare end of the inner steel wire with a small cross pin, hooked into the lever on the caliper.",
+   "how": "It comes out of the sheath at the bracket and pulls the lever towards it, about 10 mm. The pin can turn in its hole while the lever swings, so the wire is not bent.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rl",
+    "br_pb_cable_rl_rear",
+    "br_pb_cablebracket_rl"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     "br_pb_lever_rl",
+     [
+      0.6115,
+      2.1769,
+      0.3141
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rl",
+     [
+      0.6115,
+      2.1299,
+      0.3126
+     ]
+    ]
+   }
+  },
+  "br_pb_cable_rr_rear": {
+   "name": "Rear parking brake cable, right, wheel end",
+   "group": "Parking brake",
+   "what": "The last piece of the black sheath, from the clip under the floor to the bracket on the caliper.",
+   "how": "The clip holds the sheath to the body, the bracket holds it to the caliper. In between it bends when the wheel moves up and down. The way of the wire inside stays equally long, so the brake does not come on over bumps.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pb_cable_rr",
+    "br_pb_cablebracket_rr",
+    "br_pb_cable_wire_rr_r"
+   ],
+   "fails": "A split rubber bellows lets water in; the wire rusts and the brake stays on.",
+   "specs": [
+    [
+     "Fixing nut",
+     "16–23 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.4189,
+      1.9231,
+      0.2412
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rr",
+     [
+      -0.6115,
+      2.1299,
+      0.3126
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "br_pb_cable_wire_rr_r": {
+   "name": "Cable wire at the caliper, right",
+   "group": "Parking brake",
+   "what": "The bare end of the inner steel wire with a small cross pin, hooked into the lever on the caliper.",
+   "how": "It comes out of the sheath at the bracket and pulls the lever towards it, about 10 mm. The pin can turn in its hole while the lever swings, so the wire is not bent.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "br_pb_lever_rr",
+    "br_pb_cable_rr_rear",
+    "br_pb_cablebracket_rr"
+   ],
+   "anim": {
+    "k": "link",
+    "from": [
+     "br_pb_lever_rr",
+     [
+      -0.6115,
+      2.1769,
+      0.3141
+     ]
+    ],
+    "to": [
+     "br_pb_cablebracket_rr",
+     [
+      -0.6115,
+      2.1299,
+      0.3126
+     ]
+    ]
+   }
   }
  }
 }

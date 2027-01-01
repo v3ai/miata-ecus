@@ -282,7 +282,7 @@ def b_afm():
     part('in_maf_bracket', plate(round_poly([(.350, .7020), (.374, .7020), (.392, .6560), (.392, .6440), (.366, .6440)], .004), .0022, (0, -.1383, 0), X, Z, (), 'zinc_yellow', .0004), box((.379, -.1330, .6450), (.026, .0130, .0022), 'zinc_yellow', .0004), bolt((.380, -.1330, .6464), Z, .006, .010))
 b_afm()
 def b_duct():
-    P = smooth_path([(.322, Y1 + .008, .588), (.324, Y1 + .030, .588), (.338, .152, .584), (.372, .166, .582), (.418, .168, .586), (.456, .163, .606), (.488, .152, .648), (.516, .134, .698), (.541, .110, .728), (.561, .080, .739), (.578, .052, .740)], 6); fl = lambda t: min(1, max(0, (t - .30) / .2)) - min(1, max(0, (t - .66) / .2))
+    P = smooth_path([(.322, Y1 + .008, .588), (.324, Y1 + .030, .588), (.338, .152, .584), (.372, .166, .582), (.418, .168, .586), (.456, .163, .606), (.488, .152, .648), (.516, .134, .698), (.541, .110, .7255), (.561, .080, .7350), (.578, .052, .7355)], 6); fl = lambda t: min(1, max(0, (t - .30) / .2)) - min(1, max(0, (t - .66) / .2))
     d = sweep(P, lambda t: (.0372 - .004 * min(1, max(0, t - .12) * 5) - .0095 * fl(t) + .012 * max(0, t - .75), .0372 - .003 * min(1, max(0, t - .12) * 5) + .005 * fl(t) - .026 * max(0, t - .72), 2.0 + .5 * min(1, t * 2)), Z, q_, .0024, 28); e = P[-1]; T = (P[-1] - P[-2]).normalized(); tab = V((.572, .028, .7120))
     part('in_duct', d, screwclamp(P[3], P[4] - P[2], .0376, (-.6, 0, .8)), sweep([e - T * .004, e, e + T * .001], lambda t: (.0384, .0291, 2.5), Z, q_, .0040, 36), box(tab + V((.004, .010, .000)), (.018, .026, .010), q_, .003), plate(rr(.022, .022, .005), .004, tab + V((0, -.004, .003)), X, Y, [(0, 0, .0040)], q_, .0006), bolt(tab + V((0, -.004, .005)), Z, .006, .024))
 b_duct()
@@ -352,4 +352,27 @@ n0, nd0 = V((-.2185, .228, .7440)), V((.40, .87, .28)).normalized(); bp0 = V((-.
 part('in_hose_booster', big([n0 + nd0 * .002, n0 + nd0 * .020, n0 + nd0 * .030 + V((-.008, .006, 0)), (-.2360, .2700, .7440), (-.2600, .2860, .7220), (-.2640, .3060, .7010), (-.2480, .3180, .6960), (-.2310, .3170, .7120), bp0 - Z * .016, bp0 + Z * .006], .0118, 6, .0032, 20), clip(n0 + nd0 * .012, nd0, .0118, Z, .010), clip(bp0 - Z * .004, Z, .0118, (-1, -.2, 0), .010))
 tv = V((-.394, .030, .690)); part('in_hose_tank_vapour', big([C1 - Z * .002, C1 + Z * .012, C1 + V((0, .004, .024)), C1 + V((.002, .026, .030)), C1 + V((.004, .062, .022)), (-.3985, -.022, .7180), (-.3945, .004, .7120), tv + V((.0002, -.010, .009))], .0085, 6), cyl(tv + V((0, .008, -.007)), tv + V((.0002, -.016, .0145)), .0056, q_, 16, bevel=.0006), ring(tv + V((0, -.004, .0036)), (0, -.74, .67), .0085, .0040, .004, q_, 20, .0004))
 part('in_hose_canister_drain', big([CN + Z * .5405, CN + V((.005, .000, .5315)), CN + V((.020, .001, .5300)), CN + V((.056, .004, .5298))], .0080, 5))
+def knit(o):
+    """Close the hair-thin gaps that the cuts leave in a casting: split an open edge at a corner that lies on it, take off loose flaps, fill what is left."""
+    bm = bmesh.new(); bm.from_mesh(o.data); opened = lambda: [e for e in bm.edges if len(e.link_faces) == 1]; n0 = len(opened())
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-6)
+    for _ in range(8):
+        op = opened(); hit = 0; vs = {v for e in op for v in e.verts} | {v for e in bm.edges if len(e.link_faces) > 2 for v in e.verts}
+        for e in op:
+            if not e.is_valid: continue
+            a, b = e.verts; d = b.co - a.co; best = None
+            for v in vs:
+                if not v.is_valid or v in (a, b): continue
+                t = (v.co - a.co).dot(d) / max(d.length_squared, 1e-18)
+                if .001 < t < .999 and (a.co + d * t - v.co).length < 5e-6 and (best is None or abs(t - .5) < abs(best[0] - .5)): best = (t, v)
+            if best: n = bmesh.utils.edge_split(e, a, best[0])[1]; bmesh.ops.weld_verts(bm, targetmap={n: best[1]}); hit += 1
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+        flaps = {f for e in opened() for f in e.link_faces if all(len(q.link_faces) != 2 for q in f.edges)}
+        if flaps: bmesh.ops.delete(bm, geom=list(flaps), context='FACES'); hit += 1
+        if not hit: break
+    if opened(): bmesh.ops.holes_fill(bm, edges=opened(), sides=8)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    for f in bm.faces: f.smooth = True
+    print('knit', o.name, n0, '->', len(opened()), [tuple(round(c, 4) for c in e.verts[0].co) for e in opened()][:6], 'edges shared by three:', sum(len(e.link_faces) > 2 for e in bm.edges)); bm.to_mesh(o.data); bm.free()
+for k in ('in_manifold', 'in_xover'): knit(PARTS[k])
 export('intake')

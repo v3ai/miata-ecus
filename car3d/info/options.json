@@ -658,6 +658,808 @@
    "for": [
     "su_pinion_seal"
    ]
+  },
+  "op_ht_shell": {
+   "name": "Hardtop shell",
+   "group": "Hardtop",
+   "what": "The removable roof: one plastic moulding painted in the colour of the body, with a large opening for the rear window. It was an extra on the plain and the better equipped cars.",
+   "how": "It stands on rubber all round: on the windscreen header, on the tops of the door windows and on the rear deck. Six locks hold it, two at the header, one behind each door and one on each side of the rear deck. Two people lift it off; the soft top can stay folded below it.",
+   "fails": "It is scratched or cracked at the corners when one person lifts it alone. Loose locks let it creak.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "op_ht_lining",
+    "op_ht_moulding",
+    "op_ht_seal_rear"
+   ],
+   "specs": [
+    [
+     "Shape",
+     "solved from four photos, about 5 mm",
+     "photos of 1990 and 1991 cars"
+    ],
+    [
+     "Thickness",
+     "drawn as a thin skin with turned edges",
+     "estimate"
+    ]
+   ],
+   "for": [
+    "gl_top_cloth_front",
+    "gl_top_cloth_mid",
+    "gl_top_cloth_rear",
+    "gl_top_window",
+    "gl_top_window_border",
+    "gl_top_zip_tapes",
+    "gl_top_zip_teeth",
+    "gl_top_zip_slider",
+    "gl_top_rain_rail",
+    "gl_top_clamp_c",
+    "gl_top_clamp_l",
+    "gl_top_clamp_r",
+    "gl_top_header",
+    "gl_top_seal_header",
+    "gl_top_pull",
+    "gl_top_rail_front_l",
+    "gl_top_rail_front_r",
+    "gl_top_rail_rear_l",
+    "gl_top_rail_rear_r",
+    "gl_top_pillar_l",
+    "gl_top_pillar_r",
+    "gl_top_pin_a_l",
+    "gl_top_pin_a_r",
+    "gl_top_pin_b_l",
+    "gl_top_pin_b_r",
+    "gl_top_pin_c_l",
+    "gl_top_pin_c_r",
+    "gl_top_pin_4_l",
+    "gl_top_pin_4_r",
+    "gl_top_bow_2",
+    "gl_top_bow_3",
+    "gl_top_bow_4",
+    "gl_top_bow_clamp_2",
+    "gl_top_bow_clamp_3",
+    "gl_top_bow_velcro",
+    "gl_top_link_rear_l",
+    "gl_top_link_rear_r",
+    "gl_top_link_front_l",
+    "gl_top_link_front_r",
+    "gl_top_foot_l",
+    "gl_top_foot_r",
+    "gl_top_open_stopper_l",
+    "gl_top_open_stopper_r",
+    "gl_top_end_plate_l",
+    "gl_top_end_plate_r",
+    "gl_top_cable_l",
+    "gl_top_cable_r",
+    "gl_top_cable_guide_l",
+    "gl_top_cable_guide_r",
+    "gl_top_seal_front_l",
+    "gl_top_seal_front_r",
+    "gl_top_seal_rear_l",
+    "gl_top_seal_rear_r",
+    "gl_top_seal_pillar_l",
+    "gl_top_seal_pillar_r",
+    "gl_top_latch_base_l",
+    "gl_top_latch_base_r",
+    "gl_top_latch_lever_l",
+    "gl_top_latch_lever_r",
+    "gl_top_latch_hook_l",
+    "gl_top_latch_hook_r",
+    "gl_top_cloth_front_2",
+    "gl_top_cloth_mid_2",
+    "gl_top_cloth_side_front_l",
+    "gl_top_cloth_side_rear_l",
+    "gl_top_cloth_quarter_l",
+    "gl_top_cable_rear_l",
+    "gl_top_cloth_side_front_r",
+    "gl_top_cloth_side_rear_r",
+    "gl_top_cloth_quarter_r",
+    "gl_top_cable_rear_r",
+    "gl_top_window_upper",
+    "gl_top_window_border_upper",
+    "gl_top_zip_tapes_upper",
+    "gl_top_zip_teeth_upper",
+    "gl_top_window_wires"
+   ]
+  },
+  "op_ht_lining": {
+   "name": "Hardtop inner panel",
+   "group": "Hardtop",
+   "what": "The dark inner side of the hardtop. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It closes the space behind the painted shell, hides its rough back and the mounts of the locks, and keeps some of the noise and heat out.",
+   "fails": "The surface gets marked by things that stand against it in the garage.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "op_ht_shell"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_glass": {
+   "name": "Hardtop rear window",
+   "group": "Hardtop",
+   "what": "A real glass window, much wider than the plastic one of the first soft tops.",
+   "how": "It is glued on a ledge all round the opening of the shell and adds to the stiffness of the roof. Thin heating lines on its inner side clear mist and ice.",
+   "fails": "A stone or a fall breaks it; glue that lets go shows as a leak at a lower corner.",
+   "off": [
+    0,
+    0.6,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_ht_heater",
+    "op_ht_moulding"
+   ],
+   "specs": [
+    [
+     "Thickness",
+     "3.5 mm",
+     "estimate"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_heater": {
+   "name": "Heating lines of the hardtop window",
+   "group": "Hardtop",
+   "what": "Fine lines printed on the inner side of the glass, a bar at each end, and the lead with its plug. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "Current from the rear window heater switch flows through all lines side by side and warms the glass. The plug joins the lead that is laid in the car for a heated window.",
+   "fails": "One scratched line stays cold while the others still work. A plug left open after the hardtop was fitted means no heating at all.",
+   "off": [
+    0,
+    -0.6,
+    -0.8
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_glass"
+   ],
+   "specs": [
+    [
+     "Number of lines",
+     "drawn 13",
+     "estimate"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_moulding": {
+   "name": "Window moulding of the hardtop",
+   "group": "Hardtop",
+   "what": "The black rubber frame round the rear window.",
+   "how": "It covers the gap between the glass and the shell and leads the water away from the glue. The workshop book allows it to be used only once.",
+   "fails": "It shrinks and turns hard, and then stands off at the corners.",
+   "off": [
+    0,
+    0.6,
+    0.8
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "op_ht_glass"
+   ],
+   "specs": [
+    [
+     "Part 6 of the drawing",
+     "not to be used again after removal",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_seal_front": {
+   "name": "Front seal of the hardtop",
+   "group": "Hardtop",
+   "what": "The rubber strip under the front edge, across the whole width of the windscreen. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The two front locks pull the roof forward and down, so that the strip is pressed on the windscreen header and keeps wind and water out.",
+   "fails": "A flat or torn strip drips on the sun visors in rain.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "op_ht_shell"
+   ],
+   "specs": [
+    [
+     "Gap A to the header",
+     "3 to 7 mm",
+     "Mazda 1999 manual 09-16"
+    ],
+    [
+     "Height B",
+     "-2 to 2 mm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_seal_rear": {
+   "name": "Rear seal of the hardtop",
+   "group": "Hardtop",
+   "what": "The rubber strip under the rear edge, from one door round the back to the other.",
+   "how": "The locks on the deck pull the roof down on it. It lies on the painted deck just where the lower edge of the soft top would be.",
+   "fails": "Sand under the strip grinds the paint of the deck.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "op_ht_edge_protector"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_edge_protector": {
+   "name": "Edge protector",
+   "group": "Hardtop",
+   "what": "A narrow rubber strip pushed on the lower rear edge inside the hardtop. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It covers the sharp edge of the shell, so that it does not cut the folded soft top or the fingers that lift the roof.",
+   "fails": "It falls off and is lost when the roof is stored.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_seal_rear"
+   ],
+   "specs": [
+    [
+     "Part 10 of the drawing",
+     "edge protector",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_retainer_l": {
+   "name": "Seal retainer, left",
+   "group": "Hardtop",
+   "what": "A thin metal channel along the edge over the door window. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It is screwed to the shell and holds the side seal by its foot, so that the seal can be changed without glue.",
+   "fails": "Rust at the screws lets the channel come loose.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_seal_side_l"
+   ],
+   "specs": [
+    [
+     "Part 5 of the drawing",
+     "retainer",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_seal_side_l": {
+   "name": "Side seal of the hardtop, left",
+   "group": "Hardtop",
+   "what": "The rubber strip over the door window and down behind it. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The shut window presses on it with its upper and rear edge. The door has no frame round the glass, so this strip alone keeps wind and water out.",
+   "fails": "A worn strip whistles at speed. Windows out of adjustment tear it.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "op_ht_retainer_l"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_base_l": {
+   "name": "Bracket of the front lock, left",
+   "group": "Hardtop",
+   "what": "The black bracket bolted under the front edge of the hardtop. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It carries the axle of the lever. Three bolts hold it to the mount in the shell.",
+   "fails": "A loose bolt lets the roof rattle on the windscreen header.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_lever_l",
+    "op_ht_toplock_hook_l"
+   ],
+   "specs": [
+    [
+     "Bolts of the lock",
+     "4.3 to 6.2 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_base_l": {
+   "name": "Bracket of the side lock, left",
+   "group": "Hardtop",
+   "what": "The bracket of the lock behind the door, bolted to the inner side of the roof. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It carries the lever of the side lock where the roof meets the body behind the seat. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "A loose bolt lets the roof rattle on the windscreen header.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_lever_l",
+    "op_ht_sidelock_hook_l",
+    "op_ht_sidestriker_l"
+   ],
+   "specs": [
+    [
+     "Bolts of the lock",
+     "4.3 to 6.2 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_lever_l": {
+   "name": "Lever of the front lock, left",
+   "group": "Hardtop",
+   "what": "The black lever that a hand pulls down to open the front lock. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "Swung up against the roof it goes past its dead centre and stays shut by itself. A button keeps it from opening by accident.",
+   "fails": "A cracked lever no longer stays shut.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_base_l",
+    "op_ht_toplock_hook_l"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_lever_l": {
+   "name": "Lever of the side lock, left",
+   "group": "Hardtop",
+   "what": "The lever of the lock behind the door. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "Pressed against the roof it pulls the hook up and the corner of the roof down on the body. It works like the two front locks. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "A cracked lever no longer stays shut.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_base_l",
+    "op_ht_sidelock_hook_l",
+    "op_ht_sidestriker_l"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_hook_l": {
+   "name": "Hook of the front lock, left",
+   "group": "Hardtop",
+   "what": "The steel loop with an adjusting nut that reaches to the striker on the windscreen header. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The same strikers serve the soft top. The adjusting nut makes the loop shorter or longer until the roof sits tight; a protector then keeps the nut from turning.",
+   "fails": "Set too long the seal leaks, set too short the lever needs too much force.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_base_l",
+    "op_ht_toplock_lever_l"
+   ],
+   "specs": [
+    [
+     "Turn the nut clockwise",
+     "gap A and height B get smaller",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_hook_l": {
+   "name": "Hook of the side lock, left",
+   "group": "Hardtop",
+   "what": "The steel loop of the lock behind the door, with its adjusting nut. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It catches the striker on the body. Turning the nut clockwise tightens the hold of the lock on the striker. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "Set too long the seal leaks, set too short the lever needs too much force.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_base_l",
+    "op_ht_sidelock_lever_l",
+    "op_ht_sidestriker_l"
+   ],
+   "specs": [
+    [
+     "Turn the nut clockwise",
+     "striker and lock hold tighter",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidestriker_l": {
+   "name": "Side striker, left",
+   "group": "Hardtop",
+   "what": "A small steel loop bolted to the body behind the door. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The side lock of the hardtop hooks on it. It stays on the car when the roof is taken off. It was part of the hardtop kit, so cars without the roof do not have it.",
+   "fails": "A loose striker lets the corner of the roof lift.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_hook_l"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "9.9 to 14.7 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ]
+  },
+  "op_ht_decklock_l": {
+   "name": "Rear deck lock, left",
+   "group": "Hardtop",
+   "what": "The steel arm at the rear edge of the hardtop, with its plate on the seam beside the boot lid. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It is bolted to the plate on the deck and holds the rear edge of the roof down on its seal. The plate can be shifted in all directions until the roof fits.",
+   "fails": "Left loose, the rear of the roof moves and wears the paint under the seal.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "op_ht_decklock_cover_l",
+    "bd_hardtop_striker_l"
+   ],
+   "specs": [
+    [
+     "Bolts of the plate",
+     "18 to 26 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_decklock_cover_l": {
+   "name": "Cover of the rear deck lock, left",
+   "group": "Hardtop",
+   "what": "A chrome cap about 60 mm long, in front of the corner of the boot lid.",
+   "how": "It hides the bolts of the lock. One screw holds it; it swings up when the bolts have to be reached.",
+   "fails": "The chrome goes dull, or the cap is lost because its screw was not put back.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "op_ht_decklock_l"
+   ],
+   "specs": [
+    [
+     "Length",
+     "61 mm, +-5",
+     "photos of 1990s cars"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_retainer_r": {
+   "name": "Seal retainer, right",
+   "group": "Hardtop",
+   "what": "A thin metal channel along the edge over the door window. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It is screwed to the shell and holds the side seal by its foot, so that the seal can be changed without glue.",
+   "fails": "Rust at the screws lets the channel come loose.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_seal_side_r"
+   ],
+   "specs": [
+    [
+     "Part 5 of the drawing",
+     "retainer",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_seal_side_r": {
+   "name": "Side seal of the hardtop, right",
+   "group": "Hardtop",
+   "what": "The rubber strip over the door window and down behind it. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The shut window presses on it with its upper and rear edge. The door has no frame round the glass, so this strip alone keeps wind and water out.",
+   "fails": "A worn strip whistles at speed. Windows out of adjustment tear it.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "op_ht_retainer_r"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_base_r": {
+   "name": "Bracket of the front lock, right",
+   "group": "Hardtop",
+   "what": "The black bracket bolted under the front edge of the hardtop. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It carries the axle of the lever. Three bolts hold it to the mount in the shell.",
+   "fails": "A loose bolt lets the roof rattle on the windscreen header.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_lever_r",
+    "op_ht_toplock_hook_r"
+   ],
+   "specs": [
+    [
+     "Bolts of the lock",
+     "4.3 to 6.2 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_base_r": {
+   "name": "Bracket of the side lock, right",
+   "group": "Hardtop",
+   "what": "The bracket of the lock behind the door, bolted to the inner side of the roof. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It carries the lever of the side lock where the roof meets the body behind the seat. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "A loose bolt lets the roof rattle on the windscreen header.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_lever_r",
+    "op_ht_sidelock_hook_r",
+    "op_ht_sidestriker_r"
+   ],
+   "specs": [
+    [
+     "Bolts of the lock",
+     "4.3 to 6.2 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_lever_r": {
+   "name": "Lever of the front lock, right",
+   "group": "Hardtop",
+   "what": "The black lever that a hand pulls down to open the front lock. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "Swung up against the roof it goes past its dead centre and stays shut by itself. A button keeps it from opening by accident.",
+   "fails": "A cracked lever no longer stays shut.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_base_r",
+    "op_ht_toplock_hook_r"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_lever_r": {
+   "name": "Lever of the side lock, right",
+   "group": "Hardtop",
+   "what": "The lever of the lock behind the door. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "Pressed against the roof it pulls the hook up and the corner of the roof down on the body. It works like the two front locks. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "A cracked lever no longer stays shut.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_base_r",
+    "op_ht_sidelock_hook_r",
+    "op_ht_sidestriker_r"
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_toplock_hook_r": {
+   "name": "Hook of the front lock, right",
+   "group": "Hardtop",
+   "what": "The steel loop with an adjusting nut that reaches to the striker on the windscreen header. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The same strikers serve the soft top. The adjusting nut makes the loop shorter or longer until the roof sits tight; a protector then keeps the nut from turning.",
+   "fails": "Set too long the seal leaks, set too short the lever needs too much force.",
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_toplock_base_r",
+    "op_ht_toplock_lever_r"
+   ],
+   "specs": [
+    [
+     "Turn the nut clockwise",
+     "gap A and height B get smaller",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidelock_hook_r": {
+   "name": "Hook of the side lock, right",
+   "group": "Hardtop",
+   "what": "The steel loop of the lock behind the door, with its adjusting nut. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It catches the striker on the body. Turning the nut clockwise tightens the hold of the lock on the striker. The lock keeps the roof from lifting beside the door at speed.",
+   "fails": "Set too long the seal leaks, set too short the lever needs too much force.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_base_r",
+    "op_ht_sidelock_lever_r",
+    "op_ht_sidestriker_r"
+   ],
+   "specs": [
+    [
+     "Turn the nut clockwise",
+     "striker and lock hold tighter",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_sidestriker_r": {
+   "name": "Side striker, right",
+   "group": "Hardtop",
+   "what": "A small steel loop bolted to the body behind the door. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "The side lock of the hardtop hooks on it. It stays on the car when the roof is taken off. It was part of the hardtop kit, so cars without the roof do not have it.",
+   "fails": "A loose striker lets the corner of the roof lift.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_ht_sidelock_hook_r"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "9.9 to 14.7 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ]
+  },
+  "op_ht_decklock_r": {
+   "name": "Rear deck lock, right",
+   "group": "Hardtop",
+   "what": "The steel arm at the rear edge of the hardtop, with its plate on the seam beside the boot lid. The factory drawing shows the piece and its place; shape and size here are an estimate.",
+   "how": "It is bolted to the plate on the deck and holds the rear edge of the roof down on its seal. The plate can be shifted in all directions until the roof fits.",
+   "fails": "Left loose, the rear of the roof moves and wears the paint under the seal.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "op_ht_decklock_cover_r",
+    "bd_hardtop_striker_r"
+   ],
+   "specs": [
+    [
+     "Bolts of the plate",
+     "18 to 26 Nm",
+     "Mazda 1999 manual 09-16"
+    ]
+   ],
+   "ride": "op_ht_shell"
+  },
+  "op_ht_decklock_cover_r": {
+   "name": "Cover of the rear deck lock, right",
+   "group": "Hardtop",
+   "what": "A chrome cap about 60 mm long, in front of the corner of the boot lid.",
+   "how": "It hides the bolts of the lock. One screw holds it; it swings up when the bolts have to be reached.",
+   "fails": "The chrome goes dull, or the cap is lost because its screw was not put back.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "op_ht_decklock_r"
+   ],
+   "specs": [
+    [
+     "Length",
+     "61 mm, +-5",
+     "photos of 1990s cars"
+    ]
+   ],
+   "ride": "op_ht_shell"
   }
  }
 }

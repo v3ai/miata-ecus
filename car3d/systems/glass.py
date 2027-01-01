@@ -385,9 +385,14 @@ if YEAR >= 1999: dq = [p + A((0, 0, .014 * min(1, max(0, 1 - (p[2] - .285) / .08
 both('gl_seal_door', sweep([p + unit((0, *(ctr - p)[1:])) * .016 + A((-.010, 0, 0)) for p in dq], [(-.0075, -.0030), (.0075, -.0030), (.0075, .0010), (.0050, .0020), (.0075, .0070), (.0050, .0125), (-.0010, .0140), (-.0065, .0110), (-.0070, .0040)], (-1, 0, 0)), *[cyl(tv(dq[i] + unit((0, *(ctr - dq[i])[1:])) * .016 + A((-.009, 0, 0))), tv(dq[i] + unit((0, *(ctr - dq[i])[1:])) * .016 + A((.004, 0, 0))), .0028, 'white_plastic', 8) for i in range(4, len(dq) - 3, 5)])
 wq = [p + A((-.034, 0, 0)) - unit((0, *(ctr - p)[1:])) * .004 for p in dq]
 _low = [i for i, p in enumerate(wq) if p[2] < .350]; _iu = lambda p: unit((0, *(ctr - p)[1:]))      # none along the sill: the scuff plate covers the flange there
-def welt_(P, e): P = smooth(dens3([*P, A(e)], .012), 5); return sweep(list(P), [(-.0065, -.0075), (-.0040, -.0085), (-.0030, .0015), (.0005, .0015), (.0015, -.0085), (.0045, -.0075), (.0050, .0020), (.0030, .0055), (-.0040, .0060), (-.0068, .0030)], [_iu(p) for p in P], 'rubber')
+WELT = [(-.0065, -.0075), (-.0040, -.0085), (-.0030, .0015), (.0005, .0015), (.0015, -.0085), (.0045, -.0075), (.0050, .0020), (.0030, .0055), (-.0040, .0060), (-.0068, .0030)]
+def welt_(P, e): P = smooth(dens3([*P, A(e)], .012), 5); return sweep(list(P), WELT, [_iu(p) for p in P], 'rubber')
 def dens3(P, m): P = A(P); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; x = np.linspace(0, d[-1], max(2, int(d[-1] / m))); return np.stack([np.interp(x, d, P[:, k]) for k in range(3)], 1)
-both('gl_welt', welt_(wq[:_low[0]], (.6565, .700, .3365)), welt_(wq[_low[-1] + 1:][::-1], (.6565, 1.690, .3365)))
+# front post: on the rear edge of its painted face, behind the hinges; the edge as in JOINTS.md, from the tread plate up to the windscreen post
+_pe = A([(.6560, .842, .3340), (.6560, .820, .3369), (.6560, .799, .3455), (.6560, .782, .3592), (.6560, .768, .3770), (.6560, .760, .3977), (.6560, .757, .4200), (.6560, .757, .6500), (.6465, .757, .6700), (.6465, .757, .7350), (.6475, .755, .7530), (.6590, .750, .7760)])
+if YEAR >= 1999: _pe = A([(.6582, .842, .3340), (.6582, .820, .3367), (.6573, .7995, .3455), (.6548, .7819, .3592), (.6501, .7684, .3770), (.6465, .7599, .3978), (.6465, .757, .4200), (.6465, .757, .7350), (.6475, .755, .7530), (.6590, .750, .7760)])
+_pe = smooth(dens3(_pe, .005), 5); _pu = [_iu(p) for p in _pe]; _sx = np.sign(np.cross(_pe[40] - _pe[38], _pu[39])[0]); _pw = sweep([p + A((.00125 * _sx - .0007, 0, 0)) for p in _pe], WELT, _pu, 'rubber')
+both('gl_welt', _pw, welt_(wq[_low[-1] + 1:][::-1], (.6565, 1.7005, .3460)))
 
 # ==== door mirrors ====
 mm = A((.815, 1.169, .866)); mo2 = lambda a, b, n=40: [(a * abs(math.cos(t)) ** .88 * math.copysign(1, math.cos(t)), b * (1 - .05 * math.cos(t)) * abs(math.sin(t)) ** .88 * math.copysign(1, math.sin(t))) for t in [TAU * k / n for k in range(n)]]
