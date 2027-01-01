@@ -1,0 +1,7237 @@
+{
+ "years": {
+  "1990": "The first year. 1.6 liter engine, one air bag, no ABS.",
+  "1991": "As 1990, with ABS as a new option.",
+  "1992": "As 1991, with a trunk release lever, a bar under the rear subframe, and a power antenna and heated hardtop glass as options.",
+  "1993": "As 1992, with a round emblem on the nose and power mirrors as an option. The last year of the 1.6.",
+  "1994": "The first 1.8. Two air bags, bigger brakes, a stiffer body. Still without OBD II.",
+  "1995": "As 1994. The oil pressure gauge no longer shows numbers, and one box controls both air bags.",
+  "1999": "A new body with fixed headlamps, a glass rear window and a new cabin. Still a 1.8, with more power. There was no 1998 model in the US.",
+  "2000": "As 1999, with other option packages.",
+  "2001": "New nose with twin headlamps and a stiffer body. The intake cam is now variable, and the key has a chip.",
+  "2002": "As 2001, with a release handle inside the trunk.",
+  "2003": "As 2002, with shorter top latches and anchors for a child seat.",
+  "2004": "As 2003. The Mazdaspeed with a turbo engine is new.",
+  "2005": "As 2004, the last year of this body."
+ },
+ "list": [
+  {
+   "id": "bk-16-block",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "1.6 liter engine",
+   "w": "78 mm bore and 83.6 mm stroke instead of 83 and 85. The cylinders stand closer together, so the block is shorter.",
+   "parts": [
+    "bk_block",
+    "bk_core_plugs",
+    "bk_gallery_plugs",
+    "bk_dowels",
+    "bk_crank",
+    "bk_crank_key",
+    "bk_main_cap_1",
+    "bk_main_cap_2",
+    "bk_main_cap_3",
+    "bk_main_cap_4",
+    "bk_main_cap_5",
+    "bk_main_bolts_1",
+    "bk_main_bolts_2",
+    "bk_main_bolts_3",
+    "bk_main_bolts_4",
+    "bk_main_bolts_5",
+    "bk_main_shell_lo_1",
+    "bk_main_shell_up_1",
+    "bk_main_shell_lo_2",
+    "bk_main_shell_up_2",
+    "bk_main_shell_lo_3",
+    "bk_main_shell_up_3",
+    "bk_main_shell_lo_4",
+    "bk_main_shell_up_4",
+    "bk_main_shell_lo_5",
+    "bk_main_shell_up_5",
+    "bk_thrust_1",
+    "bk_thrust_2",
+    "bk_piston_1",
+    "bk_piston_2",
+    "bk_piston_3",
+    "bk_piston_4",
+    "bk_pin_1",
+    "bk_pin_2",
+    "bk_pin_3",
+    "bk_pin_4",
+    "bk_pin_clips_1",
+    "bk_pin_clips_2",
+    "bk_pin_clips_3",
+    "bk_pin_clips_4",
+    "bk_ring_top_1",
+    "bk_ring_second_1",
+    "bk_ring_rails_1",
+    "bk_ring_spacer_1",
+    "bk_ring_top_2",
+    "bk_ring_second_2",
+    "bk_ring_rails_2",
+    "bk_ring_spacer_2",
+    "bk_ring_top_3",
+    "bk_ring_second_3",
+    "bk_ring_rails_3",
+    "bk_ring_spacer_3",
+    "bk_ring_top_4",
+    "bk_ring_second_4",
+    "bk_ring_rails_4",
+    "bk_ring_spacer_4",
+    "bk_ring_gear",
+    "bk_rod_1",
+    "bk_rod_2",
+    "bk_rod_3",
+    "bk_rod_4",
+    "bk_rod_cap_1",
+    "bk_rod_cap_2",
+    "bk_rod_cap_3",
+    "bk_rod_cap_4",
+    "bk_rod_bolts_1",
+    "bk_rod_bolts_2",
+    "bk_rod_bolts_3",
+    "bk_rod_bolts_4",
+    "bk_rod_shell_up_1",
+    "bk_rod_shell_lo_1",
+    "bk_rod_shell_up_2",
+    "bk_rod_shell_lo_2",
+    "bk_rod_shell_up_3",
+    "bk_rod_shell_lo_3",
+    "bk_rod_shell_up_4",
+    "bk_rod_shell_lo_4",
+    "bk_rod_bush_1",
+    "bk_rod_bush_2",
+    "bk_rod_bush_3",
+    "bk_rod_bush_4"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-nose-short",
+   "years": [
+    1990,
+    1990
+   ],
+   "t": "Short crank nose",
+   "w": "Thin crank nose, pulley with four slots. During 1991, from engine 209446 on, the nose got thicker and the pulley got eight slots.",
+   "parts": [
+    "bk_crank",
+    "bk_crank_key",
+    "bk_crank_bolt",
+    "bk_pulley",
+    "bk_pulley_plate",
+    "bk_belt_guide",
+    "bk_crank_sprocket",
+    "bk_front_seal",
+    "bk_oil_pump_body"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "bk-nose-long",
+   "years": [
+    1991,
+    1993
+   ],
+   "t": "Long crank nose",
+   "w": "Thicker nose than on the first cars, pulley with eight slots. The change came during 1991 with engine 209446, so early 1991 cars still have the thin nose.",
+   "parts": [
+    "bk_crank",
+    "bk_crank_key",
+    "bk_crank_bolt",
+    "bk_pulley",
+    "bk_pulley_plate",
+    "bk_belt_guide",
+    "bk_crank_sprocket",
+    "bk_front_seal",
+    "bk_oil_pump_body"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Owner forums"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "bk-16-pan",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller oil pan",
+   "w": "Cast aluminum with cooling fins, shorter than the 1.8 one.",
+   "parts": [
+    "bk_pan",
+    "bk_pan_bolts",
+    "bk_baffle",
+    "bk_pan_seal_f",
+    "bk_pan_seal_r",
+    "bk_pickup",
+    "bk_pickup_gasket",
+    "bk_drain_plug"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "en.wikipedia.org",
+     "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-16-oilcooler",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "No oil cooler",
+   "w": "The oil filter screws straight onto the block.",
+   "parts": [
+    "bk_oil_cooler",
+    "bk_filter_stud"
+   ],
+   "src": [
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "bk-16-flywheel",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller clutch",
+   "w": "200 mm disc instead of 215, with a lighter flywheel.",
+   "parts": [
+    "bk_flywheel",
+    "bk_ring_gear",
+    "bk_flywheel_bolts",
+    "bk_end_plate",
+    "gb_clutch_cover",
+    "gb_clutch_bolts",
+    "gb_diaphragm",
+    "gb_fulcrum_rings",
+    "gb_pressure_plate",
+    "gb_clutch_straps",
+    "gb_disc_lining_f",
+    "gb_disc_lining_r",
+    "gb_disc_plate",
+    "gb_disc_hub",
+    "gb_disc_spring_1",
+    "gb_disc_spring_2",
+    "gb_disc_spring_3",
+    "gb_disc_spring_4",
+    "gb_disc_spring_5",
+    "gb_disc_spring_6"
+   ],
+   "src": [
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "bk-pulley-1995",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "No OBD II",
+   "w": "No toothed wheel and sensor at the crank pulley, no scan tool socket under the dash.",
+   "parts": [
+    "bk_trigger_wheel",
+    "bk_crank_sensor",
+    "el_dlc2",
+    "el_p_dlc2",
+    "el_p_crank",
+    "el_p_o2r",
+    "el_p_boost",
+    "el_jc1",
+    "el_jc2"
+   ],
+   "src": [
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-oil-sender",
+   "years": [
+    1990,
+    1994
+   ],
+   "t": "Real oil pressure gauge",
+   "w": "It reads 0 to 90 psi from a large sender. Later cars have a switch and a needle that only shows L or H.",
+   "parts": [
+    "bk_oil_switch",
+    "ca_oil_gauge",
+    "ca_oil_needle"
+   ],
+   "src": [
+    [
+     "Owner forums"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "hd-16-head",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Cylinder head of the 1.6",
+   "w": "22 mm shorter, with smaller ports and valves and lower cam lobes.",
+   "parts": [
+    "hd_head",
+    "hd_head_gasket",
+    "hd_head_bolt_1",
+    "hd_head_bolt_2",
+    "hd_head_bolt_3",
+    "hd_head_bolt_4",
+    "hd_head_bolt_5",
+    "hd_head_bolt_6",
+    "hd_head_bolt_7",
+    "hd_head_bolt_8",
+    "hd_head_bolt_9",
+    "hd_head_bolt_10",
+    "hd_head_washer_1",
+    "hd_head_washer_2",
+    "hd_head_washer_3",
+    "hd_head_washer_4",
+    "hd_head_washer_5",
+    "hd_head_washer_6",
+    "hd_head_washer_7",
+    "hd_head_washer_8",
+    "hd_head_washer_9",
+    "hd_head_washer_10",
+    "hd_valve_in_1a",
+    "hd_valve_in_1b",
+    "hd_valve_in_2a",
+    "hd_valve_in_2b",
+    "hd_valve_in_3a",
+    "hd_valve_in_3b",
+    "hd_valve_in_4a",
+    "hd_valve_in_4b",
+    "hd_valve_ex_1a",
+    "hd_valve_ex_1b",
+    "hd_valve_ex_2a",
+    "hd_valve_ex_2b",
+    "hd_valve_ex_3a",
+    "hd_valve_ex_3b",
+    "hd_valve_ex_4a",
+    "hd_valve_ex_4b",
+    "hd_seat_in_1a",
+    "hd_seat_in_1b",
+    "hd_seat_in_2a",
+    "hd_seat_in_2b",
+    "hd_seat_in_3a",
+    "hd_seat_in_3b",
+    "hd_seat_in_4a",
+    "hd_seat_in_4b",
+    "hd_seat_ex_1a",
+    "hd_seat_ex_1b",
+    "hd_seat_ex_2a",
+    "hd_seat_ex_2b",
+    "hd_seat_ex_3a",
+    "hd_seat_ex_3b",
+    "hd_seat_ex_4a",
+    "hd_seat_ex_4b",
+    "hd_guide_in_1a",
+    "hd_guide_clip_in_1a",
+    "hd_guide_in_1b",
+    "hd_guide_clip_in_1b",
+    "hd_guide_in_2a",
+    "hd_guide_clip_in_2a",
+    "hd_guide_in_2b",
+    "hd_guide_clip_in_2b",
+    "hd_guide_in_3a",
+    "hd_guide_clip_in_3a",
+    "hd_guide_in_3b",
+    "hd_guide_clip_in_3b",
+    "hd_guide_in_4a",
+    "hd_guide_clip_in_4a",
+    "hd_guide_in_4b",
+    "hd_guide_clip_in_4b",
+    "hd_guide_ex_1a",
+    "hd_guide_clip_ex_1a",
+    "hd_guide_ex_1b",
+    "hd_guide_clip_ex_1b",
+    "hd_guide_ex_2a",
+    "hd_guide_clip_ex_2a",
+    "hd_guide_ex_2b",
+    "hd_guide_clip_ex_2b",
+    "hd_guide_ex_3a",
+    "hd_guide_clip_ex_3a",
+    "hd_guide_ex_3b",
+    "hd_guide_clip_ex_3b",
+    "hd_guide_ex_4a",
+    "hd_guide_clip_ex_4a",
+    "hd_guide_ex_4b",
+    "hd_guide_clip_ex_4b",
+    "hd_seal_in_1a",
+    "hd_seal_in_1b",
+    "hd_seal_in_2a",
+    "hd_seal_in_2b",
+    "hd_seal_in_3a",
+    "hd_seal_in_3b",
+    "hd_seal_in_4a",
+    "hd_seal_in_4b",
+    "hd_seal_ex_1a",
+    "hd_seal_ex_1b",
+    "hd_seal_ex_2a",
+    "hd_seal_ex_2b",
+    "hd_seal_ex_3a",
+    "hd_seal_ex_3b",
+    "hd_seal_ex_4a",
+    "hd_seal_ex_4b",
+    "hd_seal_plate",
+    "hd_seal_plate_rubber",
+    "hd_seal_plate_bolt_1",
+    "hd_seal_plate_bolt_2",
+    "hd_seal_plate_bolt_3",
+    "hd_seal_plate_bolt_4",
+    "hd_spring_seat_in_1a",
+    "hd_spring_in_1a",
+    "hd_spring_seat_in_1b",
+    "hd_spring_in_1b",
+    "hd_spring_seat_in_2a",
+    "hd_spring_in_2a",
+    "hd_spring_seat_in_2b",
+    "hd_spring_in_2b",
+    "hd_spring_seat_in_3a",
+    "hd_spring_in_3a",
+    "hd_spring_seat_in_3b",
+    "hd_spring_in_3b",
+    "hd_spring_seat_in_4a",
+    "hd_spring_in_4a",
+    "hd_spring_seat_in_4b",
+    "hd_spring_in_4b",
+    "hd_spring_seat_ex_1a",
+    "hd_spring_ex_1a",
+    "hd_spring_seat_ex_1b",
+    "hd_spring_ex_1b",
+    "hd_spring_seat_ex_2a",
+    "hd_spring_ex_2a",
+    "hd_spring_seat_ex_2b",
+    "hd_spring_ex_2b",
+    "hd_spring_seat_ex_3a",
+    "hd_spring_ex_3a",
+    "hd_spring_seat_ex_3b",
+    "hd_spring_ex_3b",
+    "hd_spring_seat_ex_4a",
+    "hd_spring_ex_4a",
+    "hd_spring_seat_ex_4b",
+    "hd_spring_ex_4b",
+    "hd_retainer_in_1a",
+    "hd_retainer_in_1b",
+    "hd_retainer_in_2a",
+    "hd_retainer_in_2b",
+    "hd_retainer_in_3a",
+    "hd_retainer_in_3b",
+    "hd_retainer_in_4a",
+    "hd_retainer_in_4b",
+    "hd_retainer_ex_1a",
+    "hd_retainer_ex_1b",
+    "hd_retainer_ex_2a",
+    "hd_retainer_ex_2b",
+    "hd_retainer_ex_3a",
+    "hd_retainer_ex_3b",
+    "hd_retainer_ex_4a",
+    "hd_retainer_ex_4b",
+    "hd_keeper_in_1a1",
+    "hd_keeper_in_1a2",
+    "hd_keeper_in_1b1",
+    "hd_keeper_in_1b2",
+    "hd_keeper_in_2a1",
+    "hd_keeper_in_2a2",
+    "hd_keeper_in_2b1",
+    "hd_keeper_in_2b2",
+    "hd_keeper_in_3a1",
+    "hd_keeper_in_3a2",
+    "hd_keeper_in_3b1",
+    "hd_keeper_in_3b2",
+    "hd_keeper_in_4a1",
+    "hd_keeper_in_4a2",
+    "hd_keeper_in_4b1",
+    "hd_keeper_in_4b2",
+    "hd_keeper_ex_1a1",
+    "hd_keeper_ex_1a2",
+    "hd_keeper_ex_1b1",
+    "hd_keeper_ex_1b2",
+    "hd_keeper_ex_2a1",
+    "hd_keeper_ex_2a2",
+    "hd_keeper_ex_2b1",
+    "hd_keeper_ex_2b2",
+    "hd_keeper_ex_3a1",
+    "hd_keeper_ex_3a2",
+    "hd_keeper_ex_3b1",
+    "hd_keeper_ex_3b2",
+    "hd_keeper_ex_4a1",
+    "hd_keeper_ex_4a2",
+    "hd_keeper_ex_4b1",
+    "hd_keeper_ex_4b2",
+    "hd_lifter_in_1a",
+    "hd_lifter_in_1b",
+    "hd_lifter_in_2a",
+    "hd_lifter_in_2b",
+    "hd_lifter_in_3a",
+    "hd_lifter_in_3b",
+    "hd_lifter_in_4a",
+    "hd_lifter_in_4b",
+    "hd_lifter_ex_1a",
+    "hd_lifter_ex_1b",
+    "hd_lifter_ex_2a",
+    "hd_lifter_ex_2b",
+    "hd_lifter_ex_3a",
+    "hd_lifter_ex_3b",
+    "hd_lifter_ex_4a",
+    "hd_lifter_ex_4b",
+    "hd_cam_in",
+    "hd_cam_ex",
+    "hd_cam_cap_in_1",
+    "hd_cam_cap_bolt_in_1_l",
+    "hd_cam_cap_bolt_in_1_r",
+    "hd_cam_cap_in_2",
+    "hd_cam_cap_bolt_in_2_l",
+    "hd_cam_cap_bolt_in_2_r",
+    "hd_cam_cap_in_3",
+    "hd_cam_cap_bolt_in_3_l",
+    "hd_cam_cap_bolt_in_3_r",
+    "hd_cam_cap_in_4",
+    "hd_cam_cap_bolt_in_4_l",
+    "hd_cam_cap_bolt_in_4_r",
+    "hd_cam_cap_in_5",
+    "hd_cam_cap_bolt_in_5_l",
+    "hd_cam_cap_bolt_in_5_r",
+    "hd_cam_cap_ex_1",
+    "hd_cam_cap_bolt_ex_1_l",
+    "hd_cam_cap_bolt_ex_1_r",
+    "hd_cam_cap_ex_2",
+    "hd_cam_cap_bolt_ex_2_l",
+    "hd_cam_cap_bolt_ex_2_r",
+    "hd_cam_cap_ex_3",
+    "hd_cam_cap_bolt_ex_3_l",
+    "hd_cam_cap_bolt_ex_3_r",
+    "hd_cam_cap_ex_4",
+    "hd_cam_cap_bolt_ex_4_l",
+    "hd_cam_cap_bolt_ex_4_r",
+    "hd_cam_cap_ex_5",
+    "hd_cam_cap_bolt_ex_5_l",
+    "hd_cam_cap_bolt_ex_5_r",
+    "hd_cam_seal_in",
+    "hd_cam_seal_ex",
+    "hd_cam_pulley_in",
+    "hd_cam_pulley_bolt_in",
+    "hd_cam_pulley_ex",
+    "hd_cam_pulley_bolt_ex"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Engine article 1995-96 (Mitchell)",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1995_1996_engine.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "hd-16-cas",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Cam angle sensor on the intake cam",
+   "w": "It sits behind the right cam. From 1994 it sits behind the left one.",
+   "parts": [
+    "hd_cas",
+    "hd_cas_drive",
+    "hd_cas_oring",
+    "hd_cas_bolt",
+    "hd_cas_cap",
+    "hd_cas_cap_bolt_l",
+    "hd_cas_cap_bolt_r"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "hd-16-cover",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Cam cover of the 1.6",
+   "w": "Same look, shorter.",
+   "parts": [
+    "hd_cam_cover",
+    "hd_cover_gasket",
+    "hd_cover_bolt_1",
+    "hd_cover_bolt_2",
+    "hd_cover_bolt_3",
+    "hd_cover_bolt_4",
+    "hd_cover_bolt_5",
+    "hd_cover_bolt_6",
+    "hd_cover_bolt_7",
+    "hd_cover_bolt_8",
+    "hd_cover_bolt_9",
+    "hd_cover_bolt_10",
+    "hd_cover_bolt_11",
+    "hd_oil_cap",
+    "hd_oil_cap_seal",
+    "hd_cover_baffle_in",
+    "hd_cover_baffle_ex",
+    "hd_cover_baffle_mid",
+    "hd_cover_nipple",
+    "hd_wire_comb_1",
+    "hd_wire_comb_screw_1",
+    "hd_wire_comb_2",
+    "hd_wire_comb_screw_2"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "hd-16-thermostat",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Water outlet at the front",
+   "w": "The thermostat cover points to the right, the upper radiator hose lies in the open. A switch on the housing turns on the fan.",
+   "parts": [
+    "hd_thermostat_housing",
+    "hd_thermostat_oring",
+    "hd_thermostat",
+    "hd_thermostat_gasket",
+    "hd_thermostat_cover",
+    "hd_thermostat_housing_bolt_1",
+    "hd_thermostat_housing_bolt_2",
+    "hd_thermostat_cover_bolt_1",
+    "hd_thermostat_cover_bolt_2",
+    "hd_water_inlet",
+    "hd_water_inlet_gasket",
+    "hd_water_inlet_oring",
+    "hd_water_inlet_bolt_1",
+    "hd_water_inlet_bolt_2",
+    "hd_ect_sensor",
+    "hd_ect_washer",
+    "hd_temp_sender",
+    "hd_heater_outlet",
+    "hd_heater_outlet_bolt_1",
+    "hd_heater_outlet_bolt_2",
+    "hd_rear_outlet_gasket",
+    "hd_fan_switch",
+    "co_hose_upper",
+    "co_hose_lower",
+    "co_hose_lower_top",
+    "co_pipe_lower"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "in-16-manifold",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Intake manifold of the 1.6",
+   "w": "One slim chamber along the engine with four short curved pipes, throttle at its front.",
+   "parts": [
+    "in_manifold",
+    "in_manifold_gasket",
+    "in_manifold_bolts",
+    "in_manifold_brace",
+    "in_manifold_brace_bolts"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-16-afm",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Airflow meter with a flap",
+   "w": "The air pushes a spring flap open. From 1994 a hot wire measures the air.",
+   "parts": [
+    "in_maf_body",
+    "in_maf_seal",
+    "in_maf_bolts",
+    "in_maf_cover",
+    "in_maf_board",
+    "in_maf_bypass",
+    "in_maf_hotwire",
+    "in_maf_compensator",
+    "in_maf_iat",
+    "in_box_lower",
+    "in_box_lid",
+    "in_box_mounts",
+    "in_duct",
+    "in_maf_flap",
+    "in_maf_spring",
+    "in_maf_wheel",
+    "in_maf_wiper",
+    "in_maf_contact"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "in-16-xover",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Low air pipe",
+   "w": "The air runs from the meter down behind the radiator, then up to the throttle.",
+   "parts": [
+    "in_xover",
+    "in_xover_clamp_maf",
+    "in_xover_clamp_tb",
+    "in_resonator",
+    "in_xover_joint",
+    "in_xover_clamp_mid",
+    "in_hose_resonator"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-16-throttle",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Throttle switch",
+   "w": "Two contacts, idle and full throttle, instead of a sensor on manual cars. A small damper lets the throttle close slowly.",
+   "parts": [
+    "in_tb_body",
+    "in_tb_shaft",
+    "in_tb_plate",
+    "in_tb_plate_screws",
+    "in_tb_bearings",
+    "in_tb_spring",
+    "in_tb_cam",
+    "in_tb_stop",
+    "in_tb_gasket",
+    "in_tb_bolts",
+    "in_cable_bracket",
+    "in_dashpot",
+    "in_tps",
+    "in_tps_track",
+    "in_tps_wiper"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Wiring diagrams 1991 and 1994-96"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-16-bac",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Separate cold-idle air valve",
+   "w": "A wax element lets in more air while the engine is cold.",
+   "parts": [
+    "in_bac_body",
+    "in_bac_gasket",
+    "in_bac_screws",
+    "in_bac_case",
+    "in_bac_coil",
+    "in_bac_plunger",
+    "in_bac_spring",
+    "in_bac_wax",
+    "in_air_valve",
+    "in_hose_air_valve"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-16-egr",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "No exhaust gas recirculation",
+   "w": "No valve, pipe, sensor or solenoids.",
+   "parts": [
+    "in_egr_valve",
+    "in_egr_diaphragm",
+    "in_egr_pintle",
+    "in_egr_spring",
+    "in_egr_sensor",
+    "in_egr_gasket",
+    "in_egr_pipe",
+    "in_egr_pipe_gasket",
+    "in_egr_sol_vac",
+    "in_egr_sol_vent",
+    "in_egr_filter",
+    "in_boost_sensor",
+    "in_hose_egr_source",
+    "in_hose_egr_signal",
+    "in_hose_egr_link",
+    "in_hose_boost",
+    "in_sol_bracket",
+    "el_p_egrv",
+    "el_p_egrt",
+    "el_p_egrpos",
+    "el_p_prc"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-16-injectors",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller injectors",
+   "w": "205 cc/min instead of 230, on a shorter rail.",
+   "parts": [
+    "in_inj_1",
+    "in_inj_seal_1",
+    "in_inj_coil_1",
+    "in_inj_needle_1",
+    "in_inj_spring_1",
+    "in_inj_2",
+    "in_inj_seal_2",
+    "in_inj_coil_2",
+    "in_inj_needle_2",
+    "in_inj_spring_2",
+    "in_inj_3",
+    "in_inj_seal_3",
+    "in_inj_coil_3",
+    "in_inj_needle_3",
+    "in_inj_spring_3",
+    "in_inj_4",
+    "in_inj_seal_4",
+    "in_inj_coil_4",
+    "in_inj_needle_4",
+    "in_inj_spring_4",
+    "in_rail",
+    "in_rail_bolts",
+    "in_fpr",
+    "in_fpr_diaphragm",
+    "in_fpr_spring",
+    "in_fpr_valve"
+   ],
+   "src": [
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "in-16-coil",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Coil pack with a separate igniter",
+   "w": "One block with two coils. The igniter that switches them is a finned box in the engine bay.",
+   "parts": [
+    "in_coil_bracket",
+    "in_coil_14",
+    "in_coil_14_core",
+    "in_coil_14_primary",
+    "in_coil_14_secondary",
+    "in_coil_14_igniter",
+    "in_coil_23",
+    "in_coil_23_core",
+    "in_coil_23_primary",
+    "in_coil_23_secondary",
+    "in_coil_23_igniter",
+    "in_lead_1",
+    "in_lead_2",
+    "in_lead_3",
+    "in_lead_4",
+    "el_igniter",
+    "el_p_igniter"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "ex-16-manifold",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Tube exhaust manifold",
+   "w": "Thin stainless pipes, with a narrower pipe behind it.",
+   "parts": [
+    "ex_manifold",
+    "ex_manifold_gasket",
+    "ex_manifold_nuts",
+    "ex_heat_shield_upper",
+    "ex_heat_shield_lower",
+    "ex_heat_shield_bolts",
+    "ex_gasket_manifold_outlet",
+    "ex_manifold_outlet_nuts",
+    "ex_front_pipe",
+    "ex_front_pipe_bracket",
+    "ex_gasket_cat_front",
+    "ex_cat_nuts_front"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "one"
+  },
+  {
+   "id": "ex-16-o2",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "One oxygen sensor",
+   "w": "One wire, no heater, in the exhaust manifold.",
+   "parts": [
+    "ex_o2f_body",
+    "ex_o2f_tube",
+    "ex_o2f_element",
+    "ex_o2f_heater",
+    "ex_o2f_lead"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ex-o2-rear",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "One oxygen sensor",
+   "w": "The second one, behind the catalyst, came with OBD II in 1996.",
+   "parts": [
+    "ex_o2r_body",
+    "ex_o2r_tube",
+    "ex_o2r_element",
+    "ex_o2r_heater",
+    "ex_o2r_lead"
+   ],
+   "src": [
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ex-tank-16",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller fuel tank",
+   "w": "45 liters instead of 48. The drawing shows the later tank: where the 3 liters are missing is not published.",
+   "parts": [
+    "ex_tank_lower",
+    "ex_tank_upper",
+    "ex_tank_baffle_r",
+    "ex_tank_baffle_c",
+    "ex_tank_reservoir",
+    "ex_tank_plates",
+    "ex_tank_pad",
+    "ex_filler_guard"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-94-boost",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "No EGR pressure sensor",
+   "w": "It came with OBD II in 1996.",
+   "parts": [
+    "in_boost_sensor",
+    "in_hose_boost"
+   ],
+   "src": [
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-94-coil",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Coil plugs with four wires",
+   "w": "The fourth wire feeds the tachometer. The change to three wires came around March 1995.",
+   "parts": [
+    "in_coil_14",
+    "in_coil_14_core",
+    "in_coil_14_primary",
+    "in_coil_14_secondary",
+    "in_coil_14_igniter",
+    "in_coil_23",
+    "in_coil_23_core",
+    "in_coil_23_primary",
+    "in_coil_23_secondary",
+    "in_coil_23_igniter"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "dr-16-diff",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller differential",
+   "w": "6 inch ring gear, 4.30 to 1 instead of 4.10 to 1.",
+   "parts": [
+    "dr_diff_carrier",
+    "dr_diff_housing",
+    "dr_diff_case",
+    "dr_ring_gear",
+    "dr_ring_gear_bolts",
+    "dr_pinion",
+    "dr_pinion_shim",
+    "dr_pinion_bearing_rear",
+    "dr_pinion_cup_rear",
+    "dr_pinion_bearing_front",
+    "dr_pinion_cup_front",
+    "dr_pinion_oil_slinger",
+    "dr_pinion_seal",
+    "dr_pinion_nut",
+    "dr_crush_sleeve",
+    "dr_companion_flange",
+    "dr_side_gear_l",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_r",
+    "dr_side_bearing_l",
+    "dr_side_cup_l",
+    "dr_side_adjuster_l",
+    "dr_side_bearing_r",
+    "dr_side_cup_r",
+    "dr_side_adjuster_r",
+    "dr_spider_gear_f",
+    "dr_spider_washer_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_b",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_bearing_cap_l",
+    "dr_bearing_cap_bolts_l",
+    "dr_bearing_cap_r",
+    "dr_bearing_cap_bolts_r",
+    "dr_adjuster_lock_l",
+    "dr_adjuster_lock_r",
+    "dr_diff_carrier_bolts",
+    "dr_diff_sealant",
+    "dr_diff_baffle",
+    "dr_diff_breather",
+    "dr_output_seal_l",
+    "dr_output_seal_r"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "dr-16-propshaft",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Longer drive shafts",
+   "w": "The differential is narrower and sits further back. The half shafts are bolted to it.",
+   "parts": [
+    "dr_propshaft",
+    "dr_flange_yoke",
+    "dr_propshaft_bolts",
+    "dr_propshaft_nuts",
+    "dr_ujoint_cross_r",
+    "dr_ujoint_needles_r",
+    "dr_ujoint_caps_r",
+    "dr_ujoint_seals_r",
+    "dr_halfshaft_l",
+    "dr_halfshaft_r",
+    "dr_inner_housing_l",
+    "dr_inner_retaining_ring_l",
+    "dr_inner_race_l",
+    "dr_inner_balls_l",
+    "dr_inner_cage_l",
+    "dr_inner_snap_ring_l",
+    "dr_inner_housing_r",
+    "dr_inner_retaining_ring_r",
+    "dr_inner_race_r",
+    "dr_inner_balls_r",
+    "dr_inner_cage_r",
+    "dr_inner_snap_ring_r",
+    "dr_stub_clip_l",
+    "dr_stub_clip_r",
+    "dr_outer_housing_l",
+    "dr_outer_housing_r",
+    "dr_boot_inner_l",
+    "dr_boot_outer_l",
+    "dr_boot_band_inner_big_l",
+    "dr_boot_band_inner_small_l",
+    "dr_boot_band_outer_big_l",
+    "dr_boot_band_outer_small_l",
+    "dr_boot_inner_r",
+    "dr_boot_outer_r",
+    "dr_boot_band_inner_big_r",
+    "dr_boot_band_inner_small_r",
+    "dr_boot_band_outer_big_r",
+    "dr_boot_band_outer_small_r",
+    "dr_output_flange_l",
+    "dr_output_flange_r",
+    "dr_shaft_bolts_l",
+    "dr_shaft_bolts_r"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "dr-94-shafts",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Bolted half shafts",
+   "w": "Four bolts at each flange of the differential. One-piece shafts followed around March 1995.",
+   "parts": [
+    "dr_inner_housing_l",
+    "dr_inner_housing_r",
+    "dr_stub_clip_l",
+    "dr_stub_clip_r",
+    "dr_output_flange_l",
+    "dr_output_flange_r",
+    "dr_shaft_bolts_l",
+    "dr_shaft_bolts_r"
+   ],
+   "src": [
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gb-16-synchro",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Single second gear ring",
+   "w": "One brass ring. From 1994 second gear has a double cone.",
+   "parts": [
+    "gb_ring2",
+    "gb_ring2_inner",
+    "gb_ring2_cone"
+   ],
+   "src": [
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "one"
+  },
+  {
+   "id": "su-perfrod",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "No front cross tube",
+   "w": "The tube between the ends of the front subframe came in 1994.",
+   "parts": [
+    "su_performance_rod"
+   ],
+   "src": [
+    [
+     "en.wikipedia.org",
+     "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "su-16-bars",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Softer springs",
+   "w": "Other dampers, and sway bars of 19 mm in front and 12 mm at the rear.",
+   "parts": [
+    "su_arb_f",
+    "su_arb_r",
+    "su_arb_bracket_fl",
+    "su_arb_bracket_fr",
+    "su_spring_fl",
+    "su_spring_fr",
+    "su_spring_rl",
+    "su_spring_rr",
+    "su_bumpstop_fl",
+    "su_bumpstop_fr",
+    "su_bumpstop_rl",
+    "su_bumpstop_rr",
+    "su_damper_body_fl",
+    "su_damper_body_fr",
+    "su_damper_body_rl",
+    "su_damper_body_rr",
+    "su_damper_tube_fl",
+    "su_damper_tube_fr",
+    "su_damper_tube_rl",
+    "su_damper_tube_rr",
+    "su_damper_label_fl",
+    "su_damper_label_fr"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "sh-rear-brace-90",
+   "years": [
+    1990,
+    1991
+   ],
+   "t": "No rear subframe brace",
+   "w": "The first bar came in 1992, the tubes in 1994.",
+   "parts": [
+    "sh_brace_rear"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Owner forums"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "sh-rear-brace-92",
+   "years": [
+    1992,
+    1993
+   ],
+   "t": "One bar under the rear subframe",
+   "w": "A flat bar between the lower arm bolts. The brace of tubes came in 1994.",
+   "parts": [
+    "sh_brace_rear",
+    "sh_brace_rear_bar"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Owner forums"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "sh-cockpit-brace",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "No bar behind the seats",
+   "w": "The steel tube between the belt towers and its padding came in 1994.",
+   "parts": [
+    "sh_cockpit_brace",
+    "tr_brace_pad",
+    "tr_brace_arm_l",
+    "tr_brace_arm_r"
+   ],
+   "src": [
+    [
+     "en.wikipedia.org",
+     "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "br-16-discs",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Smaller brakes",
+   "w": "Smaller discs, calipers and front pads.",
+   "parts": [
+    "br_disc_fl",
+    "br_disc_fr",
+    "br_disc_rl",
+    "br_disc_rr",
+    "br_shield_fl",
+    "br_shield_fr",
+    "br_shield_rl",
+    "br_shield_rr",
+    "br_bracket_fl",
+    "br_bracket_fr",
+    "br_bracket_rl",
+    "br_bracket_rr",
+    "br_caliper_fl",
+    "br_caliper_fr",
+    "br_caliper_rl",
+    "br_caliper_rr",
+    "br_hosebracket_fl",
+    "br_hosebracket_fr",
+    "br_hosebracket_rl",
+    "br_hosebracket_rr",
+    "br_pad_in_fl",
+    "br_pad_in_fr",
+    "br_pad_in_rl",
+    "br_pad_in_rr",
+    "br_pad_out_fl",
+    "br_pad_out_fr",
+    "br_pad_out_rl",
+    "br_pad_out_rr",
+    "br_shim_in_fl",
+    "br_shim_in_fr",
+    "br_shim_in_rl",
+    "br_shim_in_rr",
+    "br_shim_out_fl",
+    "br_shim_out_fr",
+    "br_shim_out_rl",
+    "br_shim_out_rr",
+    "br_padclips_fl",
+    "br_padclips_fr",
+    "br_padclips_rl",
+    "br_padclips_rr",
+    "br_piston_fl",
+    "br_piston_fr",
+    "br_piston_rl",
+    "br_piston_rr",
+    "br_hose_fl",
+    "br_hose_fr",
+    "br_hose_rl",
+    "br_hose_rr"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "br-abs-1990",
+   "years": [
+    1990,
+    1990
+   ],
+   "t": "No ABS",
+   "w": "It became an option in 1991.",
+   "parts": [
+    "br_absring_fl",
+    "br_absring_fr",
+    "br_absring_rl",
+    "br_absring_rr",
+    "br_abssensor_fl",
+    "br_abssensor_fr",
+    "br_abssensor_rl",
+    "br_abssensor_rr",
+    "br_abs_body",
+    "br_abs_valve_1",
+    "br_abs_valve_2",
+    "br_abs_valve_3",
+    "br_abs_valve_4",
+    "br_abs_valve_5",
+    "br_abs_valve_6",
+    "br_abs_cover",
+    "br_abs_motor",
+    "br_abs_magnets",
+    "br_abs_armature",
+    "br_abs_pumppistons",
+    "br_abs_relaycover",
+    "br_abs_relaybase",
+    "br_abs_relay_motor",
+    "br_abs_relay_valve",
+    "br_abs_bracket",
+    "br_abs_ecu",
+    "br_pipe_abs_in1",
+    "br_pipe_abs_in2",
+    "ca_lamp_abs"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "br-abs-91",
+   "years": [
+    1991,
+    1993
+   ],
+   "t": "First type of ABS unit",
+   "w": "Long pale metal block at the right rear of the engine bay.",
+   "parts": [
+    "br_abs_body",
+    "br_abs_valve_1",
+    "br_abs_valve_2",
+    "br_abs_valve_3",
+    "br_abs_valve_4",
+    "br_abs_valve_5",
+    "br_abs_valve_6",
+    "br_abs_cover",
+    "br_abs_motor",
+    "br_abs_magnets",
+    "br_abs_armature",
+    "br_abs_pumppistons",
+    "br_abs_relaycover",
+    "br_abs_relaybase",
+    "br_abs_relay_motor",
+    "br_abs_relay_valve",
+    "br_abs_bracket",
+    "br_abs_ecu",
+    "br_pipe_abs_in1",
+    "br_pipe_abs_in2"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "br-abs-ecu",
+   "years": [
+    1991,
+    1995
+   ],
+   "t": "ABS computer in the footwell",
+   "w": "It sits beside the engine computer on the passenger side.",
+   "parts": [
+    "br_abs_ecu"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-wheel-8893",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "First alloy wheel",
+   "w": "Seven broad rounded spokes, 14 x 5.5 inches.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-wheel-bbs14",
+   "years": [
+    1992,
+    1993
+   ],
+   "t": "BBS wheels",
+   "w": "Cross spokes, 14 x 6 inches, on the Black and Tan of 1992 and the Limited Edition of 1993.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "jalopnik.com",
+     "https://jalopnik.com/your-guide-to-every-special-edition-mazda-miata-ever-so-1675339097"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "br-wheel-steel",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Steel wheels",
+   "w": "Standard on the base car, 14 x 5.5 inches.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-wheel-15",
+   "years": [
+    1995,
+    1995
+   ],
+   "t": "15 inch BBS wheels",
+   "w": "On the M Edition of 1995.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_tyre_fl",
+    "br_tyre_fr",
+    "br_tyre_rl",
+    "br_tyre_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr"
+   ],
+   "src": [
+    [
+     "US M Edition leaflet 1995",
+     "https://archive.org/details/1_20261022_20261022_0731"
+    ],
+    [
+     "US M Edition leaflet 1996",
+     "https://archive.org/details/1996-mazda-miata-m-edition-leaflet.-usa.-part-no.-9999-92-5-fly-96-1"
+    ],
+    [
+     "US STO leaflet 1997",
+     "https://archive.org/details/1997-mazda-miata-sto-leaflet.-usa.-part-no.-9999-92-5-sto-97-1"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "bd-badge-9092",
+   "years": [
+    1990,
+    1992
+   ],
+   "t": "Mazda letters on the nose",
+   "w": "The round emblem came in 1993.",
+   "parts": [
+    "bd_badge_nose"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "bd-noseshield",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Open lock panel",
+   "w": "No plastic cover, the painted steel is in view.",
+   "parts": [
+    "bd_nose_shield"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "one"
+  },
+  {
+   "id": "bd-beams",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "No beams in the doors",
+   "w": "Side impact beams came in 1994.",
+   "parts": [
+    "bd_door_beam_l",
+    "bd_door_beam_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bd-trunk-lock-90",
+   "years": [
+    1990,
+    1991
+   ],
+   "t": "Trunk opens with the key only",
+   "w": "The release lever between the seats came in 1992.",
+   "parts": [
+    "bd_trunk_latch",
+    "bd_trunk_lock_rod",
+    "ca_release_trunk"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "gl-mirrors-manual",
+   "years": [
+    1990,
+    1992
+   ],
+   "t": "Mirrors set by hand",
+   "w": "Power mirrors came in 1993.",
+   "parts": [
+    "gl_mirror_actuator_l",
+    "gl_mirror_actuator_r",
+    "gl_mirror_motor_tilt_l",
+    "gl_mirror_motor_tilt_r",
+    "gl_mirror_motor_pan_l",
+    "gl_mirror_motor_pan_r",
+    "ca_switch_mirror",
+    "ca_mirror_pad",
+    "ca_mirror_selector"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gl-insidemirror",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Inside mirror glued to the glass",
+   "w": "From 1996 it is screwed to the windshield frame.",
+   "parts": [
+    "gl_inside_mirror_foot",
+    "gl_inside_mirror_case",
+    "gl_inside_mirror_glass",
+    "gl_windscreen",
+    "gl_windscreen_seal"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gl-visors",
+   "years": [
+    1990,
+    1994
+   ],
+   "t": "Folding sun visors",
+   "w": "Each is made of two halves.",
+   "parts": [
+    "gl_visor_l",
+    "gl_visor_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "gl-hardtop",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Hardtop",
+   "w": "Removable, in body color. Heated glass from 1992.",
+   "parts": [
+    "gl_hardtop_shell",
+    "gl_hardtop_glass",
+    "gl_hardtop_seal",
+    "gl_hardtop_latches"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "li-antenna",
+   "years": [
+    1990,
+    1991
+   ],
+   "t": "Fixed antenna",
+   "w": "A power antenna came as an option in 1992.",
+   "parts": [
+    "li_ant_base",
+    "li_ant_gasket",
+    "li_ant_nut",
+    "li_ant_mast_1",
+    "li_ant_mast_2",
+    "li_ant_mast_3",
+    "li_ant_mast_4",
+    "li_ant_tube",
+    "li_ant_drum",
+    "li_ant_motor",
+    "li_ant_cable",
+    "li_ant_bracket",
+    "li_ant_plug",
+    "li_ant_mast_fixed",
+    "li_ant_lead"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-90-dash",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Dash without a passenger air bag",
+   "w": "Black top pad above a flat panel. The dash with two air bags came in 1994.",
+   "parts": [
+    "ca_dash_pad",
+    "ca_dash_hole_cover",
+    "ca_dash_frame",
+    "ca_dash_bolts",
+    "ca_dash_lower_l",
+    "ca_dash_lower_c",
+    "ca_dash_lower_r",
+    "ca_dash_lower_e",
+    "ca_lower_panel",
+    "ca_dash_end_l",
+    "ca_dash_end_r",
+    "ca_dash_side_cover_l1",
+    "ca_dash_side_cover_l2",
+    "ca_dash_side_cover_r1",
+    "ca_dash_side_cover_r2",
+    "ca_duct_l",
+    "ca_duct_defrost_l",
+    "ca_duct_demist_l",
+    "ca_duct_r",
+    "ca_duct_defrost_r",
+    "ca_duct_demist_r",
+    "ca_duct_centre",
+    "ca_duct_defrost_hose",
+    "ca_dash_face",
+    "ca_airbag_pass_door",
+    "ca_airbag_pass_can",
+    "ca_airbag_pass_inflator",
+    "ca_airbag_pass_bag",
+    "ca_airbag_pass_bolts"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-90-tach",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Striped red zone in the tachometer",
+   "w": "Striped from 6500 rpm, solid from 7000. In 1996 it is only solid, from 7000.",
+   "parts": [
+    "ca_tach"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "ca-90-glove",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Longer glove box",
+   "w": "Set into the flat panel, with a small paddle latch.",
+   "parts": [
+    "ca_glove_box",
+    "ca_glove_latch",
+    "ca_glove_striker",
+    "ca_glove_screws"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "ca-cupholder",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Tray instead of cup holders",
+   "w": "With the ash tray in it.",
+   "parts": [
+    "ca_cup_holder",
+    "ca_console_tray",
+    "ca_ash_tray"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-radio-90",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "First type of radio",
+   "w": "Cassette with a small clock display. The CD player was a separate box below.",
+   "parts": [
+    "ca_radio",
+    "ca_radio_display",
+    "ca_radio_knob",
+    "ca_radio_buttons",
+    "ca_cd_player"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "tr-90-door",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "One-piece door panels",
+   "w": "The upright pull handle and the armrest are molded in. No pocket.",
+   "parts": [
+    "tr_door_card_l",
+    "tr_door_card_r",
+    "tr_door_board_l",
+    "tr_door_board_r",
+    "tr_door_armrest_l",
+    "tr_door_armrest_r",
+    "tr_door_armrest_screws_l",
+    "tr_door_armrest_screws_r",
+    "tr_door_handle_cup_l",
+    "tr_door_handle_cup_r",
+    "tr_door_speaker_grille_l",
+    "tr_door_speaker_grille_r",
+    "tr_door_pocket_l",
+    "tr_door_pocket_r"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-90-boot",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Bare trunk",
+   "w": "A mat on the floor, painted walls.",
+   "parts": [
+    "tr_boot_side_l",
+    "tr_boot_side_r",
+    "tr_boot_battery_cover",
+    "tr_boot_end_trim",
+    "tr_boot_mat"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "el-ecu-place",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Engine computer in the footwell",
+   "w": "Under the carpet on the passenger side, with 48 pins in two plugs. In 1996 it moved behind the seat.",
+   "parts": [
+    "el_ecu_case",
+    "el_ecu_lid",
+    "el_ecu_board",
+    "el_ecu_header",
+    "el_ecu_bracket",
+    "el_our_board",
+    "el_our_case",
+    "el_p_ecu_1",
+    "el_p_ecu_3",
+    "el_p_ecu_4",
+    "el_loom_f2",
+    "el_branch_f2",
+    "el_clips_f2",
+    "el_w_1d_1",
+    "el_w_1d_2",
+    "el_w_1d_3",
+    "el_w_1d_4",
+    "el_w_1i_1",
+    "el_w_1i_2",
+    "el_w_1i_3",
+    "el_w_1m_1",
+    "el_w_1m_2",
+    "el_w_1m_3",
+    "el_w_3b_1",
+    "el_w_3b_2",
+    "el_w_3b_3",
+    "el_w_3c_1",
+    "el_w_3c_2",
+    "el_w_3c_3",
+    "el_w_3d_1",
+    "el_w_3d_2",
+    "el_w_3d_3",
+    "el_w_3d_4",
+    "el_w_3d_5",
+    "el_w_3f_1",
+    "el_w_3f_2",
+    "el_w_3f_3",
+    "el_w_3f_4",
+    "el_w_3g_1",
+    "el_w_3g_2",
+    "el_w_3g_3",
+    "el_w_3h_1",
+    "el_w_3h_2",
+    "el_w_3h_3",
+    "el_w_3i_1",
+    "el_w_3i_2",
+    "el_w_3i_3",
+    "el_w_3i_4",
+    "el_w_3i_5",
+    "el_w_3j_1",
+    "el_w_3j_2",
+    "el_w_3j_3",
+    "el_w_3k_1",
+    "el_w_3k_2",
+    "el_w_3k_3",
+    "el_w_3l_1",
+    "el_w_3l_2",
+    "el_w_3l_3",
+    "el_w_3l_4",
+    "el_w_3n_1",
+    "el_w_3n_2",
+    "el_w_3n_3",
+    "el_w_3o_1",
+    "el_w_3o_2",
+    "el_w_3o_3",
+    "el_w_3o_4",
+    "el_w_3o_5",
+    "el_w_4e_1",
+    "el_w_4e_2",
+    "el_w_4e_3",
+    "el_w_4f_1",
+    "el_w_4f_2",
+    "el_w_4f_3",
+    "el_w_4g_1",
+    "el_w_4g_2",
+    "el_w_4g_3",
+    "el_w_4h_1",
+    "el_w_4h_2",
+    "el_w_4h_3",
+    "el_w_4l_1",
+    "el_w_4l_2",
+    "el_w_4l_3",
+    "el_w_4l_4",
+    "el_w_4n_1",
+    "el_w_4n_2",
+    "el_w_4n_3",
+    "el_w_4r_1",
+    "el_w_4r_2",
+    "el_w_4r_3"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ],
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ],
+    [
+     "Wiring diagrams 1991 and 1994-96"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-bag-90",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "First air bag system",
+   "w": "One bag, three crash sensors in the nose and one inside, with a separate backup power box.",
+   "parts": [
+    "el_bag_unit",
+    "el_p_bagu",
+    "el_p_bagp",
+    "el_bag_sensor_l",
+    "el_bag_sensor_c",
+    "el_bag_sensor_r",
+    "el_bag_sensor_in",
+    "el_bag_backup"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-bag-94",
+   "years": [
+    1994,
+    1994
+   ],
+   "t": "Three air bag sensors in the nose",
+   "w": "Two bags. From 1995 one box behind the dash does it all.",
+   "parts": [
+    "el_bag_unit",
+    "el_p_bagu",
+    "el_bag_sensor_l",
+    "el_bag_sensor_c",
+    "el_bag_sensor_r",
+    "el_bag_sensor_in"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "el-fuses-90",
+   "years": [
+    1990,
+    1990
+   ],
+   "t": "No trunk fuse box",
+   "w": "It came in 1992 with the power antenna and the heated window.",
+   "parts": [
+    "el_f_abs",
+    "el_mfb_body",
+    "el_mfb_cover",
+    "el_tfb_body",
+    "el_tfb_cover",
+    "el_f_defog",
+    "el_f_ant",
+    "el_p_tfb",
+    "el_loom_trunk"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-trunkfuse-91",
+   "years": [
+    1991,
+    1991
+   ],
+   "t": "No trunk fuse box",
+   "w": "It came in 1992 with the power antenna and the heated window.",
+   "parts": [
+    "el_tfb_body",
+    "el_tfb_cover",
+    "el_f_defog",
+    "el_f_ant",
+    "el_p_tfb"
+   ],
+   "src": [
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "co-r12",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Air conditioning with R-12",
+   "w": "From 1994 it uses R-134a, with other hoses and fittings.",
+   "parts": [
+    "co_ac_pulley",
+    "co_ac_clutch_bearing",
+    "co_ac_clutch_plate",
+    "co_ac_clutch_nut",
+    "co_ac_clutch_coil",
+    "co_ac_head_front",
+    "co_ac_seal",
+    "co_ac_cylinder",
+    "co_ac_rotor",
+    "co_ac_vane_1",
+    "co_ac_vane_2",
+    "co_ac_roller_bearings",
+    "co_ac_head_rear",
+    "co_ac_valve",
+    "co_ac_bolts",
+    "co_ac_mount_bolts",
+    "co_ac_clutch_lead",
+    "co_ac_bracket",
+    "co_ac_hose_discharge",
+    "co_ac_hose_suction",
+    "co_ac_pipe_discharge",
+    "co_ac_pipe_condenser_drier",
+    "co_ac_pipe_liquid",
+    "co_ac_pipe_suction",
+    "co_ac_switch",
+    "co_ac_clips",
+    "co_ac_grommet",
+    "co_condenser",
+    "co_drier",
+    "co_drier_bracket",
+    "co_drier_core",
+    "co_hose_upper",
+    "co_hose_lower_top",
+    "co_hose_lower",
+    "co_hose_heater_in",
+    "co_hose_heater_out",
+    "co_expansion_valve",
+    "co_expansion_bulb",
+    "co_evap_case_top"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Service manual set 1991-93",
+     "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ],
+    [
+     "Service manual set 1994",
+     "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "dr-lsd-viscous",
+   "years": [
+    1990,
+    1993
+   ],
+   "t": "Viscous limited slip differential",
+   "w": "Plates in thick silicone oil. The Torsen type followed in 1994.",
+   "parts": [
+    "dr_diff_case",
+    "dr_spider_gear_f",
+    "dr_spider_washer_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_b",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_side_gear_l",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_r",
+    "op_vlsd_case",
+    "op_vlsd_hub",
+    "op_vlsd_plates"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-1989 (1990 car)",
+     "https://archive.org/details/0_20261020_20261020_1637"
+    ],
+    [
+     "Mazda US brochure 8-1991 (1992 car)",
+     "https://archive.org/details/1_20261020_20261020_1938"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "dr-lsd-torsen",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Torsen limited slip differential",
+   "w": "Worm wheels in a slotted case.",
+   "parts": [
+    "dr_diff_case",
+    "dr_spider_gear_f",
+    "dr_spider_washer_f",
+    "dr_spider_gear_b",
+    "dr_spider_washer_b",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_side_gear_l",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_r",
+    "dr_torsen_case",
+    "dr_torsen_worms",
+    "dr_torsen_wheels"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Mazda US brochure 7-1994 (1995 car)",
+     "https://archive.org/details/1_20261022_20261022_0734"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "gb-automatic",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Automatic gearbox",
+   "w": "Four speeds.",
+   "parts": [
+    "gb_clutch_cover",
+    "gb_clutch_bolts",
+    "gb_diaphragm",
+    "gb_fulcrum_rings",
+    "gb_pressure_plate",
+    "gb_clutch_straps",
+    "gb_disc_lining_f",
+    "gb_disc_lining_r",
+    "gb_disc_plate",
+    "gb_disc_hub",
+    "gb_disc_spring_1",
+    "gb_disc_spring_2",
+    "gb_disc_spring_3",
+    "gb_disc_spring_4",
+    "gb_disc_spring_5",
+    "gb_disc_spring_6",
+    "gb_release_race",
+    "gb_release_collar",
+    "gb_fork",
+    "gb_fork_spring",
+    "gb_fork_stud",
+    "gb_fork_boot",
+    "gb_cm_body",
+    "gb_cm_nuts",
+    "gb_cm_gasket",
+    "gb_cm_piston",
+    "gb_cm_cups",
+    "gb_cm_spring",
+    "gb_cm_ring",
+    "gb_cm_rod",
+    "gb_cm_pin",
+    "gb_cm_boot",
+    "gb_cm_reservoir",
+    "gb_cm_clamp",
+    "gb_cm_fluid",
+    "gb_cm_cap",
+    "gb_line_body",
+    "gb_line_hose",
+    "gb_line_bracket",
+    "gb_line_gearbox",
+    "gb_slave_body",
+    "gb_slave_bolts",
+    "gb_slave_piston",
+    "gb_slave_cup",
+    "gb_slave_spring",
+    "gb_slave_rod",
+    "gb_slave_boot",
+    "gb_slave_bleeder",
+    "gb_slave_ball",
+    "gb_case",
+    "gb_bell_bolts",
+    "gb_bell_dowels",
+    "gb_front_cover",
+    "gb_front_cover_bolts",
+    "gb_front_gasket",
+    "gb_input_seal",
+    "gb_input_shim",
+    "gb_counter_front_shim",
+    "gb_bearing_housing",
+    "gb_case_gasket_f",
+    "gb_mid_housing",
+    "gb_mid_gasket",
+    "gb_case_bolts",
+    "gb_case_dowels",
+    "gb_extension",
+    "gb_tail_bracket",
+    "gb_tail_bracket_bolts",
+    "gb_tail_bush",
+    "gb_output_seal",
+    "gb_vent",
+    "gb_filler_plug",
+    "gb_drain_plug",
+    "gb_input_shaft",
+    "gb_input_bearing",
+    "gb_input_bearing_ring",
+    "gb_input_ring",
+    "gb_pilot_needles",
+    "gb_mainshaft",
+    "gb_centre_bearing",
+    "gb_centre_shim",
+    "gb_rear_bearing",
+    "gb_countershaft",
+    "gb_counter_brg_front",
+    "gb_counter_brg_centre",
+    "gb_counter_brg_rear",
+    "gb_counter_front_ring",
+    "gb_counter_brg_ring",
+    "gb_counter_shim",
+    "gb_counter_nut",
+    "gb_counter_spacer",
+    "gb_counter_spacer_f",
+    "gb_main_nut",
+    "gb_washer1",
+    "gb_washer_r",
+    "gb_bearing_cover",
+    "gb_bearing_cover_bolts",
+    "gb_thrust_washer",
+    "gb_thrust_ball",
+    "gb_c_washers_f",
+    "gb_c_washers_r",
+    "gb_c_retainer_f",
+    "gb_c_retainer_r",
+    "gb_rear_washer",
+    "gb_rear_ring",
+    "gb_gear1",
+    "gb_gear2",
+    "gb_gear3",
+    "gb_gear5",
+    "gb_counter5",
+    "gb_gear_r",
+    "gb_counter_rev",
+    "gb_idler",
+    "gb_idler_bush",
+    "gb_idler_shaft",
+    "gb_idler_washers",
+    "gb_idler_bolt",
+    "gb_needles1",
+    "gb_needles2",
+    "gb_needles3",
+    "gb_needles5",
+    "gb_needles_r",
+    "gb_race1",
+    "gb_race_r",
+    "gb_hub_12",
+    "gb_sleeve_12",
+    "gb_keys_12",
+    "gb_key_springs_12",
+    "gb_hub_34",
+    "gb_sleeve_34",
+    "gb_keys_34",
+    "gb_key_springs_34",
+    "gb_hub_5r",
+    "gb_sleeve_5r",
+    "gb_keys_5r",
+    "gb_key_springs_5r",
+    "gb_ring1",
+    "gb_ring3",
+    "gb_ring4",
+    "gb_ring5",
+    "gb_ring_r",
+    "gb_ring2",
+    "gb_ring2_cone",
+    "gb_ring2_inner",
+    "gb_hub34_ring",
+    "gb_rail_12",
+    "gb_fork_12",
+    "gb_gate_12",
+    "gb_pins_12",
+    "gb_detent_plug_12",
+    "gb_detent_spring_12",
+    "gb_detent_seat_12",
+    "gb_detent_ball_12",
+    "gb_rail_34",
+    "gb_fork_34",
+    "gb_gate_34",
+    "gb_pins_34",
+    "gb_detent_plug_34",
+    "gb_detent_spring_34",
+    "gb_detent_seat_34",
+    "gb_detent_ball_34",
+    "gb_rail_5r",
+    "gb_fork_5r",
+    "gb_gate_5r",
+    "gb_pins_5r",
+    "gb_detent_plug_5r",
+    "gb_detent_spring_5r",
+    "gb_detent_seat_5r",
+    "gb_detent_ball_5r",
+    "gb_detent_lower_5r",
+    "gb_interlock_pins",
+    "gb_interlock_rail_pin",
+    "gb_rail_spring_5r",
+    "gb_rail_clip_5r",
+    "gb_lever",
+    "gb_lever_pins",
+    "gb_seat",
+    "gb_wave_washer",
+    "gb_lever_retainer",
+    "gb_lever_bolts",
+    "gb_lever_boot",
+    "gb_lever_ring",
+    "gb_turret",
+    "gb_turret_bridge",
+    "gb_turret_bolts",
+    "gb_select_lock",
+    "gb_rod",
+    "gb_rod_finger",
+    "gb_rod_cup",
+    "gb_rod_bushes",
+    "gb_rod_seals",
+    "gb_switch_neutral",
+    "gb_switch_reverse",
+    "gb_speedo_drive",
+    "gb_speedo_rings",
+    "gb_speedo_ball",
+    "gb_speedo_driven",
+    "gb_speedo_sleeve",
+    "gb_speedo_bolt",
+    "gb_turret_cover",
+    "gb_turret_cover_gasket",
+    "gb_turret_cover_bolts",
+    "gb_lever_damper",
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts",
+    "gb_at_assembly",
+    "ca_at_selector"
+   ],
+   "src": [
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "Mazda US brochure 12-1990 (1991 car)",
+     "https://archive.org/details/1991-mazda-miata-brochure.-usa-12-1990.-part-no.-9999-92-0115-91-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "tr-lowback",
+   "years": [
+    1995,
+    1995
+   ],
+   "t": "Low seats",
+   "w": "The M Edition of 1995 has leather seats that end at shoulder height.",
+   "parts": [
+    "tr_seat_cover_back_l",
+    "tr_seat_cover_back_r",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_back_r",
+    "tr_seat_frame_back_l",
+    "tr_seat_frame_back_r",
+    "tr_headrest_speaker_out_l",
+    "tr_headrest_speaker_out_r",
+    "tr_headrest_speaker_in_l",
+    "tr_headrest_speaker_in_r"
+   ],
+   "src": [
+    [
+     "US M Edition leaflet 1995",
+     "https://archive.org/details/1_20261022_20261022_0731"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "bd-hood",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New front with fixed headlamps",
+   "w": "No pop-up lamps. New hood, fenders and nose with an oval mouth. One clear lamp unit on each side, one bulb for low and high beam.",
+   "parts": [
+    "bd_hood_skin",
+    "bd_hood_frame",
+    "bd_hood_hinge_arm_l",
+    "bd_hood_hinge_arm_r",
+    "bd_hood_hinge_base_l",
+    "bd_hood_hinge_base_r",
+    "bd_hood_striker",
+    "bd_hood_prop",
+    "bd_hood_prop_clip",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_bumper_cover_f",
+    "bd_nose_shield",
+    "bd_mouth_post_l",
+    "bd_mouth_post_r",
+    "bd_mouth_grille",
+    "li_turn_bulb_l",
+    "li_turn_bulb_park_l",
+    "li_turn_bulb_park_r",
+    "li_turn_bulb_r",
+    "li_turn_bulb_turn_l",
+    "li_turn_bulb_turn_r",
+    "li_turn_housing_l",
+    "li_turn_housing_r",
+    "li_turn_lens_l",
+    "li_turn_lens_r",
+    "li_turn_screws_l",
+    "li_turn_screws_r",
+    "li_turn_socket_l",
+    "li_turn_socket_r",
+    "li_head_lens_l",
+    "li_head_lens_r",
+    "li_head_housing_l",
+    "li_head_housing_r",
+    "li_head_reflector_l",
+    "li_head_reflector_r",
+    "li_head_bulb_l",
+    "li_head_bulb_r",
+    "li_hl_aim_nuts_l",
+    "li_hl_aim_nuts_r",
+    "li_hl_aim_screws_l",
+    "li_hl_aim_screws_r",
+    "li_hl_armature_l",
+    "li_hl_armature_r",
+    "li_hl_bezel_l",
+    "li_hl_bezel_r",
+    "li_hl_bezel_screws_l",
+    "li_hl_bezel_screws_r",
+    "li_hl_boot_l",
+    "li_hl_boot_r",
+    "li_hl_bracket_bolts_l",
+    "li_hl_bracket_bolts_r",
+    "li_hl_bracket_l",
+    "li_hl_bracket_r",
+    "li_hl_brushes_l",
+    "li_hl_brushes_r",
+    "li_hl_bucket_l",
+    "li_hl_bucket_r",
+    "li_hl_cam_switch_l",
+    "li_hl_cam_switch_r",
+    "li_hl_capsule_l",
+    "li_hl_capsule_r",
+    "li_hl_crank_l",
+    "li_hl_crank_r",
+    "li_hl_deflector_front_l",
+    "li_hl_deflector_front_r",
+    "li_hl_deflector_rear_l",
+    "li_hl_deflector_rear_r",
+    "li_hl_fil_high_l",
+    "li_hl_fil_high_r",
+    "li_hl_fil_low_l",
+    "li_hl_fil_low_r",
+    "li_hl_frame_l",
+    "li_hl_frame_r",
+    "li_hl_gear_cover_l",
+    "li_hl_gear_cover_r",
+    "li_hl_gearcase_l",
+    "li_hl_gearcase_r",
+    "li_hl_knob_l",
+    "li_hl_knob_r",
+    "li_hl_lens_l",
+    "li_hl_lens_r",
+    "li_hl_link_l",
+    "li_hl_link_pin_l",
+    "li_hl_link_pin_r",
+    "li_hl_link_r",
+    "li_hl_motor_bolts_l",
+    "li_hl_motor_bolts_r",
+    "li_hl_motor_can_l",
+    "li_hl_motor_can_r",
+    "li_hl_motor_magnets_l",
+    "li_hl_motor_magnets_r",
+    "li_hl_motor_plug_l",
+    "li_hl_motor_plug_r",
+    "li_hl_motor_relay_l",
+    "li_hl_motor_relay_r",
+    "li_hl_pivots_l",
+    "li_hl_pivots_r",
+    "li_hl_reflector_l",
+    "li_hl_reflector_r",
+    "li_hl_ring_l",
+    "li_hl_ring_r",
+    "li_hl_ring_screws_l",
+    "li_hl_ring_screws_r",
+    "li_hl_spring_l",
+    "li_hl_spring_r",
+    "li_hl_stop_l",
+    "li_hl_stop_r",
+    "li_hl_terminals_l",
+    "li_hl_terminals_r",
+    "li_hl_wheel_l",
+    "li_hl_wheel_r",
+    "bd_lid_frame_l",
+    "bd_lid_frame_r",
+    "bd_lid_l",
+    "bd_lid_r",
+    "bd_retainer_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bd-nose-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Second front with twin headlamps",
+   "w": "Wider mouth with a sharper upper edge. Low and high beam have a bulb each, behind one clear cover.",
+   "parts": [
+    "bd_bumper_cover_f",
+    "bd_nose_shield",
+    "bd_mouth_post_l",
+    "bd_mouth_post_r",
+    "bd_mouth_grille",
+    "li_turn_bulb_l",
+    "li_turn_bulb_park_l",
+    "li_turn_bulb_park_r",
+    "li_turn_bulb_r",
+    "li_turn_bulb_turn_l",
+    "li_turn_bulb_turn_r",
+    "li_turn_housing_l",
+    "li_turn_housing_r",
+    "li_turn_lens_l",
+    "li_turn_lens_r",
+    "li_turn_screws_l",
+    "li_turn_screws_r",
+    "li_turn_socket_l",
+    "li_turn_socket_r",
+    "li_head_lens_l",
+    "li_head_lens_r",
+    "li_head_housing_l",
+    "li_head_housing_r",
+    "li_head_reflector_l",
+    "li_head_reflector_r",
+    "li_head_projector_l",
+    "li_head_projector_r",
+    "li_head_bulb_low_l",
+    "li_head_bulb_low_r",
+    "li_head_bulb_high_l",
+    "li_head_bulb_high_r"
+   ],
+   "src": [
+    [
+     "Mazda Japan brochure 11-2000",
+     "https://archive.org/details/2001-mazda-roadster-brochure.-japan-11-2000.-39-krsl-0011-ta-00"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bd-doors",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New doors",
+   "w": "A crease above mid height and an outer handle set in a drop-shaped bowl.",
+   "parts": [
+    "bd_door_skin_l",
+    "bd_door_skin_r",
+    "bd_door_shell_l",
+    "bd_door_shell_r",
+    "bd_door_beam_l",
+    "bd_door_beam_r",
+    "bd_door_handle_crank_l",
+    "bd_door_handle_crank_r",
+    "bd_door_handle_gasket_l",
+    "bd_door_handle_gasket_r",
+    "bd_door_handle_l",
+    "bd_door_handle_lever_l",
+    "bd_door_handle_lever_r",
+    "bd_door_handle_nuts_l",
+    "bd_door_handle_nuts_r",
+    "bd_door_handle_r",
+    "bd_door_handle_rod_l",
+    "bd_door_handle_rod_r",
+    "bd_door_lock_l",
+    "bd_door_lock_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bd-quarter",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New tail",
+   "w": "Higher and shorter, with a lip on the trunk lid and the plate in a deep recess.",
+   "parts": [
+    "bd_quarter_l",
+    "bd_quarter_r",
+    "bd_rear_deck",
+    "bd_trunk_skin",
+    "bd_trunk_frame",
+    "bd_bumper_cover_r"
+   ],
+   "src": [
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "li-tail-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "One-piece tail lamps",
+   "w": "Oval, red, with a round amber turn signal and a clear reverse lamp.",
+   "parts": [
+    "li_rear_bulb_rev_fil_l",
+    "li_rear_bulb_rev_fil_r",
+    "li_rear_bulb_rev_l",
+    "li_rear_bulb_rev_r",
+    "li_rear_bulb_stop_l",
+    "li_rear_bulb_stop_r",
+    "li_rear_bulb_stop_stop_l",
+    "li_rear_bulb_stop_stop_r",
+    "li_rear_bulb_stop_tail_l",
+    "li_rear_bulb_stop_tail_r",
+    "li_rear_bulb_turn_fil_l",
+    "li_rear_bulb_turn_fil_r",
+    "li_rear_bulb_turn_l",
+    "li_rear_bulb_turn_r",
+    "li_rear_carrier_l",
+    "li_rear_carrier_r",
+    "li_rear_gasket_l",
+    "li_rear_gasket_r",
+    "li_rear_housing_l",
+    "li_rear_housing_r",
+    "li_rear_lens_l",
+    "li_rear_lens_r",
+    "li_rear_nuts_l",
+    "li_rear_nuts_r",
+    "li_rear_rev_socket_l",
+    "li_rear_rev_socket_r",
+    "li_rear_seal_l",
+    "li_rear_seal_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "li-tail-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "One-piece tail lamps",
+   "w": "Oval, red. The turn signal is a clear round window with an amber bulb.",
+   "parts": [
+    "li_rear_bulb_rev_fil_l",
+    "li_rear_bulb_rev_fil_r",
+    "li_rear_bulb_rev_l",
+    "li_rear_bulb_rev_r",
+    "li_rear_bulb_stop_l",
+    "li_rear_bulb_stop_r",
+    "li_rear_bulb_stop_stop_l",
+    "li_rear_bulb_stop_stop_r",
+    "li_rear_bulb_stop_tail_l",
+    "li_rear_bulb_stop_tail_r",
+    "li_rear_bulb_turn_fil_l",
+    "li_rear_bulb_turn_fil_r",
+    "li_rear_bulb_turn_l",
+    "li_rear_bulb_turn_r",
+    "li_rear_carrier_l",
+    "li_rear_carrier_r",
+    "li_rear_gasket_l",
+    "li_rear_gasket_r",
+    "li_rear_housing_l",
+    "li_rear_housing_r",
+    "li_rear_lens_l",
+    "li_rear_lens_r",
+    "li_rear_nuts_l",
+    "li_rear_nuts_r",
+    "li_rear_rev_socket_l",
+    "li_rear_rev_socket_r",
+    "li_rear_seal_l",
+    "li_rear_seal_r"
+   ],
+   "src": [
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "li-fog-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Fog lamps",
+   "w": "Standard, in deep pockets at both ends of the nose.",
+   "parts": [
+    "li_fog_bracket_l",
+    "li_fog_bracket_r",
+    "li_fog_bulb_fil_l",
+    "li_fog_bulb_fil_r",
+    "li_fog_bulb_l",
+    "li_fog_bulb_r",
+    "li_fog_housing_l",
+    "li_fog_housing_r",
+    "li_fog_lens_l",
+    "li_fog_lens_r",
+    "li_fog_reflector_l",
+    "li_fog_reflector_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "li-fog-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Fog lamps",
+   "w": "Round, in the corners of the nose.",
+   "parts": [
+    "li_fog_bracket_l",
+    "li_fog_bracket_r",
+    "li_fog_bulb_fil_l",
+    "li_fog_bulb_fil_r",
+    "li_fog_bulb_l",
+    "li_fog_bulb_r",
+    "li_fog_housing_l",
+    "li_fog_housing_r",
+    "li_fog_lens_l",
+    "li_fog_lens_r",
+    "li_fog_reflector_l",
+    "li_fog_reflector_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "bd-badge-nose",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Winged M on the nose",
+   "w": "In chrome, with new lettering on the trunk lid.",
+   "parts": [
+    "bd_badge_nose",
+    "bd_badge_miata",
+    "bd_badge_mazda"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "nb-li-antenna",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Antenna on the left rear deck",
+   "w": "On the older car it stands at the right.",
+   "parts": [
+    "li_ant_base",
+    "li_ant_bracket",
+    "li_ant_cable",
+    "li_ant_drum",
+    "li_ant_gasket",
+    "li_ant_mast_1",
+    "li_ant_mast_2",
+    "li_ant_mast_3",
+    "li_ant_mast_4",
+    "li_ant_motor",
+    "li_ant_nut",
+    "li_ant_plug",
+    "li_ant_tube"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bd-trunk-opener",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Electric trunk opener",
+   "w": "On cars with a remote key.",
+   "parts": [
+    "bd_trunk_latch",
+    "bd_trunk_actuator"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ],
+    [
+     "mellens.net",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2001_wiring.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "bd-trunk-handle",
+   "years": [
+    2002,
+    2005
+   ],
+   "t": "Release handle inside the trunk",
+   "w": "So that nobody can be locked in.",
+   "parts": [
+    "new",
+    "bd_trunk_escape_handle"
+   ],
+   "src": [
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_interior_trim.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "sh-whole",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Flat trunk floor",
+   "w": "The spare wheel and the battery sit low under a flat floor. The trunk is fully lined.",
+   "parts": [
+    "sh_apron_l",
+    "sh_apron_r",
+    "sh_apron_upper_l",
+    "sh_apron_upper_r",
+    "sh_lamp_bracket_l",
+    "sh_lamp_bracket_r",
+    "sh_rad_support",
+    "sh_bonnet_stop_l",
+    "sh_bonnet_stop_r",
+    "sh_front_member",
+    "sh_bumper_bracket_l",
+    "sh_bumper_bracket_r",
+    "sh_bumper_bracket_r_l",
+    "sh_bumper_bracket_r_r",
+    "sh_latch_stay",
+    "sh_quarter_inner_l",
+    "sh_quarter_inner_r",
+    "sh_tail_panel",
+    "sh_tail_gusset_l",
+    "sh_tail_gusset_r",
+    "sh_jack_pocket",
+    "sh_floor_rear",
+    "sh_floor_side_l",
+    "sh_floor_side_r",
+    "tr_boot_battery_cover",
+    "tr_boot_end_trim",
+    "tr_boot_mat",
+    "tr_boot_side_l",
+    "tr_boot_side_r",
+    "tr_spare_cover",
+    "tr_spare_rim",
+    "tr_spare_tyre",
+    "el_batt_case",
+    "el_batt_cell_1",
+    "el_batt_cell_2",
+    "el_batt_cell_3",
+    "el_batt_cell_4",
+    "el_batt_cell_5",
+    "el_batt_cell_6",
+    "el_batt_lid",
+    "el_batt_post_pos",
+    "el_batt_clamp_pos",
+    "el_batt_post_neg",
+    "el_batt_clamp_neg",
+    "el_batt_cover_pos",
+    "el_batt_tray",
+    "el_batt_holddown",
+    "el_batt_vent",
+    "el_batt_bracket",
+    "el_batt_cable_neg"
+   ],
+   "src": [
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "Mazda German brochure 4-1999",
+     "https://archive.org/details/1999-mazda-mx-5-brochure.-april-1999.-09009902-01"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "Mazda workshop manual and parts catalogue 1990",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "sh-stiff-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Stiffer body",
+   "w": "More steel at the tunnel, behind the seats and in the sills. Mazda states 22 % more resistance to twisting.",
+   "parts": [
+    "sh_sill_reinf_l",
+    "sh_sill_reinf_r",
+    "sh_tunnel_gusset",
+    "sh_tunnel_gusset_rear"
+   ],
+   "src": [
+    [
+     "Mazda UK brochure 5-2001 p. 21 (22 %)",
+     "https://archive.org/details/2001-mazda-mx-5-brochure.-uk-5-2001-00"
+    ],
+    [
+     "en.wikipedia.org",
+     "https://en.wikipedia.org/wiki/Mazda_MX-5_(NB"
+    ],
+    [
+     "autoblog.com",
+     "https://www.autoblog.com/buy/2001-Mazda-MX_5+Miata/review/"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "nb-sh-cockpit-brace",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "No bar behind the seats",
+   "w": "The steel tube of 1994-97 is gone.",
+   "parts": [
+    "sh_cockpit_brace"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "sh-tower-brace",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Bar between the front spring towers",
+   "w": "Over the engine, on cars with the sport suspension.",
+   "parts": [
+    "sh_tower_f_l",
+    "sh_tower_f_r",
+    "su_tower_brace"
+   ],
+   "src": [
+    [
+     "Mazda US 10th Anniversary brochure E-991T",
+     "https://archive.org/details/1999-mazda-mx-5-miata-10th-anniversary-model-brochure.-usa.-nb-nac.-e-991-t-1"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_front_suspension.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "sh-undertray",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Plastic tray under the nose",
+   "w": "One flat sheet from the nose to the front subframe.",
+   "parts": [
+    "sh_under_cover",
+    "sh_splash_engine",
+    "sh_splash_shield_r_l",
+    "sh_splash_shield_r_r",
+    "sh_liner_f_l",
+    "sh_liner_f_r"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gl-top-rear-window",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Rear window of heated glass",
+   "w": "Fixed in the top and folds down with it. The older car has a plastic window with a zipper.",
+   "parts": [
+    "gl_top_window",
+    "gl_top_window_border",
+    "gl_top_cloth_rear",
+    "gl_top_window_wires",
+    "el_p_top_defogger",
+    "gl_top_zip_slider",
+    "gl_top_zip_tapes",
+    "gl_top_zip_tapes_upper",
+    "gl_top_zip_teeth",
+    "gl_top_zip_teeth_upper",
+    "gl_top_window_upper",
+    "gl_top_window_border_upper"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "gl-top-latch-early",
+   "years": [
+    1999,
+    2002
+   ],
+   "t": "Top latches with a long lever",
+   "w": "With a separate lock button.",
+   "parts": [
+    "gl_top_latch_base_l",
+    "gl_top_latch_base_r",
+    "gl_top_latch_hook_l",
+    "gl_top_latch_hook_r",
+    "gl_top_latch_lever_l",
+    "gl_top_latch_lever_r",
+    "gl_top_striker_l",
+    "gl_top_striker_r",
+    "gl_top_pull"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gl-top-latch-late",
+   "years": [
+    2003,
+    2005
+   ],
+   "t": "Shorter top latches",
+   "w": "From about November 2002 on, with other strikers on the windshield frame.",
+   "parts": [
+    "gl_top_latch_base_l",
+    "gl_top_latch_base_r",
+    "gl_top_latch_hook_l",
+    "gl_top_latch_hook_r",
+    "gl_top_latch_lever_l",
+    "gl_top_latch_lever_r",
+    "gl_top_striker_l",
+    "gl_top_striker_r",
+    "gl_top_pull"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "gl-regulator",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New window lifters",
+   "w": "Power on most cars.",
+   "parts": [
+    "gl_regulator_adjusters_l",
+    "gl_regulator_adjusters_r",
+    "gl_regulator_cable_down_l",
+    "gl_regulator_cable_down_r",
+    "gl_regulator_cable_up_l",
+    "gl_regulator_cable_up_r",
+    "gl_regulator_carrier_l",
+    "gl_regulator_carrier_r",
+    "gl_regulator_drum_cover_l",
+    "gl_regulator_drum_cover_r",
+    "gl_regulator_drum_l",
+    "gl_regulator_drum_r",
+    "gl_regulator_pulley_bottom_l",
+    "gl_regulator_pulley_bottom_r",
+    "gl_regulator_pulley_top_l",
+    "gl_regulator_pulley_top_r",
+    "gl_regulator_rail_l",
+    "gl_regulator_rail_r",
+    "gl_regulator_wire_l",
+    "gl_regulator_wire_r",
+    "gl_window_motor_armature_l",
+    "gl_window_motor_armature_r",
+    "gl_window_motor_l",
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_wheel_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "gl-crank",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Window cranks",
+   "w": "On the base car without the power package.",
+   "parts": [
+    "gl_window_motor_armature_l",
+    "gl_window_motor_armature_r",
+    "gl_window_motor_l",
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_wheel_r",
+    "tr_window_switch",
+    "tr_window_rocker_l",
+    "tr_window_rocker_r",
+    "gl_window_crank_l",
+    "gl_window_crank_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "gl-mirrors",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Rounder mirrors",
+   "w": "In body color, on a foot at the corner of the door.",
+   "parts": [
+    "gl_mirror_actuator_l",
+    "gl_mirror_actuator_r",
+    "gl_mirror_base_l",
+    "gl_mirror_base_r",
+    "gl_mirror_glass_l",
+    "gl_mirror_glass_r",
+    "gl_mirror_housing_l",
+    "gl_mirror_housing_r",
+    "gl_mirror_motor_pan_l",
+    "gl_mirror_motor_pan_r",
+    "gl_mirror_motor_tilt_l",
+    "gl_mirror_motor_tilt_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-pistons",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Higher compression",
+   "w": "9.5 to 1. The engine of 1996-97 has 9.0.",
+   "parts": [
+    "bk_piston_1",
+    "bk_piston_2",
+    "bk_piston_3",
+    "bk_piston_4"
+   ],
+   "src": [
+    [
+     "1999-2000 engine data",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1999_2000_engine.pdf"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-pistons",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Higher compression",
+   "w": "10.0 to 1, the turbo engine 9.5. The engine of 1996-97 has 9.0.",
+   "parts": [
+    "bk_piston_1",
+    "bk_piston_2",
+    "bk_piston_3",
+    "bk_piston_4"
+   ],
+   "src": [
+    [
+     "1999-2000 engine data",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1999_2000_engine.pdf"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "bk-support-plate",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Plate that ties the crank bearings",
+   "w": "One ladder-shaped plate under the crankshaft, with its own oil pan.",
+   "parts": [
+    "bk_main_cap_1",
+    "bk_main_cap_2",
+    "bk_main_cap_3",
+    "bk_main_cap_4",
+    "bk_main_cap_5",
+    "bk_main_bolts_1",
+    "bk_main_bolts_2",
+    "bk_main_bolts_3",
+    "bk_main_bolts_4",
+    "bk_main_bolts_5",
+    "bk_baffle",
+    "bk_support_plate",
+    "bk_pan",
+    "bk_pan_bolts",
+    "bk_pan_seal_f",
+    "bk_pan_seal_r",
+    "bk_pickup",
+    "bk_pickup_gasket"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_lubrication.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-head-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New cylinder head",
+   "w": "Straighter, higher intake ports and new camshafts.",
+   "parts": [
+    "hd_head",
+    "hd_head_gasket",
+    "hd_cam_in",
+    "hd_cam_ex"
+   ],
+   "src": [
+    [
+     "1999-2000 engine data",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1999_2000_engine.pdf"
+    ],
+    [
+     "Mazda German brochure 4-1999",
+     "https://archive.org/details/1999-mazda-mx-5-brochure.-april-1999.-09009902-01"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_overhaul.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-tappets",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Solid tappets",
+   "w": "With a small disc on top that sets the play. The older engine has tappets filled with oil that set themselves.",
+   "parts": [
+    "hd_lifter_ex_1a",
+    "hd_lifter_ex_1b",
+    "hd_lifter_ex_2a",
+    "hd_lifter_ex_2b",
+    "hd_lifter_ex_3a",
+    "hd_lifter_ex_3b",
+    "hd_lifter_ex_4a",
+    "hd_lifter_ex_4b",
+    "hd_lifter_in_1a",
+    "hd_lifter_in_1b",
+    "hd_lifter_in_2a",
+    "hd_lifter_in_2b",
+    "hd_lifter_in_3a",
+    "hd_lifter_in_3b",
+    "hd_lifter_in_4a",
+    "hd_lifter_in_4b",
+    "hd_shim_*"
+   ],
+   "src": [
+    [
+     "1999-2000 engine data",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1999_2000_engine.pdf"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_overhaul.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-phaser",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Variable intake cam",
+   "w": "Oil pressure turns the intake camshaft a little against its wheel. A valve at the front of the engine steers it. Not on the turbo engine.",
+   "parts": [
+    "hd_cam_pulley_in",
+    "hd_cam_pulley_bolt_in",
+    "hd_phaser",
+    "hd_phaser_cap",
+    "new",
+    "hd_ocv",
+    "hd_ocv_pipe_feed",
+    "hd_ocv_pipe_return",
+    "el_p_ocv",
+    "hd_head",
+    "hd_head_gasket",
+    "hd_cam_in",
+    "hd_cam_ex"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_overhaul.pdf"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-cam-sensor",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Cam sensor at the front",
+   "w": "A small sensor on the cam cover instead of the one driven by the camshaft at the rear.",
+   "parts": [
+    "hd_cas",
+    "hd_cas_bolt",
+    "hd_cas_cap",
+    "hd_cas_cap_bolt_l",
+    "hd_cas_cap_bolt_r",
+    "hd_cas_drive",
+    "hd_cas_oring",
+    "hd_cam_sensor",
+    "hd_cam_plug_rear",
+    "bk_crank_sensor",
+    "bk_trigger_wheel",
+    "bk_pulley"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-cam-cover-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New cam cover",
+   "w": "Two raised humps with the letters DOHC 16-VALVE and MAZDA.",
+   "parts": [
+    "hd_cam_cover",
+    "hd_cover_gasket"
+   ],
+   "src": [
+    [
+     "1999-2000 engine data",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1999_2000_engine.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "hd-cam-cover-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "New cam cover",
+   "w": "With a bulge over the variable cam wheel and places for two coils.",
+   "parts": [
+    "hd_cam_cover",
+    "hd_cover_gasket",
+    "hd_cover_baffle_ex",
+    "hd_cover_baffle_in",
+    "hd_cover_baffle_mid"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-manifold-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Intake manifold with two lengths",
+   "w": "Flaps switch between long and short pipes, so the engine pulls well at low and at high speed.",
+   "parts": [
+    "in_manifold",
+    "in_manifold_gasket",
+    "in_manifold_bolts",
+    "in_manifold_brace",
+    "in_manifold_brace_bolts",
+    "in_vics_can",
+    "in_vics_valve",
+    "in_vics_shaft"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-manifold-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Intake manifold with tumble plates",
+   "w": "Plates near the ports swirl the air while the engine is cold. Not on the turbo engine.",
+   "parts": [
+    "in_manifold",
+    "in_manifold_gasket",
+    "in_manifold_bolts",
+    "in_manifold_brace",
+    "in_manifold_brace_bolts",
+    "in_vtcs_can",
+    "in_vtcs_valve",
+    "in_vtcs_shaft"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_intake_air_system.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-fuel-rail-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "No fuel return",
+   "w": "The pressure regulator sits in the tank. One fuel line leads to the engine, none leads back.",
+   "parts": [
+    "in_rail",
+    "in_rail_bolts",
+    "in_fpr",
+    "in_fpr_diaphragm",
+    "in_fpr_spring",
+    "in_fpr_valve",
+    "in_rail_damper",
+    "in_hose_fuel_return",
+    "in_hose_fpr",
+    "in_hose_prc_manifold",
+    "in_prc",
+    "ex_pump_plate",
+    "ex_pump_gasket",
+    "ex_pump_screws",
+    "ex_pump_carrier",
+    "ex_pump_case",
+    "ex_pump_base",
+    "ex_pump_magnets",
+    "ex_pump_cap",
+    "ex_pump_rotor",
+    "ex_pump_impeller",
+    "ex_pump_strainer",
+    "ex_pump_cushion",
+    "ex_pump_wires",
+    "ex_sender_body",
+    "ex_sender_card",
+    "ex_sender_float",
+    "ex_line_return",
+    "ex_hose_pump_return",
+    "ex_hose_rail_return"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ]
+   ],
+   "sure": "one"
+  },
+  {
+   "id": "in-coils-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Coil pack with four towers",
+   "w": "At the rear of the head, with the igniters inside.",
+   "parts": [
+    "in_coil_14",
+    "in_coil_14_core",
+    "in_coil_14_igniter",
+    "in_coil_14_primary",
+    "in_coil_14_secondary",
+    "in_coil_23",
+    "in_coil_23_core",
+    "in_coil_23_igniter",
+    "in_coil_23_primary",
+    "in_coil_23_secondary",
+    "in_coil_bracket"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-coils-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Two coils on the plugs",
+   "w": "They sit on plugs 2 and 4, short leads run to 1 and 3.",
+   "parts": [
+    "in_coil_14",
+    "in_coil_14_core",
+    "in_coil_14_igniter",
+    "in_coil_14_primary",
+    "in_coil_14_secondary",
+    "in_coil_23",
+    "in_coil_23_core",
+    "in_coil_23_igniter",
+    "in_coil_23_primary",
+    "in_coil_23_secondary",
+    "in_coil_bracket",
+    "in_lead_1",
+    "in_lead_2",
+    "in_lead_3",
+    "in_lead_4"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_technical_data.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-airbox",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Air box at the front left",
+   "w": "A fat tube crosses in front of the engine. The air meter is a small insert in the outlet of the box.",
+   "parts": [
+    "in_box_filter",
+    "in_box_lid",
+    "in_box_lower",
+    "in_box_mounts",
+    "in_duct",
+    "in_xover",
+    "in_xover_clamp_maf",
+    "in_xover_clamp_tb",
+    "in_resonator",
+    "in_maf_board",
+    "in_maf_body",
+    "in_maf_bolts",
+    "in_maf_bypass",
+    "in_maf_compensator",
+    "in_maf_cover",
+    "in_maf_hotwire",
+    "in_maf_iat",
+    "in_maf_seal"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-egr",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Electric EGR valve",
+   "w": "A small stepping motor moves it instead of vacuum.",
+   "parts": [
+    "in_egr_diaphragm",
+    "in_egr_filter",
+    "in_egr_gasket",
+    "in_egr_pintle",
+    "in_egr_pipe",
+    "in_egr_pipe_gasket",
+    "in_egr_sensor",
+    "in_egr_sol_vac",
+    "in_egr_sol_vent",
+    "in_egr_spring",
+    "in_egr_valve",
+    "in_sol_bracket",
+    "in_boost_sensor",
+    "in_hose_egr_link",
+    "in_hose_egr_signal",
+    "in_hose_egr_source",
+    "el_p_prc",
+    "el_p_egrv",
+    "el_p_egrt",
+    "el_p_egrpos",
+    "el_p_egr_stepper"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "in-leak-pump",
+   "years": [
+    2005,
+    2005
+   ],
+   "t": "Leak detection pump",
+   "w": "Under the rear of the car. It tests the fuel tank for leaks. Proven for 2005 only.",
+   "parts": [
+    "new",
+    "in_leak_pump"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ex-manifold-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Exhaust manifold of steel tubes",
+   "w": "Four into one, with a front catalyst below.",
+   "parts": [
+    "ex_manifold",
+    "ex_manifold_gasket",
+    "ex_heat_shield_bolts",
+    "ex_heat_shield_lower",
+    "ex_heat_shield_upper",
+    "ex_cat_front"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "ex-manifold-cal",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Front catalyst",
+   "w": "Close to the manifold, on California cars.",
+   "parts": [
+    "ex_front_pipe",
+    "ex_cat_brick_front",
+    "ex_cat_brick_rear",
+    "ex_cat_mat",
+    "ex_cat_mat_upper",
+    "ex_cat_nuts_front",
+    "ex_cat_nuts_rear",
+    "ex_cat_shell",
+    "ex_cat_shell_upper",
+    "ex_cat_shield_lower",
+    "ex_cat_shield_upper",
+    "ex_cat_studs_front",
+    "ex_cat_studs_rear",
+    "ex_o2f_body",
+    "ex_o2f_element",
+    "ex_o2f_heater",
+    "ex_o2f_lead",
+    "ex_o2f_tube",
+    "ex_o2r_body",
+    "ex_o2r_element",
+    "ex_o2r_heater",
+    "ex_o2r_lead",
+    "ex_o2r_tube",
+    "ex_cat_front"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "co-alternator",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Alternator steered by the engine computer",
+   "w": "No regulator inside.",
+   "parts": [
+    "co_alt_adjuster",
+    "co_alt_bearing_front",
+    "co_alt_bearing_rear",
+    "co_alt_bolt_lower",
+    "co_alt_bolts",
+    "co_alt_brushes",
+    "co_alt_cover_front",
+    "co_alt_cover_rear",
+    "co_alt_diodes",
+    "co_alt_fan",
+    "co_alt_field",
+    "co_alt_nut",
+    "co_alt_pulley",
+    "co_alt_rectifier",
+    "co_alt_regulator",
+    "co_alt_retainer",
+    "co_alt_rotor",
+    "co_alt_sliprings",
+    "co_alt_stator",
+    "co_alt_strap",
+    "co_alt_terminals",
+    "co_alt_windings",
+    "el_p_alt",
+    "el_w_chg_1",
+    "el_w_chg_2",
+    "el_w_chg_3",
+    "el_w_chg_4"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_technical_data.pdf"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "co-radiator",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New radiator",
+   "w": "With a round white overflow tank at the front right.",
+   "parts": [
+    "co_rad_cap",
+    "co_rad_cap_spring",
+    "co_rad_core",
+    "co_rad_drain",
+    "co_rad_feet",
+    "co_rad_foam",
+    "co_rad_side_l",
+    "co_rad_side_r",
+    "co_rad_tank_bottom",
+    "co_rad_tank_top",
+    "co_hose_upper",
+    "co_hose_lower",
+    "co_hose_lower_top",
+    "co_pipe_lower",
+    "co_tank",
+    "co_tank_cap",
+    "co_tank_hose",
+    "co_tank_coolant",
+    "co_shroud_l",
+    "co_shroud_r",
+    "co_fan_armature_l",
+    "co_fan_armature_r",
+    "co_fan_brushes_l",
+    "co_fan_brushes_r",
+    "co_fan_l",
+    "co_fan_magnets_l",
+    "co_fan_magnets_r",
+    "co_fan_motor_l",
+    "co_fan_motor_r",
+    "co_fan_motorcap_l",
+    "co_fan_motorcap_r",
+    "co_fan_nut_l",
+    "co_fan_nut_r",
+    "co_fan_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "co-ac-compressor-late",
+   "years": [
+    2004,
+    2005
+   ],
+   "t": "Another air conditioning compressor",
+   "w": "On an aluminum bracket.",
+   "parts": [
+    "co_ac_pulley",
+    "co_ac_clutch_bearing",
+    "co_ac_clutch_coil",
+    "co_ac_clutch_lead",
+    "co_ac_clutch_nut",
+    "co_ac_clutch_plate",
+    "co_ac_head_front",
+    "co_ac_head_rear",
+    "co_ac_cylinder",
+    "co_ac_rotor",
+    "co_ac_vane_1",
+    "co_ac_vane_2",
+    "co_ac_bracket"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "one",
+   "opt": 1
+  },
+  {
+   "id": "gb-5speed-sensor",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "No speedometer cable",
+   "w": "A sensor on the gearbox sends the speed as an electric signal.",
+   "parts": [
+    "gb_speedo_ball",
+    "gb_speedo_bolt",
+    "gb_speedo_drive",
+    "gb_speedo_driven",
+    "gb_speedo_rings",
+    "gb_speedo_sleeve",
+    "gb_speed_sensor",
+    "ca_speedo_cable"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "gb-6speed",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Six-speed gearbox",
+   "w": "10th Anniversary Edition of 1999, then with the larger option packages.",
+   "parts": [
+    "gb_bearing_cover",
+    "gb_bearing_cover_bolts",
+    "gb_bearing_housing",
+    "gb_bell_bolts",
+    "gb_bell_dowels",
+    "gb_c_retainer_f",
+    "gb_c_retainer_r",
+    "gb_c_washers_f",
+    "gb_c_washers_r",
+    "gb_case",
+    "gb_case_bolts",
+    "gb_case_dowels",
+    "gb_case_gasket_f",
+    "gb_centre_bearing",
+    "gb_centre_shim",
+    "gb_clutch_bolts",
+    "gb_clutch_cover",
+    "gb_clutch_straps",
+    "gb_cm_body",
+    "gb_cm_boot",
+    "gb_cm_cap",
+    "gb_cm_clamp",
+    "gb_cm_cups",
+    "gb_cm_fluid",
+    "gb_cm_gasket",
+    "gb_cm_nuts",
+    "gb_cm_pin",
+    "gb_cm_piston",
+    "gb_cm_reservoir",
+    "gb_cm_ring",
+    "gb_cm_rod",
+    "gb_cm_spring",
+    "gb_counter5",
+    "gb_counter_brg_centre",
+    "gb_counter_brg_front",
+    "gb_counter_brg_rear",
+    "gb_counter_brg_ring",
+    "gb_counter_front_ring",
+    "gb_counter_front_shim",
+    "gb_counter_nut",
+    "gb_counter_rev",
+    "gb_counter_shim",
+    "gb_counter_spacer",
+    "gb_counter_spacer_f",
+    "gb_countershaft",
+    "gb_detent_ball_12",
+    "gb_detent_ball_34",
+    "gb_detent_ball_5r",
+    "gb_detent_lower_5r",
+    "gb_detent_plug_12",
+    "gb_detent_plug_34",
+    "gb_detent_plug_5r",
+    "gb_detent_seat_12",
+    "gb_detent_seat_34",
+    "gb_detent_seat_5r",
+    "gb_detent_spring_12",
+    "gb_detent_spring_34",
+    "gb_detent_spring_5r",
+    "gb_diaphragm",
+    "gb_disc_hub",
+    "gb_disc_lining_f",
+    "gb_disc_lining_r",
+    "gb_disc_plate",
+    "gb_disc_spring_1",
+    "gb_disc_spring_2",
+    "gb_disc_spring_3",
+    "gb_disc_spring_4",
+    "gb_disc_spring_5",
+    "gb_disc_spring_6",
+    "gb_drain_plug",
+    "gb_extension",
+    "gb_filler_plug",
+    "gb_fork",
+    "gb_fork_12",
+    "gb_fork_34",
+    "gb_fork_5r",
+    "gb_fork_boot",
+    "gb_fork_spring",
+    "gb_fork_stud",
+    "gb_front_cover",
+    "gb_front_cover_bolts",
+    "gb_front_gasket",
+    "gb_fulcrum_rings",
+    "gb_gate_12",
+    "gb_gate_34",
+    "gb_gate_5r",
+    "gb_gear1",
+    "gb_gear2",
+    "gb_gear3",
+    "gb_gear5",
+    "gb_gear_r",
+    "gb_hub34_ring",
+    "gb_hub_12",
+    "gb_hub_34",
+    "gb_hub_5r",
+    "gb_idler",
+    "gb_idler_bolt",
+    "gb_idler_bush",
+    "gb_idler_shaft",
+    "gb_idler_washers",
+    "gb_input_bearing",
+    "gb_input_bearing_ring",
+    "gb_input_ring",
+    "gb_input_seal",
+    "gb_input_shaft",
+    "gb_input_shim",
+    "gb_interlock_pins",
+    "gb_interlock_rail_pin",
+    "gb_key_springs_12",
+    "gb_key_springs_34",
+    "gb_key_springs_5r",
+    "gb_keys_12",
+    "gb_keys_34",
+    "gb_keys_5r",
+    "gb_lever",
+    "gb_lever_bolts",
+    "gb_lever_boot",
+    "gb_lever_damper",
+    "gb_lever_pins",
+    "gb_lever_retainer",
+    "gb_lever_ring",
+    "gb_line_body",
+    "gb_line_bracket",
+    "gb_line_gearbox",
+    "gb_line_hose",
+    "gb_main_nut",
+    "gb_mainshaft",
+    "gb_mid_gasket",
+    "gb_mid_housing",
+    "gb_needles1",
+    "gb_needles2",
+    "gb_needles3",
+    "gb_needles5",
+    "gb_needles_r",
+    "gb_output_seal",
+    "gb_pilot_needles",
+    "gb_pins_12",
+    "gb_pins_34",
+    "gb_pins_5r",
+    "gb_pressure_plate",
+    "gb_race1",
+    "gb_race_r",
+    "gb_rail_12",
+    "gb_rail_34",
+    "gb_rail_5r",
+    "gb_rail_clip_5r",
+    "gb_rail_spring_5r",
+    "gb_rear_bearing",
+    "gb_rear_ring",
+    "gb_rear_washer",
+    "gb_release_collar",
+    "gb_release_race",
+    "gb_ring1",
+    "gb_ring2",
+    "gb_ring2_cone",
+    "gb_ring2_inner",
+    "gb_ring3",
+    "gb_ring4",
+    "gb_ring5",
+    "gb_ring_r",
+    "gb_rod",
+    "gb_rod_bushes",
+    "gb_rod_cup",
+    "gb_rod_finger",
+    "gb_rod_seals",
+    "gb_seat",
+    "gb_select_lock",
+    "gb_slave_ball",
+    "gb_slave_bleeder",
+    "gb_slave_body",
+    "gb_slave_bolts",
+    "gb_slave_boot",
+    "gb_slave_cup",
+    "gb_slave_piston",
+    "gb_slave_rod",
+    "gb_slave_spring",
+    "gb_sleeve_12",
+    "gb_sleeve_34",
+    "gb_sleeve_5r",
+    "gb_speedo_ball",
+    "gb_speedo_bolt",
+    "gb_speedo_drive",
+    "gb_speedo_driven",
+    "gb_speedo_rings",
+    "gb_speedo_sleeve",
+    "gb_switch_neutral",
+    "gb_switch_reverse",
+    "gb_tail_bracket",
+    "gb_tail_bracket_bolts",
+    "gb_tail_bush",
+    "gb_thrust_ball",
+    "gb_thrust_washer",
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts",
+    "gb_turret",
+    "gb_turret_bolts",
+    "gb_turret_bridge",
+    "gb_turret_cover",
+    "gb_turret_cover_bolts",
+    "gb_turret_cover_gasket",
+    "gb_vent",
+    "gb_washer1",
+    "gb_washer_r",
+    "gb_wave_washer"
+   ],
+   "src": [
+    [
+     "Mazda US 10th Anniversary brochure E-991T",
+     "https://archive.org/details/1999-mazda-mx-5-miata-10th-anniversary-model-brochure.-usa.-nb-nac.-e-991-t-1"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_manual_transmission_6spd.pdf"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "nb-gb-automatic",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Automatic gearbox",
+   "w": "Four speeds.",
+   "parts": [
+    "gb_bearing_cover",
+    "gb_bearing_cover_bolts",
+    "gb_bearing_housing",
+    "gb_bell_bolts",
+    "gb_bell_dowels",
+    "gb_c_retainer_f",
+    "gb_c_retainer_r",
+    "gb_c_washers_f",
+    "gb_c_washers_r",
+    "gb_case",
+    "gb_case_bolts",
+    "gb_case_dowels",
+    "gb_case_gasket_f",
+    "gb_centre_bearing",
+    "gb_centre_shim",
+    "gb_clutch_bolts",
+    "gb_clutch_cover",
+    "gb_clutch_straps",
+    "gb_cm_body",
+    "gb_cm_boot",
+    "gb_cm_cap",
+    "gb_cm_clamp",
+    "gb_cm_cups",
+    "gb_cm_fluid",
+    "gb_cm_gasket",
+    "gb_cm_nuts",
+    "gb_cm_pin",
+    "gb_cm_piston",
+    "gb_cm_reservoir",
+    "gb_cm_ring",
+    "gb_cm_rod",
+    "gb_cm_spring",
+    "gb_counter5",
+    "gb_counter_brg_centre",
+    "gb_counter_brg_front",
+    "gb_counter_brg_rear",
+    "gb_counter_brg_ring",
+    "gb_counter_front_ring",
+    "gb_counter_front_shim",
+    "gb_counter_nut",
+    "gb_counter_rev",
+    "gb_counter_shim",
+    "gb_counter_spacer",
+    "gb_counter_spacer_f",
+    "gb_countershaft",
+    "gb_detent_ball_12",
+    "gb_detent_ball_34",
+    "gb_detent_ball_5r",
+    "gb_detent_lower_5r",
+    "gb_detent_plug_12",
+    "gb_detent_plug_34",
+    "gb_detent_plug_5r",
+    "gb_detent_seat_12",
+    "gb_detent_seat_34",
+    "gb_detent_seat_5r",
+    "gb_detent_spring_12",
+    "gb_detent_spring_34",
+    "gb_detent_spring_5r",
+    "gb_diaphragm",
+    "gb_disc_hub",
+    "gb_disc_lining_f",
+    "gb_disc_lining_r",
+    "gb_disc_plate",
+    "gb_disc_spring_1",
+    "gb_disc_spring_2",
+    "gb_disc_spring_3",
+    "gb_disc_spring_4",
+    "gb_disc_spring_5",
+    "gb_disc_spring_6",
+    "gb_drain_plug",
+    "gb_extension",
+    "gb_filler_plug",
+    "gb_fork",
+    "gb_fork_12",
+    "gb_fork_34",
+    "gb_fork_5r",
+    "gb_fork_boot",
+    "gb_fork_spring",
+    "gb_fork_stud",
+    "gb_front_cover",
+    "gb_front_cover_bolts",
+    "gb_front_gasket",
+    "gb_fulcrum_rings",
+    "gb_gate_12",
+    "gb_gate_34",
+    "gb_gate_5r",
+    "gb_gear1",
+    "gb_gear2",
+    "gb_gear3",
+    "gb_gear5",
+    "gb_gear_r",
+    "gb_hub34_ring",
+    "gb_hub_12",
+    "gb_hub_34",
+    "gb_hub_5r",
+    "gb_idler",
+    "gb_idler_bolt",
+    "gb_idler_bush",
+    "gb_idler_shaft",
+    "gb_idler_washers",
+    "gb_input_bearing",
+    "gb_input_bearing_ring",
+    "gb_input_ring",
+    "gb_input_seal",
+    "gb_input_shaft",
+    "gb_input_shim",
+    "gb_interlock_pins",
+    "gb_interlock_rail_pin",
+    "gb_key_springs_12",
+    "gb_key_springs_34",
+    "gb_key_springs_5r",
+    "gb_keys_12",
+    "gb_keys_34",
+    "gb_keys_5r",
+    "gb_lever",
+    "gb_lever_bolts",
+    "gb_lever_boot",
+    "gb_lever_damper",
+    "gb_lever_pins",
+    "gb_lever_retainer",
+    "gb_lever_ring",
+    "gb_line_body",
+    "gb_line_bracket",
+    "gb_line_gearbox",
+    "gb_line_hose",
+    "gb_main_nut",
+    "gb_mainshaft",
+    "gb_mid_gasket",
+    "gb_mid_housing",
+    "gb_needles1",
+    "gb_needles2",
+    "gb_needles3",
+    "gb_needles5",
+    "gb_needles_r",
+    "gb_output_seal",
+    "gb_pilot_needles",
+    "gb_pins_12",
+    "gb_pins_34",
+    "gb_pins_5r",
+    "gb_pressure_plate",
+    "gb_race1",
+    "gb_race_r",
+    "gb_rail_12",
+    "gb_rail_34",
+    "gb_rail_5r",
+    "gb_rail_clip_5r",
+    "gb_rail_spring_5r",
+    "gb_rear_bearing",
+    "gb_rear_ring",
+    "gb_rear_washer",
+    "gb_release_collar",
+    "gb_release_race",
+    "gb_ring1",
+    "gb_ring2",
+    "gb_ring2_cone",
+    "gb_ring2_inner",
+    "gb_ring3",
+    "gb_ring4",
+    "gb_ring5",
+    "gb_ring_r",
+    "gb_rod",
+    "gb_rod_bushes",
+    "gb_rod_cup",
+    "gb_rod_finger",
+    "gb_rod_seals",
+    "gb_seat",
+    "gb_select_lock",
+    "gb_slave_ball",
+    "gb_slave_bleeder",
+    "gb_slave_body",
+    "gb_slave_bolts",
+    "gb_slave_boot",
+    "gb_slave_cup",
+    "gb_slave_piston",
+    "gb_slave_rod",
+    "gb_slave_spring",
+    "gb_sleeve_12",
+    "gb_sleeve_34",
+    "gb_sleeve_5r",
+    "gb_speedo_ball",
+    "gb_speedo_bolt",
+    "gb_speedo_drive",
+    "gb_speedo_driven",
+    "gb_speedo_rings",
+    "gb_speedo_sleeve",
+    "gb_switch_neutral",
+    "gb_switch_reverse",
+    "gb_tail_bracket",
+    "gb_tail_bracket_bolts",
+    "gb_tail_bush",
+    "gb_thrust_ball",
+    "gb_thrust_washer",
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts",
+    "gb_turret",
+    "gb_turret_bolts",
+    "gb_turret_bridge",
+    "gb_turret_cover",
+    "gb_turret_cover_bolts",
+    "gb_turret_cover_gasket",
+    "gb_vent",
+    "gb_washer1",
+    "gb_washer_r",
+    "gb_wave_washer",
+    "gb_auto_case",
+    "gb_auto_converter",
+    "gb_auto_pan",
+    "ca_auto_selector"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_differential.pdf"
+    ],
+    [
+     "mellens.net",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2001_2005_automatic_transmission_overhaul.pdf"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "dr-final",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Shorter final drive",
+   "w": "4.30 to 1 with the five-speed gearbox.",
+   "parts": [
+    "dr_ring_gear",
+    "dr_pinion"
+   ],
+   "src": [
+    [
+     "Mazda US 10th Anniversary brochure E-991T",
+     "https://archive.org/details/1999-mazda-mx-5-miata-10th-anniversary-model-brochure.-usa.-nb-nac.-e-991-t-1"
+    ],
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "nb-dr-lsd-torsen",
+   "years": [
+    1999,
+    2002
+   ],
+   "t": "Torsen limited slip differential",
+   "w": "Worm wheels in a slotted case.",
+   "parts": [
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r",
+    "dr_spider_gear_b",
+    "dr_spider_gear_f",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_washer_b",
+    "dr_spider_washer_f",
+    "dr_diff_case",
+    "dr_torsen_case",
+    "dr_torsen_gears"
+   ],
+   "src": [
+    [
+     "Mazda US 10th Anniversary brochure E-991T",
+     "https://archive.org/details/1999-mazda-mx-5-miata-10th-anniversary-model-brochure.-usa.-nb-nac.-e-991-t-1"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "dr-lsd-fuji",
+   "years": [
+    2003,
+    2005
+   ],
+   "t": "Limited slip differential with cones",
+   "w": "It replaced the Torsen type.",
+   "parts": [
+    "dr_side_gear_l",
+    "dr_side_gear_r",
+    "dr_side_gear_washer_l",
+    "dr_side_gear_washer_r",
+    "dr_spider_gear_b",
+    "dr_spider_gear_f",
+    "dr_spider_shaft",
+    "dr_spider_shaft_pin",
+    "dr_spider_washer_b",
+    "dr_spider_washer_f",
+    "dr_diff_case",
+    "dr_fuji_case",
+    "dr_fuji_cones"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_differential.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "su-front-arms",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New front arms and uprights",
+   "w": "The body leans less, and the rear wheels stand 5 mm further out on each side.",
+   "parts": [
+    "su_arm_lower_fl",
+    "su_arm_lower_fr",
+    "su_arm_upper_fl",
+    "su_arm_upper_fr",
+    "su_upright_fl",
+    "su_upright_fr",
+    "su_balljoint_bolts_fl",
+    "su_balljoint_bolts_fr",
+    "su_balljoint_lower_fl",
+    "su_balljoint_lower_fr",
+    "su_balljoint_upper_fl",
+    "su_balljoint_upper_fr",
+    "su_upright_rl",
+    "su_upright_rr",
+    "su_arm_lower_rl",
+    "su_arm_lower_rr"
+   ],
+   "src": [
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "su-dampers",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New springs and dampers",
+   "w": "Longer urethane stops and other upper mounts.",
+   "parts": [
+    "su_damper_body_fl",
+    "su_damper_body_fr",
+    "su_damper_body_rl",
+    "su_damper_body_rr",
+    "su_damper_cap_fl",
+    "su_damper_cap_fr",
+    "su_damper_cap_rl",
+    "su_damper_cap_rr",
+    "su_damper_tube_fl",
+    "su_damper_tube_fr",
+    "su_damper_tube_rl",
+    "su_damper_tube_rr",
+    "su_damper_rod_fl",
+    "su_damper_rod_fr",
+    "su_damper_rod_rl",
+    "su_damper_rod_rr",
+    "su_topmount_fl",
+    "su_topmount_fr",
+    "su_topmount_rl",
+    "su_topmount_rr",
+    "su_topmount_rubber_fl",
+    "su_topmount_rubber_fr",
+    "su_topmount_rubber_rl",
+    "su_topmount_rubber_rr",
+    "su_topnut_fl",
+    "su_topnut_fr",
+    "su_topnut_rl",
+    "su_topnut_rr",
+    "su_bumpstop_fl",
+    "su_bumpstop_fr",
+    "su_bumpstop_rl",
+    "su_bumpstop_rr",
+    "su_springrubber_fl",
+    "su_springrubber_fr",
+    "su_springrubber_rl",
+    "su_springrubber_rr",
+    "su_spring_fl",
+    "su_spring_fr",
+    "su_spring_rl",
+    "su_spring_rr",
+    "su_springseat_fl",
+    "su_springseat_fr",
+    "su_springseat_rl",
+    "su_springseat_rr"
+   ],
+   "src": [
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_front_suspension.pdf"
+    ],
+    [
+     "Mazda service part lists 1997, 1999, 2001 to 2004",
+     "https://www.miataturbo.net/useful-saved-posts-8/popular-oe-part-numbers-year-73835/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "su-rack-manual",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Steering without a pump",
+   "w": "On the base car: 18 to 1, 3.2 turns.",
+   "parts": [
+    "su_rack_bar",
+    "su_rack_boot_fl",
+    "su_rack_boot_fr",
+    "su_rack_clamp_left",
+    "su_rack_clamp_right",
+    "su_rack_holder",
+    "su_rack_housing",
+    "su_rack_mount_left",
+    "su_rack_mount_right",
+    "su_rack_pipes",
+    "su_rack_piston",
+    "su_rack_pistonring",
+    "su_rack_seals",
+    "su_rack_yoke",
+    "su_rack_yokecover",
+    "su_rack_yokenut",
+    "su_rack_yokespring",
+    "su_valve_rings",
+    "su_valve_sleeve",
+    "su_valve_spool",
+    "su_torsion_bar"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-disc-270",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Larger brakes",
+   "w": "270 mm in front and 276 at the rear, on cars with the sport package.",
+   "parts": [
+    "br_disc_fl",
+    "br_disc_fr",
+    "br_disc_rl",
+    "br_disc_rr",
+    "br_bracket_fl",
+    "br_bracket_fr",
+    "br_bracket_rl",
+    "br_bracket_rr",
+    "br_caliper_fl",
+    "br_caliper_fr",
+    "br_caliper_rl",
+    "br_caliper_rr",
+    "br_shield_fl",
+    "br_shield_fr",
+    "br_shield_rl",
+    "br_shield_rr",
+    "br_pad_in_fl",
+    "br_pad_in_fr",
+    "br_pad_in_rl",
+    "br_pad_in_rr",
+    "br_pad_out_fl",
+    "br_pad_out_fr",
+    "br_pad_out_rl",
+    "br_pad_out_rr"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "Mazda Japan brochure 7-2002",
+     "https://archive.org/details/2002-mazda-roadster-brochure.-japan-7-2002.-39-krsw-0209-d-00"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_brakes.pdf"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-abs-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "ABS",
+   "w": "Hydraulic unit at the right front of the engine bay, with a separate computer.",
+   "parts": [
+    "br_abs_armature",
+    "br_abs_body",
+    "br_abs_bracket",
+    "br_abs_cover",
+    "br_abs_ecu",
+    "br_abs_magnets",
+    "br_abs_motor",
+    "br_abs_pumppistons",
+    "br_abs_relay_motor",
+    "br_abs_relay_valve",
+    "br_abs_relaybase",
+    "br_abs_relaycover",
+    "br_abs_valve_1",
+    "br_abs_valve_2",
+    "br_abs_valve_3",
+    "br_abs_valve_4",
+    "br_abs_valve_5",
+    "br_abs_valve_6"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ],
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-abs-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "ABS in one block",
+   "w": "Computer and hydraulic unit are one piece at the right rear of the engine bay.",
+   "parts": [
+    "br_abs_armature",
+    "br_abs_body",
+    "br_abs_bracket",
+    "br_abs_cover",
+    "br_abs_ecu",
+    "br_abs_magnets",
+    "br_abs_motor",
+    "br_abs_pumppistons",
+    "br_abs_relay_motor",
+    "br_abs_relay_valve",
+    "br_abs_relaybase",
+    "br_abs_relaycover",
+    "br_abs_valve_1",
+    "br_abs_valve_2",
+    "br_abs_valve_3",
+    "br_abs_valve_4",
+    "br_abs_valve_5",
+    "br_abs_valve_6"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_antilock_brakes.pdf"
+    ],
+    [
+     "Mazda Japan brochure 7-2002",
+     "https://archive.org/details/2002-mazda-roadster-brochure.-japan-7-2002.-39-krsw-0209-d-00"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "br-pedals-alu",
+   "years": [
+    2002,
+    2005
+   ],
+   "t": "Metal pedal pads",
+   "w": "With rubber bars, on some editions.",
+   "parts": [
+    "br_pedal_brake_pad",
+    "br_pedal_clutch_pad",
+    "br_pedal_throttle_pad",
+    "br_footrest"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "br-abs-94",
+   "years": [
+    1994,
+    1994
+   ],
+   "t": "First type of ABS unit",
+   "w": "A stepped metal block with three pipes in a row on top. A smaller unit replaced it in 1995.",
+   "parts": [
+    "br_abs_body",
+    "br_abs_plug",
+    "br_abs_unions",
+    "br_abs_motor"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "wh-14-alloy",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New wheels",
+   "w": "14 inch, or 15 inch with five curved spokes.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr",
+    "br_tyre_fl",
+    "br_tyre_fr",
+    "br_tyre_rl",
+    "br_tyre_rr",
+    "br_lugnuts_fl",
+    "br_lugnuts_fr",
+    "br_lugnuts_rl",
+    "br_lugnuts_rr"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "wh-15-0105",
+   "years": [
+    2001,
+    2002
+   ],
+   "t": "New wheels",
+   "w": "15 inch, or 16 inch with five twisted spokes. The turbo car has 17 inch.",
+   "parts": [
+    "br_wheel_fl",
+    "br_wheel_fr",
+    "br_wheel_rl",
+    "br_wheel_rr",
+    "br_cap_fl",
+    "br_cap_fr",
+    "br_cap_rl",
+    "br_cap_rr",
+    "br_tyre_fl",
+    "br_tyre_fr",
+    "br_tyre_rl",
+    "br_tyre_rr",
+    "br_lugnuts_fl",
+    "br_lugnuts_fr",
+    "br_lugnuts_rl",
+    "br_lugnuts_rr"
+   ],
+   "src": [
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-dash",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New dash",
+   "w": "Two round vents in the middle and one at each end. Radio, heater knobs and air bag switch share one panel.",
+   "parts": [
+    "ca_dash_bolts",
+    "ca_dash_end_l",
+    "ca_dash_end_r",
+    "ca_dash_frame",
+    "ca_dash_hole_cover",
+    "ca_dash_lower_c",
+    "ca_dash_lower_e",
+    "ca_dash_lower_l",
+    "ca_dash_lower_r",
+    "ca_dash_pad",
+    "ca_dash_side_cover_l1",
+    "ca_dash_side_cover_l2",
+    "ca_dash_side_cover_r1",
+    "ca_dash_side_cover_r2",
+    "ca_lower_panel",
+    "ca_vent_cl",
+    "ca_vent_cr",
+    "ca_vent_l",
+    "ca_vent_r",
+    "ca_demister_l",
+    "ca_demister_r",
+    "ca_duct_centre",
+    "ca_duct_defrost_hose",
+    "ca_duct_defrost_l",
+    "ca_duct_defrost_r",
+    "ca_duct_demist_l",
+    "ca_duct_demist_r",
+    "ca_duct_l",
+    "ca_duct_r",
+    "ca_meter_hood",
+    "ca_airbag_pass_bag",
+    "ca_airbag_pass_bolts",
+    "ca_airbag_pass_can",
+    "ca_airbag_pass_door",
+    "ca_airbag_pass_inflator",
+    "ca_glove_box",
+    "ca_glove_latch",
+    "ca_glove_screws",
+    "ca_glove_striker",
+    "ca_centre_panel",
+    "ca_centre_panel_screws",
+    "ca_switch_pair",
+    "ca_switch_hazard",
+    "ca_lighter",
+    "ca_lighter_socket",
+    "ca_ash_tray_bulb"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "Mazda Japan brochure 2-1998",
+     "https://archive.org/details/1998-mazda-roadster-brochure.-japan-2-1998.-mkr-50-b-9802-t-01"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-pad-switch",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Key switch for the passenger air bag",
+   "w": "With a lamp, in the center panel.",
+   "parts": [
+    "new",
+    "ca_airbag_off_switch",
+    "ca_airbag_off_lamp"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-cluster-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New dials",
+   "w": "Two large ones with a black face and a display for the distance.",
+   "parts": [
+    "ca_cluster_blank",
+    "ca_cluster_bulb_1",
+    "ca_cluster_bulb_2",
+    "ca_cluster_bulb_3",
+    "ca_cluster_bulb_4",
+    "ca_cluster_case",
+    "ca_cluster_circuit",
+    "ca_cluster_lens",
+    "ca_cluster_mask",
+    "ca_tach",
+    "ca_tach_needle",
+    "ca_speedo",
+    "ca_speedo_needle",
+    "ca_odometer",
+    "ca_trip_knob",
+    "ca_trip_meter",
+    "ca_fuel_gauge",
+    "ca_fuel_needle",
+    "ca_temp_gauge",
+    "ca_temp_needle",
+    "ca_oil_gauge",
+    "ca_oil_needle",
+    "ca_lamp_abs",
+    "ca_lamp_airbag",
+    "ca_lamp_beam",
+    "ca_lamp_belt",
+    "ca_lamp_brake",
+    "ca_lamp_charge",
+    "ca_lamp_hold",
+    "ca_lamp_mil",
+    "ca_lamp_retract",
+    "ca_lamp_turn_l",
+    "ca_lamp_turn_r",
+    "ca_lamp_washer",
+    "ca_lamp_window"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-cluster-white",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "White dials",
+   "w": "With chrome rings.",
+   "parts": [
+    "ca_tach",
+    "ca_speedo",
+    "ca_fuel_gauge",
+    "ca_temp_gauge",
+    "ca_oil_gauge"
+   ],
+   "src": [
+    [
+     "Mazda US Special Edition brochure 1-2000",
+     "https://archive.org/details/2000-mazda-miata-special-edition-brochure.-usa-1-2000.-part-no.-9999-92-010-m-00-1"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-steering-wheel-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New steering wheel",
+   "w": "Four spokes on the base car, a leather Nardi wheel with three spokes on others.",
+   "parts": [
+    "ca_wheel",
+    "ca_wheel_armature",
+    "ca_wheel_back",
+    "ca_wheel_nut",
+    "ca_wheel_stitching",
+    "ca_airbag_driver",
+    "ca_airbag_driver_bag",
+    "ca_airbag_driver_inflator",
+    "ca_horn_button_l",
+    "ca_horn_button_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-steering-wheel-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "New steering wheel",
+   "w": "Three spokes, on some cars with switches for the cruise control.",
+   "parts": [
+    "ca_wheel",
+    "ca_wheel_armature",
+    "ca_wheel_back",
+    "ca_wheel_nut",
+    "ca_wheel_stitching",
+    "ca_airbag_driver",
+    "ca_airbag_driver_bag",
+    "ca_airbag_driver_inflator"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-console-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New console",
+   "w": "With an open cup recess and a box with a lid.",
+   "parts": [
+    "ca_console",
+    "ca_console_bracket",
+    "ca_console_hinges",
+    "ca_console_lid",
+    "ca_console_lock",
+    "ca_console_screws",
+    "ca_console_stay",
+    "ca_cup_holder",
+    "ca_release_cover",
+    "ca_release_fuel",
+    "ca_release_trunk",
+    "ca_shift_plate",
+    "ca_shift_boot"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-console-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Two cup holders in the console",
+   "w": "From 2004 under lids.",
+   "parts": [
+    "ca_console",
+    "ca_console_bracket",
+    "ca_console_hinges",
+    "ca_console_lid",
+    "ca_console_lock",
+    "ca_console_screws",
+    "ca_console_stay",
+    "ca_cup_holder",
+    "ca_cup_lid_f",
+    "ca_cup_lid_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-dial-rings",
+   "years": [
+    1990,
+    1995
+   ],
+   "t": "Bright rings round the dials",
+   "w": "A thin chrome ring round the speedometer and the tachometer. The 1996-97 cars have none.",
+   "parts": [
+    "ca_cluster_mask"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "ca-map-lamp-94",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Map lamp in the dash",
+   "w": "A small lamp between the center panel and the glove box, on the passenger side only. From 1996 there is an open pocket in its place.",
+   "parts": [
+    "ca_map_lamp_r",
+    "ca_map_lens_r",
+    "ca_map_bulb_r",
+    "ca_dash_lower_r"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ],
+    [
+     "Mazda 1990 parts catalogue"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "tr-seats",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "New seats",
+   "w": "High back with a fixed head part, no speakers in it.",
+   "parts": [
+    "tr_seat_cover_back_l",
+    "tr_seat_cover_back_r",
+    "tr_seat_cover_cushion_l",
+    "tr_seat_cover_cushion_r",
+    "tr_seat_foam_back_l",
+    "tr_seat_foam_back_r",
+    "tr_seat_foam_cushion_l",
+    "tr_seat_foam_cushion_r",
+    "tr_seat_foam_insert_l",
+    "tr_seat_foam_insert_r",
+    "tr_seat_zip_l",
+    "tr_seat_zip_r",
+    "tr_seat_hog_rings_l",
+    "tr_seat_hog_rings_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-door-cards-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New door panels",
+   "w": "One piece with a molded armrest.",
+   "parts": [
+    "tr_door_card_l",
+    "tr_door_card_r",
+    "tr_door_board_l",
+    "tr_door_board_r",
+    "tr_door_armrest_l",
+    "tr_door_armrest_r",
+    "tr_door_armrest_screws_l",
+    "tr_door_armrest_screws_r",
+    "tr_door_handle_cup_l",
+    "tr_door_handle_cup_r",
+    "tr_door_handle_l",
+    "tr_door_handle_r",
+    "tr_door_pocket_l",
+    "tr_door_pocket_r",
+    "tr_door_speaker_grille_l",
+    "tr_door_speaker_grille_r",
+    "tr_door_speaker_l",
+    "tr_door_speaker_r",
+    "tr_door_lock_knob_l",
+    "tr_door_lock_knob_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-door-cards-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Second type of door panels",
+   "w": "With an insert in the material of the seats.",
+   "parts": [
+    "tr_door_card_l",
+    "tr_door_card_r",
+    "tr_door_board_l",
+    "tr_door_board_r",
+    "tr_door_armrest_l",
+    "tr_door_armrest_r",
+    "tr_door_armrest_screws_l",
+    "tr_door_armrest_screws_r",
+    "tr_door_handle_cup_l",
+    "tr_door_handle_cup_r",
+    "tr_door_handle_l",
+    "tr_door_handle_r",
+    "tr_door_speaker_grille_l",
+    "tr_door_speaker_grille_r",
+    "tr_door_speaker_l",
+    "tr_door_speaker_r"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-aeroboard",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Wind blocker behind the seats",
+   "w": "A mesh that folds up.",
+   "parts": [
+    "new",
+    "tr_windblocker",
+    "tr_windblocker_mount_l",
+    "tr_windblocker_mount_r",
+    "tr_windblocker_speaker_l",
+    "tr_windblocker_speaker_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 1-1998",
+     "https://archive.org/details/1999-mazda-miata-brochure.-usa-1-1998.-part-no.-9999-92-0105-99-1"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_interior_trim.pdf"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-belts-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Seat belts that tighten themselves",
+   "w": "In a crash the reel pulls the belt tight.",
+   "parts": [
+    "tr_belt_retractor_bolt_l",
+    "tr_belt_retractor_bolt_r",
+    "tr_belt_retractor_frame_l",
+    "tr_belt_retractor_frame_r",
+    "tr_belt_spool_l",
+    "tr_belt_spool_r",
+    "tr_belt_pretensioner_l",
+    "tr_belt_pretensioner_r"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_airbags.pdf"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-compatibility-guide-nb2-to-nb1"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "tr-latch",
+   "years": [
+    2003,
+    2005
+   ],
+   "t": "Anchors for a child seat",
+   "w": "At the passenger seat.",
+   "parts": [
+    "new",
+    "tr_latch_anchor_1",
+    "tr_latch_anchor_2"
+   ],
+   "src": [
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ]
+   ],
+   "sure": "one"
+  },
+  {
+   "id": "tr-94-door",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Map pocket behind the door handle",
+   "w": "The pocket sits behind the pull handle and there is no arm rest below it. From 1996 the two changed places.",
+   "parts": [
+    "tr_door_card_l",
+    "tr_door_card_r",
+    "tr_door_pocket_l",
+    "tr_door_pocket_r",
+    "tr_door_armrest_l",
+    "tr_door_armrest_r"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "el-ecu-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "Engine computer with 64 pins",
+   "w": "Three plugs. Our board does not fit.",
+   "parts": [
+    "el_ecu_board",
+    "el_ecu_bracket",
+    "el_ecu_case",
+    "el_ecu_header",
+    "el_ecu_lid",
+    "el_p_ecu_1",
+    "el_p_ecu_3",
+    "el_p_ecu_4",
+    "el_our_board",
+    "el_our_case"
+   ],
+   "src": [
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ],
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_control_system.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-ecu-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Engine computer with 72 pins",
+   "w": "Three plugs. Our board does not fit.",
+   "parts": [
+    "el_ecu_board",
+    "el_ecu_bracket",
+    "el_ecu_case",
+    "el_ecu_header",
+    "el_ecu_lid",
+    "el_p_ecu_1",
+    "el_p_ecu_3",
+    "el_p_ecu_4",
+    "el_our_board",
+    "el_our_case"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_engine_control_system.pdf"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-immobiliser",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "Immobilizer",
+   "w": "The key has a chip. Without it the engine does not run.",
+   "parts": [
+    "ca_key",
+    "ca_key_plate",
+    "el_immobiliser_unit",
+    "el_immobiliser_coil"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ],
+    [
+     "mellens.net",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2001_wiring.pdf"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-main-fuses-9900",
+   "years": [
+    1999,
+    2000
+   ],
+   "t": "New fuse boxes",
+   "w": "22 fuses in the cabin and a main block in the engine bay.",
+   "parts": [
+    "el_mfb_body",
+    "el_mfb_cover",
+    "el_f_head",
+    "el_f_inj",
+    "el_f_main",
+    "el_f_btn",
+    "el_f_abs",
+    "el_f_cfan",
+    "el_f_adf",
+    "el_f_sts",
+    "el_cfb_body",
+    "el_cfb_cover",
+    "el_tfb_body",
+    "el_tfb_cover",
+    "el_f_room",
+    "el_f_tail",
+    "el_f_stop",
+    "el_f_haz",
+    "el_f_cig",
+    "el_f_wip",
+    "el_f_pw",
+    "el_f_met",
+    "el_f_eng",
+    "el_f_htr",
+    "el_f_defog",
+    "el_f_ant"
+   ],
+   "src": [
+    [
+     "2000 wiring diagram book",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/2000_wiring.pdf"
+    ],
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-main-fuses-0105",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "New fuse boxes",
+   "w": "22 fuses in the cabin in another order, and stronger main fuses.",
+   "parts": [
+    "el_mfb_body",
+    "el_mfb_cover",
+    "el_f_main",
+    "el_f_btn",
+    "el_cfb_body",
+    "el_cfb_cover"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ],
+    [
+     "Owner's manual form 8Q42-EA-01F p. 8-40, 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7356988"
+    ],
+    [
+     "2005 owner's manual fuse table",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-keyless",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Remote locking",
+   "w": "A key fob with three buttons.",
+   "parts": [
+    "new",
+    "el_keyless_unit",
+    "el_key_fob"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_electrical_component_locations.pdf"
+    ],
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "ex-turbo",
+   "years": [
+    2004,
+    2005
+   ],
+   "t": "Turbo engine",
+   "w": "Mazdaspeed: a turbocharger on the left of the engine, with an air cooler in the mouth of the nose.",
+   "parts": [
+    "ex_manifold",
+    "ex_heat_shield_bolts",
+    "ex_heat_shield_lower",
+    "ex_heat_shield_upper",
+    "ex_front_pipe",
+    "ex_turbo_turbine",
+    "ex_turbo_compressor",
+    "ex_turbo_core",
+    "ex_turbo_wheel_t",
+    "ex_turbo_wheel_c",
+    "ex_wastegate",
+    "ex_turbo_shield",
+    "ex_turbo_oil_feed",
+    "ex_turbo_oil_drain",
+    "ex_turbo_water",
+    "in_box_filter",
+    "in_box_lid",
+    "in_box_lower",
+    "in_box_mounts",
+    "in_duct",
+    "in_xover",
+    "in_xover_clamp_maf",
+    "in_xover_clamp_tb",
+    "in_resonator",
+    "in_ic_core",
+    "in_ic_pipe_hot",
+    "in_ic_pipe_cold",
+    "in_ic_hoses",
+    "in_turbo_inlet",
+    "in_bypass_valve",
+    "hd_head",
+    "in_manifold",
+    "bk_oil_cooler",
+    "bk_filter_stud"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_intake_air_system.pdf"
+    ],
+    [
+     "modernracer.com",
+     "http://www.modernracer.com/history/mazdaspeedmiatahistory.html"
+    ],
+    [
+     "miataturbo.net",
+     "https://www.miataturbo.net/general-miata-chat-9/differences-mazdaspeed-miatas-vs-normal-ones-67920/"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "bd-nose-turbo",
+   "years": [
+    2004,
+    2005
+   ],
+   "t": "Mazdaspeed body parts",
+   "w": "A lip under the nose, one below the rear bumper and a wing on the trunk lid.",
+   "parts": [
+    "bd_bumper_cover_f",
+    "bd_lip_front",
+    "new",
+    "bd_lip_rear",
+    "bd_trunk_spoiler",
+    "bd_badge_mazda",
+    "bd_badge_miata"
+   ],
+   "src": [
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ],
+    [
+     "Dated photos"
+    ],
+    [
+     "modernracer.com",
+     "http://www.modernracer.com/history/mazdaspeedmiatahistory.html"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "su-turbo",
+   "years": [
+    2004,
+    2005
+   ],
+   "t": "Mazdaspeed suspension",
+   "w": "Bilstein dampers and own springs; the car sits about 7 mm lower. Silver brake calipers.",
+   "parts": [
+    "su_damper_body_fl",
+    "su_damper_body_fr",
+    "su_damper_body_rl",
+    "su_damper_body_rr",
+    "su_spring_fl",
+    "su_spring_fr",
+    "su_spring_rl",
+    "su_spring_rr",
+    "su_arb_bracket_fl",
+    "su_arb_bracket_fr",
+    "su_arb_clamp_fl",
+    "su_arb_clamp_fr",
+    "su_arb_clamp_rl",
+    "su_arb_clamp_rr",
+    "su_arb_f",
+    "su_arb_r",
+    "su_arb_rubber_fl",
+    "su_arb_rubber_fr",
+    "su_arb_rubber_rl",
+    "su_arb_rubber_rr",
+    "br_caliper_fl",
+    "br_caliper_fr",
+    "br_caliper_rl",
+    "br_caliper_rr"
+   ],
+   "src": [
+    [
+     "modernracer.com",
+     "http://www.modernracer.com/history/mazdaspeedmiatahistory.html"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ],
+    [
+     "miataturbo.net",
+     "https://www.miataturbo.net/general-miata-chat-9/differences-mazdaspeed-miatas-vs-normal-ones-67920/"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  },
+  {
+   "id": "gb-clutch-turbo",
+   "years": [
+    2004,
+    2005
+   ],
+   "t": "Mazdaspeed driveline",
+   "w": "Stronger clutch, a Torsen differential of its own and thicker half shafts.",
+   "parts": [
+    "gb_cm_body",
+    "gb_cm_boot",
+    "gb_cm_cap",
+    "gb_cm_clamp",
+    "gb_cm_cups",
+    "gb_cm_fluid",
+    "gb_cm_gasket",
+    "gb_cm_nuts",
+    "gb_cm_pin",
+    "gb_cm_piston",
+    "gb_cm_reservoir",
+    "gb_cm_ring",
+    "gb_cm_rod",
+    "gb_cm_spring",
+    "gb_clutch_cover",
+    "gb_disc_plate",
+    "dr_diff_case",
+    "dr_diff_carrier",
+    "dr_halfshaft_l",
+    "dr_halfshaft_r",
+    "dr_inner_balls_l",
+    "dr_inner_balls_r",
+    "dr_inner_cage_l",
+    "dr_inner_cage_r",
+    "dr_inner_housing_l",
+    "dr_inner_housing_r",
+    "dr_inner_race_l",
+    "dr_inner_race_r",
+    "dr_inner_retaining_ring_l",
+    "dr_inner_retaining_ring_r",
+    "dr_inner_snap_ring_l",
+    "dr_inner_snap_ring_r",
+    "dr_tripod_l",
+    "dr_tripod_r"
+   ],
+   "src": [
+    [
+     "2005 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-2005/05_differential.pdf"
+    ],
+    [
+     "modernracer.com",
+     "http://www.modernracer.com/history/mazdaspeedmiatahistory.html"
+    ],
+    [
+     "Owner's manual 2005 form 8T72-EA-04G p. 10-4 to 10-6",
+     "https://archive.org/details/manualzilla-id-7365961"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://redlineautoparts.com/blog/nb-miata-buyers-guide-1999to2005"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "nb-gl-hardtop",
+   "years": [
+    1999,
+    2005
+   ],
+   "t": "Hardtop",
+   "w": "Removable, with a heated glass window.",
+   "parts": [
+    "new",
+    "gl_hardtop_shell",
+    "gl_hardtop_window",
+    "gl_hardtop_lock_f",
+    "gl_hardtop_lock_l",
+    "gl_hardtop_lock_r"
+   ],
+   "src": [
+    [
+     "1999 workshop manual",
+     "https://www.mellens.net/mazda/Mazda-Miata-1999-2001.pdf"
+    ],
+    [
+     "Mazda US brochure 9-1999",
+     "https://archive.org/details/2000-mazda-miata-brochure.-usa-9-1999.-part-no.-9999-92-0105-00-1"
+    ],
+    [
+     "redlineautoparts.com",
+     "https://www.redlineautoparts.com/blog/nb-to-na-miata-compatibility-guide/"
+    ]
+   ],
+   "sure": "maker",
+   "opt": 1
+  },
+  {
+   "id": "su-sport",
+   "years": [
+    1993,
+    1995
+   ],
+   "t": "Bilstein dampers",
+   "w": "With stiffer springs: Limited Edition of 1993, R package from 1994.",
+   "parts": [
+    "su_damper_body_fl",
+    "su_damper_cap_fl",
+    "su_damper_body_fr",
+    "su_damper_cap_fr",
+    "su_damper_bush_fl",
+    "su_damper_bush_fr",
+    "su_damper_tube_fl",
+    "su_damper_tube_fr",
+    "su_damper_basevalve_fl",
+    "su_damper_basevalve_fr",
+    "su_damper_guide_fl",
+    "su_damper_guide_fr",
+    "su_damper_seal_fl",
+    "su_damper_seal_fr",
+    "su_damper_rod_fl",
+    "su_damper_rod_fr",
+    "su_damper_piston_fl",
+    "su_damper_piston_fr",
+    "su_damper_boot_fl",
+    "su_damper_boot_fr",
+    "su_damper_body_rl",
+    "su_damper_cap_rl",
+    "su_damper_body_rr",
+    "su_damper_cap_rr",
+    "su_damper_bush_rl",
+    "su_damper_bush_rr",
+    "su_damper_tube_rl",
+    "su_damper_tube_rr",
+    "su_damper_basevalve_rl",
+    "su_damper_basevalve_rr",
+    "su_damper_guide_rl",
+    "su_damper_guide_rr",
+    "su_damper_seal_rl",
+    "su_damper_seal_rr",
+    "su_damper_rod_rl",
+    "su_damper_rod_rr",
+    "su_damper_piston_rl",
+    "su_damper_piston_rr",
+    "su_damper_boot_rl",
+    "su_damper_boot_rr",
+    "su_damper_label_fl",
+    "su_damper_label_fr",
+    "su_spring_fl",
+    "su_spring_fr",
+    "su_spring_rl",
+    "su_spring_rr",
+    "su_arb_f"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Mazda US brochure 12-1992 (1993 car)",
+     "https://archive.org/details/1993-mazda-mx-5-miata-roadster-brochures-usa-12-1992.-part.-no.-9999-92-0205-93-1"
+    ],
+    [
+     "Mazda US brochure 8-1993 (1994 car)",
+     "https://archive.org/details/0_20261022"
+    ],
+    [
+     "Miata interchange guides",
+     "https://beavismotorsport.com/guides-tech/solomiata-mirror/"
+    ]
+   ],
+   "sure": "several",
+   "opt": 1
+  }
+ ]
+}

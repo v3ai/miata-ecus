@@ -1,29 +1,5 @@
 {
  "parts": {
-  "el_bag_cover_c": {
-   "name": "Cover of the centre crash sensor",
-   "group": "Air bag sensors",
-   "what": "A black plastic cover beside the bonnet latch.",
-   "how": "It hides the crash sensor in the middle and its plug, and keeps rain and dirt off them. A tongue holds it on the radiator support, and the sensor’s cable enters it from the side.",
-   "with": [
-    "el_bag_sensor_c",
-    "el_p_bagsc"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "specs": [
-    [
-     "Shape and place",
-     "beside the bonnet latch, on the left",
-     "photos of a 1990 car"
-    ]
-   ]
-  },
   "el_bag_sensor_c": {
    "name": "Front crash sensor, centre",
    "group": "Air bag sensors",
@@ -149,31 +125,6 @@
    ],
    "fails": "When it finds a fault that could fire a bag by mistake, it melts a fuse and shuts the system down. The AIR BAG lamp then stays lit."
   },
-  "el_bracket_dash": {
-   "name": "Relay bracket behind the dash",
-   "group": "Fuses and relays",
-   "what": "A small sheet steel bracket behind the left side of the dash.",
-   "how": "It holds the horn relay, the flasher unit and the chime. Each of them slides onto a tab, so it comes off without tools.",
-   "with": [
-    "el_r_horn",
-    "el_flasher",
-    "el_warning_unit"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 4,
-   "sure": "estimate",
-   "specs": [
-    [
-     "Relays on it",
-     "horn relay, flasher, chime",
-     "US parts catalogue 1992, section 6630"
-    ]
-   ]
-  },
   "el_bracket_left": {
    "name": "Relay bracket, left",
    "group": "Fuses and relays",
@@ -190,30 +141,6 @@
    ],
    "step": 4,
    "sure": "estimate"
-  },
-  "el_cfb_body": {
-   "name": "Cabin fuse block",
-   "group": "Fuses and relays",
-   "what": "The fuse box under the left end of the dash, above the driver’s left foot.",
-   "how": "It has places for 22 fuses, and this car uses eleven. The top left ones are always live; the others depend on the key. The front harness ends in the back of it.",
-   "with": [
-    "el_cfb_cover"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 5,
-   "sure": "photos",
-   "specs": [
-    [
-     "Places",
-     "22",
-     "taken over from the 1997 car (Mazda 1997 workshop manual, connector X-04)"
-    ]
-   ],
-   "fails": "Water from a leaking windscreen or top runs down the pillar beside it and turns its contacts green."
   },
   "el_ecu_lid": {
    "name": "ECU lid",
@@ -237,30 +164,6 @@
      "Mitchell parts guide 1990-97"
     ]
    ]
-  },
-  "el_f_abs": {
-   "name": "ABS fuse, 60 A",
-   "group": "Fuses and relays",
-   "what": "The ABS fuse in the main fuse block.",
-   "how": "Always live. Feeds the pump of the ABS unit through its relay. The thin metal strip melts when more than 60 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "specs": [
-    [
-     "Rating",
-     "60 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: ABS pump relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
   "el_f_adf": {
    "name": "AD FAN fuse, 20 A",
@@ -288,33 +191,6 @@
     ]
    ],
    "fails": "Blown, these go dead: Second fan relay, contact, A/C relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_ant": {
-   "name": "ANTENNA fuse, 10 A",
-   "group": "Fuses and relays",
-   "what": "The ANTENNA fuse in the small box in the trunk.",
-   "how": "Always live. Feeds the power antenna through its own fuse in the trunk. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_tfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_ant"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "10 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Antenna relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
   "el_f_bag": {
    "name": "AIR BAG fuse, 10 A",
@@ -364,114 +240,6 @@
    ],
    "fails": "Blown, everything behind it goes dead. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
-  "el_f_btn": {
-   "name": "BTN fuse, 40 A",
-   "group": "Fuses and relays",
-   "what": "The BTN fuse in the main fuse block.",
-   "how": "Always live. Feeds the TAIL, ROOM, HAZARD and STOP fuses in the cabin, which must work without the key. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_btn"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "40 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Tail light relay (TNS), contact, ABS valve relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_cfan": {
-   "name": "COOLING FAN fuse, 30 A",
-   "group": "Fuses and relays",
-   "what": "The COOLING FAN fuse in the main fuse block.",
-   "how": "Always live. Waits at the contact of the radiator fan relay. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_cfan"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "30 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Radiator fan relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_cig": {
-   "name": "CIGAR fuse, 15 A",
-   "group": "Fuses and relays",
-   "what": "The CIGAR fuse in the cabin fuse block.",
-   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_cig"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "15 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Power mirror motor, Radio, Cigarette lighter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_defog": {
-   "name": "DEFOG fuse, 10 A",
-   "group": "Fuses and relays",
-   "what": "The DEFOG fuse in the small box in the trunk.",
-   "how": "Feeds the rear window heater of the hardtop through its own fuse in the trunk. Always live. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_tfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_defog"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "10 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Rear defroster relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
   "el_f_eng": {
    "name": "ENGINE fuse, 15 A",
    "group": "Fuses and relays",
@@ -498,60 +266,6 @@
     ]
    ],
    "fails": "Blown, these go dead: Air bag computer, ENGINE supply. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_haz": {
-   "name": "HAZARD fuse, 15 A",
-   "group": "Fuses and relays",
-   "what": "The HAZARD fuse in the cabin fuse block.",
-   "how": "Always live. Carries the current of all turn signals and hazards to the flasher unit. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_haz"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "15 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Flasher unit, hazard input, Flasher unit, left contact, Flasher unit, right contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_head": {
-   "name": "HEAD fuse, 30 A",
-   "group": "Fuses and relays",
-   "what": "The HEAD fuse in the main fuse block.",
-   "how": "Always live. Feeds the headlight relay, the flash-to-pass contact and the relay of the lids. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_head"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "30 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Headlight relay, contact, Flash-to-pass, Lid relay, rest contact, Lid relay, working contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
   "el_f_htr": {
    "name": "HEATER fuse, 30 A",
@@ -607,33 +321,6 @@
    ],
    "fails": "Blown, these go dead: Main relay, contact, Air bag computer, METER supply. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
-  "el_f_main": {
-   "name": "MAIN fuse, 80 A",
-   "group": "Fuses and relays",
-   "what": "The MAIN fuse in the main fuse block.",
-   "how": "Everything behind the 80 A MAIN fuse. The alternator sends its current back to the battery through the same wire. The thin metal strip melts when more than 80 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_main"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "80 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Ignition switch: ACC, Ignition switch: IG1, Ignition switch: IG2, Ignition switch: START. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
   "el_f_met": {
    "name": "METER fuse, 10 A",
    "group": "Fuses and relays",
@@ -685,87 +372,6 @@
    ],
    "fails": "Blown, these go dead: Left window switch: open, Left window switch: close, Right window switch: open, Right window switch: close. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
-  "el_f_retr": {
-   "name": "RETRACTOR fuse, 30 A",
-   "group": "Fuses and relays",
-   "what": "The RETRACTOR fuse in the main fuse block.",
-   "how": "Always live. Feeds only the two motors that lift the headlights. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_mfb_body"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_retr"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "30 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Left lid motor relay, contact, Right lid motor relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_room": {
-   "name": "ROOM fuse, 10 A",
-   "group": "Fuses and relays",
-   "what": "The ROOM fuse in the cabin fuse block.",
-   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_room"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "10 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Radio memory and clock, Interior light, Key-in switch, Trunk light. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_stop": {
-   "name": "STOP fuse, 15 A",
-   "group": "Fuses and relays",
-   "what": "The STOP fuse in the cabin fuse block.",
-   "how": "Always live. Feeds the brake light switch, the horn relay and the cruise unit. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_stop"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "15 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Brake light switch, Horn relay, contact, Cruise control unit, constant supply. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
   "el_f_sts": {
    "name": "ST SIGN fuse, 10 A",
    "group": "Fuses and relays",
@@ -790,62 +396,11 @@
    ],
    "fails": "Blown, everything behind it goes dead. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
-  "el_f_tail": {
-   "name": "TAIL fuse, 15 A",
-   "group": "Fuses and relays",
-   "what": "The TAIL fuse in the cabin fuse block.",
-   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "specs": [
-    [
-     "Rating",
-     "15 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: Left parking light, Right parking light, Left front marker, Right front marker. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
-  "el_f_wip": {
-   "name": "WIPER fuse, 20 A",
-   "group": "Fuses and relays",
-   "what": "The WIPER fuse in the cabin fuse block.",
-   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
-   "with": [
-    "el_cfb_body"
-   ],
-   "off": [
-    -0.18,
-    0.801,
-    -0.571
-   ],
-   "step": 3,
-   "sure": "photos",
-   "wire": [
-    "f_wip"
-   ],
-   "specs": [
-    [
-     "Rating",
-     "20 A",
-     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
-    ]
-   ],
-   "fails": "Blown, these go dead: A/C button lamp, Wiper switch: low and intermittent, Wiper switch: high, Park switch in the wiper motor. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
-  },
   "el_loom_dash": {
    "name": "Front harness, behind the dash: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 155 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 156 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -875,7 +430,7 @@
    "name": "Front harness, right side of the engine bay: ribbed tube",
    "group": "Harness covers",
    "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
-   "how": "It holds 63 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "how": "It holds 64 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
    "with": [],
    "off": [
     0.0,
@@ -921,66 +476,6 @@
     -0.862,
     0.0,
     -0.507
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_bagsc": {
-   "name": "Centre front crash sensor plug",
-   "group": "Plugs",
-   "what": "The yellow plug of the harness for: centre front crash sensor.",
-   "how": "Wires in it: brown with a red stripe, brown with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_bagsin": {
-   "name": "Inner crash sensor plug",
-   "group": "Plugs",
-   "what": "The yellow plug of the harness for: inner crash sensor.",
-   "how": "Wires in it: red, green with a white stripe, green, green with a black stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_bagsl": {
-   "name": "Left front crash sensor plug",
-   "group": "Plugs",
-   "what": "The yellow plug of the harness for: left front crash sensor.",
-   "how": "Wires in it: brown with a black stripe, brown. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_bagsr": {
-   "name": "Right front crash sensor plug",
-   "group": "Plugs",
-   "what": "The yellow plug of the harness for: right front crash sensor.",
-   "how": "Wires in it: brown with a green stripe, brown with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1058,6 +553,26 @@
    ],
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
+  "el_p_sw_def": {
+   "name": "Defroster switch plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: defroster switch (Mazda’s number: I2-07).",
+   "how": "Wires in it: black, blue with a red stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_switch_defrost"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    -0.8
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "sw_def"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
   "el_p_sw_oil": {
    "name": "Oil pressure sender plug",
    "group": "Plugs",
@@ -1077,28 +592,6 @@
     "sw_oil"
    ],
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_r_horn": {
-   "name": "Horn relay",
-   "group": "Fuses and relays",
-   "what": "A switch worked by a magnet, behind the left side of the dash, on a bracket with the flasher unit and the chime.",
-   "how": "The button in the steering wheel grounds the coil, which needs only a fifth of an ampere. The contact carries the current of the horn, so no heavy wire has to run through the steering wheel.",
-   "with": [
-    "el_r_horn_coil",
-    "el_r_horn_arm"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "wire": [
-    "hornr",
-    "hornrc"
-   ],
-   "fails": "Burnt contacts click but pass no current; a broken coil does not even click. Swap it with an equal relay to test it."
   },
   "el_w_3b_1": {
    "name": "Wire to ECU pin 2O, red",
@@ -1169,46 +662,6 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
-  "el_w_bagd1_1": {
-   "name": "Air bag wire, grey",
-   "group": "Wiring: dash",
-   "what": "Grey wire in the front harness, behind the dash.",
-   "how": "One side of the igniter in the driver’s air bag. Never probe it: a test lamp can fire the bag. In this harness it reaches: clock spring: horn and driver’s air bag, air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bagd1",
-   "color": "GY",
-   "from": "Clock spring: horn and driver’s air bag",
-   "to": "Air bag computer"
-  },
-  "el_w_bagd2_1": {
-   "name": "Air bag wire, red",
-   "group": "Wiring: dash",
-   "what": "Red wire in the front harness, behind the dash.",
-   "how": "The other side of the igniter in the driver’s air bag. It comes from the inner crash sensor. In this harness it reaches: clock spring: horn and driver’s air bag, inner crash sensor.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bagd2",
-   "color": "R",
-   "from": "Clock spring: horn and driver’s air bag",
-   "to": "Inner crash sensor"
-  },
   "el_w_bagp1_1": {
    "name": "Air bag wire, green with a yellow stripe",
    "group": "Wiring: dash",
@@ -1249,330 +702,6 @@
    "from": "Air bag computer",
    "to": "Passenger’s air bag"
   },
-  "el_w_bsc1_1": {
-   "name": "Air bag wire, brown with a red stripe",
-   "group": "Wiring: engine bay",
-   "what": "Brown with a red stripe wire in the front harness, left side of the engine bay.",
-   "how": "One side of the centre front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: centre front crash sensor.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsc1",
-   "color": "BR/R",
-   "from": "Centre front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsc1_2": {
-   "name": "Air bag wire, brown with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a red stripe wire in the front harness, behind the dash.",
-   "how": "One side of the centre front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsc1",
-   "color": "BR/R",
-   "from": "Air bag computer",
-   "to": "front harness, left side of the engine bay"
-  },
-  "el_w_bsc2_1": {
-   "name": "Air bag wire, brown with a white stripe",
-   "group": "Wiring: engine bay",
-   "what": "Brown with a white stripe wire in the front harness, left side of the engine bay.",
-   "how": "The other side of the centre front crash sensor. In this harness it reaches: centre front crash sensor.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsc2",
-   "color": "BR/W",
-   "from": "Centre front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsc2_2": {
-   "name": "Air bag wire, brown with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
-   "how": "The other side of the centre front crash sensor. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsc2",
-   "color": "BR/W",
-   "from": "Air bag computer",
-   "to": "front harness, left side of the engine bay"
-  },
-  "el_w_bsl1_1": {
-   "name": "Air bag wire, brown with a black stripe",
-   "group": "Wiring: engine bay",
-   "what": "Brown with a black stripe wire in the front harness, left side of the engine bay.",
-   "how": "One side of the left front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: left front crash sensor.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsl1",
-   "color": "BR/B",
-   "from": "Left front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsl1_2": {
-   "name": "Air bag wire, brown with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a black stripe wire in the front harness, behind the dash.",
-   "how": "One side of the left front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsl1",
-   "color": "BR/B",
-   "from": "Air bag computer",
-   "to": "front harness, left side of the engine bay"
-  },
-  "el_w_bsl2_1": {
-   "name": "Air bag wire, brown",
-   "group": "Wiring: engine bay",
-   "what": "Brown wire in the front harness, left side of the engine bay.",
-   "how": "The other side of the left front crash sensor. In this harness it reaches: left front crash sensor.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsl2",
-   "color": "BR",
-   "from": "Left front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsl2_2": {
-   "name": "Air bag wire, brown",
-   "group": "Wiring: dash",
-   "what": "Brown wire in the front harness, behind the dash.",
-   "how": "The other side of the left front crash sensor. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsl2",
-   "color": "BR",
-   "from": "Air bag computer",
-   "to": "front harness, left side of the engine bay"
-  },
-  "el_w_bsr1_1": {
-   "name": "Air bag wire, brown with a green stripe",
-   "group": "Wiring: engine bay",
-   "what": "Brown with a green stripe wire in the front harness, right side of the engine bay.",
-   "how": "One side of the right front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: right front crash sensor.",
-   "with": [
-    "el_loom_fr"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsr1",
-   "color": "BR/G",
-   "from": "Right front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsr1_2": {
-   "name": "Air bag wire, brown with a green stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a green stripe wire in the front harness, behind the dash.",
-   "how": "One side of the right front crash sensor. The contact in the sensor closes in a hard frontal crash; a resistor beside it lets the computer check the wire. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsr1",
-   "color": "BR/G",
-   "from": "Air bag computer",
-   "to": "front harness, right side of the engine bay"
-  },
-  "el_w_bsr2_1": {
-   "name": "Air bag wire, brown with a yellow stripe",
-   "group": "Wiring: engine bay",
-   "what": "Brown with a yellow stripe wire in the front harness, right side of the engine bay.",
-   "how": "The other side of the right front crash sensor. In this harness it reaches: right front crash sensor.",
-   "with": [
-    "el_loom_fr"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "net": "bsr2",
-   "color": "BR/Y",
-   "from": "Right front crash sensor",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_bsr2_2": {
-   "name": "Air bag wire, brown with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "The other side of the right front crash sensor. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bsr2",
-   "color": "BR/Y",
-   "from": "Air bag computer",
-   "to": "front harness, right side of the engine bay"
-  },
-  "el_w_bss1_1": {
-   "name": "Air bag wire, green with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a white stripe wire in the front harness, behind the dash.",
-   "how": "From the inner crash sensor to the air bag computer. A bag fires only when the inner sensor and one of the front sensors close together. In this harness it reaches: air bag computer, inner crash sensor.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bss1",
-   "color": "G/W",
-   "from": "Air bag computer",
-   "to": "Inner crash sensor"
-  },
-  "el_w_bss2_1": {
-   "name": "Air bag wire, green",
-   "group": "Wiring: dash",
-   "what": "Green wire in the front harness, behind the dash.",
-   "how": "The second contact of the inner crash sensor. In this harness it reaches: air bag computer, inner crash sensor.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bss2",
-   "color": "G",
-   "from": "Air bag computer",
-   "to": "Inner crash sensor"
-  },
-  "el_w_bss3_1": {
-   "name": "Air bag wire, green with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a black stripe wire in the front harness, behind the dash.",
-   "how": "The ground side of the inner crash sensor, watched by the computer. In this harness it reaches: air bag computer, inner crash sensor.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "bss3",
-   "color": "G/B",
-   "from": "Air bag computer",
-   "to": "Inner crash sensor"
-  },
-  "el_w_eng_1": {
-   "name": "Engine supply wire, black with a white stripe",
-   "group": "Wiring: engine bay",
-   "what": "Black with a white stripe wire in the front harness, right side of the engine bay.",
-   "how": "Live in ON and START. Pulls in the main relay and feeds the coil of the radiator fan’s relay and the air bag computer. In this harness it reaches: main fuse block.",
-   "with": [
-    "el_loom_fr"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "f_eng",
-    "mainrc"
-   ],
-   "net": "ENG",
-   "color": "B/W",
-   "from": "Main fuse block",
-   "to": "front harness, behind the dash"
-  },
   "el_w_eng_2": {
    "name": "Engine supply wire, black with a white stripe",
    "group": "Wiring: dash",
@@ -1596,126 +725,6 @@
    "color": "B/W",
    "from": "Cabin fuse block",
    "to": "Air bag computer, front harness, right side of the engine bay"
-  },
-  "el_w_hrc_1": {
-   "name": "Horn button wire, green with an orange stripe",
-   "group": "Wiring: engine bay",
-   "what": "Green with an orange stripe wire in the front harness, left side of the engine bay.",
-   "how": "The horn button grounds it. It pulls in the horn relay. In this harness it reaches: diagnosis box.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "hornrc",
-    "sw_horn"
-   ],
-   "net": "HRC",
-   "color": "G/O",
-   "from": "Diagnosis box",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_hrc_2": {
-   "name": "Horn button wire, green with an orange stripe",
-   "group": "Wiring: dash",
-   "what": "Green with an orange stripe wire in the front harness, behind the dash.",
-   "how": "The horn button grounds it. It pulls in the horn relay. In this harness it reaches: horn relay, clock spring: horn and driver’s air bag.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "hornrc",
-    "sw_horn"
-   ],
-   "net": "HRC",
-   "color": "G/O",
-   "from": "Horn relay",
-   "to": "Clock spring: horn and driver’s air bag, front harness, left side of the engine bay"
-  },
-  "el_w_hrn_1": {
-   "name": "Horn wire, green with a red stripe",
-   "group": "Wiring: engine bay",
-   "what": "Green with a red stripe wire in the front harness, left side of the engine bay.",
-   "how": "Live while the horn sounds. In this harness it reaches: horn.",
-   "with": [
-    "el_loom_fl"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "hornr",
-    "horn"
-   ],
-   "net": "HRN",
-   "color": "G/R",
-   "from": "Horn",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_hrn_2": {
-   "name": "Horn wire, green with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a red stripe wire in the front harness, behind the dash.",
-   "how": "Live while the horn sounds. In this harness it reaches: horn relay.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "hornr",
-    "horn"
-   ],
-   "net": "HRN",
-   "color": "G/R",
-   "from": "Horn relay",
-   "to": "front harness, left side of the engine bay"
-  },
-  "el_w_injf_4": {
-   "name": "Fuel injection supply wire, white with a green stripe",
-   "group": "Wiring: dash",
-   "what": "White with a green stripe wire in the front harness, behind the dash.",
-   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: air bag computer.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "f_inj",
-    "mainr"
-   ],
-   "net": "INJF",
-   "color": "W/G",
-   "from": "Air bag computer",
-   "to": "front harness, right side of the engine bay"
   },
   "el_w_met_5": {
    "name": "Meter supply wire, black with a yellow stripe",
@@ -1750,30 +759,6 @@
    "color": "B/Y",
    "from": "Cabin fuse block",
    "to": "Light, turn and wiper switches, front harness, right side of the engine bay, front harness, along the firewall, instrument panel harness"
-  },
-  "el_w_oil_2": {
-   "name": "Oil pressure switch wire, yellow with a red stripe",
-   "group": "Wiring: engine",
-   "what": "Yellow with a red stripe wire in the engine harness.",
-   "how": "From the oil gauge to the switch in the block, which closes with oil pressure. In this harness it reaches: oil pressure sender.",
-   "with": [
-    "el_loom_eng"
-   ],
-   "off": [
-    -0.707,
-    0.0,
-    0.707
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "g_oil",
-    "sw_oil"
-   ],
-   "net": "OIL",
-   "color": "Y/R",
-   "from": "Oil pressure sender",
-   "to": "front harness, right side of the engine bay"
   },
   "el_w_p4o_1": {
    "name": "EGR vent wire, yellow with a black stripe",
@@ -1834,38 +819,9 @@
    "color": "Y/B",
    "from": "ECU",
    "to": "front harness, behind the dash"
-  },
-  "el_w_stop_2": {
-   "name": "Brake light and horn supply wire, white with a green stripe",
-   "group": "Wiring: dash",
-   "what": "White with a green stripe wires in the front harness, behind the dash.",
-   "how": "Always live. Feeds the brake light switch, the horn relay and the cruise unit. In this harness it reaches: cabin fuse block, horn relay, brake light switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "f_stop",
-    "sw_brk",
-    "hornrc",
-    "hornr",
-    "crz_b"
-   ],
-   "net": "STOP",
-   "color": "W/G",
-   "from": "Cabin fuse block",
-   "to": "Horn relay, Brake light switch, Cruise control unit"
   }
  },
- "drop": [
-  "el_w_stop_1"
- ],
+ "drop": [],
  "years": [
   1994,
   1994

@@ -1,0 +1,43 @@
+{
+ "years": [
+  2003,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "tr_latch_anchor_1": {
+   "name": "Child seat anchor, outer",
+   "group": "Seats",
+   "what": "The loop of bright wire that comes through a slot in the carpet behind the passenger seat.",
+   "how": "A child seat with matching hooks snaps onto the two loops, so it holds without the seat belt. The loops belong to the body, not to the seat. That they came with 2003 rests on one source; their exact place is an estimate.",
+   "with": [
+    "tr_carpet_main",
+    "tr_latch_anchor_2"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "tr_latch_anchor_2": {
+   "name": "Child seat anchor, inner",
+   "group": "Seats",
+   "what": "The loop of bright wire that comes through a slot in the carpet behind the passenger seat.",
+   "how": "A child seat with matching hooks snaps onto the two loops, so it holds without the seat belt. The loops belong to the body, not to the seat. That they came with 2003 rests on one source; their exact place is an estimate.",
+   "with": [
+    "tr_carpet_main",
+    "tr_latch_anchor_1"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate"
+  }
+ }
+}

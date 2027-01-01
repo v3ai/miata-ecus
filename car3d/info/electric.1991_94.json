@@ -1,0 +1,60 @@
+{
+ "parts": {
+  "el_f_abs": {
+   "name": "ABS fuse, 60 A",
+   "group": "Fuses and relays",
+   "what": "The ABS fuse in the main fuse block.",
+   "how": "Always live. Feeds the pump of the ABS unit through its relay. The thin metal strip melts when more than 60 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "60 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: ABS pump relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_btn": {
+   "name": "BTN fuse, 40 A",
+   "group": "Fuses and relays",
+   "what": "The BTN fuse in the main fuse block.",
+   "how": "Always live. Feeds the TAIL, ROOM, HAZARD and STOP fuses in the cabin, which must work without the key. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_btn"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "40 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Tail light relay (TNS), contact, ABS valve relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  }
+ },
+ "drop": [],
+ "years": [
+  1991,
+  1994
+ ]
+}

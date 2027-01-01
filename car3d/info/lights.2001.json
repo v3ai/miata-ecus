@@ -1,0 +1,2592 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "li_high_nuts",
+  "li_hl_aim_nuts_l",
+  "li_hl_aim_nuts_r",
+  "li_hl_aim_screws_l",
+  "li_hl_aim_screws_r",
+  "li_hl_armature_l",
+  "li_hl_armature_r",
+  "li_hl_bezel_l",
+  "li_hl_bezel_r",
+  "li_hl_bezel_screws_l",
+  "li_hl_bezel_screws_r",
+  "li_hl_boot_l",
+  "li_hl_boot_r",
+  "li_hl_bracket_bolts_l",
+  "li_hl_bracket_bolts_r",
+  "li_hl_bracket_l",
+  "li_hl_bracket_r",
+  "li_hl_brushes_l",
+  "li_hl_brushes_r",
+  "li_hl_bucket_l",
+  "li_hl_bucket_r",
+  "li_hl_cam_switch_l",
+  "li_hl_cam_switch_r",
+  "li_hl_capsule_l",
+  "li_hl_capsule_r",
+  "li_hl_crank_l",
+  "li_hl_crank_r",
+  "li_hl_deflector_front_l",
+  "li_hl_deflector_front_r",
+  "li_hl_deflector_rear_l",
+  "li_hl_deflector_rear_r",
+  "li_hl_fil_high_l",
+  "li_hl_fil_high_r",
+  "li_hl_fil_low_l",
+  "li_hl_fil_low_r",
+  "li_hl_frame_l",
+  "li_hl_frame_r",
+  "li_hl_gear_cover_l",
+  "li_hl_gear_cover_r",
+  "li_hl_gearcase_l",
+  "li_hl_gearcase_r",
+  "li_hl_knob_l",
+  "li_hl_knob_r",
+  "li_hl_lens_l",
+  "li_hl_lens_r",
+  "li_hl_link_l",
+  "li_hl_link_pin_l",
+  "li_hl_link_pin_r",
+  "li_hl_link_r",
+  "li_hl_motor_bolts_l",
+  "li_hl_motor_bolts_r",
+  "li_hl_motor_can_l",
+  "li_hl_motor_can_r",
+  "li_hl_motor_magnets_l",
+  "li_hl_motor_magnets_r",
+  "li_hl_motor_plug_l",
+  "li_hl_motor_plug_r",
+  "li_hl_motor_relay_l",
+  "li_hl_motor_relay_r",
+  "li_hl_pivots_l",
+  "li_hl_pivots_r",
+  "li_hl_reflector_l",
+  "li_hl_reflector_r",
+  "li_hl_ring_l",
+  "li_hl_ring_r",
+  "li_hl_ring_screws_l",
+  "li_hl_ring_screws_r",
+  "li_hl_spring_l",
+  "li_hl_spring_r",
+  "li_hl_stop_l",
+  "li_hl_stop_r",
+  "li_hl_terminals_l",
+  "li_hl_terminals_r",
+  "li_hl_wheel_l",
+  "li_hl_wheel_r",
+  "li_mark_rear_bulb_fil_l",
+  "li_mark_rear_bulb_fil_r",
+  "li_mark_rear_bulb_l",
+  "li_mark_rear_bulb_r",
+  "li_mark_rear_socket_l",
+  "li_mark_rear_socket_r",
+  "li_plate_gasket_l",
+  "li_plate_gasket_r",
+  "li_plate_screws_l",
+  "li_plate_screws_r",
+  "li_plate_shade_l",
+  "li_plate_shade_r",
+  "li_rear_carrier_l",
+  "li_rear_carrier_r",
+  "li_rear_gasket_l",
+  "li_rear_gasket_r",
+  "li_rear_seal_l",
+  "li_rear_seal_r",
+  "li_turn_housing_l",
+  "li_turn_housing_r",
+  "li_turn_lens_l",
+  "li_turn_lens_r",
+  "li_turn_screws_l",
+  "li_turn_screws_r",
+  "li_wash_clip",
+  "li_wash_pipe",
+  "li_wash_shield"
+ ],
+ "parts": {
+  "li_head_lens_l": {
+   "name": "Left headlight lens",
+   "group": "Headlights",
+   "what": "The clear cover of the left front lamp. Behind it sit three lamps: low beam outside, high beam in the middle, turn signal inside.",
+   "how": "It keeps water out. Fine ribs inside spread the light a little. The beams themselves are shaped by the projector and the reflector behind it. It is glued to the housing.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l",
+    "li_head_gasket_l",
+    "li_head_reflector_l",
+    "li_head_proj_lens_l"
+   ],
+   "wire": [
+    "h_ll",
+    "h_hl",
+    "t_fl",
+    "pk_l"
+   ],
+   "fails": "Sun and sand turn the plastic dull and yellow. Then the beam gets weak and dazzles."
+  },
+  "li_head_gasket_l": {
+   "name": "Left headlight seal",
+   "group": "Headlights",
+   "what": "The black rubber strip round the left front lamp.",
+   "how": "It fills the gap to the painted body, so that the lamp can be aimed without touching the paint and little water runs in.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_lens_l"
+   ]
+  },
+  "li_head_housing_l": {
+   "name": "Left headlight housing",
+   "group": "Headlights",
+   "what": "The black plastic box of the left front lamp, with two arms for its bolts.",
+   "how": "It holds the projector, the reflector, three bulbs and the aiming screws. The front bumper cover has to come off before the lamp can come out.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_lens_l",
+    "li_head_bolts_l",
+    "li_head_reflector_l"
+   ]
+  },
+  "li_head_reflector_l": {
+   "name": "Left headlight reflector",
+   "group": "Headlights",
+   "what": "The silvered inside of the lamp: a faceted bowl for the high beam, a smooth bowl for the turn signal and a bright frame round the projector.",
+   "how": "The bowl in the middle gathers the light of the high beam bulb into one far beam. Every small mirror sends its share to another part of the road.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l",
+    "li_head_beam_bulb_l"
+   ],
+   "wire": [
+    "h_hl"
+   ],
+   "fails": "Water in the lamp makes the silver layer dull or flake off."
+  },
+  "li_head_bulb_l": {
+   "name": "Left low beam bulb",
+   "group": "Headlights",
+   "what": "The halogen bulb of the left low beam (type 9006, also called HB4).",
+   "how": "One filament in a small glass finger, with a plastic foot that carries the plug. Turn it by a quarter turn and pull it out. Never touch the glass: skin grease makes a hot spot and the bulb bursts.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_bulb_boot_l",
+    "li_head_projector_l"
+   ],
+   "wire": [
+    "h_ll"
+   ],
+   "specs": [
+    [
+     "Power",
+     "51 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ],
+    [
+     "Type",
+     "9006 (HB4)",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ],
+   "fails": "The filament breaks, usually after some years of driving at night."
+  },
+  "li_head_bulb_low_l": {
+   "name": "Left low beam filament",
+   "group": "Headlights",
+   "what": "The tungsten coil in the low beam bulb.",
+   "how": "Current makes it white hot. It sits exactly at the point from which the silvered bowl of the projector sends all light to one spot behind the lens.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "li_head_bulb_l"
+   ],
+   "wire": [
+    "h_ll"
+   ],
+   "specs": [
+    [
+     "Power",
+     "51 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_bulb_high_l": {
+   "name": "Left high beam filament",
+   "group": "Headlights",
+   "what": "The tungsten coil in the high beam bulb.",
+   "how": "It sits at the point where the reflector gathers its light into one narrow, far beam. Current makes it white hot.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "li_head_beam_bulb_l"
+   ],
+   "wire": [
+    "h_hl"
+   ],
+   "specs": [
+    [
+     "Power",
+     "60 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_bulb_boot_l": {
+   "name": "Left low beam rubber cover",
+   "group": "Headlights",
+   "what": "The cone-shaped rubber cover behind the low beam, around the foot of its bulb.",
+   "how": "It keeps water and dust out of the reflector. The plug comes off first, then the cover pulls off.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_bulb_l",
+    "li_head_housing_l"
+   ],
+   "fails": "If it is left off or put on crooked, the lamp mists up inside."
+  },
+  "li_head_aim_out_l": {
+   "name": "Left headlight aiming screw, outer",
+   "group": "Headlights",
+   "what": "The long screw at the outer corner of the lamp.",
+   "how": "It tilts the reflector inside the housing and so moves the beam. The beam is set against a wall with the car on level ground.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l"
+   ]
+  },
+  "li_head_aim_in_l": {
+   "name": "Left headlight aiming screw, inner",
+   "group": "Headlights",
+   "what": "The short screw low on the inner side of the lamp.",
+   "how": "It moves the beam in the other direction than the outer screw. Together the two set the beam in height and to the side.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l"
+   ]
+  },
+  "li_head_bolts_l": {
+   "name": "Left headlight bolts",
+   "group": "Headlights",
+   "what": "The two bolts that hold the front lamp to the body.",
+   "how": "They go down through the two arms of the housing. They can be reached when the hood is open.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_l"
+   ]
+  },
+  "li_turn_bulb_l": {
+   "name": "Left front turn and parking bulb",
+   "group": "Headlights",
+   "what": "The amber bulb at the inner end of the left front lamp.",
+   "how": "Its glass is coloured, because the cover in front of it is clear. Two filaments share the bulb: a bright one for the turn signal and a weak one for the parking light. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_turn_socket_l",
+    "li_head_reflector_l"
+   ],
+   "wire": [
+    "t_fl",
+    "pk_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "27 W turn signal, 8 W parking light",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_turn_bulb_turn_l": {
+   "name": "Left front turn signal filament",
+   "group": "Headlights",
+   "what": "The bright tungsten coil in this bulb.",
+   "how": "The flasher unit switches it on and off about eighty times a minute. If it burns out, the flasher sees less current and blinks fast.",
+   "with": [
+    "li_turn_bulb_l"
+   ],
+   "wire": [
+    "t_fl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_turn_bulb_park_l": {
+   "name": "Left parking light filament",
+   "group": "Headlights",
+   "what": "The weak tungsten coil in this bulb.",
+   "how": "It lights with the parking lights and stays on with the headlights. The turn signal filament beside it is far brighter, so the blinking still shows.",
+   "with": [
+    "li_turn_bulb_l"
+   ],
+   "wire": [
+    "pk_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_turn_socket_l": {
+   "name": "Left front turn lamp socket",
+   "group": "Headlights",
+   "what": "The bulb holder at the back of the left front lamp.",
+   "how": "Three lugs lock it into the housing with a short turn, and a rubber ring seals it. Its two live contacts feed the bright and the weak filament; the third wire is ground.",
+   "fails": "Water in the socket turns the contacts green; the lamp then flickers or both filaments glow together.",
+   "with": [
+    "li_turn_bulb_l",
+    "li_head_housing_l"
+   ],
+   "wire": [
+    "t_fl",
+    "pk_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_lens_l": {
+   "name": "Left rear lamp lens",
+   "group": "Rear lamps",
+   "what": "The long oval lens of the left rear lamp: red outside, a round clear turn signal in the middle, the clear reversing light inside.",
+   "how": "Its outside is smooth. Upright ribs on its inside spread the light of each bulb over the whole field. The red ring round the turn signal is a reflector that throws headlights back when the car is parked in the dark.",
+   "fails": "It fades and gets fine cracks. A chip lets water into the lamp.",
+   "with": [
+    "li_rear_housing_l"
+   ],
+   "wire": [
+    "tl_l",
+    "b_l",
+    "t_rl",
+    "r_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_rear_housing_l": {
+   "name": "Left rear lamp housing",
+   "group": "Rear lamps",
+   "what": "The black plastic body of the left rear lamp with three silvered bowls and a flange under the trunk lid.",
+   "how": "Each bowl collects the light of one bulb and sends it out through its own field of the lens. The walls between them keep the colours apart. Studs with nuts inside the trunk and one screw at the top hold the lamp.",
+   "with": [
+    "li_rear_lens_l",
+    "li_rear_nuts_l",
+    "li_rear_screw_l"
+   ],
+   "wire": [
+    "tl_l",
+    "b_l",
+    "t_rl",
+    "r_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_rear_nuts_l": {
+   "name": "Left rear lamp nuts",
+   "group": "Rear lamps",
+   "what": "The nuts that hold the left rear lamp from inside the trunk.",
+   "how": "They pull the lamp against its foam seal. Tighten them evenly: the lens cracks if one corner takes all the load.",
+   "with": [
+    "li_rear_housing_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_screw_l": {
+   "name": "Left rear lamp screw",
+   "group": "Rear lamps",
+   "what": "The screw through the flange at the top of the rear lamp.",
+   "how": "You see it when the trunk lid is open. It comes out first, before the nuts inside the trunk.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_rear_housing_l"
+   ]
+  },
+  "li_rear_stop_socket_l": {
+   "name": "Left brake and tail bulb socket",
+   "group": "Rear lamps",
+   "what": "The holder of the left brake and tail bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the back of the lamp with the bulb.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_rear_bulb_stop_l",
+    "li_rear_housing_l"
+   ],
+   "wire": [
+    "b_l",
+    "tl_l"
+   ]
+  },
+  "li_rear_turn_socket_l": {
+   "name": "Left turn signal bulb socket",
+   "group": "Rear lamps",
+   "what": "The holder of the left turn signal bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the back of the lamp with the bulb.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_rear_bulb_turn_l",
+    "li_rear_housing_l"
+   ],
+   "wire": [
+    "t_rl"
+   ]
+  },
+  "li_rear_rev_socket_l": {
+   "name": "Left reversing bulb socket",
+   "group": "Rear lamps",
+   "what": "The round holder of the left reversing bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the housing with the bulb.",
+   "with": [
+    "li_rear_bulb_rev_l",
+    "li_rear_housing_l"
+   ],
+   "wire": [
+    "r_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_lead_l": {
+   "name": "Left rear lamp wires",
+   "group": "Rear lamps",
+   "what": "The short wires from the three bulb sockets, through a rubber plug to one connector.",
+   "how": "The rubber plug closes the hole in the body, so water cannot run along the wires into the trunk.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_rear_housing_l",
+    "li_rear_stop_socket_l"
+   ],
+   "wire": [
+    "tl_l",
+    "b_l",
+    "t_rl",
+    "r_l"
+   ]
+  },
+  "li_rear_bulb_stop_l": {
+   "name": "Left brake and tail bulb",
+   "group": "Rear lamps",
+   "what": "The bulb behind the red field of the left rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. Two filaments share the bulb: a bright one and a weak one. The two pins on its foot sit at different heights, so it fits its holder only the right way round. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_stop_socket_l"
+   ],
+   "wire": [
+    "b_l",
+    "tl_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W brake light, 5 W tail light",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_rear_bulb_turn_l": {
+   "name": "Left rear turn signal bulb",
+   "group": "Rear lamps",
+   "what": "The amber bulb behind the round clear window of the left rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. It has one bright filament and two pins at the same height. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_turn_socket_l"
+   ],
+   "wire": [
+    "t_rl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_rear_bulb_rev_l": {
+   "name": "Left reversing bulb",
+   "group": "Rear lamps",
+   "what": "The bulb behind the clear round field of the left rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. It has one bright filament and two pins at the same height. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_rev_socket_l"
+   ],
+   "wire": [
+    "r_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_mark_rear_lens_l": {
+   "name": "Left rear side reflector",
+   "group": "Side markers",
+   "what": "The long red reflector on the left side of the rear bumper cover.",
+   "how": "It has no bulb. Small corner prisms on its inside throw light back to where it came from, so the headlights of a crossing car make it shine. The first Miata had a lamp here.",
+   "with": [
+    "li_mark_rear_housing_l",
+    "li_mark_rear_screws_l"
+   ],
+   "off": [
+    0.995,
+    0.1,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_mark_rear_housing_l": {
+   "name": "Left rear side reflector base",
+   "group": "Side markers",
+   "what": "The plastic back of the reflector.",
+   "how": "It closes the back of the prisms. Water or dust behind them would spoil the mirror effect.",
+   "with": [
+    "li_mark_rear_lens_l"
+   ],
+   "off": [
+    0.995,
+    0.1,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_mark_rear_gasket_l": {
+   "name": "Left rear side reflector seal",
+   "group": "Side markers",
+   "what": "The foam seal round this lamp.",
+   "how": "The two screws press it against the bumper cover. It keeps water and salt away from the socket.",
+   "with": [
+    "li_mark_rear_lens_l"
+   ],
+   "off": [
+    0.995,
+    0.1,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_mark_rear_screws_l": {
+   "name": "Left rear side reflector screws",
+   "group": "Side markers",
+   "what": "Two small screws through the lens.",
+   "how": "They hold lens, housing and seal to the bumper cover. Snug is enough: the lens cracks easily.",
+   "with": [
+    "li_mark_rear_lens_l"
+   ],
+   "off": [
+    0.995,
+    0.1,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "li_plate_base_l": {
+   "name": "Left licence light base",
+   "group": "Licence plate lights",
+   "what": "The black frame of the licence plate light, in the roof of the plate recess.",
+   "how": "It clips into the body without screws: push the lamp sideways against its spring, and it comes out.",
+   "with": [
+    "li_plate_lens_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_plate_lens_l": {
+   "name": "Left licence light lens",
+   "group": "Licence plate lights",
+   "what": "The small clear box of the licence plate light.",
+   "how": "It sends the light down over the plate, so that the numbers can be read at night.",
+   "with": [
+    "li_plate_base_l"
+   ],
+   "wire": [
+    "lp_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_plate_socket_l": {
+   "name": "Left licence light socket",
+   "group": "Licence plate lights",
+   "what": "The bulb holder behind the left licence plate light.",
+   "how": "It twists out of the back of the lamp with the bulb. You reach it from inside the boot.",
+   "with": [
+    "li_plate_base_l"
+   ],
+   "wire": [
+    "lp_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_plate_bulb_l": {
+   "name": "Left licence light bulb",
+   "group": "Licence plate lights",
+   "what": "The small all-glass bulb of the left licence plate light.",
+   "how": "It is pushed straight into its holder and lights with the parking lights. It has no moving parts and needs no care but clean contacts.",
+   "with": [
+    "li_plate_socket_l"
+   ],
+   "wire": [
+    "lp_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_plate_bulb_fil_l": {
+   "name": "Left licence light filament",
+   "group": "Licence plate lights",
+   "what": "The tungsten coil in the left licence light bulb.",
+   "how": "It gets its current from the TAIL fuse together with the tail lights, so a dead TAIL fuse takes both away.",
+   "with": [
+    "li_plate_bulb_l"
+   ],
+   "wire": [
+    "lp_l"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_fog_bracket_l": {
+   "name": "Left fog light bracket",
+   "group": "Fog lights",
+   "what": "The square black plate that carries the fog lamp in the bumper cover.",
+   "how": "A screw in every corner fixes it. The screw below tilts the lamp and sets how far the beam reaches.",
+   "with": [
+    "li_fog_housing_l"
+   ],
+   "off": [
+    0.0,
+    -0.958,
+    -0.287
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_head_lens_r": {
+   "name": "Right headlight lens",
+   "group": "Headlights",
+   "what": "The clear cover of the right front lamp. Behind it sit three lamps: low beam outside, high beam in the middle, turn signal inside.",
+   "how": "It keeps water out. Fine ribs inside spread the light a little. The beams themselves are shaped by the projector and the reflector behind it. It is glued to the housing.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r",
+    "li_head_gasket_r",
+    "li_head_reflector_r",
+    "li_head_proj_lens_r"
+   ],
+   "wire": [
+    "h_lr",
+    "h_hr",
+    "t_fr",
+    "pk_r"
+   ],
+   "fails": "Sun and sand turn the plastic dull and yellow. Then the beam gets weak and dazzles."
+  },
+  "li_head_gasket_r": {
+   "name": "Right headlight seal",
+   "group": "Headlights",
+   "what": "The black rubber strip round the right front lamp.",
+   "how": "It fills the gap to the painted body, so that the lamp can be aimed without touching the paint and little water runs in.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_lens_r"
+   ]
+  },
+  "li_head_housing_r": {
+   "name": "Right headlight housing",
+   "group": "Headlights",
+   "what": "The black plastic box of the right front lamp, with two arms for its bolts.",
+   "how": "It holds the projector, the reflector, three bulbs and the aiming screws. The front bumper cover has to come off before the lamp can come out.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_lens_r",
+    "li_head_bolts_r",
+    "li_head_reflector_r"
+   ]
+  },
+  "li_head_reflector_r": {
+   "name": "Right headlight reflector",
+   "group": "Headlights",
+   "what": "The silvered inside of the lamp: a faceted bowl for the high beam, a smooth bowl for the turn signal and a bright frame round the projector.",
+   "how": "The bowl in the middle gathers the light of the high beam bulb into one far beam. Every small mirror sends its share to another part of the road.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r",
+    "li_head_beam_bulb_r"
+   ],
+   "wire": [
+    "h_hr"
+   ],
+   "fails": "Water in the lamp makes the silver layer dull or flake off."
+  },
+  "li_head_bulb_r": {
+   "name": "Right low beam bulb",
+   "group": "Headlights",
+   "what": "The halogen bulb of the right low beam (type 9006, also called HB4).",
+   "how": "One filament in a small glass finger, with a plastic foot that carries the plug. Turn it by a quarter turn and pull it out. Never touch the glass: skin grease makes a hot spot and the bulb bursts.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_bulb_boot_r",
+    "li_head_projector_r"
+   ],
+   "wire": [
+    "h_lr"
+   ],
+   "specs": [
+    [
+     "Power",
+     "51 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ],
+    [
+     "Type",
+     "9006 (HB4)",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ],
+   "fails": "The filament breaks, usually after some years of driving at night."
+  },
+  "li_head_bulb_low_r": {
+   "name": "Right low beam filament",
+   "group": "Headlights",
+   "what": "The tungsten coil in the low beam bulb.",
+   "how": "Current makes it white hot. It sits exactly at the point from which the silvered bowl of the projector sends all light to one spot behind the lens.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "li_head_bulb_r"
+   ],
+   "wire": [
+    "h_lr"
+   ],
+   "specs": [
+    [
+     "Power",
+     "51 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_bulb_high_r": {
+   "name": "Right high beam filament",
+   "group": "Headlights",
+   "what": "The tungsten coil in the high beam bulb.",
+   "how": "It sits at the point where the reflector gathers its light into one narrow, far beam. Current makes it white hot.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "li_head_beam_bulb_r"
+   ],
+   "wire": [
+    "h_hr"
+   ],
+   "specs": [
+    [
+     "Power",
+     "60 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_bulb_boot_r": {
+   "name": "Right low beam rubber cover",
+   "group": "Headlights",
+   "what": "The cone-shaped rubber cover behind the low beam, around the foot of its bulb.",
+   "how": "It keeps water and dust out of the reflector. The plug comes off first, then the cover pulls off.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_bulb_r",
+    "li_head_housing_r"
+   ],
+   "fails": "If it is left off or put on crooked, the lamp mists up inside."
+  },
+  "li_head_aim_out_r": {
+   "name": "Right headlight aiming screw, outer",
+   "group": "Headlights",
+   "what": "The long screw at the outer corner of the lamp.",
+   "how": "It tilts the reflector inside the housing and so moves the beam. The beam is set against a wall with the car on level ground.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r"
+   ]
+  },
+  "li_head_aim_in_r": {
+   "name": "Right headlight aiming screw, inner",
+   "group": "Headlights",
+   "what": "The short screw low on the inner side of the lamp.",
+   "how": "It moves the beam in the other direction than the outer screw. Together the two set the beam in height and to the side.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r"
+   ]
+  },
+  "li_head_bolts_r": {
+   "name": "Right headlight bolts",
+   "group": "Headlights",
+   "what": "The two bolts that hold the front lamp to the body.",
+   "how": "They go down through the two arms of the housing. They can be reached when the hood is open.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_head_housing_r"
+   ]
+  },
+  "li_turn_bulb_r": {
+   "name": "Right front turn and parking bulb",
+   "group": "Headlights",
+   "what": "The amber bulb at the inner end of the right front lamp.",
+   "how": "Its glass is coloured, because the cover in front of it is clear. Two filaments share the bulb: a bright one for the turn signal and a weak one for the parking light. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_turn_socket_r",
+    "li_head_reflector_r"
+   ],
+   "wire": [
+    "t_fr",
+    "pk_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "27 W turn signal, 8 W parking light",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_turn_bulb_turn_r": {
+   "name": "Right front turn signal filament",
+   "group": "Headlights",
+   "what": "The bright tungsten coil in this bulb.",
+   "how": "The flasher unit switches it on and off about eighty times a minute. If it burns out, the flasher sees less current and blinks fast.",
+   "with": [
+    "li_turn_bulb_r"
+   ],
+   "wire": [
+    "t_fr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_turn_bulb_park_r": {
+   "name": "Right parking light filament",
+   "group": "Headlights",
+   "what": "The weak tungsten coil in this bulb.",
+   "how": "It lights with the parking lights and stays on with the headlights. The turn signal filament beside it is far brighter, so the blinking still shows.",
+   "with": [
+    "li_turn_bulb_r"
+   ],
+   "wire": [
+    "pk_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_turn_socket_r": {
+   "name": "Right front turn lamp socket",
+   "group": "Headlights",
+   "what": "The bulb holder at the back of the right front lamp.",
+   "how": "Three lugs lock it into the housing with a short turn, and a rubber ring seals it. Its two live contacts feed the bright and the weak filament; the third wire is ground.",
+   "fails": "Water in the socket turns the contacts green; the lamp then flickers or both filaments glow together.",
+   "with": [
+    "li_turn_bulb_r",
+    "li_head_housing_r"
+   ],
+   "wire": [
+    "t_fr",
+    "pk_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_lens_r": {
+   "name": "Right rear lamp lens",
+   "group": "Rear lamps",
+   "what": "The long oval lens of the right rear lamp: red outside, a round clear turn signal in the middle, the clear reversing light inside.",
+   "how": "Its outside is smooth. Upright ribs on its inside spread the light of each bulb over the whole field. The red ring round the turn signal is a reflector that throws headlights back when the car is parked in the dark.",
+   "fails": "It fades and gets fine cracks. A chip lets water into the lamp.",
+   "with": [
+    "li_rear_housing_r"
+   ],
+   "wire": [
+    "tl_r",
+    "b_r",
+    "t_rr",
+    "r_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_rear_housing_r": {
+   "name": "Right rear lamp housing",
+   "group": "Rear lamps",
+   "what": "The black plastic body of the right rear lamp with three silvered bowls and a flange under the trunk lid.",
+   "how": "Each bowl collects the light of one bulb and sends it out through its own field of the lens. The walls between them keep the colours apart. Studs with nuts inside the trunk and one screw at the top hold the lamp.",
+   "with": [
+    "li_rear_lens_r",
+    "li_rear_nuts_r",
+    "li_rear_screw_r"
+   ],
+   "wire": [
+    "tl_r",
+    "b_r",
+    "t_rr",
+    "r_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_rear_nuts_r": {
+   "name": "Right rear lamp nuts",
+   "group": "Rear lamps",
+   "what": "The nuts that hold the right rear lamp from inside the trunk.",
+   "how": "They pull the lamp against its foam seal. Tighten them evenly: the lens cracks if one corner takes all the load.",
+   "with": [
+    "li_rear_housing_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_screw_r": {
+   "name": "Right rear lamp screw",
+   "group": "Rear lamps",
+   "what": "The screw through the flange at the top of the rear lamp.",
+   "how": "You see it when the trunk lid is open. It comes out first, before the nuts inside the trunk.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_rear_housing_r"
+   ]
+  },
+  "li_rear_stop_socket_r": {
+   "name": "Right brake and tail bulb socket",
+   "group": "Rear lamps",
+   "what": "The holder of the right brake and tail bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the back of the lamp with the bulb.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_rear_bulb_stop_r",
+    "li_rear_housing_r"
+   ],
+   "wire": [
+    "b_r",
+    "tl_r"
+   ]
+  },
+  "li_rear_turn_socket_r": {
+   "name": "Right turn signal bulb socket",
+   "group": "Rear lamps",
+   "what": "The holder of the right turn signal bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the back of the lamp with the bulb.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_rear_bulb_turn_r",
+    "li_rear_housing_r"
+   ],
+   "wire": [
+    "t_rr"
+   ]
+  },
+  "li_rear_rev_socket_r": {
+   "name": "Right reversing bulb socket",
+   "group": "Rear lamps",
+   "what": "The round holder of the right reversing bulb.",
+   "how": "Turn it by an eighth of a turn and it comes out of the housing with the bulb.",
+   "with": [
+    "li_rear_bulb_rev_r",
+    "li_rear_housing_r"
+   ],
+   "wire": [
+    "r_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_rear_lead_r": {
+   "name": "Right rear lamp wires",
+   "group": "Rear lamps",
+   "what": "The short wires from the three bulb sockets, through a rubber plug to one connector.",
+   "how": "The rubber plug closes the hole in the body, so water cannot run along the wires into the trunk.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "li_rear_housing_r",
+    "li_rear_stop_socket_r"
+   ],
+   "wire": [
+    "tl_r",
+    "b_r",
+    "t_rr",
+    "r_r"
+   ]
+  },
+  "li_rear_bulb_stop_r": {
+   "name": "Right brake and tail bulb",
+   "group": "Rear lamps",
+   "what": "The bulb behind the red field of the right rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. Two filaments share the bulb: a bright one and a weak one. The two pins on its foot sit at different heights, so it fits its holder only the right way round. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_stop_socket_r"
+   ],
+   "wire": [
+    "b_r",
+    "tl_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W brake light, 5 W tail light",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_rear_bulb_turn_r": {
+   "name": "Right rear turn signal bulb",
+   "group": "Rear lamps",
+   "what": "The amber bulb behind the round clear window of the right rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. It has one bright filament and two pins at the same height. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_turn_socket_r"
+   ],
+   "wire": [
+    "t_rr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_rear_bulb_rev_r": {
+   "name": "Right reversing bulb",
+   "group": "Rear lamps",
+   "what": "The bulb behind the clear round field of the right rear lamp.",
+   "how": "The glass keeps the air away from the hot tungsten. It has one bright filament and two pins at the same height. Press, turn and pull to take it out.",
+   "fails": "The filament breaks, or the glass goes black inside.",
+   "with": [
+    "li_rear_rev_socket_r"
+   ],
+   "wire": [
+    "r_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Power",
+     "21 W",
+     "1999 workshop manual, lamp table"
+    ]
+   ]
+  },
+  "li_mark_rear_lens_r": {
+   "name": "Right rear side reflector",
+   "group": "Side markers",
+   "what": "The long red reflector on the right side of the rear bumper cover.",
+   "how": "It has no bulb. Small corner prisms on its inside throw light back to where it came from, so the headlights of a crossing car make it shine. The first Miata had a lamp here.",
+   "with": [
+    "li_mark_rear_housing_r",
+    "li_mark_rear_screws_r"
+   ],
+   "off": [
+    -0.995,
+    0.1,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_mark_rear_housing_r": {
+   "name": "Right rear side reflector base",
+   "group": "Side markers",
+   "what": "The plastic back of the reflector.",
+   "how": "It closes the back of the prisms. Water or dust behind them would spoil the mirror effect.",
+   "with": [
+    "li_mark_rear_lens_r"
+   ],
+   "off": [
+    -0.995,
+    0.1,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_mark_rear_gasket_r": {
+   "name": "Right rear side reflector seal",
+   "group": "Side markers",
+   "what": "The foam seal round this lamp.",
+   "how": "The two screws press it against the bumper cover. It keeps water and salt away from the socket.",
+   "with": [
+    "li_mark_rear_lens_r"
+   ],
+   "off": [
+    -0.995,
+    0.1,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_mark_rear_screws_r": {
+   "name": "Right rear side reflector screws",
+   "group": "Side markers",
+   "what": "Two small screws through the lens.",
+   "how": "They hold lens, housing and seal to the bumper cover. Snug is enough: the lens cracks easily.",
+   "with": [
+    "li_mark_rear_lens_r"
+   ],
+   "off": [
+    -0.995,
+    0.1,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "li_plate_base_r": {
+   "name": "Right licence light base",
+   "group": "Licence plate lights",
+   "what": "The black frame of the licence plate light, in the roof of the plate recess.",
+   "how": "It clips into the body without screws: push the lamp sideways against its spring, and it comes out.",
+   "with": [
+    "li_plate_lens_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_plate_lens_r": {
+   "name": "Right licence light lens",
+   "group": "Licence plate lights",
+   "what": "The small clear box of the licence plate light.",
+   "how": "It sends the light down over the plate, so that the numbers can be read at night.",
+   "with": [
+    "li_plate_base_r"
+   ],
+   "wire": [
+    "lp_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_plate_socket_r": {
+   "name": "Right licence light socket",
+   "group": "Licence plate lights",
+   "what": "The bulb holder behind the right licence plate light.",
+   "how": "It twists out of the back of the lamp with the bulb. You reach it from inside the boot.",
+   "with": [
+    "li_plate_base_r"
+   ],
+   "wire": [
+    "lp_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_plate_bulb_r": {
+   "name": "Right licence light bulb",
+   "group": "Licence plate lights",
+   "what": "The small all-glass bulb of the right licence plate light.",
+   "how": "It is pushed straight into its holder and lights with the parking lights. It has no moving parts and needs no care but clean contacts.",
+   "with": [
+    "li_plate_socket_r"
+   ],
+   "wire": [
+    "lp_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_plate_bulb_fil_r": {
+   "name": "Right licence light filament",
+   "group": "Licence plate lights",
+   "what": "The tungsten coil in the right licence light bulb.",
+   "how": "It gets its current from the TAIL fuse together with the tail lights, so a dead TAIL fuse takes both away.",
+   "with": [
+    "li_plate_bulb_r"
+   ],
+   "wire": [
+    "lp_r"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "trunk"
+  },
+  "li_fog_bracket_r": {
+   "name": "Right fog light bracket",
+   "group": "Fog lights",
+   "what": "The square black plate that carries the fog lamp in the bumper cover.",
+   "how": "A screw in every corner fixes it. The screw below tilts the lamp and sets how far the beam reaches.",
+   "with": [
+    "li_fog_housing_r"
+   ],
+   "off": [
+    0.0,
+    -0.958,
+    -0.287
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_high_lens": {
+   "name": "High brake light lens",
+   "group": "High brake light",
+   "what": "The long red lens in the middle of the boot lid.",
+   "how": "Level ribs on its inside spread the light of one bulb over the whole width. It sits high so that drivers further back see the brake light through the car behind you.",
+   "with": [
+    "li_high_housing",
+    "li_high_gasket"
+   ],
+   "wire": [
+    "b_h"
+   ],
+   "off": [
+    0.0,
+    0.981,
+    0.196
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_high_housing": {
+   "name": "High brake light housing",
+   "group": "High brake light",
+   "what": "The grey housing behind the red lens, with a silvered half-round bowl.",
+   "how": "The bowl behind the lens spreads the light of one bulb over the whole width. Two hooks hold the lamp in the lid; a flat screwdriver through the left opening releases them.",
+   "with": [
+    "li_high_lens",
+    "li_high_socket"
+   ],
+   "wire": [
+    "b_h"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "trunk"
+  },
+  "li_ant_base": {
+   "name": "Antenna base",
+   "group": "Power antenna",
+   "what": "The black foot of the antenna on the left rear deck.",
+   "how": "It guides the mast through the wing and holds it at the right angle against the wind.",
+   "with": [
+    "li_ant_nut",
+    "li_ant_gasket",
+    "li_ant_tube"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_ant_gasket": {
+   "name": "Antenna base seal",
+   "group": "Power antenna",
+   "what": "The rubber seal between the base and the painted wing.",
+   "how": "It keeps rain out of the wing and keeps the hard plastic foot off the paint.",
+   "with": [
+    "li_ant_base"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_ant_nut": {
+   "name": "Antenna nut",
+   "group": "Power antenna",
+   "what": "The chromed nut on top of the base.",
+   "how": "It pulls tube and base together from both sides of the wing. The mast comes out upwards once it is off.",
+   "with": [
+    "li_ant_base"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_ant_mast_1": {
+   "name": "Antenna mast, section 1",
+   "group": "Power antenna",
+   "what": "The thickest tube of the antenna mast.",
+   "how": "It comes out last and stays outside the other sections. Its foot stops at the base when the mast is up.",
+   "with": [
+    "li_ant_nut",
+    "li_ant_cable"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 1,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "antenna",
+     "by": [
+      -0.0046,
+      0.0093,
+      0.1547
+     ]
+    }
+   ]
+  },
+  "li_ant_mast_2": {
+   "name": "Antenna mast, section 2",
+   "group": "Power antenna",
+   "what": "The second tube of the mast.",
+   "how": "It slides inside the first tube and pulls that one up with it at the end of its way.",
+   "with": [
+    "li_ant_nut",
+    "li_ant_cable"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 1,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "antenna",
+     "by": [
+      -0.0093,
+      0.0186,
+      0.3093
+     ]
+    }
+   ]
+  },
+  "li_ant_mast_3": {
+   "name": "Antenna mast, section 3",
+   "group": "Power antenna",
+   "what": "The third tube of the mast.",
+   "how": "It slides inside the second tube. The sections share the way, so that the mast is long when up and hides in the wing when down.",
+   "with": [
+    "li_ant_nut",
+    "li_ant_cable"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 1,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "antenna",
+     "by": [
+      -0.0139,
+      0.0279,
+      0.464
+     ]
+    }
+   ]
+  },
+  "li_ant_mast_4": {
+   "name": "Antenna mast, section 4",
+   "group": "Power antenna",
+   "what": "The thin rod at the top of the mast with its round tip.",
+   "how": "A toothed plastic cord is fixed to its foot. The motor pushes the cord and with it this rod upwards; on the way down the cord pulls it, and the tip closes the hole in the base.",
+   "fails": "Dirt or a bent section makes it jam. Wipe it clean; do not oil it.",
+   "with": [
+    "li_ant_nut",
+    "li_ant_cable"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    0.03,
+    0.06,
+    0.998
+   ],
+   "step": 1,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "antenna",
+     "by": [
+      -0.0185,
+      0.0371,
+      0.6186
+     ]
+    }
+   ]
+  },
+  "li_ant_drum": {
+   "name": "Antenna drive housing",
+   "group": "Power antenna",
+   "what": "The flat round housing under the tube.",
+   "how": "A wheel in here pushes the toothed cord up the tube or winds it back. A slipping clutch lets the motor run on for a moment when the mast has reached its end.",
+   "with": [
+    "li_ant_cable",
+    "li_ant_motor"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    -0.958,
+    0.0,
+    -0.287
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "li_ant_motor": {
+   "name": "Antenna motor",
+   "group": "Power antenna",
+   "what": "The small motor on the drive housing.",
+   "how": "The radio tells the antenna relay to send it up when it is switched on. To bring the mast down, the relay swaps the two wires, and the motor turns the other way.",
+   "with": [
+    "li_ant_drum"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    -0.958,
+    0.0,
+    -0.287
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_ant_cable": {
+   "name": "Antenna drive cord",
+   "group": "Power antenna",
+   "what": "The white toothed plastic cord, coiled in the drive housing.",
+   "how": "It is stiff enough to push the mast up and is pulled back by the same wheel. Its upper end is fixed in the top section.",
+   "fails": "When its teeth strip or it snaps, the motor hums but the mast stays put.",
+   "with": [
+    "li_ant_drum",
+    "li_ant_mast_4"
+   ],
+   "off": [
+    -0.958,
+    0.0,
+    -0.287
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "li_ant_bracket": {
+   "name": "Antenna bracket",
+   "group": "Power antenna",
+   "what": "The plated bracket that holds the drive housing inside the wing.",
+   "how": "One bolt fixes the lower end of the unit. It also gives the antenna its ground, which it needs for good reception.",
+   "with": [
+    "li_ant_drum"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "li_ant_plug": {
+   "name": "Antenna motor plug",
+   "group": "Power antenna",
+   "what": "The plug of the antenna motor.",
+   "how": "It brings battery voltage, ground and the up order from the radio.",
+   "with": [
+    "li_ant_drum"
+   ],
+   "wire": [
+    "antm"
+   ],
+   "off": [
+    -0.958,
+    -0.287,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "op_abs_wash_tank": {
+   "name": "Washer tank",
+   "group": "Windscreen washer",
+   "what": "The white tank at the left rear of the engine bay, between the engine and the brake fluid. This is the version for cars with ABS.",
+   "how": "It holds the washer water. The pump sits at its lowest point, so it always has water. The ABS unit takes the usual place in the engine bay, which is why the tank hides here.",
+   "fails": "Plain water freezes and splits it.",
+   "with": [
+    "op_abs_wash_pump",
+    "op_abs_wash_cap",
+    "op_abs_wash_tank_bolts"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "op_abs_wash_tank_bolts": {
+   "name": "Washer tank bolts",
+   "group": "Windscreen washer",
+   "what": "The bolts through the ears of the washer tank.",
+   "how": "They hold the tank to the body beside the brake master cylinder. With both out, the tank lifts up.",
+   "with": [
+    "op_abs_wash_tank"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "op_abs_wash_cap": {
+   "name": "Washer filler cap",
+   "group": "Windscreen washer",
+   "what": "The round white cap on top of the washer tank.",
+   "how": "Lift it by an ear to fill in washer water. It keeps dirt out, which would block the fine nozzles.",
+   "with": [
+    "op_abs_wash_tank"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "op_abs_wash_pump": {
+   "name": "Washer pump",
+   "group": "Windscreen washer",
+   "what": "The small electric pump pushed into the side of the tank.",
+   "how": "While you pull the stalk, its motor spins a little paddle wheel that throws the water into the hose. It works only with the key on.",
+   "fails": "Left dry or frozen it seizes. If it hums and no water comes, a nozzle or hose is blocked.",
+   "specs": [
+    [
+     "Mazda part number",
+     "LA01-67-482",
+     "1996 parts catalogue"
+    ]
+   ],
+   "with": [
+    "op_abs_wash_tank",
+    "op_abs_wash_pump_grommet",
+    "op_abs_wash_hose"
+   ],
+   "wire": [
+    "washer"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "op_abs_wash_pump_grommet": {
+   "name": "Washer pump grommet",
+   "group": "Windscreen washer",
+   "what": "The rubber ring between pump and tank.",
+   "how": "The spout of the pump is pushed through it. The ring holds the pump and seals the hole.",
+   "fails": "When it hardens, the tank slowly runs empty.",
+   "with": [
+    "op_abs_wash_pump",
+    "op_abs_wash_tank"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "op_abs_wash_hose": {
+   "name": "Washer hose",
+   "group": "Windscreen washer",
+   "what": "The thin rubber hose from the pump, up beside the brake fluid and along the firewall to the hood hinge.",
+   "how": "It carries the water to the bonnet, where a joint links it to the hose under the bonnet.",
+   "with": [
+    "op_abs_wash_pump",
+    "op_abs_wash_hood_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "op_abs_wash_hood_hose": {
+   "name": "Washer hose under the bonnet",
+   "group": "Windscreen washer",
+   "what": "The hose along the inside of the bonnet that feeds the two nozzles.",
+   "how": "It passes the left nozzle and goes on to the right one, so both get the same pressure. It moves with the bonnet.",
+   "fails": "It cracks at the hinge, where it bends each time the bonnet opens.",
+   "with": [
+    "li_wash_nozzle_l",
+    "li_wash_nozzle_r",
+    "op_abs_wash_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "hood"
+  },
+  "li_wash_tank": {
+   "name": "Washer tank",
+   "group": "Windscreen washer",
+   "what": "The white tank in the right rear corner of the engine bay, beside the fuse box. This is the version for cars without ABS.",
+   "how": "It holds the washer water. The pump sits at its lowest point, so it always has water. The ABS unit takes the usual place in the engine bay, which is why the tank hides here.",
+   "fails": "Plain water freezes and splits it.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_cap",
+    "li_wash_tank_bolts",
+    "li_wash_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_wash_tank_bolts": {
+   "name": "Washer tank bolts",
+   "group": "Windscreen washer",
+   "what": "The bolts that hold the washer tank to its bracket and the bracket to the car.",
+   "how": "They hold the tank to the front end. The stone shield has to come off first.",
+   "with": [
+    "li_wash_tank",
+    "li_wash_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "li_wash_bracket": {
+   "name": "Washer tank bracket",
+   "group": "Windscreen washer",
+   "what": "The black steel bracket between the washer tank and the fuse box.",
+   "how": "It is screwed to the side panel of the engine bay. The tank hangs on its inner side; the fuse box stands on its outer edge.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "li_wash_tank",
+    "li_wash_tank_bolts",
+    "el_mfb_body"
+   ]
+  },
+  "li_wash_cap": {
+   "name": "Washer filler cap",
+   "group": "Windscreen washer",
+   "what": "The flat white cap on the neck of the washer tank, beside the fuse box.",
+   "how": "Lift it by an ear to fill in washer water. It keeps dirt out, which would block the fine nozzles.",
+   "with": [
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "li_wash_pump": {
+   "name": "Washer pump",
+   "group": "Windscreen washer",
+   "what": "The small electric pump pushed into the side of the tank.",
+   "how": "While you pull the stalk, its motor spins a little paddle wheel that throws the water into the hose. It works only with the key on.",
+   "fails": "Left dry or frozen it seizes. If it hums and no water comes, a nozzle or hose is blocked.",
+   "with": [
+    "li_wash_tank",
+    "li_wash_pump_grommet",
+    "li_wash_hose"
+   ],
+   "wire": [
+    "washer"
+   ],
+   "off": [
+    0.0,
+    -0.3,
+    0.954
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "li_wash_pump_grommet": {
+   "name": "Washer pump grommet",
+   "group": "Windscreen washer",
+   "what": "The rubber ring between pump and tank.",
+   "how": "The spout of the pump is pushed through it. The ring holds the pump and seals the hole.",
+   "fails": "When it hardens, the tank slowly runs empty.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    -0.3,
+    0.954
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "li_wash_hose": {
+   "name": "Washer hose",
+   "group": "Windscreen washer",
+   "what": "The thin rubber hose from the pump up the firewall to the right bonnet hinge.",
+   "how": "It carries the water to the bonnet, where a joint links it to the hose under the bonnet.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_hood_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "li_wash_hood_hose": {
+   "name": "Washer hose under the bonnet",
+   "group": "Windscreen washer",
+   "what": "The hose along the inside of the bonnet that feeds the two nozzles.",
+   "how": "It passes the left nozzle and goes on to the right one, so both get the same pressure. It moves with the bonnet.",
+   "fails": "It cracks at the hinge, where it bends each time the bonnet opens.",
+   "with": [
+    "li_wash_nozzle_l",
+    "li_wash_nozzle_r",
+    "li_wash_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "hood"
+  },
+  "li_fog_lens_l": {
+   "name": "Left fog light lens",
+   "group": "Fog lights",
+   "what": "The round glass of the left fog light in the nose opening. In 1999 and 2000 fog lights were an option. From 2001 every car has fog lights.",
+   "how": "The glass is smooth and clear. The bowl behind it shapes the beam, so the glass needs no ribs: wide and low, to light the edge of the road under the fog instead of the fog itself.",
+   "with": [
+    "li_fog_housing_l"
+   ],
+   "wire": [
+    "fogl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_fog_lens_r": {
+   "name": "Right fog light lens",
+   "group": "Fog lights",
+   "what": "The round glass of the right fog light in the nose opening. In 1999 and 2000 fog lights were an option. From 2001 every car has fog lights.",
+   "how": "The glass is smooth and clear. The bowl behind it shapes the beam, so the glass needs no ribs: wide and low, to light the edge of the road under the fog instead of the fog itself.",
+   "with": [
+    "li_fog_housing_r"
+   ],
+   "wire": [
+    "fogr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "li_fog_reflector_l": {
+   "name": "Left fog light reflector",
+   "group": "Fog lights",
+   "what": "The mirrored bowl in the left fog light, made of flat fields, with a round shade in front of the bulb.",
+   "how": "Each field sends its share of the light to another part of the road. The shade stops the light that would leave the bulb straight forward and dazzle others.",
+   "with": [
+    "li_fog_lens_l",
+    "li_fog_bulb_l"
+   ],
+   "wire": [
+    "fogl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_fog_reflector_r": {
+   "name": "Right fog light reflector",
+   "group": "Fog lights",
+   "what": "The mirrored bowl in the right fog light, made of flat fields, with a round shade in front of the bulb.",
+   "how": "Each field sends its share of the light to another part of the road. The shade stops the light that would leave the bulb straight forward and dazzle others.",
+   "with": [
+    "li_fog_lens_r",
+    "li_fog_bulb_r"
+   ],
+   "wire": [
+    "fogr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_fog_housing_l": {
+   "name": "Left fog light housing",
+   "group": "Fog lights",
+   "what": "The black back of the left fog light.",
+   "how": "It holds the glass and the mirror together and closes the lamp from behind. The bulb goes in from the back.",
+   "with": [
+    "li_fog_bracket_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_fog_housing_r": {
+   "name": "Right fog light housing",
+   "group": "Fog lights",
+   "what": "The black back of the right fog light.",
+   "how": "It holds the glass and the mirror together and closes the lamp from behind. The bulb goes in from the back.",
+   "with": [
+    "li_fog_bracket_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_fog_bulb_l": {
+   "name": "Left fog light bulb",
+   "group": "Fog lights",
+   "what": "The small halogen bulb in the left fog light.",
+   "how": "Its quartz glass stays much hotter than a normal bulb. The halogen gas in it carries evaporated tungsten back to the filament, so the glass stays clear. The fog lights work only with the low beams on.",
+   "fails": "Finger grease on the quartz burns in and cracks it; hold a new bulb with a cloth.",
+   "with": [
+    "li_fog_reflector_l"
+   ],
+   "wire": [
+    "fogl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_fog_bulb_r": {
+   "name": "Right fog light bulb",
+   "group": "Fog lights",
+   "what": "The small halogen bulb in the right fog light.",
+   "how": "Its quartz glass stays much hotter than a normal bulb. The halogen gas in it carries evaporated tungsten back to the filament, so the glass stays clear. The fog lights work only with the low beams on.",
+   "fails": "Finger grease on the quartz burns in and cracks it; hold a new bulb with a cloth.",
+   "with": [
+    "li_fog_reflector_r"
+   ],
+   "wire": [
+    "fogr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_fog_bulb_fil_l": {
+   "name": "Left fog light filament",
+   "group": "Fog lights",
+   "what": "The tungsten coil in the left fog light bulb.",
+   "how": "It sits at the focus of the mirror. Its current comes through the low beam wire and the fog light switch, so it goes out with the high beams.",
+   "with": [
+    "li_fog_bulb_l"
+   ],
+   "wire": [
+    "fogl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "li_fog_bulb_fil_r": {
+   "name": "Right fog light filament",
+   "group": "Fog lights",
+   "what": "The tungsten coil in the right fog light bulb.",
+   "how": "It sits at the focus of the mirror. Its current comes through the low beam wire and the fog light switch, so it goes out with the high beams.",
+   "with": [
+    "li_fog_bulb_r"
+   ],
+   "wire": [
+    "fogr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "li_head_proj_lens_l": {
+   "name": "Left low beam lens",
+   "group": "Headlights",
+   "what": "The thick round glass lens of the low beam.",
+   "how": "It works like the lens of a slide projector: it throws the sharp upper edge of the metal plate behind it onto the road. Light and dark are turned upside down on the way.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "li_head_projector_l",
+    "li_head_shutter_l"
+   ],
+   "wire": [
+    "h_ll"
+   ]
+  },
+  "li_head_projector_l": {
+   "name": "Left low beam projector",
+   "group": "Headlights",
+   "what": "The round metal body of the low beam lamp, with a deep silvered bowl at its back and the lens in front.",
+   "how": "The bowl catches nearly all the light of a small bulb and brings it together just behind the lens. So a small round lamp can light the road as well as a big reflector.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "li_head_proj_lens_l",
+    "li_head_bulb_l"
+   ],
+   "wire": [
+    "h_ll"
+   ]
+  },
+  "li_head_shutter_l": {
+   "name": "Left low beam cut-off plate",
+   "group": "Headlights",
+   "what": "A thin metal plate inside the projector, half as high as the lens.",
+   "how": "It blocks the light that would end up above the road. Its upper edge becomes the sharp line you see when the low beam falls on a wall.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "li_head_projector_l"
+   ]
+  },
+  "li_head_beam_bulb_l": {
+   "name": "Left high beam bulb",
+   "group": "Headlights",
+   "what": "The halogen bulb of the left high beam (type 9005, also called HB3).",
+   "how": "It has its own reflector in the middle of the lamp. Its three lugs differ from those of the low beam bulb, so the two cannot be mixed up.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_beam_boot_l",
+    "li_head_reflector_l"
+   ],
+   "wire": [
+    "h_hl"
+   ],
+   "specs": [
+    [
+     "Power",
+     "60 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ],
+    [
+     "Type",
+     "9005 (HB3)",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_beam_boot_l": {
+   "name": "Left high beam rubber cover",
+   "group": "Headlights",
+   "what": "The flat rubber cover behind the high beam, around the foot of its bulb.",
+   "how": "It keeps water and dust out of the reflector. The plug comes off first, then the cover pulls off.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_beam_bulb_l",
+    "li_head_housing_l"
+   ],
+   "fails": "If it is left off or put on crooked, the lamp mists up inside."
+  },
+  "li_head_proj_lens_r": {
+   "name": "Right low beam lens",
+   "group": "Headlights",
+   "what": "The thick round glass lens of the low beam.",
+   "how": "It works like the lens of a slide projector: it throws the sharp upper edge of the metal plate behind it onto the road. Light and dark are turned upside down on the way.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "li_head_projector_r",
+    "li_head_shutter_r"
+   ],
+   "wire": [
+    "h_lr"
+   ]
+  },
+  "li_head_projector_r": {
+   "name": "Right low beam projector",
+   "group": "Headlights",
+   "what": "The round metal body of the low beam lamp, with a deep silvered bowl at its back and the lens in front.",
+   "how": "The bowl catches nearly all the light of a small bulb and brings it together just behind the lens. So a small round lamp can light the road as well as a big reflector.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "li_head_proj_lens_r",
+    "li_head_bulb_r"
+   ],
+   "wire": [
+    "h_lr"
+   ]
+  },
+  "li_head_shutter_r": {
+   "name": "Right low beam cut-off plate",
+   "group": "Headlights",
+   "what": "A thin metal plate inside the projector, half as high as the lens.",
+   "how": "It blocks the light that would end up above the road. Its upper edge becomes the sharp line you see when the low beam falls on a wall.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "li_head_projector_r"
+   ]
+  },
+  "li_head_beam_bulb_r": {
+   "name": "Right high beam bulb",
+   "group": "Headlights",
+   "what": "The halogen bulb of the right high beam (type 9005, also called HB3).",
+   "how": "It has its own reflector in the middle of the lamp. Its three lugs differ from those of the low beam bulb, so the two cannot be mixed up.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "li_head_beam_boot_r",
+    "li_head_reflector_r"
+   ],
+   "wire": [
+    "h_hr"
+   ],
+   "specs": [
+    [
+     "Power",
+     "60 W",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ],
+    [
+     "Type",
+     "9005 (HB3)",
+     "2005 workshop manual, lamp table; Mazda brochure 2002"
+    ]
+   ]
+  },
+  "li_head_beam_boot_r": {
+   "name": "Right high beam rubber cover",
+   "group": "Headlights",
+   "what": "The flat rubber cover behind the high beam, around the foot of its bulb.",
+   "how": "It keeps water and dust out of the reflector. The plug comes off first, then the cover pulls off.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "li_head_beam_bulb_r",
+    "li_head_housing_r"
+   ],
+   "fails": "If it is left off or put on crooked, the lamp mists up inside."
+  }
+ }
+}

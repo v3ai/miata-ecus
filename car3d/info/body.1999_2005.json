@@ -14,7 +14,10 @@
   "bd_lid_r",
   "bd_mouth_post_l",
   "bd_mouth_post_r",
-  "bd_retainer_r"
+  "bd_retainer_r",
+  "bd_beam_stay_f_l",
+  "bd_beam_stay_f_r",
+  "bd_rear_finisher"
  ],
  "parts": {
   "bd_hood_skin": {
@@ -28,7 +31,7 @@
     0.9578
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_hood_frame",
     "bd_wing_f_l",
@@ -38,14 +41,14 @@
    "fails": "Stone chips at the front edge, dents from closing it by pressing with the hands.",
    "specs": [
     [
-     "Front edge at the middle",
-     "609 mm ahead of the front axle",
-     "Photographs of 1996-97 cars, solved cameras"
-    ],
-    [
      "Gap to the wings",
      "4 mm",
      "estimate from photographs"
+    ],
+    [
+     "Front edge at the middle",
+     "685 mm ahead of the front axle",
+     "Photographs of 1999-2000 cars, solved cameras"
     ]
    ],
    "anim": {
@@ -85,10 +88,26 @@
    ],
    "ride": "hood"
   },
+  "bd_hood_prop": {
+   "name": "Bonnet prop rod",
+   "group": "Bonnet",
+   "what": "A thin steel rod that lies across the front of the engine bay.",
+   "how": "One end turns in a plastic bush. To hold the bonnet open the rod is swung up and its bent tip is put into a hole of the inner frame. It is shown lying in its rest place.",
+   "off": [
+    0.0,
+    -0.4472,
+    0.8944
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_hood_prop_clip"
+   ]
+  },
   "bd_bumper_cover_f": {
    "name": "Front bumper cover",
    "group": "Front bumper",
-   "what": "The whole nose in one flexible piece: the air mouth, the lower edges of the two headlamp openings, two round openings for fog lamps and the side markers. Cars without fog lamps have covers in the round openings.",
+   "what": "The whole nose in one flexible piece: the air mouth, the lower edges of the two headlamp openings, and the side markers. Fog lamps came with an option package; the basic car has a closed cover without the two round openings.",
    "how": "It is moulded from soft plastic and painted with flexible paint. It carries no load itself and springs back after a light touch. The mouth feeds the radiator. Screws from above and below hold it, and a pin on each side guides it to the wing.",
    "off": [
     0.0,
@@ -96,7 +115,7 @@
     0.0499
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_beam_f",
     "bd_wing_f_l",
@@ -106,21 +125,16 @@
    "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
    "specs": [
     [
-     "Front overhang",
-     "805 mm",
-     "Mazda brochure 1995"
-    ],
-    [
-     "Width of the mouth",
-     "780 mm",
-     "Photographs of 1996-97 cars, solved cameras"
+     "Front end",
+     "806 mm ahead of the front axle",
+     "Photographs of 1999-2000 cars, solved cameras"
     ]
    ]
   },
   "bd_beam_f": {
    "name": "Front bumper beam",
    "group": "Front bumper",
-   "what": "A stamped steel tray behind the soft cover, bolted to the front of the body. Ribs run across its flat top.",
+   "what": "A stamped steel tray behind the soft cover, screwed to two zinc-plated bracket plates at the front of the body. Ribs run across its flat top.",
    "how": "It spreads the push of a bump over the whole front of the body, so that a narrow post does not only hit the radiator. The ribs keep the flat top from buckling at once; it folds slowly and takes up energy.",
    "off": [
     0.0,
@@ -130,9 +144,7 @@
    "step": 3,
    "sure": "photos",
    "with": [
-    "bd_bumper_cover_f",
-    "bd_beam_stay_f_l",
-    "bd_beam_stay_f_r"
+    "bd_bumper_cover_f"
    ]
   },
   "bd_beam_r": {
@@ -187,19 +199,7 @@
     "bd_door_lock_l",
     "bd_door_skin_l"
    ],
-   "ride": "door_l",
-   "specs": [
-    [
-     "Length with its gasket",
-     "133 mm",
-     "Straight close-up photographs of a 1996-97 car, +-2 mm"
-    ],
-    [
-     "Mazda number",
-     "NA01-59-410",
-     "parts maker listing"
-    ]
-   ]
+   "ride": "door_l"
   },
   "bd_door_handle_r": {
    "name": "Outer door handle bowl, right",
@@ -218,19 +218,7 @@
     "bd_door_lock_r",
     "bd_door_skin_r"
    ],
-   "ride": "door_r",
-   "specs": [
-    [
-     "Length with its gasket",
-     "133 mm",
-     "Straight close-up photographs of a 1996-97 car, +-2 mm"
-    ],
-    [
-     "Mazda number",
-     "NA01-58-410",
-     "parts maker listing"
-    ]
-   ]
+   "ride": "door_r"
   },
   "bd_door_handle_lever_l": {
    "name": "Outer door handle flap, left",
@@ -391,21 +379,14 @@
     0.194
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_door_skin_l",
     "bd_trunk_skin",
     "bd_bumper_cover_r",
     "bd_sill_l"
    ],
-   "fails": "Rust at the lower front corner, where the sill joins.",
-   "specs": [
-    [
-     "Rear axle to tail",
-     "880 mm",
-     "Mazda brochure 1995"
-    ]
-   ]
+   "fails": "Rust at the lower front corner, where the sill joins."
   },
   "bd_quarter_r": {
    "name": "Rear quarter panel, right",
@@ -418,21 +399,14 @@
     0.194
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_door_skin_r",
     "bd_trunk_skin",
     "bd_bumper_cover_r",
     "bd_sill_r"
    ],
-   "fails": "Rust at the lower front corner, where the sill joins.",
-   "specs": [
-    [
-     "Rear axle to tail",
-     "880 mm",
-     "Mazda brochure 1995"
-    ]
-   ]
+   "fails": "Rust at the lower front corner, where the sill joins."
   },
   "bd_wing_f_l": {
    "name": "Front wing, left",
@@ -445,21 +419,14 @@
     0.1483
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_hood_skin",
     "bd_door_skin_l",
     "bd_bumper_cover_f",
     "bd_sill_l"
    ],
-   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
-   "specs": [
-    [
-     "Half width at the groove",
-     "822 mm",
-     "Mazda width 1675 mm and photographs"
-    ]
-   ]
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner."
   },
   "bd_wing_f_r": {
    "name": "Front wing, right",
@@ -472,21 +439,52 @@
     0.1483
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_hood_skin",
     "bd_door_skin_r",
     "bd_bumper_cover_f",
     "bd_sill_r"
    ],
-   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner.",
-   "specs": [
-    [
-     "Half width at the groove",
-     "822 mm",
-     "Mazda width 1675 mm and photographs"
-    ]
-   ]
+   "fails": "Rust starts at the lower rear corner, where dirt collects behind the liner."
+  },
+  "bd_sill_l": {
+   "name": "Outer sill skin, left",
+   "group": "Outer panels",
+   "what": "The strip in body colour under the door between the two wheels.",
+   "how": "It closes the box section that carries the car in place of a roof. On this car it is painted down to its lower edge, without the black band of the earlier one. A fine joint under the front corner of the door parts it from the wing.",
+   "off": [
+    0.9439,
+    0.0,
+    -0.3304
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_l",
+    "bd_wing_f_l",
+    "bd_quarter_l"
+   ],
+   "fails": "Blocked soft-top drains fill the sill with water and it rusts from the inside, first ahead of the rear wheel."
+  },
+  "bd_sill_r": {
+   "name": "Outer sill skin, right",
+   "group": "Outer panels",
+   "what": "The strip in body colour under the door between the two wheels.",
+   "how": "It closes the box section that carries the car in place of a roof. On this car it is painted down to its lower edge, without the black band of the earlier one. A fine joint under the front corner of the door parts it from the wing.",
+   "off": [
+    -0.9439,
+    0.0,
+    -0.3304
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_skin_r",
+    "bd_wing_f_r",
+    "bd_quarter_r"
+   ],
+   "fails": "Blocked soft-top drains fill the sill with water and it rusts from the inside, first ahead of the rear wheel."
   },
   "bd_trunk_skin": {
    "name": "Boot lid outer panel",
@@ -499,19 +497,11 @@
     0.9119
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_trunk_frame",
     "bd_quarter_l",
-    "bd_quarter_r",
-    "bd_bumper_cover_r"
-   ],
-   "specs": [
-    [
-     "Tail face at lamp height",
-     "3028 mm behind the front axle",
-     "Photographs of 1996-97 cars, solved cameras"
-    ]
+    "bd_quarter_r"
    ],
    "anim": {
     "k": "swing",
@@ -528,7 +518,7 @@
     ],
     "deg": [
      0,
-     68
+     60
     ]
    }
   },
@@ -536,7 +526,7 @@
    "name": "Boot lid inner frame",
    "group": "Boot lid",
    "what": "The stamped inner panel with a border and slanting ribs. The two plate lamps sit below its rear edge.",
-   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the latch and pass the forces between them.",
+   "how": "The border makes a closed box with the outer sheet. The ribs run from the hinges to the cross member, which presses on the rubber seal and carries the striker.",
    "off": [
     0.0,
     0.2873,
@@ -561,7 +551,7 @@
     -0.0499
    ],
    "step": 2,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "bd_beam_r",
     "bd_quarter_l",
@@ -570,8 +560,8 @@
    "specs": [
     [
      "Rear end",
-     "3143 mm behind the front axle",
-     "Mazda brochure 1995, US length"
+     "3130 mm behind the front axle",
+     "Photographs of 1999-2000 cars, solved cameras"
     ]
    ]
   },
@@ -588,8 +578,7 @@
    "step": 3,
    "sure": "photos",
    "with": [
-    "bd_trunk_lock_rod",
-    "bd_trunk_skin"
+    "bd_trunk_lock_rod"
    ],
    "fails": "Used rarely, the plates in the cylinder seize."
   },
@@ -657,9 +646,7 @@
    ],
    "step": 1,
    "sure": "photos",
-   "with": [
-    "bd_trunk_skin"
-   ]
+   "with": []
   },
   "bd_badge_mazda": {
    "name": "Maker's badge",
@@ -673,9 +660,7 @@
    ],
    "step": 1,
    "sure": "photos",
-   "with": [
-    "bd_trunk_skin"
-   ]
+   "with": []
   },
   "bd_hardtop_striker_l": {
    "name": "Hardtop plate, left",
@@ -712,6 +697,154 @@
     "bd_rear_deck"
    ],
    "fails": "The chrome pits, and water creeps under a loose plate."
+  },
+  "bd_fuel_door": {
+   "name": "Fuel door",
+   "group": "Fuel door",
+   "what": "The oval flap in the top of the left rear quarter.",
+   "how": "It hides the filler cap and continues the curve of the panel. A pin holds it shut, and a cable from a lever between the seats pulls the pin back.",
+   "off": [
+    0.2414,
+    0.0966,
+    0.9656
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_fuel_pocket",
+    "bd_fuel_hinge",
+    "bd_quarter_l"
+   ],
+   "fails": "The hinge spring tires and the flap no longer jumps up.",
+   "specs": [
+    [
+     "Centre",
+     "615 mm left, 2496 mm behind the front axle, 831 mm high",
+     "Photographs of 1999-2000 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_door_skin_l": {
+   "name": "Door outer panel, left",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_l",
+    "bd_wing_f_l",
+    "bd_quarter_l",
+    "bd_door_handle_l"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_l",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     -62
+    ]
+   }
+  },
+  "bd_door_skin_r": {
+   "name": "Door outer panel, right",
+   "group": "Doors",
+   "what": "The painted outside of the door.",
+   "how": "Its edge is folded around the inner shell. The door swings on two hinges behind its front edge, so that the front edge turns inwards behind the wing instead of touching it.",
+   "off": [
+    -0.995,
+    0.0,
+    0.0995
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_door_shell_r",
+    "bd_wing_f_r",
+    "bd_quarter_r",
+    "bd_door_handle_r"
+   ],
+   "fails": "Blocked drain holes at the bottom make the fold rust.",
+   "specs": [
+    [
+     "Gap",
+     "4 mm",
+     "estimate from photographs"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "door_r",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "at": [
+     -0.785,
+     0.66,
+     0.5
+    ],
+    "deg": [
+     0,
+     62
+    ]
+   }
+  },
+  "bd_air_guide_l": {
+   "name": "Air guide, left",
+   "group": "Front bumper",
+   "what": "A black plastic plate between the corner of the mouth and the side of the radiator.",
+   "how": "It leads the air from the mouth into the condenser and the radiator and keeps it from escaping sideways into the wheel arch. Without it the engine runs hotter at speed and the air conditioning gets weaker.",
+   "off": [
+    0.5,
+    -0.8,
+    -0.33
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_bumper_cover_f"
+   ]
+  },
+  "bd_air_guide_r": {
+   "name": "Air guide, right",
+   "group": "Front bumper",
+   "what": "A black plastic plate between the corner of the mouth and the side of the radiator.",
+   "how": "It leads the air from the mouth into the condenser and the radiator and keeps it from escaping sideways into the wheel arch. Without it the engine runs hotter at speed and the air conditioning gets weaker.",
+   "off": [
+    -0.5,
+    -0.8,
+    -0.33
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "bd_bumper_cover_f"
+   ]
   }
  }
 }

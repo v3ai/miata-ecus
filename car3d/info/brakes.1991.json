@@ -385,8 +385,8 @@
     "from": [
      null,
      [
-      0.563,
-      0.095,
+      0.509,
+      0.13,
       0.5
      ]
     ],
@@ -751,8 +751,8 @@
     "from": [
      null,
      [
-      -0.563,
-      0.095,
+      -0.509,
+      0.13,
       0.5
      ]
     ],
@@ -1670,6 +1670,82 @@
     "br_pipe_fr"
    ],
    "fails": "Broken clips let the pipe rub."
+  },
+  "br_pb_lever_rl": {
+   "name": "Parking brake lever on the caliper, rear left",
+   "group": "Parking brake",
+   "what": "A plated arm on the inner side of the rear caliper with its shaft going into the casting.",
+   "how": "The cable pulls the arm and turns the shaft. A pocket in the shaft pushes a short rod towards the piston as it turns, so a small pull on the cable becomes a strong push on the pads. The foot brake does not move this arm.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_pushrod_rl",
+    "br_pb_lspring_rl",
+    "br_pb_cable_rl"
+   ],
+   "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
+   "anim": {
+    "k": "swing",
+    "on": "park_brake",
+    "axis": [
+     0,
+     -0.0324,
+     0.9995
+    ],
+    "at": [
+     0.642,
+     2.1771,
+     0.2778
+    ],
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_pb_lever_rr": {
+   "name": "Parking brake lever on the caliper, rear right",
+   "group": "Parking brake",
+   "what": "A plated arm on the inner side of the rear caliper with its shaft going into the casting.",
+   "how": "The cable pulls the arm and turns the shaft. A pocket in the shaft pushes a short rod towards the piston as it turns, so a small pull on the cable becomes a strong push on the pads. The foot brake does not move this arm.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pb_pushrod_rr",
+    "br_pb_lspring_rr",
+    "br_pb_cable_rr"
+   ],
+   "fails": "If the shaft seizes, the parking brake stays on and the rear disc gets hot.",
+   "anim": {
+    "k": "swing",
+    "on": "park_brake",
+    "axis": [
+     0,
+     0.0324,
+     -0.9995
+    ],
+    "at": [
+     -0.642,
+     2.1771,
+     0.2778
+    ],
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "ride": "su_upright_rr"
   }
  }
 }

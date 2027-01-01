@@ -27,3 +27,9 @@ BULKHEAD_Y = 1.823; BULKHEAD = ((1.677, 0.205), (1.823, 0.548)); SEAT_BOLTS = [(
 # rough outer skin until body.glb is there: y, top z on the centre line, half width, z of the widest line
 SKIN = [(-0.79, .50, .30, .42), (-0.70, .625, .58, .45), (-0.55, .675, .69, .48), (-0.30, .735, .775, .52), (0.0, .790, .825, .56), (0.30, .840, .820, .56), (0.50, .880, .815, .55),
         (1.0, .885, .820, .55), (1.56, .890, .830, .55), (2.0, .890, .835, .57), (2.265, .880, .8375, .58), (2.60, .850, .800, .58), (2.90, .800, .720, .57), (3.05, .740, .620, .55), (3.157, .50, .45, .45)]
+# second generation, 1999-2005: only the body differs here; skin.py gives its surface and edges by itself (see JOINTS.md). Published: length, width, height
+import os as _os
+if int(_os.environ.get('CAR_YEAR') or 1996) >= 1999:
+    LENGTH = 3.945; WIDTH = 1.676; HEIGHT = 1.228; Y_NOSE = -0.805; Y_TAIL = 3.140
+    DOOR_Y = (0.616, 1.769); SILL_X = (0.640, 0.804); SILL_LINE_Z = 0.267; SILL_LOW_Z = 0.166      # seams at mid height, door's lower edge, sill's lower edge: from the solved photos, +-5 mm
+    HIGH_LAMP = (0.0, 3.032, 0.802); PLATE = (0.0, 3.028, 0.645); TRUNK_LOCK = (-0.200, 3.025, 0.578); ANTENNA = (0.648, 2.751, 0.793); TAIL_PIPE = (-0.514, 0.267)      # middle of the high brake lamp's slot, of the plate on the recess floor, lock, antenna (now left), pipe (x, z)

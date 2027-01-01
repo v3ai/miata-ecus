@@ -544,8 +544,8 @@
     "from": [
      null,
      [
-      0.563,
-      0.095,
+      0.509,
+      0.13,
       0.5
      ]
     ],
@@ -633,15 +633,15 @@
   "br_hosebracket_fl": {
    "name": "Hose bracket, front left",
    "group": "Brake lines",
-   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "what": "A steel strip that comes down the rear wall of the spring tower, with a small shelf at its foot. The joint of steel pipe and hose sits in the hole of the shelf.",
    "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
    "off": [
-    -1.0,
-    0.0,
-    0.0
+    0,
+    1,
+    0
    ],
    "step": 4,
-   "sure": "photos",
+   "sure": "estimate",
    "with": [
     "br_hose_fl"
    ]
@@ -1190,8 +1190,8 @@
     "from": [
      null,
      [
-      -0.563,
-      0.095,
+      -0.509,
+      0.13,
       0.5
      ]
     ],
@@ -1279,15 +1279,15 @@
   "br_hosebracket_fr": {
    "name": "Hose bracket, front right",
    "group": "Brake lines",
-   "what": "A small sheet metal angle on the body that holds the joint of steel pipe and hose.",
+   "what": "A steel strip that comes down the rear wall of the spring tower, with a small shelf at its foot. The joint of steel pipe and hose sits in the hole of the shelf.",
    "how": "The hose end sits in its hole and a spring clip holds it. So the movement of the hose cannot bend the steel pipe, which would crack in time. The pipe’s nut is screwed into the hose end from the other side.",
    "off": [
-    1.0,
-    0.0,
-    0.0
+    0,
+    1,
+    0
    ],
    "step": 4,
-   "sure": "photos",
+   "sure": "estimate",
    "with": [
     "br_hose_fr"
    ]

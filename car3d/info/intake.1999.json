@@ -1,0 +1,1669 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "in_bac_wax",
+  "in_breather_pipe",
+  "in_canister",
+  "in_canister_bracket",
+  "in_canister_charcoal",
+  "in_canister_filters",
+  "in_egr_diaphragm",
+  "in_egr_filter",
+  "in_egr_sensor",
+  "in_egr_sol_vac",
+  "in_egr_sol_vent",
+  "in_fpr",
+  "in_fpr_diaphragm",
+  "in_fpr_spring",
+  "in_fpr_valve",
+  "in_hose_bac",
+  "in_hose_canister_drain",
+  "in_hose_cruise",
+  "in_hose_egr_link",
+  "in_hose_egr_signal",
+  "in_hose_egr_source",
+  "in_hose_fpr",
+  "in_hose_fuel_return",
+  "in_hose_prc_manifold",
+  "in_hose_purge_canister",
+  "in_hose_sleeve",
+  "in_maf_iat",
+  "in_prc",
+  "in_resonator"
+ ],
+ "parts": {
+  "in_manifold": {
+   "name": "Intake manifold, lower part",
+   "group": "Intake manifold",
+   "what": "Aluminium casting bolted to the head. Eight pipes run through it, two for each cylinder: a long one round the outside and a short one straight in. They meet before the head.",
+   "how": "Air for a cylinder can come two ways. At low and middle speed the short ways are shut, and the air takes the long pipes: a long moving column of air keeps pushing when the valve is about to close, which gives more pull. At high speed the short ways open too, because the air then has less time.",
+   "fails": "A leak lets in air that the airflow meter has not counted: rough, fast idle and a lean mixture.",
+   "specs": [
+    [
+     "Bolts and nuts to the head",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Fuel injectors",
+     "sit in the cylinder head",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_chamber",
+    "in_manifold_gasket",
+    "in_vics_valve",
+    "in_egr_valve"
+   ],
+   "off": [
+    -0.995,
+    0,
+    0.1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "in_manifold_brace_bolts": {
+   "name": "Support bolts",
+   "group": "Intake manifold",
+   "what": "Four bolts that hold the support to the manifold and the block.",
+   "how": "Two go up into the foot under the third runner, two go sideways into the block below the head. They are hard to reach from above and are usually taken out from below.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38-51 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold_brace"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "in_manifold_bolts": {
+   "name": "Manifold bolts and nuts",
+   "group": "Intake manifold",
+   "what": "M8 fasteners, five above and four below the runners.",
+   "how": "They press the flange evenly on the gasket. They are tightened from the middle outwards in steps, so the long flange does not bend.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_chamber": {
+   "name": "Intake chamber, upper part",
+   "group": "Intake manifold",
+   "what": "Aluminium casting on top of the lower manifold: a chamber along the engine with four humps where the long pipes begin. The throttle body sits on its front.",
+   "how": "Mazda calls it the dynamic chamber. Air from the throttle fills it, and each cylinder draws its share from it. The four humps on the outside are the first bends of the long pipes. Hoses for the brakes, the crankcase and the fuel vapour also join it.",
+   "fails": "A leaking joint lets in air that was not measured: whistling and a fast, rough idle.",
+   "specs": [
+    [
+     "Bolts",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Nuts",
+     "22-30 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_manifold",
+    "in_chamber_gasket",
+    "in_tb_body"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_chamber_gasket": {
+   "name": "Chamber gasket",
+   "group": "Intake manifold",
+   "what": "Thin sheet with openings, between the two halves of the manifold.",
+   "how": "It seals the joint of the two castings and keeps the eight air ways apart from each other. It is changed each time the chamber comes off.",
+   "with": [
+    "in_chamber",
+    "in_manifold"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "in_chamber_bolts": {
+   "name": "Chamber bolts and nuts",
+   "group": "Intake manifold",
+   "what": "Three long bolts from above and nuts below, round the edge of the joint.",
+   "how": "They pull the two castings together on the gasket. The manual loosens them before the lower part leaves the head.",
+   "specs": [
+    [
+     "Bolts",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Nuts",
+     "22-30 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_chamber"
+   ],
+   "off": [
+    -0.35,
+    0,
+    0.94
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_chamber_stay": {
+   "name": "Chamber bracket",
+   "group": "Intake manifold",
+   "what": "Small steel strut between the front of the chamber and the lower manifold.",
+   "how": "It keeps the chamber with the heavy throttle body from shaking on its joint.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9-10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_chamber"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_vics_shaft": {
+   "name": "Shutter shaft",
+   "group": "Intake manifold",
+   "what": "Steel shaft along the lower manifold with a lever at its front end.",
+   "how": "It carries the four shutters. When the vacuum can pulls the lever, all four turn together.",
+   "with": [
+    "in_vics_valve",
+    "in_vics_rod"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_vics_valve": {
+   "name": "Shutters of the short pipes",
+   "group": "Intake manifold",
+   "what": "Four thin plates on one shaft, one in each short pipe.",
+   "how": "Shut, they leave only the long pipes to the air. Open, they let the short pipes join in. So one manifold suits both slow and fast running. Mazda calls this VICS, variable inertia charging.",
+   "fails": "Stuck open: less pull at low speed. Stuck shut: less power at high speed.",
+   "with": [
+    "in_vics_shaft",
+    "in_manifold"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "in_vics_can": {
+   "name": "Vacuum can of the shutters",
+   "group": "Intake manifold",
+   "what": "Round can on the front of the manifold beside the throttle, with a rod to the shutter lever.",
+   "how": "Vacuum on one side of the diaphragm inside pulls the rod and turns the shutters. Without vacuum a spring pushes the rod back.",
+   "specs": [
+    [
+     "Rod starts to move",
+     "at 10-30 mmHg of vacuum",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Rod fully pulled",
+     "above 190 mmHg of vacuum",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Bolt",
+     "7.9-10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_vics_diaphragm",
+    "in_vics_rod",
+    "in_hose_vics_can"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_vics_diaphragm": {
+   "name": "Diaphragm of the vacuum can",
+   "group": "Intake manifold",
+   "what": "Rubber disc across the can with a steel plate in the middle.",
+   "how": "It separates vacuum from outside air. The difference in pressure moves it, and the rod with it.",
+   "fails": "With a hole in it the shutters stay where the spring puts them.",
+   "with": [
+    "in_vics_can",
+    "in_vics_spring"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_vics_spring": {
+   "name": "Spring of the vacuum can",
+   "group": "Intake manifold",
+   "what": "Coil spring behind the diaphragm.",
+   "how": "It pushes the diaphragm and the rod back into the rest position when the vacuum goes.",
+   "with": [
+    "in_vics_diaphragm"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_vics_rod": {
+   "name": "Rod to the shutter lever",
+   "group": "Intake manifold",
+   "what": "Thin steel rod with a hooked end.",
+   "how": "It turns the pull of the diaphragm into a turn of the shaft.",
+   "with": [
+    "in_vics_can",
+    "in_vics_shaft"
+   ],
+   "off": [
+    -0.7,
+    -0.71,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_vics_solenoid": {
+   "name": "Shutter solenoid valve",
+   "group": "Exhaust gas recirculation",
+   "what": "Electric valve with two thin hoses at the back of the manifold.",
+   "how": "The ECU switches it at a set engine speed. It either sends stored vacuum to the can or lets outside air in.",
+   "specs": [
+    [
+     "Nut",
+     "8.9-12.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_hose_vics_can",
+    "in_hose_vics_supply"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_vics_check": {
+   "name": "One-way valve of the shutters",
+   "group": "Exhaust gas recirculation",
+   "what": "Small plastic valve in the thin hose from the chamber.",
+   "how": "It lets air be drawn out but not flow back. So vacuum is kept for the can when the throttle is wide open and the chamber has none.",
+   "with": [
+    "in_hose_vics_supply"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_hose_vics_can": {
+   "name": "Hose to the vacuum can",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the solenoid valve to the can.",
+   "how": "It carries the vacuum that moves the shutters, or lets air back into the can.",
+   "with": [
+    "in_vics_solenoid",
+    "in_vics_can"
+   ],
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_hose_vics_supply": {
+   "name": "Vacuum hose to the solenoid valve",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the chamber through the one-way valve to the solenoid valve.",
+   "how": "It brings vacuum from the engine and keeps some of it stored behind the one-way valve.",
+   "with": [
+    "in_vics_check",
+    "in_vics_solenoid"
+   ],
+   "off": [
+    -0.6,
+    0.8,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_tb_body": {
+   "name": "Throttle body",
+   "group": "Throttle body",
+   "what": "Aluminium housing with a round bore, bolted to the front of the chamber. It meters the air with a turning plate.",
+   "how": "The driver opens the plate with the pedal; more air means more power, and the ECU adds fuel to match. Passages before and after the plate feed the idle valve underneath, which lets air past the closed plate. Warm coolant flows through the housing.",
+   "fails": "Black deposits round the plate edge upset the idle.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_tb_plate",
+    "in_tb_shaft",
+    "in_bac_body",
+    "in_tps",
+    "in_xover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_tb_bolts": {
+   "name": "Throttle body bolts and nuts",
+   "group": "Throttle body",
+   "what": "Two bolts and two nuts at the corners of the flange.",
+   "how": "They clamp the throttle body on the plenum. They are loosened crosswise, after cable, plugs and water hoses are off.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_tb_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_tb_gasket": {
+   "name": "Throttle body gasket",
+   "group": "Throttle body",
+   "what": "Seal between throttle body and plenum.",
+   "how": "It seals against the full engine vacuum. It has the shape of the flange with the large bore and the four bolt holes. It is replaced each time.",
+   "with": [
+    "in_tb_body",
+    "in_manifold"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_tb_stop": {
+   "name": "Throttle stop screw",
+   "group": "Throttle body",
+   "what": "Small screw with a lock nut in a lug of the throttle body.",
+   "how": "It sets the closed position so the plate never jams in the bore. It is set at the factory; idle speed is controlled by the idle valve, not here.",
+   "with": [
+    "in_tb_cam"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tps": {
+   "name": "Throttle position sensor",
+   "group": "Throttle sensor",
+   "what": "Black sensor on the inner end of the throttle shaft with a three-pin plug.",
+   "how": "It tells the ECU how far the plate is open. A 5 volt supply lies across a resistance track; the wiper picks off a voltage that grows with the angle. There is no separate idle contact any more: the ECU knows the lowest voltage and takes it as the closed plate.",
+   "fails": "A worn track gives jumps: hesitation when opening the throttle.",
+   "with": [
+    "in_tps_track",
+    "in_tps_wiper",
+    "in_tb_shaft"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_tps_track": {
+   "name": "Resistance track",
+   "group": "Throttle sensor",
+   "what": "Board inside the sensor with a printed carbon arc.",
+   "how": "The voltage falls evenly along the arc from 5 volts to ground. Where the wiper touches, that voltage goes to the ECU.",
+   "with": [
+    "in_tps_wiper"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tps_wiper": {
+   "name": "Sensor wiper",
+   "group": "Throttle sensor",
+   "what": "Turning piece with fine contact fingers, driven by the throttle shaft.",
+   "how": "It slides over the track with the shaft and picks off the voltage.",
+   "with": [
+    "in_tps_track"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.224,
+     -0.19,
+     0.7
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_bac_body": {
+   "name": "Idle valve housing",
+   "group": "Idle valve",
+   "what": "Casting under the throttle body with the bypass air passage, a water passage and two hose nipples. Mazda calls the unit the IAC valve.",
+   "how": "With the plate shut the engine breathes through this passage. One electric valve controls it, from the first cold start to the hot idle. The wax element of the earlier cars is gone. Coolant flows through to keep it from icing.",
+   "fails": "Soot makes the slide stick: hunting or stalling idle.",
+   "with": [
+    "in_tb_body",
+    "in_bac_coil",
+    "in_bac_seat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_bac_coil": {
+   "name": "Idle valve coil",
+   "group": "Idle valve",
+   "what": "Copper winding round the steel plunger.",
+   "how": "The ECU switches the current very fast and changes the share of on time. More on time means a stronger pull and a wider opening, so more idle air. In this way it gives a cold engine extra air and holds the idle when lights or air conditioning come on.",
+   "specs": [
+    [
+     "Resistance at 24 °C",
+     "8.7-10.5 Ω",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_bac_plunger"
+   ],
+   "wire": [
+    "iac"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_bac_seat": {
+   "name": "Idle valve seat",
+   "group": "Idle valve",
+   "what": "Ring in the housing on which the valve closes.",
+   "how": "The gap between valve and seat decides how much air passes the closed throttle plate.",
+   "with": [
+    "in_bac_plunger",
+    "in_bac_body"
+   ],
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_cable_bracket": {
+   "name": "Cable bracket",
+   "group": "Throttle cable",
+   "what": "Steel bracket on the chamber that holds the end of the cable sleeve.",
+   "how": "The sleeve pushes against it while the inner wire pulls on the cam. Two nuts on the threaded end set the slack.",
+   "specs": [
+    [
+     "Bracket bolts",
+     "7.9-10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_cable_outer"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_rail": {
+   "name": "Fuel rail",
+   "group": "Fuel rail",
+   "what": "Steel pipe above the four injectors with a cup for each. Fuel comes in at one end, and there is no way back to the tank.",
+   "how": "It is always full of fuel under pressure. The pressure is set in the tank, beside the pump, so the rail needs no regulator and no return pipe: less warm fuel comes back to the tank and less vapour forms there. A damper at the rear end takes up the pulses.",
+   "fails": "Pressure stays in it after stopping: it must be let off before opening.",
+   "with": [
+    "in_inj_1",
+    "in_rail_damper",
+    "in_rail_bolts"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Fuel pressure",
+     "370-420 kPa",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "in_rail_bolts": {
+   "name": "Fuel rail bolts",
+   "group": "Fuel rail",
+   "what": "Three bolts through the ears of the rail into bosses of the cylinder head.",
+   "how": "They pull the rail down on the injectors and so hold the injectors in the head.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_rail_insulators"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_rail_insulators": {
+   "name": "Rail spacers",
+   "group": "Fuel rail",
+   "what": "Three insulating sleeves between the rail and the head.",
+   "how": "They keep the heat of the head away from the fuel, so that it does not boil after the hot engine is switched off.",
+   "with": [
+    "in_rail",
+    "in_rail_bolts"
+   ],
+   "off": [
+    -0.529,
+    0,
+    0.849
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_rail_damper": {
+   "name": "Fuel pressure damper",
+   "group": "Fuel rail",
+   "what": "Small steel can at the rear end of the fuel rail.",
+   "how": "Each time an injector opens or shuts, the pressure in the rail jumps a little. A diaphragm with a spring in the can gives way and evens this out. The hose from the tank ends here.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9-10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_rail",
+    "in_hose_fuel_feed",
+    "in_rail_damper_diaphragm"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_rail_damper_diaphragm": {
+   "name": "Damper diaphragm",
+   "group": "Fuel rail",
+   "what": "Rubber disc with a steel plate inside the damper.",
+   "how": "Fuel presses on one side, the spring on the other. It moves a little with each pulse.",
+   "with": [
+    "in_rail_damper",
+    "in_rail_damper_spring"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_rail_damper_spring": {
+   "name": "Damper spring",
+   "group": "Fuel rail",
+   "what": "Coil spring behind the diaphragm.",
+   "how": "It gives way when the pressure rises and pushes back when it falls.",
+   "with": [
+    "in_rail_damper_diaphragm"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_hose_fuel_feed": {
+   "name": "Fuel hose",
+   "group": "Hoses and pipes",
+   "what": "Thick hose from the pipe on the body to the damper of the fuel rail.",
+   "how": "It brings fuel under pressure and lets the engine move against the body. It is the only fuel hose at the engine: the return hose of the earlier cars is gone.",
+   "fails": "The pressure must be let off before it is pulled off.",
+   "with": [
+    "in_rail_damper"
+   ],
+   "off": [
+    -0.8,
+    0,
+    -0.6
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_inj_1": {
+   "name": "Injector 1",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 1, set in the cylinder head above the intake port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays on to the back of the intake valves. A longer pulse means more fuel.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "with": [
+    "in_rail",
+    "in_inj_needle_1",
+    "in_inj_coil_1",
+    "in_inj_seal_1"
+   ],
+   "wire": [
+    "inj1"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_coil_1": {
+   "name": "Injector 1 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "with": [
+    "in_inj_needle_1"
+   ],
+   "wire": [
+    "inj1"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_2": {
+   "name": "Injector 2",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 2, set in the cylinder head above the intake port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays on to the back of the intake valves. A longer pulse means more fuel.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "with": [
+    "in_rail",
+    "in_inj_needle_2",
+    "in_inj_coil_2",
+    "in_inj_seal_2"
+   ],
+   "wire": [
+    "inj2"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_coil_2": {
+   "name": "Injector 2 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "with": [
+    "in_inj_needle_2"
+   ],
+   "wire": [
+    "inj2"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_3": {
+   "name": "Injector 3",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 3, set in the cylinder head above the intake port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays on to the back of the intake valves. A longer pulse means more fuel.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "with": [
+    "in_rail",
+    "in_inj_needle_3",
+    "in_inj_coil_3",
+    "in_inj_seal_3"
+   ],
+   "wire": [
+    "inj3"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_coil_3": {
+   "name": "Injector 3 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "with": [
+    "in_inj_needle_3"
+   ],
+   "wire": [
+    "inj3"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_inj_4": {
+   "name": "Injector 4",
+   "group": "Injectors",
+   "what": "Electric fuel valve for cylinder 4, set in the cylinder head above the intake port.",
+   "how": "Its plug carries battery voltage on one pin; the ECU grounds the other for a few thousandths of a second. The coil lifts the needle and fuel sprays on to the back of the intake valves. A longer pulse means more fuel.",
+   "fails": "A blocked or dead injector takes one cylinder away.",
+   "with": [
+    "in_rail",
+    "in_inj_needle_4",
+    "in_inj_coil_4",
+    "in_inj_seal_4"
+   ],
+   "wire": [
+    "inj4"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_inj_coil_4": {
+   "name": "Injector 4 coil",
+   "group": "Injectors",
+   "what": "Copper winding inside the injector body.",
+   "how": "Current makes the steel body magnetic and pulls the needle up. When the ECU lets go, the field collapses and gives a voltage spike.",
+   "with": [
+    "in_inj_needle_4"
+   ],
+   "wire": [
+    "inj4"
+   ],
+   "off": [
+    -0.529,
+    0.0,
+    0.849
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "in_coil_bracket": {
+   "name": "Coil bracket",
+   "group": "Ignition coils",
+   "what": "Pressed steel plate behind the cylinder head that carries both coils.",
+   "how": "It holds the coils to the engine, so the plug wires do not flex, and it is also the ground path of the coil cases.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_coil_14",
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_egr_valve": {
+   "name": "EGR valve",
+   "group": "Exhaust gas recirculation",
+   "what": "Electric valve on the rear end of the manifold with a small stepper motor on top.",
+   "how": "At part throttle it lets a little exhaust gas into the intake. This gas does not burn; it takes up heat, so the flame stays cooler and less nitrogen oxide forms. Unlike the earlier cars it needs no vacuum hoses: the ECU moves the valve in small steps and always knows how far it is open.",
+   "fails": "Stuck open: rough idle and stalling.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-25 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_egr_motor",
+    "in_egr_pintle",
+    "in_egr_pipe"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_egr_motor": {
+   "name": "Stepper motor of the EGR valve",
+   "group": "Exhaust gas recirculation",
+   "what": "Can on top of the valve with a six-pin plug.",
+   "how": "It turns in small steps. A thread inside changes each step into a small lift of the valve stem.",
+   "specs": [
+    [
+     "Resistance of each winding",
+     "about 22 Ω",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_egr_coils",
+    "in_egr_rotor",
+    "in_egr_valve"
+   ],
+   "off": [
+    0,
+    0.3,
+    0.95
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_egr_coils": {
+   "name": "Windings of the stepper motor",
+   "group": "Exhaust gas recirculation",
+   "what": "Two rings of copper wire round the rotor.",
+   "how": "The ECU feeds them one after the other. Each change pulls the rotor on by one step.",
+   "with": [
+    "in_egr_motor",
+    "in_egr_rotor"
+   ],
+   "off": [
+    0,
+    0.3,
+    0.95
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_egr_rotor": {
+   "name": "Rotor of the stepper motor",
+   "group": "Exhaust gas recirculation",
+   "what": "Magnet with a threaded bore on the valve stem.",
+   "how": "It follows the windings step by step, and its thread pushes the stem down or draws it up.",
+   "with": [
+    "in_egr_coils",
+    "in_egr_pintle"
+   ],
+   "off": [
+    0,
+    0.3,
+    0.95
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_egr_pintle": {
+   "name": "EGR valve stem",
+   "group": "Exhaust gas recirculation",
+   "what": "Steel stem with a cone at its lower end and its seat.",
+   "how": "The cone closes the hot gas passage. The motor pushes it down off its seat; the further down it goes, the more gas passes.",
+   "fails": "Carbon on the cone keeps it from closing.",
+   "with": [
+    "in_egr_rotor",
+    "in_egr_valve"
+   ],
+   "off": [
+    0.42,
+    -0.12,
+    -0.9
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "in_egr_spring": {
+   "name": "EGR valve spring",
+   "group": "Exhaust gas recirculation",
+   "what": "Spring on the valve stem.",
+   "how": "It pushes the valve shut and takes the play out of the thread.",
+   "with": [
+    "in_egr_pintle"
+   ],
+   "off": [
+    -0.42,
+    0.12,
+    0.9
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_egr_pipe": {
+   "name": "EGR pipe",
+   "group": "Exhaust gas recirculation",
+   "what": "Steel pipe round the back of the cylinder head, from the exhaust manifold to the intake manifold.",
+   "how": "It brings exhaust gas from cylinder 3’s exhaust runner to the intake side. A union nut holds it at the hot end, a two-stud flange at the other; a clamp in the middle stops it from shaking.",
+   "fails": "Cracks blow exhaust with a ticking noise.",
+   "with": [
+    "in_egr_valve",
+    "in_egr_pipe_gasket"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Union nut",
+     "32-47 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Flange nuts",
+     "7.9-10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "in_sol_bracket": {
+   "name": "Solenoid bracket",
+   "group": "Exhaust gas recirculation",
+   "what": "Plated steel bracket on the right inner wing.",
+   "how": "It carries the purge valve, the boost sensor and its valve, away from the heat and shaking of the engine.",
+   "with": [
+    "in_purge",
+    "in_boost_sensor",
+    "in_boost_solenoid"
+   ],
+   "off": [
+    0.6,
+    0.0,
+    0.8
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_boost_sensor": {
+   "name": "EGR boost sensor",
+   "group": "Exhaust gas recirculation",
+   "what": "Pressure sensor on the right inner wing, joined to the intake by a thin hose and a small valve. It does not measure turbo boost: this engine has none.",
+   "how": "A tiny chip bends with the pressure and gives a voltage. It reads the pressure in the manifold and, when the valve beside it switches over, the pressure of the outside air. From the change while the EGR opens the ECU checks that gas really flows.",
+   "fails": "A loose hose sets an EGR flow code.",
+   "with": [
+    "in_hose_boost",
+    "in_boost_solenoid"
+   ],
+   "off": [
+    0.6,
+    0.0,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_boost_solenoid": {
+   "name": "Valve of the boost sensor",
+   "group": "Exhaust gas recirculation",
+   "what": "Small electric valve beside the boost sensor.",
+   "how": "It joins the sensor either to the manifold or to the outside air, so that one sensor can read both.",
+   "with": [
+    "in_boost_sensor",
+    "in_hose_boost"
+   ],
+   "off": [
+    0.6,
+    0,
+    0.8
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_hose_boost": {
+   "name": "Hose to the boost sensor",
+   "group": "Hoses and pipes",
+   "what": "Thin hoses from the manifold through the small valve to the boost sensor.",
+   "how": "They pass on the pressure in the manifold, or that of the outside air when the valve switches over.",
+   "with": [
+    "in_boost_sensor",
+    "in_boost_solenoid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_purge": {
+   "name": "Purge valve",
+   "group": "Tank vapour system",
+   "what": "Electric valve between the catch tank and the intake chamber.",
+   "how": "When the engine is warm and pulls a load, the ECU opens it in pulses. Manifold vacuum then draws the stored fuel vapour out of the canister under the car, and the engine burns it.",
+   "fails": "Stuck open: rich, rough idle, mostly after filling up.",
+   "specs": [
+    [
+     "Number",
+     "K5T48298",
+     "printed on a used part"
+    ]
+   ],
+   "with": [
+    "in_catch_tank",
+    "in_hose_purge_tank",
+    "in_hose_purge_manifold"
+   ],
+   "wire": [
+    "purge"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_catch_tank": {
+   "name": "Catch tank",
+   "group": "Tank vapour system",
+   "what": "Black can at the right front of the engine bay with two hoses on top.",
+   "how": "Fuel vapour from the canister passes through it. Drops of liquid fuel fall to the bottom and stay out of the engine. It stands where the charcoal canister of the earlier cars was; the canister itself is now under the car, ahead of the tank.",
+   "with": [
+    "in_catch_tank_bracket",
+    "in_hose_purge_tank",
+    "in_hose_tank_vapour"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_catch_tank_bracket": {
+   "name": "Bracket of the catch tank",
+   "group": "Tank vapour system",
+   "what": "Steel holder on the body with a band round the can.",
+   "how": "It holds the can upright, so that drops of fuel stay at the bottom.",
+   "with": [
+    "in_catch_tank"
+   ],
+   "off": [
+    0,
+    0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_hose_purge_tank": {
+   "name": "Hose from catch tank to purge valve",
+   "group": "Tank vapour system",
+   "what": "Black hose with clips.",
+   "how": "Fuel vapour goes through it from the top of the tank to the purge valve.",
+   "with": [
+    "in_catch_tank",
+    "in_purge"
+   ],
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_hose_purge_manifold": {
+   "name": "Hose from purge valve to manifold",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the purge valve to a nipple on the front of the chamber.",
+   "how": "Engine vacuum in it draws the vapour into the chamber as soon as the purge valve opens.",
+   "with": [
+    "in_purge",
+    "in_chamber"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_hose_tank_vapour": {
+   "name": "Tank vapour hose",
+   "group": "Hoses and pipes",
+   "what": "Hose from the pipe on the body to the catch tank.",
+   "how": "Vapour from the canister under the car comes forward through a pipe and enters the catch tank here.",
+   "with": [
+    "in_catch_tank"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "in_box_lower": {
+   "name": "Air box, lower half",
+   "group": "Air cleaner",
+   "what": "Black plastic box behind the left headlight. Its lower inner edge is hollowed for the lower radiator hose; the depth of this hollow is estimated.",
+   "how": "The fresh air duct enters at its side. Air fills the space below the filter and passes up through the paper. The large volume also swallows part of the intake noise.",
+   "with": [
+    "in_box_filter",
+    "in_box_lid",
+    "in_duct"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "in_box_lid": {
+   "name": "Air box lid",
+   "group": "Air cleaner",
+   "what": "Upper half with the high dome and the seat for the airflow meter at its front. A small sensor for the air temperature sits in its side.",
+   "how": "It collects the filtered air and leads it into the airflow meter. Its flange presses the rim of the filter all round so that no dust can pass by.",
+   "fails": "If not seated, dust bypasses the filter.",
+   "specs": [
+    [
+     "Marking",
+     "BP4W",
+     "photos of 1999 and 2000 cars"
+    ]
+   ],
+   "with": [
+    "in_box_lower",
+    "in_maf_body",
+    "in_iat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_box_filter": {
+   "name": "Air filter",
+   "group": "Air cleaner",
+   "what": "Pleated paper element in a rubber-edged frame.",
+   "how": "The folds give a big surface in a small space. Dust stays on the lower side; clean air goes on to the engine.",
+   "fails": "Clogged: less power at high speed.",
+   "with": [
+    "in_box_lid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "FS05-13-Z40",
+     "Mazda service part lists"
+    ]
+   ]
+  },
+  "in_box_mounts": {
+   "name": "Air box mounts",
+   "group": "Air cleaner",
+   "what": "Bolts with rubber bushes.",
+   "how": "The rubber keeps the shaking of the box and its hum away from the body.",
+   "specs": [
+    [
+     "Tightening torque",
+     "19-22 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_box_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "in_duct": {
+   "name": "Fresh air duct",
+   "group": "Air cleaner",
+   "what": "Black pipe from the side of the air box, up over the inner wing and down behind the headlight.",
+   "how": "It fetches air from the side of the engine bay instead of behind the radiator, because cooler air is denser and gives more power. Its length also quiets the intake.",
+   "specs": [
+    [
+     "Bolt",
+     "7.9-11.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "in_box_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_iat": {
+   "name": "Air temperature sensor",
+   "group": "Air cleaner",
+   "what": "Small sensor with a two-pin plug, pushed into the lid of the air box.",
+   "how": "A tiny bead inside changes its resistance with the temperature of the air. Cold air is denser, so the ECU needs to know. In 1996-97 this sensor sat inside the airflow meter.",
+   "with": [
+    "in_box_lid"
+   ],
+   "off": [
+    0,
+    1.0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_maf_body": {
+   "name": "Airflow meter",
+   "group": "Airflow meter",
+   "what": "Black pipe with a square box on top, between air box and air hose, with a heated element inside. Also called the MAF sensor.",
+   "how": "All air for the engine passes through it. Its electronics keep a small element a fixed amount hotter than the air; the more air streams by, the more current that takes. The current gives a voltage from which the ECU works out the fuel.",
+   "fails": "Dirt on the element makes it read low: lean, weak pull. Unplugged, the engine runs badly or stalls.",
+   "with": [
+    "in_maf_hotwire",
+    "in_maf_cover",
+    "in_box_lid",
+    "in_xover"
+   ],
+   "wire": [
+    "maf"
+   ],
+   "off": [
+    0.0,
+    -0.958,
+    0.287
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "in_maf_cover": {
+   "name": "Airflow meter cover and plug",
+   "group": "Airflow meter",
+   "what": "Square box on top of the meter with a three-pin plug at its side.",
+   "how": "It protects the electronics. The plug has supply, ground and the airflow signal. The air temperature sensor now has a place of its own in the air box.",
+   "with": [
+    "in_maf_board"
+   ],
+   "wire": [
+    "maf"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "in_xover": {
+   "name": "Air hose",
+   "group": "Intake tube",
+   "what": "Wide black hose across the front of the engine, from the airflow meter to the throttle body, with five deep folds.",
+   "how": "It carries the metered air to the other side of the engine. The folds let the engine move while the air box stays still. A stub takes in the vapours from the cam cover.",
+   "fails": "Splits in the folds let in uncounted air.",
+   "with": [
+    "in_maf_body",
+    "in_tb_body",
+    "in_hose_breather"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Clamps",
+     "2.5-3.4 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "in_hose_pcv": {
+   "name": "PCV hose",
+   "group": "Hoses and pipes",
+   "what": "Short black hose from the valve in the cam cover to the chamber.",
+   "how": "Some gas always leaks past the pistons into the crankcase. Manifold vacuum draws it through the PCV valve and this hose into the chamber, and the engine burns it.",
+   "fails": "Soft or split: whistling and high idle.",
+   "with": [
+    "hd_pcv_valve",
+    "in_chamber"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_hose_breather": {
+   "name": "Breather hose",
+   "group": "Hoses and pipes",
+   "what": "Black hose from the left side of the cam cover, down round its front corner to the air hose.",
+   "how": "It connects the exhaust side of the cam cover with the air hose. Clean air goes in this way to replace what the PCV valve draws off; at full load vapour comes out here.",
+   "with": [
+    "in_xover"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "in_hose_water_in": {
+   "name": "Coolant hose from the rear",
+   "group": "Hoses and pipes",
+   "what": "Thin hose from the rear water outlet along the head to the idle valve.",
+   "how": "It brings warm coolant to the housing of the idle valve and keeps it from icing.",
+   "with": [
+    "in_bac_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "in_tb_shaft": {
+   "name": "Throttle shaft",
+   "group": "Throttle body",
+   "what": "Steel shaft across the bore, slotted for the plate.",
+   "how": "The cable cam sits on its outer end, the throttle sensor on its inner end. Turning the cam turns shaft, plate and sensor together.",
+   "with": [
+    "in_tb_plate",
+    "in_tb_cam",
+    "in_tps"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.224,
+     -0.19,
+     0.7
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "in_tb_plate": {
+   "name": "Throttle plate",
+   "group": "Throttle body",
+   "what": "Thin round brass disc that closes the bore.",
+   "how": "At rest it stands almost across the bore and only a hair of air passes its edge. With the pedal down it turns until it lies along the flow, about a quarter turn.",
+   "with": [
+    "in_tb_shaft",
+    "in_tb_plate_screws"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.224,
+     -0.19,
+     0.7
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "in_tb_cam": {
+   "name": "Cable cam",
+   "group": "Throttle body",
+   "what": "Shaped wheel on the shaft in whose groove the throttle cable lies.",
+   "how": "The cable pulls at its rim and turns the shaft. The rim is not a plain circle, so the first bit of pedal opens the plate gently and the rest faster.",
+   "with": [
+    "in_cable_inner",
+    "in_tb_shaft"
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.224,
+     -0.19,
+     0.7
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  }
+ }
+}

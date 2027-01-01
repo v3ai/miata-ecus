@@ -1,0 +1,788 @@
+{
+ "years": [
+  2004,
+  2005
+ ],
+ "drop": [
+  "op_cap_steel_fl",
+  "op_cap_steel_fr",
+  "op_cap_steel_rl",
+  "op_cap_steel_rr",
+  "op_rack_bearing",
+  "op_rack_bush",
+  "op_rack_housing",
+  "op_rack_pinion",
+  "op_rack_seal",
+  "op_tyre_steel_fl",
+  "op_tyre_steel_fr",
+  "op_tyre_steel_rl",
+  "op_tyre_steel_rr",
+  "op_valve_steel_fl",
+  "op_valve_steel_fr",
+  "op_valve_steel_rl",
+  "op_valve_steel_rr",
+  "op_wheel_steel_fl",
+  "op_wheel_steel_fr",
+  "op_wheel_steel_rl",
+  "op_wheel_steel_rr"
+ ],
+ "parts": {
+  "op_abs_ring_fl": {
+   "name": "ABS sensor ring, front left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "op_abs_sensor_fl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "op_abs_sensor_fl": {
+   "name": "Wheel speed sensor, front left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_abs_ring_fl",
+    "op_abs_ecu",
+    "su_upright_fl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "op_abs_ring_fr": {
+   "name": "ABS sensor ring, front right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "op_abs_sensor_fr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "op_abs_sensor_fr": {
+   "name": "Wheel speed sensor, front right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_abs_ring_fr",
+    "op_abs_ecu",
+    "su_upright_fr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "op_abs_ring_rl": {
+   "name": "ABS sensor ring, rear left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "op_abs_sensor_rl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "op_abs_sensor_rl": {
+   "name": "Wheel speed sensor, rear left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_abs_ring_rl",
+    "op_abs_ecu",
+    "su_upright_rl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "op_abs_ring_rr": {
+   "name": "ABS sensor ring, rear right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "op_abs_sensor_rr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "op_abs_sensor_rr": {
+   "name": "Wheel speed sensor, rear right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_abs_ring_rr",
+    "op_abs_ecu",
+    "su_upright_rr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "op_abs_mc_body": {
+   "name": "Brake master cylinder (with ABS)",
+   "group": "Master cylinder",
+   "what": "An aluminium cylinder in front of the booster, with two pistons one behind the other.",
+   "how": "The pistons push fluid into two separate circuits: one for the front brakes, one for the rear brakes. If one circuit leaks, its piston runs on to a stop and the other still works, with a longer pedal way. Small ports to the reservoir are open while the pedal is up, so the fluid can expand when it gets hot.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_mc_piston1",
+    "br_mc_piston2",
+    "br_mc_reservoir",
+    "br_mc_stopbolt",
+    "br_mc_circlip"
+   ],
+   "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
+   "specs": [
+    [
+     "Bore",
+     "22.22 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Mounting nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "for": [
+    "br_mc_body"
+   ]
+  },
+  "op_abs_pipe_in1": {
+   "name": "Pipe to the ABS unit, front circuit",
+   "group": "Brake lines",
+   "what": "A steel pipe from the proportioning valve along the top of the firewall to the ABS unit on the right.",
+   "how": "It carries the front circuit’s pressure across the car. Because the ABS unit sits on the other side, both feed pipes run side by side in the same clips. The unit then divides this circuit to the two front wheels.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "op_abs_body",
+    "op_abs_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "op_abs_pipe_in2": {
+   "name": "Pipe to the ABS unit, rear circuit",
+   "group": "Brake lines",
+   "what": "The second steel pipe along the firewall to the ABS unit.",
+   "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one pair of valves for both rear wheels together.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "op_abs_body",
+    "op_abs_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "op_abs_pipe_fl": {
+   "name": "Pipe to the front left brake (with ABS)",
+   "group": "Brake lines",
+   "what": "A steel pipe from the ABS unit back across the firewall to the left wheel house.",
+   "how": "It is the longest front line, since the ABS unit sits on the right. In the wheel house it is screwed to the flexible hose. The pressure still reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "op_abs_body",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "for": [
+    "br_pipe_fl"
+   ]
+  },
+  "op_abs_pipe_fr": {
+   "name": "Pipe to the front right brake (with ABS)",
+   "group": "Brake lines",
+   "what": "A short steel pipe from the ABS unit to the right wheel house.",
+   "how": "It leads the pressure from the valve pair of this wheel to its hose. If the ABS computer sees this wheel locking, only the pressure in this pipe is lowered.",
+   "off": [
+    -0.811,
+    -0.324,
+    0.487
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "op_abs_body",
+    "br_hosebracket_fr",
+    "br_hose_fr"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "for": [
+    "br_pipe_fr"
+   ]
+  },
+  "op_abs_pipe_rear": {
+   "name": "Pipe to the rear brakes (with ABS)",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the ABS unit down the firewall and under the floor to the rear axle.",
+   "how": "One line feeds both rear brakes, so the ABS can only change the pressure of both together. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "br_pipe_rearcross",
+    "op_abs_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "for": [
+    "br_pipe_rear"
+   ]
+  },
+  "op_abs_pipeclips": {
+   "name": "Pipe clips (with ABS)",
+   "group": "Brake lines",
+   "what": "Plastic clips, for one or three pipes, pressed into holes of the body.",
+   "how": "They keep the pipes apart from each other and from the sheet metal. A pipe that rubs or hums along with the engine would wear through or crack. The pipes snap in and can be pulled out without tools.",
+   "off": [
+    0.0,
+    -0.447,
+    -0.894
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "op_abs_pipe_rear",
+    "op_abs_pipe_in1",
+    "op_abs_pipe_in2"
+   ],
+   "fails": "Broken clips let the pipe rub.",
+   "for": [
+    "br_pipeclips"
+   ]
+  },
+  "op_abs_body": {
+   "name": "ABS hydraulic unit",
+   "group": "ABS",
+   "what": "A bare aluminium block at the right rear of the engine bay, with the pump motor behind it and the ABS computer screwed to its front. Four pipes stand on top of it and one goes out at its side. ABS was an extra on this car; only the turbo car always had it. The washer tank then had to move from this corner to another place, which is not drawn here.",
+   "how": "In normal braking the fluid simply passes through. When a wheel is about to lock, valves in the block hold, lower or raise its pressure many times a second. There are three separate ways: front left, front right, and both rear wheels together.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "op_abs_valve_1",
+    "op_abs_motor",
+    "op_abs_pumppistons",
+    "op_abs_ecu",
+    "op_abs_pipe_in1"
+   ],
+   "fails": "A fault switches the ABS off and lights its lamp; the normal brake goes on working. The six valves, the pump and the motor inside are drawn after the unit of 1996.",
+   "specs": [
+    [
+     "Mounting nuts",
+     "18.6–25.5 N·m",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Pipe nuts",
+     "12.8–21.6 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "for": [
+    "li_wash_tank",
+    "li_wash_bracket",
+    "li_wash_tank_bolts",
+    "li_wash_cap",
+    "li_wash_pump",
+    "li_wash_pump_grommet"
+   ]
+  },
+  "op_abs_valve_1": {
+   "name": "ABS solenoid valve, front left, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_valve_2": {
+   "name": "ABS solenoid valve, front right, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_valve_3": {
+   "name": "ABS solenoid valve, rear, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_valve_4": {
+   "name": "ABS solenoid valve, front left, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_valve_5": {
+   "name": "ABS solenoid valve, front right, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_valve_6": {
+   "name": "ABS solenoid valve, rear, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body",
+    "op_abs_ecu"
+   ]
+  },
+  "op_abs_motor": {
+   "name": "ABS pump motor",
+   "group": "ABS",
+   "what": "The round grey motor on the back of the block.",
+   "how": "It runs only while the ABS is regulating, and for a short test. It turns a small eccentric in the block that drives two pump pistons. The driver hears it as a buzz and feels the pedal tremble.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "op_abs_armature",
+    "op_abs_magnets",
+    "op_abs_ecu"
+   ],
+   "fails": "A seized motor shows up in the self test and lights the ABS lamp."
+  },
+  "op_abs_magnets": {
+   "name": "Pump motor magnets",
+   "group": "ABS",
+   "what": "Two curved permanent magnets glued into the motor’s steel case.",
+   "how": "They make the fixed magnetic field. The current in the windings of the armature makes a second field, and the two push each other round. The steel case leads the field back from one magnet to the other.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "op_abs_motor",
+    "op_abs_armature"
+   ]
+  },
+  "op_abs_armature": {
+   "name": "Pump motor armature with eccentric",
+   "group": "ABS",
+   "what": "The turning part of the motor: iron core, copper windings, commutator and shaft with an eccentric.",
+   "how": "Brushes feed current to the copper commutator, which switches from winding to winding as it turns, so the force always acts the same way round. The eccentric at the end of the shaft pushes the two pump pistons in turn.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_abs_motor",
+    "op_abs_pumppistons"
+   ],
+   "fails": "Worn brushes: the motor does not start.",
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.446,
+     0.2415,
+     0.674
+    ]
+   }
+  },
+  "op_abs_pumppistons": {
+   "name": "ABS pump pistons",
+   "group": "ABS",
+   "what": "Two small steel pistons with springs, lying on either side of the eccentric.",
+   "how": "The eccentric pushes each piston out and its spring pushes it back. So they carry the fluid that was let off from the wheels back to the master cylinder side against the driver’s foot. Without them the pedal would sink a little with each cycle.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_abs_armature",
+    "op_abs_body"
+   ]
+  },
+  "op_abs_bracket": {
+   "name": "ABS unit bracket",
+   "group": "ABS",
+   "what": "A black sheet metal carrier with two walls and rubber mounts, bolted to the inner wing.",
+   "how": "The rubbers keep the buzz of the pump out of the body. The tray also takes the weight of the unit, so that the pipes carry nothing.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "op_abs_body"
+   ],
+   "specs": [
+    [
+     "Nuts and bolts to the unit",
+     "18.6–25.5 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ]
+  },
+  "op_abs_ecu": {
+   "name": "ABS control unit",
+   "group": "ABS",
+   "what": "A black plastic box screwed to the front of the hydraulic unit, with one wide connector below.",
+   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes. From 2001 it sits right on the valves: their coils are part of the box, and it switches valves and motor itself, so the two relays and the box inside the car are gone.",
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "op_abs_body",
+    "op_abs_valve_1",
+    "op_abs_sensor_fl",
+    "op_abs_sensor_rr"
+   ],
+   "fails": "Broken sensor cables are far more often the cause of a lit ABS lamp. If the box itself fails, it is changed together with the block.",
+   "specs": [
+    [
+     "Place",
+     "on the hydraulic unit, right rear of the engine bay",
+     "Mazda 2005 workshop manual"
+    ]
+   ]
+  }
+ }
+}

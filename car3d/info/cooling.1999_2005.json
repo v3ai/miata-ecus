@@ -1,0 +1,693 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "co_alt_regulator",
+  "co_ac_pipe_condenser_drier"
+ ],
+ "parts": {
+  "co_rad_tank_top": {
+   "name": "Radiator top tank",
+   "group": "Radiator",
+   "what": "Smooth black plastic tank crimped on the upper end of the core, with the inlet neck, the seat of the pressure cap in the middle and a rubber pin at each end.",
+   "how": "The upper hose brings hot coolant from the thermostat into the neck at the car's right end. The tank spreads it over all the tubes. Air bubbles collect here at the highest place and leave past the cap. Bent aluminium tabs press the tank on a rubber seal.",
+   "fails": "The plastic turns from black to greenish brown with age and heat. Brown means brittle: it cracks along the seam or at the neck, often without warning.",
+   "with": [
+    "co_rad_core",
+    "co_hose_upper",
+    "co_rad_cap",
+    "co_rad_pins"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_rad_side_l": {
+   "name": "Radiator side bracket, left",
+   "group": "Radiator",
+   "what": "Black steel channel along the left edge of the core.",
+   "how": "It stiffens the edge of the core, which could not carry itself. From 1999 on it has no ears for bolts any more: the radiator stands on two feet and is held by brackets at the top.",
+   "with": [
+    "co_rad_core"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_rad_side_r": {
+   "name": "Radiator side bracket, right",
+   "group": "Radiator",
+   "what": "Black steel channel along the right edge of the core.",
+   "how": "It stiffens the edge of the core, which could not carry itself. From 1999 on it has no ears for bolts any more: the radiator stands on two feet and is held by brackets at the top.",
+   "with": [
+    "co_rad_core"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_rad_pins": {
+   "name": "Radiator pins",
+   "group": "Radiator",
+   "what": "Two short pins that stand up from the ends of the top tank.",
+   "how": "Each reaches through a rubber ring into its bracket. The radiator can be lifted out as soon as the two brackets are off and the hoses are loose.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "co_rad_tank_top",
+    "co_rad_grommets"
+   ]
+  },
+  "co_rad_grommets": {
+   "name": "Rubber rings of the radiator pins",
+   "group": "Radiator",
+   "what": "Two round rubber cushions between pin and bracket.",
+   "how": "They hold the radiator upright but let it stretch when it gets hot and shake a little without cracking its plastic tank.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "co_rad_pins",
+    "co_rad_bracket_l",
+    "co_rad_bracket_r"
+   ]
+  },
+  "co_rad_bracket_l": {
+   "name": "Radiator bracket, left",
+   "group": "Radiator",
+   "what": "Black steel strip with folded edges, from the cross panel in front to the pin of the radiator.",
+   "how": "It keeps the radiator from tipping. Two bolts are enough to free the whole radiator; then it can also be pushed back to reach the condenser in front of it.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "co_rad_grommets",
+    "co_rad_bracket_bolts"
+   ]
+  },
+  "co_rad_bracket_r": {
+   "name": "Radiator bracket, right",
+   "group": "Radiator",
+   "what": "Black steel strip with folded edges, from the cross panel in front to the pin of the radiator.",
+   "how": "It keeps the radiator from tipping. Two bolts are enough to free the whole radiator; then it can also be pushed back to reach the condenser in front of it.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "co_rad_grommets",
+    "co_rad_bracket_bolts"
+   ]
+  },
+  "co_rad_bracket_bolts": {
+   "name": "Bolts of the radiator brackets",
+   "group": "Radiator",
+   "what": "One bolt for each bracket, in the cross panel behind the nose.",
+   "how": "They hold the brackets to the body. Everything else on the radiator only stands in rubber.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "co_rad_bracket_l",
+    "co_rad_bracket_r"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "19–25 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "co_fan_l": {
+   "name": "Radiator fan",
+   "group": "Radiator fans",
+   "what": "White plastic fan wheel with five broad blades between the left half of the core and the arms of its shroud.",
+   "how": "It draws air from the front through condenser and radiator and blows it at the engine. It starts when the coolant is hot or the air conditioning runs. Above town speed the wind does the work alone.",
+   "fails": "A cracked blade makes the whole front shake.",
+   "specs": [
+    [
+     "Blades",
+     "5",
+     "photo of a used part"
+    ],
+    [
+     "Nut",
+     "3.0–3.9 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "wire": [
+    "fan1"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.6,
+    "axis": [
+     0,
+     0.989,
+     0.1478
+    ],
+    "at": [
+     0.1665,
+     -0.2963,
+     0.4703
+    ]
+   },
+   "with": [
+    "co_fan_motor_l",
+    "co_shroud_l",
+    "co_fan_nut_l"
+   ],
+   "off": [
+    0,
+    -0.989,
+    -0.1478
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_fan_r": {
+   "name": "Condenser fan",
+   "group": "Radiator fans",
+   "what": "White plastic fan wheel with five blades between the right half of the core and the arms of its shroud.",
+   "how": "It draws air from the front through condenser and radiator and blows it at the engine. Only cars with air conditioning have it. It keeps the condenser cool when the car stands.",
+   "fails": "A cracked blade makes the whole front shake.",
+   "specs": [
+    [
+     "Blades",
+     "5",
+     "photo of a used part"
+    ]
+   ],
+   "wire": [
+    "fan2"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.6,
+    "axis": [
+     0,
+     0.989,
+     0.1478
+    ],
+    "at": [
+     -0.1665,
+     -0.2963,
+     0.4703
+    ]
+   },
+   "with": [
+    "co_fan_motor_r",
+    "co_shroud_r",
+    "co_fan_nut_r"
+   ],
+   "off": [
+    0,
+    -0.989,
+    -0.1478
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_shroud_l": {
+   "name": "Fan shroud, left",
+   "group": "Radiator fans",
+   "what": "Black plastic frame behind the left half of the radiator. It carries the main fan and its motor on four arms built like ladders.",
+   "how": "The round throat leaves only a small gap at the blade tips. So the fan has to draw its air through the core and not from the sides. Two bolts at the top hold it to the radiator tank, two pointed pins drop into the bottom tank.",
+   "with": [
+    "co_rad_tank_top",
+    "co_fan_motor_l",
+    "co_fan_l",
+    "co_fan_motorcap_l"
+   ],
+   "off": [
+    0,
+    0.989,
+    0.1478
+   ],
+   "step": 8,
+   "sure": "photos",
+   "specs": [
+    [
+     "Bolts",
+     "7.9–10.7 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "co_shroud_r": {
+   "name": "Fan shroud, right",
+   "group": "Radiator fans",
+   "what": "Black plastic frame behind the right half of the radiator. It carries the fan of the air conditioning and its motor on four arms built like ladders.",
+   "how": "The round throat leaves only a small gap at the blade tips. So the fan has to draw its air through the core and not from the sides. Two bolts at the top hold it to the radiator tank, two forks stand on the bottom tank.",
+   "with": [
+    "co_rad_tank_top",
+    "co_fan_motor_r",
+    "co_fan_r",
+    "co_fan_motorcap_r"
+   ],
+   "off": [
+    0,
+    0.989,
+    0.1478
+   ],
+   "step": 8,
+   "sure": "photos",
+   "specs": [
+    [
+     "Bolts",
+     "7.9–10.7 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "co_fan_motor_l": {
+   "name": "Radiator fan motor",
+   "group": "Radiator fans",
+   "what": "Closed direct current motor in a yellow plated case, bolted to the shroud from the engine side.",
+   "how": "The relay in the fuse box feeds it battery voltage and it runs at one speed. The case is part of the magnet circuit and has a bearing at each end. Three bolts hold it.",
+   "fails": "Worn brushes: the fan starts only after a knock, and the engine overheats in traffic though it stays cool at speed.",
+   "specs": [
+    [
+     "Screws",
+     "4.0–4.9 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "wire": [
+    "fan1"
+   ],
+   "with": [
+    "co_fan_magnets_l",
+    "co_fan_armature_l",
+    "co_fan_brushes_l",
+    "co_shroud_l",
+    "co_fan_motorcap_l"
+   ],
+   "off": [
+    0,
+    0.989,
+    0.1478
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_tank": {
+   "name": "Coolant overflow bottle",
+   "group": "Coolant hoses",
+   "what": "White translucent bottle on the wheel house at the right front of the engine bay. A channel for the hose is moulded into it.",
+   "how": "Hot coolant takes more room. What passes the radiator cap collects here and is sucked back when the engine cools. So the radiator stays full and air stays out. The level is read between LOW and FULL when cold.",
+   "fails": "The plastic turns yellow and brittle.",
+   "with": [
+    "co_tank_hose",
+    "co_tank_cap",
+    "co_tank_coolant"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_tank_cap": {
+   "name": "Bottle cap",
+   "group": "Coolant hoses",
+   "what": "White screw cap at the outer rear corner of the bottle.",
+   "how": "It keeps dirt out; coolant is added here and not at the radiator. It does not seal: the bottle is open to the air, the pressure is held by the radiator cap.",
+   "with": [
+    "co_tank"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_tank_hose": {
+   "name": "Overflow hose",
+   "group": "Coolant hoses",
+   "what": "Hose from the neck of the radiator cap along the radiator to the bottom of the bottle.",
+   "how": "Coolant pushed out by the cap flows to the bottle. The hose joins it at the lowest place, so that on cooling coolant and not air comes back.",
+   "fails": "A crack lets in air: the bottle stays full while the radiator slowly empties.",
+   "with": [
+    "co_rad_cap",
+    "co_tank"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_alt_brushholder": {
+   "name": "Brush holder",
+   "group": "Alternator",
+   "what": "Small plastic block at the rear, inside the cover, that guides the two brushes.",
+   "how": "Up to 1997 a voltage regulator sat on this block. From 1999 on the engine computer does its work: it measures the voltage of the car and switches the field current many times a second. So it can let the alternator rest for a moment when the engine needs all its power.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "co_alt_brushes",
+    "co_alt_terminals"
+   ]
+  },
+  "co_alt_field": {
+   "name": "Field coil",
+   "group": "Alternator",
+   "what": "Copper coil inside the claws of the rotor.",
+   "how": "The engine computer sends it a small current through brushes and slip rings. More current makes a stronger magnet and more charging. It is the only current that has to cross into the turning part.",
+   "ride": "co_alt_pulley",
+   "with": [
+    "co_alt_rotor",
+    "co_alt_sliprings",
+    "co_alt_brushholder"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 10,
+   "sure": "photos"
+  },
+  "co_alt_terminals": {
+   "name": "Terminals",
+   "group": "Alternator",
+   "what": "Threaded B stud under its rubber cap and the two pin plug on the rear cover.",
+   "how": "The thick cable on the stud carries the charging current to the battery through the main fuse. In the plug, D is the wire on which the engine computer switches the field current, and P reports the voltage of one winding back, which shows that the alternator turns and charges.",
+   "fails": "A loose nut on the stud gets hot and melts the cap.",
+   "wire": [
+    "alternator",
+    "alt_l"
+   ],
+   "with": [
+    "co_alt_rectifier",
+    "co_alt_brushholder"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Nut of the cable",
+     "9.9–14.7 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "co_alt_cover_rear": {
+   "name": "Rear cover",
+   "group": "Alternator",
+   "what": "Cast aluminium rear shell with cooling slots.",
+   "how": "It holds the rear bearing, the rectifier and the regulator with its brushes. Case and engine are the minus side of the circuit, so it needs no separate ground cable.",
+   "with": [
+    "co_alt_bearing_rear",
+    "co_alt_rectifier",
+    "co_alt_brushholder"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_alt_brushes": {
+   "name": "Brushes",
+   "group": "Alternator",
+   "what": "Two carbon blocks with springs in their holder.",
+   "how": "They press on the two slip rings and bring the field current in and out. The current is small, so they last very long.",
+   "fails": "Worn short they lose touch: the warning lamp glows and the battery runs down.",
+   "with": [
+    "co_alt_sliprings",
+    "co_alt_brushholder"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_alt_bolt_lower": {
+   "name": "Pivot bolt",
+   "group": "Alternator",
+   "what": "Long bolt through the lower ears of the alternator and the arm on the engine.",
+   "how": "The alternator swings about it when the belt is tightened. It is loosened for that and pulled tight last.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38–51 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "co_alt_cover_front",
+    "co_alt_cover_rear",
+    "bk_oil_pump_body"
+   ],
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "co_alt_cover_front": {
+   "name": "Front cover",
+   "group": "Alternator",
+   "what": "Cast aluminium half shell with vents, the pivot ear below and the adjusting ear on top.",
+   "how": "It holds the front bearing and carries the whole alternator on the engine. The fan on the rotor draws air in through the front slots and blows it out over the ends of the windings through the slots at the edge.",
+   "with": [
+    "co_alt_stator",
+    "co_alt_bearing_front",
+    "co_alt_strap",
+    "co_alt_bolt_lower"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rated current",
+     "70 A",
+     "parts trade"
+    ]
+   ]
+  },
+  "co_condenser": {
+   "name": "Condenser",
+   "group": "Air conditioning lines",
+   "what": "Flat aluminium heat exchanger in front of the radiator, with a pipe along its lower edge and an ear at each side.",
+   "how": "Hot high pressure gas from the compressor comes in through the pipe at the bottom and enters at the left end. In the flat tubes the air takes its heat, so that it turns liquid and leaves into the drier at the right end. It gives off the heat of the cabin and the work of the compressor together.",
+   "fails": "Stones make leaks, bent fins cost cooling.",
+   "with": [
+    "co_condenser_mounts",
+    "co_rad_core",
+    "co_ac_pipe_discharge",
+    "co_drier"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_condenser_mounts": {
+   "name": "Condenser mounts",
+   "group": "Air conditioning lines",
+   "what": "Two rubber rings with bolts in the ears and two rubber feet below.",
+   "how": "They hold the condenser in front of the radiator and let it stretch and shake without cracking a pipe.",
+   "with": [
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Bolts",
+     "6.9–9.8 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "co_drier": {
+   "name": "Receiver drier",
+   "group": "Air conditioning lines",
+   "what": "Bare aluminium bottle fixed to the right end of the condenser.",
+   "how": "Liquid refrigerant collects in it, so that only liquid and no gas goes on to the expansion valve. The filling inside holds back water and dirt. It takes the liquid straight from the end tank of the condenser, without a pipe between them.",
+   "fails": "Once the system stood open its filling is full of water, and it must be replaced.",
+   "specs": [
+    [
+     "Refrigerant",
+     "R-134a, 400 g",
+     "Mazda owner's manual 2002"
+    ],
+    [
+     "Pipe joint",
+     "10–19 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "co_drier_core",
+    "co_drier_bracket",
+    "co_ac_pipe_liquid",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_drier_bracket": {
+   "name": "Drier clamp",
+   "group": "Air conditioning lines",
+   "what": "Clamp that ties the drier to the end tank of the condenser.",
+   "how": "It holds the bottle upright and close to the condenser, so that both can shake together and the joint between them stays tight.",
+   "with": [
+    "co_drier",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_ac_pipe_discharge": {
+   "name": "Pipe to the condenser",
+   "group": "Air conditioning lines",
+   "what": "Aluminium pipe under the radiator and forward to the joint at the lower edge of the condenser.",
+   "how": "It leads the hot gas to the inlet pipe of the condenser. It gets hot enough to burn a hand.",
+   "with": [
+    "co_ac_hose_discharge",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_pipe_liquid": {
+   "name": "Liquid pipe",
+   "group": "Air conditioning lines",
+   "what": "Thin aluminium pipe from the top of the drier along the right side of the engine bay to the firewall, with service valve and pressure switch.",
+   "how": "It carries warm liquid at high pressure from the drier to the expansion valve under the dash. The valve with the red cap is for the gauge of the high side.",
+   "with": [
+    "co_drier",
+    "co_ac_switch",
+    "co_evap_pipe_in"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_st_yoke": {
+   "name": "Yoke",
+   "group": "Starter",
+   "what": "Black steel tube that forms the middle of the starter, low on the car's right side below the intake manifold.",
+   "how": "It holds the four pole pieces and leads the magnetic field from pole to pole. Case, engine and ground cable carry the current back to the battery.",
+   "specs": [
+    [
+     "Power",
+     "1.0 kW with manual gearbox",
+     "Mazda owner's manual 2002"
+    ]
+   ],
+   "wire": [
+    "starter"
+   ],
+   "with": [
+    "co_st_poles",
+    "co_st_housing",
+    "co_st_cover"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  }
+ }
+}

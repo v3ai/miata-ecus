@@ -1,0 +1,73 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "bd_nose_shield",
+  "bd_fog_ring_l",
+  "bd_fog_ring_r"
+ ],
+ "parts": {
+  "bd_bumper_cover_f": {
+   "name": "Front bumper cover",
+   "group": "Front bumper",
+   "what": "The nose of 2001 and later, one flexible piece: a wider mouth with a sharp upper edge and a slim lower lip, deep pockets for the round fog lamps, and cut-outs for the larger headlamps. It stands about 12 mm further forward than the nose of 1999.",
+   "how": "It is moulded from soft plastic and painted with flexible paint. The pockets run out as scoops towards the mouth, so the lamps sit protected and the light still spreads to the sides. The mouth feeds the radiator. The rear edge of its underside carries a strip of rubber.",
+   "off": [
+    0.0,
+    -0.9988,
+    0.0499
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_beam_f",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_nose_retainer"
+   ],
+   "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
+   "specs": [
+    [
+     "Front end",
+     "819 mm ahead of the front axle",
+     "Photographs of 2001-05 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_nose_retainer": {
+   "name": "Upper retainer of the nose",
+   "group": "Bonnet",
+   "what": "A stamped metal plate behind the front edge of the bonnet, with a rubber lip along its front, two round screw holes, two windows and an ear on each side.",
+   "how": "It holds the upper edge of the soft cover straight and carries it on the lock panel. The rubber lip closes the slot between the cover and the bonnet against dirt and spray.",
+   "off": [
+    0.0,
+    -0.3714,
+    0.9285
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_hood_skin"
+   ]
+  },
+  "bd_trunk_actuator": {
+   "name": "Boot lid opener motor",
+   "group": "Boot lid",
+   "what": "A small electric motor unit beside the boot latch, on cars with a remote key. Its place is known, its exact shape is not.",
+   "how": "A button on the key sends a radio signal, a relay switches the current on, and the motor pulls the pawl of the latch by a short rod. The key in the lock works as before.",
+   "off": [
+    0.0,
+    0.6,
+    -0.8
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "bd_trunk_latch"
+   ]
+  }
+ }
+}

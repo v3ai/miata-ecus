@@ -1,0 +1,268 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "ca_ash_tray_bulb"
+ ],
+ "parts": {
+  "ca_lamp_beam": {
+   "name": "High beam lamp",
+   "group": "Warning lamps",
+   "what": "Bulb and blue sign in the upper part of the tachometer.",
+   "how": "It lies in parallel with the high beam of the headlights and glows blue while they burn or are flashed.",
+   "specs": [],
+   "with": [
+    "ca_cluster_case",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "l_hi"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_lamp_washer": {
+   "name": "Washer lamp window",
+   "group": "Warning lamps",
+   "what": "Bulb and sign in the lower part of the speedometer: a windshield with a spray.",
+   "how": "It warns of low washer fluid in markets where the tank has a level switch. The model has the sign because it is seen on the dial; no wire is drawn to it.",
+   "specs": [],
+   "with": [
+    "ca_cluster_case",
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "ca_tach": {
+   "name": "Tachometer",
+   "group": "Instrument cluster",
+   "what": "The large left dial, white with black figures and an orange needle, 0 to 8 (times 1000 rpm), with a red striped zone from 7 to 8.",
+   "how": "It counts the ignition pulses that come from the coil unit and shows them as engine speed. Two crossed coils turn the needle. No strong spring pulls it back, so it may stop a little above zero with the key off. The air bag, headlight lid and HOLD signs are in the lower part of its face.",
+   "specs": [
+    [
+     "Red zone",
+     "7000–8000 rpm",
+     "dial of 2001–05 cars, photos"
+    ],
+    [
+     "Resistance of each coil",
+     "136–184 Ω",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "ca_tach_needle",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "gauges"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_cluster_mask": {
+   "name": "Cluster front plate",
+   "group": "Instrument cluster",
+   "what": "Black plate with the openings for the five dials, each with a bright chrome ring.",
+   "how": "The plate hides the gaps between the instruments and holds the rings. White dials with chrome rings came on the special edition of 2000 and on all cars from 2001.",
+   "with": [
+    "ca_cluster_lens",
+    "ca_cluster_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "ca_console": {
+   "name": "Centre console",
+   "group": "Console",
+   "what": "One long part from the centre panel to the end of the box: opening round the gear lever, window switches, two cup places with lids, and a shorter lid over the box. On the driver's side it is cut in for the parking brake.",
+   "how": "The gear knob is unscrewed and the window switches are lifted out first. Two screws in the bottom of the box and one at each side of the front hold it. Then the console is lifted at the rear.",
+   "specs": [
+    [
+     "Height of its top",
+     "about 0.53 m beside the gear lever, 0.56 m at the lid",
+     "photos solved together, +-10 mm"
+    ]
+   ],
+   "with": [
+    "ca_console_screws",
+    "ca_console_lid",
+    "ca_cup_holder",
+    "ca_cup_lid_f",
+    "ca_cup_lid_r",
+    "ca_shift_plate"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "measured"
+  },
+  "ca_console_screws": {
+   "name": "Console screws",
+   "group": "Console",
+   "what": "Two screws in the box, one at each side of the front.",
+   "how": "The two from above go into the tunnel; they are seen when the box is empty. The two at the front sides go into small brackets.",
+   "with": [
+    "ca_console",
+    "ca_console_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ca_cup_holder": {
+   "name": "Cup places",
+   "group": "Console",
+   "what": "Two round places one behind the other in the console, each under its own lid, the rear one with a notch for a handle.",
+   "how": "Rubber mats keep the cups from sliding and can be taken out to be washed. The lids hinge at the rear, so an open lid stands behind the cup and not in the way of the gear lever.",
+   "specs": [
+    [
+     "Openings",
+     "about 80 mm",
+     "photos, +-4 mm"
+    ]
+   ],
+   "with": [
+    "ca_console",
+    "ca_cup_lid_f",
+    "ca_cup_lid_r",
+    "ca_cup_mats"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "ca_cup_lid_f": {
+   "name": "Lid of the front cup place",
+   "group": "Console",
+   "what": "Flat grained lid over the front cup place, round at the front edge.",
+   "how": "It turns up on a thin steel pin at its rear edge. Closed, it lies level with the console and keeps dust and coins out of the cup place.",
+   "with": [
+    "ca_cup_holder",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_cup_lid_r": {
+   "name": "Lid of the rear cup place",
+   "group": "Console",
+   "what": "Flat grained lid over the rear cup place, round at the front edge.",
+   "how": "It turns up on a thin steel pin at its rear edge. Closed, it lies level with the console and keeps dust and coins out of the cup place.",
+   "with": [
+    "ca_cup_holder",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_cup_mats": {
+   "name": "Cup mats",
+   "group": "Console",
+   "what": "Two round rubber mats with small knobs in the bottoms of the cup places.",
+   "how": "The knobs grip the cup and leave room for drops below it, so that a wet cup does not stick. The mats are only laid in.",
+   "with": [
+    "ca_cup_holder"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_ash_tray": {
+   "name": "Ash tray",
+   "group": "Console",
+   "what": "Loose black cup that stands in the front cup place.",
+   "how": "It is taken out by hand and can stand in either cup place. The fixed ash tray of the earlier console with its own lid and lamp is gone.",
+   "specs": [
+    [
+     "Sold for",
+     "2001–2005",
+     "dealer of used parts, photos"
+    ]
+   ],
+   "with": [
+    "ca_cup_holder",
+    "ca_cup_lid_f"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_key": {
+   "name": "Key",
+   "group": "Steering column switches",
+   "what": "The car key: round black head with an oval in relief, a steel eye at its edge with the ring, and a double-edged steel blade. A chip sits in the head.",
+   "how": "It works doors, trunk, arm rest box, glove box and ignition. A coil round the lock asks the chip in its head for its code; with a wrong code the engine does not start. The model shows it in the lock at LOCK.",
+   "with": [
+    "ca_key_barrel"
+   ],
+   "off": [
+    -0.633,
+    0.755,
+    0.173
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "ca_key_barrel",
+   "specs": [
+    [
+     "Key with chip",
+     "2001–2005",
+     "Mazda 2005 manual"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "parts": {
+  "co_hose_upper": {
+   "name": "Upper radiator hose",
+   "group": "Coolant hoses",
+   "what": "Thick hose that lies in the open: from the thermostat cover in front of the engine to the car’s right end of the radiator’s top tank.",
+   "how": "When the thermostat opens, hot coolant goes through it from the engine to the radiator. While the engine is cold it stays cool, which is a simple test of the thermostat. The bent shape lets the engine move without pulling at the necks.",
+   "fails": "Old hoses go soft or hard, swell at the clamps and burst; oil makes them spongy.",
+   "with": [
+    "hd_thermostat_cover",
+    "co_rad_tank_top"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Part number",
+     "B61P-15-186, 1990 to 1993",
+     "Mitchell parts guide 1990-97 (Mazda part numbers by year)"
+    ]
+   ]
+  },
+  "co_belt_alt": {
+   "name": "Alternator and water pump belt",
+   "group": "Belts",
+   "what": "Plain V belt nearest to the engine. It runs round the crank pulley, the water pump and the alternator.",
+   "how": "The crank pulls it, and its slanted sides wedge into the grooves of the pulleys. If it breaks the alternator and the water pump stop: the battery lamp lights, then the engine overheats. It is tightened by swinging the alternator outwards.",
+   "fails": "Cracks on the inside, and a squeal in the first seconds after a cold or wet start when it is loose.",
+   "specs": [
+    [
+     "Type",
+     "plain V belt, about 12 mm wide at the top",
+     "drawings, Mazda 1990 workshop manual; width estimated"
+    ]
+   ],
+   "with": [
+    "bk_pulley",
+    "co_alt_pulley",
+    "co_alt_adjuster",
+    "hd_water_pump_pulley"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "co_alt_pulley": {
+   "name": "Alternator pulley",
+   "group": "Alternator",
+   "what": "Small grooved steel wheel at the front of the alternator, on the car's right side of the engine.",
+   "how": "The belt turns it about twice as fast as the crank, because it is half as large. So the alternator charges already at idle.",
+   "specs": [
+    [
+     "Groove",
+     "one, for a V belt",
+     "Mazda 1990 workshop manual (drawing)"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.9851,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.1752,
+     0,
+     0.4289
+    ]
+   },
+   "with": [
+    "co_belt_alt",
+    "co_alt_nut",
+    "co_alt_rotor"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_alt_windings": {
+   "name": "Stator windings",
+   "group": "Alternator",
+   "what": "Three sets of copper windings in the slots of the stator.",
+   "how": "Every pole that passes pushes current one way, the next one back. The three sets are shifted by a third of a step, so one of them is always near its peak. Their ends go to the rectifier.",
+   "fails": "Burnt insulation smells and turns black; the output falls.",
+   "specs": [
+    [
+     "Rated output",
+     "60 A",
+     "US brochure, December 1990; Mazda 1990 workshop manual, section G"
+    ]
+   ],
+   "with": [
+    "co_alt_stator",
+    "co_alt_rectifier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 11,
+   "sure": "photos"
+  },
+  "co_ac_pipe_suction": {
+   "name": "Suction pipe",
+   "group": "Air conditioning lines",
+   "what": "Thick aluminium pipe from the firewall forward along the right side.",
+   "how": "Cold gas from the evaporator flows back through it to the compressor. A foam sleeve keeps heat out near the firewall, and a screw cap covers the threaded service valve of the low side.",
+   "with": [
+    "co_evap_pipe_out",
+    "co_ac_hose_suction"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_pipe_liquid": {
+   "name": "Liquid pipe",
+   "group": "Air conditioning lines",
+   "what": "Thin aluminium pipe along the right side of the engine bay to the firewall, with service valve and pressure switch.",
+   "how": "It carries warm liquid at high pressure from the drier to the expansion valve under the dash. The threaded valve under a screw cap is for the gauge of the high side.",
+   "with": [
+    "co_drier",
+    "co_ac_switch",
+    "co_evap_pipe_in"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_drier": {
+   "name": "Receiver drier",
+   "group": "Air conditioning lines",
+   "what": "Black bottle beside the condenser at the car's right front.",
+   "how": "Liquid refrigerant collects in it, so that only liquid and no gas goes on to the expansion valve. The filling inside holds back water and dirt. Bubbles in the small window on top while cooling mean too little refrigerant.",
+   "fails": "Once the system stood open its filling is full of water, and it must be replaced.",
+   "specs": [
+    [
+     "Refrigerant",
+     "R-12, 28 oz (0.79 kg)",
+     "Mitchell service manual 1991-93"
+    ]
+   ],
+   "with": [
+    "co_drier_core",
+    "co_drier_bracket",
+    "co_ac_pipe_liquid",
+    "co_ac_pipe_condenser_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "co_fan_l": {
+   "name": "Radiator fan",
+   "group": "Radiator fans",
+   "what": "Plastic fan wheel between the left half of the core and the arms of its shroud.",
+   "how": "It draws air from the front through condenser and radiator and blows it at the engine. A thermoswitch on the thermostat housing starts it at 97 °C. Above town speed the wind does the work alone.",
+   "fails": "A cracked blade makes the whole front shake.",
+   "specs": [
+    [
+     "Diameter",
+     "320 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Blades",
+     "5",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "wire": [
+    "fan1"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 1.6,
+    "axis": [
+     0,
+     0.989,
+     0.1478
+    ],
+    "at": [
+     0.1665,
+     -0.2963,
+     0.4703
+    ]
+   },
+   "with": [
+    "co_fan_motor_l",
+    "co_shroud_l",
+    "co_fan_nut_l"
+   ],
+   "off": [
+    0,
+    -0.989,
+    -0.1478
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "co_ac_clutch_coil": {
+   "name": "Clutch magnet coil",
+   "group": "Air conditioning compressor",
+   "what": "Ring shaped coil fixed on the compressor behind the pulley.",
+   "how": "The air conditioning relay sends it current when cold air is wanted and the pressure is right. Its field passes through the pulley and pulls the plate. The coil itself does not turn, so it needs no brushes.",
+   "fails": "A broken coil: the fans run but the plate does not click.",
+   "wire": [
+    "clutch"
+   ],
+   "with": [
+    "co_ac_pulley",
+    "co_ac_clutch_lead"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos"
+  }
+ },
+ "drop": [],
+ "years": [
+  1990,
+  1993
+ ]
+}

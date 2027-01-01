@@ -1354,7 +1354,7 @@
    "with": [
     "co_st_pinion",
     "co_st_fork",
-    "co_st_mount_bolts",
+    "gb_bell_bolts",
     "bk_ring_gear"
    ],
    "off": [
@@ -1364,22 +1364,6 @@
    ],
    "step": 4,
    "sure": "photos"
-  },
-  "co_st_mount_bolts": {
-   "name": "Starter mounting bolts",
-   "group": "Starter",
-   "what": "Two bolts through the flange.",
-   "how": "They hold the starter to the bell housing against the kick of the engine, and are also the ground path of the starting current.",
-   "with": [
-    "co_st_housing"
-   ],
-   "off": [
-    0,
-    -1,
-    0
-   ],
-   "step": 1,
-   "sure": "estimate"
   },
   "co_st_sol_case": {
    "name": "Solenoid",
@@ -1731,7 +1715,8 @@
      0.184,
      0,
      0.34
-    ]
+    ],
+    "with": "co_ac_pulley"
    },
    "with": [
     "co_ac_pulley",
@@ -2580,7 +2565,7 @@
   "co_tank_cap": {
    "name": "Bottle cap",
    "group": "Coolant hoses",
-   "what": "Translucent cap with the hose through its middle.",
+   "what": "Yellow plastic cap with the hose through its middle.",
    "how": "It keeps dirt out and holds the dip hose. It does not seal: the bottle is open to the air, the pressure is held by the radiator cap.",
    "with": [
     "co_tank",

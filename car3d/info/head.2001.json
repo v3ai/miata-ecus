@@ -1,0 +1,3734 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [
+  "hd_cas",
+  "hd_cas_drive",
+  "hd_cas_oring",
+  "hd_wire_comb_1",
+  "hd_wire_comb_2",
+  "hd_wire_comb_screw_1",
+  "hd_wire_comb_screw_2"
+ ],
+ "parts": {
+  "hd_lifter_in_1a": {
+   "name": "Tappet (intake, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_1a",
+    "hd_valve_in_1a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_1a": {
+   "name": "Shim (intake, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_1a",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_1b": {
+   "name": "Tappet (intake, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_1b",
+    "hd_valve_in_1b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_1b": {
+   "name": "Shim (intake, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_1b",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_2a": {
+   "name": "Tappet (intake, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_2a",
+    "hd_valve_in_2a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_2a": {
+   "name": "Shim (intake, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_2a",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_2b": {
+   "name": "Tappet (intake, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_2b",
+    "hd_valve_in_2b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_2b": {
+   "name": "Shim (intake, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_2b",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_3a": {
+   "name": "Tappet (intake, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_3a",
+    "hd_valve_in_3a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_3a": {
+   "name": "Shim (intake, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_3a",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_3b": {
+   "name": "Tappet (intake, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_3b",
+    "hd_valve_in_3b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_3b": {
+   "name": "Shim (intake, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_3b",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_4a": {
+   "name": "Tappet (intake, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_4a",
+    "hd_valve_in_4a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_4a": {
+   "name": "Shim (intake, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_4a",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_in_4b": {
+   "name": "Tappet (intake, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_in",
+    "hd_shim_in_4b",
+    "hd_valve_in_4b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_in_4b": {
+   "name": "Shim (intake, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    -0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_in_4b",
+    "hd_cam_in"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.18 to 0.24 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_cam_in": {
+   "name": "Intake camshaft",
+   "group": "Valve train",
+   "what": "Shaft with eight lobes over the intake valves, on the car's right. It turns in five bearings of the head.",
+   "how": "The timing belt turns it once for every two turns of the crankshaft, through the actuator on its nose, which can turn it a little ahead. Each lobe presses its tappet down and opens one valve. A groove in the front journal takes oil from the bearing cap, and a drilling leads it to the actuator. The small wheel at its rear end is read by the cam sensor.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "hd_vvt_rotor",
+    "hd_cam_cap_in_1",
+    "hd_lifter_in_1a",
+    "hd_cam_sensor"
+   ],
+   "fails": "Dirty oil scores lobes and bearings; a worn lobe opens its valve less and the engine loses power.",
+   "specs": [
+    [
+     "Lobe height",
+     "44.30 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Journal diameter",
+     "25.940 to 25.965 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "End play",
+     "0.07 to 0.19 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Valve timing",
+     "not found for these cars; the moving picture keeps that of 1996-97",
+     "this model; estimate"
+    ],
+    [
+     "Sensor wheel",
+     "teeth and drillings here are an estimate",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.0735,
+     -0.045,
+     0.692
+    ]
+   },
+   "lift": [
+    [
+     -64,
+     0
+    ],
+    [
+     -62,
+     0
+    ],
+    [
+     -60,
+     0
+    ],
+    [
+     -58,
+     0
+    ],
+    [
+     -56,
+     0
+    ],
+    [
+     -54,
+     0
+    ],
+    [
+     -52,
+     0.144
+    ],
+    [
+     -50,
+     0.407
+    ],
+    [
+     -48,
+     0.742
+    ],
+    [
+     -46,
+     1.15
+    ],
+    [
+     -44,
+     1.63
+    ],
+    [
+     -42,
+     2.179
+    ],
+    [
+     -40,
+     2.729
+    ],
+    [
+     -38,
+     3.251
+    ],
+    [
+     -36,
+     3.747
+    ],
+    [
+     -34,
+     4.216
+    ],
+    [
+     -32,
+     4.659
+    ],
+    [
+     -30,
+     5.074
+    ],
+    [
+     -28,
+     5.463
+    ],
+    [
+     -26,
+     5.825
+    ],
+    [
+     -24,
+     6.16
+    ],
+    [
+     -22,
+     6.468
+    ],
+    [
+     -20,
+     6.75
+    ],
+    [
+     -18,
+     7.004
+    ],
+    [
+     -16,
+     7.232
+    ],
+    [
+     -14,
+     7.433
+    ],
+    [
+     -12,
+     7.607
+    ],
+    [
+     -10,
+     7.755
+    ],
+    [
+     -8,
+     7.876
+    ],
+    [
+     -6,
+     7.969
+    ],
+    [
+     -4,
+     8.036
+    ],
+    [
+     -2,
+     8.077
+    ],
+    [
+     0,
+     8.09
+    ],
+    [
+     2,
+     8.077
+    ],
+    [
+     4,
+     8.036
+    ],
+    [
+     6,
+     7.969
+    ],
+    [
+     8,
+     7.876
+    ],
+    [
+     10,
+     7.755
+    ],
+    [
+     12,
+     7.607
+    ],
+    [
+     14,
+     7.433
+    ],
+    [
+     16,
+     7.232
+    ],
+    [
+     18,
+     7.004
+    ],
+    [
+     20,
+     6.75
+    ],
+    [
+     22,
+     6.468
+    ],
+    [
+     24,
+     6.16
+    ],
+    [
+     26,
+     5.825
+    ],
+    [
+     28,
+     5.463
+    ],
+    [
+     30,
+     5.074
+    ],
+    [
+     32,
+     4.659
+    ],
+    [
+     34,
+     4.216
+    ],
+    [
+     36,
+     3.747
+    ],
+    [
+     38,
+     3.251
+    ],
+    [
+     40,
+     2.729
+    ],
+    [
+     42,
+     2.179
+    ],
+    [
+     44,
+     1.63
+    ],
+    [
+     46,
+     1.15
+    ],
+    [
+     48,
+     0.742
+    ],
+    [
+     50,
+     0.407
+    ],
+    [
+     52,
+     0.144
+    ],
+    [
+     54,
+     0
+    ],
+    [
+     56,
+     0
+    ],
+    [
+     58,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     64,
+     0
+    ]
+   ],
+   "full_at": {
+    "1": 471.5,
+    "3": 651.5,
+    "4": 111.5,
+    "2": 291.5
+   },
+   "lift_note": "Table: cam angle in degrees from the lobe's nose standing on the lifter, lift in mm. For cylinder n the cam angle is (crank angle - full_at[n]) / 2, taken into -180 to 180; crank angle 0 is cylinder 1 at the dead centre where it fires, 720 is one full cycle. Lobe 44.30 mm over a 36 mm base circle (estimate), less the 0.21 mm gap. The picture shows the latest timing; the actuator moves the opening ahead."
+  },
+  "hd_valve_in_1a": {
+   "name": "Intake valve (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 1: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_1a",
+    "hd_guide_in_1a",
+    "hd_spring_in_1a",
+    "hd_lifter_in_1a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_1b": {
+   "name": "Intake valve (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 1: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_1b",
+    "hd_guide_in_1b",
+    "hd_spring_in_1b",
+    "hd_lifter_in_1b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_2a": {
+   "name": "Intake valve (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 2: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_2a",
+    "hd_guide_in_2a",
+    "hd_spring_in_2a",
+    "hd_lifter_in_2a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_2b": {
+   "name": "Intake valve (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 2: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_2b",
+    "hd_guide_in_2b",
+    "hd_spring_in_2b",
+    "hd_lifter_in_2b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_3a": {
+   "name": "Intake valve (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 3: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_3a",
+    "hd_guide_in_3a",
+    "hd_spring_in_3a",
+    "hd_lifter_in_3a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_3b": {
+   "name": "Intake valve (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 3: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_3b",
+    "hd_guide_in_3b",
+    "hd_spring_in_3b",
+    "hd_lifter_in_3b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_4a": {
+   "name": "Intake valve (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "The front one of the two intake valves of cylinder 4: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_4a",
+    "hd_guide_in_4a",
+    "hd_spring_in_4a",
+    "hd_lifter_in_4a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_in_4b": {
+   "name": "Intake valve (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two intake valves of cylinder 4: a steel stem with a 33 mm head.",
+   "how": "When the intake cam presses on its tappet, the valve opens into the chamber and the falling piston draws in air and fuel past its head. The spring shuts it again and the cylinder pressure then holds it tight on its seat. It is cooled by the fresh mixture and by the heat it gives to the seat while shut.",
+   "off": [
+    0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_in_4b",
+    "hd_guide_in_4b",
+    "hd_spring_in_4b",
+    "hd_lifter_in_4b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "33 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.89 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.970 to 5.985 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "in",
+    "dir": [
+     0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_1a": {
+   "name": "Tappet (exhaust, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_1a",
+    "hd_valve_ex_1a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_1a": {
+   "name": "Shim (exhaust, cylinder 1, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_1a",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_1b": {
+   "name": "Tappet (exhaust, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_1b",
+    "hd_valve_ex_1b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_1b": {
+   "name": "Shim (exhaust, cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_1b",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_2a": {
+   "name": "Tappet (exhaust, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_2a",
+    "hd_valve_ex_2a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_2a": {
+   "name": "Shim (exhaust, cylinder 2, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_2a",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_2b": {
+   "name": "Tappet (exhaust, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_2b",
+    "hd_valve_ex_2b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_2b": {
+   "name": "Shim (exhaust, cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_2b",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_3a": {
+   "name": "Tappet (exhaust, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_3a",
+    "hd_valve_ex_3a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_3a": {
+   "name": "Shim (exhaust, cylinder 3, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_3a",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_3b": {
+   "name": "Tappet (exhaust, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_3b",
+    "hd_valve_ex_3b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_3b": {
+   "name": "Shim (exhaust, cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_3b",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_4a": {
+   "name": "Tappet (exhaust, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_4a",
+    "hd_valve_ex_4a",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_4a": {
+   "name": "Shim (exhaust, cylinder 4, front)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_4a",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_lifter_ex_4b": {
+   "name": "Tappet (exhaust, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "Solid steel bucket between the cam lobe and the valve stem.",
+   "how": "The lobe rubs on the hard shim in its top and pushes it down in its bore, and it pushes the valve open. Nothing in it takes up play, so there must be a small gap while the valve is shut: the hot valve grows longer. The gap is set with shims of different thickness. A notch in the rim lets a small screwdriver under the shim.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 11,
+   "sure": "measured",
+   "with": [
+    "hd_cam_ex",
+    "hd_shim_ex_4b",
+    "hd_valve_ex_4b",
+    "hd_head"
+   ],
+   "fails": "A gap that is too wide ticks; one that is too small keeps the valve from closing fully, and it burns.",
+   "specs": [
+    [
+     "Diameter",
+     "29.959 to 29.975 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Bore in the head",
+     "30.000 to 30.025 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_shim_ex_4b": {
+   "name": "Shim (exhaust, cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "A round disc of hard steel in the top of the tappet.",
+   "how": "The lobe rubs on it. Mazda sells it in many thicknesses; the right one leaves the right gap. To change it the tappet is pressed down with a special tool and the shim lifted out, so the camshaft can stay in.",
+   "off": [
+    0.4226,
+    0.0,
+    0.9063
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "with": [
+    "hd_lifter_ex_4b",
+    "hd_cam_ex"
+   ],
+   "specs": [
+    [
+     "Gap to the lobe, cold",
+     "0.28 to 0.34 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Size here",
+     "27 mm across, about 2.6 mm thick",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_cam_ex": {
+   "name": "Exhaust camshaft",
+   "group": "Valve train",
+   "what": "Shaft with eight lobes over the exhaust valves, on the car's left. It turns in five bearings of the head.",
+   "how": "The timing belt turns it once for every two turns of the crankshaft. Each lobe presses its tappet down and opens one valve; the two lobes of a cylinder stand side by side and work together. The order of the lobes follows the firing order 1-3-4-2. Its rear end is long and plain, as on the earlier cars, but drives nothing: the cam sensor sits elsewhere now.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 10,
+   "sure": "measured",
+   "with": [
+    "hd_cam_pulley_ex",
+    "hd_cam_cap_ex_1",
+    "hd_lifter_ex_1a",
+    "hd_cam_plug_rear"
+   ],
+   "fails": "Dirty oil scores lobes and bearings; a worn lobe opens its valve less and the engine loses power.",
+   "specs": [
+    [
+     "Lobe height",
+     "44.90 mm",
+     "Mazda 1999-2000 engine data; Mazda 2005 workshop manual"
+    ],
+    [
+     "Journal diameter",
+     "25.940 to 25.965 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "End play",
+     "0.07 to 0.19 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Valve timing",
+     "not found for these cars; the moving picture keeps that of 1996-97",
+     "this model; estimate"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0735,
+     -0.045,
+     0.692
+    ]
+   },
+   "lift": [
+    [
+     -64,
+     0
+    ],
+    [
+     -62,
+     0
+    ],
+    [
+     -60,
+     0
+    ],
+    [
+     -58,
+     0
+    ],
+    [
+     -56,
+     0.025
+    ],
+    [
+     -54,
+     0.262
+    ],
+    [
+     -52,
+     0.563
+    ],
+    [
+     -50,
+     0.928
+    ],
+    [
+     -48,
+     1.355
+    ],
+    [
+     -46,
+     1.846
+    ],
+    [
+     -44,
+     2.398
+    ],
+    [
+     -42,
+     2.948
+    ],
+    [
+     -40,
+     3.472
+    ],
+    [
+     -38,
+     3.971
+    ],
+    [
+     -36,
+     4.445
+    ],
+    [
+     -34,
+     4.893
+    ],
+    [
+     -32,
+     5.315
+    ],
+    [
+     -30,
+     5.711
+    ],
+    [
+     -28,
+     6.082
+    ],
+    [
+     -26,
+     6.428
+    ],
+    [
+     -24,
+     6.748
+    ],
+    [
+     -22,
+     7.042
+    ],
+    [
+     -20,
+     7.311
+    ],
+    [
+     -18,
+     7.554
+    ],
+    [
+     -16,
+     7.771
+    ],
+    [
+     -14,
+     7.963
+    ],
+    [
+     -12,
+     8.129
+    ],
+    [
+     -10,
+     8.27
+    ],
+    [
+     -8,
+     8.385
+    ],
+    [
+     -6,
+     8.475
+    ],
+    [
+     -4,
+     8.539
+    ],
+    [
+     -2,
+     8.577
+    ],
+    [
+     0,
+     8.59
+    ],
+    [
+     2,
+     8.577
+    ],
+    [
+     4,
+     8.539
+    ],
+    [
+     6,
+     8.475
+    ],
+    [
+     8,
+     8.385
+    ],
+    [
+     10,
+     8.27
+    ],
+    [
+     12,
+     8.129
+    ],
+    [
+     14,
+     7.963
+    ],
+    [
+     16,
+     7.771
+    ],
+    [
+     18,
+     7.554
+    ],
+    [
+     20,
+     7.311
+    ],
+    [
+     22,
+     7.042
+    ],
+    [
+     24,
+     6.748
+    ],
+    [
+     26,
+     6.428
+    ],
+    [
+     28,
+     6.082
+    ],
+    [
+     30,
+     5.711
+    ],
+    [
+     32,
+     5.315
+    ],
+    [
+     34,
+     4.893
+    ],
+    [
+     36,
+     4.445
+    ],
+    [
+     38,
+     3.971
+    ],
+    [
+     40,
+     3.472
+    ],
+    [
+     42,
+     2.948
+    ],
+    [
+     44,
+     2.398
+    ],
+    [
+     46,
+     1.846
+    ],
+    [
+     48,
+     1.355
+    ],
+    [
+     50,
+     0.928
+    ],
+    [
+     52,
+     0.563
+    ],
+    [
+     54,
+     0.262
+    ],
+    [
+     56,
+     0.025
+    ],
+    [
+     58,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     64,
+     0
+    ]
+   ],
+   "full_at": {
+    "1": 249.0,
+    "3": 429.0,
+    "4": 609.0,
+    "2": 69.0
+   },
+   "lift_note": "Table: cam angle in degrees from the lobe's nose standing on the lifter, lift in mm. For cylinder n the cam angle is (crank angle - full_at[n]) / 2, taken into -180 to 180; crank angle 0 is cylinder 1 at the dead centre where it fires, 720 is one full cycle. Lobe 44.90 mm over a 36 mm base circle (estimate), less the 0.31 mm gap."
+  },
+  "hd_valve_ex_1a": {
+   "name": "Exhaust valve (cylinder 1, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 1: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_1a",
+    "hd_guide_ex_1a",
+    "hd_spring_ex_1a",
+    "hd_lifter_ex_1a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_1b": {
+   "name": "Exhaust valve (cylinder 1, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 1: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_1b",
+    "hd_guide_ex_1b",
+    "hd_spring_ex_1b",
+    "hd_lifter_ex_1b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 1,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_2a": {
+   "name": "Exhaust valve (cylinder 2, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 2: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_2a",
+    "hd_guide_ex_2a",
+    "hd_spring_ex_2a",
+    "hd_lifter_ex_2a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_2b": {
+   "name": "Exhaust valve (cylinder 2, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 2: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_2b",
+    "hd_guide_ex_2b",
+    "hd_spring_ex_2b",
+    "hd_lifter_ex_2b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 2,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_3a": {
+   "name": "Exhaust valve (cylinder 3, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 3: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_3a",
+    "hd_guide_ex_3a",
+    "hd_spring_ex_3a",
+    "hd_lifter_ex_3a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_3b": {
+   "name": "Exhaust valve (cylinder 3, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 3: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_3b",
+    "hd_guide_ex_3b",
+    "hd_spring_ex_3b",
+    "hd_lifter_ex_3b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 3,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_4a": {
+   "name": "Exhaust valve (cylinder 4, front)",
+   "group": "Valve train",
+   "what": "The front one of the two exhaust valves of cylinder 4: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_4a",
+    "hd_guide_ex_4a",
+    "hd_spring_ex_4a",
+    "hd_lifter_ex_4a"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_valve_ex_4b": {
+   "name": "Exhaust valve (cylinder 4, rear)",
+   "group": "Valve train",
+   "what": "The rear one of the two exhaust valves of cylinder 4: a steel stem with a 28 mm head.",
+   "how": "When the exhaust cam presses on its tappet, the valve opens into the chamber and the rising piston pushes the burnt gas out past it. It opens before the piston reaches the bottom, so that most of the gas leaves under its own pressure. The gas makes its head glow; nearly all that heat must leave through the seat and the guide while the valve is shut.",
+   "off": [
+    -0.4226,
+    0.0,
+    -0.9063
+   ],
+   "step": 20,
+   "sure": "measured",
+   "with": [
+    "hd_seat_ex_4b",
+    "hd_guide_ex_4b",
+    "hd_spring_ex_4b",
+    "hd_lifter_ex_4b"
+   ],
+   "fails": "A burnt or badly seating valve leaks: that cylinder loses compression and misfires.",
+   "specs": [
+    [
+     "Head diameter",
+     "28 mm",
+     "parts makers' listings"
+    ],
+    [
+     "Length",
+     "101.99 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Stem diameter",
+     "5.965 to 5.980 mm",
+     "Mazda 1997 service manual"
+    ],
+    [
+     "Face angle",
+     "45 degrees",
+     "Mazda 1997 service manual"
+    ]
+   ],
+   "anim": {
+    "k": "valve",
+    "cyl": 4,
+    "side": "ex",
+    "dir": [
+     -0.42262,
+     0,
+     -0.90631
+    ]
+   }
+  },
+  "hd_head": {
+   "name": "Cylinder head",
+   "group": "Cylinder head",
+   "what": "Aluminium casting that closes the four cylinders from above. It holds the valves, both camshafts and the spark plugs. In this second kind each intake port ends in an oval flange of its own.",
+   "how": "Each cylinder has a pent-roof combustion chamber with two intake valves on the car's right, two exhaust valves on the left and the plug in the middle. The mixture enters by the ports on the right and the burnt gas leaves by the ports on the left, straight across the chamber. Coolant rises from the block into the hollow jacket round the chambers, plug wells and exhaust ports. Oil comes up through one small orifice, runs along to the cam bearings and tappets and falls back through the drain holes. The three bosses above the intake ports carry the fuel rail. The intake ports are said to be higher and straighter than before; how much is not known, so their height here is that of 1996-97.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 14,
+   "sure": "photos",
+   "with": [
+    "hd_head_gasket",
+    "hd_cam_in",
+    "hd_cam_ex",
+    "hd_spark_plug_1"
+   ],
+   "fails": "Overheating warps the lower face or cracks the webs between the valve seats; then coolant is lost, or compression leaks into the coolant.",
+   "specs": [
+    [
+     "Height",
+     "133.8 to 134.0 mm",
+     "Mazda 1999-2000 engine data"
+    ],
+    [
+     "Compression ratio",
+     "10.0 : 1",
+     "Mazda specifications 1999-2005"
+    ]
+   ]
+  },
+  "hd_cover_gasket": {
+   "name": "Cam cover gasket",
+   "group": "Cam cover",
+   "what": "Rubber cord in a groove of the cam cover, with four rings round the plug wells.",
+   "how": "The cover's bolts press it lightly onto the machined edge of the head. It bends over the round front bearing caps and over the cap at the rear; a dab of sealant goes at those corners. Its rings keep the oil away from the spark plugs.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cover",
+    "hd_head"
+   ],
+   "fails": "The hard, old rubber leaks at the rear corners first; the oil drips onto the exhaust and smells."
+  },
+  "hd_heater_outlet": {
+   "name": "Heater water outlet",
+   "group": "Cooling",
+   "what": "Small cast elbow at the rear of the head, below the plug of the exhaust cam.",
+   "how": "Hot water leaves the head here for the heater in the cabin, even while the thermostat is shut. So the heater warms up first. This little flow also keeps fresh hot water passing the temperature sensors beside it.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_rear_outlet_gasket",
+    "hd_heater_outlet_bolt_1"
+   ],
+   "fails": "The hose on it is hard to reach against the firewall; its leaks are found late."
+  },
+  "hd_cas_cap": {
+   "name": "Rear cam cap",
+   "group": "Cylinder head",
+   "what": "Aluminium cap at the rear of the exhaust cam, bolted on the head.",
+   "how": "Up to 1997 the cam angle sensor sat in the round seat that it forms with the head. The casting stayed as it was, and a plug shuts the seat.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "hd_cam_plug_rear",
+    "hd_cas_cap_bolt_l",
+    "hd_head"
+   ]
+  },
+  "hd_cas_cap_bolt_l": {
+   "name": "Rear cap bolt, left",
+   "group": "Cylinder head",
+   "what": "One of the two bolts of the rear cam cap.",
+   "how": "It presses the cap onto the head, so that the plug behind the exhaust cam sits tight. It is reached once the cam cover is off.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cas_cap"
+   ]
+  },
+  "hd_cas_cap_bolt_r": {
+   "name": "Rear cap bolt, right",
+   "group": "Cylinder head",
+   "what": "One of the two bolts of the rear cam cap.",
+   "how": "It presses the cap onto the head, so that the plug behind the exhaust cam sits tight. It is reached once the cam cover is off.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "hd_cas_cap"
+   ]
+  },
+  "hd_cam_plug_rear": {
+   "name": "Plug behind the exhaust cam",
+   "group": "Cylinder head",
+   "what": "A round cap that shuts the seat where earlier cars had the cam angle sensor.",
+   "how": "It keeps the oil in. A steel plate with one bolt holds it. Seen on a used head of 2001; the shape of the plate here is simplified.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "hd_cas_cap",
+    "hd_head"
+   ]
+  },
+  "hd_cas_bolt": {
+   "name": "Plug holder bolt",
+   "group": "Cylinder head",
+   "what": "One bolt beside the plug behind the exhaust cam.",
+   "how": "It holds a small steel plate over the plug, so that oil pressure and shaking cannot push the plug out. On earlier cars it held the cam angle sensor.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_cam_plug_rear",
+    "hd_head"
+   ]
+  },
+  "hd_cam_cover": {
+   "name": "Cam cover",
+   "group": "Cam cover",
+   "what": "Cast aluminium cover over both camshafts, with DOHC 16-VALVE and the maker's name in raised letters.",
+   "how": "It keeps the oil that is thrown about by the cams inside the engine. The box at its front covers the tops of the cam wheels; on the right it bulges far forward, because the wheel of the intake cam is much deeper now. The flat place on the right hump carries the case of the oil valve, and the small seats beside the valley carry the coils. The four spark plugs stand in deep wells, sealed from the oil.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "hd_cover_gasket",
+    "hd_cover_bolt_1",
+    "hd_oil_cap",
+    "hd_ocv_case",
+    "hd_cam_sensor"
+   ],
+   "fails": "Oil in the plug wells or smoke at the exhaust side means that its gasket leaks.",
+   "specs": [
+    [
+     "Bolt torque",
+     "5.0 to 8.8 N·m",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Places of the seats",
+     "measured from four photos solved together",
+     "photos of a used head and cover of 2001"
+    ]
+   ]
+  },
+  "hd_cam_pulley_in": {
+   "name": "Intake cam wheel with actuator housing",
+   "group": "Timing belt drive",
+   "what": "Toothed wheel for the timing belt with a round steel housing in one piece.",
+   "how": "It has 46 teeth and turns at half the speed of the crank. It is not fixed to the cam: inside are rooms filled with oil, and the vanes of the rotor stand in them. The oil presses the vanes, so the cam can run a little ahead of the wheel. That gives more torque at low and middle engine speed and cleaner exhaust gas. At rest a pin locks the two together in the latest position.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "hd_timing_belt",
+    "hd_vvt_rotor",
+    "hd_vvt_plate"
+   ],
+   "specs": [
+    [
+     "Teeth",
+     "46",
+     "same belt drive as 1996-97"
+    ],
+    [
+     "Rooms and vanes",
+     "four here; number and size not found",
+     "this model; estimate"
+    ]
+   ],
+   "fails": "With a worn lock pin the housing rattles when the engine is started.",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.0735,
+     -0.045,
+     0.692
+    ]
+   }
+  },
+  "hd_cam_pulley_bolt_in": {
+   "name": "Intake cam pulley bolt",
+   "group": "Timing belt drive",
+   "what": "Long bolt in the middle of the actuator.",
+   "how": "It clamps the rotor of the actuator onto the nose of the camshaft. One reaches it through the opening behind the blind cap, and holds the hexagon of the camshaft with a spanner.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "hd_vvt_rotor",
+    "hd_vvt_cap"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "63 to 83 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "ride": "hd_cam_in"
+  },
+  "hd_vvt_rotor": {
+   "name": "Actuator rotor",
+   "group": "Variable intake cam",
+   "what": "A steel hub with vanes, bolted to the nose of the intake cam.",
+   "how": "It turns with the cam. Oil on one side of its vanes pushes the cam ahead, oil on the other side pushes it back. The oil valve decides which side gets the pressure. The number of vanes and their travel were not found and are an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Travel here",
+     "about 22 degrees of the cam",
+     "this model; estimate"
+    ]
+   ],
+   "ride": "hd_cam_in",
+   "with": [
+    "hd_cam_pulley_in",
+    "hd_cam_pulley_bolt_in",
+    "hd_cam_in"
+   ]
+  },
+  "hd_vvt_plate": {
+   "name": "Actuator front plate",
+   "group": "Variable intake cam",
+   "what": "The lid of the actuator housing.",
+   "how": "It closes the rooms in which the vanes move. Its collar holds the blind cap. It turns with the wheel.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "ride": "hd_cam_pulley_in",
+   "with": [
+    "hd_cam_pulley_in",
+    "hd_vvt_cap",
+    "hd_vvt_plate_screws"
+   ]
+  },
+  "hd_vvt_plate_screws": {
+   "name": "Front plate screws",
+   "group": "Variable intake cam",
+   "what": "Four screws in the front plate of the actuator.",
+   "how": "They hold the plate on the housing against the pressure of the oil. The actuator is not taken apart in the workshop; a bad one is replaced as a whole.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "ride": "hd_cam_pulley_in",
+   "with": [
+    "hd_vvt_plate"
+   ]
+  },
+  "hd_vvt_cap": {
+   "name": "Blind cap of the actuator",
+   "group": "Variable intake cam",
+   "what": "A round lid in the middle of the actuator.",
+   "how": "It keeps the oil in after the lock bolt has been tightened behind it. Mazda's drawing shows it with a seal of its own.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "fails": "If its seal leaks, oil gets onto the timing belt and ruins it.",
+   "specs": [
+    [
+     "Bolt torque",
+     "3.9 to 5.9 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "ride": "hd_cam_pulley_in",
+   "with": [
+    "hd_vvt_plate",
+    "hd_vvt_cap_oring",
+    "hd_cam_pulley_bolt_in"
+   ]
+  },
+  "hd_vvt_cap_oring": {
+   "name": "Blind cap seal",
+   "group": "Variable intake cam",
+   "what": "A rubber ring round the blind cap.",
+   "how": "It seals the cap in the collar of the front plate, and is replaced whenever the cap was off.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "ride": "hd_cam_pulley_in",
+   "with": [
+    "hd_vvt_cap"
+   ]
+  },
+  "hd_vvt_cap_screws": {
+   "name": "Blind cap bolts",
+   "group": "Variable intake cam",
+   "what": "Small bolts in the rim of the blind cap.",
+   "how": "They hold the cap on the actuator. Mazda's drawing shows the bolt once; that there are three is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Tightening torque",
+     "3.9 to 5.9 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "ride": "hd_cam_pulley_in",
+   "with": [
+    "hd_vvt_cap"
+   ]
+  },
+  "hd_vvt_stub": {
+   "name": "Oil adapter",
+   "group": "Variable intake cam",
+   "what": "A short steel pipe that stands on the first bearing cap of the intake cam.",
+   "how": "It carries oil from the valve on top of the cam cover down into the bearing cap, and from there it goes through the cam to the actuator.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "hd_cam_cap_in_1",
+    "hd_ocv_case",
+    "hd_vvt_stub_orings"
+   ]
+  },
+  "hd_vvt_stub_orings": {
+   "name": "Oil adapter O-rings",
+   "group": "Variable intake cam",
+   "what": "Two rubber rings near the top of the oil adapter.",
+   "how": "They seal the adapter in the case of the oil valve. Mazda warns not to damage them when the case is fitted.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "A cut ring lets the oil pressure drop, and the cam no longer moves as it should.",
+   "with": [
+    "hd_vvt_stub",
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv_case": {
+   "name": "Oil valve case",
+   "group": "Variable intake cam",
+   "what": "Aluminium casting on the front of the right hump of the cam cover.",
+   "how": "The oil control valve lies across in it. Oil comes in from the pipe behind, passes the valve and goes down through the adapter to the cam. Oil that is not needed runs back into the head.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 10.7 N·m, in the order of Mazda's drawing",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv",
+    "hd_vvt_pipe_upper",
+    "hd_vvt_stub",
+    "hd_ocv_case_bolt_1"
+   ]
+  },
+  "hd_ocv_case_gasket": {
+   "name": "Oil valve case gasket",
+   "group": "Variable intake cam",
+   "what": "A thin gasket under the case of the oil valve.",
+   "how": "It keeps the oil in between the case and the cam cover. It is replaced whenever the case was off.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "hd_ocv_case",
+    "hd_cam_cover"
+   ]
+  },
+  "hd_ocv_case_bolt_1": {
+   "name": "Oil valve case bolt 1",
+   "group": "Variable intake cam",
+   "what": "One of the four bolts of the oil valve case.",
+   "how": "It holds the case on the cam cover. The four are tightened in several rounds, so that the case sits level on its adapter and gasket.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv_case_bolt_2": {
+   "name": "Oil valve case bolt 2",
+   "group": "Variable intake cam",
+   "what": "One of the four bolts of the oil valve case.",
+   "how": "It holds the case on the cam cover. The four are tightened in several rounds, so that the case sits level on its adapter and gasket.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv_case_bolt_3": {
+   "name": "Oil valve case bolt 3",
+   "group": "Variable intake cam",
+   "what": "One of the four bolts of the oil valve case.",
+   "how": "It holds the case on the cam cover. The four are tightened in several rounds, so that the case sits level on its adapter and gasket.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv_case_bolt_4": {
+   "name": "Oil valve case bolt 4",
+   "group": "Variable intake cam",
+   "what": "One of the four bolts of the oil valve case.",
+   "how": "It holds the case on the cam cover. The four are tightened in several rounds, so that the case sits level on its adapter and gasket.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv": {
+   "name": "Oil control valve",
+   "group": "Variable intake cam",
+   "what": "An electric valve that lies across the case; its coil stands out to the right.",
+   "how": "The engine computer switches its coil on and off many times a second. That moves a slide, and the slide sends the oil to one side of the vanes or the other. Without current it rests in the position for the latest timing.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "fails": "If dirt sticks the slide, the engine loses torque or idles badly, and the warning lamp comes on.",
+   "specs": [
+    [
+     "Coil resistance",
+     "6.9 to 7.9 Ω",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case",
+    "hd_ocv_bolt",
+    "hd_ocv_oring"
+   ]
+  },
+  "hd_ocv_oring": {
+   "name": "Oil control valve O-ring",
+   "group": "Variable intake cam",
+   "what": "A rubber ring round the valve, near the coil.",
+   "how": "It seals the valve in the case, so that the oil inside does not come out along the valve.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "hd_ocv",
+    "hd_ocv_case"
+   ]
+  },
+  "hd_ocv_bolt": {
+   "name": "Oil control valve bolt",
+   "group": "Variable intake cam",
+   "what": "One small bolt beside the coil.",
+   "how": "It holds the valve's bracket on the case, so that the oil pressure cannot push the valve out.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_ocv",
+    "hd_ocv_case"
+   ]
+  },
+  "hd_vvt_pipe_upper": {
+   "name": "Upper oil pipe",
+   "group": "Variable intake cam",
+   "what": "A steel pipe along the right hump of the cam cover, with a flange at each end.",
+   "how": "It brings oil from the rear of the engine to the valve case at the front. A clamp in the middle holds it on the cover.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "fails": "The pipe must be fitted without strain, else it leaks.",
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_ocv_case",
+    "hd_vvt_pipe_side",
+    "hd_vvt_pipe_clamp",
+    "hd_vvt_pipe_bolts"
+   ]
+  },
+  "hd_vvt_pipe_clamp": {
+   "name": "Oil pipe clamp",
+   "group": "Variable intake cam",
+   "what": "A sheet steel clamp with a rubber sleeve round the upper oil pipe.",
+   "how": "It holds the pipe on a small seat of the cam cover, and the rubber keeps it from buzzing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_vvt_pipe_upper",
+    "hd_cam_cover"
+   ]
+  },
+  "hd_vvt_pipe_bolts": {
+   "name": "Upper oil pipe bolts",
+   "group": "Variable intake cam",
+   "what": "Five small bolts: two at the valve, one at the clamp, two at the rear posts.",
+   "how": "They hold the upper oil pipe. Mazda gives an order for tightening them, so that the pipe is not bent.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_vvt_pipe_upper"
+   ]
+  },
+  "hd_vvt_pipe_side": {
+   "name": "Side oil pipe",
+   "group": "Variable intake cam",
+   "what": "A thin steel pipe from the right side of the block, behind the head, up to the upper pipe.",
+   "how": "It takes oil under pressure from the oil gallery of the block. Its two ends are rings, held by hollow bolts through which the oil flows. Its ends are known from Mazda's drawing; the way between them is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "hd_vvt_banjo_upper",
+    "hd_vvt_banjo_lower",
+    "bk_block"
+   ]
+  },
+  "hd_vvt_banjo_upper": {
+   "name": "Upper hollow bolt",
+   "group": "Variable intake cam",
+   "what": "A hollow bolt at the upper end of the side pipe.",
+   "how": "The oil flows through its cross holes and out at its end, into the upper pipe.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "35 to 47 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_vvt_pipe_side",
+    "hd_vvt_pipe_upper"
+   ]
+  },
+  "hd_vvt_banjo_lower": {
+   "name": "Lower hollow bolt",
+   "group": "Variable intake cam",
+   "what": "A hollow bolt at the lower end of the side pipe.",
+   "how": "It screws into the block, and the oil flows from the gallery through its cross holes into the pipe.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Tightening torque",
+     "16 to 23 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "hd_vvt_pipe_side",
+    "bk_block"
+   ]
+  },
+  "hd_vvt_pipe_washers": {
+   "name": "Pipe washers",
+   "group": "Variable intake cam",
+   "what": "Soft washers on both sides of the pipe's rings.",
+   "how": "They seal the rings under the hollow bolts. They are squeezed flat once, so new ones are used each time.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "hd_vvt_pipe_side",
+    "hd_vvt_banjo_lower"
+   ]
+  },
+  "hd_cam_sensor": {
+   "name": "Cam sensor",
+   "group": "Sensors",
+   "what": "A small black sensor on the rear end of the right hump of the cam cover, with a three-pin plug.",
+   "how": "Its tip stands just above the small wheel at the end of the intake cam. From the teeth the engine computer learns which cylinder is next, and how far the actuator has turned the cam ahead.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos",
+   "fails": "Without its signal the cam is not moved ahead any more, and the warning lamp comes on.",
+   "specs": [
+    [
+     "Shape",
+     "length of the tip and plug",
+     "this model; estimate"
+    ]
+   ],
+   "with": [
+    "hd_cam_cover",
+    "hd_cam_in",
+    "hd_cam_sensor_bolt"
+   ]
+  },
+  "hd_cam_sensor_oring": {
+   "name": "Cam sensor O-ring",
+   "group": "Sensors",
+   "what": "A thin rubber ring round the sensor.",
+   "how": "It keeps the oil in where the sensor passes through the cam cover.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "hd_cam_sensor",
+    "hd_cam_cover"
+   ]
+  },
+  "hd_cam_sensor_bolt": {
+   "name": "Cam sensor bolt",
+   "group": "Sensors",
+   "what": "One small bolt beside the sensor.",
+   "how": "It holds the sensor on the cover; the sensor's own flange keeps the gap to the wheel.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_cam_sensor",
+    "hd_cam_cover"
+   ]
+  },
+  "hd_timing_cover_upper": {
+   "name": "Upper timing belt cover",
+   "group": "Timing belt drive",
+   "what": "Black plastic cover round both cam pulleys, below the cam cover.",
+   "how": "It keeps stones, water and fingers away from the timing belt. The three covers overlap and seal with thin rubber strips. With it off, the marks of the cam pulleys can be seen. On the right it bulges far forward, in line with the cam cover, to make room for the actuator.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_timing_belt",
+    "hd_timing_cover_gasket_upper"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "7.8 to 10.7 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ]
+  }
+ }
+}

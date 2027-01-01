@@ -1,0 +1,2406 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "su_arblink_bolt_low_fl",
+  "su_arblink_bolt_low_fr",
+  "su_arblink_bolt_low_rl",
+  "su_arblink_bolt_low_rr",
+  "su_arblink_bolt_up_fl",
+  "su_arblink_bolt_up_fr",
+  "su_arblink_bolt_up_rl",
+  "su_arblink_bolt_up_rr"
+ ],
+ "parts": {
+  "su_upright_fl": {
+   "name": "Front upright (knuckle), left",
+   "group": "Front corner, left",
+   "what": "Cast part that joins both ball joints, the steering arm, the brake caliper ears and the wheel spindle. From 1999 both ball joints sit a little further in and back, so the steering axis leans back more and the wheel returns to the middle by itself more strongly.",
+   "how": "The hub turns on its spindle. The arm pointing forward is pulled by the tie rod and turns the whole piece about the line through the two ball joints. The two ears behind the axle hold the brake caliper, so the braking force goes in here too.",
+   "fails": "Bent after a hard kerb hit: camber wrong on one side only.",
+   "specs": [
+    [
+     "Caliper bracket bolts",
+     "50–68 N·m",
+     "Mazda 1997 manual"
+    ],
+    [
+     "On screen",
+     "both wheels turn 35°, the middle of the two",
+     "drawn value"
+    ],
+    [
+     "Largest steering angle",
+     "inner wheel 38°, outer wheel 33°",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Steering axis, leaning inwards",
+     "11° 38′",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_ballstud_upper_fl",
+    "su_ballstud_lower_fl",
+    "su_hub_fl",
+    "su_tierod_stud_fl",
+    "br_bracket_fl"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "steer",
+     "axis": [
+      -0.2006,
+      0.0987,
+      0.9747
+     ],
+     "at": [
+      0.6562,
+      -0.0079,
+      0.1709
+     ],
+     "deg": [
+      -35,
+      35
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "susp_fl",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "at": [
+      0.6562,
+      -0.0079,
+      0.1709
+     ],
+     "deg": [
+      7.96,
+      -7.96
+     ]
+    }
+   ],
+   "ride": "su_arm_lower_fl"
+  },
+  "su_arm_upper_fl": {
+   "name": "Front upper arm, left",
+   "group": "Front corner, left",
+   "what": "The upper wishbone, one steel pressing in the shape of an A with two tubes for the bushes. The damper stands through its triangular window.",
+   "how": "It guides the top of the upright. It is shorter than the lower arm, so when the wheel rises its top is pulled inwards: the tyre leans in just enough to stay flat on the road while the body rolls.",
+   "specs": [
+    [
+     "Pivot bolt",
+     "118–137 N·m",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Steering axis inclination",
+     "11° 20′",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Caster",
+     "4° 49′ ± 1°",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_bolt_upper_fl",
+    "su_balljoint_upper_fl",
+    "su_upright_fl"
+   ],
+   "off": [
+    -0.196,
+    0.079,
+    0.977
+   ],
+   "step": 4,
+   "sure": "measured",
+   "anim": {
+    "k": "swing",
+    "on": "susp_fl",
+    "axis": [
+     0.0,
+     -0.9961,
+     0.0884
+    ],
+    "at": [
+     0.36,
+     -0.096,
+     0.3645
+    ],
+    "deg": [
+     -12.18,
+     12.18
+    ]
+   },
+   "ride": "su_subframe_f"
+  },
+  "su_tierod_inner_fl": {
+   "name": "Tie rod, left",
+   "group": "Steering rack, left",
+   "what": "Steel rod with a ball at the inner end and a thread at the outer end.",
+   "how": "It hands the push of the rack bar to the steering arm of the upright. Screwing it further into its outer end makes it shorter or longer: that sets the toe of the front wheels.",
+   "fails": "Bent after a kerb hit: steering wheel off centre.",
+   "specs": [
+    [
+     "One turn changes the toe by",
+     "about 7 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Total toe-in",
+     "3 ± 4 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_tierod_socket_fl",
+    "su_tierod_end_fl",
+    "su_tierod_nut_fl"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_rack_bar",
+     [
+      0.306,
+      -0.056,
+      0.2
+     ]
+    ],
+    "to": [
+     "su_upright_fl",
+     [
+      0.6615,
+      -0.111,
+      0.2051
+     ]
+    ]
+   }
+  },
+  "su_tierod_end_fl": {
+   "name": "Tie rod end, left",
+   "group": "Steering rack, left",
+   "what": "Forged end of the tie rod with a small ball joint, under the steering arm.",
+   "how": "Its ball lets the wheel steer and bounce at the same time. It sits level with the inner ball, so the wheel hardly steers by itself over bumps.",
+   "fails": "Play makes the car wander and wears the tyres on the inside edge.",
+   "with": [
+    "su_tierod_stud_fl",
+    "su_tierod_inner_fl",
+    "su_upright_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_upright_fl",
+     [
+      0.6615,
+      -0.111,
+      0.2051
+     ]
+    ],
+    "to": [
+     "su_rack_bar",
+     [
+      0.306,
+      -0.056,
+      0.2
+     ]
+    ]
+   }
+  },
+  "su_rack_boot_fl": {
+   "name": "Rack boot, left",
+   "group": "Steering rack, left",
+   "what": "Pleated rubber boot over the inner tie rod joint, held by a wire and a spring band.",
+   "how": "It folds and stretches as the rack bar moves and keeps dirt off the polished bar and the inner ball.",
+   "fails": "A torn boot ruins the rack: grit grinds bar and seals.",
+   "with": [
+    "su_rack_housing",
+    "su_tierod_inner_fl"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.248,
+      -0.056,
+      0.2
+     ]
+    ],
+    "to": [
+     "su_tierod_inner_fl",
+     [
+      0.395,
+      -0.0698,
+      0.2013
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_body_fl": {
+   "name": "Front damper body, left",
+   "group": "Front damper and spring, left",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_fl",
+    "su_damper_bush_fl",
+    "su_damper_tube_fl",
+    "su_spring_fl",
+    "su_damper_cap_fl"
+   ],
+   "off": [
+    0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fl": {
+   "name": "Front damper upper edge, left",
+   "group": "Front damper and spring, left",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_fl",
+    "su_damper_seal_fl",
+    "su_damper_guide_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_rod_fl": {
+   "name": "Front damper rod, left",
+   "group": "Front damper and spring, left",
+   "what": "Hard-chromed steel rod with the piston at its lower end and a thread at the top.",
+   "how": "It hangs on the body of the car through the rubber of the top mount, while the outer tube moves with the wheel. So piston and tube move against each other at every bump.",
+   "fails": "Pits in the chrome cut the seal.",
+   "with": [
+    "su_damper_piston_fl",
+    "su_topmount_fl",
+    "su_topnut_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 9,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.4905,
+      0.027,
+      0.641
+     ]
+    ],
+    "to": [
+     "su_arm_lower_fl",
+     [
+      0.556,
+      -0.003,
+      0.2114
+     ]
+    ]
+   }
+  },
+  "su_spring_fl": {
+   "name": "Front coil spring, left",
+   "group": "Front damper and spring, left",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.8 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "282.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "5.91",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_fl",
+    "su_springrubber_fl",
+    "su_damper_body_fl",
+    "su_topmount_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "measured",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_fl",
+     [
+      0.5233,
+      0.012,
+      0.4259
+     ]
+    ],
+    "to": [
+     null,
+     [
+      0.4937,
+      0.0255,
+      0.6198
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_boot_fl": {
+   "name": "Front damper dust boot, left",
+   "group": "Front damper and spring, left",
+   "what": "Pleated rubber tube from the top mount down over the damper.",
+   "how": "It folds and stretches with every movement and keeps grit off the chrome rod and its seal.",
+   "fails": "Tears and slides down.",
+   "with": [
+    "su_boot_cup_fl",
+    "su_damper_rod_fl",
+    "su_damper_body_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.4916,
+      0.0265,
+      0.6337
+     ]
+    ],
+    "to": [
+     "su_damper_body_fl",
+     [
+      0.5192,
+      0.0139,
+      0.453
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_topmount_fl": {
+   "name": "Front damper top mount, left",
+   "group": "Front damper and spring, left",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the front tops across the car",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_fl",
+    "su_springrubber_fl",
+    "su_boot_cup_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topmount_rubber_fl": {
+   "name": "Front top mount rubbers, left",
+   "group": "Front damper and spring, left",
+   "what": "Two thick rubber rings round the damper’s rod: the upper one lies on the cone of the top mount, the lower one under it.",
+   "how": "The rod’s nut squeezes both against the steel cone. When the rod is pushed up the lower ring works, when it is pulled down the upper one. They let the rod tilt while the arm swings and swallow the small fast shakes from the road.",
+   "fails": "When they get soft or crumble, the damper knocks in the tower over small bumps.",
+   "with": [
+    "su_topmount_fl",
+    "su_damper_rod_fl",
+    "su_topnut_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topnut_fl": {
+   "name": "Front damper rod nuts, left",
+   "group": "Front damper and spring, left",
+   "what": "A cupped washer and two nuts on top of the damper’s rod.",
+   "how": "The lower nut squeezes the two rubbers to the right height; the upper one is turned against it, so that neither can come loose. They hold the pressed spring too: they may only be undone while a compressor holds the spring.",
+   "specs": [
+    [
+     "Tightening torque",
+     "16–23 N·m",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Rod above the lower nut",
+     "15.7–17.7 mm (2005: 18.7–20.7 mm)",
+     "Mazda 1999 workshop manual, Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_rod_fl",
+    "su_topmount_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_bumpstop_fl": {
+   "name": "Front bump stop, left",
+   "group": "Front damper and spring, left",
+   "what": "A long buffer of foamed plastic with three waists on the damper’s rod, under the top mount.",
+   "how": "When the wheel comes up far, the damper’s body runs against it. The waists fold up first, so it begins softly and then gets hard quickly, like a second spring. A low sports car touches it often.",
+   "fails": "Crumbles away with age; hard hits then go straight into the body.",
+   "with": [
+    "su_damper_rod_fl",
+    "su_boot_cup_fl"
+   ],
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_boot_cup_fl": {
+   "name": "Dust boot cup, front left",
+   "group": "Front damper and spring, left",
+   "what": "A flat steel cup on the damper’s rod under the lower rubber of the top mount.",
+   "how": "It gives the lower rubber a firm face to push on. Its rim holds the upper end of the pleated dust boot, and the bump stop leans against it from below.",
+   "off": [
+    -0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "su_topmount_rubber_fl",
+    "su_damper_boot_fl",
+    "su_bumpstop_fl"
+   ]
+  },
+  "su_arblink_fl": {
+   "name": "Front anti-roll bar link, left",
+   "group": "Anti-roll bars, left",
+   "what": "A thin steel rod with a small ball joint at each end, each packed in a rubber boot and ending in a threaded pin.",
+   "how": "It connects the end of the bar with the lower arm, so the bar feels every movement of the wheel. Until 1997 rubber bushes had to give way to the different arcs of bar and arm; the balls simply turn, so the bar answers at once.",
+   "fails": "When a boot tears, the ball gets loose and rattles on rough roads.",
+   "with": [
+    "su_arb_f",
+    "su_arm_lower_fl",
+    "su_arblink_nut_low_fl",
+    "su_arblink_nut_up_fl"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fl",
+     [
+      0.502,
+      -0.03,
+      0.2051
+     ]
+    ],
+    "to": [
+     "su_arb_f",
+     [
+      0.5082,
+      -0.072,
+      0.344
+     ]
+    ]
+   }
+  },
+  "su_arblink_nut_low_fl": {
+   "name": "Front anti-roll bar link, lower nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut on the threaded pin of the link’s lower ball joint.",
+   "how": "It pulls the pin’s collar against the tab of the lower arm. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_fl",
+    "su_arm_lower_fl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fl"
+  },
+  "su_arblink_nut_up_fl": {
+   "name": "Front anti-roll bar link, upper nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut on the threaded pin of the link’s upper ball joint.",
+   "how": "It pulls the pin’s collar against the flat eye of the bar. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_fl",
+    "su_arb_f"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fl"
+  },
+  "su_damper_boot_rl": {
+   "name": "Rear damper dust boot, left",
+   "group": "Rear damper and spring, left",
+   "what": "Pleated rubber tube from the top mount down over the damper.",
+   "how": "It folds and stretches with every movement and keeps grit off the chrome rod and its seal.",
+   "fails": "Tears and slides down.",
+   "with": [
+    "su_boot_cup_rl",
+    "su_damper_rod_rl",
+    "su_damper_body_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      0.4934,
+      2.3111,
+      0.5327
+     ]
+    ],
+    "to": [
+     "su_damper_body_rl",
+     [
+      0.526,
+      2.3144,
+      0.3656
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_topmount_rl": {
+   "name": "Rear damper top mount, left",
+   "group": "Rear damper and spring, left",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the rear tops across the car",
+     "984 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_rl",
+    "su_springrubber_rl",
+    "su_boot_cup_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topmount_rubber_rl": {
+   "name": "Rear top mount rubbers, left",
+   "group": "Rear damper and spring, left",
+   "what": "Two thick rubber rings round the damper’s rod: the upper one lies on the cone of the top mount, the lower one under it.",
+   "how": "The rod’s nut squeezes both against the steel cone. When the rod is pushed up the lower ring works, when it is pulled down the upper one. They let the rod tilt while the arm swings and swallow the small fast shakes from the road.",
+   "fails": "When they get soft or crumble, the damper knocks in the tower over small bumps.",
+   "with": [
+    "su_topmount_rl",
+    "su_damper_rod_rl",
+    "su_topnut_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topnut_rl": {
+   "name": "Rear damper rod nuts, left",
+   "group": "Rear damper and spring, left",
+   "what": "A cupped washer and two nuts on top of the damper’s rod.",
+   "how": "The lower nut squeezes the two rubbers to the right height; the upper one is turned against it, so that neither can come loose. They hold the pressed spring too: they may only be undone while a compressor holds the spring.",
+   "specs": [
+    [
+     "Tightening torque",
+     "16–23 N·m",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Rod above the lower nut",
+     "15.7–17.7 mm (2005: 18.7–20.7 mm)",
+     "Mazda 1999 workshop manual, Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_rod_rl",
+    "su_topmount_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_bumpstop_rl": {
+   "name": "Rear bump stop, left",
+   "group": "Rear damper and spring, left",
+   "what": "A long buffer of foamed plastic with three waists on the damper’s rod, under the top mount.",
+   "how": "When the wheel comes up far, the damper’s body runs against it. The waists fold up first, so it begins softly and then gets hard quickly, like a second spring. The new suspension of 1999 leaves the rear wheels 11 mm more way before that happens.",
+   "fails": "Crumbles away with age; hard hits then go straight into the body.",
+   "with": [
+    "su_damper_rod_rl",
+    "su_boot_cup_rl"
+   ],
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "su_boot_cup_rl": {
+   "name": "Dust boot cup, rear left",
+   "group": "Rear damper and spring, left",
+   "what": "A flat steel cup on the damper’s rod under the lower rubber of the top mount.",
+   "how": "It gives the lower rubber a firm face to push on. Its rim holds the upper end of the pleated dust boot, and the bump stop leans against it from below.",
+   "off": [
+    -0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "su_topmount_rubber_rl",
+    "su_damper_boot_rl",
+    "su_bumpstop_rl"
+   ]
+  },
+  "su_arblink_rl": {
+   "name": "Rear anti-roll bar link, left",
+   "group": "Anti-roll bars, left",
+   "what": "A thin steel rod with a small ball joint at each end, each packed in a rubber boot and ending in a threaded pin.",
+   "how": "It connects the end of the bar with the lower arm, so the bar feels every movement of the wheel. Until 1997 rubber bushes had to give way to the different arcs of bar and arm; the balls simply turn, so the bar answers at once.",
+   "fails": "When a boot tears, the ball gets loose and rattles on rough roads.",
+   "with": [
+    "su_arb_r",
+    "su_arm_lower_rl",
+    "su_arblink_nut_low_rl",
+    "su_arblink_nut_up_rl"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rl",
+     [
+      0.4885,
+      2.3699,
+      0.213
+     ]
+    ],
+    "to": [
+     "su_arb_r",
+     [
+      0.4919,
+      2.392,
+      0.308
+     ]
+    ]
+   }
+  },
+  "su_arblink_nut_low_rl": {
+   "name": "Rear anti-roll bar link, lower nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut on the threaded pin of the link’s lower ball joint.",
+   "how": "It pulls the pin’s collar against the tab of the lower arm. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_rl",
+    "su_arm_lower_rl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rl"
+  },
+  "su_arblink_nut_up_rl": {
+   "name": "Rear anti-roll bar link, upper nut, left",
+   "group": "Anti-roll bars, left",
+   "what": "Nut on the threaded pin of the link’s upper ball joint.",
+   "how": "It pulls the pin’s collar against the flat eye of the bar. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_rl",
+    "su_arb_r"
+   ],
+   "off": [
+    -0.986,
+    0.0,
+    -0.168
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rl"
+  },
+  "su_bolt_damper_fl": {
+   "name": "Front damper lower bolt, left",
+   "group": "Front corner, left",
+   "what": "Bolt through the cup of the lower arm and the eye of the damper.",
+   "how": "It passes the weight of this corner from the damper into the arm. The rubber in the damper eye twists round its sleeve.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–117 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_body_fl",
+    "su_arm_lower_fl",
+    "su_nut_damper_fl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_fl"
+  },
+  "su_nut_damper_fl": {
+   "name": "Nut: front damper lower bolt, left",
+   "group": "Front corner, left",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–117 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_fl",
+    "su_damper_body_fl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arm_lower_fl"
+  },
+  "su_tierod_castle_fl": {
+   "name": "Tie rod end castle nut, left",
+   "group": "Steering rack, left",
+   "what": "Slotted nut with split pin on top of the steering arm.",
+   "how": "It pulls the tapered stud into the arm. The split pin keeps it from turning loose.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–56 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_tierod_stud_fl",
+    "su_upright_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "su_upright_fl"
+  },
+  "su_ballnut_upper_fl": {
+   "name": "Upper ball joint castle nut, left",
+   "group": "Front corner, left",
+   "what": "Nut with slots and a split pin through it.",
+   "how": "It draws the taper of the stud tight into the upright. The bent split pin goes through a slot and the stud, so the nut cannot turn loose.",
+   "specs": [
+    [
+     "Tightening torque",
+     "42–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_ballstud_upper_fl",
+    "su_upright_fl"
+   ],
+   "off": [
+    -0.981,
+    -0.016,
+    -0.195
+   ],
+   "step": 9,
+   "sure": "photos",
+   "ride": "su_upright_fl"
+  },
+  "su_hubnut_fl": {
+   "name": "Front hub nut, left",
+   "group": "Front corner, left",
+   "what": "Flat nut with a collar on the end of the spindle.",
+   "how": "It holds the hub on the spindle and presses the inner bearing rings together. Its collar is staked into the groove of the thread, so it is used once only.",
+   "specs": [
+    [
+     "Tightening torque",
+     "167–216 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_upright_fl",
+    "su_wheelbearing_fl"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "su_upright_fl"
+  },
+  "su_arb_clamp_fl": {
+   "name": "Front anti-roll bar clamp, left",
+   "group": "Anti-roll bars, left",
+   "what": "Pressed steel strap with two bolts.",
+   "how": "It presses the rubber and the bar against the bracket below the body rail.",
+   "specs": [
+    [
+     "Bolts",
+     "19–26 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arb_f",
+    "su_arb_rubber_fl",
+    "su_arb_bracket_fl"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    -0.958
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "su_cambolt_lower_front_fl": {
+   "name": "Alignment cam bolt, front lower arm, front, left",
+   "group": "Front corner, left",
+   "what": "Bolt with an off-centre round plate at its head, through the front eye of the lower arm.",
+   "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
+   "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
+   "specs": [
+    [
+     "One mark changes",
+     "22′ caster and 25′ camber",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_arm_lower_fl",
+    "su_bush_lower_front_fl",
+    "su_camnut_lower_front_fl"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_fl": {
+   "name": "Nut: alignment cam bolt, front lower arm, front, left",
+   "group": "Front corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_fl",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_cambolt_lower_rear_fl": {
+   "name": "Alignment cam bolt, front lower arm, rear, left",
+   "group": "Front corner, left",
+   "what": "Bolt with an off-centre round plate at its head, through the rear eye of the lower arm.",
+   "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
+   "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
+   "specs": [
+    [
+     "One mark changes",
+     "22′ caster and 2′ camber",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_arm_lower_fl",
+    "su_bush_lower_rear_fl",
+    "su_camnut_lower_rear_fl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_fl": {
+   "name": "Nut: alignment cam bolt, front lower arm, rear, left",
+   "group": "Front corner, left",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_fl",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_upright_fr": {
+   "name": "Front upright (knuckle), right",
+   "group": "Front corner, right",
+   "what": "Cast part that joins both ball joints, the steering arm, the brake caliper ears and the wheel spindle. From 1999 both ball joints sit a little further in and back, so the steering axis leans back more and the wheel returns to the middle by itself more strongly.",
+   "how": "The hub turns on its spindle. The arm pointing forward is pulled by the tie rod and turns the whole piece about the line through the two ball joints. The two ears behind the axle hold the brake caliper, so the braking force goes in here too.",
+   "fails": "Bent after a hard kerb hit: camber wrong on one side only.",
+   "specs": [
+    [
+     "Caliper bracket bolts",
+     "50–68 N·m",
+     "Mazda 1997 manual"
+    ],
+    [
+     "On screen",
+     "both wheels turn 35°, the middle of the two",
+     "drawn value"
+    ],
+    [
+     "Largest steering angle",
+     "inner wheel 38°, outer wheel 33°",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Steering axis, leaning inwards",
+     "11° 38′",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_ballstud_upper_fr",
+    "su_ballstud_lower_fr",
+    "su_hub_fr",
+    "su_tierod_stud_fr",
+    "br_bracket_fr"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "steer",
+     "axis": [
+      0.2006,
+      0.0987,
+      0.9747
+     ],
+     "at": [
+      -0.6562,
+      -0.0079,
+      0.1709
+     ],
+     "deg": [
+      -35,
+      35
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "susp_fr",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      -0.6562,
+      -0.0079,
+      0.1709
+     ],
+     "deg": [
+      7.96,
+      -7.96
+     ]
+    }
+   ],
+   "ride": "su_arm_lower_fr"
+  },
+  "su_arm_upper_fr": {
+   "name": "Front upper arm, right",
+   "group": "Front corner, right",
+   "what": "The upper wishbone, one steel pressing in the shape of an A with two tubes for the bushes. The damper stands through its triangular window.",
+   "how": "It guides the top of the upright. It is shorter than the lower arm, so when the wheel rises its top is pulled inwards: the tyre leans in just enough to stay flat on the road while the body rolls.",
+   "specs": [
+    [
+     "Pivot bolt",
+     "118–137 N·m",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Steering axis inclination",
+     "11° 20′",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Caster",
+     "4° 49′ ± 1°",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_bolt_upper_fr",
+    "su_balljoint_upper_fr",
+    "su_upright_fr"
+   ],
+   "off": [
+    0.196,
+    0.079,
+    0.977
+   ],
+   "step": 4,
+   "sure": "measured",
+   "anim": {
+    "k": "swing",
+    "on": "susp_fr",
+    "axis": [
+     0.0,
+     0.9961,
+     -0.0884
+    ],
+    "at": [
+     -0.36,
+     -0.096,
+     0.3645
+    ],
+    "deg": [
+     -12.18,
+     12.18
+    ]
+   },
+   "ride": "su_subframe_f"
+  },
+  "su_tierod_inner_fr": {
+   "name": "Tie rod, right",
+   "group": "Steering rack, right",
+   "what": "Steel rod with a ball at the inner end and a thread at the outer end.",
+   "how": "It hands the push of the rack bar to the steering arm of the upright. Screwing it further into its outer end makes it shorter or longer: that sets the toe of the front wheels.",
+   "fails": "Bent after a kerb hit: steering wheel off centre.",
+   "specs": [
+    [
+     "One turn changes the toe by",
+     "about 7 mm",
+     "Mazda 1997 manual"
+    ],
+    [
+     "Total toe-in",
+     "3 ± 4 mm",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_tierod_socket_fr",
+    "su_tierod_end_fr",
+    "su_tierod_nut_fr"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_rack_bar",
+     [
+      -0.306,
+      -0.056,
+      0.2
+     ]
+    ],
+    "to": [
+     "su_upright_fr",
+     [
+      -0.6615,
+      -0.111,
+      0.2051
+     ]
+    ]
+   }
+  },
+  "su_tierod_end_fr": {
+   "name": "Tie rod end, right",
+   "group": "Steering rack, right",
+   "what": "Forged end of the tie rod with a small ball joint, under the steering arm.",
+   "how": "Its ball lets the wheel steer and bounce at the same time. It sits level with the inner ball, so the wheel hardly steers by itself over bumps.",
+   "fails": "Play makes the car wander and wears the tyres on the inside edge.",
+   "with": [
+    "su_tierod_stud_fr",
+    "su_tierod_inner_fr",
+    "su_upright_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_upright_fr",
+     [
+      -0.6615,
+      -0.111,
+      0.2051
+     ]
+    ],
+    "to": [
+     "su_rack_bar",
+     [
+      -0.306,
+      -0.056,
+      0.2
+     ]
+    ]
+   }
+  },
+  "su_rack_boot_fr": {
+   "name": "Rack boot, right",
+   "group": "Steering rack, right",
+   "what": "Pleated rubber boot over the inner tie rod joint, held by a wire and a spring band.",
+   "how": "It folds and stretches as the rack bar moves and keeps dirt off the polished bar and the inner ball.",
+   "fails": "A torn boot ruins the rack: grit grinds bar and seals.",
+   "with": [
+    "su_rack_housing",
+    "su_tierod_inner_fr"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.248,
+      -0.056,
+      0.2
+     ]
+    ],
+    "to": [
+     "su_tierod_inner_fr",
+     [
+      -0.395,
+      -0.0698,
+      0.2013
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_body_fr": {
+   "name": "Front damper body, right",
+   "group": "Front damper and spring, right",
+   "what": "The black outer tube of the front damper with its eye and the plate the spring stands on. It passes through the window of the upper arm.",
+   "how": "It is the oil tank and carries the spring. Oil fills the inner tube and part of the gap round it; above the oil in the gap is low-pressure gas that makes room for the rod when it dives in. It moves with the lower arm.",
+   "fails": "Oil film on the outside means the seal is worn: the car floats and the wheel hops.",
+   "specs": [
+    [
+     "Type",
+     "double acting, low-pressure gas (nitrogen), mineral oil",
+     "Mazda 1997 manual"
+    ]
+   ],
+   "with": [
+    "su_arm_lower_fr",
+    "su_damper_bush_fr",
+    "su_damper_tube_fr",
+    "su_spring_fr",
+    "su_damper_cap_fr"
+   ],
+   "off": [
+    -0.149,
+    -0.068,
+    -0.986
+   ],
+   "step": 13,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_cap_fr": {
+   "name": "Front damper upper edge, right",
+   "group": "Front damper and spring, right",
+   "what": "The upper end of the outer tube, rolled inwards over seal and rod guide. The rod comes out through its opening.",
+   "how": "It holds seal and rod guide down against the oil pressure. On the real damper it is one piece with the outer tube and cannot be taken off; it is drawn as a separate piece here so that the inside can be shown.",
+   "with": [
+    "su_damper_body_fr",
+    "su_damper_seal_fr",
+    "su_damper_guide_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 6,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.2114
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ]
+   }
+  },
+  "su_damper_rod_fr": {
+   "name": "Front damper rod, right",
+   "group": "Front damper and spring, right",
+   "what": "Hard-chromed steel rod with the piston at its lower end and a thread at the top.",
+   "how": "It hangs on the body of the car through the rubber of the top mount, while the outer tube moves with the wheel. So piston and tube move against each other at every bump.",
+   "fails": "Pits in the chrome cut the seal.",
+   "with": [
+    "su_damper_piston_fr",
+    "su_topmount_fr",
+    "su_topnut_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 9,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.4905,
+      0.027,
+      0.641
+     ]
+    ],
+    "to": [
+     "su_arm_lower_fr",
+     [
+      -0.556,
+      -0.003,
+      0.2114
+     ]
+    ]
+   }
+  },
+  "su_spring_fr": {
+   "name": "Front coil spring, right",
+   "group": "Front damper and spring, right",
+   "what": "Steel coil spring round the damper; its coils stand closer together at one end.",
+   "how": "It carries the car. The close coils touch first, then fewer coils are left to work, so the spring gets stiffer the further it is pressed.",
+   "fails": "Breaks near the last coil where the paint has gone; that corner then sits low.",
+   "specs": [
+    [
+     "Wire",
+     "10.8 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Inside diameter",
+     "83 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Free length",
+     "282.5 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Coils",
+     "5.91",
+     "Mazda 1990 manual"
+    ]
+   ],
+   "with": [
+    "su_springseat_fr",
+    "su_springrubber_fr",
+    "su_damper_body_fr",
+    "su_topmount_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "measured",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_damper_body_fr",
+     [
+      -0.5233,
+      0.012,
+      0.4259
+     ]
+    ],
+    "to": [
+     null,
+     [
+      -0.4937,
+      0.0255,
+      0.6198
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_damper_boot_fr": {
+   "name": "Front damper dust boot, right",
+   "group": "Front damper and spring, right",
+   "what": "Pleated rubber tube from the top mount down over the damper.",
+   "how": "It folds and stretches with every movement and keeps grit off the chrome rod and its seal.",
+   "fails": "Tears and slides down.",
+   "with": [
+    "su_boot_cup_fr",
+    "su_damper_rod_fr",
+    "su_damper_body_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.4916,
+      0.0265,
+      0.6337
+     ]
+    ],
+    "to": [
+     "su_damper_body_fr",
+     [
+      -0.5192,
+      0.0139,
+      0.453
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_topmount_fr": {
+   "name": "Front damper top mount, right",
+   "group": "Front damper and spring, right",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the front tops across the car",
+     "981 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_fr",
+    "su_springrubber_fr",
+    "su_boot_cup_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topmount_rubber_fr": {
+   "name": "Front top mount rubbers, right",
+   "group": "Front damper and spring, right",
+   "what": "Two thick rubber rings round the damper’s rod: the upper one lies on the cone of the top mount, the lower one under it.",
+   "how": "The rod’s nut squeezes both against the steel cone. When the rod is pushed up the lower ring works, when it is pulled down the upper one. They let the rod tilt while the arm swings and swallow the small fast shakes from the road.",
+   "fails": "When they get soft or crumble, the damper knocks in the tower over small bumps.",
+   "with": [
+    "su_topmount_fr",
+    "su_damper_rod_fr",
+    "su_topnut_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topnut_fr": {
+   "name": "Front damper rod nuts, right",
+   "group": "Front damper and spring, right",
+   "what": "A cupped washer and two nuts on top of the damper’s rod.",
+   "how": "The lower nut squeezes the two rubbers to the right height; the upper one is turned against it, so that neither can come loose. They hold the pressed spring too: they may only be undone while a compressor holds the spring.",
+   "specs": [
+    [
+     "Tightening torque",
+     "16–23 N·m",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Rod above the lower nut",
+     "15.7–17.7 mm (2005: 18.7–20.7 mm)",
+     "Mazda 1999 workshop manual, Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_rod_fr",
+    "su_topmount_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_bumpstop_fr": {
+   "name": "Front bump stop, right",
+   "group": "Front damper and spring, right",
+   "what": "A long buffer of foamed plastic with three waists on the damper’s rod, under the top mount.",
+   "how": "When the wheel comes up far, the damper’s body runs against it. The waists fold up first, so it begins softly and then gets hard quickly, like a second spring. A low sports car touches it often.",
+   "fails": "Crumbles away with age; hard hits then go straight into the body.",
+   "with": [
+    "su_damper_rod_fr",
+    "su_boot_cup_fr"
+   ],
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_boot_cup_fr": {
+   "name": "Dust boot cup, front right",
+   "group": "Front damper and spring, right",
+   "what": "A flat steel cup on the damper’s rod under the lower rubber of the top mount.",
+   "how": "It gives the lower rubber a firm face to push on. Its rim holds the upper end of the pleated dust boot, and the bump stop leans against it from below.",
+   "off": [
+    0.149,
+    0.068,
+    0.986
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "su_topmount_rubber_fr",
+    "su_damper_boot_fr",
+    "su_bumpstop_fr"
+   ]
+  },
+  "su_arblink_fr": {
+   "name": "Front anti-roll bar link, right",
+   "group": "Anti-roll bars, right",
+   "what": "A thin steel rod with a small ball joint at each end, each packed in a rubber boot and ending in a threaded pin.",
+   "how": "It connects the end of the bar with the lower arm, so the bar feels every movement of the wheel. Until 1997 rubber bushes had to give way to the different arcs of bar and arm; the balls simply turn, so the bar answers at once.",
+   "fails": "When a boot tears, the ball gets loose and rattles on rough roads.",
+   "with": [
+    "su_arb_f",
+    "su_arm_lower_fr",
+    "su_arblink_nut_low_fr",
+    "su_arblink_nut_up_fr"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_fr",
+     [
+      -0.502,
+      -0.03,
+      0.2051
+     ]
+    ],
+    "to": [
+     "su_arb_f",
+     [
+      -0.5082,
+      -0.072,
+      0.344
+     ]
+    ]
+   }
+  },
+  "su_arblink_nut_low_fr": {
+   "name": "Front anti-roll bar link, lower nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut on the threaded pin of the link’s lower ball joint.",
+   "how": "It pulls the pin’s collar against the tab of the lower arm. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_fr",
+    "su_arm_lower_fr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fr"
+  },
+  "su_arblink_nut_up_fr": {
+   "name": "Front anti-roll bar link, upper nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut on the threaded pin of the link’s upper ball joint.",
+   "how": "It pulls the pin’s collar against the flat eye of the bar. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_fr",
+    "su_arb_f"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_fr"
+  },
+  "su_damper_boot_rr": {
+   "name": "Rear damper dust boot, right",
+   "group": "Rear damper and spring, right",
+   "what": "Pleated rubber tube from the top mount down over the damper.",
+   "how": "It folds and stretches with every movement and keeps grit off the chrome rod and its seal.",
+   "fails": "Tears and slides down.",
+   "with": [
+    "su_boot_cup_rr",
+    "su_damper_rod_rr",
+    "su_damper_body_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 4,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     null,
+     [
+      -0.4934,
+      2.3111,
+      0.5327
+     ]
+    ],
+    "to": [
+     "su_damper_body_rr",
+     [
+      -0.526,
+      2.3144,
+      0.3656
+     ]
+    ],
+    "squash": 1
+   }
+  },
+  "su_topmount_rr": {
+   "name": "Rear damper top mount, right",
+   "group": "Rear damper and spring, right",
+   "what": "Pressed steel plate with two studs. Its middle rises as a cone through the hole of the spring tower, its rim is folded down over the spring.",
+   "how": "Two nuts on the studs hold spring and damper to the body. The spring pushes straight into the plate and the tower; the damper’s rod pushes on two separate rubbers, one above and one below the cone. So the hard blows of the damper no longer go through the rubber that carries the spring.",
+   "specs": [
+    [
+     "Distance of the rear tops across the car",
+     "984 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Upper nuts",
+     "30–36 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_topmount_rubber_rr",
+    "su_springrubber_rr",
+    "su_boot_cup_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topmount_rubber_rr": {
+   "name": "Rear top mount rubbers, right",
+   "group": "Rear damper and spring, right",
+   "what": "Two thick rubber rings round the damper’s rod: the upper one lies on the cone of the top mount, the lower one under it.",
+   "how": "The rod’s nut squeezes both against the steel cone. When the rod is pushed up the lower ring works, when it is pulled down the upper one. They let the rod tilt while the arm swings and swallow the small fast shakes from the road.",
+   "fails": "When they get soft or crumble, the damper knocks in the tower over small bumps.",
+   "with": [
+    "su_topmount_rr",
+    "su_damper_rod_rr",
+    "su_topnut_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_topnut_rr": {
+   "name": "Rear damper rod nuts, right",
+   "group": "Rear damper and spring, right",
+   "what": "A cupped washer and two nuts on top of the damper’s rod.",
+   "how": "The lower nut squeezes the two rubbers to the right height; the upper one is turned against it, so that neither can come loose. They hold the pressed spring too: they may only be undone while a compressor holds the spring.",
+   "specs": [
+    [
+     "Tightening torque",
+     "16–23 N·m",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Rod above the lower nut",
+     "15.7–17.7 mm (2005: 18.7–20.7 mm)",
+     "Mazda 1999 workshop manual, Mazda 2005 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_rod_rr",
+    "su_topmount_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_bumpstop_rr": {
+   "name": "Rear bump stop, right",
+   "group": "Rear damper and spring, right",
+   "what": "A long buffer of foamed plastic with three waists on the damper’s rod, under the top mount.",
+   "how": "When the wheel comes up far, the damper’s body runs against it. The waists fold up first, so it begins softly and then gets hard quickly, like a second spring. The new suspension of 1999 leaves the rear wheels 11 mm more way before that happens.",
+   "fails": "Crumbles away with age; hard hits then go straight into the body.",
+   "with": [
+    "su_damper_rod_rr",
+    "su_boot_cup_rr"
+   ],
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "su_boot_cup_rr": {
+   "name": "Dust boot cup, rear right",
+   "group": "Rear damper and spring, right",
+   "what": "A flat steel cup on the damper’s rod under the lower rubber of the top mount.",
+   "how": "It gives the lower rubber a firm face to push on. Its rim holds the upper end of the pleated dust boot, and the bump stop leans against it from below.",
+   "off": [
+    0.191,
+    -0.019,
+    0.981
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "su_topmount_rubber_rr",
+    "su_damper_boot_rr",
+    "su_bumpstop_rr"
+   ]
+  },
+  "su_arblink_rr": {
+   "name": "Rear anti-roll bar link, right",
+   "group": "Anti-roll bars, right",
+   "what": "A thin steel rod with a small ball joint at each end, each packed in a rubber boot and ending in a threaded pin.",
+   "how": "It connects the end of the bar with the lower arm, so the bar feels every movement of the wheel. Until 1997 rubber bushes had to give way to the different arcs of bar and arm; the balls simply turn, so the bar answers at once.",
+   "fails": "When a boot tears, the ball gets loose and rattles on rough roads.",
+   "with": [
+    "su_arb_r",
+    "su_arm_lower_rr",
+    "su_arblink_nut_low_rr",
+    "su_arblink_nut_up_rr"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "anim": {
+    "k": "link",
+    "from": [
+     "su_arm_lower_rr",
+     [
+      -0.4885,
+      2.3699,
+      0.213
+     ]
+    ],
+    "to": [
+     "su_arb_r",
+     [
+      -0.4919,
+      2.392,
+      0.308
+     ]
+    ]
+   }
+  },
+  "su_arblink_nut_low_rr": {
+   "name": "Rear anti-roll bar link, lower nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut on the threaded pin of the link’s lower ball joint.",
+   "how": "It pulls the pin’s collar against the tab of the lower arm. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_rr",
+    "su_arm_lower_rr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rr"
+  },
+  "su_arblink_nut_up_rr": {
+   "name": "Rear anti-roll bar link, upper nut, right",
+   "group": "Anti-roll bars, right",
+   "what": "Nut on the threaded pin of the link’s upper ball joint.",
+   "how": "It pulls the pin’s collar against the flat eye of the bar. The pin then stands still and only the ball turns in its socket. No separate bolt is needed any more.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arblink_rr",
+    "su_arb_r"
+   ],
+   "off": [
+    0.986,
+    0.0,
+    -0.168
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arblink_rr"
+  },
+  "su_bolt_damper_fr": {
+   "name": "Front damper lower bolt, right",
+   "group": "Front corner, right",
+   "what": "Bolt through the cup of the lower arm and the eye of the damper.",
+   "how": "It passes the weight of this corner from the damper into the arm. The rubber in the damper eye twists round its sleeve.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–117 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_damper_body_fr",
+    "su_arm_lower_fr",
+    "su_nut_damper_fr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "su_arm_lower_fr"
+  },
+  "su_nut_damper_fr": {
+   "name": "Nut: front damper lower bolt, right",
+   "group": "Front corner, right",
+   "what": "Nut and washer at the front end of the bolt.",
+   "how": "It gives the bolt its pull. The parts between head and nut are pressed together so hard that friction carries the load.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–117 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_bolt_damper_fr",
+    "su_damper_body_fr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "su_arm_lower_fr"
+  },
+  "su_tierod_castle_fr": {
+   "name": "Tie rod end castle nut, right",
+   "group": "Steering rack, right",
+   "what": "Slotted nut with split pin on top of the steering arm.",
+   "how": "It pulls the tapered stud into the arm. The split pin keeps it from turning loose.",
+   "specs": [
+    [
+     "Tightening torque",
+     "43–56 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_tierod_stud_fr",
+    "su_upright_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "su_upright_fr"
+  },
+  "su_ballnut_upper_fr": {
+   "name": "Upper ball joint castle nut, right",
+   "group": "Front corner, right",
+   "what": "Nut with slots and a split pin through it.",
+   "how": "It draws the taper of the stud tight into the upright. The bent split pin goes through a slot and the stud, so the nut cannot turn loose.",
+   "specs": [
+    [
+     "Tightening torque",
+     "42–60 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_ballstud_upper_fr",
+    "su_upright_fr"
+   ],
+   "off": [
+    0.981,
+    -0.016,
+    -0.195
+   ],
+   "step": 9,
+   "sure": "photos",
+   "ride": "su_upright_fr"
+  },
+  "su_hubnut_fr": {
+   "name": "Front hub nut, right",
+   "group": "Front corner, right",
+   "what": "Flat nut with a collar on the end of the spindle.",
+   "how": "It holds the hub on the spindle and presses the inner bearing rings together. Its collar is staked into the groove of the thread, so it is used once only.",
+   "specs": [
+    [
+     "Tightening torque",
+     "167–216 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_upright_fr",
+    "su_wheelbearing_fr"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "su_upright_fr"
+  },
+  "su_arb_clamp_fr": {
+   "name": "Front anti-roll bar clamp, right",
+   "group": "Anti-roll bars, right",
+   "what": "Pressed steel strap with two bolts.",
+   "how": "It presses the rubber and the bar against the bracket below the body rail.",
+   "specs": [
+    [
+     "Bolts",
+     "19–26 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_arb_f",
+    "su_arb_rubber_fr",
+    "su_arb_bracket_fr"
+   ],
+   "off": [
+    0.0,
+    -0.287,
+    -0.958
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "su_cambolt_lower_front_fr": {
+   "name": "Alignment cam bolt, front lower arm, front, right",
+   "group": "Front corner, right",
+   "what": "Bolt with an off-centre round plate at its head, through the front eye of the lower arm.",
+   "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
+   "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
+   "specs": [
+    [
+     "One mark changes",
+     "22′ caster and 25′ camber",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_arm_lower_fr",
+    "su_bush_lower_front_fr",
+    "su_camnut_lower_front_fr"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_front_fr": {
+   "name": "Nut: alignment cam bolt, front lower arm, front, right",
+   "group": "Front corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_front_fr",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "su_cambolt_lower_rear_fr": {
+   "name": "Alignment cam bolt, front lower arm, rear, right",
+   "group": "Front corner, right",
+   "what": "Bolt with an off-centre round plate at its head, through the rear eye of the lower arm.",
+   "how": "The plates sit between two ridges of the subframe. Turning the bolt therefore moves the bolt sideways in its slotted hole and the arm with it. Mainly the camber and caster follow the marks on the plate.",
+   "fails": "Seizes in the steel sleeve of the bush; alignment then needs heat or a saw.",
+   "specs": [
+    [
+     "One mark changes",
+     "22′ caster and 2′ camber",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_subframe_f",
+    "su_arm_lower_fr",
+    "su_bush_lower_rear_fr",
+    "su_camnut_lower_rear_fr"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "su_camnut_lower_rear_fr": {
+   "name": "Nut: alignment cam bolt, front lower arm, rear, right",
+   "group": "Front corner, right",
+   "what": "The loose second cam plate and the nut at the other end of the cam bolt.",
+   "how": "It pulls the cam plates against the subframe, so that the set wheel angle stays. It is tightened with the car standing on its wheels.",
+   "specs": [
+    [
+     "Tightening torque",
+     "94–113 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "with": [
+    "su_cambolt_lower_rear_fr",
+    "su_subframe_f"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  }
+ }
+}

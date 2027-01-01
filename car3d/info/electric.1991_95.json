@@ -1,0 +1,128 @@
+{
+ "parts": {
+  "el_ground_4": {
+   "name": "Ground point 4",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals behind the right end of the dash, upper.",
+   "how": "The black wires of these pieces end here: ABS computer. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_loom_bat": {
+   "name": "Battery and gearbox harness: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness E.",
+   "how": "It holds 8 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_eng": {
+   "name": "Engine harness: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness E.",
+   "how": "It holds 12 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_btn_2": {
+   "name": "After the BTN fuse wire, white with a red stripe",
+   "group": "Wiring: dash",
+   "what": "White with a red stripe wire in the front harness, behind the dash.",
+   "how": "Always live. Feeds the TAIL, ROOM, HAZARD and STOP fuses in the cabin, which must work without the key. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_btn",
+    "f_room",
+    "f_haz",
+    "f_stop",
+    "abs_v"
+   ],
+   "net": "BTN",
+   "color": "W/R",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+  },
+  "el_w_btn_3": {
+   "name": "After the BTN fuse wire, white with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "White with a red stripe wire in the front harness, left side of the engine bay.",
+   "how": "Always live. Feeds the TAIL, ROOM, HAZARD and STOP fuses in the cabin, which must work without the key. In this harness it reaches: parking light relay.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_btn",
+    "f_room",
+    "f_haz",
+    "f_stop",
+    "abs_v"
+   ],
+   "net": "BTN",
+   "color": "W/R",
+   "from": "Parking light relay",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_g4_1": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, behind the right end of the dash, upper. Here it only passes through, from the ground point 4 to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "net": "G",
+   "color": "B",
+   "from": "ground point 4",
+   "to": "front harness, branch to the ECU"
+  }
+ },
+ "drop": [],
+ "years": [
+  1991,
+  1995
+ ]
+}

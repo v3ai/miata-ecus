@@ -7,10 +7,12 @@ Metres, car coordinates (x+ = left). Mirror x for the right side. Needs numpy on
 CURVES: hood_e bonnet front edge, hood_s bonnet side edge, cowl bonnet rear edge, nose wing/nose seam, lid headlight lid outline (inner and rear edge; the outer edge is hood_s, the front edge hood_e),
   door_f door_r door shut lines, belt door top edge at the glass, mold_f, crease_f, crease_r the feature line, arch_f arch_r wheel arch lips, deck_e the soft top's lower edge on the body, trunk_s trunk_e boot lid edges,
   seam_r body / rear bumper seam, turn tail fuel openings (closed loops), ws edge of the windscreen's black trim against the painted frame, hdr painted header's rear edge, apo A post's outer rear edge.
+From 1999 on the data come from skin_nb.json, from 2001 from skin_nb01.json (another nose, the same behind the front wheels): no lids, no feature line; lamp = headlamp opening, mouth_t mouth_b the nose's mouth, trunk_b the lid's lower edge, bot_f bot_r the covers' lower edges; rear_bumper() is not used, the cover is part of the skin.
 WS(u, v, off)  the windscreen's outer face, u -1..1 across, v 0..1 up; glass_at(x, up)  the same by metres across and metres up from its lower middle point; ws_normal(u, v)."""
 import json, os
 import numpy as np
-_D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin.json')))
+NB_CAR, NB_LATE = (int(os.environ.get('CAR_YEAR') or 1996) >= y for y in (1999, 2001))      # second generation: its own skin, the same windscreen
+_D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin_nb01.json' if NB_LATE else 'skin_nb.json' if NB_CAR else 'skin.json')))
 CURVES = {k: np.array(v) for k, v in _D['curves'].items()}; POINTS = {k: np.array(v) for k, v in _D['points'].items()}; HINGES = _D['hinges']; OPENINGS = _D['openings']
 C = np.array(_D['C']); H, B0 = _D['H'], _D['B0']; NA, NB = _D['NA'], _D['NB']
 def _b(t, d):
@@ -43,17 +45,21 @@ def half_width(y, z): return _one((1, 2), 0, y, z)
 def top_z(x, y): return _one((0, 1), 2, np.abs(x), y)
 def front_y(x, z): return _one((0, 2), 1, np.abs(x), z)
 def rear_y(x, z): return _one((0, 2), 1, np.abs(x), z, False)
+_L = _D.get('lens')
+def lens_y(x, z):
+    """1990-97: the tail lamp lens's outer face as one smooth surface that bulges everywhere (upright and level), measured in four photographs; within 1 mm of the skin on the lamp's outline."""
+    u, w = (np.abs(np.asarray(x, float)) - _L['at'][0]) / _L['per'][0], (np.asarray(z, float) - _L['at'][1]) / _L['per'][1]; return sum(c * t for c, t in zip(_L['g'], (1, u, w, u * u, u * w, w * w, u ** 3, u * u * w, u ** 4, w ** 3)))
 
 # --- rear bumper cover: a shelf from the body seam out to the feature line, a small step, then the face curling under
 def _res(p, n):
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; return np.stack([np.interp(np.linspace(0, s[-1], n), s, p[:, k]) for k in range(3)], 1)
 def _smooth(p, w):          # gaussian smoothing of a half curve; the far end is mirrored over the middle of the car, the start kept
     m = 3 * w; g = np.exp(-.5 * (np.arange(-m, m + 1) / w) ** 2); g /= g.sum(); q = np.vstack([2 * p[0] - p[m:0:-1], p, (p[-m - 1:-1] * [-1, 1, 1])[::-1]]); return np.stack([np.convolve(q[:, k], g, 'valid') for k in range(3)], 1)
-_K = _res(_smooth(_res(CURVES['crease_r'], 161), 7), 161); _S = _res(_smooth(_res(CURVES['seam_r'], 161), 7), 161); _K[-1, 0] = _S[-1, 0] = 0
+_K = _res(_smooth(_res(CURVES['seam_r' if NB_CAR else 'crease_r'], 161), 7), 161); _S = _res(_smooth(_res(CURVES['seam_r'], 161), 7), 161); _K[-1, 0] = _S[-1, 0] = 0
 _T = np.gradient(_K, axis=0); _T[:, 2] = 0; _T[-1] = (-1, 0, 0); _T /= np.linalg.norm(_T, axis=1)[:, None]; _n = np.stack([-_T[:, 1], _T[:, 0], _T[:, 2]], 1); _n *= np.sign((_n * (_K - [0, 2.2, .5])).sum(1))[:, None]; _n = _smooth(_n, 5); _n[-1, 0] = 0; _n /= np.linalg.norm(_n, axis=1)[:, None]
 STEP = .005                                                              # depth of the feature line's step
-_dd = np.array([0, .03, .05, .08, .106, .122, .135, .147, .167, .185, .200, .211, .232])                               # below the line: the face's inward run at the wheel arch and in the middle (Mazda's square side photograph)
-_fs = np.array([[.0, .0, .001, .005, .010, .014, .019, .025, .037, .052, .066, .080, .110], [.0, .001, .003, .008, .016, .024, .035, .049, .069, .089, .103, .115, .139]]) + STEP
+_dd = np.linspace(0, .232, 30)      # below the line: the face's inward run at the wheel arch and in the middle (Mazda's square side photograph; smooth curves through 13 points read there, within 0.6 and 1.8 mm)
+_fs = np.array([[0.0, 1e-05, 4e-05, 0.00015, 0.00036, 0.00069, 0.00116, 0.00178, 0.00257, 0.00352, 0.00466, 0.00598, 0.0075, 0.00926, 0.01131, 0.01369, 0.01645, 0.01965, 0.02332, 0.02753, 0.03232, 0.03773, 0.04382, 0.05063, 0.05822, 0.06665, 0.07598, 0.08628, 0.0976, 0.11], [0.0, 0.0001, 0.00038, 0.0008, 0.00131, 0.0019, 0.00259, 0.00339, 0.00432, 0.00549, 0.00702, 0.00904, 0.01168, 0.01504, 0.01922, 0.02433, 0.03034, 0.03713, 0.04455, 0.05248, 0.06079, 0.06932, 0.07796, 0.08661, 0.09525, 0.1039, 0.11255, 0.12122, 0.12994, 0.13875]]) + STEP
 def rear_bumper(t, v):
     """Left half of the rear bumper's outer skin. t: 0 at the wheel arch .. 1 in the middle; v: 0 seam .. 1 feature line .. 1.2 under the step .. 3 lower lip."""
     t, v = np.broadcast_arrays(np.asarray(t, float), np.asarray(v, float)); q = np.clip(t, 0, 1) * 160; g = lambda A: np.stack([np.interp(q, np.arange(161), A[:, k]) for k in range(3)], -1); K, S, n = g(_K), g(_S), g(_n); e = v[..., None]

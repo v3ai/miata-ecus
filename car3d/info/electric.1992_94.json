@@ -1,0 +1,63 @@
+{
+ "parts": {
+  "el_f_ant": {
+   "name": "ANTENNA fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ANTENNA fuse in the small box in the trunk.",
+   "how": "Always live. Feeds the power antenna through its own fuse in the trunk. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_tfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_ant"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Antenna relay. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_defog": {
+   "name": "DEFOG fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The DEFOG fuse in the small box in the trunk.",
+   "how": "Feeds the rear window heater of the hardtop through its own fuse in the trunk. Always live. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_tfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_defog"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Rear defroster relay, contact. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  }
+ },
+ "drop": [],
+ "years": [
+  1992,
+  1994
+ ]
+}

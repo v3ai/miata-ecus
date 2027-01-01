@@ -3161,8 +3161,8 @@
    ],
    "off": [
     0.0,
-    -0.885,
-    -0.466
+    -0.937,
+    -0.351
    ],
    "step": 2,
    "sure": "estimate",
@@ -3613,12 +3613,12 @@
    "what": "The white plug of the harness for: left rear lamp (Mazda’s number: E-19).",
    "how": "Wires in it: black, green, red with a green stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "li_rear_housing_l"
+    "li_rear_carrier_l"
    ],
    "off": [
-    0.451,
-    -0.892,
-    0.0
+    -0.379,
+    -0.916,
+    -0.13
    ],
    "step": 2,
    "sure": "estimate",
@@ -3636,12 +3636,12 @@
    "what": "The white plug of the harness for: right rear lamp (Mazda’s number: E-20).",
    "how": "Wires in it: black, green, red with a green stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "li_rear_housing_r"
+    "li_rear_carrier_r"
    ],
    "off": [
-    -0.451,
-    -0.892,
-    0.0
+    0.379,
+    -0.916,
+    -0.13
    ],
    "step": 2,
    "sure": "estimate",
@@ -4261,8 +4261,8 @@
    ],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.937,
+    -0.351
    ],
    "step": 2,
    "sure": "estimate",
@@ -4479,8 +4479,8 @@
    "with": [],
    "off": [
     0.0,
-    0.981,
-    -0.196
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4513,14 +4513,14 @@
   "el_p_abshu": {
    "name": "ABS hydraulic unit plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
-   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, yellow with a white stripe, yellow with a red stripe, yellow, yellow with a black stripe, yellow with a green stripe, brown, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "what": "The black plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
+   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, yellow with a white stripe, yellow with a red stripe, yellow, yellow with a black stripe, yellow with a green stripe, brown, blue with an orange stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "br_abs_body"
+    "br_abs_cover"
    ],
    "off": [
+    1.0,
     0.0,
-    -1.0,
     0.0
    ],
    "step": 2,
@@ -18336,22 +18336,6 @@
    "step": 8,
    "sure": "estimate"
   },
-  "el_branch_trunk": {
-   "name": "Rear harness, trunk: branches",
-   "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
-   "with": [
-    "el_loom_trunk"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "estimate"
-  },
   "el_branch_eng": {
    "name": "Engine harness: branches",
    "group": "Harness covers",
@@ -18465,22 +18449,21 @@
    "sure": "estimate",
    "ride": "lids"
   },
-  "el_branch_fr_lids": {
-   "name": "Front harness, right side of the engine bay: branches on the headlights",
+  "el_branch_trunk": {
+   "name": "Rear harness, trunk: branches",
    "group": "Harness covers",
-   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug.",
+   "what": "The taped branches that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
    "with": [
-    "el_loom_fr"
+    "el_loom_trunk"
    ],
    "off": [
     0.0,
     0.0,
     1.0
    ],
-   "step": 5,
-   "sure": "estimate",
-   "ride": "lids"
+   "step": 6,
+   "sure": "estimate"
   },
   "el_branch_ins": {
    "name": "Instrument panel harness: branches",

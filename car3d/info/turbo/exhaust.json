@@ -1,0 +1,355 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [
+  "ex_heat_shield_lower",
+  "ex_heat_shield_lower_in"
+ ],
+ "parts": {
+  "ex_manifold": {
+   "name": "Exhaust manifold",
+   "group": "Exhaust manifold",
+   "what": "Iron casting on the left side of the cylinder head. Four short passages run to the rear and end in one square flange that looks down. The turbocharger hangs on it. The shape follows Mazda's drawing, the sizes are estimates.",
+   "how": "The turbocharger wants the gas hot and fast, so the ways are short. Thick iron keeps the heat inside and carries the weight of the turbocharger. At the rear end sits the nut of the pipe that takes a little exhaust gas back to the intake.",
+   "fails": "Cast iron can crack between the passages after many hot and cold cycles. One hears ticking on a cold start that fades as the metal grows warm.",
+   "with": [
+    "ex_manifold_gasket",
+    "ex_manifold_nuts",
+    "ex_heat_shield_upper",
+    "ex_gasket_turbo_inlet",
+    "in_turbo_turbine"
+   ],
+   "off": [
+    0.981,
+    0.0,
+    0.196
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "ex_manifold_nuts": {
+   "name": "Manifold studs and nuts",
+   "group": "Exhaust manifold",
+   "what": "Nine M8 studs in the head with nuts and washers, four above and five below the ports.",
+   "how": "The studs stay in the aluminium head and the nuts pull the manifold flange against the gasket. Studs are used instead of bolts so that the soft thread in the head is not worn each time the manifold comes off.",
+   "fails": "They rust to the studs. Turning one by force can break the stud in the head.",
+   "specs": [
+    [
+     "Tightening torque",
+     "38.2–46.1 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "ex_manifold",
+    "ex_manifold_gasket"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_heat_shield_upper": {
+   "name": "Manifold cover",
+   "group": "Exhaust manifold",
+   "what": "Bright stamped cover over the manifold, with four round seats for its bolts.",
+   "how": "The manifold of a turbo engine gets even hotter than that of the others, and for longer. The cover keeps its heat from the hoses, the washer tank and the brake cylinder beside it.",
+   "fails": "The bolt holes crack and the cover buzzes at certain engine speeds.",
+   "with": [
+    "ex_manifold",
+    "ex_heat_shield_bolts"
+   ],
+   "off": [
+    0.944,
+    0.0,
+    0.33
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_heat_shield_bolts": {
+   "name": "Heat shield bolts",
+   "group": "Exhaust manifold",
+   "what": "Four small bolts of the manifold cover.",
+   "how": "They sit in bosses cast on the manifold. The dished seats touch only at the bolt, so little heat is led into the cover.",
+   "fails": "They seize from heat and often break when loosened.",
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8–10.8 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "ex_heat_shield_upper",
+    "ex_manifold"
+   ],
+   "off": [
+    0.99,
+    0,
+    0.17
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ex_gasket_turbo_inlet": {
+   "name": "Gasket, manifold to turbocharger",
+   "group": "Turbocharger",
+   "what": "Thin square steel gasket with four holes between manifold and turbocharger.",
+   "how": "It has to hold the full pressure in front of the turbine at red heat, which is why it is all steel. A leak here costs boost and whistles.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "ex_manifold",
+    "in_turbo_turbine",
+    "in_turbo_bolts"
+   ]
+  },
+  "ex_gasket_turbo_outlet": {
+   "name": "Gasket, turbocharger to joint pipe",
+   "group": "Turbocharger",
+   "what": "Thin steel gasket with an opening like a kidney.",
+   "how": "The opening is wide enough for two streams: the gas that has driven the turbine and the gas that the wastegate lets past it.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "in_turbo_turbine",
+    "ex_joint_pipe",
+    "in_turbo_studs"
+   ]
+  },
+  "ex_joint_pipe": {
+   "name": "Joint pipe",
+   "group": "Turbocharger",
+   "what": "Short iron elbow behind the turbocharger. It carries the front oxygen sensor and leads down to the front pipe.",
+   "how": "Here the gas of the turbine and the gas from the wastegate come together and turn downwards. The front oxygen sensor sits here, where the gas of all four cylinders is mixed and still hot. Its shape is taken from Mazda's drawing, its size is an estimate.",
+   "off": [
+    0,
+    0.6,
+    -0.8
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "ex_gasket_turbo_outlet",
+    "ex_gasket_manifold_outlet",
+    "ex_joint_nuts",
+    "ex_joint_shield_1",
+    "ex_joint_shield_2",
+    "ex_o2f_body",
+    "ex_front_pipe"
+   ]
+  },
+  "ex_joint_nuts": {
+   "name": "Nuts of the joint pipe",
+   "group": "Turbocharger",
+   "what": "Four nuts on the studs of the turbine housing.",
+   "how": "They press the joint pipe on its gasket. Heat works on them more than on any other nut of the car, so they are renewed whenever they have been loosened.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "in_turbo_studs",
+    "ex_joint_pipe"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "21.6–26.5 N·m",
+     "Mazda 2005 manual"
+    ]
+   ]
+  },
+  "ex_joint_shield_1": {
+   "name": "Joint pipe cover, outer half",
+   "group": "Turbocharger",
+   "what": "Bent sheet over the outer side of the joint pipe.",
+   "how": "It keeps the heat off the washer tank, the brake pipes and the steering shaft beside the pipe.",
+   "off": [
+    1,
+    0,
+    0.1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "ex_joint_pipe",
+    "ex_joint_shield_bolts"
+   ]
+  },
+  "ex_joint_shield_2": {
+   "name": "Joint pipe cover, upper half",
+   "group": "Turbocharger",
+   "what": "Bent sheet over the top of the joint pipe, with a hole for the oxygen sensor.",
+   "how": "Hot air rises, so the wiring and the bulkhead above the pipe need this cover most.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "ex_joint_pipe",
+    "ex_joint_shield_bolts",
+    "ex_o2f_body"
+   ]
+  },
+  "ex_joint_shield_bolts": {
+   "name": "Bolts of the joint pipe covers",
+   "group": "Turbocharger",
+   "what": "Two small bolts, one for each cover.",
+   "how": "They hold the thin sheets at a distance from the hot iron, so that air can pass between cover and pipe.",
+   "off": [
+    0.7,
+    0,
+    0.7
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "ex_joint_shield_1",
+    "ex_joint_shield_2"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "7.8–10.8 N·m",
+     "Mazda 2005 manual"
+    ]
+   ]
+  },
+  "ex_turbo_shield": {
+   "name": "Turbocharger cover",
+   "group": "Turbocharger",
+   "what": "Sheet cover on the outer side of the turbine housing.",
+   "how": "The turbine housing can glow after a fast climb. The cover keeps its heat from the air pipes, the washer tank and the wheel house beside it.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "in_turbo_turbine"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "7.8–10.8 N·m",
+     "Mazda 2005 manual"
+    ]
+   ]
+  },
+  "ex_gasket_manifold_outlet": {
+   "name": "Gasket, joint pipe to front pipe",
+   "group": "Exhaust manifold",
+   "what": "Three-hole gasket with a metal fire ring between the joint pipe and the front pipe.",
+   "how": "The steel ring round the opening takes the hot gas, the softer body fills small unevenness of the flanges. A leak here is heard as a hiss under load.",
+   "with": [
+    "ex_joint_pipe",
+    "ex_front_pipe",
+    "ex_manifold_outlet_nuts"
+   ],
+   "off": [
+    0.202,
+    0.555,
+    -0.807
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_manifold_outlet_nuts": {
+   "name": "Joint pipe outlet studs and nuts",
+   "group": "Exhaust manifold",
+   "what": "Three studs in the flange of the joint pipe with nuts and washers for the front pipe.",
+   "how": "They clamp the front pipe to the joint pipe. The three points always sit flat, even if the flanges are slightly bent by heat.",
+   "with": [
+    "ex_front_pipe",
+    "ex_joint_pipe",
+    "ex_gasket_manifold_outlet"
+   ],
+   "off": [
+    0.202,
+    0.555,
+    -0.807
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ex_front_pipe": {
+   "name": "Front pipe",
+   "group": "Front pipe and catalyst",
+   "what": "Bent steel pipe from the joint pipe behind the turbocharger down to the catalyst. Two half shells of aluminised sheet wrap it over nearly its whole length.",
+   "how": "The turbine has already taken heat out of the gas, and the catalyst only works when it is hot. The air gap between pipe and jacket keeps what is left in the gas, and off the floor above.",
+   "fails": "The jacket rusts at its seams and rattles against the inner pipe.",
+   "with": [
+    "ex_gasket_manifold_outlet",
+    "ex_manifold_outlet_nuts",
+    "ex_gasket_cat_front",
+    "ex_front_pipe_clamp",
+    "ex_joint_pipe"
+   ],
+   "off": [
+    0.0303,
+    -0.9995,
+    0.0091
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ex_o2f_body": {
+   "name": "Oxygen sensor, front: body",
+   "group": "Oxygen sensors",
+   "what": "Steel plug with a thread, a hexagon and a long shell, screwed into the joint pipe behind the turbocharger.",
+   "how": "The shell holds the ceramic finger and leads outside air to the inside of it. Rich gas makes the sensor give close to 1 volt, lean gas close to 0. The engine computer reads it to correct the fuel many times a minute.",
+   "fails": "With age it answers more slowly. Fuel use goes up and the idle hunts.",
+   "specs": [
+    [
+     "Tightening torque",
+     "29–49 N·m",
+     "Mazda 2005 manual"
+    ]
+   ],
+   "with": [
+    "ex_o2f_element",
+    "ex_o2f_heater",
+    "ex_o2f_lead",
+    "ex_o2f_tube",
+    "ex_joint_pipe"
+   ],
+   "wire": [
+    "o2f"
+   ],
+   "off": [
+    0.249,
+    0.2,
+    0.948
+   ],
+   "step": 5,
+   "sure": "photos"
+  }
+ }
+}

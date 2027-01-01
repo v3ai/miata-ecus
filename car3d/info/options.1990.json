@@ -241,6 +241,164 @@
     "br_wheel_rr",
     "br_weight_rr"
    ]
+  },
+  "op_window_crank_l": {
+   "name": "Window crank, left",
+   "group": "Window regulator",
+   "what": "The handle that winds the window up and down by hand in the plain car: a black arm with a ribbed knob that turns in the fingers.",
+   "how": "It sits on the toothed shaft of the window regulator and turns the cable drum directly. The arm gives the hand its leverage. With the window shut the arm has to point forward and up at 45 degrees; that is how the workshop book has it fitted.",
+   "fails": "The knob breaks off, or the teeth inside the boss wear and the handle slips on its shaft.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Position, window shut",
+     "45 degrees forward of upright",
+     "Mazda 1999 manual 09-12"
+    ]
+   ],
+   "ride": "door_l",
+   "with": [
+    "op_window_crank_shaft_l",
+    "op_window_crank_clip_l",
+    "tr_door_card_l"
+   ],
+   "for": [
+    "gl_window_motor_l",
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_armature_l",
+    "tr_window_switch"
+   ]
+  },
+  "op_window_crank_shaft_l": {
+   "name": "Shaft of the window crank, left",
+   "group": "Window regulator",
+   "what": "A short toothed steel shaft that comes through the door card.",
+   "how": "The teeth carry the turning of the handle into the regulator inside the door. The place in the door is read off a photo (1990 to 1993) or estimated (1999, 2000).",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "door_l",
+   "with": [
+    "op_window_crank_l",
+    "gl_regulator_drum_l"
+   ],
+   "for": [
+    "gl_window_motor_l",
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_armature_l"
+   ]
+  },
+  "op_window_crank_clip_l": {
+   "name": "Clip of the window crank, left",
+   "group": "Window regulator",
+   "what": "A bent spring wire that locks the handle on its shaft.",
+   "how": "It is put into the handle first; the handle is then simply pushed on and the wire snaps into a groove. To take the handle off, the wire is pushed out from behind with a cloth or a hook.",
+   "off": [
+    -1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l",
+   "with": [
+    "op_window_crank_l",
+    "op_window_crank_shaft_l"
+   ],
+   "for": [
+    "gl_window_motor_l",
+    "gl_window_motor_wheel_l",
+    "gl_window_motor_armature_l"
+   ]
+  },
+  "op_window_crank_r": {
+   "name": "Window crank, right",
+   "group": "Window regulator",
+   "what": "The handle that winds the window up and down by hand in the plain car: a black arm with a ribbed knob that turns in the fingers.",
+   "how": "It sits on the toothed shaft of the window regulator and turns the cable drum directly. The arm gives the hand its leverage. With the window shut the arm has to point forward and up at 45 degrees; that is how the workshop book has it fitted.",
+   "fails": "The knob breaks off, or the teeth inside the boss wear and the handle slips on its shaft.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Position, window shut",
+     "45 degrees forward of upright",
+     "Mazda 1999 manual 09-12"
+    ]
+   ],
+   "ride": "door_r",
+   "with": [
+    "op_window_crank_shaft_r",
+    "op_window_crank_clip_r",
+    "tr_door_card_r"
+   ],
+   "for": [
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_r",
+    "gl_window_motor_armature_r",
+    "tr_window_switch"
+   ]
+  },
+  "op_window_crank_shaft_r": {
+   "name": "Shaft of the window crank, right",
+   "group": "Window regulator",
+   "what": "A short toothed steel shaft that comes through the door card.",
+   "how": "The teeth carry the turning of the handle into the regulator inside the door. The place in the door is read off a photo (1990 to 1993) or estimated (1999, 2000).",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "door_r",
+   "with": [
+    "op_window_crank_r",
+    "gl_regulator_drum_r"
+   ],
+   "for": [
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_r",
+    "gl_window_motor_armature_r"
+   ]
+  },
+  "op_window_crank_clip_r": {
+   "name": "Clip of the window crank, right",
+   "group": "Window regulator",
+   "what": "A bent spring wire that locks the handle on its shaft.",
+   "how": "It is put into the handle first; the handle is then simply pushed on and the wire snaps into a groove. To take the handle off, the wire is pushed out from behind with a cloth or a hook.",
+   "off": [
+    1.0,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r",
+   "with": [
+    "op_window_crank_r",
+    "op_window_crank_shaft_r"
+   ],
+   "for": [
+    "gl_window_motor_r",
+    "gl_window_motor_wheel_r",
+    "gl_window_motor_armature_r"
+   ]
   }
  }
 }

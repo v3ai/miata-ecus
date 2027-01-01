@@ -1,0 +1,221 @@
+{
+ "years": [
+  1999,
+  2000
+ ],
+ "drop": [],
+ "parts": {
+  "ca_lamp_beam": {
+   "name": "High beam lamp",
+   "group": "Warning lamps",
+   "what": "Bulb and blue sign in a round window left of the tachometer, above the fuel gauge.",
+   "how": "It lies in parallel with the high beam of the headlights and glows blue while they burn or are flashed.",
+   "specs": [],
+   "with": [
+    "ca_cluster_case",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "l_hi"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_lamp_washer": {
+   "name": "Washer lamp window",
+   "group": "Warning lamps",
+   "what": "Bulb and sign in a round window right of the speedometer, above the temperature gauge: a windshield with a spray.",
+   "how": "It warns of low washer fluid in markets where the tank has a level switch. The model has the sign because it is seen on the dial; no wire is drawn to it.",
+   "specs": [],
+   "with": [
+    "ca_cluster_case",
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "ca_tach": {
+   "name": "Tachometer",
+   "group": "Instrument cluster",
+   "what": "The large left dial, black with white figures, 0 to 8 (times 1000 rpm), with a red striped zone from 7 to 8.",
+   "how": "It counts the ignition pulses that come from the coil unit and shows them as engine speed. Two crossed coils turn the needle. No strong spring pulls it back, so it may stop a little above zero with the key off. The air bag, headlight lid and HOLD signs are in the lower part of its face.",
+   "specs": [
+    [
+     "Red zone",
+     "7000–8000 rpm",
+     "dial of 1999 cars, photos"
+    ],
+    [
+     "Resistance of each coil",
+     "136–184 Ω",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "ca_tach_needle",
+    "ca_cluster_circuit"
+   ],
+   "wire": [
+    "gauges"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos"
+  },
+  "ca_cluster_mask": {
+   "name": "Cluster front plate",
+   "group": "Instrument cluster",
+   "what": "Black plate with the openings for the five dials and the warning lamps.",
+   "how": "Each dial sits at the bottom of a short funnel with a thin black ring. The 2000 special edition already had white dials with bright rings, as all cars from 2001 on; the model shows the usual black ones of 1999 and 2000.",
+   "with": [
+    "ca_cluster_lens",
+    "ca_cluster_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "photos"
+  },
+  "ca_console": {
+   "name": "Centre console",
+   "group": "Console",
+   "what": "One long part from the centre panel to the end of the box: opening round the gear lever, ash tray, window switches, lid with the box below it. On the driver's side it is cut in for the parking brake.",
+   "how": "The ash tray and the window switches are taken out first and the gear knob is unscrewed. Then one screw under the ash tray, two in the bottom of the box and one at each side of the front are undone, and the console is lifted.",
+   "specs": [
+    [
+     "Height of its top",
+     "about 0.53 m beside the gear lever, 0.56 m at the lid",
+     "photos solved together, +-10 mm"
+    ]
+   ],
+   "with": [
+    "ca_console_screws",
+    "ca_console_lid",
+    "ca_cup_holder",
+    "ca_ash_tray",
+    "ca_shift_plate"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "measured"
+  },
+  "ca_console_screws": {
+   "name": "Console screws",
+   "group": "Console",
+   "what": "One screw under the ash tray, two in the box, one at each side of the front.",
+   "how": "The three from above go into the tunnel; the front one is hidden under the ash tray. The two at the front sides go into small brackets.",
+   "with": [
+    "ca_console",
+    "ca_console_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "ca_cup_holder": {
+   "name": "Cup holder",
+   "group": "Console",
+   "what": "A round place at the front of the box under the lid, with a plastic arm round it.",
+   "how": "The lid has to be open to use it. The arm lies round the cup and swings up when a longer thing has to fit into the box. From 2001 the console has two cup places of its own in front of the lid.",
+   "specs": [],
+   "with": [
+    "ca_console",
+    "ca_console_lid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_ash_tray": {
+   "name": "Ash tray",
+   "group": "Console",
+   "what": "Steel bucket behind the gear lever.",
+   "how": "It hangs in the console under its lid and is lifted out to be emptied. Below it is one of the screws of the console.",
+   "specs": [
+    [
+     "Sold for",
+     "1999–2000",
+     "dealer of used parts, photos"
+    ]
+   ],
+   "with": [
+    "ca_console",
+    "ca_ash_tray_lid",
+    "ca_ash_tray_bulb"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "ca_ash_tray_lid": {
+   "name": "Ash tray lid",
+   "group": "Console",
+   "what": "Flat black lid with a ribbed grip at its rear edge.",
+   "how": "It lies level with the console and tips up at the front. Closed, it looks like a plain panel between the gear lever and the window switches.",
+   "with": [
+    "ca_ash_tray",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "ca_ash_tray_bulb": {
+   "name": "Bulb for the ash tray",
+   "group": "Console",
+   "what": "Small bulb in a clip under the console, in front of the ash tray.",
+   "how": "It lights the ash tray through a slot in the wall when the parking lamps are on.",
+   "with": [
+    "ca_ash_tray",
+    "ca_console"
+   ],
+   "wire": [
+    "ill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 8,
+   "sure": "estimate"
+  }
+ }
+}

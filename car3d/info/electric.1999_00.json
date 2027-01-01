@@ -1,0 +1,5122 @@
+{
+ "parts": {
+  "el_cfb_body": {
+   "name": "Cabin fuse block",
+   "group": "Fuses and relays",
+   "what": "The fuse block under the left end of the dash.",
+   "how": "It has 22 numbered places; 17 are used on the car shown here. Door locks, the better sound system and an extra fan use some of the others. Many circuits that shared a fuse before have their own now, for example each headlight.",
+   "with": [
+    "el_cfb_cover"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "22",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Water from a leaking windscreen or top runs down the pillar beside it and turns its contacts green."
+  },
+  "el_ecu_header": {
+   "name": "ECU header",
+   "group": "Computers",
+   "what": "The green connector on the edge of the board, with three bays.",
+   "how": "Bay 1 has 22 pins, bay 2 has 16 and bay 3 has 26: 64 in all. Pins are named by bay and letter: 3W is letter W in bay 3 and works injector 1.",
+   "with": [
+    "el_ecu_board",
+    "el_p_ecu_1",
+    "el_p_ecu_2",
+    "el_p_ecu_3"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "64",
+     "Mazda 2000 wiring diagram, section B-1"
+    ]
+   ]
+  },
+  "el_ecu_lid": {
+   "name": "ECU lid",
+   "group": "Computers",
+   "what": "The side of the engine computer with its number label.",
+   "how": "The number on the label tells which car the software is for: a computer from another year, gearbox or state may fit the plugs and still run badly.",
+   "with": [
+    "el_ecu_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "specs": [
+    [
+     "Number",
+     "BP4W 18 881C (1999, manual gearbox); BP5R later",
+     "photographs of used computers"
+    ]
+   ]
+  },
+  "el_f_ac": {
+   "name": "A/C fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The A/C fuse in the cabin fuse block, place 5.",
+   "how": "Live with the key on. Feeds the A/C controls and the coil of the blower relay. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the blower, the A/C and the rear window heater. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_bagi": {
+   "name": "A/B fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The A/B fuse in the cabin fuse block, place 22.",
+   "how": "Live with the key on. Feeds only the air bag computer. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the air bags; the AIR BAG lamp lights. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_blow": {
+   "name": "BLOWER fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The BLOWER fuse in the main fuse block.",
+   "how": "Always live. Feeds the blower motor through its relay. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: the fan of heater and A/C. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_btn": {
+   "name": "BTN1 fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The BTN1 fuse in the main fuse block.",
+   "how": "Always live. Feeds the ROOM, DEFOG and TAIL fuses in the cabin. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: interior light, clock, parking and tail lights, the test socket. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_btn2": {
+   "name": "BTN2 fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The BTN2 fuse in the main fuse block.",
+   "how": "Always live. Feeds the HAZARD fuse and that of the door locks. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: the hazard lights and the door locks. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_cfan": {
+   "name": "FAN fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The FAN fuse in the main fuse block.",
+   "how": "Always live. Feeds both fans at the radiator and the compressor clutch through their relays. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: both radiator fans and the A/C compressor. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_cig": {
+   "name": "CIGAR fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The CIGAR fuse in the cabin fuse block, place 18.",
+   "how": "Live in ACC and ON. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the cigarette lighter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_defog": {
+   "name": "DEFOG fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The DEFOG fuse in the cabin fuse block, place 4.",
+   "how": "Always live. Feeds the heater in the rear window through its relay. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the rear window heater. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_eng": {
+   "name": "ENGINE fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The ENGINE fuse in the cabin fuse block, place 13.",
+   "how": "Live with the key on. Feeds the ignition coils, the coil of the main relay and the oxygen sensor heaters. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the ignition: the engine does not start. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_fog": {
+   "name": "F.FOG fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The F.FOG fuse in the cabin fuse block, place 10.",
+   "how": "Always live. Feeds the front fog lights through their relay. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the front fog lights. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_haz": {
+   "name": "HAZARD fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The HAZARD fuse in the cabin fuse block, place 9.",
+   "how": "Always live. Feeds the flasher when the hazard button is in. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the hazard lights. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_head": {
+   "name": "HEAD fuse, 40 A",
+   "group": "Fuses and relays",
+   "what": "The HEAD fuse in the main fuse block.",
+   "how": "Always live. Feeds the headlight relay and the fuse of the fog lights. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "40 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: both headlights and the fog lights. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_hlh": {
+   "name": "HEAD LH fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The HEAD LH fuse in the cabin fuse block, place 17.",
+   "how": "Live with the headlights on. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the left headlight. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_hrh": {
+   "name": "HEAD RH fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The HEAD RH fuse in the cabin fuse block, place 14.",
+   "how": "Live with the headlights on. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the right headlight. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_igk": {
+   "name": "IG KEY fuse, 40 A",
+   "group": "Fuses and relays",
+   "what": "The IG KEY fuse in the main fuse block.",
+   "how": "Always live. Feeds the ignition switch, and through it all that works with the key. The thin metal strip melts when more than 40 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "40 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: all that works only with the key on. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_inj": {
+   "name": "FUEL INJ fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The FUEL INJ fuse in the main fuse block.",
+   "how": "Always live. Feeds the main relay’s contact and the ECU. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: the ECU, the injectors, the fuel pump: the engine does not start. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_main": {
+   "name": "MAIN fuse, 80 A",
+   "group": "Fuses and relays",
+   "what": "The MAIN fuse in the main fuse block.",
+   "how": "Everything except the starter hangs on it. The alternator’s current passes it on the way to the battery. The thin metal strip melts when more than 80 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "80 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: everything in the car except the starter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_met": {
+   "name": "METER fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The METER fuse in the cabin fuse block, place 16.",
+   "how": "Live with the key on. Feeds the cluster, the reversing lights and the cruise switch. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the gauges and warning lamps, the reversing lights. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_pw": {
+   "name": "P.WIND fuse, 30 A",
+   "group": "Fuses and relays",
+   "what": "The P.WIND fuse in the cabin fuse block, place 7.",
+   "how": "Live with the key on. Feeds the two window motors. The thin metal strip melts when more than 30 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "30 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: both power windows. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_rad": {
+   "name": "RADIO fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The RADIO fuse in the cabin fuse block, place 21.",
+   "how": "Live in ACC and ON. Feeds the radio and the mirror motors. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: radio and mirrors. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_room": {
+   "name": "ROOM fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ROOM fuse in the cabin fuse block, place 1.",
+   "how": "Always live. Feeds the interior light, the clock, the memories of radio and ECU and the test socket. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: interior light, clock, test socket. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_stop": {
+   "name": "STOP fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The STOP fuse in the main fuse block.",
+   "how": "Always live. Feeds the brake light switch and the horn relay. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: brake lights, horn and cruise control. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_sts": {
+   "name": "ST SIG fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ST SIG fuse in the cabin fuse block, place 8.",
+   "how": "Live only while cranking. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the cranking signal; the car drives as before. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_tail": {
+   "name": "TAIL fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The TAIL fuse in the cabin fuse block, place 6.",
+   "how": "Always live. Feeds parking, tail and dash lights through their relay. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: parking lights, tail lights, dash lighting. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_turn": {
+   "name": "TURN fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The TURN fuse in the cabin fuse block, place 19.",
+   "how": "Live with the key on. Feeds the flasher through the hazard switch. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: the turn signals. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_f_wip": {
+   "name": "WIPER fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The WIPER fuse in the cabin fuse block, place 2.",
+   "how": "Live with the key on. Feeds wipers and washer. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, connector X-04"
+    ]
+   ],
+   "fails": "Blown, these go dead: wipers and washer. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_ground_1": {
+   "name": "Ground point 1",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the radiator support, at the right front of the engine bay.",
+   "how": "The black wires of these pieces end here: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump, ABS hydraulic unit. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    0.287,
+    0.958
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_2": {
+   "name": "Ground point 2",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the radiator support, at the left front of the engine bay.",
+   "how": "The black wires of these pieces end here: diagnosis box, left front turn and parking lamp, left front marker, left fog light, washer pump of cars with ABS. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    0.287,
+    0.958
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_3": {
+   "name": "Ground point 3",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals behind the left side of the dash.",
+   "how": "The black wires of these pieces end here: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, fog light relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit, brake fluid level switch, seat belt buckle switch. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_4": {
+   "name": "Ground point 4",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the right side wall behind the dash.",
+   "how": "The black wires of these pieces end here: main fuse block, neutral switch, reversing light switch, A/C amplifier, wiper motor, ABS computer. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_5": {
+   "name": "Ground point 5",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the intake manifold, at the rear of the engine.",
+   "how": "The black wires of these pieces end here: ECU, airflow meter, cam sensor, crank sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, radiator fan. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_ground_9": {
+   "name": "Ground point 9",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals in the middle of the trunk’s rear wall.",
+   "how": "The black wires of these pieces end here: fuel pump and level sender, left rear lamp, left licence plate lamp, right rear lamp, right licence plate lamp, high brake light, trunk light, trunk light switch, power antenna. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_label_vacuum": {
+   "name": "Vacuum hose label",
+   "group": "Labels",
+   "what": "A plan of the vacuum hoses, under the hood.",
+   "how": "It shows which thin hose goes where: solenoid valves (TSV), boost sensor, purge valve, vacuum chamber, PCV valve and brake servo. When a hose has come off, this plan is the quickest help.",
+   "with": [
+    "bd_hood_frame",
+    "el_label_emission"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "hood"
+  },
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 160 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_em": {
+   "name": "Emission harness, to the ECU: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness EM.",
+   "how": "It holds 57 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_fl": {
+   "name": "Front harness, left side of the engine bay: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
+   "how": "It holds 28 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_fr": {
+   "name": "Front harness, right side of the engine bay: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
+   "how": "It holds 67 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_inj": {
+   "name": "Emission harness, engine: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness EM.",
+   "how": "It holds 40 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_ins": {
+   "name": "Instrument panel harness: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness IN.",
+   "how": "It holds 62 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_rear": {
+   "name": "Rear harness, cabin: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 21 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_sill": {
+   "name": "Front harness, along the left sill: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 22 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 16 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_p_acr": {
+   "name": "A/C relay plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: A/C relay.",
+   "how": "Wires in it: blue with a yellow stripe, black with a red stripe, pink, blue with a black stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "el_r_ac"
+   ],
+   "off": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_bagsw": {
+   "name": "Switch for the passenger’s air bag plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: switch for the passenger’s air bag.",
+   "how": "Wires in it: black, black with a yellow stripe, light green with a black stripe, light green. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_switch_airbag"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_bagu": {
+   "name": "Air bag computer plug",
+   "group": "Plugs",
+   "what": "The blue plug of the harness for: air bag computer.",
+   "how": "Wires in it: black, blue with a white stripe, brown, black with a white stripe, yellow with a black stripe, yellow with a red stripe, red with a black stripe, yellow, yellow with a green stripe, light green with a black stripe, light green. Press the tab and pull at the housing, never at the wires.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_boost": {
+   "name": "Boost sensor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: boost sensor.",
+   "how": "Wires in it: grey, black with a red stripe, light green with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_boost_sensor"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cam": {
+   "name": "Cam sensor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: cam sensor.",
+   "how": "Wires in it: white with a red stripe, black, grey with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "hd_cam_sensor"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cfan2r": {
+   "name": "Second fan relay plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: second fan relay.",
+   "how": "Wires in it: blue with a yellow stripe, light green with a black stripe, black with a white stripe, blue with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "el_r_cfan2"
+   ],
+   "off": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cfanr": {
+   "name": "Radiator fan relay plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: radiator fan relay.",
+   "how": "Wires in it: yellow, blue with a yellow stripe, black with a white stripe, red with a green stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "el_r_cfan"
+   ],
+   "off": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_clock": {
+   "name": "Clock spring plug",
+   "group": "Plugs",
+   "what": "The yellow plug of the harness for: clock spring: horn and driver’s air bag.",
+   "how": "Wires in it: black, green with an orange stripe, yellow with a black stripe, yellow with a red stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_clock_spring"
+   ],
+   "off": [
+    0.0,
+    -0.975,
+    -0.221
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cluster": {
+   "name": "Instrument cluster, left plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: instrument cluster, left.",
+   "how": "Wires in it: red, black, white with a red stripe, black with a yellow stripe, blue with a red stripe, green with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    -0.929,
+    -0.37
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cluster2": {
+   "name": "Instrument cluster, middle plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: instrument cluster, middle.",
+   "how": "Wires in it: black, blue with a white stripe, brown with a yellow stripe, brown with a black stripe, white with a blue stripe, yellow, orange, green with an orange stripe, violet, white with a black stripe, violet with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    -0.929,
+    -0.37
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cluster3": {
+   "name": "Instrument cluster, right plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: instrument cluster, right.",
+   "how": "Wires in it: brown, pink with a black stripe, blue with a yellow stripe, brown with a red stripe, grey with a red stripe, blue with an orange stripe, yellow with a red stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_cluster_circuit"
+   ],
+   "off": [
+    0.0,
+    -0.929,
+    -0.37
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_clutch": {
+   "name": "A/C compressor clutch plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: A/C compressor clutch.",
+   "how": "Wires in it: black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "co_ac_clutch_lead"
+   ],
+   "off": [
+    0.291,
+    -0.389,
+    0.874
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_coil14": {
+   "name": "Ignition coil, cylinders 1 and 4 plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: ignition coil, cylinders 1 and 4.",
+   "how": "Wires in it: black, black with a white stripe, brown with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_coil_14"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_coil23": {
+   "name": "Ignition coil, cylinders 2 and 3 plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: ignition coil, cylinders 2 and 3.",
+   "how": "Wires in it: black, black with a white stripe, brown. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_coil_23"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_combo": {
+   "name": "Light and turn switch plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: light and turn switch (Mazda’s number: D-03).",
+   "how": "Wires in it: white, red, black, orange, red with a white stripe, red with a yellow stripe, green with a black stripe, light green, green with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_switch_light"
+   ],
+   "off": [
+    0.0,
+    -0.933,
+    -0.361
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_combow": {
+   "name": "Wiper switch plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: wiper switch.",
+   "how": "Wires in it: black, blue with a red stripe, blue, blue with a white stripe, blue with a yellow stripe, blue with an orange stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "ca_switch_wiper"
+   ],
+   "off": [
+    0.0,
+    -0.933,
+    -0.361
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_crank": {
+   "name": "Crank sensor plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: crank sensor.",
+   "how": "Wires in it: white with a red stripe, black, grey with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "bk_crank_sensor"
+   ],
+   "off": [
+    0.67,
+    -0.55,
+    0.5
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_cruise": {
+   "name": "Cruise control unit plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: cruise control unit.",
+   "how": "Wires in it: black, green, brown with a white stripe, brown with a yellow stripe, red with a white stripe, green with an orange stripe, white with a black stripe, pink, blue, green with a yellow stripe, green with a black stripe, pink with a black stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_dlc": {
+   "name": "Diagnosis box plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: diagnosis box.",
+   "how": "Wires in it: black, white with a green stripe, white with a blue stripe, black with a white stripe, light green, green with a white stripe, green with an orange stripe, brown with a yellow stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_ecu_1": {
+   "name": "ECU plug 1",
+   "group": "Plugs",
+   "what": "Harness plug 1 of the engine computer, 22 places.",
+   "how": "It belongs to the front harness: supply, lamps, fans and alternator. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "with": [
+    "el_ecu_header"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "22",
+     "Mazda 2000 wiring diagram, connector B1-01"
+    ]
+   ]
+  },
+  "el_p_ecu_2": {
+   "name": "ECU plug 2",
+   "group": "Plugs",
+   "what": "Harness plug 2 of the engine computer, 16 places.",
+   "how": "It belongs to the emission harness: the sensors and valves on the engine. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "with": [
+    "el_ecu_header"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "16",
+     "Mazda 2000 wiring diagram, connector B1-01"
+    ]
+   ]
+  },
+  "el_p_ecu_3": {
+   "name": "ECU plug 3",
+   "group": "Plugs",
+   "what": "Harness plug 3 of the engine computer, 26 places.",
+   "how": "It belongs to the emission harness: the sensors and valves on the engine. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "with": [
+    "el_ecu_header"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "26",
+     "Mazda 2000 wiring diagram, connector B1-01"
+    ]
+   ]
+  },
+  "el_p_egr": {
+   "name": "EGR step motor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: EGR step motor.",
+   "how": "Wires in it: white with a red stripe, violet, white with a green stripe, pink with a black stripe, pink. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_egr_motor"
+   ],
+   "off": [
+    -0.8,
+    0.6,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_fog_l": {
+   "name": "Left fog light plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: left fog light.",
+   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_fog_bulb_l"
+   ],
+   "off": [
+    0.0,
+    0.981,
+    0.196
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_fog_r": {
+   "name": "Right fog light plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: right fog light.",
+   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_fog_bulb_r"
+   ],
+   "off": [
+    0.0,
+    0.981,
+    0.196
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_fogr": {
+   "name": "Fog light relay plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: fog light relay.",
+   "how": "Wires in it: black, red with a green stripe, orange, pink with a blue stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "el_r_fog"
+   ],
+   "off": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_head_l": {
+   "name": "Left headlight plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: left headlight (Mazda’s number: E1-01).",
+   "how": "Wires in it: white, red with a yellow stripe, red. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_head_bulb_l"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_head_r": {
+   "name": "Right headlight plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: right headlight (Mazda’s number: E1-02).",
+   "how": "Wires in it: white, green, red. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_head_bulb_r"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_maf": {
+   "name": "Airflow meter plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: airflow meter.",
+   "how": "Wires in it: white with a red stripe, black, light green with a black stripe, black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_maf_cover"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_o2f": {
+   "name": "Front oxygen sensor plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: front oxygen sensor.",
+   "how": "Wires in it: black with a white stripe, violet with a yellow stripe, blue, black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_o2f_lead"
+   ],
+   "off": [
+    0.0,
+    -0.406,
+    0.914
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_o2r": {
+   "name": "Rear oxygen sensor plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: rear oxygen sensor.",
+   "how": "Wires in it: black with a white stripe, red with a yellow stripe, red, black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_o2r_lead"
+   ],
+   "off": [
+    -0.301,
+    -0.954,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_pumpr": {
+   "name": "Fuel pump relay plug",
+   "group": "Plugs",
+   "what": "The yellow plug of the harness for: fuel pump relay.",
+   "how": "Wires in it: red with a blue stripe, white with a blue stripe, light green. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "el_r_pump"
+   ],
+   "off": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_purge": {
+   "name": "Purge valve plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: purge valve.",
+   "how": "Wires in it: white with a red stripe, brown with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_purge"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_sw_clutch": {
+   "name": "Clutch switch plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: clutch switch.",
+   "how": "Wires in it: black, brown with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "br_switch_clutch"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_tail_l": {
+   "name": "Left rear lamp plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: left rear lamp.",
+   "how": "Wires in it: black, green, red with a yellow stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_rear_lead_l"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_tail_r": {
+   "name": "Right rear lamp plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: right rear lamp.",
+   "how": "Wires in it: black, green, red with a yellow stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_rear_lead_r"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_vics": {
+   "name": "Intake runner solenoid plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: intake runner solenoid.",
+   "how": "Wires in it: white with a red stripe, white with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "in_vics_solenoid"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_w_ab_1": {
+   "name": "Air bag supply wire, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START, behind the A/B fuse. It feeds only the air bag computer. In this harness it reaches: cabin fuse block, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/W",
+   "from": "Cabin fuse block",
+   "to": "Air bag computer, front harness, branch to the ABS computer"
+  },
+  "el_w_abl_1": {
+   "name": "Air bag lamp wire, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the front harness, behind the dash.",
+   "how": "The air bag computer lights its lamp through it. In this harness it reaches: air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR",
+   "from": "Air bag computer",
+   "to": "instrument panel harness"
+  },
+  "el_w_abl_2": {
+   "name": "Air bag lamp wire, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the instrument panel harness.",
+   "how": "The air bag computer lights its lamp through it. In this harness it reaches: instrument cluster, right.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR",
+   "from": "Instrument cluster, right",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_acc2_2": {
+   "name": "A/C clutch wire, black with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Black with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Live while the compressor’s magnetic clutch is engaged. In this harness it reaches: A/C relay.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "A/C relay",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_acc2_3": {
+   "name": "A/C clutch wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live while the compressor’s magnetic clutch is engaged. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_acc2_4": {
+   "name": "A/C clutch wire, black with a red stripe",
+   "group": "Wiring: engine",
+   "what": "Black with a red stripe wire in the emission harness, engine.",
+   "how": "Live while the compressor’s magnetic clutch is engaged. In this harness it reaches: A/C compressor clutch.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "A/C compressor clutch",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_acc2_5": {
+   "name": "A/C clutch wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the emission harness, to the ECU.",
+   "how": "Live while the compressor’s magnetic clutch is engaged. Here it only passes through, from the emission harness, engine to the front harness, behind the dash.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "emission harness, engine",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_bagk_1": {
+   "name": "Air bag diagnosis wire, red with a black stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a black stripe wire in the front harness, left side of the engine bay.",
+   "how": "Brings the fault codes of the air bag computer to the diagnosis box. In this harness it reaches: diagnosis box.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Diagnosis box",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_bagk_2": {
+   "name": "Air bag diagnosis wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the front harness, behind the dash.",
+   "how": "Brings the fault codes of the air bag computer to the diagnosis box. In this harness it reaches: air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Air bag computer",
+   "to": "front harness, left side of the engine bay"
+  },
+  "el_w_bags1_1": {
+   "name": "Air bag switch wire, light green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a black stripe wire in the front harness, behind the dash.",
+   "how": "The switch with the key in the dash tells the air bag computer through it whether the passenger’s bag may fire. In this harness it reaches: air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG/B",
+   "from": "Air bag computer",
+   "to": "instrument panel harness"
+  },
+  "el_w_bags1_2": {
+   "name": "Air bag switch wire, light green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a black stripe wire in the instrument panel harness.",
+   "how": "The switch with the key in the dash tells the air bag computer through it whether the passenger’s bag may fire. Here it only passes through, from the front harness, behind the dash to the front harness, console branch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG/B",
+   "from": "front harness, behind the dash",
+   "to": "front harness, console branch"
+  },
+  "el_w_bags1_3": {
+   "name": "Air bag switch wire, light green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a black stripe wire in the front harness, console branch.",
+   "how": "The switch with the key in the dash tells the air bag computer through it whether the passenger’s bag may fire. In this harness it reaches: switch for the passenger’s air bag.",
+   "with": [
+    "el_loom_con"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "LG/B",
+   "from": "Switch for the passenger’s air bag",
+   "to": "instrument panel harness"
+  },
+  "el_w_bags2_1": {
+   "name": "Air bag switch wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, behind the dash.",
+   "how": "The second wire of the air bag switch; the computer checks both, so a broken wire cannot be taken for “off”. In this harness it reaches: air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Air bag computer",
+   "to": "instrument panel harness"
+  },
+  "el_w_bags2_2": {
+   "name": "Air bag switch wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the instrument panel harness.",
+   "how": "The second wire of the air bag switch; the computer checks both, so a broken wire cannot be taken for “off”. Here it only passes through, from the front harness, behind the dash to the front harness, console branch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "front harness, behind the dash",
+   "to": "front harness, console branch"
+  },
+  "el_w_bags2_3": {
+   "name": "Air bag switch wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, console branch.",
+   "how": "The second wire of the air bag switch; the computer checks both, so a broken wire cannot be taken for “off”. In this harness it reaches: switch for the passenger’s air bag.",
+   "with": [
+    "el_loom_con"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Switch for the passenger’s air bag",
+   "to": "instrument panel harness"
+  },
+  "el_w_brk_1": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: brake light switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G",
+   "from": "Brake light switch",
+   "to": "Cruise control unit, emission harness, to the ECU, front harness, along the left sill, front harness, branch to the ABS computer"
+  },
+  "el_w_bsts_1": {
+   "name": "Boost sensor signal wire, grey",
+   "group": "Wiring: engine",
+   "what": "Grey wire in the emission harness, engine.",
+   "how": "The pressure in the intake manifold, or that of the open air while the solenoid beside it switches over. The ECU checks the EGR valve with it. In this harness it reaches: boost sensor.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "GY",
+   "from": "Boost sensor",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_bsts_2": {
+   "name": "Boost sensor signal wire, grey",
+   "group": "Wiring: dash",
+   "what": "Grey wire in the emission harness, to the ECU.",
+   "how": "The pressure in the intake manifold, or that of the open air while the solenoid beside it switches over. The ECU checks the EGR valve with it. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "GY",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_btn_1": {
+   "name": "After the BTN 1 fuse wire, light green with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Light green with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Always live. Feeds the ROOM, DEFOG and TAIL fuses in the cabin. In this harness it reaches: main fuse block.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "Main fuse block",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_btn_2": {
+   "name": "After the BTN 1 fuse wire, light green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a red stripe wire in the front harness, behind the dash.",
+   "how": "Always live. Feeds the ROOM, DEFOG and TAIL fuses in the cabin. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_bwl_2": {
+   "name": "Brake warning lamp wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the parking brake or by a low brake fluid level. Lights the BRAKE lamp. Here it only passes through, from the front harness, left side of the engine bay to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "front harness, left side of the engine bay",
+   "to": "instrument panel harness"
+  },
+  "el_w_cam_1": {
+   "name": "Cam sensor signal wire, grey with a blue stripe",
+   "group": "Wiring: engine",
+   "what": "Grey with a blue stripe wire in the emission harness, engine.",
+   "how": "Pulses from the cam sensor. They tell the ECU which cylinder comes next. In this harness it reaches: cam sensor.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "GY/L",
+   "from": "Cam sensor",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_cam_2": {
+   "name": "Cam sensor signal wire, grey with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Grey with a blue stripe wire in the emission harness, to the ECU.",
+   "how": "Pulses from the cam sensor. They tell the ECU which cylinder comes next. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "GY/L",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_cfan_1": {
+   "name": "Fan supply wire, blue with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Blue with a yellow stripe wires in the front harness, right side of the engine bay.",
+   "how": "Always live, behind the FAN fuse. Waits at the contacts of three relays: both fans and the compressor clutch. In this harness it reaches: main fuse block, radiator fan relay, second fan relay, A/C relay.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "Main fuse block",
+   "to": "Radiator fan relay, Second fan relay, A/C relay"
+  },
+  "el_w_clu_1": {
+   "name": "Clutch switch wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: clutch switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR/W",
+   "from": "Clutch switch",
+   "to": "Cruise control unit, emission harness, to the ECU"
+  },
+  "el_w_clu_2": {
+   "name": "Clutch switch wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the emission harness, to the ECU.",
+   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_crk_1": {
+   "name": "Crank sensor signal wire, grey with a red stripe",
+   "group": "Wiring: engine",
+   "what": "Grey with a red stripe wire in the emission harness, engine.",
+   "how": "Pulses from the sensor at the crank pulley. The ECU times spark and fuel by them. In this harness it reaches: crank sensor.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "GY/R",
+   "from": "Crank sensor",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_crk_2": {
+   "name": "Crank sensor signal wire, grey with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Grey with a red stripe wire in the emission harness, to the ECU.",
+   "how": "Pulses from the sensor at the crank pulley. The ECU times spark and fuel by them. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "GY/R",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_crzc_1": {
+   "name": "Cruise buttons wire, red with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a white stripe wire in the front harness, behind the dash.",
+   "how": "From the lever of the cruise control at the steering wheel. Each position puts another resistance to ground. In this harness it reaches: light and turn switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/W",
+   "from": "Light and turn switch",
+   "to": "Cruise control unit"
+  },
+  "el_w_egr1_1": {
+   "name": "EGR motor coil 1 wire, violet",
+   "group": "Wiring: engine",
+   "what": "Violet wire in the emission harness, engine.",
+   "how": "The ECU grounds the four coils of the EGR valve’s motor one after the other; each change turns the motor a small step. In this harness it reaches: EGR step motor.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "V",
+   "from": "EGR step motor",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_egr1_2": {
+   "name": "EGR motor coil 1 wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds the four coils of the EGR valve’s motor one after the other; each change turns the motor a small step. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "V",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_eng_2": {
+   "name": "Engine supply wire, black with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START, behind the ENGINE fuse. Pulls in the main relay, and feeds the ignition coils, the heaters of the oxygen sensors and the coils of the fan relays. In this harness it reaches: cabin fuse block, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/W",
+   "from": "Cabin fuse block",
+   "to": "Air bag computer, front harness, right side of the engine bay, emission harness, to the ECU, front harness, left side of the engine bay"
+  },
+  "el_w_fanc_1": {
+   "name": "Radiator fan relay, ECU side wire, red with a green stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a green stripe wire in the front harness, right side of the engine bay.",
+   "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. In this harness it reaches: radiator fan relay.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "Radiator fan relay",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_fanc_2": {
+   "name": "Radiator fan relay, ECU side wire, red with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a green stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_fanc_3": {
+   "name": "Radiator fan relay, ECU side wire, red with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a green stripe wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_flo_1": {
+   "name": "Flasher output wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the front harness, behind the dash.",
+   "how": "The flasher switches it on and off, about 85 times a minute. The turn switch sends it to one side, the hazard switch to both. In this harness it reaches: light and turn switch, flasher unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "O",
+   "from": "Light and turn switch",
+   "to": "Flasher unit, instrument panel harness"
+  },
+  "el_w_fog_1": {
+   "name": "Fog lights wire, orange",
+   "group": "Wiring: engine bay",
+   "what": "Orange wire in the front harness, left side of the engine bay.",
+   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: left fog light.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "Left fog light",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_fog_2": {
+   "name": "Fog lights wire, orange",
+   "group": "Wiring: engine bay",
+   "what": "Orange wire in the front harness, right side of the engine bay.",
+   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: right fog light.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "Right fog light",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_fog_3": {
+   "name": "Fog lights wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the front harness, behind the dash.",
+   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: fog light relay.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "O",
+   "from": "Fog light relay",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+  },
+  "el_w_fogf_1": {
+   "name": "Fog light supply wire, red with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a green stripe wire in the front harness, behind the dash.",
+   "how": "Always live, behind the F.FOG fuse. Waits at the relay of the front fog lights; only on cars that have them. In this harness it reaches: cabin fuse block, fog light relay.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "Cabin fuse block",
+   "to": "Fog light relay"
+  },
+  "el_w_fpc_1": {
+   "name": "Pump relay, ECU side wire, light green",
+   "group": "Wiring: engine bay",
+   "what": "Light green wire in the front harness, left side of the engine bay.",
+   "how": "The ECU grounds it to close the fuel pump relay: for a moment at key-on, then as long as the engine turns. In this harness it reaches: diagnosis box.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Diagnosis box",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_fpc_2": {
+   "name": "Pump relay, ECU side wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to close the fuel pump relay: for a moment at key-on, then as long as the engine turns. In this harness it reaches: fuel pump relay.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Fuel pump relay",
+   "to": "emission harness, to the ECU, front harness, left side of the engine bay"
+  },
+  "el_w_fpc_3": {
+   "name": "Pump relay, ECU side wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to close the fuel pump relay: for a moment at key-on, then as long as the engine turns. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_g1_3": {
+   "name": "Ground wires to point 1, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, right side of the engine bay.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Second fan",
+   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Right fog light, Washer pump, ground point 1"
+  },
+  "el_w_g2_3": {
+   "name": "Ground wires to point 2, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, left side of the engine bay.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker, left fog light.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Diagnosis box",
+   "to": "Left front turn and parking lamp, Left front marker, Left fog light, ground point 2"
+  },
+  "el_w_g3_4": {
+   "name": "Ground wires to point 3, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, fog light relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Cabin fuse block",
+   "to": "Starter interlock switch, Ignition switch, Key-in switch, Blower relay, Fog light relay, Clutch switch, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
+  },
+  "el_w_g4_1": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, on the right side wall behind the dash. In this harness they reach: A/C amplifier.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "color": "B",
+   "from": "A/C amplifier",
+   "to": "ground point 4, front harness, right side of the engine bay, front harness, along the firewall, front harness, branch to the ABS computer"
+  },
+  "el_w_g5_1": {
+   "name": "Ground wires to point 5, black",
+   "group": "Wiring: engine",
+   "what": "Black wires in the emission harness, engine.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 5, on the intake manifold, at the rear of the engine. In this harness they reach: airflow meter, cam sensor, crank sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, radiator fan.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Airflow meter",
+   "to": "Cam sensor, Crank sensor, Ignition coil, cylinders 1 and 4, Ignition coil, cylinders 2 and 3, Radiator fan, ground point 5, emission harness, to the ECU"
+  },
+  "el_w_g9_1": {
+   "name": "Ground wires to point 9, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the rear harness, trunk.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 9, in the middle of the trunk’s rear wall. In this harness they reach: left rear lamp, right rear lamp, trunk light, trunk light switch, power antenna.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Left rear lamp",
+   "to": "Right rear lamp, Trunk light, Trunk light switch, Power antenna, ground point 9, rear harness, cabin, high brake light wires on the boot lid"
+  },
+  "el_w_head_2": {
+   "name": "Headlight supply wire, red with a black stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a black stripe wire in the front harness, right side of the engine bay.",
+   "how": "Always live. Feeds the headlight relay and the fuse of the front fog lights. In this harness it reaches: main fuse block, headlight relay.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Main fuse block",
+   "to": "Headlight relay, front harness, behind the dash"
+  },
+  "el_w_head_3": {
+   "name": "Headlight supply wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the front harness, behind the dash.",
+   "how": "Always live. Feeds the headlight relay and the fuse of the front fog lights. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_hi_1": {
+   "name": "High beam wire, white",
+   "group": "Wiring: engine bay",
+   "what": "White wire in the front harness, left side of the engine bay.",
+   "how": "The light switch grounds it for the high beams and while flashing. In this harness it reaches: left headlight.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "W",
+   "from": "Left headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hi_3": {
+   "name": "High beam wire, white",
+   "group": "Wiring: engine bay",
+   "what": "White wire in the front harness, right side of the engine bay.",
+   "how": "The light switch grounds it for the high beams and while flashing. In this harness it reaches: right headlight.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "W",
+   "from": "Right headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hi_5": {
+   "name": "High beam wire, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, behind the dash.",
+   "how": "The light switch grounds it for the high beams and while flashing. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W",
+   "from": "Light and turn switch",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+  },
+  "el_w_hlc_2": {
+   "name": "Headlight relay, switch side wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "The light switch grounds it at the second click. It pulls in the headlight relay. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Light and turn switch",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_hll_1": {
+   "name": "Left headlight supply wire, red with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a yellow stripe wire in the front harness, left side of the engine bay.",
+   "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: left headlight.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Left headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hll_2": {
+   "name": "Left headlight supply wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Cabin fuse block",
+   "to": "front harness, left side of the engine bay, instrument panel harness"
+  },
+  "el_w_hll_3": {
+   "name": "Left headlight supply wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the instrument panel harness.",
+   "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: fog light switch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Fog light switch",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hrl_1": {
+   "name": "Right headlight supply wire, green",
+   "group": "Wiring: engine bay",
+   "what": "Green wire in the front harness, right side of the engine bay.",
+   "how": "Live with the headlights on, behind the HEAD RH fuse. In this harness it reaches: right headlight.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "G",
+   "from": "Right headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hrl_2": {
+   "name": "Right headlight supply wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "Live with the headlights on, behind the HEAD RH fuse. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_igt1_1": {
+   "name": "Coil trigger 1 wire, brown with a yellow stripe",
+   "group": "Wiring: engine",
+   "what": "Brown with a yellow stripe wire in the emission harness, engine.",
+   "how": "The trigger for the coil of cylinders 1 and 4. The ECU sends a 5 volt pulse, the igniter in the coil does the switching. In this harness it reaches: ignition coil, cylinders 1 and 4.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "BR/Y",
+   "from": "Ignition coil, cylinders 1 and 4",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_igt1_2": {
+   "name": "Coil trigger 1 wire, brown with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a yellow stripe wire in the emission harness, to the ECU.",
+   "how": "The trigger for the coil of cylinders 1 and 4. The ECU sends a 5 volt pulse, the igniter in the coil does the switching. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/Y",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_igt2_1": {
+   "name": "Coil trigger 2 wire, brown",
+   "group": "Wiring: engine",
+   "what": "Brown wire in the emission harness, engine.",
+   "how": "The trigger for the coil of cylinders 2 and 3. In this harness it reaches: ignition coil, cylinders 2 and 3.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "BR",
+   "from": "Ignition coil, cylinders 2 and 3",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_igt2_2": {
+   "name": "Coil trigger 2 wire, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the emission harness, to the ECU.",
+   "how": "The trigger for the coil of cylinders 2 and 3. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_injf_2": {
+   "name": "Fuel injection supply wire, green with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Green with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Live all the time, behind the FUEL INJ fuse. It feeds the main relay’s contact, and tells the ECU the battery voltage. In this harness it reaches: main fuse block.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "G/R",
+   "from": "Main fuse block",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_injf_4": {
+   "name": "Fuel injection supply wire, green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live all the time, behind the FUEL INJ fuse. It feeds the main relay’s contact, and tells the ECU the battery voltage. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_injf_5": {
+   "name": "Fuel injection supply wire, green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a red stripe wire in the emission harness, to the ECU.",
+   "how": "Live all the time, behind the FUEL INJ fuse. It feeds the main relay’s contact, and tells the ECU the battery voltage. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "G/R",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_int_1": {
+   "name": "Door switches wire, white with a red stripe",
+   "group": "Wiring: dash",
+   "what": "White with a red stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by either door switch. Lights the interior light; with the key still in the lock the buzzer in the cluster sounds. Here it only passes through, from the front harness, along the left sill to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/R",
+   "from": "front harness, along the left sill",
+   "to": "interior light harness, instrument panel harness"
+  },
+  "el_w_kln_2": {
+   "name": "Diagnosis line wire, green with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a white stripe wire in the front harness, behind the dash.",
+   "how": "The diagnosis data line (K-line) to the 16-pin plug under the dash and to the box in the engine bay. Here it only passes through, from the emission harness, to the ECU to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G/W",
+   "from": "emission harness, to the ECU",
+   "to": "front harness, left side of the engine bay, instrument panel harness"
+  },
+  "el_w_lo_1": {
+   "name": "Low beam wire, red",
+   "group": "Wiring: engine bay",
+   "what": "Red wire in the front harness, left side of the engine bay.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: left headlight.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R",
+   "from": "Left headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_lo_3": {
+   "name": "Low beam wire, red",
+   "group": "Wiring: engine bay",
+   "what": "Red wire in the front harness, right side of the engine bay.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: right headlight.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R",
+   "from": "Right headlight",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_lo_5": {
+   "name": "Low beam wire, red",
+   "group": "Wiring: dash",
+   "what": "Red wire in the front harness, behind the dash.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R",
+   "from": "Light and turn switch",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay, instrument panel harness"
+  },
+  "el_w_lo_6": {
+   "name": "Low beam wire, red",
+   "group": "Wiring: dash",
+   "what": "Red wire in the instrument panel harness.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: fog light switch, instrument cluster, left.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R",
+   "from": "Fog light switch",
+   "to": "Instrument cluster, left, front harness, behind the dash"
+  },
+  "el_w_mafs_1": {
+   "name": "Airflow signal wire, light green with a black stripe",
+   "group": "Wiring: engine",
+   "what": "Light green with a black stripe wire in the emission harness, engine.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws. In this harness it reaches: airflow meter.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "LG/B",
+   "from": "Airflow meter",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_mafs_2": {
+   "name": "Airflow signal wire, light green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a black stripe wire in the emission harness, to the ECU.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG/B",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_met_5": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START. Feeds the cluster, the reversing lights, the cruise switch and the switch for the passenger’s air bag. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/Y",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay, instrument panel harness"
+  },
+  "el_w_mr2_2": {
+   "name": "Main relay output wire, white with a red stripe",
+   "group": "Wiring: engine",
+   "what": "White with a red stripe wires in the emission harness, engine.",
+   "how": "Live while the main relay is closed. Feeds the ECU, the cam and crank sensors, the airflow meter and the valves on the engine: if it is dead, nothing in the engine bay moves. In this harness it reaches: airflow meter, cam sensor, crank sensor, purge valve, boost sensor solenoid, EGR step motor, intake runner solenoid.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "W/R",
+   "from": "Airflow meter",
+   "to": "Cam sensor, Crank sensor, Purge valve, Boost sensor solenoid, EGR step motor, Intake runner solenoid, emission harness, to the ECU"
+  },
+  "el_w_o2fh_1": {
+   "name": "Front oxygen sensor heater wire, violet with a yellow stripe",
+   "group": "Wiring: engine",
+   "what": "Violet with a yellow stripe wire in the emission harness, engine.",
+   "how": "The ground side of the front oxygen sensor’s heater, switched by the ECU. In this harness it reaches: front oxygen sensor.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "V/Y",
+   "from": "Front oxygen sensor",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_o2fh_2": {
+   "name": "Front oxygen sensor heater wire, violet with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Violet with a yellow stripe wire in the emission harness, to the ECU.",
+   "how": "The ground side of the front oxygen sensor’s heater, switched by the ECU. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "V/Y",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_o2rh_1": {
+   "name": "Rear oxygen sensor heater wire, red with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a yellow stripe wire in the front harness, right side of the engine bay.",
+   "how": "The ground side of the rear oxygen sensor’s heater, switched by the ECU. Here it only passes through, from the front harness, behind the dash to the engine harness.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "front harness, behind the dash",
+   "to": "engine harness"
+  },
+  "el_w_o2rh_2": {
+   "name": "Rear oxygen sensor heater wire, red with a yellow stripe",
+   "group": "Wiring: engine",
+   "what": "Red with a yellow stripe wire in the engine harness.",
+   "how": "The ground side of the rear oxygen sensor’s heater, switched by the ECU. Here it only passes through, from the front harness, right side of the engine bay to the engine harness, tunnel and battery.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "engine harness, tunnel and battery"
+  },
+  "el_w_o2rh_3": {
+   "name": "Rear oxygen sensor heater wire, red with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Red with a yellow stripe wire in the engine harness, tunnel and battery.",
+   "how": "The ground side of the rear oxygen sensor’s heater, switched by the ECU. In this harness it reaches: rear oxygen sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Rear oxygen sensor",
+   "to": "engine harness"
+  },
+  "el_w_o2rh_4": {
+   "name": "Rear oxygen sensor heater wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "The ground side of the rear oxygen sensor’s heater, switched by the ECU. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_o2rh_5": {
+   "name": "Rear oxygen sensor heater wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the emission harness, to the ECU.",
+   "how": "The ground side of the rear oxygen sensor’s heater, switched by the ECU. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_prg_1": {
+   "name": "Purge valve wire, brown with a red stripe",
+   "group": "Wiring: engine",
+   "what": "Brown with a red stripe wire in the emission harness, engine.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. In this harness it reaches: purge valve.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "Purge valve",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_prg_2": {
+   "name": "Purge valve wire, brown with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a red stripe wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_room_1": {
+   "name": "Always-on supply wire, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
+   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: cabin fuse block, key-in switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/R",
+   "from": "Cabin fuse block",
+   "to": "Key-in switch, emission harness, to the ECU, front harness, along the left sill, interior light harness, instrument panel harness"
+  },
+  "el_w_stsg_1": {
+   "name": "Cranking signal wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the front harness, behind the dash.",
+   "how": "Live while the starter turns, behind the ST SIG fuse. The cluster uses it for the test of its lamps. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "V",
+   "from": "Cabin fuse block",
+   "to": "instrument panel harness"
+  },
+  "el_w_stsg_2": {
+   "name": "Cranking signal wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the instrument panel harness.",
+   "how": "Live while the starter turns, behind the ST SIG fuse. The cluster uses it for the test of its lamps. In this harness it reaches: instrument cluster, middle.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "V",
+   "from": "Instrument cluster, middle",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_tach_1": {
+   "name": "Tachometer wire, white with a black stripe",
+   "group": "Wiring: dash",
+   "what": "White with a black stripe wire in the front harness, behind the dash.",
+   "how": "The engine speed for the tachometer and the cruise unit. In this harness it reaches: cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/B",
+   "from": "Cruise control unit",
+   "to": "emission harness, to the ECU, instrument panel harness"
+  },
+  "el_w_tach_2": {
+   "name": "Tachometer wire, white with a black stripe",
+   "group": "Wiring: dash",
+   "what": "White with a black stripe wire in the instrument panel harness.",
+   "how": "The engine speed for the tachometer and the cruise unit. In this harness it reaches: instrument cluster, middle.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/B",
+   "from": "Instrument cluster, middle",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_tach_3": {
+   "name": "Tachometer wire, white with a black stripe",
+   "group": "Wiring: dash",
+   "what": "White with a black stripe wire in the emission harness, to the ECU.",
+   "how": "The engine speed for the tachometer and the cruise unit. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_tl_2": {
+   "name": "Left turn wire, green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a black stripe wire in the front harness, behind the dash.",
+   "how": "Live in the rhythm of the flasher while the left turn signal or the hazard lights are on. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G/B",
+   "from": "Light and turn switch",
+   "to": "front harness, left side of the engine bay, front harness, along the left sill, instrument panel harness"
+  },
+  "el_w_tnsc_2": {
+   "name": "Light switch, first click wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, behind the dash.",
+   "how": "The light switch grounds it at the first click. It pulls in the relay of the parking lights. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Light and turn switch",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_tr_2": {
+   "name": "Right turn wire, green with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live in the rhythm of the flasher while the right turn signal or the hazard lights are on. In this harness it reaches: light and turn switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G/W",
+   "from": "Light and turn switch",
+   "to": "front harness, right side of the engine bay, front harness, along the left sill, instrument panel harness"
+  },
+  "el_w_vics_1": {
+   "name": "Intake runner solenoid wire, white with a blue stripe",
+   "group": "Wiring: engine",
+   "what": "White with a blue stripe wire in the emission harness, engine.",
+   "how": "The ECU grounds it to open the flaps between the long and the short intake runners at high engine speed. In this harness it reaches: intake runner solenoid.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "W/L",
+   "from": "Intake runner solenoid",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_vics_2": {
+   "name": "Intake runner solenoid wire, white with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "White with a blue stripe wire in the emission harness, to the ECU.",
+   "how": "The ECU grounds it to open the flaps between the long and the short intake runners at high engine speed. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/L",
+   "from": "ECU",
+   "to": "emission harness, engine"
+  },
+  "el_w_whi_2": {
+   "name": "Wiper, high wire, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live while the wipers run at high speed. In this harness it reaches: wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/R",
+   "from": "Wiper switch",
+   "to": "front harness, along the firewall"
+  },
+  "el_w_wip_3": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the front harness, behind the dash.",
+   "how": "Live in ON. Feeds the wipers, and the washer through the wiper switch. In this harness it reaches: cabin fuse block, wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L",
+   "from": "Cabin fuse block",
+   "to": "Wiper switch, front harness, along the firewall"
+  },
+  "el_w_wlo_2": {
+   "name": "Wiper, low wire, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live while the wipers run at low speed or in intervals. In this harness it reaches: wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/W",
+   "from": "Wiper switch",
+   "to": "front harness, along the firewall"
+  },
+  "el_w_wpk_2": {
+   "name": "Wiper park switch wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "From the park switch in the wiper motor. It keeps the wipers running until the blades lie flat. In this harness it reaches: wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "Wiper switch",
+   "to": "front harness, along the firewall"
+  },
+  "el_w_wsh_2": {
+   "name": "Washer wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "Live while the washer runs. In this harness it reaches: wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/O",
+   "from": "Wiper switch",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+  },
+  "el_x_x24": {
+   "name": "Harness connector X-08",
+   "group": "Plugs",
+   "what": "A connector with 34 places. It joins the front harness and the rear harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.0,
+    0.927,
+    -0.374
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "34",
+     "Mazda 2000 wiring diagram, connector list"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x26": {
+   "name": "Harness connector X-12",
+   "group": "Plugs",
+   "what": "A connector with 16 places. It joins the front harness and the left door harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    -1.0,
+    -0.011,
+    -0.007
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "16",
+     "Mazda 2000 wiring diagram, connector list"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x28": {
+   "name": "Harness connector X-13",
+   "group": "Plugs",
+   "what": "A connector with 16 places. It joins the front harness and the right door harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    -1.0,
+    0.011,
+    0.007
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "16",
+     "Mazda 2000 wiring diagram, connector list"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "op_abs_branch_f2": {
+   "name": "Front harness, branch to the ABS computer: branches",
+   "group": "Harness covers",
+   "what": "The taped branches that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 7,
+   "sure": "estimate"
+  },
+  "op_abs_fuse": {
+   "name": "ABS fuse, 20 A",
+   "group": "Fuses and relays",
+   "what": "The ABS fuse in the main fuse block.",
+   "how": "Always live. Feeds the valves of the anti-lock brakes; only on cars that have them. The thin metal strip melts when more than 20 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rating",
+     "20 A",
+     "Mazda 2000 wiring diagram, fuse table"
+    ]
+   ],
+   "fails": "Blown, these go dead: the anti-lock function: the ABS lamp lights and the brakes work as on a car without it. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "op_abs_p_abshu": {
+   "name": "ABS hydraulic unit plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: ABS hydraulic unit.",
+   "how": "Wires in it: white with a red stripe, green, black, red with a yellow stripe, blue with an orange stripe, violet, red with a blue stripe, yellow with a black stripe, light green with a red stripe, yellow with a red stripe, yellow with a green stripe, brown, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "op_abs_cover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "op_abs_p_abssrr": {
+   "name": "Right rear wheel speed sensor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: right rear wheel speed sensor.",
+   "how": "Wires in it: blue, blue with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "op_abs_sensor_rr"
+   ],
+   "off": [
+    0.0,
+    0.196,
+    0.981
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "op_abs_p_absu": {
+   "name": "ABS computer plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: ABS computer.",
+   "how": "Wires in it: black, blue with a white stripe, white with a green stripe, white with a blue stripe, pink with a black stripe, green, red, white, orange, yellow, red with a yellow stripe, blue with an orange stripe, brown with a red stripe, light green, blue, blue with a yellow stripe, violet, red with a blue stripe, yellow with a black stripe, light green with a red stripe, yellow with a red stripe, yellow with a green stripe, brown, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "op_abs_ecu"
+   ],
+   "off": [
+    0.0,
+    0.707,
+    -0.707
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "op_abs_w_ab_1": {
+   "name": "Air bag supply wire, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
+   "how": "Live in ON and START, behind the A/B fuse. It feeds only the air bag computer. In this harness it reaches: cabin fuse block, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/W",
+   "from": "Cabin fuse block",
+   "to": "Air bag computer, front harness, branch to the ABS computer"
+  },
+  "op_abs_w_ab_2": {
+   "name": "Air bag supply wire, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Live in ON and START, behind the A/B fuse. It feeds only the air bag computer. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L/W",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfl1_2": {
+   "name": "ABS wire wire, red",
+   "group": "Wiring: dash",
+   "what": "Red wire in the front harness, behind the dash.",
+   "how": "Left front wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abfl1_3": {
+   "name": "ABS wire wire, red",
+   "group": "Wiring: dash",
+   "what": "Red wire in the front harness, branch to the ABS computer.",
+   "how": "Left front wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfl2_2": {
+   "name": "ABS wire wire, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, behind the dash.",
+   "how": "The return of the left front wheel speed sensor. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abfl2_3": {
+   "name": "ABS wire wire, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, branch to the ABS computer.",
+   "how": "The return of the left front wheel speed sensor. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfr1_1": {
+   "name": "ABS wire wire, orange",
+   "group": "Wiring: engine bay",
+   "what": "Orange wire in the front harness, right side of the engine bay.",
+   "how": "Right front wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: right front wheel speed sensor.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "Right front wheel speed sensor",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfr1_2": {
+   "name": "ABS wire wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the front harness, behind the dash.",
+   "how": "Right front wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "O",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abfr1_3": {
+   "name": "ABS wire wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the front harness, branch to the ABS computer.",
+   "how": "Right front wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "O",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfr2_1": {
+   "name": "ABS wire wire, yellow",
+   "group": "Wiring: engine bay",
+   "what": "Yellow wire in the front harness, right side of the engine bay.",
+   "how": "The return of the right front wheel speed sensor. In this harness it reaches: right front wheel speed sensor.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "Y",
+   "from": "Right front wheel speed sensor",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abfr2_2": {
+   "name": "ABS wire wire, yellow",
+   "group": "Wiring: dash",
+   "what": "Yellow wire in the front harness, behind the dash.",
+   "how": "The return of the right front wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abfr2_3": {
+   "name": "ABS wire wire, yellow",
+   "group": "Wiring: dash",
+   "what": "Yellow wire in the front harness, branch to the ABS computer.",
+   "how": "The return of the right front wheel speed sensor. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abpm_1": {
+   "name": "ABS pump feedback wire, red with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a yellow stripe wire in the front harness, right side of the engine bay.",
+   "how": "Shows the ABS computer whether the pump gets its current. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abpm_2": {
+   "name": "ABS pump feedback wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Shows the ABS computer whether the pump gets its current. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abpm_3": {
+   "name": "ABS pump feedback wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Shows the ABS computer whether the pump gets its current. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abpr_1": {
+   "name": "ABS pump relay wire, blue with an orange stripe",
+   "group": "Wiring: engine bay",
+   "what": "Blue with an orange stripe wire in the front harness, right side of the engine bay.",
+   "how": "Pulls in the relay of the pump motor. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "L/O",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abpr_2": {
+   "name": "ABS pump relay wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "Pulls in the relay of the pump motor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/O",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abpr_3": {
+   "name": "ABS pump relay wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Pulls in the relay of the pump motor. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L/O",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrl1_1": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a red stripe wire in the front harness, behind the dash.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, along the left sill to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "front harness, along the left sill",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abrl1_2": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the rear harness, cabin.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, along the left sill to the rear harness, trunk.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "front harness, along the left sill",
+   "to": "rear harness, trunk"
+  },
+  "op_abs_w_abrl1_3": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the rear harness, trunk.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "Left rear wheel speed sensor",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrl1_4": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a red stripe wire in the front harness, along the left sill.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrl1_5": {
+   "name": "ABS wire wire, brown with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a red stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Left rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR/R",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrl2_1": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, behind the dash.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the front harness, along the left sill to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG",
+   "from": "front harness, along the left sill",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abrl2_2": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the rear harness, cabin.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the front harness, along the left sill to the rear harness, trunk.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "front harness, along the left sill",
+   "to": "rear harness, trunk"
+  },
+  "op_abs_w_abrl2_3": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the rear harness, trunk.",
+   "how": "The return of the left rear wheel speed sensor. In this harness it reaches: left rear wheel speed sensor.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "color": "LG",
+   "from": "Left rear wheel speed sensor",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrl2_4": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the front harness, along the left sill.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrl2_5": {
+   "name": "ABS wire wire, light green",
+   "group": "Wiring: dash",
+   "what": "Light green wire in the front harness, branch to the ABS computer.",
+   "how": "The return of the left rear wheel speed sensor. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrr1_1": {
+   "name": "ABS wire wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the front harness, behind the dash.",
+   "how": "Right rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, along the left sill to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L",
+   "from": "front harness, along the left sill",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abrr1_2": {
+   "name": "ABS wire wire, blue",
+   "group": "Wiring: floor and rear",
+   "what": "Blue wire in the rear harness, cabin.",
+   "how": "Right rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: right rear wheel speed sensor.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L",
+   "from": "Right rear wheel speed sensor",
+   "to": "front harness, along the left sill"
+  },
+  "op_abs_w_abrr1_3": {
+   "name": "ABS wire wire, blue",
+   "group": "Wiring: floor and rear",
+   "what": "Blue wire in the front harness, along the left sill.",
+   "how": "Right rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrr1_4": {
+   "name": "ABS wire wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the front harness, branch to the ABS computer.",
+   "how": "Right rear wheel. The wheel speed sensor makes a small alternating voltage; its frequency follows the speed of the wheel. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrr2_1": {
+   "name": "ABS wire wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "The return of the right rear wheel speed sensor. Here it only passes through, from the front harness, along the left sill to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "front harness, along the left sill",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abrr2_2": {
+   "name": "ABS wire wire, blue with a yellow stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a yellow stripe wire in the rear harness, cabin.",
+   "how": "The return of the right rear wheel speed sensor. In this harness it reaches: right rear wheel speed sensor.",
+   "with": [
+    "el_loom_rear"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "Right rear wheel speed sensor",
+   "to": "front harness, along the left sill"
+  },
+  "op_abs_w_abrr2_3": {
+   "name": "ABS wire wire, blue with a yellow stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a yellow stripe wire in the front harness, along the left sill.",
+   "how": "The return of the right rear wheel speed sensor. Here it only passes through, from the front harness, behind the dash to the rear harness, cabin.",
+   "with": [
+    "el_loom_sill"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "front harness, behind the dash",
+   "to": "rear harness, cabin"
+  },
+  "op_abs_w_abrr2_4": {
+   "name": "ABS wire wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, branch to the ABS computer.",
+   "how": "The return of the right rear wheel speed sensor. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "L/Y",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrs_1": {
+   "name": "ABS relay supply wire, violet",
+   "group": "Wiring: engine bay",
+   "what": "Violet wire in the front harness, right side of the engine bay.",
+   "how": "The common supply of the two relay coils, from the ABS computer. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "V",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abrs_2": {
+   "name": "ABS relay supply wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the front harness, behind the dash.",
+   "how": "The common supply of the two relay coils, from the ABS computer. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "V",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abrs_3": {
+   "name": "ABS relay supply wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the front harness, branch to the ABS computer.",
+   "how": "The common supply of the two relay coils, from the ABS computer. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "V",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absd2_1": {
+   "name": "ABS diagnosis wire, white with a blue stripe",
+   "group": "Wiring: engine bay",
+   "what": "White with a blue stripe wire in the front harness, left side of the engine bay.",
+   "how": "The second diagnosis wire between the ABS computer and the diagnosis box. In this harness it reaches: diagnosis box.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "W/L",
+   "from": "Diagnosis box",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absd2_2": {
+   "name": "ABS diagnosis wire, white with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "White with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The second diagnosis wire between the ABS computer and the diagnosis box. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/L",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_absd2_3": {
+   "name": "ABS diagnosis wire, white with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "White with a blue stripe wire in the front harness, branch to the ABS computer.",
+   "how": "The second diagnosis wire between the ABS computer and the diagnosis box. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/L",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absd_1": {
+   "name": "ABS diagnosis wire, white with a green stripe",
+   "group": "Wiring: engine bay",
+   "what": "White with a green stripe wire in the front harness, left side of the engine bay.",
+   "how": "To the diagnosis box in the engine bay. Grounded there, it makes the ABS lamp blink the fault codes. In this harness it reaches: diagnosis box.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "W/G",
+   "from": "Diagnosis box",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absd_2": {
+   "name": "ABS diagnosis wire, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, behind the dash.",
+   "how": "To the diagnosis box in the engine bay. Grounded there, it makes the ABS lamp blink the fault codes. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/G",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_absd_3": {
+   "name": "ABS diagnosis wire, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, branch to the ABS computer.",
+   "how": "To the diagnosis box in the engine bay. Grounded there, it makes the ABS lamp blink the fault codes. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "W/G",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absf_1": {
+   "name": "ABS valve supply wire, green",
+   "group": "Wiring: engine bay",
+   "what": "Green wire in the front harness, right side of the engine bay.",
+   "how": "Always live, behind the ABS fuse. It feeds the valves of the ABS through their relay. In this harness it reaches: main fuse block, ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "G",
+   "from": "Main fuse block",
+   "to": "ABS hydraulic unit"
+  },
+  "op_abs_w_absl_1": {
+   "name": "ABS lamp wire, pink with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Pink with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ABS computer grounds it to light the ABS lamp in the cluster: after the start for a test, and as long as it has found a fault. Here it only passes through, from the instrument panel harness to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "P/B",
+   "from": "instrument panel harness",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_absl_2": {
+   "name": "ABS lamp wire, pink with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Pink with a black stripe wire in the instrument panel harness.",
+   "how": "The ABS computer grounds it to light the ABS lamp in the cluster: after the start for a test, and as long as it has found a fault. In this harness it reaches: instrument cluster, right.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "P/B",
+   "from": "Instrument cluster, right",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absl_3": {
+   "name": "ABS lamp wire, pink with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Pink with a black stripe wire in the front harness, branch to the ABS computer.",
+   "how": "The ABS computer grounds it to light the ABS lamp in the cluster: after the start for a test, and as long as it has found a fault. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "P/B",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_absm_1": {
+   "name": "ABS pump supply wire, white with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "White with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Always live, through a fusible link of its own. It feeds the pump motor of the ABS. In this harness it reaches: main fuse block, ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "W/R",
+   "from": "Main fuse block",
+   "to": "ABS hydraulic unit"
+  },
+  "op_abs_w_abv1_1": {
+   "name": "ABS valve wire wire, red with a blue stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a blue stripe wire in the front harness, right side of the engine bay.",
+   "how": "Inlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/L",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv1_2": {
+   "name": "ABS valve wire wire, red with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a blue stripe wire in the front harness, behind the dash.",
+   "how": "Inlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "R/L",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv1_3": {
+   "name": "ABS valve wire wire, red with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a blue stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Inlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/L",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv2_1": {
+   "name": "ABS valve wire wire, yellow with a black stripe",
+   "group": "Wiring: engine bay",
+   "what": "Yellow with a black stripe wire in the front harness, right side of the engine bay.",
+   "how": "Outlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv2_2": {
+   "name": "ABS valve wire wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, behind the dash.",
+   "how": "Outlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv2_3": {
+   "name": "ABS valve wire wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Outlet valve of the right front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/B",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv3_1": {
+   "name": "ABS valve wire wire, light green with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Light green with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Inlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv3_2": {
+   "name": "ABS valve wire wire, light green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a red stripe wire in the front harness, behind the dash.",
+   "how": "Inlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv3_3": {
+   "name": "ABS valve wire wire, light green with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Light green with a red stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Inlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "LG/R",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv4_1": {
+   "name": "ABS valve wire wire, yellow with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Yellow with a red stripe wire in the front harness, right side of the engine bay.",
+   "how": "Outlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "Y/R",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv4_2": {
+   "name": "ABS valve wire wire, yellow with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a red stripe wire in the front harness, behind the dash.",
+   "how": "Outlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "Y/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv4_3": {
+   "name": "ABS valve wire wire, yellow with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a red stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Outlet valve of the left front brake. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/R",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv5_1": {
+   "name": "ABS valve wire wire, yellow with a green stripe",
+   "group": "Wiring: engine bay",
+   "what": "Yellow with a green stripe wire in the front harness, right side of the engine bay.",
+   "how": "Inlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "Y/G",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv5_2": {
+   "name": "ABS valve wire wire, yellow with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a green stripe wire in the front harness, behind the dash.",
+   "how": "Inlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to hold the pressure. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "Y/G",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv5_3": {
+   "name": "ABS valve wire wire, yellow with a green stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a green stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Inlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to hold the pressure. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "Y/G",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv6_1": {
+   "name": "ABS valve wire wire, brown",
+   "group": "Wiring: engine bay",
+   "what": "Brown wire in the front harness, right side of the engine bay.",
+   "how": "Outlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "BR",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abv6_2": {
+   "name": "ABS valve wire wire, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the front harness, behind the dash.",
+   "how": "Outlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to let pressure off. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abv6_3": {
+   "name": "ABS valve wire wire, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the front harness, branch to the ABS computer.",
+   "how": "Outlet valve of both rear brakes. The ABS computer grounds it for a few thousandths of a second to let pressure off. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "BR",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abvr_1": {
+   "name": "ABS valve relay wire, black with a blue stripe",
+   "group": "Wiring: engine bay",
+   "what": "Black with a blue stripe wire in the front harness, right side of the engine bay.",
+   "how": "Pulls in the relay that feeds the valves. In this harness it reaches: ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "B/L",
+   "from": "ABS hydraulic unit",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_abvr_2": {
+   "name": "ABS valve relay wire, black with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a blue stripe wire in the front harness, behind the dash.",
+   "how": "Pulls in the relay that feeds the valves. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ABS computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/L",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ABS computer"
+  },
+  "op_abs_w_abvr_3": {
+   "name": "ABS valve relay wire, black with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a blue stripe wire in the front harness, branch to the ABS computer.",
+   "how": "Pulls in the relay that feeds the valves. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "B/L",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_brk_1": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: brake light switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "G",
+   "from": "Brake light switch",
+   "to": "Cruise control unit, emission harness, to the ECU, front harness, along the left sill, front harness, branch to the ABS computer"
+  },
+  "op_abs_w_brk_2": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, branch to the ABS computer.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "G",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_g1_1": {
+   "name": "Ground wires to point 1, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, right side of the engine bay.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump, ABS hydraulic unit.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Second fan",
+   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Right fog light, Washer pump, ABS hydraulic unit, ground point 1"
+  },
+  "op_abs_w_g2_1": {
+   "name": "Ground wires to point 2, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, left side of the engine bay.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker, left fog light, washer pump of cars with ABS.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Diagnosis box",
+   "to": "Left front turn and parking lamp, Left front marker, Left fog light, Washer pump of cars with ABS, ground point 2"
+  },
+  "op_abs_w_g4_1": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, on the right side wall behind the dash. In this harness they reach: A/C amplifier.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "color": "B",
+   "from": "A/C amplifier",
+   "to": "ground point 4, front harness, right side of the engine bay, front harness, along the firewall, front harness, branch to the ABS computer"
+  },
+  "op_abs_w_g4_2": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, branch to the ABS computer.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, on the right side wall behind the dash. In this harness they reach: ABS computer.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "color": "B",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "op_abs_w_wsh_2": {
+   "name": "Washer wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "Live while the washer runs. In this harness it reaches: wiper switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "L/O",
+   "from": "Wiper switch",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+  }
+ },
+ "drop": [
+  "el_f_adf",
+  "el_p_ecu_4",
+  "el_w_adf_1",
+  "el_w_hi_6"
+ ],
+ "years": [
+  1999,
+  2000
+ ]
+}

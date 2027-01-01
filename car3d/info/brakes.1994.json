@@ -326,7 +326,7 @@
     "br_abssensor_rr",
     "br_abs_body"
    ],
-   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The drawing shows it behind the passenger seat; the exact spot, its size and its feet are estimated here.",
+   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The exact spot, its size and its feet are estimated here.",
    "specs": [
     [
      "Place",
@@ -447,6 +447,42 @@
      "Mazda 1990 manual"
     ]
    ]
+  },
+  "br_abs_armature": {
+   "name": "Pump motor armature with eccentric",
+   "group": "ABS",
+   "what": "The turning part of the motor: iron core, copper windings, commutator and shaft with an eccentric.",
+   "how": "Brushes feed current to the copper commutator, which switches from winding to winding as it turns, so the force always acts the same way round. The eccentric at the end of the shaft pushes the two pump pistons in turn.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_motor",
+    "br_abs_pumppistons"
+   ],
+   "fails": "Worn brushes: the motor does not start.",
+   "wire": [
+    "absp"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.434,
+     0.2415,
+     0.61
+    ]
+   }
   }
  }
 }

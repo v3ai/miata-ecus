@@ -1,0 +1,1567 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [],
+ "parts": {
+  "br_wheel_fl": {
+   "name": "Alloy road wheel, front left",
+   "group": "Road wheels",
+   "what": "A light alloy wheel with five slim spokes that reach over the edge of the rim, each with a hollow line down the middle. It is the wheel of the turbo car of 2004. Four nuts clamp it to the hub.",
+   "how": "The wheel is cast in one piece: rim, five slim spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fl",
+    "br_lugnuts_fl",
+    "br_disc_fl",
+    "su_hub_fl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "17 x 7 JJ",
+     "press information 2004"
+    ],
+    [
+     "Offset",
+     "40 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.7075,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_tyre_fl": {
+   "name": "Tyre, front left",
+   "group": "Road wheels",
+   "what": "A radial tyre 205/40 R17, the size that belongs to this wheel. Its tread and print are drawn after the tyre of 1996.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_fl",
+    "br_valve_fl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "205/40R17 80W",
+     "press information 2004"
+    ]
+   ],
+   "ride": "br_wheel_fl"
+  },
+  "br_cap_fl": {
+   "name": "Centre cap, front left",
+   "group": "Road wheels",
+   "what": "A round plate over the hub with holes for the nuts, four small screws and the maker’s sign. It carries the winged sign that the maker uses since 1998.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fl"
+  },
+  "br_valve_fl": {
+   "name": "Tyre valve, front left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fl",
+    "br_tyre_fl"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_fl"
+  },
+  "br_wheel_fr": {
+   "name": "Alloy road wheel, front right",
+   "group": "Road wheels",
+   "what": "A light alloy wheel with five slim spokes that reach over the edge of the rim, each with a hollow line down the middle. It is the wheel of the turbo car of 2004. Four nuts clamp it to the hub.",
+   "how": "The wheel is cast in one piece: rim, five slim spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_fr",
+    "br_lugnuts_fr",
+    "br_disc_fr",
+    "su_hub_fr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "17 x 7 JJ",
+     "press information 2004"
+    ],
+    [
+     "Offset",
+     "40 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.7075,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_tyre_fr": {
+   "name": "Tyre, front right",
+   "group": "Road wheels",
+   "what": "A radial tyre 205/40 R17, the size that belongs to this wheel. Its tread and print are drawn after the tyre of 1996.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_fr",
+    "br_valve_fr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "205/40R17 80W",
+     "press information 2004"
+    ]
+   ],
+   "ride": "br_wheel_fr"
+  },
+  "br_cap_fr": {
+   "name": "Centre cap, front right",
+   "group": "Road wheels",
+   "what": "A round plate over the hub with holes for the nuts, four small screws and the maker’s sign. It carries the winged sign that the maker uses since 1998.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_fr"
+  },
+  "br_valve_fr": {
+   "name": "Tyre valve, front right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_fr",
+    "br_tyre_fr"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_fr"
+  },
+  "br_wheel_rl": {
+   "name": "Alloy road wheel, rear left",
+   "group": "Road wheels",
+   "what": "A light alloy wheel with five slim spokes that reach over the edge of the rim, each with a hollow line down the middle. It is the wheel of the turbo car of 2004. Four nuts clamp it to the hub.",
+   "how": "The wheel is cast in one piece: rim, five slim spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rl",
+    "br_lugnuts_rl",
+    "br_disc_rl",
+    "su_hub_rl"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "17 x 7 JJ",
+     "press information 2004"
+    ],
+    [
+     "Offset",
+     "40 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.72,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_tyre_rl": {
+   "name": "Tyre, rear left",
+   "group": "Road wheels",
+   "what": "A radial tyre 205/40 R17, the size that belongs to this wheel. Its tread and print are drawn after the tyre of 1996.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_rl",
+    "br_valve_rl"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "205/40R17 80W",
+     "press information 2004"
+    ]
+   ],
+   "ride": "br_wheel_rl"
+  },
+  "br_cap_rl": {
+   "name": "Centre cap, rear left",
+   "group": "Road wheels",
+   "what": "A round plate over the hub with holes for the nuts, four small screws and the maker’s sign. It carries the winged sign that the maker uses since 1998.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rl"
+  },
+  "br_valve_rl": {
+   "name": "Tyre valve, rear left",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rl",
+    "br_tyre_rl"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_rl"
+  },
+  "br_wheel_rr": {
+   "name": "Alloy road wheel, rear right",
+   "group": "Road wheels",
+   "what": "A light alloy wheel with five slim spokes that reach over the edge of the rim, each with a hollow line down the middle. It is the wheel of the turbo car of 2004. Four nuts clamp it to the hub.",
+   "how": "The wheel is cast in one piece: rim, five slim spokes and a flat pad that lies on the brake disc’s hat. The four nuts press the pad, the disc and the hub flange together, and the friction between these faces carries drive, braking and cornering force; the studs are only stretched. The rim’s two humps keep the tyre’s beads in their seats, and the deep middle part lets the bead slip in when a tyre is fitted.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_tyre_rr",
+    "br_lugnuts_rr",
+    "br_disc_rr",
+    "su_hub_rr"
+   ],
+   "fails": "A bent rim shakes the steering at one speed. White bubbles under the lacquer are corrosion, which can let air out at the bead.",
+   "specs": [
+    [
+     "Bolt circle",
+     "4 x 100 mm",
+     "parts listing"
+    ],
+    [
+     "Size",
+     "17 x 7 JJ",
+     "press information 2004"
+    ],
+    [
+     "Offset",
+     "40 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.72,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_tyre_rr": {
+   "name": "Tyre, rear right",
+   "group": "Road wheels",
+   "what": "A radial tyre 205/40 R17, the size that belongs to this wheel. Its tread and print are drawn after the tyre of 1996.",
+   "how": "Air pressure keeps the casing cords under tension, and that tension carries the car; the side walls flex a little with every turn. The numbers mean: 185 mm wide, side wall 60 percent of that high, radial cords, 14 inch rim. The wide grooves carry water to the back, and the thin sipes give the blocks extra edges on wet roads.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "br_wheel_rr",
+    "br_valve_rr"
+   ],
+   "fails": "Worn shoulders point to low pressure, a worn middle to high pressure, and one worn edge to wrong wheel alignment. Bars in the grooves show up flush when the tread is used up.",
+   "specs": [
+    [
+     "Size",
+     "205/40R17 80W",
+     "press information 2004"
+    ]
+   ],
+   "ride": "br_wheel_rr"
+  },
+  "br_cap_rr": {
+   "name": "Centre cap, rear right",
+   "group": "Road wheels",
+   "what": "A round plate over the hub with holes for the nuts, four small screws and the maker’s sign. It carries the winged sign that the maker uses since 1998.",
+   "how": "Its fingers snap behind an edge in the bore of the wheel. It only covers the hub nut and the end of the hub and keeps road dirt away from them. It is pushed out from behind when the wheel is off.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr"
+   ],
+   "fails": "Broken fingers let it fly off; a missing cap does no harm to the drive.",
+   "ride": "br_wheel_rr"
+  },
+  "br_valve_rr": {
+   "name": "Tyre valve, rear right",
+   "group": "Road wheels",
+   "what": "A rubber valve pulled into the hole of the rim, with a brass core and a cap.",
+   "how": "A small spring and the air pressure itself hold the valve core shut. The tyre gauge or the pump pushes the pin in and opens it. The rubber foot seals in the rim’s hole, and the cap keeps dirt off the seat.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_wheel_rr",
+    "br_tyre_rr"
+   ],
+   "fails": "Old rubber cracks at the foot and lets air out slowly. A new tyre should always get a new valve.",
+   "ride": "br_wheel_rr"
+  },
+  "br_caliper_fl": {
+   "name": "Brake caliper, front left",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side. The figures 16S are cast on the back of the ones that belong to the 16-inch wheels. On the turbo car it is painted silver.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_fl",
+    "br_bracket_fl",
+    "br_slidepins_fl",
+    "br_hose_fl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_bracket_fl": {
+   "name": "Caliper bracket, front left",
+   "group": "Front brakes",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it. It holds the caliper 7.5 mm further out than with the small disc and fits the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fl",
+    "br_slidepins_fl",
+    "br_padclips_fl",
+    "su_upright_fl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_caliper_fr": {
+   "name": "Brake caliper, front right",
+   "group": "Front brakes",
+   "what": "The cast iron clamp over the disc, zinc plated to a light grey, with one cylinder on the inner side and two fingers on the outer side. The figures 16S are cast on the back of the ones that belong to the 16-inch wheels. On the turbo car it is painted silver.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_fr",
+    "br_bracket_fr",
+    "br_slidepins_fr",
+    "br_hose_fr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "51.1 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_bracket_fr": {
+   "name": "Caliper bracket, front right",
+   "group": "Front brakes",
+   "what": "A cast iron frame, zinc plated, bolted to the upright by two bolts. It reaches over the edge of the disc, and an outer arm runs round the outside of the pad. The two small rubber boots round the slide pins sit on it. It holds the caliper 7.5 mm further out than with the small disc and fits the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_fr",
+    "br_slidepins_fr",
+    "br_padclips_fr",
+    "su_upright_fr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "58–65 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_caliper_rl": {
+   "name": "Brake caliper, rear left",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side. On the turbo car it is painted silver.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_rl",
+    "br_bracket_rl",
+    "br_slidepins_rl",
+    "br_hose_rl"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_bracket_rl": {
+   "name": "Caliper bracket, rear left",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it. It holds the caliper 12.5 mm further out than with the small disc and fits the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rl",
+    "br_slidepins_rl",
+    "br_padclips_rl",
+    "su_upright_rl"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_caliper_rr": {
+   "name": "Brake caliper, rear right",
+   "group": "Rear brakes",
+   "what": "The cast iron clamp over the disc, with one cylinder on the inner side and fingers on the outer side. On the turbo car it is painted silver.",
+   "how": "Fluid pressure pushes the piston and the inner pad against the disc. The same pressure pushes the caliper body the other way, so it slides inwards on its pins and its fingers pull the outer pad against the disc. One piston therefore presses both pads with equal force. The rear caliper also holds the screw mechanism of the parking brake behind its piston.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "with": [
+    "br_piston_rr",
+    "br_bracket_rr",
+    "br_slidepins_rr",
+    "br_hose_rr"
+   ],
+   "fails": "If the pins seize, only the inner pad works and wears out first.",
+   "specs": [
+    [
+     "Cylinder bore",
+     "31.75 mm",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_bracket_rr": {
+   "name": "Caliper bracket, rear right",
+   "group": "Rear brakes",
+   "what": "A cast iron frame bolted to the upright by two bolts. It reaches over the edge of the disc. The two small rubber boots round the slide pins sit on it. It holds the caliper 12.5 mm further out than with the small disc and fits the same two ears of the upright.",
+   "how": "The disc drags the pads along with it, and the ears of the pads push against this frame. So the whole braking force of the wheel goes through the bracket and its two bolts into the upright. The caliper slides on pins in the bracket and has to carry only the squeezing force.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_caliper_rr",
+    "br_slidepins_rr",
+    "br_padclips_rr",
+    "su_upright_rr"
+   ],
+   "fails": "Rust under the thin pad clips jams the pads: they wear unevenly and the brake drags.",
+   "specs": [
+    [
+     "Mounting bolts",
+     "25–29 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_absring_fl": {
+   "name": "ABS sensor ring, front left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fl"
+  },
+  "br_abssensor_fl": {
+   "name": "Wheel speed sensor, front left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_fl",
+    "br_abs_ecu",
+    "su_upright_fl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fl"
+  },
+  "br_absring_fr": {
+   "name": "ABS sensor ring, front right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the inner end of the hub.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_fr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.705,
+     0.0,
+     0.281
+    ]
+   },
+   "ride": "su_upright_fr"
+  },
+  "br_abssensor_fr": {
+   "name": "Wheel speed sensor, front right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_fr",
+    "br_abs_ecu",
+    "su_upright_fr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_fr"
+  },
+  "br_absring_rl": {
+   "name": "ABS sensor ring, rear left",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_rl"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rl"
+  },
+  "br_abssensor_rl": {
+   "name": "Wheel speed sensor, rear left",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_rl",
+    "br_abs_ecu",
+    "su_upright_rl"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rl"
+  },
+  "br_absring_rr": {
+   "name": "ABS sensor ring, rear right",
+   "group": "ABS",
+   "what": "A toothed steel ring on the outer joint of the drive shaft.",
+   "how": "It turns with the wheel. Each tooth that passes the tip of the sensor makes the magnetic field there stronger, each gap weaker. The number of teeth passing in one second tells the ABS computer how fast this wheel turns.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "with": [
+    "br_abssensor_rr"
+   ],
+   "fails": "A broken tooth or iron dirt between the teeth disturbs the signal, and the ABS lamp comes on.",
+   "anim": {
+    "k": "spin",
+    "of": "wheel",
+    "ratio": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.715,
+     2.265,
+     0.281
+    ]
+   },
+   "ride": "su_upright_rr"
+  },
+  "br_abssensor_rr": {
+   "name": "Wheel speed sensor, rear right",
+   "group": "ABS",
+   "what": "A magnet with a coil round it, screwed to the upright with its tip close to the toothed ring.",
+   "how": "The passing teeth change the magnetic field in the coil, and that makes an alternating voltage. It needs no supply. Voltage and frequency both rise with the speed of the wheel; the ABS computer counts the frequency.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_absring_rr",
+    "br_abs_ecu",
+    "su_upright_rr"
+   ],
+   "fails": "A broken cable or too large a gap gives no signal: the ABS switches itself off and the normal brake remains.",
+   "specs": [
+    [
+     "Gap to the ring",
+     "0.012–0.043 in",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Coil resistance",
+     "0.8–1.2 kΩ",
+     "Mazda 1996 manual"
+    ],
+    [
+     "Voltage at one turn per second",
+     "0.25–1.2 V",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "ride": "su_upright_rr"
+  },
+  "br_mc_body": {
+   "name": "Brake master cylinder",
+   "group": "Master cylinder",
+   "what": "An aluminium cylinder in front of the booster, with two pistons one behind the other.",
+   "how": "The pistons push fluid into two separate circuits: one for the front brakes, one for the rear brakes. If one circuit leaks, its piston runs on to a stop and the other still works, with a longer pedal way. Small ports to the reservoir are open while the pedal is up, so the fluid can expand when it gets hot.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "with": [
+    "br_booster_front",
+    "br_mc_piston1",
+    "br_mc_piston2",
+    "br_mc_reservoir",
+    "br_mc_stopbolt",
+    "br_mc_circlip"
+   ],
+   "fails": "When the cups wear, the pedal sinks slowly under a steady foot, with no fluid lost outside.",
+   "specs": [
+    [
+     "Bore",
+     "22.22 mm",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Mounting nuts",
+     "14–19 ft·lb",
+     "Mazda 1996 manual"
+    ]
+   ]
+  },
+  "br_pipe_abs_in1": {
+   "name": "Pipe to the ABS unit, front circuit",
+   "group": "Brake lines",
+   "what": "A steel pipe from the proportioning valve along the top of the firewall to the ABS unit on the right.",
+   "how": "It carries the front circuit’s pressure across the car. Because the ABS unit sits on the other side, both feed pipes run side by side in the same clips. The unit then divides this circuit to the two front wheels.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "br_abs_body",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_abs_in2": {
+   "name": "Pipe to the ABS unit, rear circuit",
+   "group": "Brake lines",
+   "what": "The second steel pipe along the firewall to the ABS unit.",
+   "how": "It carries the reduced pressure for the rear brakes from the proportioning valve to the ABS unit. In the unit it goes through one pair of valves for both rear wheels together.",
+   "off": [
+    0,
+    0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_pbv",
+    "br_abs_body",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fl": {
+   "name": "Pipe to the front left brake",
+   "group": "Brake lines",
+   "what": "A steel pipe from the ABS unit back across the firewall to the left wheel house.",
+   "how": "It is the longest front line, since the ABS unit sits on the right. In the wheel house it is screwed to the flexible hose. The pressure still reaches both front wheels at practically the same moment.",
+   "off": [
+    0.0,
+    -0.371,
+    0.928
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_hosebracket_fl",
+    "br_hose_fl"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_fr": {
+   "name": "Pipe to the front right brake",
+   "group": "Brake lines",
+   "what": "A short steel pipe from the ABS unit to the right wheel house.",
+   "how": "It leads the pressure from the valve pair of this wheel to its hose. If the ABS computer sees this wheel locking, only the pressure in this pipe is lowered.",
+   "off": [
+    -0.811,
+    -0.324,
+    0.487
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_hosebracket_fr",
+    "br_hose_fr"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipe_rear": {
+   "name": "Pipe to the rear brakes",
+   "group": "Brake lines",
+   "what": "A long steel pipe from the ABS unit down the firewall and under the floor to the rear axle.",
+   "how": "One line feeds both rear brakes, so the ABS can only change the pressure of both together. It is clipped to the underside of the floor beside the tunnel. At the rear a small brass block divides it to left and right.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_pipe_rearcross",
+    "br_pipeclips"
+   ],
+   "fails": "Rust under a clip eats steel pipes from outside; a wet spot there is a reason to stop driving.",
+   "specs": [
+    [
+     "Pipe nuts",
+     "13–22 N·m",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pipeclips": {
+   "name": "Pipe clips",
+   "group": "Brake lines",
+   "what": "Plastic clips, for one or three pipes, pressed into holes of the body.",
+   "how": "They keep the pipes apart from each other and from the sheet metal. A pipe that rubs or hums along with the engine would wear through or crack. The pipes snap in and can be pulled out without tools.",
+   "off": [
+    0.0,
+    -0.447,
+    -0.894
+   ],
+   "step": 6,
+   "sure": "photos",
+   "with": [
+    "br_pipe_rear",
+    "br_pipe_abs_in1",
+    "br_pipe_abs_in2"
+   ],
+   "fails": "Broken clips let the pipe rub."
+  },
+  "br_abs_body": {
+   "name": "ABS hydraulic unit",
+   "group": "ABS",
+   "what": "A bare aluminium block at the right rear of the engine bay, with the pump motor behind it and the ABS computer screwed to its front. Four pipes stand on top of it and one goes out at its side.",
+   "how": "In normal braking the fluid simply passes through. When a wheel is about to lock, valves in the block hold, lower or raise its pressure many times a second. There are three separate ways: front left, front right, and both rear wheels together.",
+   "off": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_abs_valve_1",
+    "br_abs_motor",
+    "br_abs_pumppistons",
+    "br_abs_ecu",
+    "br_pipe_abs_in1"
+   ],
+   "fails": "A fault switches the ABS off and lights its lamp; the normal brake goes on working. The six valves, the pump and the motor inside are drawn after the unit of 1996.",
+   "specs": [
+    [
+     "Mounting nuts",
+     "18.6–25.5 N·m",
+     "Mazda 2005 workshop manual"
+    ],
+    [
+     "Pipe nuts",
+     "12.8–21.6 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "wire": [
+    "valves",
+    "absp"
+   ]
+  },
+  "br_abs_valve_1": {
+   "name": "ABS solenoid valve, front left, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_2": {
+   "name": "ABS solenoid valve, front right, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_3": {
+   "name": "ABS solenoid valve, rear, inlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the master cylinder to the wheel.",
+   "how": "Without current it is open and the fluid passes freely. When its wheel is about to lock, the computer switches current through the coil and the plunger shuts the way. The pressure at the wheel then cannot rise further, however hard the driver pushes.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_4": {
+   "name": "ABS solenoid valve, front left, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_5": {
+   "name": "ABS solenoid valve, front right, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_valve_6": {
+   "name": "ABS solenoid valve, rear, outlet",
+   "group": "ABS",
+   "what": "A coil with a small steel plunger in the front face of the block, in the way from the wheel to the unit’s reservoir.",
+   "how": "Without current it is shut. If shutting the inlet valve is not enough, the computer opens this one for an instant and a little fluid flows off. The pressure drops, the wheel turns up again, and the pump carries the fluid back.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body",
+    "br_abs_ecu"
+   ],
+   "wire": [
+    "valves"
+   ]
+  },
+  "br_abs_motor": {
+   "name": "ABS pump motor",
+   "group": "ABS",
+   "what": "The round grey motor on the back of the block.",
+   "how": "It runs only while the ABS is regulating, and for a short test. It turns a small eccentric in the block that drives two pump pistons. The driver hears it as a buzz and feels the pedal tremble.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "br_abs_armature",
+    "br_abs_magnets",
+    "br_abs_ecu"
+   ],
+   "fails": "A seized motor shows up in the self test and lights the ABS lamp.",
+   "wire": [
+    "absp"
+   ]
+  },
+  "br_abs_magnets": {
+   "name": "Pump motor magnets",
+   "group": "ABS",
+   "what": "Two curved permanent magnets glued into the motor’s steel case.",
+   "how": "They make the fixed magnetic field. The current in the windings of the armature makes a second field, and the two push each other round. The steel case leads the field back from one magnet to the other.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_abs_motor",
+    "br_abs_armature"
+   ]
+  },
+  "br_abs_armature": {
+   "name": "Pump motor armature with eccentric",
+   "group": "ABS",
+   "what": "The turning part of the motor: iron core, copper windings, commutator and shaft with an eccentric.",
+   "how": "Brushes feed current to the copper commutator, which switches from winding to winding as it turns, so the force always acts the same way round. The eccentric at the end of the shaft pushes the two pump pistons in turn.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_motor",
+    "br_abs_pumppistons"
+   ],
+   "fails": "Worn brushes: the motor does not start.",
+   "wire": [
+    "absp"
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "motor",
+    "ratio": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.446,
+     0.2415,
+     0.674
+    ]
+   }
+  },
+  "br_abs_pumppistons": {
+   "name": "ABS pump pistons",
+   "group": "ABS",
+   "what": "Two small steel pistons with springs, lying on either side of the eccentric.",
+   "how": "The eccentric pushes each piston out and its spring pushes it back. So they carry the fluid that was let off from the wheels back to the master cylinder side against the driver’s foot. Without them the pedal would sink a little with each cycle.",
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_armature",
+    "br_abs_body"
+   ]
+  },
+  "br_abs_bracket": {
+   "name": "ABS unit bracket",
+   "group": "ABS",
+   "what": "A black sheet metal carrier with two walls and rubber mounts, bolted to the inner wing.",
+   "how": "The rubbers keep the buzz of the pump out of the body. The tray also takes the weight of the unit, so that the pipes carry nothing.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "br_abs_body"
+   ],
+   "specs": [
+    [
+     "Nuts and bolts to the unit",
+     "18.6–25.5 N·m",
+     "Mazda 2005 workshop manual"
+    ]
+   ]
+  },
+  "br_abs_ecu": {
+   "name": "ABS control unit",
+   "group": "ABS",
+   "what": "A black plastic box screwed to the front of the hydraulic unit, with one wide connector below.",
+   "how": "It compares the speeds of the four wheels all the time. If one slows down much faster than the car itself can, that wheel is about to lock, and the unit drives its valves until it turns with the road again. It tests its own circuits at every start and keeps fault codes. From 2001 it sits right on the valves: their coils are part of the box, and it switches valves and motor itself, so the two relays and the box inside the car are gone.",
+   "off": [
+    0,
+    -1.0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "with": [
+    "br_abs_body",
+    "br_abs_valve_1",
+    "br_abssensor_fl",
+    "br_abssensor_rr"
+   ],
+   "fails": "Broken sensor cables are far more often the cause of a lit ABS lamp. If the box itself fails, it is changed together with the block.",
+   "specs": [
+    [
+     "Place",
+     "on the hydraulic unit, right rear of the engine bay",
+     "Mazda 2005 workshop manual"
+    ]
+   ],
+   "wire": [
+    "absu",
+    "absl"
+   ]
+  },
+  "br_pbv": {
+   "name": "Proportioning valve",
+   "group": "Master cylinder",
+   "what": "A small casting beside the reservoir with four pipe unions, on a black sheet metal arm that sits under one nut of the master cylinder.",
+   "how": "Under hard braking the weight of the car moves to the front wheels, and the rear ones would lock early. Up to a certain pressure this valve passes the same pressure to front and rear. Above it the rear pressure rises more slowly than the front pressure.",
+   "off": [
+    -0.992,
+    -0.122,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "br_pbv_valve",
+    "br_pipe_mc_front",
+    "br_pipe_mc_rear",
+    "br_pipe_abs_in1"
+   ],
+   "fails": "If it sticks, the rear wheels lock too early or hardly brake at all.",
+   "specs": [
+    [
+     "Front 2,943 kPa",
+     "rear 2,943 kPa",
+     "Mazda 1990 manual"
+    ],
+    [
+     "Front 6,867 kPa",
+     "rear 4,120 kPa",
+     "Mazda 1990 manual"
+    ]
+   ]
+  },
+  "br_pedal_brake_pad": {
+   "name": "Brake pedal plate",
+   "group": "Pedals",
+   "what": "A metal plate on a rubber pad. Dark rubber bars stand in its slots. The name cut into the real plate is left out here.",
+   "how": "The rubber below holds the plate on the pedal. Bare metal would be slippery, so the bars of rubber in the slots grip the sole.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_brake"
+   ],
+   "fails": "Worn bars let a wet shoe slip on the metal.",
+   "ride": "br_pedal_brake"
+  },
+  "br_pedal_clutch_pad": {
+   "name": "Clutch pedal plate",
+   "group": "Pedals",
+   "what": "A metal plate with five rows of slots and dark rubber bars in them, like the one on the brake pedal.",
+   "how": "The plate spreads the force of the foot, and the rubber bars in the slots keep the sole from sliding while the clutch is held down.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch"
+   ],
+   "fails": "Worn bars let the foot slip off while the clutch is held.",
+   "ride": "br_pedal_clutch"
+  },
+  "br_pedal_throttle_pad": {
+   "name": "Accelerator pedal plate",
+   "group": "Pedals",
+   "what": "A long metal plate with slots of different length, rubber bars in them and two small screws.",
+   "how": "The two screws hold the plate on the pad. The heel stays on the floor while the sole tips the plate, and the rubber bars grip without catching.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "br_pedal_throttle"
+   ],
+   "ride": "br_pedal_throttle",
+   "fails": "A loose screw lets the plate rattle and turn."
+  },
+  "br_footrest": {
+   "name": "Foot rest",
+   "group": "Pedals",
+   "what": "A tall plastic block left of the clutch pedal. On this car a metal plate with rubber bars in its slots is screwed on with three screws.",
+   "how": "The driver braces the left foot on it in bends instead of hanging on the steering wheel. It also keeps the foot off the clutch pedal, which would otherwise slip and wear the clutch.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "br_pedal_clutch"
+   ]
+  }
+ }
+}

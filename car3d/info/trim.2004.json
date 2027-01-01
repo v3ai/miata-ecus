@@ -1,0 +1,41 @@
+{
+ "years": [
+  2004,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "tr_windblocker_speaker_l": {
+   "name": "Left wind blocker loudspeaker",
+   "group": "Hard trim",
+   "what": "The small round loudspeaker behind a net grille in the left end of the wind blocker.",
+   "how": "From 2004, cars with the better radio have loudspeakers and their amplifiers in the wind blocker, close to the ears. Its size is an estimate from pictures.",
+   "with": [
+    "tr_windblocker"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_windblocker_speaker_r": {
+   "name": "Right wind blocker loudspeaker",
+   "group": "Hard trim",
+   "what": "The small round loudspeaker behind a net grille in the right end of the wind blocker.",
+   "how": "From 2004, cars with the better radio have loudspeakers and their amplifiers in the wind blocker, close to the ears. Its size is an estimate from pictures.",
+   "with": [
+    "tr_windblocker"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ }
+}

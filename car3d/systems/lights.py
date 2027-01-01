@@ -446,72 +446,92 @@ def print_(s, p, n, right, size, material):
     r = (V(right) - n * n.dot(V(right))).normalized(); M = Matrix((r, n.cross(r), n)).transposed().to_4x4(); M.translation = p; me.transform(M); me.materials.clear(); me.materials.append(mat(material)); o = bpy.data.objects.new('t', me); bpy.context.scene.collection.objects.link(o); return weld(o)
 class Tail(Skin):
     """The tail panel's skin with v = plain height over the lamp's middle, so that sizes read from straight views hold."""
-    def __init__(q, loop):
-        lo, hi = loop.min(0), loop.max(0); zc = q.z = (lo[2] + hi[2]) / 2; q.out = 1; X_ = np.linspace(lo[0] - .03, hi[0] + .03, 240); Y_ = skin.rear_y(X_, np.full(240, zc)); A = np.r_[0, np.cumsum(np.hypot(np.diff(X_), np.diff(Y_)))]; a, b = np.interp([lo[0], hi[0]], X_, A); q.L = b - a; mid = (a + b) / 2
-        q.us = np.linspace(-q.L / 2 - .025, q.L / 2 + .025, 120); q.vs = np.linspace(-.105, .105, 48); x = np.interp(q.us + mid, A, X_); xx, zz = np.meshgrid(x, zc + q.vs, indexing='ij'); G = np.stack([xx, skin.rear_y(xx.ravel(), zz.ravel()).reshape(xx.shape), zz], -1); q.G = G; q.N = skin.normal_at(G.reshape(-1, 3)).reshape(G.shape)
+    def __init__(q, loop, ry=None):
+        ry = ry or (skin.rear_y if skin.NB_CAR else skin.lens_y)         # until 1997 the lens has a face of its own that bulges everywhere
+        lo, hi = loop.min(0), loop.max(0); zc = q.z = (lo[2] + hi[2]) / 2; q.out = 1; X_ = np.linspace(lo[0] - .03, hi[0] + .03, 240); Y_ = ry(X_, np.full(240, zc)); A = np.r_[0, np.cumsum(np.hypot(np.diff(X_), np.diff(Y_)))]; a, b = np.interp([lo[0], hi[0]], X_, A); q.L = b - a; mid = (a + b) / 2
+        q.us = np.linspace(-q.L / 2 - .025, q.L / 2 + .025, 120); q.vs = np.linspace(-.105, .105, 48); x = np.interp(q.us + mid, A, X_); xx, zz = np.meshgrid(x, zc + q.vs, indexing='ij'); G = np.stack([xx, ry(xx.ravel(), zz.ravel()).reshape(xx.shape), zz], -1); q.G = G; q.N = skin.normal_at(G.reshape(-1, 3)).reshape(G.shape)
+        if ry is not skin.rear_y: e = .0005; q.N = np.stack([-(ry(xx + e, zz) - ry(xx - e, zz)) / 2 / e, xx * 0 + 1, -(ry(xx, zz + e) - ry(xx, zz - e)) / 2 / e], -1); q.N /= np.linalg.norm(q.N, axis=-1, keepdims=True)
         c = np.stack([np.interp(loop[:, 0], X_, A) - mid, loop[:, 2] - zc], -1)[:-1]; c = c if (c[:, 0] * np.roll(c[:, 1], -1) - np.roll(c[:, 0], -1) * c[:, 1]).sum() > 0 else c[::-1]; c = np.roll(c, -int(c[:, 0].argmax()), 0); c = np.r_[c, c[:1]]; S_ = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; t = np.linspace(0, S_[-1], 97)[:-1]; q.loop = list(zip(np.interp(t, S_, c[:, 0]).tolist(), np.interp(t, S_, c[:, 1]).tolist()))
+BACK = ((0, 0, 2.9177), (0, 1, -.0097), (0, 2, .0466), (0, 3, -.0243), (0, 4, .0150), (1, 0, -.1017), (1, 1, -.0397), (1, 2, .0207), (1, 3, .0297), (1, 4, -.0223), (2, 0, .0588), (2, 1, -.0529), (2, 2, -.1132), (2, 3, .0276), (2, 4, -.0223), (3, 0, .0518), (3, 1, .0046), (3, 2, -.0601), (3, 3, -.0169), (4, 0, -.0158), (4, 1, .0092), (4, 2, .0293), (5, 0, -.0603), (5, 1, .0014), (6, 0, -.0495))
+def back_y(x, z):
+    """The back of the tail lamp does not follow the bulge of the lens: box, foam seal and bulb carrier lie along the tail panel. This face lies 43 mm rearward of that seal."""
+    a, b = (np.asarray(x, float) - .51) / .2, (np.asarray(z, float) - .662) / .1; return sum(c * a ** i * b ** j for i, j, c in BACK)
+BACK_LOOP = np.array([(.3349, .6678), (.3404, .6855), (.3494, .7018), (.3613, .7160), (.3760, .7273), (.3929, .7349), (.4110, .7391), (.4295, .7409), (.4481, .7414), (.4667, .7419), (.4853, .7428), (.5039, .7438), (.5225, .7448), (.5410, .7453), (.5596, .7451), (.5782, .7440), (.5967, .7418), (.6150, .7384), (.6329, .7336), (.6503, .7269), (.6664, .7176), (.6794, .7045), (.6874, .6878), (.6910, .6696), (.6914, .6511), (.6883, .6328), (.6801, .6162), (.6670, .6032), (.6508, .5941), (.6332, .5879), (.6151, .5841), (.5966, .5820), (.5780, .5809), (.5594, .5806), (.5408, .5805), (.5222, .5802), (.5036, .5797), (.4850, .5792), (.4664, .5789), (.4478, .5789), (.4292, .5796), (.4107, .5811), (.3924, .5845), (.3751, .5912), (.3596, .6014), (.3469, .6149), (.3381, .6312), (.3340, .6493), (.3349, .6678)])
+def bowl2(A, B, da, db, a, b, material, wall=.0015, steps=8):
+    """Bowl from outline a at depth da of the face A to outline b at depth db of the face B (same number of points)."""
+    P, Q = [A(u, v, -da) for u, v in a], [B(u, v, -db) for u, v in b]; m = lambda L_: sum(L_, V((0, 0, 0))) / len(L_); mp, mq = m(P), m(Q); ax = (mq - mp).normalized()
+    f = lambda t, k: [p + (mp + (q - mq) - p) * t + (mq - mp) * sin(t * pi / 2) ** 1.3 + ax * k for p, q in zip(P, Q)]
+    return loft([f(i / steps, 0) for i in range(steps + 1)] + [f(i / steps, wall) for i in range(steps, -1, -1)], material, cap=False, closed=True)
 def rear_lamps():
     S = Tail(skin.CURVES['tail']); L = S.L; at = lambda s: -L / 2 + s * L / .39      # u of a point s metres from the inner end on a lamp 0.39 long
     U = lambda s: -L / 2 + s; op = S.loop; n_ = len(op); nrm = [(V2(op[(i + 1) % n_]) - V2(op[i - 1])).normalized() for i in range(n_)]; up_ = [max(0, -t.x) for t in nrm]                         # 1 on the upper side
     out = [(p[0] - t.y * d, p[1] + t.x * d) for p, t, k in zip(op, nrm, up_) for d in (.0048 + .0026 * k ** 1.5,)]
     H = max(p[1] for p in out) - min(p[1] for p in out); face = .0008                                    # the lens lies as good as flush with the panels
-    cr, ct, cs = (U(.0810), -.0015), (U(.2885), -.0030), (U(.1775), 0); amb = ellipse(.0772, .0485, ct, 64, 2.25)
-    half = lambda v: .0235 + .0125 * min(1, abs(v) / .058) ** 2.4
-    stop = round_poly([(cs[0] + half(v), v) for v in np.linspace(-.057, .058, 13)] + [(cs[0] - half(v), v) for v in np.linspace(.058, -.057, 13)], .004, 2)
+    cr, ct, cs = (U(.0755), .0015), (U(.2925), -.0020), (U(.1715), .0005); amb = ellipse(.0850, .0434, ct, 64, 2.25)          # four straight photos solved on the bulging face: lens within 1 mm
+    half = lambda v: .0235 + .0125 * min(1, abs(v) / .054) ** 2.4
+    stop = round_poly([(cs[0] + half(v), v) for v in np.linspace(-.053, .054, 13)] + [(cs[0] - half(v), v) for v in np.linspace(.054, -.053, 13)], .004, 2)
     # lens: one closed moulding. Smooth outside; prisms inside in four fields; its rim stands in the groove of the housing
     rim = resample(out, .0052); rings = [(0, -.0030), (.0003, -.0019), (.0010, -.0010), (.0021, -.0002), (.0040, .0004), (.0080, face)]; T0 = .0026; rb = inset(rim, .0021)
     top = [[S(u, v, w) for u, v in inset(rim, d)] for d, w in rings]; last = inset(rim, rings[-1][0]); c, f = field(last, grid(-L / 2, L / 2, .0115), grid(-H / 2, H / 2, .0115), (), .004, rim=1.)
     front = [loft(top, 'glass_smoke', cap=False), new('f', [S(u, v, face) for u, v in c], f, 'glass_smoke'), loft([[S(u, v, -.0030) for u, v in rim], [S(u, v, -.0135) for u, v in rim], [S(u, v, -.0135) for u, v in rb], [S(u, v, face - T0) for u, v in rb]], 'smoke_groove', cap=False)]
-    lines = [circle(r, k, cr) for r, k in ((.0312, 60), (.0350, 60), (.0386, 64), (.0546, 84), (.0560, 84))] + [resample(stop, .0052), resample(inset(stop, .0024), .0052)] + [resample(amb, .0052), resample(inset(amb, .0026), .0052)]; PU, PV, GR = .0030, .0032, .00038; ra = lambda p: hypot(p[0] - cr[0], p[1] - cr[1]); bx = (-L / 2, L / 2, -H / 2, H / 2)
-    pts = [p for p in tiles(bx, PU, PV, GR, .0005) if ra(p) > .0560]; inner = np.array(lines[-1]); a_in = within(np.array(pts)[:, :2], lines[-2]); a_core = within(np.array(pts)[:, :2], inner); pts = [p for p, i, j in zip(pts, a_in, a_core) if j or not i]
+    lines = [circle(r, k, cr) for r, k in ((.0303, 60), (.0340, 60), (.0374, 64), (.0530, 84), (.0544, 84))] + [resample(stop, .0052), resample(inset(stop, .0024), .0052)] + [resample(amb, .0052), resample(inset(amb, .0026), .0052)]; PU, PV, GR = .0030, .0032, .00038; ra = lambda p: hypot(p[0] - cr[0], p[1] - cr[1]); bx = (-L / 2, L / 2, -H / 2, H / 2)
+    pts = [p for p in tiles(bx, PU, PV, GR, .0005) if ra(p) > .0544]; inner = np.array(lines[-1]); a_in = within(np.array(pts)[:, :2], lines[-2]); a_core = within(np.array(pts)[:, :2], inner); pts = [p for p, i, j in zip(pts, a_in, a_core) if j or not i]
     s_in, s_core = (within(np.array(pts)[:, :2], np.array(lines[k])) for k in (-4, -3)); pts = [p for p, i, j in zip(pts, s_in, s_core) if j or not i]
-    pts += [p for p in tiles((-.036, .036, -.036, .036), PU, PV, GR, .0005, cr) if ra(p) < .0312] + [p for p in cells((-.056, .056, -.056, .056), .0026, .0026, .0010, pi / 4, cr) if .0386 < ra(p) < .0546]
+    pts += [p for p in tiles((-.036, .036, -.036, .036), PU, PV, GR, .0005, cr) if ra(p) < .0303] + [p for p in cells((-.056, .056, -.056, .056), .0026, .0026, .0010, pi / 4, cr) if .0374 < ra(p) < .0530]
     def cell(u, v): i, j = math.floor(u / PU), math.floor(v / PV); a, b = u / PU - i, v / PV - j; return (.125, .625, .875, .375)[i % 2 + 2 * (j % 2)], not (GR / PU < a < 1 - GR / PU and GR / PV < b < 1 - GR / PV), (i + .5) * PU, (j + .5) * PV
     def flank(u, v, pu, pv): return abs(u / pu - math.floor(u / pu) - .5) > abs(v / pv - math.floor(v / pv) - .5)               # the left and right face of a prism
     def shade_(x, k, gr): return '_reflex_%d' % min(7, int(max(0, min(1, x)) * 7 + .35 + .3 * k) + 2 * gr)
     def tone(u, v):
         r = hypot(u - cr[0], v - cr[1])
-        if r < .0312: k, gr, *_ = cell(u - cr[0], v - cr[1]); return 'lens_frost_reflex_%d' % (1, 3, 4)[min(2, int(r > .024) + gr)]
-        if r < .0350: return 'lens_frost'
-        if r < .0386: return 'smoke_groove'
-        if r < .0546: return 'lens_red_ring_reflex' if flank(((u - cr[0]) + (v - cr[1])) * .7071, ((v - cr[1]) - (u - cr[0])) * .7071, .0026, .0026) else 'lens_red_reflex'          # corner prisms: they throw the light back
-        if r < .0560: return 'smoke_groove'
+        if r < .0303: k, gr, *_ = cell(u - cr[0], v - cr[1]); return 'lens_frost_reflex_%d' % (1, 3, 4)[min(2, int(r > .024) + gr)]
+        if r < .0340: return 'lens_frost'
+        if r < .0374: return 'smoke_groove'
+        if r < .0530: return 'lens_red_ring_reflex' if flank(((u - cr[0]) + (v - cr[1])) * .7071, ((v - cr[1]) - (u - cr[0])) * .7071, .0026, .0026) else 'lens_red_reflex'          # corner prisms: they throw the light back
+        if r < .0544: return 'smoke_groove'
         s_ = within([(u, v)], np.array(lines[-4]))[0]; t_ = s_ and not within([(u, v)], np.array(lines[-3]))[0]
         a_ = within([(u, v)], lines[-2])[0]; b_ = a_ and within([(u, v)], inner)[0]; k, gr, u, v = cell(u, v)              # every prism has one tone; the oval has a plain edge
         if a_:
             if not b_: return 'lens_amber_reflex_7'
-            return 'lens_amber' + shade_((hypot((u - ct[0] + .010) / .076, (v - ct[1] + .006) / .046) - .18) / .95, k, gr)
+            return 'lens_amber' + shade_((hypot((u - ct[0] + .011) / .084, (v - ct[1] + .005) / .041) - .18) / .95, k, gr)
         if t_: return 'lens_red_reflex_7'
-        if s_: return 'lens_red' + shade_((hypot((u - cs[0]) / .030, (v + .020) / (.044 if v > -.020 else .040)) - .25) / .95, k, gr)
+        if s_: return 'lens_red' + shade_((hypot((u - cs[0]) / .030, (v + .018) / (.041 if v > -.018 else .037)) - .25) / .95, k, gr)
         return 'smoke_groove' if gr else 'smoke_tile'
     lens_ = weld(join(front + [mosaic(rb, lines, pts, tone, lambda u, v, h: S(u, v, face - T0 - h))], 'lens'))
     words = [('2Q R-S1 I AR', .154, .0640, 40), ('01 01 00 00', .154, .0585, 38), ('e2', .1552, .0500, 40), ('88102', .1568, .0350, 38), ('88102', .1290, .0655, 38), ('E2', .1290, .0575, 40), ('R-S1', .1030, .0655, 38), ('02', .1030, .0600, 38), ('2Q', .2520, .0160, 38), ('01', .2532, .0105, 38)] + [(w, .2470 - .0170 * i, -.0690, 36) for i, w in enumerate(('DOT', 'SAE', 'AIRST', '87', '4568', 'JAPAN', 'L'))]
     def words_(s):
         o = []
         for w, a, v, z in words:
+            a, v = .0755 + (a - .081) * 1.0458, .0015 + v * .925
             q = S(U(a) if w != 'L' or s == 'l' else U(a), v, face + .00006); n = (S(U(a), v, face + .01) - q).normalized()
             if s == 'r': q.x, n.x = -q.x, -n.x
             o.append(print_('R' if w == 'L' and s == 'r' else w, q, n, -X, z * 1e-4, 'lens_red_reflex_5'))
         return o
     right = mirror(lens_, 'lens_r'); part('li_rear_lens_l', lens_, *words_('l'), smooth=24); part('li_rear_lens_r', right, *words_('r'), smooth=24)
-    # rubber strip in the gap to the wing, from the seam above round the outer end to the seam below
-    k0 = [i for i in range(n_) if op[i][0] > (U(.1800) if op[i][1] > 0 else U(.2560))]; j = next(i for i in k0 if (i - 1) % n_ not in k0); path = [(j + i) % n_ for i in range(len(k0))]; prof = [(0, .0060), (0, .0012), (.10, .0004), (.30, .0002), (.40, .0011), (.50, .0004), (.68, .0007), (.78, .0017), (.86, .0014), (1, .0032), (1, .0062)]
-    A_, B_ = inset(op, .0010), [(p[0] + t.y * .0004, p[1] - t.x * .0004) for p, t in zip(out, nrm)]; lr('li_rear_seal', loft([[S(A_[i][0] + (B_[i][0] - A_[i][0]) * t, A_[i][1] + (B_[i][1] - A_[i][1]) * t, -d) for t, d in prof] for i in path], 'rubber'), smooth=50)
+    # black ring in the gap, all the way round. Towards the wing it is the rubber strip, flush and with two ribs; the rest is a lip of the housing: along the tail panel, which lies deeper towards the middle of the car, and under the edge of the boot lid, which must open past it
+    wing = [u > (U(.1900) if v > 0 else U(.2625)) for u, v in op]; lid = [u < U(.1900) and S(u, v, 0).z > .7300 for u, v in op]; x_ = [S(u, v, 0).x for u, v in op]; ease = lambda q: [sum(q[(i + k) % n_] for k in range(-1, 2)) / 3 for i in range(n_)]
+    deep = ease([.0004 if w else .0046 if l else float(np.interp(x, (.360, .437, .516), (.0043, .0034, .0004))) for w, l, x in zip(wing, lid, x_)]); over = ease([.0004 if l else -.0017 for l in lid]); rib = ease([1. if w else .35 for w in wing])
+    prof = [(0, .0064, 0), (0, .0008, 0), (.08, .0002, 0), (.30, 0, 0), (.40, .0009, 1), (.50, .0002, 0), (.68, .0005, 0), (.78, .0015, 1), (.86, .0012, 1), (1, .0030, 1), (1, .0064, 1)]
+    A_, B_ = [inset(op, o)[i] for i, o in enumerate(over)], [(p[0] + t.y * .0004, p[1] - t.x * .0004) for p, t in zip(out, nrm)]
+    edge = lambda ids, base, m: loft([[S(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, -(base if d > .006 else max(.0002, d * (r if k else 1) + g * (1 - t)))) for t, d, k in prof] for a, b, g, r in ((A_[i], B_[i], deep[i], rib[i]) for i in ids)], m)
+    j = next(i for i in range(n_) if wing[i] and not wing[i - 1]); path = [(j + i) % n_ for i in range(sum(wing))]; rest = [(path[-1] + i) % n_ for i in range(n_ - len(path) + 2)]; lr('li_rear_seal', edge(path, .0064, 'rubber'), smooth=50); lip_ = edge(rest, .0074, 'black_plastic')
     # housing: black moulding with the groove for the lens, a face with three windows, silvered bowls behind them, a box at the back for the bulb carrier and a tube for the reversing lamp
-    o2, bx = inset(out, .0022), [(at(.224) + u, v) for u, v in rrect(.196, .076, .22)]; D = .062; I = lambda k: inset(out, k)
-    tub = loft([[S(u, v, -d) for u, v in o] for o, d in ((I(-.0006), .0068), (inset(op, .0014), .0068), (inset(op, .0014), .0086), (I(-.0020), .0092), (I(-.0016), .0165), (I(.0020), .0205), (I(.010), .0325), (I(.0225), .0410), (I(.0225), .0385), (I(.0115), .0305), (I(.0050), .0190), (I(.0048), .0088), (I(.0030), .0088), (I(.0030), .0150), (I(-.0006), .0150))], 'black_plastic', cap=False, closed=True)
+    B = Tail(np.stack([BACK_LOOP[:, 0], back_y(*BACK_LOOP.T), BACK_LOOP[:, 1]], -1), back_y); FR, fop, fout, fcr, I = S, op, out, cr, lambda k: inset(fout, k)          # FR: the face, B: the back
+    w_a, w_s, w_r = inset(ellipse(.0850, .0434, ct, 48, 2.25), .0045), None, circle(.0340, 48, cr); front_ = [(FR, o, d) for o, d in ((I(-.0006), .0068), (inset(op, .0014), .0068), (inset(op, .0014), .0086), (I(-.0020), .0092), (I(-.0016), .0165), (I(.0020), .0205))]
+    S, op, L = B, B.loop, B.L; n_ = len(op); nb = [(V2(op[(i + 1) % n_]) - V2(op[i - 1])).normalized() for i in range(n_)]; out = [(p[0] - t.y * d, p[1] + t.x * d) for p, t in zip(op, nb) for d in (.0048 + .0026 * max(0, -t.x) ** 1.5,)]; cr = (U(.0810), -.0015)
+    bx = [(at(.224) + u, v) for u, v in rrect(.196, .076, .22)]; D = .062; J = lambda k: inset(out, k)
+    tub = loft([[F_(u, v, -d) for u, v in o] for F_, o, d in front_ + [(B, J(.0130), .0325), (B, J(.0225), .0410), (B, J(.0225), .0385), (B, J(.0148), .0305), (FR, I(.0050), .0190), (FR, I(.0048), .0088), (FR, I(.0030), .0088), (FR, I(.0030), .0150), (FR, I(-.0006), .0150)]], 'black_plastic', cap=False, closed=True)
     polar = lambda poly, c, n: [(lambda r: (c[0] + r * cos(t), c[1] + r * sin(t)))(min((abs((a[0] - c[0]) * (b[1] - a[1]) - (a[1] - c[1]) * (b[0] - a[0])) / abs(cos(t) * (b[1] - a[1]) - sin(t) * (b[0] - a[0]) or 1e-12) for a, b in zip(poly, poly[1:] + poly[:1]) if (lambda s1, s2: s1 * s2 <= 0)(cos(t) * (a[1] - c[1]) - sin(t) * (a[0] - c[0]), cos(t) * (b[1] - c[1]) - sin(t) * (b[0] - c[0])) and cos(t) * (a[0] + b[0] - 2 * c[0]) + sin(t) * (a[1] + b[1] - 2 * c[1]) > 0), default=.03)) for t in [TAU * k / n for k in range(n)]]
-    w_a, w_s, w_r = inset(ellipse(.0772, .0485, ct, 48, 2.25), .0045), polar(stop, cs, 48), circle(.0350, 48, cr); plate_ = slab(S, inset(out, .0040), [w_a, w_s, w_r], .0088, .0106, 'black_plastic', rim=.02)
+    w_s = polar(stop, cs, 48); plate_ = slab(FR, inset(fout, .0040), [w_a, w_s, w_r], .0088, .0106, 'black_plastic', rim=.02)
     floor_o = resample(inset(out, .021), .012); hb = [(at(.224) + u, v) for u, v in rrect(.188, .068, .22)]; hr = circle(.0200, 32, cr); fl = slab(S, floor_o, [resample(hb, .012), hr], .0373, .0397, 'black_plastic', rim=.012)
     box_ = loft([[S(u, v, -d) for u, v in o] for o, d in ((bx, .0385), (bx, D), (hb, D), (hb, .0385))], 'black_plastic', cap=False, closed=True); tube_ = loft([[S(u, v, -d) for u, v in o] for o, d in ((circle(.0225, 32, cr), .0385), (circle(.0225, 32, cr), .050), (circle(.0140, 32, cr), .050), (circle(.0140, 32, cr), .0480), (circle(.0205, 32, cr), .0480), (circle(.0205, 32, cr), .0385))], 'black_plastic', cap=False, closed=True)
-    bowls = [morph(S, w_r, circle(.0136, 48, cr), .0096, .0460, 'reflector'), morph(S, w_a, ellipse(.0190, .0200, (at(.272), 0), 48, 2.6), .0096, .0560, 'reflector'), morph(S, w_s, ellipse(.0190, .0200, (at(.170), 0), 48, 2.6), .0096, .0560, 'reflector')]
+    bowls = [bowl2(FR, B, .0096, .0460, w_r, circle(.0136, 48, cr), 'reflector'), bowl2(FR, B, .0096, .0560, w_a, ellipse(.0190, .0200, (at(.272), 0), 48, 2.6), 'reflector'), bowl2(FR, B, .0096, .0560, w_s, ellipse(.0190, .0200, (at(.170), 0), 48, 2.6), 'reflector')]
     def flap(ok, w):                                                                                                       # water lip under the edge of the boot lid
-        k1 = [i for i in range(n_) if ok(*op[i])]; j = next(i for i in k1 if (i - 1) % n_ not in k1); k1 = [(j + i) % n_ for i in range(len(k1))]; lip = lambda k: [inset(op, k)[i] for i in k1]
-        return loft([list(q) for q in zip(*[[S(u, v, -d) for u, v in lip(k)] for k, d in ((.0014, .0086), (.0010 - w, .0110), (-w, .0190), (.0018 - w, .0190), (.0026 - w, .0125), (.0014, .0104))])], 'black_plastic')
-    flaps = flap(lambda u, v: v > .012 and U(.004) < u < U(.172), .0040), flap(lambda u, v: v <= .010 and u < U(.262), .0010)
+        op = fop; n_ = len(op); k1 = [i for i in range(n_) if ok(*op[i])]; j = next(i for i in k1 if (i - 1) % n_ not in k1); k1 = [(j + i) % n_ for i in range(len(k1))]; lip = lambda k: [inset(op, k)[i] for i in k1]
+        return loft([list(q) for q in zip(*[[FR(u, v, -d) for u, v in lip(k)] for k, d in ((.0014, .0086), (.0010 - w, .0110), (-w, .0190), (.0018 - w, .0190), (.0026 - w, .0125), (.0014, .0104))])], 'black_plastic')
+    flaps = flap(lambda u, v: v > .012 and .004 < u + FR.L / 2 < .181, .0020), flap(lambda u, v: v <= .010 and u + FR.L / 2 < .268, .0010)
     band = inset(out, .0280); st = [min(band, key=lambda p: hypot(p[0] - u, p[1] - v)) for u, v in ((at(.030), -.042), (at(.150), .054), (at(.345), .036), (at(.330), -.044))]; studs = [q for u, v in st for q in ((lambda p, a: (cyl(p - a * .022, p, .0025, 'zinc_yellow', 14, bevel=.0004), cyl(p - a * .004, p + a * .003, .0060, 'black_plastic', 18, bevel=.0008)))(*out_of(S, u, v, .0400)))]
     clips = [turned(box((0, -.004, 0), (.014, .012, .0022), 'black_plastic', .0005), frame(*out_of(S, at(.224), s * .0395, D - .004), up=(0, 0, 1))) for s in (-1, 1)]
-    lr('li_rear_housing', tub, plate_, fl, box_, tube_, *bowls, *flaps, *studs, *clips)
+    lr('li_rear_housing', tub, lip_, plate_, fl, box_, tube_, *bowls, *flaps, *studs, *clips)
     nuts = []
     for u, v in st: p, a = out_of(S, u, v, .0475); nuts += [nut(p, -a, .005, 'zinc_yellow'), ring(p + a * .0006, a, .0080, .0028, .0012, 'zinc_yellow', 24, .0003)]
     lr('li_rear_nuts', *nuts)
@@ -583,7 +603,7 @@ def fogs():
     y = .0540 - .0165; lr('li_fog_bulb_fil', coil(c + V((-.0030, y, 0)), c + V((.0030, y, 0)), .0007), *[leg(c + V((s * .0030, y, 0)), c + V((s * .0034, y + .004, 0)), c + V((s * .002, y + .009, 0))) for s in (-1, 1)])
 
 def high_lamp():
-    B = skin.OPENINGS['brake_light']['centre']; c = V((0, float(skin.rear_y(0, B[2])) - .0045, B[2])); W, H = .1530, .0300; nz = skin.normal_at([[0, c.y, c.z]])[0]; ln = float(nz[2] / max(.3, nz[1])); bow = float(c.y - skin.rear_y(.08, B[2])) / .0064; S = lambda u, v, w=0: c + V((u, w - ln * v * 1.05 - bow * u * u, v)); win = stadium(W, H, 28); p_ = .0030
+    B = skin.OPENINGS['brake_light']['centre']; c = V((0, float(skin.rear_y(0, B[2])) - .0045, B[2])); W, H = .1530, .0300; nz = skin.normal_at([[0, c.y, c.z]])[0]; ln = float(nz[2] / max(.3, nz[1])); bow = float(skin.rear_y(0, B[2]) - skin.rear_y(.08, B[2])) / .0064; S = lambda u, v, w=0: c + V((u, w - ln * v * 1.05 - bow * u * u, v)); win = stadium(W, H, 28); p_ = .0030
     bk = rrect(.180, .046, .12)
     one('li_high_lens', lens(win, S, lambda u, v: .0010 * (1 - (2 * (v / .0034 % 1) - 1) ** 2) if edge_dist((u, v), win) > .0030 else 0, .0026, (grid(-W / 2, W / 2, .0120), [k * .00068 for k in range(-22, 23)]), inner='lens_red', wall=.010, front=lambda u, v: .0010 - .0015 * abs(v / (H / 2)) ** 2.5, rim=.0018),
         loft([[S(u, v, -d) for u, v in o] for o, d in ((stadium(W, H, 28), .0060), (stadium(W + .0145, H + .015, 28, .30), .0070), (stadium(W + .0145, H + .015, 28, .30), .0220), (stadium(W + .0110, H + .0115, 28, .30), .0220), (stadium(W + .0110, H + .0115, 28, .30), .0095), (stadium(W - .003, H - .003, 28), .0085))], 'lens_red', cap=False, closed=True), *[box(S(u, .0225, -.0145), (.0016, .013, .0030), 'lens_red', .0004) for u in [-.080 + .02 * k for k in range(9)]], smooth=20)
@@ -733,15 +753,16 @@ def horn():
     s1 = b - f * .0005; pts = [s1 + V((0, 0, .000)), s1 - f * .002 + V((0, 0, .030)), s1 + V((0, .010, .055)), V((c.x, -.5080, zt - .012)), V((c.x, -.4990, zt - .0005)), V((c.x, -.4850, zt))]; one('li_horn_bracket', *[loft([[p + X * a + (t_.cross(X)).normalized() * h for a, h in rrect(.018, .0018, .2)] for p, t_ in [(q[i], (q[min(len(q) - 1, i + 1)] - q[max(0, i - 1)]).normalized()) for i in range(len(q))]], 'zinc_yellow') for q in (smooth_path(pts, 6), smooth_path([p - f * .0019 for p in pts[:3]], 5))]); one('li_horn_bolts', bolt(V((c.x, -.4930, zt + .0036)), Z, .008, .018, 'zinc_yellow'), nut(s1 - f * .0036, -f, .008, 'zinc_yellow'))
 
 ANT = [.600, 2.400, .867]
+LEAN, DRUM, MOTOR = [-.03, .06, 1], [.004, .040, -.004], [(0, .030, .030), (0, .55, .83)]
 def antenna():
-    b = V(tuple(skin.nearest([ANT])[0])); b.x = -b.x; nn = V(tuple(skin.normal_at([[-b.x, b.y, b.z]])[0])); nn.x = -nn.x; a = V((-.03, .06, 1)).normalized(); print('antenna', [round(float(x), 4) for x in b], [round(float(x), 4) for x in a])
+    b = V(tuple(skin.nearest([ANT])[0])); b.x = -b.x; nn = V(tuple(skin.normal_at([[-b.x, b.y, b.z]])[0])); nn.x = -nn.x; a = V(LEAN).normalized(); print('antenna', [round(float(x), 4) for x in b], [round(float(x), 4) for x in a])
     one('li_ant_base', lathe([(-.0015, .0105), (-.0015, .0160), (.0010, .0165), (.0060, .0135), (.0120, .0090), (.0140, .0075), (.0140, .0050), (-.0015, .0050)], b, (a + nn).normalized(), 40, 'black_plastic', closed=True)); one('li_ant_gasket', ring(b - nn * .0010, nn, .0170, .0100, .0018, 'rubber', 40, .0005)); one('li_ant_nut', ring(b + a * .0165, a, .0088, .0048, .0065, 'chrome', 6, .0006), ring(b + a * .0128, a, .0098, .0048, .0014, 'chrome', 32, .0003))
     R = (.0040, .0031, .0022, .0013); L = .177; top = .019
     for i, r in enumerate(R[:3]): one('li_ant_mast_%d' % (i + 1), lathe([(top - .001 * i - L, r - .0006), (top - .001 * i - L, r), (top - .0015 + .0012 * i, r), (top + .0012 * i, r - .0003), (top + .0012 * i, r - .0006)], b, a, 24, 'chrome', closed=True))
     one('li_ant_mast_4', cyl(b + a * (top - L), b + a * (top + .0055), .0013, 'chrome', 16), lathe([(top + .0040, 0), (top + .0042, .0020), (top + .0060, .0034), (top + .0080, .0036), (top + .0100, .0026), (top + .0108, 0)], b, a, 24, 'chrome'))
     one('li_ant_tube', lathe([(-.177, .0062), (-.177, .0085), (-.020, .0085), (-.016, .0098), (-.004, .0098), (-.004, .0062)], b, a, 32, 'black_plastic', closed=True), lathe([(-.194, .0040), (-.194, .0100), (-.162, .0105), (-.160, .0086), (-.160, .0084), (-.177, .0084), (-.179, .0040)], b, a, 32, 'black_plastic', closed=True))
-    e = b - a * .194; dc = e + V((.004, .040, -.004)); one('li_ant_drum', cyl(dc - X * .0140, dc + X * .0140, .0400, 'black_plastic', 56, bevel=.003), cyl(dc - X * .0170, dc - X * .0140, .0120, 'black_plastic', 32, bevel=.001), box(e + V((.004, .006, .006)), (.022, .022, .026), 'black_plastic', .002), *[box(dc + V((.0150, .030 * cos(t), .030 * sin(t))), (.0020, .012, .0020), 'black_plastic', .0004, rot=Matrix.Rotation(t, 3, 'X')) for t in [TAU * i / 8 for i in range(8)]])
-    m0 = dc + V((0, .030, .030)); one('li_ant_motor', lathe([(-.004, .0170), (0, .0175), (.056, .0175), (.060, .0150), (.062, .0070), (.066, .0060), (.066, 0), (.058, 0), (.056, .0160), (-.004, .0160)], m0, (0, .55, .83), 40, 'zinc')); one('li_ant_cable', tube([b - a * .158, b - a * .184, e + V((.002, .004, .004))] + [dc + V((0, .0300 * cos(t), .0300 * sin(t))) for t in [pi - .3 + TAU * i / 24 for i in range(60)]], .0011, 'white_plastic', 6))
+    e = b - a * .194; dc = e + V(DRUM); one('li_ant_drum', cyl(dc - X * .0140, dc + X * .0140, .0400, 'black_plastic', 56, bevel=.003), cyl(dc - X * .0170, dc - X * .0140, .0120, 'black_plastic', 32, bevel=.001), box(e + V((.004, .006, .006)), (.022, .022, .026), 'black_plastic', .002), *[box(dc + V((.0150, .030 * cos(t), .030 * sin(t))), (.0020, .012, .0020), 'black_plastic', .0004, rot=Matrix.Rotation(t, 3, 'X')) for t in [TAU * i / 8 for i in range(8)]])
+    m0 = dc + V(MOTOR[0]); one('li_ant_motor', lathe([(-.004, .0170), (0, .0175), (.056, .0175), (.060, .0150), (.062, .0070), (.066, .0060), (.066, 0), (.058, 0), (.056, .0160), (-.004, .0160)], m0, MOTOR[1], 40, 'zinc')); one('li_ant_cable', tube([b - a * .158, b - a * .184, e + V((.002, .004, .004))] + [dc + V((0, .0300 * cos(t), .0300 * sin(t))) for t in [pi - .3 + TAU * i / 24 for i in range(60)]], .0011, 'white_plastic', 6))
     one('li_ant_bracket', plate(round_poly([(-.020, -.014), (.050, -.014), (.050, .014), (-.020, .014)], .004), .0022, dc + V((.0165, .010, .030)), (0, 1, 0), (0, 0, 1), holes=[(.038, 0, .0035)], material='zinc_yellow', bevel=.0005), bolt(dc + V((.0178, .048, .030)), X, .006, .014)); one('li_ant_plug', *connector(dc + V((-.0165, .008, -.012)), (-.5, -.6, 0), .016, .010, .014, [(-.25, 0), (0, 0), (.25, 0)], 'white_plastic'))
 if do('wipers'): wipers()
 if YEAR < 1994 or YEAR >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lights_1990.py')).read(), 'lights_1990.py', 'exec'))

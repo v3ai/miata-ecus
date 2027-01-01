@@ -1,0 +1,175 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "li_wash_pipe",
+  "li_wash_clip",
+  "li_wash_shield"
+ ],
+ "parts": {
+  "li_wash_tank": {
+   "name": "Washer tank",
+   "group": "Windscreen washer",
+   "what": "The white tank in the right rear corner of the engine bay, beside the fuse box. This is the version for cars without ABS; it holds 2.2 litres.",
+   "how": "It holds the washer water. The pump sits at its lowest point, so it always has water. The ABS unit takes the usual place in the engine bay, which is why the tank hides here.",
+   "fails": "Plain water freezes and splits it.",
+   "specs": [
+    [
+     "Contents",
+     "2.2 litres",
+     "Mazda US parts catalogue, February 1992, group 6720"
+    ]
+   ],
+   "with": [
+    "li_wash_pump",
+    "li_wash_cap",
+    "li_wash_tank_bolts",
+    "li_wash_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "li_wash_tank_bolts": {
+   "name": "Washer tank bolts",
+   "group": "Windscreen washer",
+   "what": "The bolts that hold the washer tank to its bracket and the bracket to the car.",
+   "how": "They hold the tank to the front end. The stone shield has to come off first.",
+   "with": [
+    "li_wash_tank",
+    "li_wash_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "li_wash_bracket": {
+   "name": "Washer tank bracket",
+   "group": "Windscreen washer",
+   "what": "The black steel bracket between the washer tank and the fuse box.",
+   "how": "It is screwed to the side panel of the engine bay. The tank hangs on its inner side; the fuse box stands on its outer edge.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "with": [
+    "li_wash_tank",
+    "li_wash_tank_bolts",
+    "el_mfb_body"
+   ]
+  },
+  "li_wash_cap": {
+   "name": "Washer filler cap",
+   "group": "Windscreen washer",
+   "what": "The flat white cap on the neck of the washer tank, beside the fuse box.",
+   "how": "Lift it by an ear to fill in washer water. It keeps dirt out, which would block the fine nozzles.",
+   "with": [
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "li_wash_pump": {
+   "name": "Washer pump",
+   "group": "Windscreen washer",
+   "what": "The small electric pump pushed into the side of the tank.",
+   "how": "While you pull the stalk, its motor spins a little paddle wheel that throws the water into the hose. It works only with the key on.",
+   "fails": "Left dry or frozen it seizes. If it hums and no water comes, a nozzle or hose is blocked.",
+   "specs": [
+    [
+     "Mazda part number",
+     "LA01-67-482",
+     "1996 parts catalogue"
+    ]
+   ],
+   "with": [
+    "li_wash_tank",
+    "li_wash_pump_grommet",
+    "li_wash_hose"
+   ],
+   "wire": [
+    "washer"
+   ],
+   "off": [
+    0.0,
+    -0.3,
+    0.954
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "li_wash_pump_grommet": {
+   "name": "Washer pump grommet",
+   "group": "Windscreen washer",
+   "what": "The rubber ring between pump and tank.",
+   "how": "The spout of the pump is pushed through it. The ring holds the pump and seals the hole.",
+   "fails": "When it hardens, the tank slowly runs empty.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_tank"
+   ],
+   "off": [
+    0.0,
+    -0.3,
+    0.954
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "li_wash_hose": {
+   "name": "Washer hose",
+   "group": "Windscreen washer",
+   "what": "The thin rubber hose from the pump up the firewall to the right bonnet hinge.",
+   "how": "It carries the water to the bonnet, where a joint links it to the hose under the bonnet.",
+   "with": [
+    "li_wash_pump",
+    "li_wash_hood_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "li_wash_hood_hose": {
+   "name": "Washer hose under the bonnet",
+   "group": "Windscreen washer",
+   "what": "The hose along the inside of the bonnet that feeds the two nozzles.",
+   "how": "It passes the left nozzle and goes on to the right one, so both get the same pressure. It moves with the bonnet.",
+   "fails": "It cracks at the hinge, where it bends each time the bonnet opens.",
+   "with": [
+    "li_wash_nozzle_l",
+    "li_wash_nozzle_r",
+    "li_wash_hose"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "ride": "hood"
+  }
+ }
+}

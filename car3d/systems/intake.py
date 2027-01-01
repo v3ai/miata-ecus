@@ -162,6 +162,9 @@ def inj(i):
 if YEAR < 1994:                                     # the 1.6 has another intake from the air box to the ports; it is built there out of the same helpers
     f90 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intake_1990.py'); exec(compile(open(f90).read(), f90, 'exec')); raise SystemExit
 
+if YEAR >= 1999:                                    # second generation: another manifold, rail, air path and gas valve
+    f99 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intake_nb.py'); exec(compile(open(f99).read(), f99, 'exec')); raise SystemExit
+
 # ------------------------------------------------------------------------------------------------ intake manifold
 YE = [.045, .120, .198, .272]                       # where the runners leave the plenum
 RL = [(-.084, .6045, 0), (-.122, .6036, 0), (-.175, .584, .10), (-.228, .573, .28), (-.272, .590, .48), (-.295, .628, .68), (-.291, .667, .86), (-.264, .691, 1), (-.228, .695, 1)]

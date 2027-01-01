@@ -1,0 +1,1444 @@
+{
+ "years": [
+  1999,
+  2000
+ ],
+ "drop": [
+  "tr_boot_battery_cover",
+  "tr_brace_arm_l",
+  "tr_brace_arm_r",
+  "tr_brace_pad",
+  "tr_headrest_speaker_in_l",
+  "tr_headrest_speaker_in_r",
+  "tr_headrest_speaker_out_l",
+  "tr_headrest_speaker_out_r",
+  "tr_jack_handle_clips",
+  "tr_seat_foam_insert_l",
+  "tr_seat_foam_insert_r",
+  "tr_seat_speaker_lead_l",
+  "tr_seat_speaker_lead_r",
+  "tr_seat_zip_l",
+  "tr_seat_zip_r",
+  "tr_shelf_side_l",
+  "tr_shelf_side_r",
+  "tr_spare_cover"
+ ],
+ "parts": {
+  "tr_seat_cover_back_l": {
+   "name": "Left seat, backrest cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the left backrest with its fixed headrest: dark cloth in front, a dotted panel in the middle, vinyl on the sides and the rear. Two cross seams divide the panel.",
+   "how": "The pieces are sewn inside out, turned and pulled over the foam. Rings pull the seams down into the foam, and that gives the side bolsters their shape. The headrest of this generation has no loudspeakers, so there is no zip in the rear any more.",
+   "with": [
+    "tr_seat_foam_back_l",
+    "tr_seat_hog_rings_l"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_seat_cover_cushion_l": {
+   "name": "Left seat, cushion cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the left seat cushion: a dotted middle panel that widens to the front, plain cloth bolsters, a band of vinyl round the bottom.",
+   "how": "It is drawn over the foam and hooked to the rim of the steel pan underneath. The seams on both sides of the middle panel are tied down, so the cushion keeps a hollow to sit in.",
+   "with": [
+    "tr_seat_foam_cushion_l",
+    "tr_seat_frame_cushion_l",
+    "tr_seat_hog_rings_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_seat_foam_back_l": {
+   "name": "Left seat, backrest foam",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam of the left backrest, in one piece with the side bolsters and the headrest.",
+   "how": "It spreads the load of the back over the steel shell behind it. The firmer bolsters hold the body in a bend.",
+   "with": [
+    "tr_seat_frame_back_l",
+    "tr_seat_cover_back_l"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "tr_seat_recliner_arm_cover_l": {
+   "name": "Left seat, recliner arm cover",
+   "group": "Recliner",
+   "what": "The narrow plastic cover on the arm of the recliner, up along the lower edge of the left backrest.",
+   "how": "It clips over the steel arm that ties the backrest to the recliner, so that neither belt nor sleeve catches on it.",
+   "with": [
+    "tr_seat_recliner_cover_l",
+    "tr_seat_frame_back_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_door_card_l": {
+   "name": "Left door card",
+   "group": "Door trim",
+   "what": "The large moulded panel on the inside of the left door, with a deep hollow round the pull handle.",
+   "how": "It closes the holes in the inner door frame. The hollow gives room for the hand and the knee; the ledge behind it is where the elbow rests. Clips round the edge hold it, and it hangs over the window slot at the top.",
+   "with": [
+    "tr_door_board_l",
+    "tr_door_armrest_l",
+    "tr_door_handle_cup_l",
+    "tr_door_pocket_l",
+    "tr_door_corner_trim_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_board_l": {
+   "name": "Left door card, backing board",
+   "group": "Door trim",
+   "what": "The thin board behind the moulded skin of the left door card, with its plastic clips.",
+   "how": "It gives the card its shape. The clips snap into holes round the edge of the door frame, and a flat tool under each one pops it out.",
+   "with": [
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_corner_trim_l": {
+   "name": "Left door, upper front corner trim",
+   "group": "Door trim",
+   "what": "The separate panel in the upper front corner of the left door, below the mirror, with a small honeycomb window.",
+   "how": "It hides the screws of the mirror and the front end of the window slot. One screw and its hooks hold it. The small high-note loudspeaker sits behind the window on cars that have it.",
+   "with": [
+    "tr_door_corner_screw_l",
+    "tr_door_card_l",
+    "tr_tweeter_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_corner_screw_l": {
+   "name": "Left door, corner trim screw",
+   "group": "Door trim",
+   "what": "The screw in the front of the left corner trim.",
+   "how": "It has to come out before the corner trim and, after it, the door card can be lifted off.",
+   "with": [
+    "tr_door_corner_trim_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_tweeter_l": {
+   "name": "Left door, high-note loudspeaker",
+   "group": "Door trim",
+   "what": "The small loudspeaker behind the honeycomb window at the top of the left door.",
+   "how": "Its light dome follows the fast vibrations of the high notes, which a large cone cannot. High up in the door it points at the ears, while the large one stays low where it has room. Not every car had it; it is shown as fitted.",
+   "with": [
+    "tr_door_corner_trim_l",
+    "tr_door_speaker_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "door_l"
+  },
+  "tr_door_pocket_l": {
+   "name": "Left door card, lower piece",
+   "group": "Door trim",
+   "what": "The separate plastic piece along the bottom of the left door card, between the loudspeaker grille and the ledge.",
+   "how": "Together with the hollow of the card it makes the shelf behind which small things can lie. It stands where shoes hit the door, so it is hard plastic and a piece of its own.",
+   "with": [
+    "tr_door_card_l",
+    "tr_door_speaker_grille_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_speaker_grille_l": {
+   "name": "Left door speaker grille",
+   "group": "Door trim",
+   "what": "The three-cornered honeycomb mesh in the front lower corner of the left door.",
+   "how": "It keeps shoes out of the cone and lets the sound through. It covers the whole corner of the door card; the loudspeaker behind it is round.",
+   "with": [
+    "tr_door_speaker_l",
+    "tr_door_pocket_l",
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_speaker_l": {
+   "name": "Left door loudspeaker",
+   "group": "Door trim",
+   "what": "The round loudspeaker low in the front of the left door, screwed to the steel behind the card.",
+   "how": "The radio sends an alternating current through the coil in the gap of the magnet. The coil moves the cone, the cone moves the air. The hollow door behind it serves as its box.",
+   "with": [
+    "tr_door_speaker_grille_l",
+    "ca_radio"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_armrest_l": {
+   "name": "Left door pull handle",
+   "group": "Door trim",
+   "what": "The slim curved handle that rises across the hollow of the left door card.",
+   "how": "It takes the whole force when the door is pulled shut, so its screws go through the card into the steel of the door.",
+   "with": [
+    "tr_door_armrest_screws_l",
+    "tr_door_card_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_armrest_screws_l": {
+   "name": "Left door, pull handle screws",
+   "group": "Door trim",
+   "what": "The screws at both ends of the pull handle of the left door.",
+   "how": "They pass through the card into the door frame and have to come out before the card can be taken off.",
+   "with": [
+    "tr_door_armrest_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_handle_cup_l": {
+   "name": "Left inner handle, surround",
+   "group": "Door trim",
+   "what": "The rounded black surround of the inner handle in the left door.",
+   "how": "It frames the lever and the lock knob, closes the hole in the card and gives the fingers room behind the lever. One screw holds it.",
+   "with": [
+    "tr_door_handle_l",
+    "tr_door_lock_knob_l",
+    "tr_door_handle_bracket_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_handle_bracket_l": {
+   "name": "Left inner handle, base",
+   "group": "Door trim",
+   "what": "The plastic base behind the surround that carries the lever and the lock knob of the left door.",
+   "how": "Both turn on one pin in it. The two rods to the latch hook into it from behind.",
+   "with": [
+    "tr_door_handle_l",
+    "tr_door_lock_knob_l",
+    "tr_door_handle_cup_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "ride": "door_l"
+  },
+  "tr_door_handle_l": {
+   "name": "Left inner door handle",
+   "group": "Door trim",
+   "what": "The black lever with which the left door is opened from inside.",
+   "how": "It turns on a pin at its front end. Pulled at the rear, it draws a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
+   "with": [
+    "tr_door_handle_cup_l",
+    "tr_door_lock_knob_l",
+    "tr_door_handle_bracket_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_door_lock_knob_l": {
+   "name": "Left door lock knob",
+   "group": "Door trim",
+   "what": "The small rocking knob below the lever in the left door handle.",
+   "how": "It locks or frees the latch by a second thin rod beside that of the lever. It moves along when the lock is worked by key or motor.",
+   "with": [
+    "tr_door_handle_l",
+    "tr_door_handle_cup_l"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_l"
+  },
+  "tr_belt_cover_l": {
+   "name": "Left belt guide cap",
+   "group": "Seat belts",
+   "what": "The black cap with sloping faces that holds the belt’s loop, behind the left door.",
+   "how": "It turns on its bolt with the loop and covers the bolt’s head.",
+   "with": [
+    "tr_belt_guide_l",
+    "tr_quarter_trim_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_quarter_trim_l": {
+   "name": "Left rear side trim",
+   "group": "Hard trim",
+   "what": "The large black moulding behind the left door: belt tower, door post and side panel down to the shelf in one piece.",
+   "how": "The belt comes out through the slot on top. One bolt under a small cover and several clips hold it. Up to 1997 the side panel was a piece of its own.",
+   "specs": [
+    [
+     "Fixing",
+     "one bolt and clips",
+     "Mazda workshop manual 2005"
+    ]
+   ],
+   "with": [
+    "tr_belt_guide_l",
+    "tr_belt_retractor_frame_l",
+    "tr_scuff_plate_l",
+    "tr_carpet_shelf"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_scuff_plate_l": {
+   "name": "Left scuff plate",
+   "group": "Hard trim",
+   "what": "The black plastic plate on the left door sill, with two long raised ribs.",
+   "how": "It hooks over the upright edge of the sill, where the carpet ends, and lies on the sloping step. The ribs take the scratches of the shoes.",
+   "with": [
+    "tr_carpet_main",
+    "tr_kick_panel_l",
+    "tr_quarter_trim_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_windblocker_mount_l": {
+   "name": "Left wind blocker bracket",
+   "group": "Hard trim",
+   "what": "The small bracket at the left end of the wind blocker, beside the belt tower.",
+   "how": "The lower board hangs in it and is held by one bolt, so the whole wind blocker comes out in a minute.",
+   "with": [
+    "tr_windblocker",
+    "tr_quarter_trim_l"
+   ],
+   "off": [
+    -0.5,
+    0,
+    0.87
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "tr_seat_cover_back_r": {
+   "name": "Right seat, backrest cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the right backrest with its fixed headrest: dark cloth in front, a dotted panel in the middle, vinyl on the sides and the rear. Two cross seams divide the panel.",
+   "how": "The pieces are sewn inside out, turned and pulled over the foam. Rings pull the seams down into the foam, and that gives the side bolsters their shape. The headrest of this generation has no loudspeakers, so there is no zip in the rear any more.",
+   "with": [
+    "tr_seat_foam_back_r",
+    "tr_seat_hog_rings_r"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_seat_cover_cushion_r": {
+   "name": "Right seat, cushion cover",
+   "group": "Seat covers and foam",
+   "what": "The sewn cover of the right seat cushion: a dotted middle panel that widens to the front, plain cloth bolsters, a band of vinyl round the bottom.",
+   "how": "It is drawn over the foam and hooked to the rim of the steel pan underneath. The seams on both sides of the middle panel are tied down, so the cushion keeps a hollow to sit in.",
+   "with": [
+    "tr_seat_foam_cushion_r",
+    "tr_seat_frame_cushion_r",
+    "tr_seat_hog_rings_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_seat_foam_back_r": {
+   "name": "Right seat, backrest foam",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam of the right backrest, in one piece with the side bolsters and the headrest.",
+   "how": "It spreads the load of the back over the steel shell behind it. The firmer bolsters hold the body in a bend.",
+   "with": [
+    "tr_seat_frame_back_r",
+    "tr_seat_cover_back_r"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "tr_seat_recliner_arm_cover_r": {
+   "name": "Right seat, recliner arm cover",
+   "group": "Recliner",
+   "what": "The narrow plastic cover on the arm of the recliner, up along the lower edge of the right backrest.",
+   "how": "It clips over the steel arm that ties the backrest to the recliner, so that neither belt nor sleeve catches on it.",
+   "with": [
+    "tr_seat_recliner_cover_r",
+    "tr_seat_frame_back_r"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_door_card_r": {
+   "name": "Right door card",
+   "group": "Door trim",
+   "what": "The large moulded panel on the inside of the right door, with a deep hollow round the pull handle.",
+   "how": "It closes the holes in the inner door frame. The hollow gives room for the hand and the knee; the ledge behind it is where the elbow rests. Clips round the edge hold it, and it hangs over the window slot at the top.",
+   "with": [
+    "tr_door_board_r",
+    "tr_door_armrest_r",
+    "tr_door_handle_cup_r",
+    "tr_door_pocket_r",
+    "tr_door_corner_trim_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_board_r": {
+   "name": "Right door card, backing board",
+   "group": "Door trim",
+   "what": "The thin board behind the moulded skin of the right door card, with its plastic clips.",
+   "how": "It gives the card its shape. The clips snap into holes round the edge of the door frame, and a flat tool under each one pops it out.",
+   "with": [
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_corner_trim_r": {
+   "name": "Right door, upper front corner trim",
+   "group": "Door trim",
+   "what": "The separate panel in the upper front corner of the right door, below the mirror, with a small honeycomb window.",
+   "how": "It hides the screws of the mirror and the front end of the window slot. One screw and its hooks hold it. The small high-note loudspeaker sits behind the window on cars that have it.",
+   "with": [
+    "tr_door_corner_screw_r",
+    "tr_door_card_r",
+    "tr_tweeter_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_corner_screw_r": {
+   "name": "Right door, corner trim screw",
+   "group": "Door trim",
+   "what": "The screw in the front of the right corner trim.",
+   "how": "It has to come out before the corner trim and, after it, the door card can be lifted off.",
+   "with": [
+    "tr_door_corner_trim_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_tweeter_r": {
+   "name": "Right door, high-note loudspeaker",
+   "group": "Door trim",
+   "what": "The small loudspeaker behind the honeycomb window at the top of the right door.",
+   "how": "Its light dome follows the fast vibrations of the high notes, which a large cone cannot. High up in the door it points at the ears, while the large one stays low where it has room. Not every car had it; it is shown as fitted.",
+   "with": [
+    "tr_door_corner_trim_r",
+    "tr_door_speaker_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "ride": "door_r"
+  },
+  "tr_door_pocket_r": {
+   "name": "Right door card, lower piece",
+   "group": "Door trim",
+   "what": "The separate plastic piece along the bottom of the right door card, between the loudspeaker grille and the ledge.",
+   "how": "Together with the hollow of the card it makes the shelf behind which small things can lie. It stands where shoes hit the door, so it is hard plastic and a piece of its own.",
+   "with": [
+    "tr_door_card_r",
+    "tr_door_speaker_grille_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_speaker_grille_r": {
+   "name": "Right door speaker grille",
+   "group": "Door trim",
+   "what": "The three-cornered honeycomb mesh in the front lower corner of the right door.",
+   "how": "It keeps shoes out of the cone and lets the sound through. It covers the whole corner of the door card; the loudspeaker behind it is round.",
+   "with": [
+    "tr_door_speaker_r",
+    "tr_door_pocket_r",
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_speaker_r": {
+   "name": "Right door loudspeaker",
+   "group": "Door trim",
+   "what": "The round loudspeaker low in the front of the right door, screwed to the steel behind the card.",
+   "how": "The radio sends an alternating current through the coil in the gap of the magnet. The coil moves the cone, the cone moves the air. The hollow door behind it serves as its box.",
+   "with": [
+    "tr_door_speaker_grille_r",
+    "ca_radio"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_armrest_r": {
+   "name": "Right door pull handle",
+   "group": "Door trim",
+   "what": "The slim curved handle that rises across the hollow of the right door card.",
+   "how": "It takes the whole force when the door is pulled shut, so its screws go through the card into the steel of the door.",
+   "with": [
+    "tr_door_armrest_screws_r",
+    "tr_door_card_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_armrest_screws_r": {
+   "name": "Right door, pull handle screws",
+   "group": "Door trim",
+   "what": "The screws at both ends of the pull handle of the right door.",
+   "how": "They pass through the card into the door frame and have to come out before the card can be taken off.",
+   "with": [
+    "tr_door_armrest_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_handle_cup_r": {
+   "name": "Right inner handle, surround",
+   "group": "Door trim",
+   "what": "The rounded black surround of the inner handle in the right door.",
+   "how": "It frames the lever and the lock knob, closes the hole in the card and gives the fingers room behind the lever. One screw holds it.",
+   "with": [
+    "tr_door_handle_r",
+    "tr_door_lock_knob_r",
+    "tr_door_handle_bracket_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_handle_bracket_r": {
+   "name": "Right inner handle, base",
+   "group": "Door trim",
+   "what": "The plastic base behind the surround that carries the lever and the lock knob of the right door.",
+   "how": "Both turn on one pin in it. The two rods to the latch hook into it from behind.",
+   "with": [
+    "tr_door_handle_r",
+    "tr_door_lock_knob_r",
+    "tr_door_handle_cup_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "ride": "door_r"
+  },
+  "tr_door_handle_r": {
+   "name": "Right inner door handle",
+   "group": "Door trim",
+   "what": "The black lever with which the right door is opened from inside.",
+   "how": "It turns on a pin at its front end. Pulled at the rear, it draws a thin rod that runs through the door to the latch, and the latch lets go of the striker on the body.",
+   "with": [
+    "tr_door_handle_cup_r",
+    "tr_door_lock_knob_r",
+    "tr_door_handle_bracket_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_door_lock_knob_r": {
+   "name": "Right door lock knob",
+   "group": "Door trim",
+   "what": "The small rocking knob below the lever in the right door handle.",
+   "how": "It locks or frees the latch by a second thin rod beside that of the lever. It moves along when the lock is worked by key or motor.",
+   "with": [
+    "tr_door_handle_r",
+    "tr_door_handle_cup_r"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "ride": "door_r"
+  },
+  "tr_belt_cover_r": {
+   "name": "Right belt guide cap",
+   "group": "Seat belts",
+   "what": "The black cap with sloping faces that holds the belt’s loop, behind the right door.",
+   "how": "It turns on its bolt with the loop and covers the bolt’s head.",
+   "with": [
+    "tr_belt_guide_r",
+    "tr_quarter_trim_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_quarter_trim_r": {
+   "name": "Right rear side trim",
+   "group": "Hard trim",
+   "what": "The large black moulding behind the right door: belt tower, door post and side panel down to the shelf in one piece.",
+   "how": "The belt comes out through the slot on top. One bolt under a small cover and several clips hold it. Up to 1997 the side panel was a piece of its own.",
+   "specs": [
+    [
+     "Fixing",
+     "one bolt and clips",
+     "Mazda workshop manual 2005"
+    ]
+   ],
+   "with": [
+    "tr_belt_guide_r",
+    "tr_belt_retractor_frame_r",
+    "tr_scuff_plate_r",
+    "tr_carpet_shelf"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_scuff_plate_r": {
+   "name": "Right scuff plate",
+   "group": "Hard trim",
+   "what": "The black plastic plate on the right door sill, with two long raised ribs.",
+   "how": "It hooks over the upright edge of the sill, where the carpet ends, and lies on the sloping step. The ribs take the scratches of the shoes.",
+   "with": [
+    "tr_carpet_main",
+    "tr_kick_panel_r",
+    "tr_quarter_trim_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_windblocker_mount_r": {
+   "name": "Right wind blocker bracket",
+   "group": "Hard trim",
+   "what": "The small bracket at the right end of the wind blocker, beside the belt tower.",
+   "how": "The lower board hangs in it and is held by one bolt, so the whole wind blocker comes out in a minute.",
+   "with": [
+    "tr_windblocker",
+    "tr_quarter_trim_r"
+   ],
+   "off": [
+    0.5,
+    0,
+    0.87
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "tr_seat_lumbar_spring_l": {
+   "name": "Left seat, back spring",
+   "group": "Seat frame",
+   "what": "A zigzag of spring wire across the lower part of the left backrest, behind the foam.",
+   "how": "Its ends are hooked to the edges of the steel shell. The wire gives a little when one leans back, so the foam is not pressed against bare sheet metal in the small of the back. When the load goes, it straightens again.",
+   "with": [
+    "tr_seat_frame_back_l",
+    "tr_seat_foam_back_l"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "tr_seat_frame_back_l": {
+   "name": "Left seat, backrest shell",
+   "group": "Seat frame",
+   "what": "The pressed steel shell inside the left backrest.",
+   "how": "Its turned-in edges make a thin sheet stiff, and it carries the load of the back down to the hinges. The recliner arm bolts to it on the door side and the plain hinge on the tunnel side. The foam sits in it as in a dish.",
+   "with": [
+    "tr_seat_recliner_arm_l",
+    "tr_seat_hinge_l",
+    "tr_seat_foam_back_l"
+   ],
+   "off": [
+    0,
+    0.92,
+    -0.39
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_seat_hog_rings_l": {
+   "name": "Left seat, hog rings",
+   "group": "Seat covers and foam",
+   "what": "The small wire rings that tie the covers of the left seat to the foam and the pan.",
+   "how": "Each ring is an open C that special pliers close round two wires: one in the hem of the cover, one moulded into the foam. The row of rings pulls the seam down. To take a cover off, one cuts them, and new ones go on with the new cover.",
+   "with": [
+    "tr_seat_cover_back_l",
+    "tr_seat_cover_cushion_l",
+    "tr_seat_foam_back_l"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_seat_foam_cushion_l": {
+   "name": "Left seat, cushion foam",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam block of the left seat cushion, lying straight in the steel pan.",
+   "how": "There are no coil springs under it: the foam alone does the springing, on a stiff pan. That keeps the seat low. Its raised edges steady the thighs, and the front is higher than the rear so one does not slide forward in braking.",
+   "fails": "It packs down with the years; one then feels the pan.",
+   "with": [
+    "tr_seat_frame_cushion_l",
+    "tr_seat_cover_cushion_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_seat_recliner_cover_l": {
+   "name": "Left seat, recliner cover",
+   "group": "Recliner",
+   "what": "The black plastic cover over the recliner of the left seat, with the round cap over the pivot.",
+   "how": "It keeps clothes and fingers out of the teeth and the springs. One screw in the middle of the cap and clips at the edge hold it. The lever grip moves in the slot at its front.",
+   "fails": "The clips break and the cover hangs loose.",
+   "with": [
+    "tr_seat_recliner_lever_l",
+    "tr_seat_recliner_spring_l"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_carpet_main": {
+   "name": "Cabin carpet",
+   "group": "Carpets",
+   "what": "The moulded carpet from the toe boards over the floor and the tunnel to the foot of the rear wall.",
+   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, belt bolts and shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does.",
+   "with": [
+    "tr_carpet_rear",
+    "tr_scuff_plate_l",
+    "tr_scuff_plate_r",
+    "ca_console"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "tr_seat_lumbar_spring_r": {
+   "name": "Right seat, back spring",
+   "group": "Seat frame",
+   "what": "A zigzag of spring wire across the lower part of the right backrest, behind the foam.",
+   "how": "Its ends are hooked to the edges of the steel shell. The wire gives a little when one leans back, so the foam is not pressed against bare sheet metal in the small of the back. When the load goes, it straightens again.",
+   "with": [
+    "tr_seat_frame_back_r",
+    "tr_seat_foam_back_r"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "tr_seat_frame_back_r": {
+   "name": "Right seat, backrest shell",
+   "group": "Seat frame",
+   "what": "The pressed steel shell inside the right backrest.",
+   "how": "Its turned-in edges make a thin sheet stiff, and it carries the load of the back down to the hinges. The recliner arm bolts to it on the door side and the plain hinge on the tunnel side. The foam sits in it as in a dish.",
+   "with": [
+    "tr_seat_recliner_arm_r",
+    "tr_seat_hinge_r",
+    "tr_seat_foam_back_r"
+   ],
+   "off": [
+    0,
+    0.92,
+    -0.39
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_seat_hog_rings_r": {
+   "name": "Right seat, hog rings",
+   "group": "Seat covers and foam",
+   "what": "The small wire rings that tie the covers of the right seat to the foam and the pan.",
+   "how": "Each ring is an open C that special pliers close round two wires: one in the hem of the cover, one moulded into the foam. The row of rings pulls the seam down. To take a cover off, one cuts them, and new ones go on with the new cover.",
+   "with": [
+    "tr_seat_cover_back_r",
+    "tr_seat_cover_cushion_r",
+    "tr_seat_foam_back_r"
+   ],
+   "off": [
+    0,
+    -0.92,
+    0.39
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_seat_foam_cushion_r": {
+   "name": "Right seat, cushion foam",
+   "group": "Seat covers and foam",
+   "what": "The moulded foam block of the right seat cushion, lying straight in the steel pan.",
+   "how": "There are no coil springs under it: the foam alone does the springing, on a stiff pan. That keeps the seat low. Its raised edges steady the thighs, and the front is higher than the rear so one does not slide forward in braking.",
+   "fails": "It packs down with the years; one then feels the pan.",
+   "with": [
+    "tr_seat_frame_cushion_r",
+    "tr_seat_cover_cushion_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_seat_recliner_cover_r": {
+   "name": "Right seat, recliner cover",
+   "group": "Recliner",
+   "what": "The black plastic cover over the recliner of the right seat, with the round cap over the pivot.",
+   "how": "It keeps clothes and fingers out of the teeth and the springs. One screw in the middle of the cap and clips at the edge hold it. The lever grip moves in the slot at its front.",
+   "fails": "The clips break and the cover hangs loose.",
+   "with": [
+    "tr_seat_recliner_lever_r",
+    "tr_seat_recliner_spring_r"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_carpet_rear": {
+   "name": "Rear wall mat",
+   "group": "Carpets",
+   "what": "The upright mat on the wall behind the seats, cut out over the tunnel.",
+   "how": "Until 1997 the cabin carpet ran up this wall in one piece; now the wall has a mat of its own with plastic fasteners. It hides the front of the fuel tank’s wall.",
+   "with": [
+    "tr_carpet_main",
+    "tr_carpet_shelf"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_carpet_shelf": {
+   "name": "Rear shelf carpet",
+   "group": "Carpets",
+   "what": "The large carpet behind the seats, from the step at their backs to the rear edge of the cabin.",
+   "how": "It hides the bolted steel cover through which one reaches the fuel pump. Plastic fasteners hold it down. The folded top lies on its rear part.",
+   "with": [
+    "tr_carpet_rear",
+    "tr_quarter_trim_l",
+    "tr_quarter_trim_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_window_switch": {
+   "name": "Power window switch block",
+   "group": "Window switches",
+   "what": "The block with the two window rockers, flush in the console between the seats.",
+   "how": "Both windows are worked from here, by either person. At rest both ends of each motor are connected to ground through the block, which also brakes the motor.",
+   "with": [
+    "tr_window_rocker_l",
+    "tr_window_rocker_r",
+    "ca_console"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_windblocker": {
+   "name": "Wind blocker, lower board",
+   "group": "Hard trim",
+   "what": "The black plastic board between the two belt towers, behind the seats.",
+   "how": "With the top down, air rolls forward over the rear deck to the necks of the people inside. The board stands in its way. The upper board turns on its ends, and a knob in the middle holds it.",
+   "with": [
+    "tr_windblocker_upper",
+    "tr_windblocker_mesh",
+    "tr_windblocker_mount_l",
+    "tr_windblocker_mount_r"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_windblocker_upper": {
+   "name": "Wind blocker, upper board",
+   "group": "Hard trim",
+   "what": "The arched black board that swings up from the lower one.",
+   "how": "Up, it stops the draught between the seats; folded down, it leaves the view to the rear free and the top can be raised.",
+   "with": [
+    "tr_windblocker"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_windblocker_mesh": {
+   "name": "Wind blocker, net",
+   "group": "Hard trim",
+   "what": "The strip of net between the lower board and the shelf.",
+   "how": "It closes the gap under the board against the draught but gives way when the top is folded.",
+   "with": [
+    "tr_windblocker"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_boot_mat": {
+   "name": "Boot mat",
+   "group": "Boot lining",
+   "what": "The flat felt mat that makes the floor of the boot. A tongue at the right closes the opening behind the battery.",
+   "how": "In this generation spare wheel, jack and battery lie below the floor, so the mat bridges them and the boot is flat and empty. It is lifted out by hand. Its height is taken from pictures.",
+   "specs": [
+    [
+     "Boot volume",
+     "144 l (5.1 cu ft)",
+     "Mazda brochure 1998"
+    ]
+   ],
+   "with": [
+    "tr_boot_mat_board",
+    "tr_boot_side_l",
+    "tr_boot_side_r",
+    "tr_boot_end_trim",
+    "tr_boot_bin"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_boot_mat_board": {
+   "name": "Boot mat, board",
+   "group": "Boot lining",
+   "what": "The brown hardboard under the boot mat, with two white plastic hooks at its front left corner.",
+   "how": "It carries the luggage over the spare wheel and the battery. The felt alone would sag into the well.",
+   "with": [
+    "tr_boot_mat",
+    "tr_spare_tyre"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_boot_side_l": {
+   "name": "Left boot side lining",
+   "group": "Boot lining",
+   "what": "The moulded felt lining on the left side of the boot, with half of the front wall.",
+   "how": "It covers the filler pipe of the fuel tank. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
+   "with": [
+    "tr_boot_mat",
+    "tr_boot_end_trim"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_boot_side_r": {
+   "name": "Right boot side lining",
+   "group": "Boot lining",
+   "what": "The moulded felt lining on the right side of the boot, with half of the front wall.",
+   "how": "It covers the wheel arch; an opening gives access to the battery. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
+   "with": [
+    "tr_boot_mat",
+    "tr_boot_end_trim"
+   ],
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_boot_end_trim": {
+   "name": "Boot end trim",
+   "group": "Boot lining",
+   "what": "The felt lining in front of the tail panel, over its upper edge and round the lamps at both corners.",
+   "how": "It covers the lamps with their wiring and saves them from luggage. An opening in the middle leaves the loop of the lid lock free. Fasteners hold it.",
+   "with": [
+    "tr_boot_mat",
+    "tr_boot_side_l",
+    "tr_boot_side_r"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_boot_bin": {
+   "name": "Boot bin",
+   "group": "Boot lining",
+   "what": "The black plastic bin in the left corner of the boot, beside the mat.",
+   "how": "It uses the low place beside the boot floor for small things that would otherwise slide about.",
+   "with": [
+    "tr_boot_mat",
+    "tr_boot_side_l"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_spare_tyre": {
+   "name": "Temporary spare tyre",
+   "group": "Spare wheel and tools",
+   "what": "The narrow high-pressure spare tyre, lying flat in the well under the boot mat.",
+   "how": "It carries the car on a much narrower tread than normal, which is why it needs so much more pressure. It is smaller than the road wheels, so on the rear axle the differential works all the time. It is meant for a slow, short drive to a workshop.",
+   "fails": "It loses air over the years without anyone looking; check it with the others.",
+   "specs": [
+    [
+     "Size",
+     "T115/70D14",
+     "used parts listing"
+    ],
+    [
+     "Outside diameter",
+     "20.3 in",
+     "Maxxis listing for this size"
+    ],
+    [
+     "Pressure for the full load",
+     "60 psi",
+     "Maxxis listing for this size"
+    ]
+   ],
+   "with": [
+    "tr_spare_rim",
+    "tr_boot_mat"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "measured"
+  },
+  "tr_spare_rim": {
+   "name": "Spare wheel rim",
+   "group": "Spare wheel and tools",
+   "what": "The black steel rim of the spare wheel, with four bolt holes and a plain disc.",
+   "how": "A pressed disc is welded into a rolled rim. The disc carries the load from the hub to the rim, and its raised ring gives it a little spring that keeps the nuts tight.",
+   "specs": [
+    [
+     "Size",
+     "14 x 4",
+     "used parts listing"
+    ]
+   ],
+   "with": [
+    "tr_spare_tyre",
+    "tr_spare_clamp",
+    "tr_spare_label"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_spare_label": {
+   "name": "Spare wheel label",
+   "group": "Spare wheel and tools",
+   "what": "Yellow warning labels on the disc of the spare wheel.",
+   "how": "It gives the tyre pressure and the low speed that the narrow tyre allows. The printing is only hinted at here.",
+   "with": [
+    "tr_spare_rim"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_spare_clamp": {
+   "name": "Spare wheel clamp",
+   "group": "Spare wheel and tools",
+   "what": "The bright round dish with one bolt in the middle of the spare wheel.",
+   "how": "The bolt goes through the hub hole into a nut on the floor of the well. The dish spreads its pull over the hub, so the wheel does not rattle.",
+   "with": [
+    "tr_spare_rim",
+    "sh_spare_anchor"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_jack": {
+   "name": "Scissor jack",
+   "group": "Spare wheel and tools",
+   "what": "The black folding jack, lying on its side in the well, at the right of the spare wheel.",
+   "how": "Four steel arms make a diamond. When the screw pulls the two corners together, the diamond grows taller and lifts the car. Its head takes the upright seam of the sill, at the marked places only.",
+   "fails": "A dry screw needs great force; a little grease cures it.",
+   "with": [
+    "tr_jack_screw",
+    "tr_jack_bolt",
+    "tr_jack_handle"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_jack_screw": {
+   "name": "Jack screw",
+   "group": "Spare wheel and tools",
+   "what": "The long threaded rod through the side corners of the jack, with an eye for the crank.",
+   "how": "One corner is a nut, the other a bearing. Turning the rod draws them together and the car goes up. The thread is so fine that the load cannot turn it back.",
+   "with": [
+    "tr_jack",
+    "tr_jack_handle"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "photos"
+  },
+  "tr_jack_bolt": {
+   "name": "Jack holding bolt",
+   "group": "Spare wheel and tools",
+   "what": "A yellow bolt with a cross bar that holds the jack in the well.",
+   "how": "It runs through the head of the jack into the floor of the well. The cross bar lets one loosen it without a tool.",
+   "with": [
+    "tr_jack"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "tr_jack_handle": {
+   "name": "Jack crank",
+   "group": "Spare wheel and tools",
+   "what": "The bent steel rod with a hook that lies over the jack.",
+   "how": "Its hook goes into the eye of the jack screw. The two bends make a crank, so one can turn the screw from beside the car.",
+   "with": [
+    "tr_jack",
+    "tr_jack_screw"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "tr_wheel_wrench": {
+   "name": "Wheel nut wrench",
+   "group": "Spare wheel and tools",
+   "what": "The L-shaped steel bar with a socket at one end, kept in a felt sleeve beside the spare wheel.",
+   "how": "The socket fits the four nuts of each wheel. The long arm gives the leverage to loosen them before the car is lifted.",
+   "with": [
+    "tr_tool_bag"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  },
+  "tr_tool_bag": {
+   "name": "Wrench sleeve",
+   "group": "Spare wheel and tools",
+   "what": "A flat sleeve of boot felt round the bar of the wheel nut wrench.",
+   "how": "It lies on the edge of the spare tyre, next to the jack. The felt keeps the steel bar from rattling.",
+   "with": [
+    "tr_wheel_wrench"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "photos"
+  }
+ }
+}

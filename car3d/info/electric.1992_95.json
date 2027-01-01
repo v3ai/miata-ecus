@@ -1,0 +1,48 @@
+{
+ "parts": {
+  "el_loom_rear": {
+   "name": "Rear harness, cabin: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 18 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_def_4": {
+   "name": "Rear window heater wire, red with a white stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a white stripe wire in the rear harness, trunk.",
+   "how": "Live while the rear window of the hardtop is being heated. In this harness it reaches: defroster relay, hardtop window heater plug.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "wire": [
+    "defr",
+    "defh"
+   ],
+   "net": "DEF",
+   "color": "R/W",
+   "from": "Defroster relay",
+   "to": "Hardtop window heater plug"
+  }
+ },
+ "drop": [],
+ "years": [
+  1992,
+  1995
+ ]
+}

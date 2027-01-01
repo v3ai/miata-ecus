@@ -1,0 +1,60 @@
+# Outside of the Mazdaspeed car of 2004-05, run by body_nb.py: lip under the nose, lip and dark insert under the tail, wing on the boot lid, letters. Shapes read from photos of one car; the wing, the rear lip and the letters with solved cameras in four of them (wing within about 8 mm, lip within about 5 mm), the front lip by eye.
+b_ = K.CURVES['bot_f']; b_ = b_[np.argsort(b_[:, 0])]
+def lip_front():
+    """Painted lip under the nose: about 19 mm further forward, a fin on each side that runs up to the corner of the mouth."""
+    e = b_[b_[:, 0] < .752]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(e, axis=0), axis=1))]; u = np.linspace(0, l[-1], 90); e = np.stack([np.interp(u, l, e[:, i]) for i in range(3)], 1); T = np.gradient(e[:, :2], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; n = np.stack([T[:, 1], -T[:, 0]], 1); R = [[] for _ in range(9)]
+    for (x, y, z), m in zip(e, n):
+        fin = math.exp(-((x - .475) / .050) ** 2); zt = .250 + .034 * fin + .010 * float(ss((x - .60) / .10)); ys = float(K.front_y(x, zt)) if x < .66 else None; end = float(ss((x - .700) / .045)); o = .019 * (1 - .6 * end)
+        top_ = A([x, ys, zt]) if ys is not None and abs(ys - y) < .06 else A([x + m[0] * .012, y + m[1] * .012, zt]); base = A([x, y, z])
+        P = [top_ + A([m[0], m[1], 0]) * .0008, top_ + A([m[0], m[1], 0]) * .0040 - A([0, 0, .004]), base + A([m[0], m[1], 0]) * (o * .75 + .012 + .006 * fin) + A([0, 0, .006]), base + A([m[0], m[1], 0]) * (o + .014) + A([0, 0, -.012]), base + A([m[0], m[1], 0]) * (o + .014) + A([0, 0, -.022]), base + A([m[0], m[1], 0]) * (o + .008) + A([0, 0, -.028]), base + A([m[0], m[1], 0]) * .004 + A([0, 0, -.026]), base - A([m[0], m[1], 0]) * .010 + A([0, 0, -.018]), base - A([m[0], m[1], 0]) * .012 + A([0, 0, -.006])]
+        for r, q in zip(R, P): r.append(q)
+    R = [np.array(r) for r in R]
+    for r in R: r[0, 0] = 0
+    return strip([full(r) for r in R], 'paint', thick=.002)
+part('bd_lip_front', lip_front(), smooth=40)
+# --- lip under the tail: one painted edge from wheel to wheel, 26 mm above the cover's lower edge, and a dark insert below it between the corners
+_bx = K.CURVES['bot_r']; _bx = _bx[_bx[:, 1] > 2.62]; _bx = _bx[np.argsort(_bx[:, 0])]
+def tail_plan():
+    """Stations from the wheel opening to the middle: points of the skin at z .335, their outward directions, the distance x of the same station on the cover's lower edge and its height."""
+    x = np.linspace(0, .62, 200); P = np.stack([x, K.rear_y(x, x * 0 + .335)], 1); y = np.linspace(P[-1, 1], 2.642, 160)[1:]; P = np.vstack([P, np.stack([K.half_width(y, y * 0 + .335), y], 1)]); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, l[-1], 150); P = np.stack([np.interp(u, l, P[:, i]) for i in (0, 1)], 1)
+    P = np.vstack([(P * [-1, 1])[8:0:-1], P]); w = np.ones(7) / 7; Q = P.copy(); Q[3:-3] = np.stack([np.convolve(P[:, i], w, 'valid') for i in (0, 1)], 1); T = np.gradient(Q, axis=0)[8:]; P = Q[8:]; P[0, 0] = 0; T /= np.linalg.norm(T, axis=1)[:, None]; n = np.stack([-T[:, 1], T[:, 0]], 1); n *= np.sign((n * (P - [0, 2.2])).sum(1))[:, None]; n[0] = (0, 1)
+    k = np.array([np.linalg.norm(_bx[:, :2] - q, axis=1).argmin() for q in P]); k = np.maximum.accumulate(k); return P[::-1], n[::-1], _bx[k, 0][::-1], _bx[k, 2][::-1]
+_P, _N, _xb, _zb = tail_plan()
+def on_tail(off, z):
+    """Points off metres outside the cover at height z; below the cover's lower edge its face is continued straight down."""
+    z = np.broadcast_to(np.asarray(z, float), _xb.shape); zz = np.maximum(z, np.where(_xb < .69, _zb + .004, np.minimum(_zb + .004, .262))); d = np.zeros(len(zz))
+    for _ in range(4): p = np.c_[_P + _N * d[:, None], zz]; a = K.param(p); q, m = K.surf(*a), K.normals(*a); d = d + ((q - p) * m).sum(1) / np.maximum((m[:, :2] * _N).sum(1), .3)      # to the face at this very height
+    o = np.c_[_P + _N * (d + off)[:, None], z]; o[-1, 0] = 0; return o
+_zc = np.interp(_xb, [0, .27, .41, .53, .60, .65, .67, .685, .70, .735], [.354, .353, .350, .345, .340, .328, .318, .308, .309, .318]); _px = _P[:, 0]; _cor = ss((_px - .532) / .043)      # height of the painted edge; 0 over the insert, 1 in the corners
+_zl = np.minimum(np.interp(_xb, [.57, .60, .65, .665, .68, .70, .735], [.280, .275, .264, .255, .234, .238, .250]), _zb - .004)
+def lip_rear():
+    e = lambda a, b: a * (1 - _cor) + b * _cor; zb = e(.3275, _zl); R = [(.0006, _zc + .012), (.0035, _zc + .0065), (.0085, _zc + .0025), (.0100, _zc - .001), (.0095, _zc - .005), (e(.0060, .0075), _zc * .5 + zb * .5), (e(.0035, .0035), zb + .0025), (e(.0030, .0010), zb), (e(.0014, -.012), zb - e(.0012, .002))]
+    return strip([full(on_tail(o, z)[::-1]) for o, z in R], 'paint', thick=.002)
+def insert_rear():
+    """Dark lower piece: two upright steps beside the silencer, its ends run up under the painted corners."""
+    k = _px < .572; up = ss((_px - .530) / .044); f = np.exp(-((_px - .24) / .018) ** 4) * .006; z = lambda q: q * (1 - up) + (_zl + .003 + (q - .288) * .35) * up; out = lambda o, h: np.where(z(h) > _zb - .003, np.maximum(o, .0010), o)      # never into the cover
+    return strip([full(on_tail(out(o, h), z(h))[k][::-1]) for o, h in ((.0008, .3262), (.0026 + f, .3225), (-.002 + f, .306), (-.012 + f, .2915), (-.018 + f * .5, .2880), (-.040, .2915))], 'black_plastic', thick=.002)
+part('bd_lip_rear', lip_rear(), insert_rear(), smooth=40)
+# --- wing: seen from four sides its trailing edge, its front edge on the lid and its foot above the letters are smooth curves over the whole width, 1.24 m
+def wing():
+    """Low wing that moves with the lid. It lies on the lid, its ends stand over the quarters with a gap of 5 mm; an arch in its rear face leaves the high brake lamp free."""
+    XW = .622; pl = lambda c, a: sum(k * (a / .6293) ** e for k, e in zip(c, (0, 2, 4, 8))); sk = lambda q, o: (lambda P: P + K.normal_at(P) * o)(K.nearest(A([q], float)))[0]
+    a = np.r_[np.linspace(0, .064, 7), .066 + .0292 * np.sin(np.linspace(.15, 1, 12) * math.pi / 2), np.linspace(.11, .56, 32), XW - .062 * (1 - np.sin(np.linspace(.12, 1, 14) * math.pi / 2))]; S = []
+    for x in a:      # the half on the car's left; the other one is its mirror image
+        b = x; T = A([x, pl((3.048, -.1387, .0343, -.101), b), pl((.8550, -.0443, -.0044, -.0099), b)]); yf = pl((2.8965, -.0829, -.0118, 0), b); gap = .0010 + .0045 * ss((b - .497) / .010)
+        F = sk((x, yf, float(K.top_z(b, yf))), .0010 + gap * .5); zr = pl((.792, -.0527, .0325, 0), b); R0 = A([x, float(K.rear_y(b, zr)), zr]); nt = (1 - min(max((b - .066) / .029, 0), 1) ** 2.5) ** .4; R = R0 + [0, gap + .0006, 0]
+        t = max((R[2] - .8225) / (R[2] - T[2]), 0) * nt; Rb = R + (T - R) * t; z2 = zr + .004 + (.8245 - zr - .004) * nt; fr = A([x, float(K.rear_y(b, z2)), z2]); fs = A([x, yf, float(K.top_z(b, yf))])
+        top = [F + (T - F) * q + Z_ * (.0035 * math.sin(math.pi * q)) for q in (.12, .28, .46, .64, .80, .92)]; top = [A([x, q[1], max(q[2], float(K.top_z(b, q[1])) + gap + .001)]) if q[1] < 2.96 else A(q) for q in top]
+        edge = [T + [0, -.0015, 0], T + [0, 0, -.0030], T + [0, -.0004, -.0075]]; face = [edge[-1] + (Rb - edge[-1]) * .5 - A([0, .0015, 0]), Rb]
+        under = [sk(fr + (fs - fr) * q + A([0, .3, 1.]) * .012 * math.sin(math.pi * q), gap) for q in (0, .1, .22, .45, .7, .93)]; s = np.array([F] + top + edge + face + under); s[:, 0] = x
+        if b > XW - .062: e = math.sqrt(max(1 - ((b - XW + .062) / .0625) ** 2, 0)); c = s.mean(0); m = .75 + .25 * e; s[:, 1] = c[1] + (s[:, 1] - c[1]) * (.25 + .75 * e) ; s[:, 2] = c[2] + (s[:, 2] - c[2]) * (.30 + .70 * e)
+        S.append([tuple(q) for q in s])
+    return loft([[(-q[0], q[1], q[2]) for q in s] for s in S[:0:-1]] + S, 'paint')
+part('bd_trunk_spoiler', wing(), smooth=40)
+def lid_letters(t, x, z, w, h, slant):
+    """Letters bent round the boot lid: x, z their middle, w and h the size of the whole word; they read from the car's left to its right."""
+    o = text(t, (0, 0, 0), .02, (1, 0, 0), (0, 1, 0), .0011, 'steel'); q = np.array([v.co[:] for v in o.data.vertices]); lo, hi = q.min(0), q.max(0); b = (q[:, 1] - (lo[1] + hi[1]) / 2) * h / (hi[1] - lo[1]); a = (q[:, 0] - (lo[0] + hi[0]) / 2) * (w - h * slant) / (hi[0] - lo[0]) + b * slant; X, Zz = x - a, z + b
+    P = np.stack([X, K.rear_y(abs(X), Zz), Zz], 1); n = K.normal_at(P * [np.sign(x), 1, 1]); n[:, 0] *= np.sign(x); P = P + n * (q[:, 2] - lo[2] + .0004)[:, None]
+    for v, p_ in zip(o.data.vertices, P): v.co = p_
+    fix_normals(o); return o
+part('bd_badge_miata', lid_letters('MX-5', .330, .7440, .135, .0175, .45)); part('bd_badge_mazda', lid_letters('MAZDASPEED', -.330, .7445, .165, .0170, .12))

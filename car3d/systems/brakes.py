@@ -2,7 +2,7 @@
 from lib import *
 try: import susp_if as SI
 except ImportError: SI = None
-ABS = YEAR > 1993 or (YEAR > 1990 and 'CAR_ABS' in os.environ)          # an option from 1991; the 1990-93 car is built without, CAR_ABS=1 builds it in
+ABS = 1993 < YEAR < 1999 or (YEAR >= 2004 and 'CAR_TURBO' in os.environ) or (YEAR > 1990 and 'CAR_ABS' in os.environ)          # an option in 1991-93 and 1999-2005: those cars are built without, CAR_ABS=1 builds it in; the turbo car always had it
 reset(); mm = .001; cos, sin, pi = math.cos, math.sin, math.pi
 T = Matrix.Translation
 pi_ = math.pi
@@ -149,7 +149,7 @@ def tread(n=62):
     for i in range(L):
         for j in range(m - 1): fs.append((i * m + j, i * m + j + 1, (i + 1) % L * m + j + 1, (i + 1) % L * m + j))
     o = new('tread', vs, fs, 'tyre'); fix_normals(o); return o
-def tyre():
+def tyre(size='P185/60R14  82H' if YEAR > 1990 else '185/60HR14'):
     """Tread and side walls with their print; inside it is hollow: liner 9 to 12 mm in from the outside, open towards the rim."""
     o = [tread()]; TS = 434
     for s in (1, -1):               # the side wall starts with the tread's own edge points, so that the skin is closed
@@ -164,7 +164,7 @@ def tyre():
     for j in range(len(ln) - 1): fs += [(j * 62 + i, j * 62 + (i + 1) % 62, (j + 1) * 62 + (i + 1) % 62, (j + 1) * 62 + i) for i in range(62)]
     o.append(new('liner', vs, fs, 'tyre')); body = join(o, 'tyre'); bm = bmesh.new(); bm.from_mesh(body.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); print('tyre: open edges', sum(len(e.link_faces) != 2 for e in bm.edges)); bm.to_mesh(body.data); bm.free(); o = [body]
     pr = lambda s, r, z, mid, dp: o.append(text_ring(s, r, z, mid, swx, dp, material='hose'))
-    for mid in (0, pi): pr('P185/60R14  82H' if YEAR > 1990 else '185/60HR14', 236, 17, mid, 1.5)
+    for mid in (0, pi): pr(size, 236, 17, mid, 1.5)
     pr('STEEL BELTED RADIAL', 236, 11, pi / 2, 1.3); pr('TUBELESS', 236, 13, -pi / 2, 1.3)
     pr('MAX. LOAD 475 kg  MAX. PRESS. 300 kPa', 219, 5, .75, .9)
     return o
@@ -270,7 +270,7 @@ def banjo(p, axis, out):            # union eye clamped by a hollow bolt: p on t
     return [ring(p + a * .0008, a, .0078, .0052, .0014, 'copper', 18, .0002), ring(p + a * .0062, a, .0088, .0051, .0092, 'zinc', 20, .0008), ring(p + a * .0116, a, .0078, .0052, .0014, 'copper', 18, .0002), bolt(p + a * .0123, a, .0098, .018, 'zinc_yellow', True), cyl(p + a * .0062 + o_ * .007, p + a * .0062 + o_ * .021, .0045, 'zinc', 16)]
 def brakehose(pid, p, axis, out, path, end_dir):
     """Flexible hose from the banjo at p along path to its bracket (last point); there the pipe screws in along end_dir."""
-    p, a, o_ = V(p), V(axis).normalized(), V(out).normalized(); s = p + a * .0062 + o_ * .020; e = V(path[-1]); d = V(end_dir).normalized(); pts = smooth_path([s, s + o_ * .022] + [V(q) for q in path[:-1]] + [e - d * .040, e - d * .012], 6)
+    p, a, o_ = V(p), V(axis).normalized(), V(out).normalized(); s = p + a * .0062 + o_ * .020; e = V(path[-1]); d = V(end_dir).normalized(); pts = smooth_path([s, s + o_ * .022] + [V(q) for q in path[:-1]] + [e - d * .044, e - d * .036], 6) + [e - d * .012]          # straight inside its metal end
     o = banjo(p, axis, out) + [tube(pts, .0053, 'hose', 12), cyl(s - o_ * .002, s + o_ * .020, .0066, 'zinc', 18, bevel=.0006), ring(s + o_ * .006, o_, .0071, .006, .002, 'zinc', 16, 0), ring(s + o_ * .012, o_, .0071, .006, .002, 'zinc', 16, 0)]
     o += [cyl(e - d * .032, e - d * .006, .0066, 'zinc', 18, bevel=.0006), bolt(e - d * .006, d, .0105, 0, 'zinc', False), cyl(e, e + d * .009, .0055, 'zinc', 16)]
     q = d.orthogonal().normalized(); w = d.cross(q); o.append(plate([(-.011, -.009), (.011, -.009), (.011, .009), (.0062, .009), (.0062, -.002), (-.0062, -.002), (-.0062, .009), (-.011, .009)], .0014, e + d * .0032, q, w, (), 'zinc', .0003))
@@ -291,7 +291,7 @@ def tonewheel(c, ro, ri, w, n=44):      # square cut teeth, as pressed on the hu
 def mir(ids):
     for i in ids: part(i[:-1] + 'r', mirror(PARTS[i], '_m'))
 
-HOSE_F = V((.5630, .0950, .5000)); HOSE_R = V((.4900, 2.0880, .4650))        # where hoses meet the pipes on the body
+HOSE_F = V((.5090, .1300, .5000)); HOSE_R = V((.4900, 2.0880, .4650))        # where hoses meet the pipes on the body
 def front_brakes():
     c = F; s = 'fl'; r2 = 104; XI, XO = 700, 720; n0 = set(PARTS); ln = 0
     if SMALL: XI, XO, ln = 701, 719, 1
@@ -323,10 +323,10 @@ def front_brakes():
     for g in (1, -1):
         for x in (689.5, 730.5): o.append(c.flat([(g * 57.6, 96.5), (g * 51.5, 96.5), (g * 51.5, 95.7), (g * 58.4, 95.7), (g * 58.4, 114), (g * 62, 117), (g * 61.4, 117.7), (g * 57.6, 114.4)], x, 12, 'zinc_yellow', bev=.1))
     part('br_padclips_' + s, *o)
-    brakehose('br_hose_' + s, c.Q(650, -6, 139), c.rad(), V((-.75, 0, .66)), [(.606, .150, .345), (.572, .160, .400), HOSE_F], (0, -.25, 1))
+    brakehose('br_hose_' + s, c.Q(650, -6, 139), c.rad(), V((-.75, 0, .66)), [(.606, .150, .345), (.560, .163, .400), HOSE_F], (0, 0, 1))
     if not ABS: return mir(sorted(set(PARTS) - n0))
     x, ri, w = SI.F_ABS_RING; part('br_absring_' + s, tonewheel((x, 0, WHEEL_Z), .0418, ri, w))
-    absensor('br_abssensor_' + s, ts + V((0, -.0075, .0065)), V((-.25, -.70, .67)), [(.640, -.055, .372), (.600, -.040, .440), (.575, .030, .480), (.566, .070, .520)], .020, (1, 0, -.1))
+    absensor('br_abssensor_' + s, ts + V((0, -.0075, .0065)), V((-.25, -.70, .67)), [(.640, -.055, .372), (.603, -.045, .440), (.585, -.010, .480), (.576, .020, .520)], .020, (1, 0, -.1))
     mir(sorted(set(PARTS) - n0))
 
 def rear_brakes():
@@ -436,13 +436,19 @@ def master():
     a = V((x - .0215, .132, z + .006)); da = V((-.963, 0, .269)); part('br_pipe_mc_front', *pipe([a, a + da * .024, (x - .062, .150, z + .004), (px - .013, .170, z - .006), (px - .013, py, z - .008), Pn(-1, -1)], nuts=(0, -1), bend=.009))
     b = V((x - .0225, .212, z)); part('br_pipe_mc_rear', *pipe([b, b + V((-.026, 0, 0)), (px + .013, .218, z - .006), (px + .013, py, z - .004), Pn(1, -1)], nuts=(0, -1), bend=.009))
     shift(set(PARTS) - n0, (0, dy, 0)); return Pn(-1, 1) + V((0, dy, 0)), Pn(1, 1) + V((0, dy, 0))
+def hosebracket_f(c):              # front hose: a strip down the rear wall of the spring tower with a shelf at its foot that holds the hose end (photo of a 2001 car from below); behind the tower the wheel clears it at full lock and full bump
+    n = V((0, .994, .1094)); t = V((1, 0, 0)); u = V((0, -.1094, .994)); z0 = c.z + .0012; w = V((.4890, .1165 + .11 * (.53 - z0) + .0014, z0)); hx, hy = c.x - w.x, c.y - w.y
+    shelf = plate(round_poly([(-.008, -.001), (.008, -.001), (hx + .011, hy - .010), (hx + .011, hy + .011), (hx - .011, hy + .011), (-.008, .008)], .0025, 3), .002, w, t, (0, 1, 0), [(hx, hy, .0062)], 'zinc_yellow', .0003)
+    strip = plate(round_poly([(-.008, 0), (.008, 0), (.008, .072), (-.008, .072)], .003, 3), .002, w - u * .001, t, u, [(0, .058, .0042)], 'zinc_yellow', .0003)
+    clip_ = plate(round_poly([(-.010, -.009), (.010, -.009), (.010, .009), (-.010, .009)], .002, 2), .0014, V((c.x, c.y, z0 + .0022)), t, (0, 1, 0), [(0, 0, .0062)], 'steel', .0003)
+    return [shelf, strip, clip_, bolt(w + u * .057 + n * .001, n, .008, .012)]
 # ================================================================= ABS unit (as on the 1995 bay photo): block with three outlets, relay box behind it
 def abs_ecu():
     """Computer, behind the passenger seat, low on the leaning rear bulkhead; local x = outboard (socket), y = out of the bulkhead, z = up its slope."""
     c = V((0, 0, 0)); S, C = sin(.4439), cos(.4439); M = Matrix(((-1, 0, 0, -.270), (0, -C, S, 1.6847), (0, S, C, .2755), (0, 0, 0, 1)));
-    if YEAR < 1996: q = math.sqrt(.5); M = Matrix(((-1, 0, 0, -.472), (0, q, q, .4720), (0, q, -q, .3280), (0, 0, 0, 1)))          # to 1995 in the passenger's footwell, on the sloping toe board outboard of the engine computer; place estimated
+    if YEAR < 1996: q = math.sqrt(.5); M = Matrix(((-1, 0, 0, -.315 if YEAR < 1994 else -.484), (0, q, q, .4720), (0, q, -q, .3280), (0, 0, 0, 1)))          # to 1995 in the passenger's footwell, on the sloping toe board beside the engine computer: inboard of it to 1993, outboard from 1994; place estimated
     e = box(c, (.108, .032, .104), 'zinc', .003, 2); con = box(c + V((.060, .002, 0)), (.016, .020, .088), 'grey_plastic', .0015, 2); cut(con, [box(c + V((.066, .002, 0)), (.014, .015, .083), 'grey_plastic', .0008, 1)])
-    o = [e, *[box(c + V((0, .0165, k * .044)), (.080, .0022, .004), 'zinc', .0009, 1) for k in (-1, 1)], con, *[box(c + V((.062, .002 + g * .003, (i - 7.5) * .0050)), (.010, .0009, .0009), 'brass', 0, 1) for i in range(16) for g in (1, -1)], *[plate(round_poly([(-.011, -.008), (.011, -.008), (.011, .008), (-.011, .008)], .003, 3), .002, c + V((g * .064, -.0163 + k * .0007, k * .046)), X1, (0, 0, 1), [(g * .002, k * .002, .0033)], 'zinc', .0003) for g in (1, -1) for k in (1, -1)], *[bolt(c + V((g * .066, -.0153 + k * .0007, k * .048)), (0, 1, 0), .006, .0015) for g in (1, -1) for k in (1, -1)],
+    o = [e, *[box(c + V((0, .0165, k * .044)), (.080, .0022, .004), 'zinc', .0009, 1) for k in (-1, 1)], con, *[box(c + V((.062, .002 + g * .003, (i - 7.5) * .0050)), (.010, .0009, .0009), 'brass', 0, 1) for i in range(16) for g in (1, -1)], *[plate(round_poly([(-.011, -.008), (.011, -.008), (.011, .008), (-.011, .008)], .003, 3), .002, c + (V((g * .064, -.0163 + k * .0007, k * .046)) if g > 0 or YEAR > 1995 else V((-.036, -.0163 + k * .0007, k * .058))), X1, (0, 0, 1), [(g * .002, k * .002, .0033)], 'zinc', .0003) for g in (1, -1) for k in (1, -1)], *[bolt(c + (V((g * .066, -.0153 + k * .0007, k * .048)) if g > 0 or YEAR > 1995 else V((-.038, -.0153 + k * .0007, k * .060))), (0, 1, 0), .006, .0015) for g in (1, -1) for k in (1, -1)],
          plate([(-.036, -.018), (.036, -.018), (.036, .018), (-.036, .018)], .0004, c + V((0, .0163, 0)), (-1, 0, 0), (0, 0, 1), (), 'label_white', .0001), text('ABS CONTROL UNIT', c + V((0, .0166, .002)), .0060, (-1, 0, 0), (0, 0, 1), .0001, 'black_plastic')]
     part('br_abs_ecu', *[xf(q, M) for q in o])
 AX, AY, AZ = -.446, .210, .690
@@ -492,7 +498,7 @@ def clip(p, along, up, n=1, material='black_plastic', gap=.010):
     return o
 def hosetop(c, d, m): return V((c[0] * m, c[1], c[2])) + V((d[0] * m, d[1], d[2])).normalized() * .010
 def lines(pbv, ab):
-    out, inn = ab if ab and YEAR < 1999 else ([None] * 3, None); yl = YF - .012; DF, DR = (0, -.25, 1), (0, 0, 1); cl = []; FXR = -.240; FZ = FLOOR_Z - .013
+    out, inn = ab if ab and YEAR < 1999 else ([None] * 3, None); yl = YF - .012; DF, DR = (0, 0, 1), (0, 0, 1); cl = []; FXR = -.240; FZ = FLOOR_Z - .013
     # master cylinder circuits to the ABS unit, along the top of the firewall; both dip under the hole of the throttle cable at (.278, .722)
     p, q = pbv; za, zb, zc = .728, .740, .752
     if YEAR >= 1999: PN = pipes_nb(p, q, ab, yl, za, zb, zc)
@@ -502,9 +508,9 @@ def lines(pbv, ab):
     DOWN = [(-.3055, .265, .588), (-.298, .325, .596), (-.285, .347, .600), (-.262, .345, .580), (-.256, .343, .530), (-.254, .362, .495), (-.250, .376, .430)]          # in front of the three fuel pipes, then back to the sheet
     path = pipes_old(p, q, ab, yl, za, zb, zc) if YEAR < 1995 else PN if YEAR >= 1999 else {}
     e = hosetop(HOSE_F, DF, 1); up = V(DF).normalized()
-    part('br_pipe_fl', *pipe(path['fl'] + [e + up * .040, e] if path else [out[2], out[2] + V((0, 0, .050)), (-.342, .305, .758), (-.340, yl, zc), (.612, yl, zc - .010), (.612, yl, .665), (.597, .200, .610), (.585, .110, .585), e + up * .040, e], nuts=(0, -1)))
+    part('br_pipe_fl', *pipe(path['fl'] + [e + up * .040, e] if path else [out[2], out[2] + V((0, 0, .050)), (-.342, .305, .758), (-.340, yl, zc), (.612, yl, zc - .010), (.612, yl, .665), (.575, .245, .620), (.511, .138, .590), e + up * .040, e], nuts=(0, -1)))
     e = V(hosetop(HOSE_F, DF, -1))
-    part('br_pipe_fr', *pipe(path['fr'] + [e + up * .035, e] if path else [out[1], out[1] + V((0, 0, .030)), (-.471, .122, .728), (-.545, .112, .690), (-.572, .100, .610), e + up * .035, e], nuts=(0, -1)))
+    part('br_pipe_fr', *pipe(path['fr'] + [e + up * .035, e] if path else [out[1], out[1] + V((0, 0, .030)), (-.471, .122, .728), (-.545, .112, .690), (-.522, .128, .600), e + up * .035, e], nuts=(0, -1)))
     er = hosetop(HOSE_R, DR, -1); el = hosetop(HOSE_R, DR, 1)
     part('br_pipe_rear', *pipe((path['rear'] if path else [out[0], out[0] + V((0, 0, .022)), (-.503, .128, .736), (-.308, .122, .722), (-.308, .122, .588), (-.3055, .162, .586)] + DOWN) + [(FXR, .391, .345), (FXR, .438, .283), (FXR, .500, .243), (FXR, .560, .226), (FXR, .620, .208), (FXR, .700, FZ), (FXR, 1.672, FZ), (FXR, 1.708, .252), (-.315, 1.724, .252), (-.328, 1.795, .254), (-.334, 1.862, .302), (-.455, 1.900, .345), (-.470, 1.935, .420), (-.480, 1.955, .512), (-.490, 2.060, .515), er + V((0, 0, .036)), er], nuts=(0, -1), bend=.022))
     t = V((-.490, 2.0880, .4760)); part('br_pipe_rearcross', *pipe([t + V((.012, -.004, .004)), t + V((.034, -.014, .004)), (-.448, 2.024, .440), (-.420, 2.024, .398), (.420, 2.024, .398), (.455, 2.024, .440), (.490, 2.060, .515), el + V((0, 0, .036)), el], nuts=(0, -1)), box(t + V((0, 0, .003)), (.018, .018, .016), 'brass', .0015, 2))
@@ -517,13 +523,16 @@ def lines(pbv, ab):
         d = V(d).normalized(); w = d.cross(X1).normalized(); g = 1 if k == 'f' else -1; O = [(-.013, -.013), (.062, -.013), (.062, .013), (-.013, .013)] if k == 'f' else [(-.034, -.013), (.013, -.013), (.013, .013), (-.034, .013)]
         o = [plate(round_poly(O, .003, 3), .002, C_ + d * .0012, X1, w, [(0, 0, .0062)], 'zinc_yellow', .0003)]
         xb = C_.x + (.061 if k == 'f' else -.034); o += [plate(round_poly([(-.013, 0), (.013, 0), (.013, .030), (-.013, .030)], .004, 3), .002, V((xb, C_.y, C_.z)), (0, 1, 0), (0, 0, 1), [(0, .018, .0042)], 'zinc_yellow', .0003), bolt((xb - g * .001, C_.y, C_.z + .018), (-g, 0, 0), .008, .012)]
+        if k == 'f': o = hosebracket_f(C_)
         part(f'br_hosebracket_{k}l', *o); q_ = mirror(PARTS[f'br_hosebracket_{k}l'], '_m'); part(f'br_hosebracket_{k}r', q_)
     # vacuum supply: hose with check valve, steel pipe across the firewall, hose to the manifold
     n = V((BX + .052, YM - .006, BZ + .082)); a = V((.352, YF - .046, .788))
     part('br_vacuum_hose1', hose([n - V((0, 0, .016)), n + V((0, 0, .022)), n + V((-.014, .030, .054)), (.415, YF - .048, .787), a - V((.016, 0, 0))], .0082, n=8), cyl((.420, YF - .0486, .7864), (.406, YF - .0475, .7874), .0092, 'white_plastic', 20, bevel=.001))
-    end = [(-.226, YF - .046, .788), (-.245, YF - .075, .776), (-.245, YF - .100, .756)] if not SMALL else [(-.2275, YF - .046, .788), (-.2275, .314, .784), (-.2275, .314, .740)]          # on the 1.6 it turns straight down into the manifold's hose
+    end = [(-.226, YF - .046, .788), (-.245, YF - .075, .776), (-.245, YF - .100, .756)] if not SMALL else [(-.2275, YF - .046, .788), (-.2275, .314, .784), (-.2275, .314, .740)]
+    if YEAR >= 1999: end = [(-.226, YF - .046, .788), (-.226, .306, .783), (-.226, .296, .783)]          # level to the front: the motor of the exhaust gas valve stands below
+              # on the 1.6 it turns straight down into the manifold's hose
     part('br_vacuum_pipe', tube(fillet_path([a + V((.004, 0, 0)), (.300, YF - .046, .788), (.262, YF - .046, .788)] + end, .018, 5), .0062, 'zinc_yellow', 14, wall=.001), *([lathe([(0, .0053), (0, .0084), (.0012, .0085), (.026, .0085), (.031, .0062), (.031, .0053)], (-.2275, .314, .7365), (0, 0, 1), 24, 'zinc_yellow', closed=True)] if SMALL else []), *[m for x in (.040, -.140) for m in (plate(round_poly([(-.008, -.014), (.008, -.014), (.008, .026), (-.008, .026)], .003, 3), .0018, (x, YF - .042, .7955), X1, (0, 1, 0), [], 'zinc_yellow', .0003), box((x, YF - .0165, .788), (.018, .0018, .017), 'zinc_yellow', .0004, 1), bolt((x, YF - .0175, .785), (0, -1, 0), .006, .010))])
-    if not SMALL: part('br_vacuum_hose2', hose([(-.245, YF - .086, .769), (-.245, YF - .112, .745), (-.228, YF - .128, .725), (-.185, YF - .135, .705)], .0082, n=8))
+    if not SMALL: part('br_vacuum_hose2', hose([(-.245, YF - .086, .769), (-.245, YF - .112, .745), (-.228, YF - .128, .725), (-.185, YF - .135, .705)] if YEAR < 1999 else [(-.226, .314, .783), (-.226, .286, .782), (-.208, .262, .786), (-.176, .250, .7925), (-.1622, .2280, .7815), (-.1645, .2080, .7669), (-.1660, .1960, .7580)], .0082, n=8))
 # ================================================================= pedals
 def bar(path, w, th, material='black_paint'):       # flat pressed arm: path in space, w = widths in the y-z plane, th = thickness along x
     P = smooth_path(path, 6); n = len(P); sec = []
@@ -570,11 +579,23 @@ def tread_blocks(S, hw, h, base, col=.0165, row=.0088, x0=0, rim=.0022, ht=.0016
                 cx, cy = sum(p[0] for p in K) / len(K), sum(p[1] for p in K) / len(K); o.append(loft([[S(cx + (x - cx) * f, cy + (y - cy) * f, base + z) for x, y in K] for z, f in ((-.0004, 1), (ht - .0003, .98), (ht, .93))], 'rubber'))
     return o
 PADH, PADW = .068, (.050, .0515)    # brake and clutch rubber (the same part): height, width below and above
+METAL = YEAR >= 2004 and 'CAR_TURBO' in os.environ          # Mazdaspeed: metal plates with rubber bars in slots on pedals and foot rest (photo); the lettering is left out
+def metal(S, hw, h, rows, screws=(), g=1, z=0, t=.0024):
+    """Metal plate on a pad: rows = (place from the top 0..1, [(left, right) across 0..1 as the driver sees it]); the rubber shows through the slots."""
+    P = lambda u, v: (g * (.5 - u) * 2 * hw((.5 - v) * h), (.5 - v) * h); p = slab(S, lambda y: hw(y) - .0006, h - .0012, z - .0006, z + t, 'mach_alu', .0009, 26); c, o = [], []
+    for v, spans in rows:
+        for a, b in spans:
+            (x0, y), (x1, _) = P(a, v), P(b, v); m, w = (x0 + x1) / 2, abs(x1 - x0); q = lambda k: round_poly([(m - w / 2 + k, y - .0024 + k), (m + w / 2 - k, y - .0024 + k), (m + w / 2 - k, y + .0024 - k), (m - w / 2 + k, y + .0024 - k)], .0016, 4)
+            c.append(loft([[S(x, yy, z + e) for x, yy in q(0)] for e in (-.0020, t + .002)], 'mach_alu')); o.append(loft([[S(x, yy, z + e) for x, yy in q(k)] for e, k in ((-.0012, .00015), (t - .0004, .00015), (t, .0006))], 'rubber'))
+    cut(p, c); N = lambda x, y: (S(x, y, .01) - S(x, y, 0)).normalized()
+    for u, v in screws: x, y = P(u, v); a = S(x, y, z + t); n = N(x, y); o += [lathe([(-.0006, 0), (-.0006, .0042), (.0006, .0041), (.0016, .0030), (.0016, .0016), (.0004, .0015), (.0004, 0)], a, n, 18, 'steel')]
+    return [p] + o
+TWO = [(.10, .46), (.55, .91)]; ROWS_C = [(k, TWO) for k in (.07, .22, .47, .65, .84)]; ROWS_B = [(k, TWO) for k in (.08, .23, .49)]
 def padpart(pid, c, up, nrm):
     """Rubber cover of a pedal, pulled over the bent steel plate: c = middle of its face."""
     S = bent(c, up, nrm, .105); hw = lambda y: padhalf(y, PADH, *PADW, .011, .015); hi = lambda y: padhalf(y, PADH - .006, PADW[0] - .006, PADW[1] - .006, .008, .012); hb = lambda y: padhalf(y, PADH - .016, PADW[0] - .016, PADW[1] - .016, .005, .008)
     b = slab(S, hw, PADH, -.0092, -.0016, 'rubber', .0016, 22); cut(b, [slab(S, hi, PADH - .006, -.0074, -.0043, 'rubber', .0003, 16), slab(S, hb, PADH - .016, -.012, -.0060, 'rubber', .0003, 12)])
-    part(pid, b, *tread_blocks(S, hw, PADH, -.0016))
+    part(pid, b, *(metal(S, hw, PADH, ROWS_B if 'brake' in pid else ROWS_C, g=1 if S(.01, 0).x > S(0, 0).x else -1, z=-.0016) if METAL else tread_blocks(S, hw, PADH, -.0016)))
 def padplate(c, up, nrm): S = bent(c, up, nrm, .105); return slab(S, lambda y: padhalf(y, PADH - .0066, PADW[0] - .0066, PADW[1] - .0066, .008, .012), PADH - .0066, -.0072, -.0045, 'black_paint', .0005, 14)
 def switch(pid, p, d, wires, body=(.018, .016), short=False):
     """Pedal switch: threaded barrel at p, plunger along d, held in its bracket by nuts; short = the small one in front of the clutch arm."""
@@ -638,7 +659,8 @@ def pedals():
     hw = lambda y: (interp([(-.052, .0195), (-.018, .0238), (0, .0236), (.052, .0215)], y) if abs(y) < .040 else (lambda w, r, d: w - r + math.sqrt(max(0, r * r - (r - d) ** 2)))(interp([(-.052, .0195), (-.018, .0238), (.052, .0215)], y), .012, .052 - abs(y)))
     L = .104; p_ = slab(S, hw, L, -.0085, 0, 'black_paint', .0020, 26); cut(p_, [slab(S, lambda y: hw(y) - .0016, L - .0032, -.012, -.0016, 'black_paint', .0012, 22)]); H = [(sx * .0100 * (1 - .08 * (j < 1)), (j - 3) * .0142 - .0005 + sx * .0006) for j in range(7) for sx in (1, -1)]
     n_ = lambda y: (S(0, y, .01) - S(0, y, 0)).normalized(); cut(p_, [cyl(S(x, y, -.006), S(x, y, .006), .0050, 'black_paint', 20) for x, y in H])
-    part('br_pedal_throttle_pad', p_, *[lathe([(-.0016, .0062), (-.0002, .0062), (.0014, .0042), (.0019, .0030), (.0014, .0024), (.0002, .0026), (-.0016, .0044)], S(x, y), n_(y), 14, 'black_paint', closed=True) for x, y in H])
+    if METAL: p_ = None; part('br_pedal_throttle_pad', slab(S, hw, L, -.0085, 0, 'rubber', .0020, 26), *metal(S, hw, L, [(.04, [(.28, .76)]), (.14, [(.30, .76)]), (.23, [(.16, .30), (.38, .78)]), (.39, [(.14, .44), (.53, .85)]), (.51, [(.14, .46), (.55, .87)]), (.63, [(.14, .50), (.64, .78)]), (.76, [(.14, .52), (.68, .80)]), (.91, [(.18, .62)])], [(.68, .09), (.30, .84)], 1 if S(.01, 0).x > S(0, 0).x else -1))
+    else: part('br_pedal_throttle_pad', p_, *[lathe([(-.0016, .0062), (-.0002, .0062), (.0014, .0042), (.0019, .0030), (.0014, .0024), (.0002, .0026), (-.0016, .0044)], S(x, y), n_(y), 14, 'black_paint', closed=True) for x, y in H])
     # its bracket on the bulkhead: zinc plated plate with two ears, plastic bushes, closely wound return spring, clip
     x0, x1 = ax + .010, ax + .050; yb = YF + .0042; o = [plate(round_poly([(x0 - .0013, g0.z - .030), (x1 + .0013, g0.z - .030), (x1 + .0013, g0.z + .026), (x0 - .0013, g0.z + .026)], .005, 4), .0026, (0, yb, 0), X1, (0, 0, 1), [((x0 + x1) / 2, g0.z - .019, .0034), ((x0 + x1) / 2, g0.z + .0175, .0034)], 'zinc', .0004)]
     for x in (x0, x1): o.append(plate(round_poly([(yb, g0.z - .028), (yb, g0.z + .024), (g0.y + .004, g0.z + .013), (g0.y + .013, g0.z + .004), (g0.y + .013, g0.z - .008), (g0.y + .004, g0.z - .013)], .004, 4), .0026, (x, 0, 0), (0, 1, 0), (0, 0, 1), [(g0.y, g0.z, .0058)], 'zinc', .0004))
@@ -663,7 +685,7 @@ def pedals():
     cut(fo, [plate(round_poly([(x + (.0024 if x < -.05 else -.006), y + (.0024 if y < 0 else -.0024)) for x, y in ft], .011, 5), .016, Qf(0, 0, .0074), X1, u2, (), 'black_plastic', .0008)]); N = [(-.0610, -.056), (-.0585, .014)]
     b = union(b, [fo]); cut(b, [block(.0025, -.004, D - .0028)]); cut(b, [cyl(Qf(x, y, .0098), Qf(x, y, .03), .0105, 'black_plastic', 28) for x, y in N]); o = [b]
     for x, y in N: o += [lathe([(.0022, .0120), (.0098, .0120), (.0182, .0128), (.0182, .0104), (.0100, .0096), (.0058, .0092), (.0058, .0034), (.0022, .0034)], Qf(x, y, 0), n2, 28, 'black_plastic', closed=True), ring(Qf(x, y, .0066), n2, .0085, .0034, .0014, 'steel_dark', 24), nut(Qf(x, y, .0073), n2, .006, 'steel_dark'), lathe([(.0110, 0), (.0110, .0046), (.0128, .0043), (.0147, .0030), (.0155, 0)], Qf(x, y, 0), n2, 18, 'steel_dark'), cyl(Qf(x, y, -.010), Qf(x, y, .0108), .0029, 'steel_dark', 12)]
-    G = lambda x, y, z=0: Q(x, y, D + z); part('br_footrest', *o, *tread_blocks(G, hw, h, 0, .0165, .0088, .0055, .0018, .0014))
+    G = lambda x, y, z=0: Q(x, y, D + z); part('br_footrest', *o, *(metal(G, hw, h, [(.03, [(.10, .44), (.52, .92)]), (.115, [(.10, .44), (.52, .92)]), (.23, [(.08, .44), (.53, .92)]), (.32, [(.08, .46), (.54, .92)]), (.41, [(.08, .40), (.52, .92)]), (.535, [(.14, .36), (.46, .92)]), (.63, [(.14, .30), (.42, .92)]), (.73, [(.14, .88)]), (.83, [(.14, .88)]), (.96, [(.12, .88)])], [(.47, .165), (.47, .47), (.48, .895)], fx) if METAL else tread_blocks(G, hw, h, 0, .0165, .0088, .0055, .0018, .0014)))
 # ================================================================= parking brake: lever beside the tunnel, one front cable, equaliser, two rear cables
 PL = V((.133, 1.262, .388))         # pivot; outline of the lever from Mazda's side elevation
 COVER = [(1.166, .538), (1.200, .528), (1.245, .513), (1.268, .496), (1.285, .468), (1.302, .437), (1.316, .408), (1.318, .382), (1.306, .358), (1.285, .343), (1.262, .339), (1.240, .346), (1.224, .362), (1.213, .392), (1.208, .430), (1.204, .470), (1.196, .490), (1.184, .500), (1.168, .507)]

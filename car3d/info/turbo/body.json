@@ -1,0 +1,88 @@
+{
+ "variant": "turbo",
+ "years": [
+  2004,
+  2005
+ ],
+ "over": 2004,
+ "drop": [],
+ "parts": {
+  "bd_lip_front": {
+   "name": "Front lip",
+   "group": "Front bumper",
+   "what": "A painted lip below the nose of the turbo car, about 19 mm further forward, with a fin on each side that runs up to the corner of the mouth.",
+   "how": "It keeps part of the air from flowing under the car, so the front wheels are lifted less at high speed. The fins lead air past the front tyres.",
+   "off": [
+    0.0,
+    -0.9577,
+    -0.2878
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f"
+   ]
+  },
+  "bd_lip_rear": {
+   "name": "Rear lip",
+   "group": "Rear bumper",
+   "what": "Painted corners and a dark insert between them along the lower edge of the tail, with a gap at the right for the tail pipe.",
+   "how": "The insert closes the lower edge of the cover, so less air is caught behind it like in a parachute. The gap gives the hot pipe room.",
+   "off": [
+    0.0,
+    0.9284,
+    -0.3717
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_r"
+   ]
+  },
+  "bd_trunk_spoiler": {
+   "name": "Wing on the boot lid",
+   "group": "Boot lid",
+   "what": "A low painted wing along the rear edge of the boot lid. The high brake lamp stays free below it.",
+   "how": "The air leaves the car at a clean raised edge instead of curling down behind the lid. That takes away part of the lift at the rear wheels at high speed.",
+   "off": [
+    0.0,
+    0.3207,
+    0.9472
+   ],
+   "step": 2,
+   "sure": "photos",
+   "ride": "trunk",
+   "with": [
+    "bd_trunk_skin"
+   ]
+  },
+  "bd_badge_miata": {
+   "name": "Miata badge",
+   "group": "Badges",
+   "what": "Bright separate letters on the tail of the turbo car: MX-5.",
+   "how": "Each letter lies on a thin film of adhesive. The letters are drawn with a plain typeface here, not with the maker's own lettering.",
+   "off": [
+    0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": []
+  },
+  "bd_badge_mazda": {
+   "name": "Maker's badge",
+   "group": "Badges",
+   "what": "Bright separate letters on the tail of the turbo car: MAZDASPEED.",
+   "how": "Each letter lies on a thin film of adhesive. The letters are drawn with a plain typeface here, not with the maker's own lettering.",
+   "off": [
+    -0.1952,
+    0.9759,
+    0.0976
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": []
+  }
+ }
+}

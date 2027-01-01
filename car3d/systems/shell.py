@@ -199,15 +199,16 @@ pair('sh_rail_f', rail_f)
 
 LZ = .5205                                             # the flat land inside the engine bay
 LIP = [(.346, -.636), (.346, .235), (.335, .285), (.285, .335), (.262, .366), (.256, .3765)]
+LAND_E = [(.619, -.636)], [0], -.62                    # front outer corner: points, their radii, first weld spot
 def land(s):                                          # upper plate of the side member and the wide shelf in front of the firewall
     X0, Y0 = .19, -.636; S = flat(LZ, X0, .650, Y0, .612); q = lambda x, y: (x, y - Y0)
-    o = [q(*p) for p in round_poly(LIP + [(.256, .3775), (.622, .3775), (.578, .300), (.508, .215), (.474, .130), (.474, .098), (.446, .085), (.446, -.065), (.474, -.078), (.474, -.100), (.502, -.165), (.560, -.270), (.603, -.365), (.618, -.465), (.619, -.636)], [0, .05, .05, .04, .02, .002, 0, .004, .04, .04, .012, .012, .012, .012, .04, .05, .06, .06, .05, .04, 0], 5)]
+    o = [q(*p) for p in round_poly(LIP + [(.256, .3775), (.622, .3775), (.578, .300), (.508, .215), (.474, .130), (.474, .098), (.446, .085), (.446, -.065), (.474, -.078), (.474, -.100), (.502, -.165), (.560, -.270), (.603, -.365), (.618, -.465)] + LAND_E[0], [0, .05, .05, .04, .02, .002, 0, .004, .04, .04, .012, .012, .012, .012, .04, .05, .06, .06, .05, .04] + LAND_E[1], 5)]
     H = [F(q(x, y), r) for x, y, r in ((.39, -.56, .007), (.365, -.48, .011), (.43, -.47, .006), (.375, -.36, .008), (.43, -.30, .011), (.365, -.19, .006), (.39, -.14, .006), (.365, .06, .009), (.40, .165, .011), (.36, .22, .006), (.45, .245, .007), (.515, -.44, .012), (.50, -.57, .007), (.555, -.42, .005), (.31, .352, .006), (.49, .285, .011), (.565, .335, .009))] + [F(q(.375, .115), .010, .006)]
     f = [F(q(.40, .325), .045, .026, .02, .004), F(q(.565, .335), .020, h=.0025), F(q(.49, .285), .022, h=.0025), bead(q(.410, -.60), q(.410, -.22), .018, .0025), F(q(.515, -.44), .034, .055, .016, .003), bead(q(.545, -.60), q(.545, -.53), .018, .003), F(q(.40, .165), .024, h=-.0025), F(q(.365, -.48), .022, h=-.0025)]
     if s > 0: H = [h for h in H if not (.29 < h.c[0] < .41 and h.c[1] > .25 - Y0)] + [F(q(.349, .334), .042, .060, .034)]          # lower steering joint
     r = [panel(S, o, H, f, .0014, PU, US)]
     pp = smooth_path([(x, y, LZ) for x, y in LIP], 5); L = Surf([[(p.x, p.y, LZ + .0003), (p.x - .003, p.y, LZ - .012)] for p in pp], up=(-1, 0, 0), ru=0, rv=0); i = [k for k, p in enumerate(pp) if p.y < .262]; r.append(panel(L, [(0, 0), (L.us[i[-1]], 0), (L.us[i[-1]], L.vs[-1]), (0, L.vs[-1])] if s > 0 else None, t=.0014, top=PU, bot=PU, step=.08))
-    r += [spots(S, q(.354, -.62), q(.354, .20), .035), spots(S, q(.608, -.62), q(.608, -.48), .035), *[seal([(x, FIREWALL_Y - .003, LZ + .002) for x in np.linspace(a, b, 8)], .006) for a, b in (((.260, .300), (.402, .590)) if s > 0 else ((.260, .420), (.420, .590)))]]
+    r += [spots(S, q(.354, -.62), q(.354, .20), .035), spots(S, q(.608, LAND_E[2]), q(.608, -.48), .035), *[seal([(x, FIREWALL_Y - .003, LZ + .002) for x in np.linspace(a, b, 8)], .006) for a, b in (((.260, .300), (.402, .590)) if s > 0 else ((.260, .420), (.420, .590)))]]
     r += [bolt((x, y, LZ + .0007), (0, 0, 1), .010, .02, 'zinc_yellow') for x, y in ((.39, -.56), (.45, .245))]
     return r + [plug((.49, .285, LZ + .0025), (0, 0, 1), .011), plug((.565, .335, LZ + .0025), (0, 0, 1), .009), plug((.365, -.48, LZ - .0025), (0, 0, 1), .011), plug((.40, .165, LZ - .0025), (0, 0, 1), .011)]
 pair('sh_rail_plate', land)
@@ -241,11 +242,12 @@ def apron(s):
     return o + [plug_at(S, at(None, .305, .575), .010)] + [nut(S.p((y, ve - .010)) - V((0, 0, .0075)), (0, 0, 1), .006, 'zinc') for y in ys]
 pair('sh_apron', apron)
 
+LIP_F = -.003                                          # collar round the hole, down
 def tower_f(s):
     x, y, z = TOWER_F; z += .0033; zb = LZ + .0015; S = flat(z, x - .1, x + .1, y - .1, y + .1); q = lambda a, b: (x + a, b + .1); d = SI.F_TOP_STUDS_DIR; k = SI.F_TOP_STUDS_R; studs = [(d[0] * k * j, d[1] * k * j) for j in (1, -1)]; ho = max(SI.F_TOP_HOLE_R, .031)
-    o = [panel(S, [q(a, b) for a, b in rr(0, 0, .061, .072, .036)], [F(q(0, 0), ho)] + [F(q(*p), .0053) for p in studs], [lipped(q(0, 0), ho, h=-.003, w=.006)] + [F(q(*p), .0115, h=.0015, ramp=.003) for p in studs], .0023, PU, US, .03)]
+    o = [panel(S, [q(a, b) for a, b in rr(0, 0, .061, .072, .036)], [F(q(0, 0), ho)] + [F(q(*p), .0053) for p in studs], [lipped(q(0, 0), ho, h=LIP_F, w=.006)] + [F(q(*p), .0115, h=.0015, ramp=.003) for p in studs], .0023, PU, US, .03)]
     R = [[(a, b, zz) for a, b in rr(x + dx, y, hx, hy, r)] for zz, dx, hx, hy, r in ((z, 0, .061, .072, .036), (z - .0025, 0, .0655, .0765, .040), (z - .010, 0, .0685, .0795, .042), (z - (z - zb) * .5, -.001, .0715, .0835, .043), (zb + .012, -.002, .0750, .0875, .045), (zb + .003, -.003, .0790, .0915, .048), (zb + .0008, -.004, .0900, .1025, .056))]
-    o.append(cut(ringsheet(R, .0023), [hole((.563, .090, .525), (0, 0, 1), .013)]))
+    o.append(cut(ringsheet(R, .0023), [box((.503, .1375 - YS, .520), (.050, .045, .060), PU, 0)]))      # foot free of the brake pipe behind the tower
     for y1, sg in ((y - .088, -1), (y + .088, 1)):       # stiffeners standing against the tower, front and rear, each with its folded edge
         zt = z - .010; xa, xb = .352, x - .050; pl = round_poly([(xa, zb), (xa, zb + .022), (.388, zb + .050), (xb - .012, zt), (xb, zt), (xb, zb)], [0, .006, .02, .012, .004, 0], 4); o.append(plate(pl, .0016, (0, y1, 0), (1, 0, 0), (0, 0, 1), [(.392, zb + .030, .006)], PU, .0004)); ed = sorted((a, b) for a, b in pl if b > zb + .016 and a < xb - .002)
         if YEAR > 1993 or s < 0 or sg > 0: o.append(panel(Surf([[(a, y1, b), (a, y1 + sg * .012, b)] for a, b in ed], up=(-.5, 0, 1), ru=0, rv=0), t=.0016, top=PU, bot=PU))      # not at the left front until 1993: the 1.6's air box stands there
@@ -326,7 +328,7 @@ def dash_lower():
     o = [(-XE, 0), (-.250, 0), *[at(-x, z) for x, z in m[1:]], *[at(x, z) for x, z in m[1:][::-1]], (.250, 0), (XE, 0), (XE, e), (-XE, e)]
     BX_, BZ_ = .410, .640; H = [F(at(BX_, BZ_), .025)] + [F(at(BX_ + a, BZ_ + b), .0045) for a in (.038, -.038) for b in (.040, -.040)] + [F(at(CMX, CMZ), .021), F(at(CMX, CMZ + .034), .0045), F(at(CMX, CMZ - .034), .0045)]         # booster; clutch master cylinder; accelerator cable
     H += [F(at(x, z), .017) for x, z in HP] + [F(at(STX, STZ), SI.FIREWALL_SHAFT_HOLE_R)]
-    H += [F(at(-.330, .628), .021), F(at(-.372, .600), .014), F(at(-.265, .675), .030, .026, .010), F(at(-.560, .690), .017), F(at(-.455, .640), .006), F(at(-.545, .610), .042), F(at(-.10, .690), .005), F(at(.03, .600), .005), F(at(-.1855, .534), .0165, .029, .006), F(at(.587, .700), .015), F(at(.205, .672), .013), F(at(-.262, .410), .013), F(at(.490, .715), .006), F(at(-.40, .260), .015), F(at(.50, .260), .015)]
+    H += [F(at(-.330, .628), .021), F(at(-.372, .600), .014), F(at(-.265, .675), .030, .026, .010), F(at(-.560, .690), .017 if YEAR < 1999 else .020), F(at(-.455, .640), .006), F(at(-.545, .610), .042), F(at(-.10, .690), .005), F(at(.03, .600), .005), F(at(-.1855, .534), .0165, .029, .006), F(at(.587, .700), .015 if YEAR < 1999 else .020), F(at(.205, .672), .013), F(at(-.262, .410), .013), F(at(.490, .715), .006), F(at(-.40, .260), .015), F(at(.50, .260), .015)] + ([F(at(.085, .712), .020)] if YEAR > 1998 else [])      # last: harness of the engine computer, 1999-2005
     f = [F(at(BX_, BZ_), .062, .056, .020, .0006), F(at(CMX, CMZ), .028, .046, .014, .0006), F(at((HP[0][0] + HP[1][0]) / 2, HP[0][1]), .062, .030, .02, .004), F(at(-.352, .615), .066, .046, .018, .005), F(at(-.545, .610), .052, h=.004, ramp=.008), F(at(.045, .690), .062, .040, .018, -.013, .012), F(at(-.110, .690), .070, .032, .014, -.004), F(at(-.455, .640), .022, .045, .012, -.004), F(at(STX, STZ), .050, .044, .016, .004)]
     f += [bead(at(-.14, .580), at(.08, .580), .018, .004), bead(at(-.12, .552), at(.12, .552), .014, .003), bead(at(-.46, .7395), at(-.02, .7395), .016, .005), bead(at(.14, .7395), at(.46, .7395), .016, .005)] + [bead((s * x, DV(.232)), (s * x, DV(.320)), .024, .005) for s in (1, -1) for x in (.31, .36, .41, .46, .55)] + [bead(at(s * .46, .44), at(s * .57, .44), .020, -.004) for s in (1, -1)] + [bead(at(-.30, .44), at(-.42, .44), .020, -.004)]
     w = [spots(S, (-.62, e - .016), (.62, e - .016), .040), spots(S, at(-.62, .508), at(-.21, .508), .045), spots(S, at(.42, .508), at(.62, .508), .045), seal_uv(S, (-.63, e - .006), (.63, e - .006), .004, 40)] + [seal([S.p(at(s * x, z)) for x, z in ((.262, .211), (.238, .300), (.2205, .400), (.2035, .500), (.170, .5285), (.08, .531), (0, .531))], .005, US) for s in (1, -1)]
@@ -346,15 +348,15 @@ def cowl_front():
     S = Surf([[(x, FY + .001, .742), (x, FY - .0015, .7535), (x, FY - .003, .765), (x, FY - .004, CZ(x) - .008), (x, FY - .001, CZ(x)), (x, FY + .010, CZ(x) + .001)] for x in CX], CX, rv=[0, .004, .010, .006, .004, 0], ru=.08, up=(0, -1, 0)); at = S.at
     H = [F(at(x, z=z), r) for x, z, r in ((-.55, .776, .008), (.55, .776, .008), (-.44, .776, .006), (.44, .776, .006), (-.20, .776, .0075), (.20, .776, .0075), (.10, .776, .005), (-.10, .776, .005))]
     f = [F(at(s * .55, z=.776), .015, h=.002, ramp=.004) for s in (1, -1)] + [F(at(0, z=.776), .07, .010, .005, .002), F(at(-.33, z=.776), .050, .010, .005, .002), F(at(.33, z=.776), .050, .013, .005, .002)]
-    o = [panel(S, None, H, f, .0010, PU, PU), spots(S, (-.63 if YEAR > 1993 else -.5796, S.vs[-1] - .007), (.63, S.vs[-1] - .007), .05), plug_at(S, at(-.20, z=.776), .0075), plug_at(S, at(.20, z=.776), .0075)]
-    o[0] = cut(o[0], [WMS(), TCH()] + ([box((-.5945, .397 - YS, .7865), (.043, .030, .0175), PU, .0085)] if YEAR < 1994 else [])); q, m = S.p(at(.33, z=.776)), S.n(at(.33, z=.776)); r = V((1, 0, 0)); r = (r - m * r.dot(m)).normalized(); u2 = m.cross(r); u2 = u2 if u2.z > 0 else -u2          # riveted plate
+    o = [panel(S, None, H, f, .0010, PU, PU), spots(S, (-.63 if 1993 < YEAR < 1999 else -.5796, S.vs[-1] - .007), (.63, S.vs[-1] - .007), .05), plug_at(S, at(-.20, z=.776), .0075), plug_at(S, at(.20, z=.776), .0075)]
+    o[0] = cut(o[0], [WMS(), TCH()] + ([box((-.5945, .397 - YS, .7865), (.043, .030, .0175), PU, .0085)] if not 1993 < YEAR < 1999 else [])); q, m = S.p(at(.33, z=.776)), S.n(at(.33, z=.776)); r = V((1, 0, 0)); r = (r - m * r.dot(m)).normalized(); u2 = m.cross(r); u2 = u2 if u2.z > 0 else -u2          # riveted plate
     return o + [plate(rr(0, 0, .042, .011, .002), .0008, q + m * .0026, r, u2, [], 'mach_alu', .0002)] + [cyl(q + m * .0024 + r * a, q + m * .0042 + r * a, .0022, 'mach_alu', 10, bevel=.0006) for a in (-.038, .038)]
 part('sh_cowl_front', *cowl_front())
 def cowl_box():
     S = Surf([[(x, FY - .010, CZ(x) + .0025), (x, FY + .010, CZ(x) + .0022), (x, FY + .018, .752), (x, .455 + CR(x) * .85, .744), (x, .472 + CR(x), .772), (x, .478 + CR(x), .799), (x, .498 + CR(x), .802)] for x in CX], CX, rv=[0, .004, .012, .012, .012, .005, 0], ru=.08); yb = .430; at = lambda x, y: S.at(x, y, .748)
     H = [F(at(-.546, .515), .078, .052, .020), F(at(.42, .455), .014)] + [F(at(-.10, yb), .008, .006), F(at(.10, yb), .006), F(at(.585, .52), .012), F(at(0, yb), .007)]
     f = [lipped(at(-.546, .515), .078, .052, .020, h=.010, w=.009)] + [bead(at(.18, .432), at(.31, .432), .014, .003), bead(at(-.31, .432), at(-.18, .432), .014, .003)]
-    return [cut(panel(S, None, H, f, .0010, PU, PU), [WMS(), cyl((-.512, .381 - YS, .797), (-.385, .381 - YS, .797), .0125, PU, 20)] + ([hole((-.6045, .4035, .7900), (.75, -.60, -.28), .0085, .016)] if YEAR < 1994 else [])), spots(S, (-.63, S.vs[-1] - .008), (.63, S.vs[-1] - .008), .05)]
+    return [cut(panel(S, None, H, f, .0010, PU, PU), [WMS(), cyl((-.512, .381 - YS, .797), (-.385, .381 - YS, .797), .0125, PU, 20)] + ([hole((-.6045, .4035, .7900), (.75, -.60, -.28), .0085, .016)] if not 1993 < YEAR < 1999 else [])), spots(S, (-.63, S.vs[-1] - .008), (.63, S.vs[-1] - .008), .05)]
 part('sh_cowl_box', *cowl_box())
 
 def toe_box(s):                                        # inner wall under the land and cover of the sloping side member: a closed box up to the firewall
@@ -455,7 +457,7 @@ pair('sh_jack_point_f', jack(.760)); pair('sh_jack_point_b', jack(1.690))
 
 def cowl_side(s):                                       # footwell side with the hinge pillar's inner half
     z1 = lambda y: .772; st = [(FY + .002, .47), (.44, .44), (.52, .36), (.62, .225), (.74, .215)]; S = Surf([[(.645, y, z0), (.6445, y, .45), (.6435, y, .60), (.6435, y, z1(y) - .02), (.656, y, z1(y))] for y, z0 in st], [q[0] for q in st], rv=.012, up=(-1, 0, 0)); at = lambda y, z: S.at(.643, y, z)
-    return [panel(S, None, [F(at(.67, .34), .024, .036, .014), F(at(.63, .50), .021), F(at(.695, .61), .026, .020, .010), F(at(.50, .62), .011), F(at(.70, .47), .005), F(at(.62, .70), .006), F(at(.69, .71), .006)], [F(at(.67, .34), .036, .050, .02, .004), F(at(.695, .61), .034, .030, .014, .004)], .0010, PU, US), plug_at(S, at(.63, .50), .021), seal([(.6425, FY - .001, z) for z in np.linspace(.48, .75, 8)])]
+    return [panel(S, None, [F(at(.67, .34), .024, .036, .014), F(at(.63, .50), .021), F(at(.695, .61), .026, .020, .010), F(at(.50, .62), .011), F(at(.70, .47), .005), F(at(.62, .70), .006), F(at(.69, .71), .006)] + ([F(at(.613 - YS, .432), .020)] if YEAR > 1998 else []), [F(at(.67, .34), .036, .050, .02, .004), F(at(.695, .61), .034, .030, .014, .004)], .0010, PU, US), plug_at(S, at(.63, .50), .021), seal([(.6425, FY - .001, z) for z in np.linspace(.48, .75, 8)])]
 pair('sh_cowl_side', cowl_side)
 def hinge_pillar(s):
     y1 = DOOR_Y[0] - .012; zt = .765; st = [(.268, y1 - .104, y1), (.42, y1 - .100, y1), (.60, y1 - .095, y1), (zt - .04, y1 - .086, y1), (zt, y1 - .080, y1)]
@@ -593,20 +595,29 @@ def quarter_inner(s):                                      # inner side wall fro
 pair('sh_quarter_inner', quarter_inner)
 
 YP = lambda x: 2.122 - .072 * ip(x, [(-.205, 1), (-.155, .64), (-.10, .222), (-.06, 0)])           # where the boot's front wall stands on the shelf plate; further forward on the right, over the spare wheel
+def bx_(x0, x1, y0, y1, z0, z1): return box(((x0 + x1) / 2, (y0 + y1) / 2 - YS, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), PU, 0)
+HPX = .4394 if YEAR < 1999 else .4300                     # inner wall of the hinge pockets: the arms of 1999-2005 lean further in
+def hinge_pockets():                                      # the wall goes round both hinges of the trunk lid, so they stand in the boot; the spring bars pass through a slot on the inner side
+    q = [(2.3240, .7120), (2.3490, .7140), (2.4020, .7200), (2.4370, .7300), (2.4490, .7460), (2.4490, .8105), (2.4110, .8130), (2.4100, .8260), (2.3240, .8260)]; inner = [[(2.3240, .7120), (2.3490, .7140), (2.3620, .7155), (2.3620, .8260), (2.3240, .8260)], [(2.3980, .7195), (2.4020, .7200), (2.4370, .7300), (2.4490, .7460), (2.4490, .8105), (2.4110, .8130), (2.4100, .8260), (2.3980, .8260)]]
+    low = [[(2.3240, .7120), (2.3490, .7140), (2.3620, .7155), (2.3620, .7600), (2.3240, .7600)], inner[1]]      # on the left the wall is cut down at its front inner corner: the lid's wires come through there
+    wall = lambda s, x, q_: plate([(a - YS, b) for a, b in q_], .0012, (s * x, 0, 0), (0, 1, 0), (0, 0, 1), [], 'black_paint', 0)
+    front = [plate([(HPX - .0006, .7120), (.5112, .7120), (.5112, .8260), (.4700, .8260), (.4700, .7600), (HPX - .0006, .7600)], .0012, (0, 2.3246 - YS, 0), (1, 0, 0), (0, 0, 1), [], 'black_paint', 0), bx_(-.5112, -HPX + .0006, 2.3240, 2.3252, .7120, .8260)]
+    return front + [wall(s, x, q_) for s in (1, -1) for x, Q in ((.5106, [q]), (HPX, low if s > 0 else inner)) for q_ in Q]
 def partition():                                          # wall between the well of the folded top and the boot
     xs = [-.585, -.50, -.45, -.40, -.340, -.280, -.205, -.155, -.10, -.06, 0, .280, .340, .40, .50, .585]; ax = abs; zt = lambda x: min(.800, skin(x, 2.40) - .056); zb = lambda x: HU(YP(x)) + .0012 if ax(x) < .3 else .664 if .29 < x < .45 else SHZ + .0015 if ax(x) < .45 else .672
     S = Surf([[(x, YP(x) - .006, zb(x) + .0004), (x, YP(x) + .006, zb(x) + .0015), (x, YP(x) + .026, max(.700, zb(x) + .02)), (x, 2.375, .718), (x, 2.430, .734), (x, 2.436, zt(x)), (x, 2.412, zt(x) + .003)] for x in xs], xs, rv=[0, .006, .03, .03, .010, .006, 0], ru=.02, up=(0, 1, -1)); at = lambda x, y: S.at(x, y, .69 + (y - 2.16) * .09); m = S.vs[-1]
     f = [F(at(x, 2.27), .060, .070, .018, .005) for x in (-.33, -.165, 0, .165, .33)] + [bead(at(s * .455, 2.21), at(s * .455, 2.33), .022, .005) for s in (1, -1)] + [bead((-.40, m - .055), (.40, m - .055), .012, .003)]; H = [F(at(s * .52, 2.30), .016) for s in (1, -1)] + [F((x, m - .038), .005) for x in (-.36, -.12, .12, .36)] + [F(at(0, 2.27), .012)]
-    return [cut(panel(S, None, H, f, .0009, PU, PU, .06, paint=lambda p, n: WELL if n[2] - n[1] > 0 else None), [cyl((-.5765, 2.392 - YS, .690), (-.5765, 2.392 - YS, .752), .016, PU, 20)] + ([hole((-.535, 2.3534, .7173), (.118, -.886, -.448), .006, .022)] if YEAR < 1992 else [])), spots(S, (-.43, .008), (.43, .008), .045), spots(S, (-.57, S.vs[-1] - .010), (.57, S.vs[-1] - .010), .05), seal([(x, YP(x) + .007, HU(YP(x)) + .001) for x in np.linspace(-.27, .27, 14)], .005)]
+    return [cut(panel(S, None, H, f, .0009, PU, PU, .06, paint=lambda p, n: WELL if n[2] - n[1] > 0 else None), [cyl((-.5765, 2.392 - YS, .690), (-.5765, 2.392 - YS, .752), .016, PU, 20), *[bx_(*sorted((s * (HPX + .0006), s * .5100)), 2.3262, 2.470, .672, .84) for s in (1, -1)]] + ([hole((-.535, 2.3534, .7173), (.118, -.886, -.448), .006, .022)] if YEAR < 1992 else [])), spots(S, (-.43, .008), (.43, .008), .045), spots(S, (-.57, S.vs[-1] - .010), (.57, S.vs[-1] - .010), .05), seal([(x, YP(x) + .007, HU(YP(x)) + .001) for x in np.linspace(-.27, .27, 14)], .005), *hinge_pockets()]
 part('sh_boot_partition', *partition())
 
-TY = lambda x: 2.930 - .050 * (abs(x) / .59) ** 3; TZ = lambda x: skin(x, min(2.94, min(float(SK.rear_y(max(abs(x), .02) / SKW, z)) for z in (.66, .70)) - .05)) - .078 + ip(abs(x), [(.30, 0), (.48, .011)])
+TY = lambda x: 2.930 - .050 * (abs(x) / .59) ** 3; TZ = lambda x: skin(x, ip(abs(x), [(0, 2.94), (0.28, 2.94), (0.32, 2.94), (0.36, 2.94), (0.4, 2.9325), (0.44, 2.9088), (0.48, 2.8842), (0.52, 2.8634), (0.56, 2.8437), (0.6, 2.8258)])) - .078 + ip(abs(x), [(.30, 0), (.48, .011)])
 RY = lambda x, zs: min(float(SK.rear_y(max(abs(x), .02) / SKW, z)) for z in zs) - .022 - YS
 TL = lambda x: min(TY(x), LAMP(x), RY(x, (.50, .56, .60))); TU = lambda x: min(TY(x) + .024, LAMP(x), RY(x, (TZ(x) - .02, TZ(x))))          # lower and upper part, inside the bumper and the lamps
 LAMP = lambda x: ip(abs(x), [(.25, 9.), (.30, 2.950), (.335, 2.946), (.385, 2.938), (.453, 2.922), (.50, 2.898), (.59, 2.852)]) - YS
+TZ_o = TZ; TZ = lambda x: min(TZ_o(x), ip(abs(x), [(.390, .7135), (.410, .7300), (.42, .7315), (.44, .95)])); LIP_T = lambda x: ip(abs(x), [(.42, .016), (.50, .044)])      # a narrow lip right behind the latch; the flange of the rear finisher lies on it and carries the rubber seal
 def tail():
-    xs = [-.590, -.48, -.30, 0, .30, .48, .590]; lo = lambda x: .425 if abs(x) < .46 else .470
-    S = Surf([[(x, TL(x) - .012, lo(x) - .002), (x, TL(x), lo(x)), (x, TL(x), .560), (x, TU(x), TZ(x) - .012), (x, TU(x) - .004, TZ(x)), (x, TU(x) - .044, TZ(x) + .002)] for x in xs], xs, rv=[0, .003, .01, .006, .005, 0], ru=.05, up=(0, 1, 0)); at = lambda x, z: S.at(x, None, z)
+    xs = [-.590, -.48, -.44, -.42, -.40, -.385, -.30, 0, .30, .385, .40, .42, .44, .48, .590]; lo = lambda x: .425 if abs(x) < .46 else .470
+    S = Surf([[(x, TL(x) - .012, lo(x) - .002), (x, TL(x), lo(x)), (x, TL(x), .560), (x, TU(x), TZ(x) - .012), (x, TU(x) - .004, TZ(x)), (x, TU(x) - LIP_T(x), TZ(x) + .002)] for x in xs], xs, rv=[0, .003, .01, .006, .005, 0], ru=.05, up=(0, 1, 0)); at = lambda x, z: S.at(x, None, z)
     H = [F(at(s * .462, .661), .117, .054, .052) for s in (1, -1)] + [F(at(s * .19, .625), .020, .026, .014) for s in (1, -1)] + [F(at(0, .655), .024, .016, .008), F(at(-.055, .655), .005), F(at(.055, .655), .005)] + [F(at(s * x, z), r) for s in (1, -1) for x, z, r in ((.325, .590, .005), (.325, .655, .005), (.534, .565, .004), (.332, .519, .0065), (.42, .505, .011), (.25, .500, .007), (.10, .500, .007), (.255, .665, .005))]
     f = [lipped(at(s * .462, .661), .117, .054, .052, h=-.004, w=.005) for s in (1, -1)] + [F(at(s * .19, .625), .034, .040, .02, -.005) for s in (1, -1)] + [F(at(0, .655), .075, .026, .012, -.004), bead(at(-.29, .455), at(.29, .455), .016, .004), bead(at(-.13, .575), at(.13, .575), .018, .004)]
     o = [panel(S, None, H, f, .0011, PU, PU), spots(S, (-.57, S.vs[-1] - .010), (.57, S.vs[-1] - .010), .05), spots(S, (-.55, at(0, .543)[1]), (.55, at(0, .543)[1]), .045)]
@@ -655,15 +666,17 @@ BR = [(.612, 1.834, .8165), (.590, 1.848, .8180), (.500, 1.923, .795)]      # br
 if YEAR > 1993: part('sh_cockpit_brace', tube(fillet_path([(-BR[1][0], *BR[1][1:]), (-BR[2][0], *BR[2][1:]), BR[2], BR[1]], .055, 9), .0135, 'black_paint', 24, wall=.002), *[plate(rr(0, 0, .021, .026, .008), .0042, (s * .6120, 1.829, .8147), (1, 0, 0), (0, 1, 0), [(0, 0, .0055)], 'black_paint') for s in (1, -1)], *[box((s * .5885, 1.8485, .8165), (.020, .024, .007), 'black_paint', .002) for s in (1, -1)], *[bolt((s * .6120, 1.829, .8168), (0, 0, 1), .010, .016, 'steel_dark') for s in (1, -1)])
 
 # ------------------------------------------------------------------------------------------------ under the car: covers, shields, liners, braces
-def under_cover():
-    yf = lambda x: ip(abs(x), [(0, -.690), (.2, -.680), (.4, -.658), (.46, -.637)])
-    xs = [-.46, -.40, -.335, -.20, 0, .20, .335, .40, .46]; ze = lambda x: max(.2070, ip(abs(x), [(0, .210), (.135, .213), (.24, .223), (.32, .231), (.40, .238), (.46, .242)]) - .003); w = lambda x, a, b, c: ip(abs(x), [(.335, a), (.40, b), (.46, c)]); S = Surf([[(x, yf(x), ze(x)), (x, yf(x) + .010, ze(x) - .001), (x, -.60, w(x, .2125, .225, .240)), (x, -.36, w(x, .2125, .216, .251)), (x, -.205, w(x, .206, .210, .252)), (x, -.195, w(x, .213, .217, .262))] for x in xs], xs, rv=[0, .008, .02, .03, .006, 0], ru=.03, up=(0, 0, -1)); at = S.at
-    H = [F(at(s * .13, y), .036, .006) for s in (1, -1) for y in (-.40, -.36, -.44)] + [F(at(0, -.30), .040), F(at(.28, -.27), .022)] + [F(at(x, yf(x) + .032), .004) for x in (-.38, -.19, 0, .19, .38)] + [F(at(s * .36, y), .004) for s in (1, -1) for y in (-.52, -.23)]
-    f = [bead(at(x, -.60), at(x, -.52), .016, .004) for x in (-.33, -.22, -.11, 0, .11, .22, .33)] + [bead(at(s * .28, -.48), at(s * .28, -.33), .030, -.006) for s in (1, -1)] + [lipped(at(0, -.30), .040, h=-.005, w=.007), bead(at(-.06, -.48), at(-.06, -.37), .016, .004), bead(at(.06, -.48), at(.06, -.37), .016, .004)]
-    o = [panel(S, None, H, f, .0025, PL, PL, .06)] + [lathe([(-.008, 0), (-.008, .0025), (0, .003), (0, .008), (.0012, .0075), (.0020, .005), (.0021, 0)], S.p(q), S.n(q), 16, PL) for q in [at(x, yf(x) + .032) for x in (-.38, -.19, 0, .19, .38)]] + [bolt(S.p(q), S.n(q), .006, .014) for q in [at(s * .36, y) for s in (1, -1) for y in (-.52, -.23)]]
-    for s in (1, -1):
-        for y in (-.55, -.40):                                      # straps up to the side members
-            zb = zat(S, s * .455, y); o += [panel(Surf([[(s * x, y - w, z), (s * x, y + w, z)] for x, w, z in ((.457, .020, zb), (.460, .018, .425), (.4565, .016, .440), (.4565, .014, .478))], up=(s, 0, 0), ru=.012), t=.0025, top=PL, bot=PL), bolt((s * .4570, y, .464), (s, 0, 0), .006, .012)]
+def under_cover():                                        # relief measured on shell/bat97_59_162, _163 (straight from below); its depth is an estimate
+    yf = lambda x: ip(abs(x), [(0, -.690), (.2, -.680), (.4, -.658), (.46, -.637)]); xs = [-.46, -.40, -.335, -.20, 0, .20, .335, .40, .46]
+    ze = lambda x: max(.2070, ip(abs(x), [(0, .210), (.135, .213), (.24, .223), (.32, .231), (.40, .238), (.46, .242)]) - .003); w = lambda x, a, b, c: ip(abs(x), [(.335, a), (.40, b), (.46, c)])
+    S = Surf([[(x, yf(x), ze(x)), (x, yf(x) + .030, ze(x) - .001), (x, yf(x) + .052, w(x, .2005, .206, .222)), (x, -.56, w(x, .1985, .205, .222)), (x, -.36, w(x, .2000, .207, .236)), (x, -.225, w(x, .2040, .210, .250)), (x, -.195, w(x, .213, .217, .262))] for x in xs], xs, rv=[0, .006, .010, .02, .03, .010, 0], ru=.03, up=(0, 0, -1)); at = S.at
+    out = [at(x, y) for x, y in ((.46, -.300), (.375, -.292), (.368, -.200), (-.368, -.200), (-.375, -.292), (-.46, -.300))]; e = S.us[-1]; out = round_poly([(S.us[0], 0)] + [(q[0], q[1]) for q in out[::-1]] + [(e, 0)], [.004, .010, .012, .008, .008, .012, .010, .004], 4)      # cut out for the rubber boots of the steering
+    fb = [at(x, yf(x) + .016) for x in (.285, 0, -.385)]; rb = [at(s * .345, -.214) for s in (1, -1)]; pn = [(.243, -.395), (.243, -.540), (.392, -.540), (.392, -.395)]
+    H = [F(at(0, -.570), .026, .018, .018)] + [F(q, .0045) for q in fb + rb] + [F(at(.333, -.356), .004)]
+    f = [F(at(0, -.570), .052, .036, .036, h=.005, ramp=.006), lipped(at(0, -.570), .026, .018, .018, h=-.008, w=.005)] + [bead(at(a, -.620), at(b, -.620), .018, .004) for a, b in ((.300, .078), (-.084, -.320))] + [bead(at(0, -.300), at(0, -.445), .016, .005), bead(at(-.135, -.520), at(-.040, -.520), .028, .003)]
+    f += [bead(at(*a), at(*b), .014, .005) for a, b in (((.020, -.238), (.168, -.478)), ((-.020, -.238), (-.163, -.482)), ((-.178, -.486), (-.420, -.486)), ((.270, -.352), (.068, -.262)), ((-.300, -.352), (-.068, -.262)))]
+    f += [F(at(.3175, -.468), .088, .092, .050, .003), F(at(.3175, -.482), .044, .058, .030, .003)] + [bead(at(x, -.632 + .010 * (abs(x) > .3)), at(x, -.618 + .010 * (abs(x) > .3)), .012, .006) for x in (.340, .125, -.135, -.360)]
+    o = [panel(S, out, H, f, .0025, PL, PL, .05)] + [bolt(S.p(q), S.n(q), .006, .014, 'zinc_yellow') for q in fb] + [bolt(S.p(q), S.n(q), .006, .014) for q in rb] + [bolt(S.p(at(.333, -.356)), S.n(at(.333, -.356)), .005, .012)]
     return o
 part('sh_under_cover', *under_cover())
 
@@ -725,5 +738,6 @@ def rear_corner(s):                                         # closing panel betw
     S = Surf([[(.450, y, z), (.52, y, z), (.640, y, z), (.668, y + .004, z + .004)] for y, z in ((1.652, .203), (1.720, .192), (1.800, .178), (1.846, .195), (1.874, .30), (1.868, .44), (1.856, .555))], rv=.02, ru=.02, up=(0, 1, -.5)); X = lambda a: a - .450; k = lambda z: S.at(.55, None, z)[0]; hz = S.at(.592, 1.818)
     return [panel(S, None, [F(hz, .0125), F((k(.40), X(.55)), .011)], [bead((k(.27), X(x)), (k(.50), X(x)), .024, .005) for x in (.50, .60)], .0012, US, US), plug_at(S, (k(.40), X(.55)), .011)]
 pair('sh_sill_end', rear_corner)
+if YEAR >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shell_nb.py')).read(), 'shell_nb.py', 'exec'))      # second generation: new front end, tail, boot floor, braces
 for o in PARTS.values(): o.data.transform(Matrix.Translation((0, YS, 0)))
 export('shell')

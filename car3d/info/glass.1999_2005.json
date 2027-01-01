@@ -280,6 +280,391 @@
    "with": [
     "gl_licence_plate_screws"
    ]
+  },
+  "gl_top_latch_base_l": {
+   "name": "Latch bracket, left",
+   "group": "Soft top latches",
+   "what": "The black bracket of the roof latch under the front bar of the roof, with the lock button at its rear end. Three bolts hold it, two on the inner side and one on the outer.",
+   "how": "It carries the axle of the lever and passes the pull of the loop on to the roof. The button locks the shut lever; press it and the lever comes free.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_latch_lever_l"
+   ],
+   "ride": "gl_top_header",
+   "specs": [
+    [
+     "Bolt torque",
+     "4.3–6.2 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_latch_base_r": {
+   "name": "Latch bracket, right",
+   "group": "Soft top latches",
+   "what": "The black bracket of the roof latch under the front bar of the roof, with the lock button at its rear end. Three bolts hold it, two on the inner side and one on the outer.",
+   "how": "It carries the axle of the lever and passes the pull of the loop on to the roof. The button locks the shut lever; press it and the lever comes free.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_header",
+    "gl_top_latch_lever_r"
+   ],
+   "ride": "gl_top_header",
+   "specs": [
+    [
+     "Bolt torque",
+     "4.3–6.2 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_latch_lever_l": {
+   "name": "Latch lever, left",
+   "group": "Soft top latches",
+   "what": "The black oval lever above the sun visor. It is a hollow cover; shut, its free end points forward.",
+   "how": "Press the lock button, then pull the free end down and to the rear. The axle of the loop moves forward with it, over the axle of the lever, and the loop comes off the windscreen header. To shut it, push the lever up until the button clicks.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_base_l",
+    "gl_top_latch_hook_l"
+   ],
+   "ride": "gl_top_header",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      145
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      -145
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
+  },
+  "gl_top_latch_lever_r": {
+   "name": "Latch lever, right",
+   "group": "Soft top latches",
+   "what": "The black oval lever above the sun visor. It is a hollow cover; shut, its free end points forward.",
+   "how": "Press the lock button, then pull the free end down and to the rear. The axle of the loop moves forward with it, over the axle of the lever, and the loop comes off the windscreen header. To shut it, push the lever up until the button clicks.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_base_r",
+    "gl_top_latch_hook_r"
+   ],
+   "ride": "gl_top_header",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      145
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      -145
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
+  },
+  "gl_top_latch_hook_l": {
+   "name": "Latch loop, left",
+   "group": "Soft top latches",
+   "what": "Two steel side plates with a cross bar at the front and a threaded rod with its adjusting nut at the rear. Shut, the lever hides all of it.",
+   "how": "The bar lies behind a steel lip on the windscreen header and pulls the roof forward on to its seals. In the last bit of the way the pull goes past the dead centre, so it keeps the lever shut. The nut makes the loop longer or shorter.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_lever_l",
+    "gl_top_striker_l"
+   ],
+   "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
+   "ride": "gl_top_latch_lever_l",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      -80
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      80
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ],
+   "specs": [
+    [
+     "Gap between roof and windscreen header, set with the nut",
+     "3–7 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_latch_hook_r": {
+   "name": "Latch loop, right",
+   "group": "Soft top latches",
+   "what": "Two steel side plates with a cross bar at the front and a threaded rod with its adjusting nut at the rear. Shut, the lever hides all of it.",
+   "how": "The bar lies behind a steel lip on the windscreen header and pulls the roof forward on to its seals. In the last bit of the way the pull goes past the dead centre, so it keeps the lever shut. The nut makes the loop longer or shorter.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_lever_r",
+    "gl_top_striker_r"
+   ],
+   "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
+   "ride": "gl_top_latch_lever_r",
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      -80
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      80
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ],
+   "specs": [
+    [
+     "Gap between roof and windscreen header, set with the nut",
+     "3–7 mm",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_striker_l": {
+   "name": "Latch striker, left",
+   "group": "Soft top latches",
+   "what": "The black block with two bolts under the windscreen header. A steel lip sticks out of its rear end.",
+   "how": "The bar of the latch loop lies in the groove in front of the lip, and the lip holds it against the pull of the lever. The same block holds the front of a hardtop.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_hook_l"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "9.9–14.7 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_striker_r": {
+   "name": "Latch striker, right",
+   "group": "Soft top latches",
+   "what": "The black block with two bolts under the windscreen header. A steel lip sticks out of its rear end.",
+   "how": "The bar of the latch loop lies in the groove in front of the lip, and the lip holds it against the pull of the lever. The same block holds the front of a hardtop.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "gl_top_latch_hook_r"
+   ],
+   "specs": [
+    [
+     "Bolt torque",
+     "9.9–14.7 N·m",
+     "Mazda 1999 workshop manual"
+    ]
+   ]
+  },
+  "gl_top_pull": {
+   "name": "Header pull cup",
+   "group": "Soft top frame",
+   "what": "The grey grip in the middle of the front bar of the roof: a shallow shell with a bridge across its front half.",
+   "how": "With the latches open, reach under the bridge from the rear and lead the front bar up and back, or forward on to the windscreen header when closing the roof.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "gl_top_header"
+   ],
+   "ride": "gl_top_header"
   }
  }
 }

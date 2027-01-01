@@ -22,7 +22,7 @@
     "br_abssensor_rr",
     "br_abs_body"
    ],
-   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The drawing shows it behind the passenger seat; the exact spot, its size and its feet are estimated here.",
+   "fails": "It rarely fails; broken sensor cables are far more often the cause of a lit ABS lamp. The exact spot, its size and its feet are estimated here.",
    "specs": [
     [
      "Part number",

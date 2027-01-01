@@ -381,6 +381,7 @@ _in = lambda z: float(np.interp(z, [.28, .60, .76, .82], [.062, .066, .034, .012
 _db = [S_DF[-1] + (S_DR[-1] - S_DF[-1]) * i / 12 - A((0, 0, .004 * math.sin(math.pi * i / 12))) for i in range(1, 12)]; ctr = A((.74, 1.22, .60)); dq = []
 for p in [*S_DF[4::3], *_db, *S_DR[::-1][:-4:3]]: d = unit((ctr - p) * A((0, 1, 1))); dq.append(p + d * .012 - A((_in(p[2]), 0, 0)))
 dq = list(smooth(A(dq), 5)); dq = dq
+if YEAR >= 1999: dq = [p + A((0, 0, .014 * min(1, max(0, 1 - (p[2] - .285) / .08)))) for p in dq]      # the later door reaches 12 mm lower outside, the sill's tread is where it was
 both('gl_seal_door', sweep([p + unit((0, *(ctr - p)[1:])) * .016 + A((-.010, 0, 0)) for p in dq], [(-.0075, -.0030), (.0075, -.0030), (.0075, .0010), (.0050, .0020), (.0075, .0070), (.0050, .0125), (-.0010, .0140), (-.0065, .0110), (-.0070, .0040)], (-1, 0, 0)), *[cyl(tv(dq[i] + unit((0, *(ctr - dq[i])[1:])) * .016 + A((-.009, 0, 0))), tv(dq[i] + unit((0, *(ctr - dq[i])[1:])) * .016 + A((.004, 0, 0))), .0028, 'white_plastic', 8) for i in range(4, len(dq) - 3, 5)])
 wq = [p + A((-.034, 0, 0)) - unit((0, *(ctr - p)[1:])) * .004 for p in dq]
 _low = [i for i, p in enumerate(wq) if p[2] < .350]; _iu = lambda p: unit((0, *(ctr - p)[1:]))      # none along the sill: the scuff plate covers the flange there
@@ -537,7 +538,12 @@ part('gl_top_header', loft([[(x, hy(x) + a, hz(x) + b) for a, b in sec] for x in
 hs = lambda x, a, d=0: A((x, hy(x) + a, hz(x) - .0245 - d))
 part('gl_top_seal_header', sweep([A((x, hy(x) + .010, hz(x) - .0225)) for x in np.linspace(-.552, .552, 62)], [(-.009, -.009), (-.005, -.0125), (.003, -.0125), (.009, -.007), (.010, .002), (-.009, .002)], (0, 0, 1)))
 gp0 = hs(0, .043); cup = [(.043 * math.copysign(abs(math.cos(t)) ** .7, math.cos(t)), .0165 * math.copysign(abs(math.sin(t)) ** .8, math.sin(t))) for t in [TAU * k / 40 for k in range(40)]]
-part('gl_top_pull', loft([[tv(gp0 + A((a * k, b * k, z))) for a, b in cup] for k, z in ((.94, .001), (1.0, -.0015), (.97, -.0040), (.86, -.0048), (.78, -.0036), (.72, .0005))], 'black_plastic'), *[screw(gp0 + A((s * .020, 0, -.0002)), (0, 0, -1), .0035, 'zinc') for s in (-1, 1)])
+if YEAR >= 1999:      # grey shell with a bridge over its front half; the fingers reach in from the rear (photo of a 2004 car)
+    gp0 = hs(0, .0410); oval = lambda a, b, y=0: [(a * math.copysign(abs(math.cos(t)) ** .8, math.cos(t)), y + b * math.copysign(abs(math.sin(t)) ** .85, math.sin(t))) for t in [TAU * k / 48 for k in range(48)]]
+    dish = loft([[tv(gp0 + A((a, b, z))) for a, b in oval(.0430 * k, .0245 * m)] for k, m, z in ((.98, .97, .0060), (1.0, 1.0, -.0010), (.985, .97, -.0045), (.93, .88, -.0052), (.88, .78, -.0036), (.84, .70, -.0006))], 'grey_plastic')
+    bx = np.linspace(-1, 1, 25); arch = [[tv(gp0 + A((.0385 * u + 0 * a, -.0095 - .0035 * (1 - u * u) + a * (.55 + .45 * (1 - u ** 4)) + .0060 * u * u, -.0030 - .0125 * (1 - u ** 4) ** .8 + b)))  for a, b in rp(.0200, .0046, .0019, 4)] for u in bx]
+    part('gl_top_pull', dish, loft(arch, 'grey_plastic'), screw(gp0 + A((.008, .0040, -.0010)), (0, 0, -1), .0042, 'zinc_yellow'))
+else: part('gl_top_pull', loft([[tv(gp0 + A((a * k, b * k, z))) for a, b in cup] for k, z in ((.94, .001), (1.0, -.0015), (.97, -.0040), (.86, -.0048), (.78, -.0036), (.72, .0005))], 'black_plastic'), *[screw(gp0 + A((s * .020, 0, -.0002)), (0, 0, -1), .0035, 'zinc') for s in (-1, 1)])
 RP = [(-.0125, .0085), (-.0125, -.0100), (.0125, -.0100), (.0125, .0085), (.0100, .0085), (.0100, -.0075), (-.0100, -.0075), (-.0100, .0085)]
 def rail(a, b, h=1.0, n=10, bow=0.): return sweep([a + (b - a) * k / n + A((bow * math.sin(math.pi * k / n), 0, 0)) for k in range(n + 1)], [(x, -z * h) for x, z in RP][::-1], (0, 0, 1), 'black_paint')
 JX = A((1., 0, 0)); boss = lambda p, r=.014, w=.026: cyl(tv(p - JX * w / 2), tv(p + JX * w / 2), r, 'black_paint', 28, bevel=.0015)
@@ -577,7 +583,7 @@ def gl_line(a, b, n, o=-.0158): return [GP(*(A(a) + (A(b) - A(a)) * i / n), o) f
 sf = gl_line((HY1 + .003, 1.1070), (P_C[1] - .002, 1.1100), 12); sr = gl_line((P_C[1] + .001, 1.1100), (1.662, 1.1035), 12)
 cor = [(1.664, 1.1030), (1.690, 1.096), (1.708, 1.080), (1.716, 1.055), (1.722, 1.000), (1.727, .930), (1.733, .880), (1.738, .838)]; sp = [GP(p.y, p.z, -.0158) for p in smooth_path([(0, *q) for q in cor], 5)]
 gn = lambda P: [GN(p[1], p[2]) for p in P]
-both('gl_top_seal_front', *fseal(sf, gn(sf))); both('gl_top_seal_rear', *fseal(sr, gn(sr))); both('gl_top_seal_pillar', *fseal(sp, gn(sp)))
+both('gl_top_seal_front', *fseal(sf, gn(sf)), *([obox(A((.5600, 1.2180, 1.1235)), (.0240, .0200, .0190), (1, 0, -.12), (0, 1, 0), 'rubber', .0045)] if YEAR >= 1999 else [])); both('gl_top_seal_rear', *fseal(sr, gn(sr))); both('gl_top_seal_pillar', *fseal(sp, gn(sp)))
 # side tension cable in the hem of the cloth, spring at its rear end
 ca = [top_pt(p, .975) - nrm(top_pt, p, .97, ref=CR) * .0042 for p in np.linspace(.012, .60, 40)]; cbk = [GP(1.700, 1.085, .0050), GP(1.724, 1.030, .0040), GP(1.730, .960, .0040)]
 cw = [tv(p) for p in ca] + [tv(p) for p in cbk]; e_ = cbk[-1]; e1 = GP(1.734, .905, .0040); _kc = min(range(len(cw)), key=lambda i: abs(cw[i].y - 1.632) + (cw[i].z < 1.05))
@@ -601,15 +607,19 @@ def latch():
     hook = [cyl(tv(hk[0] - JX * .0075), tv(hk[0] + JX * .0075), .0060, 'zinc', 20, bevel=.001), cyl(tv(hk[0]), tv(hk[1]), .0040, 'zinc', 14), nut(tv(hk[1] + A((0, .004, 0))), (0, -1, 0), .007, 'zinc'), sweep([A(tuple(p)) for p in smooth_path([tv(q) for q in hk[1:]], 6)], rp(.012, .0055, .0018), (0, .3, 1), 'zinc')]
     st = hk[-1] + A((0, .001, .003)); striker = [plate(round_poly([(-.024, -.005), (.024, -.005), (.024, .016), (-.024, .016)], .005, 4), .0030, tv(st + A((0, -.010, .0105))), (1, 0, 0), (0, 1, .10), [], 'zinc', .0008), cyl(tv(st + A((-.012, .0045, .0))), tv(st + A((.012, .0045, .0))), .0030, 'zinc', 12), *[obox(st + A((s * .0125, .001, .005)), (.003, .014, .014), (1, 0, 0), (0, 1, 0), 'zinc', .0008) for s in (-1, 1)], *[screw(st + A((s * .0185, -.007, .0088)), (0, -.1, -1), .0040, 'zinc_yellow', .0022) for s in (-1, 1)]]
     return base, lever, hook, striker, pv
-base, lever, hook, striker, LPV = latch()
-both('gl_top_latch_base', *base); both('gl_top_latch_lever', *lever); both('gl_top_latch_hook', *hook); both('gl_top_striker', *striker)
+if YEAR >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glass_nb_latch.py')).read(), 'glass_nb_latch.py', 'exec'))
+else:
+    base, lever, hook, striker, LPV = latch()
+    both('gl_top_latch_base', *base); both('gl_top_latch_lever', *lever); both('gl_top_latch_hook', *hook); both('gl_top_striker', *striker)
 
 # ==== other seals of the body ====
 def loop(P, n): return [A(tuple(q)) for q in smooth_path([tv(p) for p in P], n, True)]
 _ts, _te = [A(skin.CURVES[k]) for k in ('trunk_s', 'trunk_e')]; _te = _te[_te[:, 0] < .47]; _ts = _ts[(_ts[:, 1] > 2.45) & (_ts[:, 1] < 2.90)]
 _ey, _ez = [np.polyfit(_te[:, 0] ** 2, _te[:, i], 3) for i in (1, 2)]; _sx, _sz = np.polyfit(_ts[:, 1], _ts[:, 0], 2), np.polyfit(_ts[:, 1], _ts[:, 2], 3)      # both edges of the lid as smooth curves
-_c = [A((x, np.polyval(_ey, x * x) + .022, np.polyval(_ez, x * x) - .026)) for x in np.linspace(0, .40, 9)]; _s = [A((np.polyval(_sx, y) - .026, y, np.polyval(_sz, y) - .026)) for y in np.linspace(2.51, 2.83, 9)]
+_dz = .026 if YEAR < 1999 else .032; _c = [A((x, np.polyval(_ey, x * x) + .022, np.polyval(_ez, x * x) - _dz)) for x in np.linspace(0, .40, 9)]; _s = [A((np.polyval(_sx, y) - .026, y, np.polyval(_sz, y) - _dz)) for y in np.linspace(2.51, 2.83, 9)]
 _w = [A((_s[-1][0] - .012, 2.868, _s[-1][2] - .008)), A((_s[-1][0] - .045, 2.893, _s[-1][2] - .012))] + [A((x, 2.905 + .012 * (1 - (x / .40) ** 2), _s[-1][2] - .012)) for x in (.38, .25, .12, 0)]
+if YEAR < 1999: _w = [A((_s[-1][0] - .012, 2.868, _s[-1][2] - .014)), A((.448, 2.902, .7440))] + [A((x, y, .742)) for x, y in ((.40, 2.925), (.35, 2.936), (.25, 2.947), (.12, 2.956), (0, 2.958))]      # behind the latch, on the top edge of the tail panel
+if YEAR >= 1999: _w = [A((_s[-1][0] - .010, 2.876, _s[-1][2] - .008)), A((.462, 2.918, .757))] + [A((x, y, .763)) for x, y in ((.44, 2.940), (.40, 2.955), (.35, 2.955), (.25, 2.948), (.12, 2.945), (0, 2.939))]
 _tq = _c + [A((_s[0][0] - .030, _c[-1][1] + .010, (_c[-1][2] + _s[0][2]) / 2)), A((_s[0][0] - .004, _c[-1][1] + .036, _s[0][2]))] + _s + _w
 tq = loop(_tq[:-1] + [_tq[-1]] + [p * A((-1, 1, 1)) for p in _tq[-2:0:-1]], 4)
 part('gl_seal_trunk', sweep(tq, [(-.006, -.010), (.004, -.010), (.004, 0), (.009, .002), (.011, .008), (.007, .013), (0, .013), (-.004, .008), (-.006, 0)], (0, 0, 1), 'rubber', True))
@@ -624,7 +634,7 @@ both('gl_tow_hook_front', *hook_((.330, -.640, .345), (0, -1, 0), (0, 0, -1))); 
 _ry = [float(skin.rear_y(0., z)) for z in (.61, .73)]; PU, PV = A((-1., 0, 0)), unit((0, (_ry[1] - _ry[0]) / .12, 1)); zpl, dpl = (.645, .0287) if YEAR >= 1999 else (.659, .0305); PC = A((0, _ry[0] + (_ry[1] - _ry[0]) * (zpl - .61) / .12, zpl)) - np.cross(PU, PV) * dpl; PW = np.cross(PU, PV)      # faces the rear
 pw, ph = .3048, .1524
 pl0 = plate(round_poly([(-pw / 2, -ph / 2), (pw / 2, -ph / 2), (pw / 2, ph / 2), (-pw / 2, ph / 2)], .012, 6), .0010, tv(PC), tv(PU), tv(PV), [round_poly([(s * .0889 - .0085, t * .0605 - .0035), (s * .0889 + .0085, t * .0605 - .0035), (s * .0889 + .0085, t * .0605 + .0035), (s * .0889 - .0085, t * .0605 + .0035)], .0034, 4) for s in (-1, 1) for t in (-1, 1)], 'label_white', .0003)
-part('gl_licence_plate', pl0, sweep([PC + PU * a + PV * b + PW * .0006 for a, b in round_poly([(-pw / 2 + .004, -ph / 2 + .004), (pw / 2 - .004, -ph / 2 + .004), (pw / 2 - .004, ph / 2 - .004), (-pw / 2 + .004, ph / 2 - .004)], .010, 6)], circ(.0009, 8), tuple(PW), 'label_white', True), text(f'MX5 {YEAR}' if YEAR >= 1999 else 'MX5 1996', tv(PC + PW * .0007 - PV * .004), .060, tv(PU), tv(PV), .0006, 'gauge_face'), text('SAMPLE PLATE', tv(PC + PW * .0007 - PV * .061), .013, tv(PU), tv(PV), .0003, 'wire_L'))
+part('gl_licence_plate', pl0, sweep([PC + PU * a + PV * b + PW * .0006 for a, b in round_poly([(-pw / 2 + .004, -ph / 2 + .004), (pw / 2 - .004, -ph / 2 + .004), (pw / 2 - .004, ph / 2 - .004), (-pw / 2 + .004, ph / 2 - .004)], .010, 6)], circ(.0009, 8), tuple(PW), 'label_white', True), text(f'MX5 {YEAR}', tv(PC + PW * .0007 - PV * .004), .060, tv(PU), tv(PV), .0006, 'gauge_face'), text('SAMPLE PLATE', tv(PC + PW * .0007 - PV * .061), .013, tv(PU), tv(PV), .0003, 'wire_L'))
 part('gl_licence_plate_screws', *[screw(PC + PU * s * .0889 + PV * .0605 + PW * .0006, PW, .0065, 'zinc', .018) for s in (-1, 1)])
 def outward(o):          # turns every closed shell whose faces look inwards
     bm = bmesh.new(); bm.from_mesh(o.data); seen = set()

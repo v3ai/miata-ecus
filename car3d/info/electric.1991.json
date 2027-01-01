@@ -1,0 +1,150 @@
+{
+ "parts": {
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 141 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_ins": {
+   "name": "Instrument panel harness: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness I.",
+   "how": "It holds 55 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_rear": {
+   "name": "Rear harness, cabin: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 14 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 17 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_wip_3": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wires in the front harness, behind the dash.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: cabin fuse block, light, turn and wiper switches, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "Cabin fuse block",
+   "to": "Light, turn and wiper switches, Air bag computer, front harness, right side of the engine bay, front harness, along the firewall, front harness, branch to the ECU, instrument panel harness"
+  },
+  "op_abs_w_wip_1": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wires in the front harness, behind the dash.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: cabin fuse block, light, turn and wiper switches, air bag computer.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "Cabin fuse block",
+   "to": "Light, turn and wiper switches, Air bag computer, front harness, right side of the engine bay, front harness, along the firewall, front harness, branch to the ECU, instrument panel harness"
+  },
+  "op_abs_w_wip_2": {
+   "name": "Wiper supply wire, blue",
+   "group": "Wiring: dash",
+   "what": "Blue wire in the front harness, branch to the ECU.",
+   "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: ABS computer.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "f_wip",
+    "wp_lo",
+    "wp_hi",
+    "wp_cam",
+    "sw_wsh"
+   ],
+   "net": "WIP",
+   "color": "L",
+   "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  }
+ },
+ "drop": [],
+ "years": [
+  1991,
+  1991
+ ]
+}

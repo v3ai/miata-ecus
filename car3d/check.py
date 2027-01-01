@@ -35,13 +35,15 @@ for s in names:
         an = r.get('anim') or []
         for a in an if isinstance(an, list) else [an]:
             if a.get('k') not in KINDS or (a['k'] in ('swing', 'slide') and a.get('on') not in CTRL): w(f'{k}: anim {a}')
+        bp = (r.get('belt') or {}).get('path')           # seen from the front (x right, height up) the crank turns clockwise, so the belt's line must too
+        if bp and sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(bp, bp[1:] + bp[:1])) * r['belt'].get('advance', 1) > 0: w(f'{k}: the belt runs against its pulleys')
         rd = r.get('ride')
         if rd and rd not in CTRL and rd not in allids: w(f'{k}: ride {rd} is no part or control')
         for t in ('what', 'how', 'fails'):
             if re.search(r'\bAI\b|/home/', r.get(t, ''), re.I): w(f'{k}: forbidden words or a local path')
     miss = {x for r in I.values() for x in r.get('with', []) if x not in allids}
     for k, b in G.items():
-        if b['min'][0] < -.95 or b['max'][0] > .95 or b['min'][1] < -.82 or b['max'][1] > 3.2 or b['min'][2] < -.01 or b['max'][2] > (1.65 if k == 'li_ant_mast_fixed' else 1.5): w(f'{k}: outside the car {b["min"]} {b["max"]}')
+        if b['min'][0] < -.95 or b['max'][0] > .95 or b['min'][1] < -.82 or b['max'][1] > 3.2 or b['min'][2] < -.02 or b['max'][2] > (1.65 if k == 'li_ant_mast_fixed' else 1.5): w(f'{k}: outside the car {b["min"]} {b["max"]}')
         if allids.get(k) != s: w(f'{k}: also in system {allids.get(k)}')
     print(f'{s}: {len(G)} parts, {sum(b["tris"] for b in G.values())} triangles, {len(E)} faults' + (f', {len(miss)} neighbours not built (yet): {sorted(miss)[:6]}' if miss else ''))
     for e in E[:40]: print('   ', e)

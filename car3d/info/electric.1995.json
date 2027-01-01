@@ -660,7 +660,7 @@
    "name": "Front harness, right side of the engine bay: ribbed tube",
    "group": "Harness covers",
    "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
-   "how": "It holds 60 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "how": "It holds 61 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
    "with": [],
    "off": [
     0.0,
@@ -674,14 +674,14 @@
   "el_p_abshu": {
    "name": "ABS hydraulic unit plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
-   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, blue with an orange stripe, violet, black with a white stripe, brown, yellow with a green stripe, green with a yellow stripe, black with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "what": "The black plug of the harness for: ABS hydraulic unit (Mazda’s number: O-02, O-03).",
+   "how": "Wires in it: white with a red stripe, black with a blue stripe, black, red with a yellow stripe, blue with an orange stripe, violet, black with a white stripe, brown, yellow with a green stripe, green with a yellow stripe, black with a blue stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "br_abs_body"
+    "br_abs_cover"
    ],
    "off": [
+    1.0,
     0.0,
-    -1.0,
     0.0
    ],
    "step": 2,

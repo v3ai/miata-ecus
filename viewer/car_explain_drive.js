@@ -10,7 +10,7 @@ const synchro = {
     const {fx} = K, push = [fx.arrow(.0016, INK.force, {top: true}), fx.arrow(.0016, INK.force, {top: true})], heat = fx.dots(40, .0011, INK.heat, {glow: 1.5}); let t0 = 0, out = 0, inn = 0;
     return S => {
       const x = S.x, dt = clamp(S.t - t0, 0, .2); t0 = S.t; const rub = soft(part(x, .18, .34)), same = soft(part(x, .34, .66)), lock = soft(part(x, .70, .98)); S.same = same; S.rub = rub; S.lock = lock; const w = 60, r = mix(R2, R3, same); S.ratio = r / R3; out += w * dt; inn += w * r * dt; if (out > 36000) out = inn = 0;
-      if (x > .67) inn = Math.round((inn / R3 - out) / 10) * 0 + (inn); K.hold({output: out, input: inn}); const d = .0082 * (part(x, .06, .22) * .28 + lock * .72); K.move('gb_sleeve_34', {by: [0, d, 0]}); K.move('gb_ring3', {by: [0, .0014 * rub, 0], axis: [0, 1, 0], at: AXS, deg: -6 * rub * (1 - lock)});
+      if (x > .67) inn = Math.round((inn / R3 - out) / 10) * 0 + (inn); K.hold({output: out, input: inn}); const d = .0082 * (part(x, .06, .22) * .28 + lock * .72); K.move('gb_sleeve_34', {by: [0, d, 0]}); K.move('gb_ring3', {by: [0, .0014 * rub, 0], axis: [0, 1, 0], at: AXS, deg: 6 * rub * (1 - lock)});
       K.tint('ring', .35 + .5 * rub * (1 - lock)); K.tint('sleeve', .5); K.tint('gear', .5); const p = x > .05 && x < .99 ? 1 : 0; push.forEach((a, i) => { const z = .345 + (i ? -.056 : .056); a.set([0, .489 + d, .345 + (i ? -.0475 : .0475)], [0, .503 + d, .345 + (i ? -.0475 : .0475)], p); });
       heat.set(i => { const a = i * 3.58 + S.t * .6, j = mod(i * .618 + S.t * .8, 1), q = .037 + .012 * j; return Math.cos(a) < .86 ? null : [q * Math.sin(a), .5115 + .002 * Math.sin(i), .345 + q * Math.cos(a), 1 - j * .6]; }, rub * (1 - same) > .08);
     };
@@ -34,10 +34,10 @@ const diff = {
   tints: {l: ['#1f6fe0', ['dr_side_gear_l', FL.l]], r: ['#d3221a', ['dr_side_gear_r', FL.r]], sp: ['#e0a11a', ['dr_spider_gear_f', 'dr_spider_gear_b']]}, glass: ['dr_diff_case'], plain: ['dr_diff_case'], solid: ['dr_pinion', 'dr_ring_gear', 'dr_side_gear_l', 'dr_side_gear_r', 'dr_spider_gear_f', 'dr_spider_gear_b', 'dr_spider_shaft', FL.l, FL.r],
   view: {dir: [-.45, -1, .62], fit: ['dr_ring_gear', FL.l, FL.r], side: .22}, ctl: {kind: 'slider', label: 'Straight on to tight bend'},
   make(K) {
-    const {fx} = K, ar = [1, -1].map(s => fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = (-1.2 + i / 18 * 4.1); return [s * XF, 2.265 + .052 * Math.sin(a), .300 + .052 * Math.cos(a)]; })), {r: .0045, gap: .020, arrow: true, color: s > 0 ? '#1f6fe0' : '#d3221a'})), inp = fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = -1.4 + i / 18 * 4.4; return [.047 * Math.sin(a), K.year < 1994 ? 2.045 : 1.997, .272 + .047 * Math.cos(a)]; })), {r: .004, gap: .018, arrow: true}); let t0 = 0, c = 0, d = 0;
+    const {fx} = K, ar = [1, -1].map(s => fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = (-1.2 + i / 18 * 4.1); return [s * XF, 2.265 - .052 * Math.sin(a), .300 + .052 * Math.cos(a)]; })), {r: .0045, gap: .020, arrow: true, color: s > 0 ? '#1f6fe0' : '#d3221a'})), inp = fx.run(new Path(Array.from({length: 19}, (_, i) => { const a = -1.4 + i / 18 * 4.4; return [.047 * Math.sin(a), K.year < 1994 ? 2.045 : 1.997, .272 + .047 * Math.cos(a)]; })), {r: .004, gap: .018, arrow: true}); let t0 = 0, c = 0, d = 0;
     return S => {
       const k = S.k, x = S.x, dt = clamp(S.t - t0, 0, .2); t0 = S.t; const w = k === 'ice' ? 26 : 46, q = k === 'ice' ? 1 : .5 * x; S.q = q; c += w * dt; d += w * q * dt; K.hold({wheel: c, output: c * (K.engine.final || 4.1)}); const mv = (ids, s) => K.move(ids, {axis: [1, 0, 0], at: DC, deg: s * d}); mv(['dr_side_gear_l', FL.l], 1); mv(['dr_side_gear_r', FL.r], -1); K.move('dr_spider_gear_f', {axis: [0, 1, 0], at: DC, deg: 7.5 + d * 14 / 10}); K.move('dr_spider_gear_b', {axis: [0, 1, 0], at: DC, deg: 7.5 - d * 14 / 10});
-      for (const n of ['l', 'r', 'sp']) K.tint(n, .55); ar[0].set(c * .00006 * 14 * (1 + q), clamp(.35 + .65 * (1 + q) / 1.5)); ar[1].set(c * .00006 * 14 * (1 - q), q > .97 ? 0 : clamp(.35 + .65 * (1 - q) / 1.5)); inp.set(-c * .0025, .8);
+      for (const n of ['l', 'r', 'sp']) K.tint(n, .55); ar[0].set(c * .00006 * 14 * (1 + q), clamp(.35 + .65 * (1 + q) / 1.5)); ar[1].set(c * .00006 * 14 * (1 - q), q > .97 ? 0 : clamp(.35 + .65 * (1 - q) / 1.5)); inp.set(c * .0025, .8);
     };
   },
   steps: [
@@ -51,6 +51,7 @@ const diff = {
 /* ---- damper and spring, front left */
 const DA = [.556, -.003, .208], DB = [.4905, .027, .641], DU = V(DB).sub(V(DA)).normalize(), DN = V([0, -1, 0]).addScaledVector(DU, DU.y).normalize(), DCUT = [DN.x, DN.y, DN.z, DN.dot(V(DA))];
 const damper = {
+  knows: [1999, 2005],
   tints: {oil: [INK.oil, ['su_damper_piston_fl']], spring: ['#1f6fe0', ['su_spring_fl']]}, solid: ['su_damper_body_fl', 'su_damper_tube_fl', 'su_damper_rod_fl', 'su_damper_piston_fl', 'su_damper_basevalve_fl', 'su_damper_guide_fl', 'su_damper_seal_fl', 'su_spring_fl', 'su_arm_lower_fl'], cut: DCUT, view: {dir: [.12, -1, .12], fit: ['su_damper_body_fl', [.483, .02, .657]], side: .27}, ctl: {kind: 'slider', label: 'Wheel: down to up'},
   make(K) {
     const {fx} = K, dots = fx.dots(K.lite ? 60 : 120, .0021, INK.oil, {glow: .2, top: false}), jet = [-1, 1].map(() => fx.arrow(.0016, INK.press, {top: true})), whe = fx.arrow(.006, INK.force, {top: true}), side = V([1, 0, 0]).addScaledVector(DU, -DU.x).normalize(), at = (id, along, out, front = -.0005) => { const c = K.now(id), v = V(c).addScaledVector(DU, along).addScaledVector(side, out).addScaledVector(DN, front); return v.toArray(); };
@@ -71,6 +72,7 @@ function K0() { return [.514, .016, .45]; }
 
 /* ---- power steering */
 const steering = {
+  knows: [1990, 2005],
   tints: {rack: ['#c9ced4', ['su_rack_bar']], pin: ['#e0a11a', ['su_pinion']], pis: [INK.press, ['su_rack_piston']]}, glass: ['su_rack_housing'], solid: ['su_rack_bar', 'su_rack_piston', 'su_pinion', 'su_tierod_inner_fl', 'su_tierod_inner_fr', 'su_tierod_end_fl', 'su_tierod_end_fr', 'su_upright_fl', 'su_upright_fr', 'su_rack_pipes', 'su_tierod_socket_fl', 'su_tierod_socket_fr', 'br_disc_fl', 'br_disc_fr'], view: {dir: [.10, -1, .8], fit: ['su_tierod_end_fl', 'su_tierod_end_fr', 'br_disc_fl', 'br_disc_fr'], side: .12}, ctl: {kind: 'slider', label: 'Steering wheel: right to left'},
   make(K) {
     const {fx} = K, A = [1, 0, 0], a = fx.gas(A, .0172), b = fx.gas(A, .0172), y = -.056, z = .200, s0 = K.box('su_rack_holder').hi[0], s1 = K.box('su_rack_seals').hi[0] - .006, push = fx.arrow(.005, INK.press, {top: true}), hand = fx.run(new Path(Array.from({length: 15}, (_, i) => { const ax = V([.3029, .5836, .7535]).normalize(), u = V([1, 0, 0]).addScaledVector(ax, -ax.x).normalize(), w = ax.clone().cross(u), q = -2 + i / 14 * 4; return V([.215, -.0445, .1912]).addScaledVector(ax, .062).addScaledVector(u, .024 * Math.cos(q)).addScaledVector(w, .024 * Math.sin(q)).toArray(); })), {r: .0034, gap: .014, arrow: true});

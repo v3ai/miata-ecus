@@ -1,0 +1,76 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "drop": [],
+ "parts": {
+  "co_alt_cover_front": {
+   "name": "Front cover",
+   "group": "Alternator",
+   "what": "Cast aluminium half shell with vents, the pivot ear below and the adjusting ear on top.",
+   "how": "It holds the front bearing and carries the whole alternator on the engine. The fan on the rotor draws air in through the front slots and blows it out over the ends of the windings through the slots at the edge.",
+   "with": [
+    "co_alt_stator",
+    "co_alt_bearing_front",
+    "co_alt_strap",
+    "co_alt_bolt_lower"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "specs": [
+    [
+     "Rated current",
+     "80 A",
+     "Mazda owner's manual 2002"
+    ]
+   ]
+  },
+  "co_ac_bracket": {
+   "name": "Compressor bracket",
+   "group": "Air conditioning compressor",
+   "what": "Black cast iron plate with ribs on the left side of the block. Four posts at its corners take the bolts of the compressor.",
+   "how": "From 2001 on the compressor is bolted on from the side: four bolts cross it above and below. The ribs are hollowed to the round shape of the compressor, so it sits close to the engine.",
+   "with": [
+    "co_ac_mount_bolts",
+    "bk_block"
+   ],
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "co_ac_mount_bolts": {
+   "name": "Compressor mounting bolts",
+   "group": "Air conditioning compressor",
+   "what": "Four long bolts across the engine, two above and two below the compressor.",
+   "how": "They clamp the compressor to its bracket. When they are out, the compressor can be hung aside with its hoses still on, so the refrigerant stays inside.",
+   "specs": [
+    [
+     "Torque",
+     "14.7 to 21.6 N·m",
+     "Mazda 1996 manual"
+    ]
+   ],
+   "with": [
+    "co_ac_bracket",
+    "co_ac_cylinder"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "photos"
+  }
+ }
+}

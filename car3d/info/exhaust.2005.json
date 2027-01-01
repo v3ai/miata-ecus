@@ -1,0 +1,112 @@
+{
+ "years": [
+  2005,
+  2005
+ ],
+ "drop": [
+  "ex_cdcv"
+ ],
+ "parts": {
+  "ex_leak_pump": {
+   "name": "Leak check pump",
+   "group": "Fuel vapour",
+   "what": "Small electric air pump under the tank on the car's right, in the place where the drain valve sat before.",
+   "how": "To test the vapour system the engine computer lets this pump blow a little air into the closed tank and lines. The current of its motor shows how hard it has to work: if it stays low, air gets out somewhere. The size of a pinhole is enough to light the engine lamp. Between tests a valve inside stands open and lets the canister breathe.",
+   "off": [
+    -0.7,
+    0,
+    -0.71
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "ex_hose_canister_air",
+    "ex_hose_cdcv_filter",
+    "ex_leak_pump_bracket"
+   ],
+   "specs": [
+    [
+     "Screws",
+     "1.6–2.0 N·m",
+     "Mazda 2005 manual"
+    ]
+   ]
+  },
+  "ex_leak_pump_bracket": {
+   "name": "Bracket of the leak check pump",
+   "group": "Fuel vapour",
+   "what": "Bent steel plate that carries the pump.",
+   "how": "It bolts to the holder of the canister, so the pump hangs protected between the canister and the frame rail.",
+   "off": [
+    -0.7,
+    0,
+    -0.71
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "ex_leak_pump",
+    "ex_canister_bracket"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "7.9–11.7 N·m",
+     "Mazda 2005 manual"
+    ]
+   ]
+  },
+  "ex_hose_canister_air": {
+   "name": "Fresh air hose, canister to drain valve",
+   "group": "Fuel vapour",
+   "what": "Short wide hose from the canister to its drain valve.",
+   "how": "Fresh air for the canister comes through it. It is wider than the other two hoses, so the air meets little resistance when the tank is being filled.",
+   "off": [
+    -0.5,
+    0,
+    -0.87
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "ex_canister_nipples",
+    "ex_leak_pump"
+   ]
+  },
+  "ex_hose_cdcv_filter": {
+   "name": "Fresh air hose, pump to filter",
+   "group": "Fuel vapour",
+   "what": "Short hose between the drain valve and the air filter.",
+   "how": "It leads the filtered air to the valve. The loop lets the two parts sit close together without kinking the hose.",
+   "off": [
+    -0.3,
+    0.3,
+    -0.9
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "ex_leak_pump",
+    "ex_evap_filter_lid"
+   ]
+  },
+  "ex_evap_filter": {
+   "name": "Air filter of the canister",
+   "group": "Fuel vapour",
+   "what": "Round plastic can with filter foam in the fresh air hose.",
+   "how": "The air that rinses the charcoal comes from outside under the car. The filter keeps dust and water out of the drain valve and the canister.",
+   "off": [
+    -0.3,
+    0.2,
+    -0.93
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "ex_evap_filter_lid",
+    "ex_hose_cdcv_filter",
+    "ex_hose_filter_chamber"
+   ]
+  }
+ }
+}

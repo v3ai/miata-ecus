@@ -1,0 +1,36 @@
+{
+ "parts": {
+  "el_f_cig": {
+   "name": "CIGAR fuse, 15 A",
+   "group": "Fuses and relays",
+   "what": "The CIGAR fuse in the cabin fuse block.",
+   "how": "Live in ACC and ON. Feeds the lighter, the radio and the mirrors. The thin metal strip melts when more than 15 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_cfb_body"
+   ],
+   "off": [
+    -0.18,
+    0.801,
+    -0.571
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_cig"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "15 A",
+     "Mazda fuse table 1990-94 (Mitchell service manual 1991)"
+    ]
+   ],
+   "fails": "Blown, these go dead: Power mirror motor, Radio, Cigarette lighter. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  }
+ },
+ "drop": [],
+ "years": [
+  1993,
+  1994
+ ]
+}
