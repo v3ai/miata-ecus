@@ -78,12 +78,12 @@ def inside(P, q):
     for (x0, y0), (x1, y1) in zip(a, b):
         if y0 != y1: o ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
     return o
-def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=FL, roll=ROLL, weld=(), mirror_a0=False, material='paint', matfn=None, lift=0, hole_flange=None, hole_gap=0, fl_at=None, rise=1, sk=None, offs=(), near_=.0025, tie=False, n_at=None):
-    """Cut a panel out of the skin. outline, holes: closed lines in the (a, b) plane. weld: lines along which the edge is not rolled and keeps no gap. mirror_a0: the panel crosses the middle of the car (outline runs from a=0 to a=0) and is mirrored."""
+def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=FL, roll=ROLL, weld=(), mirror_a0=False, material='paint', matfn=None, lift=0, hole_flange=None, hole_gap=0, fl_at=None, rise=1, sk=None, offs=(), near_=.0025, tie=False, n_at=None, fine=(), hstep=.006):
+    """Cut a panel out of the skin. outline, holes: closed lines in the (a, b) plane. weld: lines along which the edge is not rolled and keeps no gap. mirror_a0: the panel crosses the middle of the car (outline runs from a=0 to a=0) and is mirrored. fine: sharp corners (point, second point on the leg that must keep its line; car coordinates) where the rolled edge grows thinner towards the tip, so that the two edges do not run through each other."""
     global SK
     SK = sk or MAIN; loops = []; vs = []; fs = []; rim = []; lift_ = (lambda P: lift(P, loops)) if callable(lift) else (lambda P: lift)
     for k, q0 in enumerate([outline] + list(holes)):
-        q, cor = resample(q0, bstep if k == 0 else min(bstep, .006)); s = np.sign(area(q)); inward = -s if k == 0 else s        # out of the metal
+        q, cor = resample(q0, bstep if k == 0 else min(bstep, hstep)); s = np.sign(area(q)); inward = -s if k == 0 else s        # out of the metal
         N, B, mit, dq = frame_at(q, inward); 
         if (np.einsum('ij,ij->i', SK.surf(q[:, 0] + dq[:, 0] * .001, q[:, 1] + dq[:, 1] * .001) - SK.surf(q[:, 0], q[:, 1]), B) < 0).mean() > .5: raise ValueError(name)
         test = inside(q + dq * .0015, q); good = (~test if k == 0 else test)
@@ -95,9 +95,17 @@ def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=F
             for i in np.where(mid & (~w | (not mirror_a0)))[0]:
                 for j in (i - 1, (i + 1) % len(q)):
                     if not mid[j]: sg = np.sign(dq[j, 1]); sb = SK.surf(0., q[i, 1], 0, 1); l = np.linalg.norm(sb); B[i] = sg * sb / l; dq[i] = (0, sg / l); mit[i] = 1; q_edge[i] = True; w[i] = False
-        off = np.where(w | (mid & ~q_edge), 0, ((gap(q) if callable(gap) else gap) if k == 0 else hole_gap) + roll) * mit; p = q - dq * off[:, None]
+        off = np.where(w | (mid & ~q_edge), 0, ((gap(q) if callable(gap) else gap) if k == 0 else hole_gap) + roll); thin = np.ones(len(q)); Xq = SK.surf(q[:, 0], q[:, 1])
+        slid = []; gp = off - roll
+        for c, c2 in (fine if k == 0 else ()):
+            n_ = len(q); i = int(np.linalg.norm(Xq - c, axis=1).argmin()); e_ = -1 if np.linalg.norm(Xq[i - 3] - c2) < np.linalg.norm(Xq[(i + 3) % n_] - c2) else 1; u = [Xq[(i + j) % n_] - Xq[i] for j in (-3, 3)]; an_ = math.acos(np.clip(u[0] @ u[1] / np.linalg.norm(u[0]) / np.linalg.norm(u[1]), -1, 1)); hw = math.tan(an_ / 2) * np.linalg.norm(Xq - Xq[i], axis=1); t_ = np.clip((hw - .0003) / np.maximum(off, 1e-6) / 1.15, .10, 1); thin = np.minimum(thin, t_)
+            o_ = [(i + e_ * j) % n_ for j in range(1, 9)]; s_ = (i - e_) % n_; slid.append((i, o_, q[i] + (q[s_] - q[i]) * min(.8, gp[o_[0]] / math.sin(an_) / np.linalg.norm(Xq[s_] - Xq[i]))))
+        off = off * thin
+        for i, o_, _ in slid: off[o_] = gp[o_] + roll * thin[o_]
+        off = off * mit; p = q - dq * off[:, None]
+        for i, o_, t_ in slid: p[i] = t_
         if mirror_a0: p[mid, 0] = 0; p[:, 0] = np.maximum(p[:, 0], 0); B[mid, 0] = 0
-        fl = flange if k == 0 else (flange if hole_flange is None else hole_flange); loops.append(p); rim.append((p, N if n_at is None or k else n_at(q, N), B, w, mid, mit, fl if fl_at is None or k else fl_at(q)))
+        fl = flange if k == 0 else (flange if hole_flange is None else hole_flange[k - 1] if isinstance(hole_flange, (list, tuple)) else hole_flange); loops.append(p); rim.append((p, N if n_at is None or k else n_at(q, N), B, w, mid, mit, fl if fl_at is None or k else fl_at(q), thin))
     P = np.vstack(loops); E = []; c = 0
     for l in loops: n = len(l); E += [(c + i, c + (i + 1) % n) for i in range(n)]; c += n
     lo, hi = loops[0].min(0), loops[0].max(0); c0 = loops[0].mean(0); gx = np.arange(max(lo[0], 0) if not mirror_a0 else 0, hi[0], step); gy = np.arange(lo[1], hi[1], step); G = np.stack(np.meshgrid(gx, gy, indexing='ij'), -1); G[:, ::2, 0] += 0; G = G.reshape(-1, 2)
@@ -133,11 +141,12 @@ def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=F
         TRUE_N.append((X.copy(), tn / np.maximum(np.linalg.norm(tn, axis=1), 1e-15)[:, None]))
     T = [f for f, o in zip(T, ok) if o]; a, b, c_ = [X[[f[i] for f in T]] for i in range(3)]; fn = np.cross(b - a, c_ - a); nn = N[[f[0] for f in T]]; flip = (fn * nn).sum(1) < 0; T = [tuple(f[::-1]) if x else tuple(f) for f, x in zip(T, flip)]
     vs = [tuple(x) for x in X]; fs = list(T); orig = {o: i for i, ol in enumerate(r[3]) for o in ol}; c = 0; ar = np.linalg.norm(fn, axis=1)
-    for p, Nn, B, w, mid, mit, fl in rim:
+    for p, Nn, B, w, mid, mit, fl, thin in rim:
         n = len(p); base = [orig.get(c + i, None) for i in range(n)]; c += n; Xb = A([vs[i] for i in base]); rows = [base]; fl = np.broadcast_to(fl, (n,)); prof = [(roll * math.sin(t), -roll * (1 - math.cos(t))) for t in (math.pi / 6, math.pi / 3, math.pi / 2)] + [(roll, -roll - fl * .5), (roll, -roll - fl)]
         if np.max(fl) <= 0: continue
         for u, d in prof:
-            ix = list(range(len(vs), len(vs) + n)); vs += [tuple(x + b * u * m + q * d_ * rise) for x, b, q, m, d_ in zip(Xb, B, Nn, mit, np.broadcast_to(d, (n,)))]; rows.append(ix)
+            d = np.broadcast_to(d, (n,)) + roll * (1 - thin) * min(1, -np.min(d) / roll) if thin.min() < 1 else d
+            ix = list(range(len(vs), len(vs) + n)); vs += [tuple(x + b * u * m + q * d_ * rise) for x, b, q, m, d_ in zip(Xb, B, Nn, mit * thin, np.broadcast_to(d, (n,)))]; rows.append(ix)
         for r0, r1 in zip(rows, rows[1:]):
             for i in range(n):
                 j = (i + 1) % n
@@ -204,32 +213,56 @@ def windscreen_frame():
     Ep = slide(Wp, Ep); ext = lambda c, L: np.vstack([c[0] + (c[0] - c[3]) / np.linalg.norm(c[0] - c[3]) * L, c]); Wp, Ep = ext(Wp, .045), ext(Ep, .045)
     T = np.gradient((Wp + Ep) / 2, axis=0); T[-1] = (-1, 0, 0); T /= np.linalg.norm(T, axis=1)[:, None]; D_ = Ep - Wp; wd = np.linalg.norm(D_, axis=1); D_ /= wd[:, None]; Nn = np.cross(T, D_); Nn /= np.linalg.norm(Nn, axis=1)[:, None]; Nn *= np.where(Nn[:, 2:] + Nn[:, :1] * .8 > 0, 1, -1)
     Nn = np.stack([np.convolve(np.pad(Nn[:, i], 4, mode='edge'), np.ones(9) / 9, 'valid') for i in range(3)], 1); Nn[-1, 0] = 0; Nn /= np.linalg.norm(Nn, axis=1)[:, None]; D_[-1, 0] = 0
+    _gu, _gv = [x.ravel() for x in np.meshgrid(np.linspace(0, 1.08, 220), np.linspace(-.12, 1.06, 260))]; _gs = K.WS(_gu, _gv); gn = None
+    def over(p):
+        nonlocal gn; i = int(((_gs - p) ** 2).sum(1).argmin()); gn = A(K.ws_normal(_gu[i], _gv[i]), float); return float((p - _gs[i]) @ gn)
     so, si = [], []; print('windscreen frame, width of the painted band', np.round(wd[[1, 20, 38, 44, 60, -1]], 4))
     for w, e, n, d, L, x in zip(Wp, Ep, Nn, D_, wd, np.linspace(0, 1, len(Wp))):
         cr = .0100 - .0040 * float(ss((x - .42) / .18)); arc_ = [(L * t, cr * (1 - abs(2 * t - 1) ** 2.3) + .0010) for t in (.05, .12, .22, .34, .46, .58, .70, .80, .89, .955)]      # one broad, rounded band
         q = [(-.0165, -.0125), (-.0165, -.0113), (-.0006, -.0113), (0, -.0104), (0, -.0010), (.0010, .0008)] + arc_ + [(L - .0004, .0004), (L + .0006, -.0020), (L, -.0100), (L - .0040, -.0170), (L - .0120, -.0240), (L * .58, -.0300), (L * .30, -.0290), (.0060, -.0220), (.0012, -.0140), (-.0006, -.0125)]
         c = [(.0014, -.0104), (.0012, -.0016)] + [(u * (1 - .0024 / L) + .0012, v - .0012) for u, v in arc_] + [(L - .0008, -.0022), (L - .0012, -.0098), (L - .0050, -.0161), (L - .0125, -.0228), (L * .58, -.0288), (L * .30, -.0278), (.0070, -.0212), (.0024, -.0136)]
-        pt = lambda Q: [tuple(w + d * u + n * v) for u, v in Q]; so.append(pt(q)); si.append(pt(c))
+        pt = lambda Q: [tuple(w + d * u + n * v) for u, v in Q]; h0 = over(w); so.append([tuple(A(p) + gn * min(0, h0 + v - over(A(p)))) if u < -.0001 else p for (u, v), p in zip(q, pt(q))]); si.append(pt(c))      # the flange under the glass follows the glass, also at the post's foot
     def tube_of(S, flip): m = len(S[0]); return [tuple(p) for r in S for p in r], [((i * m + k, i * m + (k + 1) % m, (i + 1) * m + (k + 1) % m, (i + 1) * m + k)[::-1 if flip else 1]) for i in range(len(S) - 1) for k in range(m)]
     def full_rows(S): return S + [[(-x, y, z) for x, y, z in r] for r in S[-2::-1]]
     frm_o, frm_i = loft(full_rows(so), 'paint'), loft(full_rows(si), 'paint'); return cut(frm_o, [frm_i])      # sheet box section, hollow
-def cowl_grille():
+def wall_hole(o, c, n, r, sides=12):
+    """Round hole in an open sheet (the solid cuts need closed bodies): the faces near c are divided along a polygon square to n, the piece inside goes."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data); c, n = V(c), V(n).normalized(); u = n.orthogonal().normalized(); v = n.cross(u); D = [u * math.cos(t) + v * math.sin(t) for t in np.linspace(0, TAU, sides, endpoint=False)]
+    near = lambda f, d: (f.calc_center_median() - c).length < d and abs((f.calc_center_median() - c).dot(n)) < .003 and abs(f.normal.dot(n)) > .8
+    for d in D:
+        fs = [f for f in bm.faces if near(f, .024)]; bmesh.ops.bisect_plane(bm, geom=list({e for f in fs for e in f.edges}) + list({w for f in fs for w in f.verts}) + fs, plane_co=c + d * r, plane_no=d, dist=1e-7)
+    gone = [f for f in bm.faces if near(f, r) and all((w.co - c).dot(d) < r + 1e-5 for w in f.verts for d in D)]; assert gone, 'no hole'; print('hole in the sheet', o.name, len(gone)); bmesh.ops.delete(bm, geom=gone, context='FACES'); bm.to_mesh(o.data); bm.free(); return o
+def cowl_shape(rows):
+    """Closed cowl panel: close rows of points, sunk square to the shaft round the two wiper pivots and raised over the bonnet hinges. Returns the rows and the two pivots' places."""
+    R = A(rows); n = len(R); R = np.stack([[R[min(int(t), n - 2)][j] + (R[min(int(t), n - 2) + 1][j] - R[min(int(t), n - 2)][j]) * (t - min(int(t), n - 2)) for j in range(R.shape[1])] for t in np.linspace(0, n - 1, (n - 1) * 5 + 1)])
+    m = R.shape[1]; xs = np.unique(np.r_[np.linspace(0, R[0, -1, 0], 100), np.linspace(.515, .595, 33), np.linspace(0, .060, 25)]); xs = xs[np.r_[True, np.diff(xs) > 1e-9]]; xs = xs[np.r_[np.diff(xs) > .0012, True]]; xs[0] = 0; R = np.stack([np.stack([xs] + [np.interp(xs, r[:, 0], r[:, k]) for k in (1, 2)], 1) for r in R])
+    for px, py, off in ((.555, .600, .466), (.020, .462, .539)):
+        x, y = R[..., 0], R[..., 1]; rho = np.hypot((x - px) / .026, (y - py) / np.where(y < py, .019, .021)); w = 1 - ss((rho - 1) / .55); R[..., 2] += w * np.minimum((off + .4375 * y) / .899 - R[..., 2], 0)
+    x, y = R[..., 0], R[..., 1]; w = ss((x - .586) / .014) * ss((y - .632) / .010) * ss((.700 - y) / .012); R[..., 2] += w * np.maximum(.8202 - R[..., 2], 0); return list(R)
+def cowl_grille(closed=False):
     cw = np.vstack([K.CURVES['cowl'][::-1][::6], K.CURVES['cowl'][0]]); cw[0, 0] = 0; gx = cw[:, 0]; base = np.stack([gx, .492 + .235 * (gx / .69) ** 2.2, .812 + 0 * gx], 1); r1 = cw + A([0, .012, -.016]); r1[:, 1] = np.minimum(r1[:, 1], base[:, 1] - .012)
     _mx = [0, .15, .3, .4, .5, .55, .6, .64, .67, .69]; lip = np.stack([gx, np.interp(gx, _mx, [.498, .506, .534, .566, .610, .636, .664, .690, .710, .724]), np.interp(gx, _mx, [.8545, .8535, .8485, .8435, .8375, .8335, .8295, .8255, .8230, .8210])], 1)      # lip up to the underside of glass's lower moulding
-    cowl_ = join([strip([full(r) for r in (cw + A([0, -.010, -.022]), r1, r1 * .35 + base * .65 + A([0, 0, -.004]), np.stack([gx, np.minimum(base[:, 1] + .012, lip[:, 1] - .004), base[:, 2] + .003], 1), lip - A([0, 0, 1]) * (lip[:, 2:] - .813), lip)], 'black_plastic', thick=.0025), *[box((x, .478 + .235 * (abs(x) / .69) ** 2.2, .826), (.0035, .022, .006), 'black_plastic_gloss', .0008, 2) for x in np.linspace(-.50, .50, 57)]])
+    rows = (cw + A([0, -.010, -.022]), r1, r1 * .35 + base * .65 + A([0, 0, -.004]), np.stack([gx, np.minimum(base[:, 1] + .012, lip[:, 1] - .004), base[:, 2] + .003], 1), lip - A([0, 0, 1]) * (lip[:, 2:] - .813), lip); rows = cowl_shape(rows) if closed else rows
+    top_ = strip([full(r) for r in rows], 'black_plastic', thick=.0025)
+    if closed:      # round holes square to the shafts
+        from susp_if import _cut
+        ax = V((0, -.4375, .899)); top_ = _cut(top_, [cyl(V((x, y, z)) - ax * .03, V((x, y, z)) + ax * .03, .0108, seg=40) for x, y, z in ((.555, .5975, .8125), (.020, .4595, .8265))])
+    cowl_ = join([top_, *[box((x, .478 + .235 * (abs(x) / .69) ** 2.2, .826), (.0035, .022, .006), 'black_plastic_gloss', .0008, 2) for x in np.linspace(-.50, .50, 57)]])
     def slot_tool(x, y0, y1, w, r=.014): return plate(round_poly([(x - w, y0), (x + w, y0), (x + w, y1), (x - w, y1)], r), .16, (0, 0, .82), (1, 0, 0), (0, 1, 0), bevel=0)
+    if closed: return cowl_
     return cut(cowl_, [slot_tool(.555, .540, .628, .036), slot_tool(.020, .400, .495, .036)])                    # openings for the wiper pivots
 
 # ------------------------------------------------------------------ door hinges, check, latch and striker, the same on both generations
 def door_hardware(yl, LZ, seat=None, wall=.598, short=False):
     """yl: the door's rear edge at the latch's height LZ. seat: x of the post's painted face that the hinges stand on, if it is known. wall: y of the post's rear wall. short: plates that end before the thick front edge of the later door card."""
-    HX, HY = K.HINGES['door_l']['at'][:2]; HZ = (.387, .610)
+    HX, HY = K.HINGES['door_l']['at'][:2]; HZ = (.387, .610); HA = HX - .0120 + .2 * (.785 - HX)      # the leaf's plate stays on the door's edge wherever the pin is, its two arms reach out to the pin
     def dh(z): return join([cyl((HX, HY, z - .030), (HX, HY, z + .030), .0055, 'steel', 18), box((.669, HY + .030, z), (.007, .080, .072), 'paint', .002), box((.715, HY - .006, z), (.092, .007, .034), 'paint', .002), ring((HX, HY, z), Z_, .0115, .0055, .034, 'paint')] + [bolt((.6725, HY + .030 + dy, z + dz), (1, 0, 0), .008, .012) for dy, dz in ((-.018, .022), (.026, 0), (-.018, -.022))])
     if seat:          # thin plate on the post's face, its bolt heads clear of the shut door's card
         def dh(z): xo = HX - .002; return join([cyl((HX, HY, z - .030), (HX, HY, z + .030), .0055, 'steel', 18), box((seat + .0025, HY + (.006 if short else .030), z), (.005, .052 if short else .080, .072), 'paint', .0015), box(((seat + xo) / 2, HY - .006, z), (xo - seat, .007, .034), 'paint', .002), ring((HX, HY, z), Z_, .0115, .0055, .034, 'paint')] + [bolt((seat + .0050, HY + .030 + dy, z + dz), (1, 0, 0), .008, .012) for dy, dz in (((-.036, .023), (-.010, 0), (-.036, -.023)) if short else ((-.018, .022), (.026, 0), (-.018, -.022)))])
-    def dl(z): return join([ring((HX, HY, z + dz), Z_, .0098, .0055, .012, 'paint') for dz in (.0235, -.0235)] + [box((HX - .012, HY + .018, z + dz), (.007, .032, .012), 'paint', .0015) for dz in (.0235, -.0235)] + [box((HX - .022, HY + .036, z), (.052, .006, .070), 'paint', .002)] + [bolt((HX - .024, HY + .033, z + dz), (0, -1, 0), .008, .012) for dz in (.010, -.010)])
+    def dl(z): return join([ring((HX, HY, z + dz), Z_, .0098, .0055, .012, 'paint') for dz in (.0235, -.0235)] + [box((HA, HY + .018, z + dz), (.007, .032, .012), 'paint', .0015) for dz in (.0235, -.0235)] + [box((.763, HY + .036, z), (.052, .006, .070), 'paint', .002)] + [bolt((.761, HY + .033, z + dz), (0, -1, 0), .008, .012) for dz in (.010, -.010)])
     for k, z in (('low', HZ[0]), ('up', HZ[1])): both('bd_door_hinge_body_' + k, dh(z)); both('bd_door_hinge_leaf_' + k, dl(z))
-    both('bd_door_check', box((.700, HY + .055, .487), (.005, .170, .018), 'zinc', .002), ring((.700, HY - .032, .487), Z_, .008, .003, .020, 'zinc'), box((.700, HY + .138, .487), (.016, .008, .030), 'rubber', .003), *([box((.700, wall + .0030, .487), (.034, .003, .046), 'zinc', .0008), *[box((.700, (wall + .0030 + HY - .020) / 2, .487 + dz), (.014, HY - .020 - wall - .0030, .0025), 'zinc', .0006) for dz in (.0115, -.0115)], cyl((.700, HY - .032, .472), (.700, HY - .032, .502), .0032, 'steel', 14), *[bolt((.700 + dx, wall + .0045, .487), (0, 1, 0), .006, .012, 'zinc') for dx in (-.0125, .0125)]] if seat else []))      # with its bracket on the post's rear face
+    both('bd_door_check', box((.700, HY + (.055 if short else -.001), .487), (.005, .170 if short else .058, .018), 'zinc', .002), ring((.700, HY - .032, .487), Z_, .008, .003, .020, 'zinc'), box((.700, HY + (.138 if short else .024), .487), (.016, .008, .030), 'rubber', .003), *([box((.700, wall + .0030, .487), (.034, .003, .046), 'zinc', .0008), *[box((.700, (wall + .0030 + HY - .020) / 2, .487 + dz), (.014, HY - .020 - wall - .0030, .0025), 'zinc', .0006) for dz in (.0115, -.0115)], cyl((.700, HY - .032, .472), (.700, HY - .032, .502), .0032, 'steel', 14), *[bolt((.700 + dx, wall + .0045, .487), (0, 1, 0), .006, .012, 'zinc') for dx in (-.0125, .0125)]] if seat else []))      # with its bracket on the post's rear face
     both('bd_door_latch', box((.742, yl - .008, LZ), (.060, .016, .086), 'zinc', .003), box((.728, yl - .028, LZ), (.030, .030, .070), 'black_plastic', .004), plate(round_poly([(-.020, -.014), (.018, -.014), (.018, -.005), (-.006, -.005), (-.006, .006), (.018, .006), (.018, .016), (-.020, .016)], .003), .006, (.742, yl + .002, LZ), X_, Z_, material='steel_dark'), *[bolt((.742 + dx, yl, LZ + dz), (0, 1, 0), .006, .012, 'zinc') for dx, dz in ((-.022, .034), (.022, .034), (-.022, -.034))])
     both('bd_door_striker', cyl((.752, yl + .024, LZ), (.728, yl + .024, LZ), .0045, 'zinc', 16), box((.724, yl + .030, LZ), (.006, .048, .044), 'zinc', .002), *[bolt((.727, yl + .034, LZ + dz), (1, 0, 0), .008, .014, 'zinc') for dz in (.015, -.015)])
 
@@ -250,7 +283,13 @@ def hardtop_plate(DT_, TF_, knob=True):
     if not knob: return pl_, loft(b1, 'rubber'), *scr(kn, kz), *scr(sn, sz)      # from 1999: two flat screws
     kn_ = lathe([(.0010, 0), (.0010, .0088), (.0030, .0088), (.0042, .0070), (.0052, .0046), (.0110, .0040), (.0160, .0046), (.0185, .0068), (.0205, .0079), (.0232, .0079), (.0250, .0064), (.0256, 0)], kn, kz, 40, 'chrome')
     return pl_, loft(b1, 'rubber'), kn_, *scr(sn, sz)
-def tailbadge(s, x, z): y = float(K.rear_y(abs(x), z)); n = V(K.normal_at([(abs(x), y, z)])[0] * [np.sign(x), 1, 1]); u = -X_; u = (u - n * u.dot(n)).normalized(); v = n.cross(u); return V((x, y, z)) + n * s, u, (v if v.z > 0 else -v), n
+TAIL_Y = None      # the body script may give a function (x, z) -> y of the finished rear cover, where that differs from the skin
+def tail_y(x, z): return TAIL_Y(x, z) if TAIL_Y else K.rear_y(abs(A(x, float)), A(z, float))
+def tailbadge(s, x, z):
+    y = float(K.rear_y(abs(x), z)); n = V(K.normal_at([(abs(x), y, z)])[0] * [np.sign(x), 1, 1])
+    if TAIL_Y:      # a stiff plate: it lies on the cover's highest places within its own size
+        a, b = [q.ravel() for q in np.meshgrid(np.linspace(-.045, .045, 13), np.linspace(-.012, .012, 9))]; yy = A(TAIL_Y(x + a, z + b)); c = np.linalg.lstsq(np.stack([a, b, a * 0 + 1], 1), yy, rcond=None)[0]; y = float(c[2] + (yy - c[0] * a - c[1] * b - c[2]).max()); n = V((-c[0], 1, -c[1])).normalized()
+    u = V((-n.y, n.x, 0)).normalized() if TAIL_Y else -X_; u = (u - n * u.dot(n)).normalized(); v = n.cross(u); return V((x, y, z)) + n * s, u, (v if v.z > 0 else -v), n
 def miata_plate(x, z, off, ink='paint', line='Mazda MX-5', size=.0068, metal='chrome'):
     o, u, v, n = tailbadge(off, x, z); W_ = Matrix((u, v, n)).transposed().to_4x4(); W_.translation = o
     def placed(x, z=0., sq=1.): apply(x); x.data.transform(W_ @ Matrix.Translation((0, 0, z)) @ Matrix.Diagonal((1, 1, sq, 1))); return x
@@ -267,7 +306,7 @@ def maker_letters(x, z, off, LH=.0190):
     for c in 'mazda':
         w_, ol, r_, hl = LETT[c]; tx.append(plate(round_poly([((x0 + a) * LH, (b - .5) * LH) for a, b in ol], [q * LH for q in r_], 4), .0024, o + n * .0010, u, v, [[((x0 + a) * LH, (b - .5) * LH) for a, b in round_poly(h, .07, 4)] for h in hl], 'chrome', .0005)); x0 += w_ + .05
     tx = join(tx)
-    for q in tx.data.vertices: p = q.co; q.co.y += float(K.rear_y(abs(p.x), p.z)) - (o.y - n.y * (off) - (n.x * (p.x - o.x) + n.z * (p.z - o.z)) / n.y)
+    for q in tx.data.vertices: p = q.co; q.co.y += float(tail_y(p.x, p.z)) - (o.y - n.y * (off) - (n.x * (p.x - o.x) + n.z * (p.z - o.z)) / n.y)
     return tx
 
 # ------------------------------------------------------------------ normals

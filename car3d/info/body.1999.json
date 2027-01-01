@@ -3,7 +3,9 @@
   1999,
   2000
  ],
- "drop": [],
+ "drop": [
+  "bd_nose_shield"
+ ],
  "parts": {
   "bd_fog_ring_l": {
    "name": "Fog lamp ring, left",
@@ -18,7 +20,7 @@
    "step": 2,
    "sure": "photos",
    "with": [
-    "bd_bumper_cover_f",
+    "bd_bumper_cover_f_fog",
     "li_fog_lens_l"
    ]
   },
@@ -35,8 +37,82 @@
    "step": 2,
    "sure": "photos",
    "with": [
-    "bd_bumper_cover_f",
+    "bd_bumper_cover_f_fog",
     "li_fog_lens_r"
+   ]
+  },
+  "bd_bumper_cover_f": {
+   "name": "Front bumper cover",
+   "group": "Front bumper",
+   "what": "The whole nose in one flexible piece: the air mouth, the lower edges of the two headlamp openings, and the side markers. On the normal car of these years it is closed and smooth below the headlamps; the cover with two round openings came only together with the fog lamps.",
+   "how": "It is moulded from soft plastic and painted with flexible paint. It carries no load itself and springs back after a light touch. The mouth feeds the radiator. Screws from above and below hold it, and a pin on each side guides it to the wing.",
+   "off": [
+    0.0,
+    -0.9988,
+    0.0499
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_beam_f",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_nose_retainer"
+   ],
+   "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
+   "specs": [
+    [
+     "Front end",
+     "806 mm ahead of the front axle",
+     "Photographs of 1999-2000 cars, solved cameras"
+    ]
+   ]
+  },
+  "bd_bumper_cover_f_fog": {
+   "name": "Front bumper cover for fog lamps",
+   "group": "Front bumper",
+   "what": "The same nose piece with a round opening in each lower corner for the fog lamps. They were an extra in 1999 and 2000, alone or in a package, and standard on the 10th Anniversary car and on the 2000 Special Edition.",
+   "how": "It takes the place of the closed cover and is held in the same way: screws from above and below, and a pin on each side that guides it to the wing. The lamps sit behind the openings on their own brackets, and a ring closes the edge around each one.",
+   "off": [
+    0.0,
+    -0.9988,
+    0.0499
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "bd_beam_f",
+    "bd_wing_f_l",
+    "bd_wing_f_r",
+    "bd_nose_retainer"
+   ],
+   "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
+   "specs": [
+    [
+     "Front end",
+     "806 mm ahead of the front axle",
+     "Photographs of 1999-2000 cars, solved cameras"
+    ]
+   ],
+   "for": [
+    "bd_bumper_cover_f"
+   ]
+  },
+  "bd_nose_retainer": {
+   "name": "Upper retainer of the nose",
+   "group": "Bonnet",
+   "what": "A stamped plate of bare metal behind the front edge of the bonnet, with a rubber lip along its front, upright beads, an angular hole and an ear on each side, and a wide notch for the bonnet latch.",
+   "how": "It holds the upper edge of the soft cover straight and carries it on the lock panel. The rubber lip closes the slot between the cover and the bonnet against dirt and spray.",
+   "off": [
+    0.0,
+    -0.3714,
+    0.9285
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "bd_bumper_cover_f",
+    "bd_hood_skin"
    ]
   }
  }

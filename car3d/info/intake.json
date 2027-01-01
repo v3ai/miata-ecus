@@ -1265,12 +1265,22 @@
 "name": "Coil bracket",
 "group": "Ignition coils",
 "what": "Pressed steel plate behind the cylinder head that carries both coils.",
-"how": "It holds the coils to the engine, so the plug wires do not flex, and it is also the ground path of the coil cases.",
+"how": "It holds the coils to the engine, so the plug wires do not flex, and it is also the ground path of the coil cases. Its upper arm is bolted to a tab behind the cam cover, its foot to the back of the head.",
 "specs": [
 [
 "Tightening torque",
 "19-25 N·m",
 "Mazda 1997 manual"
+],
+[
+"Upper bolt",
+"one, from behind into the tab of the cam cover",
+"photos of 1996-97 engines"
+],
+[
+"Lower bolt",
+"one, into the rear face of the head",
+"an estimate after a drawing in the Mazda 1999 workshop manual"
 ]
 ],
 "with": [
@@ -2292,7 +2302,7 @@
 "in_resonator": {
 "name": "Resonance chamber",
 "group": "Intake tube",
-"what": "Hollow box under the crossover tube.",
+"what": "Hollow box on the rear of the crossover tube, in front of the engine.",
 "how": "Every intake stroke sends a pressure pulse back up the tube. The chamber answers with a wave that cancels the loudest tone, so the intake hums less.",
 "with": [
 "in_xover"

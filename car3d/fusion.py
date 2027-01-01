@@ -99,17 +99,53 @@ def tidy(o, deg=1.):
     if not closed(o) or abs(vol_(o) - v0) > 1e-3 * abs(v0):
         o.data = old
         if deg > .3: tidy(o, deg * .4)
+def settle(o):
+    """the joined part once more: hanging triangles go, a hole of a few edges gets its face back; kept only when that leaves fewer open edges and the same volume"""
+    me = o.data; n = lambda b: sum(len(e.link_faces) != 2 for e in b.edges); bm = bmesh.new(); bm.from_mesh(me); k = n(bm); v = bm.calc_volume()
+    if k:
+        for _ in range(6):
+            fl = [f for f in bm.faces if all(len(e.link_faces) != 2 for e in f.edges)]; seen = {}
+            for f in {f for e in bm.edges if len(e.link_faces) > 2 for f in e.link_faces}: seen.setdefault(frozenset(f.verts), []).append(f)
+            fl = set(fl) | {f for q in seen.values() if len(q) > 1 for f in q[len(q) % 2:]}
+            if fl: bmesh.ops.delete(bm, geom=list(fl), context='FACES')
+            op = [e for e in bm.edges if len(e.link_faces) == 1]
+            r = bmesh.ops.holes_fill(bm, edges=op, sides=12)['faces'] if op else []
+            for f in r: f.material_index = next((g.material_index for e in f.edges for g in e.link_faces if g is not f), 0)
+            if r: bmesh.ops.triangulate(bm, faces=r); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            if not fl and not op: break
+        bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context='EDGES')
+        if n(bm) < k and abs(bm.calc_volume() - v) <= 1e-3 * abs(v): bm.to_mesh(me)
+    bm.free()
 def finish(pid, objs, smooth):
     """lib.part without its welding: closed pieces that touch stay two closed pieces"""
     assert pid not in lib.PARTS, 'duplicate part ' + pid
-    o = lib.join(list(objs), pid); o.name = pid; assert o.name == pid, 'name taken: ' + pid
+    o = lib.join(list(objs), pid); o.name = pid; assert o.name == pid, 'name taken: ' + pid; settle(o)
     me = o.data; bm = bmesh.new(); bm.from_mesh(me); uv = bm.loops.layers.uv.verify(); lim = math.radians(smooth)
     for f in bm.faces:
         f.smooth = True; n = f.normal; k = max(range(3), key=lambda i: abs(n[i])); a, b = [(1, 2), (0, 2), (0, 1)][k]
         for l in f.loops: l[uv].uv = (l.vert.co[a], l.vert.co[b])
     for e in bm.edges: e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(0) < lim
     bm.to_mesh(me); bm.free(); lib.PARTS[pid] = o; return o
-PEND = {}; CARVE = []
+PEND = {}; CARVE = []; SLIM = {}          # SLIM: hidden casting -> share of its triangles that is kept
+def mend(me, dist=1e-6):
+    """welds what lies within a micron and takes away triangles that hang on a closed surface"""
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=dist); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-7); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    for _ in range(8):
+        fl = [f for f in bm.faces if any(len(e.link_faces) != 2 for e in f.edges) and all(len(e.link_faces) != 2 for e in f.edges)]; seen = {}
+        for f in {f for e in bm.edges if len(e.link_faces) > 2 for f in e.link_faces}: seen.setdefault(frozenset(f.verts), []).append(f)
+        fl = set(fl) | {f for q in seen.values() if len(q) > 1 for f in q[len(q) % 2:]}          # the same triangle twice: both go
+        if not fl: break
+        bmesh.ops.delete(bm, geom=list(fl), context='FACES')
+    r = me.copy(); bm.to_mesh(r); n = sum(len(e.link_faces) != 2 for e in bm.edges); bm.free(); return r, n
+def thin(o, share):
+    """fewer triangles by collapsing short edges; undone when the piece would not stay closed or its volume would change"""
+    if not closed(o): return
+    old, v0 = o.data, vol_(o); src, bad = mend(old); log = []
+    for k in (share, share + .05, share + .1, share + .17, share + .25):
+        if k >= .95: break
+        o.data = src.copy(); m = o.modifiers.new('thin', 'DECIMATE'); m.ratio = k; m.use_collapse_triangulate = True; apply(o); o.data, n = mend(o.data); log.append(n)
+        if n <= bad and abs(vol_(o) - v0) <= 5e-4 * abs(v0): return
+    o.data = old; print('thin: undone', o.name, 'before', bad, 'open or double', log)
 def part(pid, *objs, smooth=35, raw=False):
     """like lib.part, but the pieces are made solid first; they are finished in flush()"""
     assert pid not in PEND, pid; g = {}
@@ -132,6 +168,9 @@ def clean(*pids):
                 if done: continue
                 sm.data = old; sm.pop('solid', None); sm_ = copy(sm, 'c'); sm_.data.materials.clear(); sm_.data.materials.append(big.data.materials[0]); boole(big, sm_, 'DIFFERENCE'); bpy.data.objects.remove(sm_)
 def flush():
+    for pid in SLIM:          # before the seats are cut, so that these stay exact
+        for o in PEND.get(pid, ([],))[0]:
+            if len(o.data.polygons) > 2000: tidy(outward(o)); thin(o, SLIM[pid])
     for h, gs in CARVE:
         for o in PEND[h][0]:
             bo = bb_(o); ts = []

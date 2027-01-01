@@ -45,7 +45,7 @@ def recolour(ids, a, b):
             if m.name.split('.')[0] == a: o.data.materials[k] = mat(b)
 def hold_nb(px, py, pz):            # black plate under the cylinder's nut, carries the valve
     pts = [(-.034, -.014), (.030, -.014), (.040, -.030), (.080, -.012), (.080, .012), (.040, .010), (.028, .018), (-.034, .018)]; sx = BX - .038; return join([plate(round_poly([(sx - .066 + 0 * a + a * .86, b) for a, b in pts], .005, 4), .0024, (0, .2517, pz), (1, 0, 0), (0, 0, 1), [], 'black_paint', .0004), *[cyl((px + g * .013, py + .008, pz), (px + g * .013, .2507, pz), .0062, 'cast_alu', 16) for g in (1, -1)]], 'hold')
-P_ = [(.022, .017), (.022, -.017), (-.022, .017), (-.022, -.017)]          # the four unions on top of the unit: front left wheel, rear, first and second circuit from the cylinder
+P_ = [(.022, .017), (.022, -.017), (-.022, .017), (-.022, -.017)]          # the four unions on top of the unit: first circuit from the cylinder, right front wheel; second circuit, rear. The fifth, left front wheel, is on the motor's face (photos of a used unit and of a 2004 car)
 def abs_core(z0, y0, y1, w, zt):    # what both units have inside: six valves, eccentric, pistons, motor
     my, mz = y1, AZ
     for k in range(6):
@@ -60,7 +60,7 @@ def abs_core(z0, y0, y1, w, zt):    # what both units have inside: six valves, e
     part('br_abs_pumppistons', *[m for g in (1, -1) for m in (lathe([(0, 0), (0, .0036), (.014, .0036), (.0145, .0050), (.018, .0050), (.018, 0)], (AX + g * .0095 + (.0011 if g > 0 else 0), my - .016, zm), (g, 0, 0), 18, 'steel_polished'), spring((AX + g * .028, my - .016, zm), (AX + g * .036, my - .016, zm), .0042, .0009, 4, seg=6), cyl((AX + g * .0362, my - .016, zm), (AX + g * (w / 2 - .001), my - .016, zm), .0070, 'steel', 20, bevel=.0005))])
     return zm
 def abs_block(y0, y1, w, z0, z1, m):
-    b = box((AX, (y0 + y1) / 2, (z0 + z1) / 2), (w, y1 - y0, z1 - z0), m, .0010, 2); ym = AY; zm = AZ - .022; t = [cyl((AX + x, ym + y, z1 - .012), (AX + x, ym + y, z1 + .01), .0051, m, 16) for x, y in P_] + [cyl((AX - w / 2 - .01, ym - .004, AZ + .012), (AX - w / 2 + .012, ym - .004, AZ + .012), .0051, m, 16)]
+    b = box((AX, (y0 + y1) / 2, (z0 + z1) / 2), (w, y1 - y0, z1 - z0), m, .0010, 2); ym = AY; zm = AZ - .022; t = [cyl((AX + x, ym + y, z1 - .012), (AX + x, ym + y, z1 + .01), .0051, m, 16) for x, y in P_] + [cyl((AX + .020, y1 - .012, z1 - .013), (AX + .020, y1 + .01, z1 - .013), .0051, m, 16)]
     t += [cyl((AX + (k % 3 - 1) * .030, y0 - .01, AZ + (.024 if k < 3 else -.004)), (AX + (k % 3 - 1) * .030, y0 + .0165, AZ + (.024 if k < 3 else -.004)), .0058, m, 20) for k in range(6)] + [cyl((AX, y1 - .0285, zm), (AX, y1 + .01, zm), .0112, m, 26)]
     cut(b, t); cut(b, [cyl((AX - w, y1 - .016, zm), (AX - .0112, y1 - .016, zm), .0072, m, 22), cyl((AX + .0112, y1 - .016, zm), (AX + w, y1 - .016, zm), .0072, m, 22)])
     return [b] + [ring((AX + x, ym + y, z1 + .0002), (0, 0, 1), .0074, .0052, .0005, 'steel', 24, 0) for x, y in P_]
@@ -76,7 +76,7 @@ def abs_bracket(z0, y0, y1, w):
     for x, y in ((lx, .178), (lx, .250), (.018, .250)):
         yy = max(y0 - .003, min(y1 + .003, y)); zt = z0 - .010; o += [box((AX + x, yy, (h0 + zt) / 2), (lw, .0025, zt - h0), m, .0004, 1), box((AX + x, yy + .012, h0), (lw, .026, .0025), m, .0004, 1), bolt((AX + x, yy + .013, h0 + .0012), (0, 0, 1), .008, .002)]
     return o
-def ports(w, zt): return [V((AX + x, AY + y, zt)) for x, y in P_] + [V((AX - w / 2, AY - .004, AZ + .012))]
+def ports(y1, zt): return [V((AX + x, AY + y, zt)) for x, y in P_] + [V((AX + .020, y1, zt - .013))]
 def abs_unit():
     if YEAR < 2001:                 # block with a tin-covered valve side; two relays in a box of their own; the computer sits in the footwell
         w, y0, y1, z0, z1 = .098, AY - .030, AY + .034, AZ - .060, AZ + .046; part('br_abs_body', *abs_block(y0, y1, w, z0, z1, 'abs_block')); abs_core(z0, y0, y1, w, z1)
@@ -86,13 +86,13 @@ def abs_unit():
         for g, k in ((-1, 'motor'), (1, 'valve')): part('br_abs_relay_' + k, box(rb + V((g * .0170, 0, .0225)), (.029, .030, .030), 'black_plastic', .0015, 2), *[box(rb + V((g * .0170 + a, b_, .006)), (.0063, .0008, .006), 'brass', 0, 1) for a, b_ in ((-.007, .008), (.007, .008), (-.007, -.008), (.007, -.008))])
         part('br_abs_bracket', *abs_bracket(z0, y0, y1, w), box((AX, y0 - .003, AZ - .1235), (.050, .050, .0024), 'black_paint', .0004, 1), box((AX, y0 + .008, (z0 - .010 + AZ - .1235) / 2), (.040, .0024, z0 - .010 - AZ + .1235), 'black_paint', .0004, 1))
         YR = globals()['YEAR']; globals()['YEAR'] = 1995; abs_ecu(); globals()['YEAR'] = YR          # same place as to 1995: in the passenger's footwell
-        return ports(w, z1)
+        return ports(y1, z1)
     w, y0, y1, z0, z1 = .092, AY - .026, AY + .032, AZ - .058, AZ + .048; part('br_abs_body', *abs_block(y0, y1, w, z0, z1, 'abs_block'), *[ring((AX + .046, AY + .004 + a, AZ + b), X1, r, r * .55, .0012, 'steel', 28, .0002) for a, b, r in ((.004, .000, .0098),)]); abs_core(z0, y0, y1, w, z1)
     # control unit: black box screwed to the block's face, with the row of cooling fins above and the socket below
     up = box((AX, y0 - .0245, AZ + .012), (.088, .049, .058), 'black_plastic', .009, 4); cut(up, [box((AX, y0 - .0205, AZ + .012), (.0840, .045, .054), 'black_plastic', .008, 3)]); lo = box((AX - .002, y0 - .0215, AZ - .036), (.094, .043, .038), 'black_plastic', .003, 2); cut(lo, [box((AX - .002, y0 - .0195, AZ - .036), (.0905, .0405, .0345), 'black_plastic', .002, 1)])
     so = box((AX + .004, y0 - .050, AZ - .034), (.078, .018, .026), 'black_plastic', .003, 2); cut(so, [box((AX + .004, y0 - .053, AZ - .034), (.0735, .018, .0215), 'black_plastic', .002, 1)])
     part('br_abs_ecu', up, lo, so, *[box((AX + .004 + (i - 9.5) * .0034, y0 - .0490, AZ - .034 + g * .0045), (.0011, .010, .0011), 'brass', 0, 1) for i in range(20) for g in (1, -1)], box((AX, y0 - .0025, AZ - .004), (.091, .005, .098), 'black_plastic', .001, 1), *[box((AX + (i - 2.5) * .014, y0 - .022, AZ + .0418), (.0022, .040, .003), 'black_plastic', .0004, 1) for i in range(6)], *[bolt((AX + g * .041, y0 - .0052, AZ + k), (0, -1, 0), .005, .014, 'zinc') for g in (1, -1) for k in (.0405, -.0145)], box((AX, y0 - .0350, AZ - .020), (.060, .0010, .001), 'pcb', 0, 1))
-    part('br_abs_bracket', *abs_bracket(z0, y0, y1, w)); return ports(w, z1)
+    part('br_abs_bracket', *abs_bracket(z0, y0, y1, w)); return ports(y1, z1)
 def pipes_nb(p, q, ab, yl, za, zb, zc):
     """All five pipes of the unit: two come from the cylinder along the firewall, three go to the wheels."""
     if not ab:                      # without ABS (manual of 1999, 04-11-5): the valve feeds the right front wheel and the rear, the cylinder's front port the left front wheel
@@ -100,10 +100,11 @@ def pipes_nb(p, q, ab, yl, za, zb, zc):
         return dict(fl=[a, a + V((0, 0, .034)), a + V((.018, .018, .050)), (.470, .190, .702), (.510, .206, .690), (.545, .214, .668), (.562, .206, .632), (.519, .146, .592)],
                     fr=[p, p + V((0, 0, .040)), (p.x, yl, za), (.306, yl, .694), (.236, yl, .694), (.212, yl, za), (-.322, yl, za), (-.362, .354, .700), (-.362, .354, .670), (-.362, .3695, .645), (-.362, .3695, .585), (-.392, .330, .566), (-.462, .200, .560), (-.486, .175, .568), (-.507, .138, .584)],
                     rear=[q, q + V((0, 0, .034)), (q.x, yl, zb), (.322, yl, zb), (.303, yl, .7065), (.243, yl, .7065), (.223, yl, zb), (-.280, yl, zb), (-.306, .353, .742), (-.306, .353, .690), (-.306, .362, .655), (-.300, .362, .625), (-.262, .345, .580), (-.256, .343, .530), (-.254, .362, .495), (-.250, .376, .430)])
-    fl, re, i1, i2, fr = ab; u = lambda P, h: P + V((0, 0, h)); xo = i2.x - .0135; yf = .290          # they leave the firewall before the wiper motor (x -.38) and pass in front of it
+    i2, fr, i1, re, fl = ab; u = lambda P, h: P + V((0, 0, h)); yf = .290          # they leave the firewall before the wiper motor (x -.38) and pass in front of it
     part('br_pipe_abs_in1', *pipe([p, u(p, .040), (p.x, yl, za), (.306, yl, .694), (.236, yl, .694), (.212, yl, za), (-.344, yl, za), (-.352, yf, za), (i1.x, yf, za + .004), (i1.x, i1.y + .022, i1.z + .024), (i1.x, i1.y, i1.z + .030), i1], nuts=(0, -1), bend=.010))
-    part('br_pipe_abs_in2', *pipe([q, u(q, .034), (q.x, yl, zb), (.322, yl, zb), (.303, yl, .7065), (.243, yl, .7065), (.223, yl, zb), (-.355, yl, zb), (-.363, yf, zb), (xo, yf, zb + .006), (xo, i2.y + .030, i2.z + .034), (i2.x, i2.y, i2.z + .034), i2], nuts=(0, -1), bend=.010))
-    return dict(fl=[fl, u(fl, .030), (fl.x, yf, zc + .006), (-.374, yf, zc), (-.366, yl, zc), (.612, yl, zc - .010), (.612, yl, .665), (.575, .245, .620), (.511, .138, .590)], fr=[fr, fr + V((-.020, 0, 0)), (-.560, fr.y - .010, .690), (-.525, .146, .605)], rear=[re, u(re, .032), (re.x + .010, .140, .752), (-.308, .122, .722), (-.308, .122, .571), (-.3055, .162, .570), (-.3055, .265, .572), (-.298, .325, .590), (-.285, .347, .600), (-.262, .345, .580), (-.256, .343, .530), (-.254, .362, .495), (-.250, .376, .430)])          # below the fuel hose; its end as in 1996: in front of the three fuel pipes
+    part('br_pipe_abs_in2', *pipe([q, u(q, .034), (q.x, yl, zb), (.322, yl, zb), (.303, yl, .7065), (.243, yl, .7065), (.223, yl, zb), (-.348, yl, zb), (-.352, yf, zb), (i2.x, yf, zb + .006), (i2.x, i2.y + .022, i2.z + .030), (i2.x, i2.y, i2.z + .034), i2], nuts=(0, -1), bend=.010))
+    return dict(fl=[fl, fl + V((0, .026, 0)), (-.398, fl.y + .026, fl.z + .003), (-.372, fl.y + .030, zc), (-.366, yl - .007, zc), (-.100, yl - .007, .7493), (-.060, yl, .7488), (.185, yl, .7465), (.218, .359, .7465), (.335, .359, .7475), (.365, yl, .7470), (.612, yl, zc - .010), (.612, yl, .665), (.575, .245, .620), (.511, .138, .590)], fr=[fr, u(fr, .028), (-.382, .206, fr.z + .028), (-.382, .203, .708), *([(-.380, .166, .676), (-.379, .132, .617), (-.470, .132, .617)] if YEAR > 2000 else [(-.380, .164, .688), (-.379, .118, .645), (-.470, .118, .645)]), (-.503, .140, .614)],          # down between the unit and the engine, behind and below the injectors' loom, then across in front of the unit
+                rear=[re, u(re, .025), (-.364, .126, .738), (-.360, .122, .625), (-.308, .122, .612), (-.308, .122, .571), (-.3055, .162, .570), (-.3055, .265, .572), (-.298, .325, .590), (-.285, .347, .600), (-.262, .345, .580), (-.256, .343, .530), (-.254, .362, .495), (-.250, .376, .430)])          # below the fuel hose; its end as in 1996: in front of the three fuel pipes
 if TURBO and 'front_brakes' in globals():          # silver calipers
     _front, _rear = front_brakes, rear_brakes; _silver = lambda k: recolour([f'br_{n}_{k}{s}' for n in ('caliper', 'bracket') for s in 'lr'], 'cast_plated', 'caliper_silver')
     def rear_brakes(): _rear(); _silver('r')

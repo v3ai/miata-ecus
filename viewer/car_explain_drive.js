@@ -1,10 +1,11 @@
 /* Moving explanations: gear change, differential, damper, steering. */
 import * as THREE from 'three';
-import {INK, Path, clamp, mix, soft, part, mod, press, lerp3, add3, V} from './car_explain_fx.js?v=1';
+import {INK, Path, clamp, mix, soft, part, mod, press, lerp3, add3, V} from './car_explain_fx.js?v=2';
 
 /* ---- synchroniser: second to third gear */
 const R2 = 1.8881987577639752, R3 = 1.330532212885154, AXS = [0, 0, .345];
 const synchro = {
+  knows: [1990, 2005], frame: {piece: 'gb_ring3', at: [0, .511, .345]},
   tints: {ring: ['#e0a11a', ['gb_ring3']], sleeve: ['#1f6fe0', ['gb_sleeve_34']], gear: ['#d3221a', ['gb_gear3']]}, solid: ['gb_mainshaft', 'gb_hub_34', 'gb_sleeve_34', 'gb_ring3', 'gb_gear3', 'gb_keys_34', 'gb_input_shaft', 'gb_ring4', 'gb_key_springs_34'], cut: [1, 0, 0, 0], view: {dir: [1, -.16, .22], fit: [[0, .480, .340], [0, .542, .398]], side: .26}, ctl: {kind: 'slider', label: 'Gear lever: neutral to third'},
   make(K) {
     const {fx} = K, push = [fx.arrow(.0016, INK.force, {top: true}), fx.arrow(.0016, INK.force, {top: true})], heat = fx.dots(40, .0011, INK.heat, {glow: 1.5}); let t0 = 0, out = 0, inn = 0;

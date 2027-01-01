@@ -2,8 +2,8 @@
    An explanation: {t: title, view, solid, glass, tints, ctl, steps, note, values, plot, make}. See car3d/explain.md. */
 import * as THREE from 'three';
 import * as M from './electrical.js?v=2';
-import {Fx, Path, glass, helix, loop, clamp, mix, soft, part, mod, V, INK, lerp3, add3} from './car_explain_fx.js?v=1';
-import {LIST, FILES} from './car_explain.js?v=1';
+import {Fx, Path, glass, helix, loop, clamp, mix, soft, part, mod, V, INK, lerp3, add3} from './car_explain_fx.js?v=2';
+import {LIST, FILES} from './car_explain.js?v=2';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), set = (el, t) => { if (el && el._t !== t) el.textContent = el._t = t; };
 const CSS = `.app.explaining,.app.explaining.pick{grid-template-columns:minmax(0,1fr)} .explaining .left,.explaining .side,.explaining .tip{display:none!important} .explaining .stage{grid-column:1;grid-row:1/-1}
@@ -49,10 +49,10 @@ class Run {
     if (!quick) { const t0 = performance.now(); await new Promise(done => { const f = () => { const k = clamp((performance.now() - t0) / 650); G.uniforms.uG.value.w = w0 * (1 - soft(k)); hooks.redraw(); if (k < 1 && this.on) requestAnimationFrame(f); else done(); }; f(); }); G.uniforms.uG.value.w = w0; if (!this.on) return; }
     this.glass = glass({uniforms: G.uniforms, vertexShader: G.vertexShader, tint: g.u.uTint}); this.swap(); this.opened = true; this.look(true); this.go(0, true); if (this.calm) { this.S.u = this.step.still ?? .8; } this.draw();
   }
-  /** A piece may sit elsewhere, or turned, in another model year. `frame` {at, to, turn: [axis, degrees]} of an explanation (or of one step) says where the point `at` of the 1996-97 car has gone, or is the name of a piece that has only been moved. {piece, at}: the explanation was written with the middle of this piece at the point `at`, whatever the car shows now:
+  /** A piece may sit elsewhere, or turned, in another model year. `frame` {at, to, turn: [axis, degrees]} of an explanation (or of one step) says where the point `at` of the 1996-97 car has gone, or is the name of a piece that has only been moved; with {piece, was} the point `to` was measured while the middle of that piece stood at `was`, and goes along with it. {piece, at}: the explanation was written with the middle of this piece at the point `at`, whatever the car shows now:
       everything written in the places of 1996-97 (what is drawn, labels, movements, cuts, the picture's frame) is carried along. K.box and K.c give a piece's place in terms of 1996-97. */
   frame(f) {
-    if (f === this.frameNow) return; this.frameNow = f; if (typeof f === 'string') { const a = window.carYear?.was?.get(f), b = this.hooks.box(f); f = a && b && !window.carYear.base ? {at: [0, 1, 2].map(q => (a[q] + a[q + 3]) / 2), to: b.c} : null; } else if (f?.piece) { const b = this.hooks.box(f.piece); f = b && b.c.some((v, q) => Math.abs(v - f.at[q]) > .0008) ? {at: f.at, to: b.c} : null; } const M4 = new THREE.Matrix4(), v = p => new THREE.Vector3(...p); if (f) { M4.makeRotationAxis(v(f.turn?.[0] || [0, 0, 1]).normalize(), (f.turn?.[1] || 0) * Math.PI / 180); M4.setPosition(v(f.to).sub(v(f.at).applyMatrix4(M4))); }
+    if (f === this.frameNow) return; this.frameNow = f; if (typeof f === 'string') { const a = window.carYear?.was?.get(f), b = this.hooks.box(f); f = a && b && !window.carYear.base ? {at: [0, 1, 2].map(q => (a[q] + a[q + 3]) / 2), to: b.c} : null; } else if (f?.piece) { const b = this.hooks.box(f.piece); f = f.was ? {...f, to: b ? f.to.map((v, q) => v + b.c[q] - f.was[q]) : f.to} : b && b.c.some((v, q) => Math.abs(v - f.at[q]) > .0008) ? {at: f.at, to: b.c} : null; } const M4 = new THREE.Matrix4(), v = p => new THREE.Vector3(...p); if (f) { M4.makeRotationAxis(v(f.turn?.[0] || [0, 0, 1]).normalize(), (f.turn?.[1] || 0) * Math.PI / 180); M4.setPosition(v(f.to).sub(v(f.at).applyMatrix4(M4))); }
     this.inner.matrixAutoUpdate = false; this.inner.matrix.copy(M4); this.inner.matrixWorldNeedsUpdate = true; const inv = M4.clone().invert(); this.map = f ? {to: p => v(p).applyMatrix4(M4).toArray(), back: p => v(p).applyMatrix4(inv).toArray(), dir: d => v(d).applyMatrix4(new THREE.Matrix4().extractRotation(M4)).toArray()} : null;
   }
   swap() { const G = this.g.mGhost; for (const b of this.g.batches) if (b.mGhost.material === G) b.mGhost.material = this.glass; }

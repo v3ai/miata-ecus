@@ -245,11 +245,30 @@
     ]
    ]
   },
+  "sh_floor_side_l": {
+   "name": "Boot side floor, left",
+   "group": "Body: rear",
+   "what": "The part of the boot floor outside the left side member, pressed down to a deep well.",
+   "how": "The black storage bin hangs in it, behind the wheel arch and opposite the battery. The well stands a little into the rear slope of the arch. A drain plug sits behind it. The depth is read from photos of the underside, give or take 30 mm.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "sh_floor_rear",
+    "sh_quarter_inner_l",
+    "sh_tail_panel"
+   ],
+   "fails": "A leaking battery eats the paint and then the sheet."
+  },
   "sh_floor_side_r": {
    "name": "Boot side floor, right",
    "group": "Body: rear",
    "what": "The part of the boot floor outside the right side member, pressed down to a pocket for the battery.",
-   "how": "The battery stands low in it, right behind the wheel arch, so its top stays below the mat of the boot. A drain plug sits at the rear. The depth is taken from pictures.",
+   "how": "The battery stands low in it, right behind the wheel arch, so its top stays below the mat of the boot. The pocket stands a little into the rear slope of the wheel arch. A drain plug sits behind it. The depth is measured from photos of the open boot, give or take 30 mm.",
    "off": [
     -1,
     0,
@@ -416,7 +435,7 @@
     1
    ],
    "step": 3,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "sh_apron_l",
     "sh_rail_plate_l"
@@ -440,7 +459,7 @@
     1
    ],
    "step": 3,
-   "sure": "measured",
+   "sure": "photos",
    "with": [
     "sh_apron_r",
     "sh_rail_plate_r"

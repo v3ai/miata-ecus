@@ -62,9 +62,9 @@ def ujoint(tag, c, n1, n2):
         S.append(lathe([(.0152, .0092), (.0148, .0116), (.0160, .0128), (.0180, .0128), (.0180, .0120), (.0170, .0117), (.0170, .0092)], c, p, 32, 'rubber', closed=True))
     part(f'dr_ujoint_cross_{tag}', *b); part(f'dr_ujoint_needles_{tag}', *N); part(f'dr_ujoint_caps_{tag}', *K); part(f'dr_ujoint_seals_{tag}', *S)
 # sliding yoke: ears left and right, barrel with inner spline forward into the gearbox
-slip = yoke(UF, -Y, X, .035); si = spline(.0128, 24, .0012, True)
-slip.append(polar([(.0235, .0330), (.0310, .0334), (.0360, .0318), (.0410, .0275), (.0460, .0212), (.0490, .0194), (.0520, .0190), (.146, .0190), (.147, .0182), (.147, .0158), (.143, .0155), (.142, si), (.066, si), (.062, .0150), (.0480, .0150), (.0330, .0110), (.0235, .0110)], UF, -Y, 144, 'steel_dark', True))
-slip.append(lathe([(.0515, .01885), (.0515, .0191), (.1465, .0191), (.1465, .01885)], UF, -Y, 48, 'steel_polished', closed=True)); part('dr_slip_yoke', *slip)
+slip = yoke(UF, -Y, X, .026); si = spline(.0128, 24, .0012, True)
+slip.append(polar([(.0230, .0330), (.0255, .0334), (.0285, .0318), (.0312, .0275), (.0333, .0212), (.0342, .0194), (.0352, .0190), (.146, .0190), (.147, .0182), (.147, .0158), (.143, .0155), (.142, si), (.053, si), (.0500, .0150), (.0360, .0150), (.0285, .0110), (.0230, .0110)], UF, -Y, 144, 'steel_dark', True))
+slip.append(lathe([(.0355, .01885), (.0355, .0191), (.1465, .0191), (.1465, .01885)], UF, -Y, 48, 'steel_polished', closed=True)); part('dr_slip_yoke', *slip)
 sh = [lathe([(.052, sr - .0002), (.052, sr), (L - .052, sr), (L - .052, sr - .0018), (.052, sr - .0018)], UF, T, 48, 'black_paint', closed=True)]
 for c, t in ((UF, T), (UR, -T)):                                                           # welded yokes, both pins in one plane
     sh += yoke(c, t, W0); sh.append(lathe([(.034, 0), (.034, .0325), (.040, .0325), (.047, .0300), (.050, .0288), (.050, .0266), (.066, .0266), (.066, 0)], c, t, 48, 'steel_dark'))
@@ -263,10 +263,10 @@ for tag, s in (('l', 1), ('r', -1)):
     part(f'dr_diff_mount_nuts_{tag}', *N)
 
 # ================= power plant frame: an aluminium channel, open to the car's left. Outline and holes read off a square side photo (px, py)
-KY = .00142; py_ = lambda px: float(np.interp(px, [400, 533, 1187, 1355, 1393, 1430], [2.151, 1.971, 1.088, .827, .772, .718]))      # tied to the lever, the front bolts and the differential's bolts (Mazda's side elevation)
-Y0, Y1 = .752, 2.195; PF = (.772, .827); BR = 1.026                                        # ends; bolts through the lugs of the gearbox; bracket
+KY = .00142; py_ = lambda px: float(np.interp(px, [400, 533, 1187, 1355, 1393, 1430], [2.151, 1.971, 1.088, .849, .796, .742]))      # tied to the lever, the front bolts and the differential's bolts (front bolts from two square side photos)
+Y0, Y1 = .776, 2.195; PF = (.796, .849); BR = 1.026                                        # ends; bolts through the lugs of the gearbox; bracket
 yy = np.linspace(Y0, Y1, 100); sm = lambda ys, zs: np.convolve(np.pad(np.interp(yy, ys, zs), 3, 'edge'), np.ones(7) / 7, 'valid')
-zl = sm([.752, .90, .98, 1.07, 1.18, 1.55, 1.80, 1.95, 2.06, 2.195], [.2485, .2485, .2425, .2385, .224, .194, .179, .179, .198, .198]); zh = sm([.752, .90, .96, 1.18, 1.55, 1.80, 1.95, 2.06, 2.195], [.401, .401, .388, .369, .342, .319, .319, .3348, .3348])
+zl = sm([.776, .90, .98, 1.07, 1.18, 1.55, 1.80, 1.95, 2.06, 2.195], [.2485, .2485, .2425, .2385, .224, .194, .179, .179, .198, .198]); zh = sm([.776, .90, .96, 1.18, 1.55, 1.80, 1.95, 2.06, 2.195], [.401, .401, .388, .369, .342, .319, .319, .3348, .3348])
 zlo = lambda y: float(np.interp(y, yy, zl)); zhi = lambda y: float(np.interp(y, yy, zh)); XO, XI, TH, RR = -.124, -.064, .006, .012
 PT = [(450, 337), (700, 338), (850, 329), (950, 323), (1050, 323), (1150, 327), (1250, 328), (1290, 320), (1420, 316)]; PB = [(450, 442), (750, 441), (950, 436), (1150, 431), (1250, 427), (1420, 425)]
 def im(px, py): t, b = [float(np.interp(px, [a for a, _ in q], [b for _, b in q])) for q in (PT, PB)]; y = py_(px); return (y, zlo(y) + (b - py) / (b - t) * (zhi(y) - zlo(y)))
@@ -369,7 +369,7 @@ for h, *g in (('dr_ring_gear', 'dr_ring_gear_bolts'), ('dr_diff_case', 'dr_spide
               *[(f'dr_spider_washer_{t}', f'dr_spider_gear_{t}') for t in 'fb'], *[(f'dr_side_gear_washer_{t}', f'dr_side_gear_{t}') for t in 'lr'], ('dr_crush_sleeve', 'dr_pinion'), ('dr_diff_carrier', 'dr_ppf'), ('dr_pinion_shim', 'dr_pinion_bearing_rear'), ('dr_diff_sealant', 'dr_diff_carrier_bolts'), ('dr_ppf_bracket', 'dr_ppf'), ('dr_ppf', 'dr_ppf_bracket_bolts'), ('dr_pinion_oil_slinger', 'dr_pinion'),
               ('dr_halfshaft_l', 'dr_inner_snap_ring_l', 'dr_outer_snap_ring_l'), ('dr_inner_race_l', 'dr_inner_snap_ring_l'), ('dr_outer_race_l', 'dr_outer_snap_ring_l'), *([('dr_inner_housing_l', 'dr_inner_retaining_ring_l', 'dr_shaft_bolts_l'), ('dr_output_flange_l', 'dr_stub_clip_l', 'dr_shaft_bolts_l'), ('dr_shaft_nuts_l', 'dr_shaft_bolts_l')] if BOLTED else [('dr_inner_housing_l', 'dr_inner_retaining_ring_l', 'dr_stub_clip_l')]), ('dr_boot_inner_l', 'dr_inner_housing_l', 'dr_boot_band_inner_big_l', 'dr_boot_band_inner_small_l', 'dr_halfshaft_l'), ('dr_boot_outer_l', 'dr_outer_housing_l', 'dr_boot_band_outer_big_l', 'dr_boot_band_outer_small_l', 'dr_halfshaft_l'), ('dr_outer_housing_l', 'dr_axle_nut_l')): carve(h, *g)
 clean('dr_ujoint_cross_f', 'dr_ujoint_cross_r', 'dr_inner_housing_l', 'dr_halfshaft_l', 'dr_slip_yoke')
-flush()
+SLIM.update(dr_diff_housing=.6, dr_pinion=.6, dr_diff_carrier=.75); flush()
 for k in [k for k in PARTS if k.endswith('_l') and k.startswith(('dr_inner_', 'dr_stub_', 'dr_halfshaft', 'dr_outer_', 'dr_boot_', 'dr_axle_', 'dr_output_flange', 'dr_shaft_'))]: part(k[:-2] + '_r', mirror(PARTS[k], 'tmp_mirror'), raw=True)
 flush()
 if YEAR < 1996: f90 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'driveline_1990.py'); exec(compile(open(f90).read(), f90, 'exec'))          # limited slip units, options

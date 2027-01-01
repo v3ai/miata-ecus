@@ -1,9 +1,10 @@
 """Which pieces nobody can see while the car is closed: seen from outside, from any side, through the windows and the gaps too. The page leaves them out then.
    The car is drawn from many directions without perspective, 2.5 mm a point; a piece that never shows a single point is inside. Glass and lenses hide nothing. Needs numpy and numba."""
+import re
 import numpy as np
 from numba import njit, prange
 CLEAR = ('glass', 'lens', 'fluid', 'natural')
-OPTION = ('li_fog_', 'el_p_fog', 'el_fog_', 'el_w_fog_')                          # hidden until asked for, so they hide nothing
+OPTION = re.compile(r'^(li_fog_|el_fog_|el_(loom|branch|p|r)_fog|el_ground_F$|el_w_fog_|el_w_\w+_fog(sw)?$|bd_fog_ring_|bd_bumper_cover_f_fog$|ca_switch_fog$)')                          # hidden until asked for, so they hide nothing
 STEP, VIEWS = .0025, 800
 
 @njit(cache=True)
@@ -104,5 +105,5 @@ def build(files, keep, make=None, key=None):
     ids, pieces = [], []
     for s, b in raw.items():
         with tempfile.NamedTemporaryFile(suffix='.glb') as t: t.write(b); t.flush(); got, names = mesh.load(t.name)
-        clear = np.array([n.startswith(CLEAR) for n in names] + [False]); [(ids.append(i), pieces.append((V, F, clear[m]))) for i, (V, F, m) in got.items() if not i.startswith(OPTION)]
+        clear = np.array([n.startswith(CLEAR) for n in names] + [False]); [(ids.append(i), pieces.append((V, F, clear[m]))) for i, (V, F, m) in got.items() if not OPTION.match(i)]
     S, d = seen(pieces); r = table(ids, S, d); c, near = cabin(pieces); r['box'] = CABIN; r['cabin'] = [i for i, n, x in zip(ids, c, near) if not n and not x]; os.makedirs(keep, exist_ok=True); json.dump(r, open(f, 'w'), separators=(',', ':')); return r

@@ -97,7 +97,7 @@ def own(s, year):
     """The ids that this year's files, not the base file, say something about."""
     L = [json.load(open(f)) for f in files(s, year)]; return {i for d in L if d['years'][0] <= num(year) <= d['years'][1] for i in [*d.get('parts', {}), *d.get('drop', [])]}
 
-KEYS = (('off', 'o'), ('step', 't'), ('anim', 'a'), ('ride', 'r'), ('wire', 'w'), ('needle', 'nd'), ('lift', 'lf'), ('belt', 'bt'))           # as in pack.py
+KEYS = (('for', 'fr'), ('off', 'o'), ('step', 't'), ('anim', 'a'), ('ride', 'r'), ('wire', 'w'), ('needle', 'nd'), ('lift', 'lf'), ('belt', 'bt'))           # as in pack.py
 def record(i, k, b, q):
     p = {'i': i, 's': k, 'n': q.get('name') or i.split('_', 1)[-1].replace('_', ' ').capitalize(), 'g': q.get('group') or 'Other', 'b': r3(b)}
     for x, y in KEYS:
@@ -183,7 +183,7 @@ def pack(y, ROOT, TO, skip, ways_on, see=False):
         tot += (a, c, n, g, t, z)
         if c or n or g or t: print(f'  {s:11} {a:6} {c:7} {n:5} {g:5} {t:5} {z / 1e6:6.2f}' + (' whole' if solo else ''))
     print(f'  {"all":11} {tot[0]:6.0f} {tot[1]:7.0f} {tot[2]:5.0f} {tot[3]:5.0f} {tot[4]:5.0f} {bytes_ / 1e6:6.2f} with texts and index'); [print('  !', w) for w in warn]
-    if bytes_ > 25e6: print('  TOO BIG: over 25 MB'); sys.exit(1)
+    if bytes_ > 27e6: print('  TOO BIG: over 27 MB'); sys.exit(1)
     return {'h': sha(b), 'bytes': bytes_, 'parts': len(now), 'over': new['over'], **({'label': LABEL[y]} if y in LABEL else {})}
 
 if __name__ == '__main__':

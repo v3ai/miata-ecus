@@ -130,12 +130,13 @@ CS = [(d if i < 9 else d_, *q_) for i, (d, *q_) in enumerate(cat_st()) for d_ in
 O_ = [body(ell, CS + CSi[::-1], cs, CU, CV, CA, 'exhaust', closed=True), flange2(cs + CA * .0045, CA, (.35, 0, 1), .0262, .086, .009)] + [body(ell, [(d - .003, .0572, .0422), (d - .001, .0588, .0438), (d + .001, .0588, .0438), (d + .003, .0572, .0422), (d + .003, .0569, .0419), (d - .003, .0569, .0419)], cs, CU, CV, CA, 'exhaust', closed=True) for d in (.096, .162, .228)]
 sp_ = [lid(o, cs + CA * .155 * KL, .222 * KL, CA, Z) for o in (O_[0], *O_[2:])]; part('ex_cat_shell', *[a for a, _ in sp_], O_[1]); part('ex_cat_shell_upper', *[b for _, b in sp_])
 RC = V((.076, (R0.y + R1.y) / 2, .1600)); RT = Matrix.Rotation(math.radians(9), 3, RA) @ (X - RA * RA.x).normalized(); RV = RA.cross(RT) if RA.cross(RT).z > 0 else RT.cross(RA); RL_ = .098          # flat silencer box ahead of the axle: middle, wide axis, half length
-ML, ME = V((.197, 2.649, .290)), V((-.296, 2.731, .290)); MA = (ME - ML).normalized(); LM = (ME - ML).length; MU = (Y - MA * MA.y).normalized(); MV = Z; MH = (.1175, .0775); so = sup(1, 1, 2.35, 72)          # silencer: 500 long, 235 wide, 155 high (photo of a used part, scaled by its pipe)
-T1, T2, T3 = (.052, .026, MR), (-.055, 0, .021), (.045, -.027, .0235)          # its three pipes: in, back, out
-FS = mp(-.128, -.046, -.034); nF = V((-.79, -.60, -.10)).normalized()          # joint in front of the silencer: middle and direction, from the silencer towards the pipe
+ML, ME = V((.1748, 2.6897, .275)), V((-.3247, 2.7123, .275)); MA = (ME - ML).normalized(); LM = (ME - ML).length; MU = (Y - MA * MA.y).normalized()          # place, 2.6 degrees of slant and 9 degrees of tilt: camera of a 1999 car's photo from behind, solved on nine points
+MU, MV = MU * math.cos(math.radians(9)) + Z * math.sin(math.radians(9)), Z * math.cos(math.radians(9)) - MU * math.sin(math.radians(9)); MH = (.1175, .0775); so = sup(1, 1, 2.35, 72)          # silencer: 500 long, 235 wide, 155 high (photo of a used part, scaled by its pipe)
+T1, T2, T3 = (.052, .026, MR), (-.055, 0, .021), (.045, -.038, .0235)          # its three pipes: in, back, out
+FS = mp(-.128, -.046, -.034); nF = V((-.84, -.54, -.10)).normalized()          # joint in front of the silencer: middle and direction, from the silencer towards the pipe
 uF = V((.12, -.30, 1)); uF = (uF - nF * uF.dot(nF)).normalized()
 mp1 = fillet_path([CATR - CA * .010, CATR + CA * .040, (.083, 1.460, .186), RC - RA * (RL_ + .020), RC - RA * (RL_ - .014)], .06, 5)
-mp2 = fillet_path([RC + RA * (RL_ - .014), RC + RA * (RL_ + .030), (.119, 1.990, .156), (.126, 2.120, .146), (.130, 2.340, .148), (.150, 2.455, .222), FS + nF * .085, FS + nF * .004], .064, 9)
+mp2 = fillet_path([RC + RA * (RL_ - .014), RC + RA * (RL_ + .030), *([(.119, 1.960, .166), (.124, 2.045, .190), (.127, 2.112, .190), (.130, 2.250, .153)] if TURBO else [(.119, 1.990, .156), (.126, 2.120, .146)]), (.130, 2.340, .148), (.150, 2.455, .222), FS + nF * .085, FS + nF * .004], .064, 9)
 O_ = [tube(mp1, MR, 'cast_alu', 26, wall=.0015), tube(mp2, MR, 'cast_alu', 28, wall=.0015), flange2(FS + nF * .0052, nF, uF, .0252, .086, .008), lathe([(0, .031), (.004, .029), (.007, .0258), (.007, .0252), (0, .0252)], FS + nF * .009, nF, 32, 'exhaust', closed=True), ring(cs + CA * (KL * .3075 + .0012), CA, .0282, .0252, .004, 'exhaust', 36, .0012)]
 rb, rt = on(mp1, 1.441); rdir = V((.36, 0, .93)); rdir = (rdir - rt * rdir.dot(rt)).normalized(); O_[0] = cut(O_[0], cyl(rb + rdir * .010, rb + rdir * .05, .0100, 'exhaust', 20)); O_.append(boss(rb, rdir, MR))
 hg = on(mp2, 1.800)[0]; O_.append(hk([hg + X * (MR - .001), hg + X * (MR + .022), hg + V((MR + .032, 0, .014)), hg + V((MR + .032, .040, .014))]))          # the pipe's only hanger rod, behind the box
@@ -145,7 +146,8 @@ o = body(rso, [(d, a, b) for d, a, b in ((-RL_ - .004, RH[0] + .0024, RH[1] + .0
 a_, b_ = lid(o, RC, .4, RA, Z, 'zinc'); ends_ = [plate([(a * (RH[0] - .0008), b * (RH[1] - .0008)) for a, b in rso], .0015, RC + RA * s * RL_, RT, RV, [(0, 0, MR + .0003)], 'exhaust', .0004) for s in (1, -1)]
 part('ex_resonator', a_, *ends_, *[ring(RC + RA * s * (RL_ + .0016), RA, MR + .004, MR, .003, 'exhaust', 32, .0012) for s in (1, -1)]); part('ex_resonator_upper', b_)
 part('ex_resonator_core', perf_tube(RC - RA * (RL_ - .0135), RC + RA * (RL_ - .0135), MR - .0004, 22, 16, .27), body(rso, [(-RL_ + .010, MR + .0012, MR + .0012), (-RL_ + .010, RH[0] - .0020, RH[1] - .0020), (RL_ - .010, RH[0] - .0020, RH[1] - .0020), (RL_ - .010, MR + .0012, MR + .0012)], RC, RT, RV, RA, 'friction', closed=True))
-part('ex_mid_pipe_shield', gutter(mp2, 2.050, 2.345, MR + .0085, 82, (-.80, 0, .60)), *[clampband(*on(mp2, y), MR + .0002, .016, (-.55, 0, -.83)) for y in (2.072, 2.322)], *[box(on(mp2, y)[0] + V((-.80, 0, .60)) * (MR + .0050), (.012, .014, .0075), 'zinc', .001, 1, rot=Matrix.Rotation(math.radians(-53), 3, 'Y')) for y in (2.072, 2.322)])
+yS = 2.100 if TURBO else 2.050          # the Mazdaspeed has a cross bar under the pipe at y 2.053 to 2.091: there the pipe rises and its shield begins behind it
+part('ex_mid_pipe_shield', gutter(mp2, yS, 2.345, MR + .0085, 82, (-.80, 0, .60)), *[clampband(*on(mp2, y), MR + .0002, .016, (-.55, 0, -.83)) for y in (yS + .022, 2.322)], *[box(on(mp2, y)[0] + V((-.80, 0, .60)) * (MR + .0050), (.012, .014, .0075), 'zinc', .001, 1, rot=Matrix.Rotation(math.radians(-53), 3, 'Y')) for y in (yS + .022, 2.322)])
 
 # ---------------------------------------------------------------- silencer: oval case across the tail, its inlet leaves the left end and turns back in a U to the joint
 wall_ = lambda g: (MH[0] + g, MH[1] + g); O_ = [body(so, [(.002, *MH), (LM - .002, *MH), (LM - .002, *wall_(-.0014)), (.002, *wall_(-.0014))], ML, MU, MV, MA, 'zinc', closed=True)]
@@ -158,21 +160,29 @@ for e, sg, T in ((0, 1, T1), (LM, -1, T3)):
 part('ex_silencer_baffles', bp(.150, [(0, .046, .008), (-.004, -.046, .008), (-.090, .020, .006)]), bp(.340, [(0, .046, .008), (-.004, -.046, .008), (-.090, -.020, .006)]), *[body(so, [(d - .005, *wall_(-.0015)), (d + .005, *wall_(-.0015)), (d + .005, *wall_(-.0030)), (d - .005, *wall_(-.0030))], ML, MU, MV, MA, 'steel_dark', closed=True) for d in (.150, .340)])
 def tubes(T, a, b): r = T[2]; q = lambda d: mp(d, T[0], T[1]); return [tube([q(a), q(.165)], r, 'exhaust', 28, wall=.0013), perf_tube(q(.165), q(.325), r, 18, 18, .28, 'exhaust'), tube([q(.325), q(b)], r, 'exhaust', 28, wall=.0013)]
 part('ex_silencer_tube_in', *tubes(T1, .012, .385)); part('ex_silencer_tube_mid', *tubes(T2, .095, .395)); part('ex_silencer_tube_out', *tubes(T3, .085, LM - .012))
-q = lambda T, d: mp(d, T[0], T[1]); e0 = FS - nF * .004; tt = .046 + .098 / .60 * .985; Vx = e0 - nF * (T1[0] + .046 + .0) / .60          # where the line through the joint meets the axis of the inlet
-Vx = mp((Vx - ML).dot(MA), T1[0], T1[1]); up_ = fillet_path([q(T1, .010), q(T1, -.004), Vx, e0 - nF * .012, e0], .047, 16)
+q = lambda T, d: mp(d, T[0], T[1]); e0 = FS - nF * .004; tt = .046 + .098 / .60 * .985; Vx = e0 - nF * ((T1[0] - (e0 - ML).dot(MU)) / -nF.dot(MU))          # where the line through the joint meets the axis of the inlet
+Vx = mp((Vx - ML).dot(MA), T1[0], T1[1]); eB = e0 - nF * .034; tU = (eB - Vx).length; dU = (eB - Vx).normalized(); cU = (MA + dU).normalized(); hU = math.acos(MA.dot(dU)) / 2; rU = tU * math.tan(hU); cU = Vx + cU * (tU / math.cos(hU)); wU = MA.cross(dU).normalized()
+up_ = [q(T1, .010), q(T1, -.004)] + [cU + Matrix.Rotation(-(math.pi - 2 * hU) * k / 24, 3, wU) @ (Vx + MA * tU - cU) for k in range(25)] + [e0]          # one round bend between the inlet's axis and the joint
 hr0 = mp(-.004, -.088, .040)
 br_ = [[FS - nF * .0095 + uF * b + (mp(.0, -.05, b * .9) - (FS - nF * .0095 + uF * b)) * t + nF * (.006 * math.sin(math.pi * t) + .0045 * math.exp(-(b / .013) ** 2)) for b in [(-.034 + .0068 * k) for k in range(11)]] for t in [k / 8 for k in range(9)]]          # bracket plate between joint and case, pressed with a rib
 part('ex_silencer_end_l', *ENDS[0], hk([hr0, mp(-.022, -.088, .050), mp(-.026, -.088, .074), mp(-.074, -.088, .074)]))
 part('ex_silencer_inlet', tube(up_, MR, 'exhaust', 28, wall=.0015), flange2(FS - nF * .0052, nF, uF, .0252, .086, .008), sheet(br_, .0025, 'exhaust', 'strut', 1))
 part('ex_gasket_silencer', gasket2(FS, nF, uF, .0275, .086)); sj = [FS + uF * s * .043 for s in (1, -1)]
 part('ex_silencer_nuts', *[hex_nut(p + nF * .0092, nF) for p in sj]); part('ex_silencer_studs', *[join([cyl(p - nF * .013, p + nF * .022, .005, 'steel_dark', 14, bevel=.001), lathe([(.0095, 0), (.0095, .0085), (.0125, .0085), (.0135, 0)], p, -nF, 20, 'steel_dark')]) for p in sj])
-to = q(T3, LM - .012); TE = V((-.520, 3.015, .245)); tp = fillet_path([to, to + MA * .090, (-.462, 2.852, .252), (-.512, 2.905, .247), TE], .060, 10); TD = (tp[-1] - tp[-2]).normalized()
+to = q(T3, LM - .012); TE = V((-.516, 3.050, .262)); tp = fillet_path([to, to + MA * .090, (-.462, 2.852, .252), (-.512, 2.905, .252), TE], .060, 10); TD = (tp[-1] - tp[-2]).normalized()
 part('ex_tail_pipe', tube(tp[:-1] + [TE - TD * .100], .0235, 'cast_alu', 28, wall=.0014), lathe([(-.150, .0238), (-.146, .0258), (-.118, .0325), (-.110, .0335), (-.004, .0335), (0, .0330), (0, .0316), (-.108, .0318), (-.116, .0308), (-.144, .0243), (-.150, .0236)], TE, TD, 44, 'cast_alu', closed=True))
 hs_ = to + MA * .066; part('ex_tail_stiffener', loft([[p + MU * a + MV * b for a, b in ((-.024, .020), (.022, .020), (.022, .0226), (-.024, .0226))] for p in (to + MA * .0115, to + MA * .070)], 'exhaust'), hk([hs_ + MV * .024 - MA * .012, hs_ + MV * .024 + MA * .030 - Y * .004, hs_ + V((-.050, .006, .056)), hs_ + V((-.092, .006, .056))]))
 hr1 = mp(LM + .004, -.088, .040); part('ex_silencer_end_r', *ENDS[1], hk([hr1, mp(LM + .022, -.088, .050), mp(LM + .026, -.088, .074), mp(LM + .074, -.088, .074)]))
 h = rubber('ex_hanger_mid', hg + V((MR + .032, .026, .014)), Y, Z); bodyhook('ex_hanger_mid_hook', h, Y, (h.x + .016, h.y - .040, .2620), (0, .92, -.39), X, (.046, .024))
-for sd_, c_, a_ in (('l', mp(-.060, -.088, .074), MA), ('r', mp(LM + .060, -.088, .074), -MA)): h = rubber('ex_hanger_silencer_' + sd_, c_, a_, Z); bodyhook(f'ex_hanger_silencer_{sd_}_hook', h, a_, V(h) - V(a_) * .050 + Z * (.4155 - h.z), -Z, Y)
+for sd_, c_, a_ in (('l', mp(-.060, -.088, .074), MA), ('r', mp(LM + .060, -.088, .074), -MA)): h = rubber('ex_hanger_silencer_' + sd_, c_, a_, Z); bodyhook(f'ex_hanger_silencer_{sd_}_hook', h, a_, V(h) - V(a_) * .042 + Z * (.4155 - h.z), -Z, Y)
 h = rubber('ex_hanger_tail', hs_ + V((-.080, .006, .056)), X, Z); bodyhook('ex_hanger_tail_hook', h, -X, V((h.x + .052, h.y, .4155)), -Z, Y)
+
+# ---------------------------------------------------------------- shield above the silencer: square to the car, wider than that of the first generation, two lobes with bolts on the left, its rear edge bent down (1999 cars from behind and from below)
+SBN = [(.345, 2.782), (.358, 2.665), (-.190, 2.838), (-.262, 2.600)]
+def msz_(x, y): return .4120 - max(0, y - 2.745) * .52 - .0035 * max(bump(x, c - .022, c + .022, .012) * bump(y, 2.53, 2.72, .012) for c in (.130, .010, -.110, -.220)) + .0030 * max(math.exp(-(((x - a) / .013) ** 4 + ((y - b) / .013) ** 4)) for a, b in SBN)
+def msn(s, t):
+    x = .375 - .665 * s; a = lin(s, [(0, 2.655), (.03, 2.640), (.20, 2.620), (.26, 2.600), (.315, 2.510), (.35, 2.495), (.96, 2.495), (1, 2.510)]); b = lin(s, [(0, 2.815), (.03, 2.830), (.10, 2.832), (.145, 2.868), (.17, 2.872), (.97, 2.872), (1, 2.862)]); y = a + (b - a) * t; y -= .030 * t * max(0, x + .29) / .56; return V((x, y, msz_(x, y)))
+drop('ex_shield_silencer'); part('ex_shield_silencer', tray(msn, 72, 34, sub=0), *[bolt(V((x, y, msz_(x, y) - .0010)), -Z, .006, .010) for x, y in SBN])
 
 # ================================================================= fuel tank: only the left sump is left, the charcoal canister hangs where the right one was
 drop('ex_tank_lower', 'ex_tank_baffle_r', 'ex_check_valve', 'ex_hose_vapor', 'ex_hose_evap_tank', 'ex_line_evap', 'ex_hose_filter_out', 'ex_filler_hose')
@@ -216,6 +226,7 @@ TV = top(-.0935, 1.9760); tm = Matrix.Translation(TV) @ TR.to_4x4()
 put(tm, part('ex_tpcv', lathe([(.0060, 0), (.0060, .0098), (.0085, .0125), (.0165, .0130), (.0175, .0150), (.0205, .0150), (.0215, .0125), (.0265, .0110), (.0280, .0080), (.0280, 0)], (0, 0, 0), Z, 32, 'black_plastic'), tube([(-.008, 0, .0098), (-.030, 0, .0098)], .0038, 'black_plastic', 14, wall=.0010), tube([(.002, .008, .0098), (.002, .028, .0098)], .0038, 'black_plastic', 14, wall=.0010), box((0, .0030, .0030), (.018, .034, .0022), 'steel_dark', .0005, 2), bolt((0, .0165, .0042), Z, .004, .008)))
 TS = top(-.0680, 2.0560); ts = Matrix.Translation(TS) @ TR.to_4x4()
 put(ts, part('ex_tank_pressure_sensor', box((0, 0, .0135), (.024, .030, .013), 'black_plastic', .0020, 2), cyl((0, 0, 0), (0, 0, .008), .0060, 'black_plastic', 18), ring((0, 0, .0012), Z, .0105, .0058, .0024, 'rubber', 28, .0006), box((-.020, 0, .0140), (.018, .015, .0105), 'black_plastic', .0015, 2), *[box((-.0292, y, .0140), (.0030, .0009, .0022), 'brass', 0, 1) for y in (-.0045, 0, .0045)]))
+if YEAR > 2004: drop('ex_tank_pressure_sensor')          # 2005: the air pump tests the tank; no pressure sensor in the location drawing nor among the computer's places
 vp = lambda M, p: M @ V(p)
 part('ex_hose_vapor', fuel_hose([VV + X * -.018 + tn * .010, VV + X * -.034 + tn * .010, vp(tm, (.0045, .034, .0092)), vp(tm, (.002, .028, .0098)), vp(tm, (.002, .012, .0098))], .0058))
 drop('ex_hose_evap_front'); te_, td_ = TOP['evap']; part('ex_line_evap', ln(LN['evap'][:-1] + smooth_path([te_, te_ + td_ * .040, V((-.3400, .0900, .5690)), V((-.3370, .0300, .5700)), V((-.3370, .0140, .5700))], 6), .0040), ln(fillet_path([(LX['evap'], 1.6575, LZ), (LX['evap'], 1.690, LZ), (-.316, 1.745, .205), (-.322, 1.775, .222)], .016, 6), .0040)); ev = V((-.322, 1.775, .222))

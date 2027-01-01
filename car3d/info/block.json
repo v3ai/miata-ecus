@@ -2299,6 +2299,16 @@
      "Ignition timing at idle, terminals TEN and GND joined",
      "10 degrees before top dead centre",
      "Mazda 1996 manual"
+    ],
+    [
+     "Outside, rear grooves (alternator, water pump)",
+     "147 mm",
+     "a damper maker's figure for the original part, fits photos"
+    ],
+    [
+     "Outside, front grooves (steering pump, air conditioning)",
+     "130 mm",
+     "a damper maker's figure for the original part, fits photos"
     ]
    ],
    "fails": "When the rubber gets old the rim slips and the timing marks are wrong.",
@@ -3132,6 +3142,25 @@
     "bk_mount_bracket_r"
    ],
    "fails": "Oil and heat make the rubber sag or tear: the engine moves more and the shift lever jumps when you lift off the throttle."
+  },
+  "bk_crank_boss": {
+   "name": "Pulley boss",
+   "group": "Crankshaft",
+   "what": "Steel collar in front of the crankshaft belt wheel, with four small threads in its face.",
+   "how": "It carries the pulley clear in front of the timing covers: the pulley is screwed to its face with four small bolts. The big bolt of the crankshaft clamps the collar, the sensor wheel and the belt wheel together.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "with": [
+    "bk_crank_sprocket",
+    "bk_pulley",
+    "bk_crank_bolt"
+   ],
+   "ride": "bk_crank"
   }
  }
 }

@@ -447,7 +447,7 @@ _metal = {}
 def metal(*names):                     # the pressings the soft trim lies on, read from the finished shell when it is there
     if names not in _metal:
         _metal[names] = None; vs, fs = [], []
-        for sysn, pre in (('shell', 'sh_'), ('exhaust', 'ex_'), ('electric', 'el_'), ('cabin', 'ca_')) + ((('brakes', 'br_'),) if YEAR < 1996 else ()):
+        for sysn, pre in (('shell', 'sh_'), ('exhaust', 'ex_'), ('electric', 'el_'), ('cabin', 'ca_'), ('body', 'bd_'), ('glass', 'gl_')) + ((('brakes', 'br_'),) if YEAR < 1996 else ()):
             f = os.path.join(os.environ.get('CAR_OUT', '.'), sysn + '.glb')
             if not os.path.exists(f) or not any(k.startswith(pre) for k in names): continue
             keep = set(bpy.data.objects); mats = set(bpy.data.materials); bpy.ops.import_scene.gltf(filepath=f); new_ = [o for o in bpy.data.objects if o not in keep]; bpy.context.view_layer.update()
@@ -791,13 +791,16 @@ def cut_box(o, xs, ys, zs):            # opening with straight edges
     rim = [e for e in bm.edges if e.is_boundary and all(xs[0] - .001 < v.co.x < xs[1] + .001 and ys[0] - .001 < v.co.y < ys[1] + .001 for v in e.verts)]
     if rim: bmesh.ops.bridge_loops(bm, edges=rim)
     bm.to_mesh(o.data); bm.free(); return o
+FOOT_L = [(1.003, .1110), (1.02, .1098), (1.04, .1039), (1.06, .0971), (1.08, .0908), (1.10, .0843), (1.12, .0776), (1.14, .0703), (1.16, .0631), (1.18, .0563), (1.20, .0503), (1.22, .0459), (1.24, .0420), (1.26, .0383), (1.28, .0344), (1.30, .0331), (1.32, .0331), (1.34, .0369), (1.36, .0500), (1.38, .0625), (1.40, .0706), (1.42, .0740), (1.44, .0750), (1.74, .0744), (1.76, .0731), (1.78, .0511), (1.788, .030)]
+if YEAR > 2000: FOOT_L = [q for q in FOOT_L if q[0] < 1.21] + [(1.22, .0459), (1.24, .0452), (1.26, .0465), (1.28, .0501), (1.30, .0550), (1.32, .0598), (1.34, .0640), (1.36, .0672), (1.38, .0696), (1.40, .0715), (1.42, .0730)] + [q for q in FOOT_L if q[0] > 1.43]      # the console with the sliding lid
+FOOT_R = [(1.003, .1120), (1.02, .1113), (1.04, .1079), (1.06, .1041), (1.08, .0996), (1.10, .0957), (1.12, .0923), (1.14, .0891), (1.16, .0861), (1.18, .0836), (1.20, .0818), (1.22, .0805), (1.26, .0795), (1.40, .0791), (1.60, .0782), (1.74, .0769), (1.76, .0755), (1.78, .0529), (1.788, .030)]
+def console_cut():                     # 1999-2005: outline of the console's foot, measured on the console itself; narrower on the left beside the levers; the carpet ends 2 mm inside it
+    return plate([(x - .002, y) for y, x in FOOT_L] + [(.002 - x, y) for y, x in FOOT_R[::-1]], .140, (0, 0, .490), X, Y, [], 'carpet', 0)
 def console_edge():                    # where the console and the centre panel stand on the tunnel: (y, side) -> x, front end, rear end
     T = metal('ca_console', 'ca_centre_panel', 'ca_centre_side')
     def e(y, s): return next((x * .001 for x in range(180, 4, -1) if T.ray_cast(V((s * x * .001, y, .470)), Z, .075)[0]), 0) if T else 0
     R_ = curve([(1.00, .1100), (1.07, .0965), (1.167, .0795), (1.25, .0735), (1.36, .0735), (1.45, .072), (1.75, .075), (1.80, .075)]); L_ = curve([(1.00, .109), (1.06, .103), (1.12, .0925), (1.160, .0855), (1.183, .055), (1.226, .0435), (1.335, .042), (1.356, .057), (1.38, .0635), (1.44, .0685), (1.75, .071), (1.80, .071)])      # foot of the console, measured by the cabin's builder on four photos
-    if YEAR > 1998:                    # narrower on the left beside the shift lever; the edge lies 2 mm inside the foot, and in front of the console the carpet runs right across the tunnel
-        L_ = curve([(1.00, .1080), (1.02, .1055), (1.04, .0995), (1.06, .0943), (1.10, .0815), (1.14, .0675), (1.16, .0603), (1.18, .0533), (1.20, .0485), (1.226, .0435), (1.335, .042), (1.356, .057), (1.38, .0635), (1.44, .0685), (1.75, .071), (1.80, .071)])
-        return (lambda y, s_: (L_ if s_ > 0 else R_)(max(y, 1.0))), 1.0030, 1.796
+    if YEAR > 1998: return None, 9, 9  # laid through and cut out along the foot, see console_cut
     on = [k * .002 for k in range(360, 500) if e(k * .002, 1) and e(k * .002, -1)]
     return (lambda y, s_: (L_ if s_ > 0 else R_)(y) if y >= 1.0 else max(e(y, s_), .109)), (min(on) if on else .86), 1.796
 BOXES = ('el_ecu_cover', 'el_ecu_case', 'el_ecu_bracket', 'el_ecu_lid', 'el_ecu_board', 'el_our_case', 'br_abs_ecu', 'el_branch_f2')
@@ -861,7 +864,7 @@ def carpet():
         kd, kr, k0 = ss(.700, .738, y), ss(1.44, 1.47, y), edge_on(y); mixp = lambda a, b_, k: (a[0] + (b_[0] - a[0]) * k, a[1] + (b_[1] - a[1]) * k)
         for o_, a, b_, c in zip([(.590, FL), (.622, FL + .002), (.6335, FL + .012), (.6365, FL + .035), (.6375, .300)], KF, DF_, RF): half.append(mixp(o_, mixp(mixp(a, b_, kd), c, kr), k0))
         def side_(s):
-            xe = max(.0008, XE(y, s) + .002 if YC0 < y < YC1 and z0 < .492 else 0); ze = float(np.interp(xe, [q[0] for q in half[:6]], [q[1] for q in half[:6]])); pts = [(xe, ze)] + [q for q in half if q[0] > xe + .008]
+            xe = max(.0008, XE(y, s) + .002 if XE and YC0 < y < YC1 and z0 < .492 else 0); ze = float(np.interp(xe, [q[0] for q in half[:6]], [q[1] for q in half[:6]])); pts = [(xe, ze)] + [q for q in half if q[0] > xe + .008]
             P = [V((x + (.0150 * lv * ss(.118, .136, x) * ss(.24, .215, x) if s > 0 else 0) + .012 * ss(1.64, 1.70, y) * ss(.09, .12, x) * ss(.26, .18, x), y - .0165 * ss(1.735, 1.785, y) * ss(.180, .160, x), max(z, z0) + .0120 * ss(1.735, 1.785, y) * ss(.180, .160, x) + .010 * math.exp(-((y - .693) / .028) ** 2) * ss(t + .015, t + .04, x) + (b * ss(t + .015, t + .05, x) * (ss(.640, .628, x) if k0 < .5 else ss(.590, .560, x)) if z < .27 else 0))) for x, z in pts]; R_ = [V((s * q.x, q.y, max(q.z, seat_top(s * q.x, q.y)))) for q in resample(smooth_path(P, 4), 62)]
             if 1.05 < y < 1.60:            # brackets and cross member climb the tunnel's wall: towards the tunnel the carpet may only rise, else it folds under itself
                 far = [i for i, q in enumerate(R_) if abs(q.x) < .255]; up = False
@@ -877,7 +880,7 @@ def carpet():
     def cabin(p, n):                   # from which side the carpet is seen
         q = V((math.copysign(.42, p.x) if abs(p.x) > .10 else 0, 1.1, .7)) - p; return p + n * (.075 if p.y < 1.6 else .115) * (1 if n.dot(q) > 0 else -1)
     feet = [(sx * a, b) for a, b, _ in SEAT_BOLTS for sx in (1, -1)]
-    hole = lambda c: (-.230 < c.x < .130 and c.y < .712 and c.z > .488) or (abs(c.x) < .206 and c.y < .520 and c.z > .425) or (abs(c.x) < .040 and YC0 < c.y < YC1 and .44 < c.z < .497) or (YEAR > 1998 and abs(c.x) < .112 and abs(c.y - YC0) < .0012 and c.z < .50) or (abs(c.x) > .548 and c.z > .500) or (YEAR < 1999 and abs(c.x) < .098 and .832 < c.y < .876 and c.z > .462) or (c.y < .56 and c.z > wave(c.x) and (c.x > .225 or c.y < .518 and c.x > .15)) or (math.hypot(abs(c.x) - .181, c.y - BY0 + .050) < .018 and c.z < .25)
+    hole = lambda c: (-.230 < c.x < .130 and c.y < .712 and c.z > .488) or (abs(c.x) < .206 and c.y < .520 and c.z > .425) or (abs(c.x) < .040 and YC0 < c.y < YC1 and .44 < c.z < .497) or (abs(c.x) > .548 and c.z > .500) or (YEAR < 1999 and abs(c.x) < .098 and .832 < c.y < .876 and c.z > .462) or (c.y < .56 and c.z > wave(c.x) and (c.x > .225 or c.y < .518 and c.x > .15)) or (math.hypot(abs(c.x) - .181, c.y - BY0 + .050) < .018 and c.z < .25)
     wave = lambda x: .452 + .010 * sin(x * 34) + .006 * sin(x * 71 + 1)      # cut edge of the carpet on the toe board
     def butt(i, c):                    # the inner edges end at the foot of the console
         if c.y < .50 and c.x > .20 and abs(c.z - wave(c.x)) < .0095: c.z = wave(c.x)
@@ -891,8 +894,15 @@ def carpet():
     part('tr_carpet_main', rug_(rear_mat), smooth=60)
     if YEAR < 1999: [past_loom(PARTS['tr_carpet_main'], n_, s_) for n_, s_ in (('el_loom_rear', 1), ('el_loom_f2', -1))]
     for _ in range(2): over_wires(PARTS['tr_carpet_main'])
-    if YEAR > 1998: part('tr_carpet_rear', rug_(lambda c: not rear_mat(c)), smooth=60)
-    cut_box(PARTS['tr_carpet_main'], (.1125, .1530), (1.186, 1.296), (.425, .60))      # slot for the hand brake lever
+    if YEAR < 1996:
+        for v in PARTS['tr_carpet_main'].data.vertices:      # the outer edge over the computers' boards stays inside the torque box
+            if v.co.y < .56 and v.co.z > .26: v.co.x = max(-.6340, min(.6340, v.co.x))
+            if YEAR < 1994 and v.co.z > .36: v.co.z += .0250 * ss(.058, .020, math.hypot(v.co.x + .4795, max(0, abs(v.co.y - .4215) - .012)))      # low hump over a clip of the harness of 1992-93; the four years share one trim
+    if YEAR > 1998:
+        for v in PARTS['tr_carpet_main'].data.vertices:      # soft hump over the plug of the hand brake's switch beside the lever
+            if v.co.z > .42: v.co.z += .0140 * ss(.042, .012, math.hypot(v.co.x - .110, v.co.y - 1.175))
+        cut(PARTS['tr_carpet_main'], console_cut()); part('tr_carpet_rear', cut(rug_(lambda c: not rear_mat(c)), console_cut()), smooth=60)
+    cut_box(PARTS['tr_carpet_main'], *(((.1125, .1530), (1.186, 1.296)) if YEAR < 1999 else ((.1150, .1508), (1.202, 1.319))), (.425, .60))      # slot for the hand brake lever
     for a, b in feet: cut_box(PARTS['tr_carpet_main'], (a - .0190, a + .0190), (b - .0190, b + .0190), (.19, .32))      # round the seat bolts
     # brace bar: grained foam over the steel tube, bent forward at both ends into plastic covers that run to the belt towers
     E0, E1 = V((.500, 1.940, .795)), V((.590, 1.865, .8180)); ua = (E1 - E0).normalized(); sm = E0.lerp(E1, .30); sw = X.cross(ua)
@@ -925,7 +935,11 @@ def carpet():
             h = at(x, y)
             if h: pins += [lathe([(-.001, .0034), (.0012, .0036), (.0020, .0050), (.0016, .0068), (-.0006, .0076)], h, Z, 20, 'steel'), cyl(h - Z * .004, h + Z * .0006, .0036, 'steel_dark', 14)]
     edge = [q + V((0, -.001, 0)) for q in (T.ray_cast(V((-.52 + 1.04 * k / 60, 1.70, .5490)), Y, .3)[0] for k in range(61)) if q]
-    part('tr_carpet_shelf', cut(o, [box((x, 2.400, .790), (.079, .160, .170), 'carpet', 0) for x in (.475, -.475)]), tube(edge, .0032, 'cloth_seat', 8), *pins, smooth=60)      # round the pockets of the hinges of the trunk lid
+    if YEAR > 1998:
+        for v in o.data.vertices:      # the upper end stands in front of the lip of the boot's wall
+            if v.co.y > 2.40: v.co.y -= .0040 * ss(.782, .797, v.co.z)
+    hp_ = (.475, .079) if YEAR < 1999 else (.4738, .0936)      # the pockets of 1999-2005 are wider
+    part('tr_carpet_shelf', cut(o, [box((x, 2.400, .790), (hp_[1], .160, .170), 'carpet', 0) for x in (hp_[0], -hp_[0])]), tube(edge, .0032, 'cloth_seat', 8), *pins, smooth=60)      # round the pockets of the hinges of the trunk lid
     # floor mats with the script and heel pad, guard beside the pedals
     mz = FL + .0092
     for s, nm in ((1, 'l'), (-1, 'r')):
@@ -967,6 +981,7 @@ def carpet():
     kick.append(grid_mesh('kf', [edge_(b) for b in (.640, .620, .600, .575, .550, .525, .500, .480, .472, .440, .420, .409, .398, .387, .377, .368, .359, .352, .3455, .341, .337, .334, .331, .328, .3222)], False, False, 'black_plastic')); mod(kick[1], 'SOLIDIFY', thickness=.0016, offset=0)
     kick += [cyl((.616, a, b), (.641, a, b), .0045, 'white_plastic', 12, bevel=.001) for a, b in ((.655, .585), (.540, .330))] + [box((.648, .620, .330), (.012, .008, .018), 'steel', .001)]
     part('tr_kick_panel_l', *kick, smooth=45)
+    if YEAR > 1998: cut(PARTS['tr_kick_panel_l'], box((.6150, .788, .620), (.040, .100, .272), 'black_plastic', 0))      # ends at the side of the new dash
     # quarter trim: lower corner beside the rear wall and the tower that hides the belt retractor
     QT = .826; D1 = min(DOOR_Y[1], DR(.65) + .008); sl = lambda zq: -(QT - zq) * .165 - .035 * ss(.55, .36, zq); rows = []
     for zq in [SZ + .022 + (QT - SZ - .024) * k / 34 for k in range(35)]:

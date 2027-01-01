@@ -8,7 +8,7 @@ FW = (TRACK_F / 2, 0.0, WHEEL_Z); RW = (TRACK_R / 2, WHEELBASE, WHEEL_Z)     # l
 CRANK = (0.0, 0.345); BORE = 0.083; STROKE = 0.085; ROD = 0.133; PITCH = 0.091      # (x, z) of the crank; pitch est
 CYL_Y = [-0.045, 0.046, 0.137, 0.228]                                              # cylinder 1 at the front; from Mazda's side elevation (jp95_xray_side), +-0.01
 DECK_Z = CRANK[1] + 0.2215; HEAD_TOP_Z = DECK_Z + 0.1339; COVER_TOP_Z = HEAD_TOP_Z + 0.054     # est
-BLOCK_Y = (-0.100, 0.290); PULLEY_FRONT_Y = -0.175; BELL_Y = 0.305                      # est; bell housing face
+BLOCK_Y = (-0.100, 0.290); PULLEY_FRONT_Y = -0.2055; BELL_Y = 0.305                      # est; bell housing face
 CAM_X = (-0.0735, 0.0735); CAM_Z = DECK_Z + 0.1255                                   # intake cam, exhaust cam; from the manual's drawings, and the 145 x 8 mm belt closes with them
 VALVE_TILT = 25                                                                    # est degrees from upright
 # gearbox and driveline

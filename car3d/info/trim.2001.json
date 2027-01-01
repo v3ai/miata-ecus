@@ -1139,7 +1139,7 @@
    "name": "Boot mat",
    "group": "Boot lining",
    "what": "The flat felt mat that makes the floor of the boot. A tongue at the right closes the opening behind the battery.",
-   "how": "In this generation spare wheel, jack and battery lie below the floor, so the mat bridges them and the boot is flat and empty. It is lifted out by hand. Its height is taken from pictures.",
+   "how": "In this generation spare wheel, jack and battery lie below the floor, so the mat bridges them and the boot is flat and empty. It is lifted out by hand. Its height is measured from photos of the open boot, give or take 30 mm.",
    "specs": [
     [
      "Boot volume",
@@ -1183,7 +1183,7 @@
    "name": "Left boot side lining",
    "group": "Boot lining",
    "what": "The moulded felt lining on the left side of the boot, with half of the front wall.",
-   "how": "It covers the filler pipe of the fuel tank. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
+   "how": "It covers the filler pipe of the fuel tank and slopes down to the mat under the parcel shelf. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
    "with": [
     "tr_boot_mat",
     "tr_boot_end_trim"
@@ -1200,7 +1200,7 @@
    "name": "Right boot side lining",
    "group": "Boot lining",
    "what": "The moulded felt lining on the right side of the boot, with half of the front wall.",
-   "how": "It covers the wheel arch; an opening gives access to the battery. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
+   "how": "It covers the wheel arch; an arch cut into it gives access to the battery, with a felt tongue of the mat in front. Both linings meet in the front wall behind the hinges. Fasteners hold them to the body.",
    "with": [
     "tr_boot_mat",
     "tr_boot_end_trim"
@@ -1235,7 +1235,7 @@
    "name": "Boot bin",
    "group": "Boot lining",
    "what": "The black plastic bin in the left corner of the boot, beside the mat.",
-   "how": "It uses the low place beside the boot floor for small things that would otherwise slide about.",
+   "how": "It hangs in a deep well behind the wheel arch and keeps small things from sliding about. Its depth is an estimate from photos.",
    "with": [
     "tr_boot_mat",
     "tr_boot_side_l"

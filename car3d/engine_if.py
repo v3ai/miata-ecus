@@ -8,7 +8,7 @@ B6 = int(os.environ.get('CAR_YEAR', 1996)) < 1994                               
 # the photos of six cars, scaled on the cover's width, give 82 to 84; the shorter block, about 22 mm, asks for 84). The gearbox end stays where it is, so the front of the engine stands 21 mm further back.
 # Everything below is written for the 1.8 and closed up at the end by y16(); systems that build in the 1.8's lengths and close up themselves set hard.RAW before they import this file.
 if B6: BORE, STROKE = .0780, .0836                                                   # 1994-97: hard.py (83 x 85 mm)
-if B6 and not getattr(hard, 'RAW', 0): CYL_Y, BLOCK_Y, PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.175
+if B6 and not getattr(hard, 'RAW', 0): CYL_Y, BLOCK_Y, PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.2055
 SHORT = .021
 _KN = [(-1., 0.)] + [(q, d) for k in range(3) for q, d in ((.091 * k + .0125, .007 * k), (.091 * k + .0335, .007 * k + .0035), (.091 * k + .0575, .007 * k + .0035), (.091 * k + .0785, .007 * k + .007))] + [(2., .021)]
 def close_up(d):
@@ -59,17 +59,19 @@ OIL_PUMP_OUTLINE = [_c(*p) for p in ((-.122, -.015), (-.168, -.006), (-.176, .00
                     (.062, -.015), (.052, -.034), (.034, -.050), (.012, -.058), (-.012, -.058), (-.034, -.050), (-.052, -.034), (-.062, -.015))]
 OIL_PUMP_FACE_Y = FRONT_Y - .022                                                     # front of the pump round the crank seal
 # belt drive on the crank nose (front is -y). Belt planes: the y of the middle of each belt
-CRANK_SPROCKET = dict(teeth=23, pitch=.008, pitch_r=.02929, tip_r=.0286, tooth=.003, y=_y(-.0045, -.0290))     # belt 145 x 8 mm, round teeth; cam wheels 46 teeth, r .05857; at A = 0 a tooth centre stands at 12 o'clock
-TIMING_BELT_Y = -.0165 + _Y; TIMING_BELT_W = .0220
-PULLEY_R = .0665; ALT_BELT_Y = -.0370 + _Y; PS_BELT_Y = -.0485 + _Y; RIB_PITCH = .00285          # alternator + water pump belt inside, steering/air conditioning belt outside; four ribs each
-PULLEY_Y = (-.0305 + _Y, PULLEY_FRONT_Y)
+CRANK_SPROCKET = dict(teeth=23, pitch=.008, pitch_r=.02929, tip_r=.0286, tooth=.003, y=_y(-.0150, -.0395))     # belt 145 x 8 mm, round teeth; cam wheels 46 teeth, r .05857; at A = 0 a tooth centre stands at 12 o'clock
+# where the drives stand along the engine: timing belt from a photo down on a 1996 engine without its cam cover (+-4 mm); accessory belts and pulleys from an engine photographed without its
+# front covers, a pump photographed twice, the pulleys' spacing in Mazda's side photo (+-10 mm for the crank pulley, +-6 mm for the water pump's)
+TIMING_BELT_Y = -.0270 + _Y; TIMING_BELT_W = .0220
+PULLEY_R = .0665 if B6 else .0650; PULLEY_R_ALT = .0665 if B6 else .0735; ALT_BELT_Y = -.0600 + _Y; PS_BELT_Y = -.0790 + _Y; RIB_PITCH = .00285          # alternator + water pump belt inside, steering/air conditioning belt outside; four ribs each
+PULLEY_Y = (-.0510 + _Y, PULLEY_FRONT_Y)          # rear and front edge of its rim
 ALT_BELT_V = B6                                                                      # 1990-93: one plain V belt (12 mm wide at the top) in the alternator + water pump plane, its top edge flush with PULLEY_R; the other belt has four ribs in every year
 V_GROOVE = ((-.0056, 0), (-.0020, -.0100), (.0020, -.0100), (.0056, 0))              # its groove: (along y, from the pulley's outer radius)
 
 # ---- sides ----------------------------------------------------------------------------------------------------------
 PAN_Z = CRANK[1] - .015                                                              # joint of block and oil pan
 OIL_FILTER = (-.090, .160 + _Y, CRANK[1] + .085)                                          # centre of the filter seat on the intake side; axis along -x; seat at this x
-ALT_PIVOT = (*_c(-.162, .006), -.002 + _Y)                                                # lower alternator bolt in the oil pump's arm: x, z, front y; bolt along y
+ALT_PIVOT = (*_c(-.162, .006), -.025 + _Y)                                                # lower alternator bolt in the oil pump's arm: x, z, front y; bolt along y
 CORE_PLUG_Z = CRANK[1] + .150                                                        # row of core plugs, both sides
 # engine mounts: aluminium bracket on the block's side above the deep part of the pan, rubber block under it, stud down and out into the front subframe
 ENGINE_MOUNT_BOLTS = [(.225 + _Y, _c(0, .040)[1]), (.225 + _Y, _c(0, .010)[1]), (.315 + _Y, _c(0, .010)[1])]      # (y, z) on the block, both sides

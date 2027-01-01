@@ -16,11 +16,12 @@ from engine_if import *
 from susp_if import HOSE_PORTS
 reset()
 X_ = V((1, 0, 0)); S, C = math.sin, math.cos; Y = (0, 1, 0); X = (1, 0, 0); Z = (0, 0, 1)
-NECK_THERMO = ((-.092, -.190, .612), (-.86, -.50, 0)); NECK_INLET = ((.232, -.116, .588), (.97, -.24, -.10)); NECK_HEAT_OUT = ((.052, .320, .600), (.98, .20, 0)); NECK_HEAT_RET = (.098, -.086, .488)
+NECK_THERMO = ((-.062, -.274, .600), (-.92, -.39, 0)); NECK_INLET = ((.232, -.116, .588), (.97, -.24, -.10)); NECK_HEAT_OUT = ((.052, .320, .600), (.98, .20, 0)); NECK_HEAT_RET = (.098, -.086, .488)
 if B6: NECK_THERMO = ((-.032, -.262, .665), (-.757, -.653, .034)); NECK_INLET, NECK_HEAT_RET = ((.232, -.116 + SHORT, .588), NECK_INLET[1]), (.098, -.086 + SHORT, .488)          # 1990-93: other thermostat cover, the engine's front 21 mm further back
 WP_R = .0640; RACK_P, RACK_R = HOSE_PORTS['pressure'], HOSE_PORTS['back']
 # Everything bolted to the engine is written in the engine's own frame, y = 0 at 55 mm behind the front of the crank pulley, and moved by EY into the car.
-EY = PULLEY_FRONT_Y + .055; ALT_BELT_Y -= EY; PS_BELT_Y -= EY; F_PLATE = END_PLATE_Y[0] - EY; ALT_PIVOT = (*ALT_PIVOT[:2], ALT_PIVOT[2] - EY); _at = [None]; _part = part
+EY = PULLEY_FRONT_Y + .055; FEET = .0305          # the drives stand this much further forward than the feet of their brackets were first written for: what is bolted to block, head and bell housing keeps its place
+ALT_BELT_Y -= EY; PS_BELT_Y -= EY; F_PLATE = END_PLATE_Y[0] - EY - FEET; ALT_PIVOT = (*ALT_PIVOT[:2], ALT_PIVOT[2] - EY); _at = [None]; _part = part
 # Radiator, fans, condenser and drier are written upright and then leant forward together, as Mazda's side elevation shows them (top y -.43, bottom -.36, z .25 to .67).
 NB = YEAR >= 1999; LEAN = 8.5; TILT = Matrix.Translation((0, -.385, .455)) @ Matrix.Rotation(math.radians(LEAN), 4, 'X') @ Matrix.Translation((0, -RADIATOR_Y, -.422)); T = lambda x, y, z: TILT @ V((x, y, z)); RD = TILT.to_3x3() @ V(Y)
 def outward(o):
@@ -43,7 +44,7 @@ def part(pid, *o):
             if v.co.y < .346: v.co.y = .346 - (.346 - v.co.y) * .80
     if _at[0]: r.data.transform(_at[0])
     return r
-ey = lambda y: y + EY          # engine frame -> car
+ey = lambda y: y + EY + FEET          # engine frame -> car
 if B6: ey = lambda y: y16(y - .141)          # the same place along the shorter engine
 
 # ------------------------------------------------------------------ helpers
@@ -253,24 +254,25 @@ def fan_unit(sd, cx, additional):
 fan_unit('l', .1665, False); fan_unit('r', -.1665, True); _at[0] = None
 
 # ================================================================== belt drive layout
-CR = (*CRANK, PULLEY_R); WP = (*WATER_PUMP, WP_R); ALT_R = .0335; AC_R = .0603; PS_R = .0610; AC = (.1840, .3400); ALT_ARM = .0790
+CR = (*CRANK, PULLEY_R); CA = (*CRANK, PULLEY_R_ALT); WP = (*WATER_PUMP, WP_R); ALT_R = .0335; AC_R = .0603; PS_R = .0610; AC = (.1840, .3400); ALT_ARM = .0790 if B6 else .0880
 _alt = lambda t: (ALT_PIVOT[0] + ALT_ARM * C(t), ALT_PIVOT[1] + ALT_ARM * S(t)); _ps = lambda z: (.1640, z)          # clear of the water inlet pipe at x .084 to .114
-AL = _alt(solve(lambda t: belt_path([CR, WP, (*_alt(t), ALT_R)])[1], math.radians(60), math.radians(170), .885))          # belt 4PK885
+AL = _alt(solve(lambda t: belt_path([CA, WP, (*_alt(t), ALT_R)])[1], math.radians(60), math.radians(170), .885))          # belt 4PK885
 PS = _ps(solve(lambda d: belt_path([CR, (*AC, AC_R), (*_ps(d), PS_R)])[1], .44, .62, .945))                              # belt 4PK945
 def vbelt(P, y, name, w=.0118, h=.0085):          # plain V belt, its top flush with the pulleys' edge
     pts, ln = belt_path(P); pr = [(-w / 2, .0004), (w / 2, .0004), (w / 2 - .0002, -.0012), (w / 2 - .0030, -h), (-w / 2 + .0030, -h), (-w / 2 + .0002, -.0012)]; return loft([[V((x + (r + d_) * C(a), y + d, z + (r + d_) * S(a))) for d, d_ in pr] for x, z, r, a in pts], 'rubber', name, closed=True), ln
-b1, l1 = (vbelt if ALT_BELT_V else belt)([CR, WP, (*AL, ALT_R)], ALT_BELT_Y, 'b1'); _at[0] = Matrix.Translation((0, EY, 0)); b2, l2 = belt([CR, (*AC, AC_R), (*PS, PS_R)], PS_BELT_Y, 'b2'); part('co_belt_alt', b1); part('co_belt_ps_ac', b2)
+b1, l1 = (vbelt if ALT_BELT_V else belt)([CA, WP, (*AL, ALT_R)], ALT_BELT_Y, 'b1'); _at[0] = Matrix.Translation((0, EY, 0)); b2, l2 = belt([CR, (*AC, AC_R), (*PS, PS_R)], PS_BELT_Y, 'b2'); part('co_belt_alt', b1); part('co_belt_ps_ac', b2)
 print('alternator', [round(v, 4) for v in AL], 'pump', [round(v, 4) for v in PS], 'belts', round(l1, 4), round(l2, 4))
 
 # ================================================================== alternator
-def alternator():
-    c = AL; yb = ALT_BELT_Y; w = .0075
+def alternator():          # written with its pulley at y -.037 and moved into the belt's plane; K: back to where block and head hold it
+    AD = ALT_BELT_Y + .037; K = FEET - AD; _at[0] = Matrix.Translation((0, EY + AD, 0)); ALT_PIVOT = (*globals()['ALT_PIVOT'][:2], globals()['ALT_PIVOT'][2] - AD)
+    c = AL; yb = ALT_BELT_Y - AD; w = .0075
     part('co_alt_pulley', L(c, [(yb - w - .002, .0135), (yb - w - .002, ALT_R - .001), (yb - w - .001, ALT_R + .0012), (yb - w + .0008, ALT_R + .0012), *([(yb + u_, ALT_R + v_) for u_, v_ in V_GROOVE] if ALT_BELT_V else vgroove(yb, ALT_R)), (yb + w - .0008, ALT_R + .0012), (yb + w, ALT_R + .0012), (yb + w, .022), (yb - .001, .020), (yb - .001, .0135), (yb + w + .006, .0135), (yb + w + .006, .0088), (yb - w + .002, .0088), (yb - w + .002, .0135)], 'zinc', 64, True))
     yn = yb - w + .002; part('co_alt_nut', nut((c[0], yn - .0012, c[1]), (0, -1, 0), .015, 'zinc'), ring((c[0], yn - .0006, c[1]), Y, .0125, .0088, .0014, 'steel', 32, .0003))
     F0, F1, S0, S1, B1 = -.016, .024, .024, .050, .093          # front cover, stator, end of the rear cover
     fc = L(c, [(F0 - .002, .0185), (F0 - .002, .0225), (F0, .0245), (F0 + .004, .030), (F0 + .006, .048), (F0 + .013, .0585), (F0 + .020, .0620), (F1 - .002, .0635), (F1, .0635), (F1, .0590), (F0 + .021, .0585), (F0 + .015, .0555), (F0 + .010, .0470), (F0 + .008, .0300), (F0 + .015, .0230), (F0 + .015, .0180), (F0 + .001, .0180)], 'cast_alu', 96, True)
     n = 18; cut(fc, boxes([(pol(c, .0385, TAU * k / n, F0 + .005), (.018, .020, .0062), ry(TAU * k / n)) for k in range(n)] + [(pol(c, .0610, TAU * (k + .5) / 24, F0 + .025), (.014, .013, .0085), ry(TAU * (k + .5) / 24)) for k in range(24)]))
-    ap = math.atan2(ALT_PIVOT[1] - c[1], ALT_PIVOT[0] - c[0]); top = math.radians(78); lp = lambda y: V((ALT_PIVOT[0], y, ALT_PIVOT[1])); tp = lambda y: pol(c, .0755, top, y)
+    ap = math.atan2(ALT_PIVOT[1] - c[1], ALT_PIVOT[0] - c[0]); top = math.radians(78 if B6 else 95); lp = lambda y: V((ALT_PIVOT[0], y, ALT_PIVOT[1])); tp = lambda y: pol(c, .0755, top, y)
     ears = [lug(lp(F0 + .0005), lp(ALT_PIVOT[2] - .0003), .0125, .0050, 'cast_alu'), bar(pol(c, .046, ap, F0 + .0070), pol(c, ALT_ARM - .010, ap, F0 + .0070), .022, .0125, Y), lug(tp(F0 + .012), tp(F0 + .026), .0110, .0042, 'cast_alu'), bar(pol(c, .057, top, F0 + .019), pol(c, .067, top, F0 + .019), .020, .013, Y)]
     TB = [math.radians(q) for q in (40, 130, 205, 350)]; ears += [lug(pol(c, .0665, a, F0 + .020), pol(c, .0665, a, F1), .0062, .0026, 'cast_alu') for a in TB]; part('co_alt_cover_front', fc, *ears)
     part('co_alt_bearing_front', ballbearing(c, F0 + .001, .013, .0086, .0178, 9))
@@ -318,9 +320,9 @@ def alternator():
     part('co_alt_terminals', cyl(q, q + V((0, .005, 0)), .0090, 'black_plastic', 24, bevel=.001), cyl(q, q + V((0, .021, 0)), .0030, 'brass', 16), nut(q + V((0, .009, 0)), Y, .006, 'zinc'), lathe([(0, .0105), (.012, .0095), (.016, .006), (.022, .0045), (.022, .0035), (.015, .0045), (.011, .008), (0, .0092)], q + V((0, .0045, 0)), Y, 24, 'rubber', closed=True), plug(t, Y, X, .020, .012, .018, 2, 'black_plastic'))
     part('co_alt_bolt_lower', bolt(lp(S1 + .026), Y, .010, .102), nut(lp(F0 + .0005), (0, -1, 0), .010)); ys_ = F0 + .009; u = tp(ys_); e = V((-.137, ys_, .5400)); d = (e - u).normalized(); nrm = V((-d.z, 0, d.x)); wv = lambda s, t: ((u + d * s + nrm * t).x, (u + d * s + nrm * t).z); ln = (e - u).length
     slot = [wv(-.012, .0042), wv(-.0135, 0), wv(-.012, -.0042), wv(.030, -.0042), wv(.0315, 0), wv(.030, .0042)]; ol = round_poly([wv(-.024, .0125), wv(-.024, -.0125), wv(.040, -.0125), wv(ln - .004, -.011), wv(ln + .012, -.009), wv(ln + .012, .009), wv(ln - .004, .011), wv(.040, .0125)], [.006, .006, 0, 0, .006, .006, 0, 0])
-    part('co_alt_strap', cut(extr(ol, ys_ - .003, ys_ + .003, 'zinc_yellow', (), .0008), [extr(slot, ys_ - .009, ys_ + .009, 'zinc_yellow', (), 0), cyl((e.x, ys_ - .009, e.z), (e.x, ys_ + .009, e.z), .0045, 'zinc_yellow', 20)]), bolt(e + V((0, -.003, 0)), (0, -1, 0), .008, .018), bar(e + V((0, .003, 0)), V((-.137, .046, .540)), .005, .020, Z, 'zinc_yellow', .001), bar(V((-.1395, .0435, .528)), V((-.0820, .0435, .528)), .005, .020, Z, 'zinc_yellow', .001), box((-.0828, .0520, .528), (.0035, .020, .024), 'zinc_yellow', .0008), bolt((-.0846, .0545, .528), (-1, 0, 0), .008, .024)); tab = u - d * .030; B = basis(d, Y)
+    part('co_alt_strap', cut(extr(ol, ys_ - .003, ys_ + .003, 'zinc_yellow', (), .0008), [extr(slot, ys_ - .009, ys_ + .009, 'zinc_yellow', (), 0), cyl((e.x, ys_ - .009, e.z), (e.x, ys_ + .009, e.z), .0045, 'zinc_yellow', 20)]), bolt(e + V((0, -.003, 0)), (0, -1, 0), .008, .018), bar(e + V((0, .003, 0)), V((-.137, .046 + K, .540)), .005, .020, Z, 'zinc_yellow', .001), bar(V((-.1395, .0435 + K, .528)), V((-.0820, .0435 + K, .528)), .005, .020, Z, 'zinc_yellow', .001), box((-.0828, .0520 + K, .528), (.0035, .020, .024), 'zinc_yellow', .0008), bolt((-.0846, .0545 + K, .528), (-1, 0, 0), .008, .024)); tab = u - d * .030; B = basis(d, Y)
     part('co_alt_adjuster', bolt(u + V((0, -.0055, 0)), (0, -1, 0), .008, .024), box(u + V((0, -.004, 0)), (.014, .0025, .014), 'zinc_yellow', .0006, rot=B), box(u - d * .018 + V((0, -.004, 0)), (.026, .0025, .014), 'zinc_yellow', .0006, rot=B), box(tab, (.003, .012, .018), 'zinc_yellow', .0006, rot=B), bolt(tab - d * .0015, -d, .006, .024))
-alternator()
+alternator(); _at[0] = Matrix.Translation((0, EY, 0))
 # ================================================================== starter: direct drive, 0.95 kW, on the intake side, pinion towards the rear
 def starter():
     c = STARTER; F = F_PLATE; YA, YB, YC = .216, .252, .346; YR = .0375; seg = 56
@@ -359,9 +361,11 @@ def starter():
     part('co_st_stop', L(c, [(.4450, .0060), (.4450, .0095), (.4500, .0095), (.4500, .0060)], 'steel', 28, True)); m = pol(c, .0275, sa, y0 + .003)
     fk = [V((sc[0], q[1] + .0165, sc[1] - .005)), V(m) + V((0, .004, .001)), V(pol(c, .016, sa, y0 + .0015))]; tx = V((-S(sa), 0, C(sa))); part('co_st_fork', tube(smooth_path(fk[:2], 4), .0045, 'black_plastic', 10), *[tube(smooth_path([fk[1], pol(c, .0205, sa + s * .55, y0 + .003), pol(c, .0155, sa + s * 1.25, y0 + .0015), pol(c, .0128, sa + s * 1.57, y0 + .0015)], 5), .0024, 'black_plastic', 10) for s in (-1, 1)], cyl(fk[1] - tx * .010, fk[1] + tx * .010, .0035, 'steel', 16))
     x0 = -.0950; part('co_st_bracket', extr(hull([(c[0] + .006, c[1] - .026, .010), (c[0] + .024, c[1] + .012, .010)]), YA - .004, YA - .0005, 'black_paint', (), .0008), extr(round_poly([(c[0] + .012, c[1] - .012), (c[0] + .012, c[1] + .010), (x0, c[1] + .014), (x0, c[1] - .009)], .003), YA - .004, YA - .0005, 'black_paint', (), .0008), box((x0 + .0015, YA + .012, c[1] + .003), (.003, .034, .022), 'black_paint', .001), bolt((x0, YA + .018, c[1] + .003), (-1, 0, 0), .008, .018), *[bolt(pol(c, .018, a, YA - .004), (0, -1, 0), .006, .010, 'zinc') for a in (-.4, -1.6)])
-if B6: F_PLATE += SHORT; _at[0] = Matrix.Translation((0, EY - SHORT, 0))          # it hangs on the bell housing, which stays where it is
+_at[0] = Matrix.Translation((0, EY + FEET, 0))
+if B6: F_PLATE += SHORT; _at[0] = Matrix.Translation((0, EY + FEET - SHORT, 0))          # it hangs on the bell housing, which stays where it is
 starter()
-if B6: F_PLATE -= SHORT; _at[0] = Matrix.Translation((0, EY, 0))
+if B6: F_PLATE -= SHORT
+_at[0] = Matrix.Translation((0, EY, 0))
 
 # ================================================================== air conditioning compressor: rotary, two vanes through the rotor
 def lugs_x(c, H1, H2):          # 2001-05: four eyes above and below the body, for bolts across the engine
@@ -397,8 +401,8 @@ def compressor():
     part('co_ac_bolts', *[bolt(pol(c, .0500, a, H1 - .012), (0, -1, 0), .005, .088, 'zinc') for a in TB]); part('co_ac_mount_bolts', *[bolt((x, H1 + .004, z), (0, -1, 0), .008, .070) for x, z in lugs[:2]])
     w0 = [pol(c, .050, 0, yb + .0115), pol(c, .057, .02, yb + .0165), pol(c, .0615, .09, yb + .0215), pol(c, .0630, .18, yb + .0250)]; part('co_ac_clutch_lead', tube(smooth_path(w0, 6), .0028, 'black_plastic', 10), plug(w0[-1], (.05, .25, 1), X, .014, .012, .020, 1))
     # bracket on the block: ribbed iron plate
-    bx0, bx1 = .1035, lugs[0][0] - .0098; z0, z1 = c[1] - .052, c[1] + .060; pl = plate([(.036, z0), (.036, z1), (.060, z1), (.112, z1 - .030), (.112, z0 + .018), (.090, z0)], .007, (bx0 + .0035, 0, 0), Y, Z, [(.066, c[1] + .024, .008), (.080, c[1] - .012, .010)], 'cast_iron', .001)
-    part('co_ac_bracket', pl, *[bar((bx0 + .012, .038, z), (bx0 + .012, .100 - .2 * abs(z - c[1]), z), .010, .005, Z, 'cast_iron') for z in (z0 + .012, c[1] - .012, c[1] + .036, z1 - .008)], *[join([lug((x, y0, z), (x, y1, z), .0095, .0043, 'cast_iron'), box(((bx0 + x) / 2, (y0 + y1) / 2, z), (x - bx0, y1 - y0 - .001, .012), 'cast_iron', .0015)]) for x, z in lugs[:2] for y0, y1 in ((H1 + .0182, H1 + .036), (H2 - .0002 - .002, H2 + .010))], *[bolt((bx0 + .007, y, z), X, .010, .024) for y, z in ((.046, z1 - .012), (.046, c[1] + .006), (.100, c[1] + .012))])
+    bx0, bx1 = .1035, lugs[0][0] - .0098; z0, z1 = c[1] - .052, c[1] + .060; pl = plate([(.036 + FEET, z0), (.036 + FEET, z1), (.060 + FEET, z1), (.112 + FEET, z1 - .030), (.112 + FEET, z0 + .018), (.090 + FEET, z0)], .007, (bx0 + .0035, 0, 0), Y, Z, [(.066 + FEET, c[1] + .024, .008), (.080 + FEET, c[1] - .012, .010)], 'cast_iron', .001)
+    part('co_ac_bracket', pl, *[bar((bx0 + .012, .038 + FEET, z), (bx0 + .012, .100 + FEET - .2 * abs(z - c[1]), z), .010, .005, Z, 'cast_iron') for z in (z0 + .012, c[1] - .012, c[1] + .036, z1 - .008)], *[box((bx0 + .006, (.0070 + .040 + FEET) / 2, z), (.012, .033 + FEET, .012), 'cast_iron', .0015) for _, z in lugs[:2]], *[join([lug((x, y0, z), (x, y1, z), .0095, .0043, 'cast_iron'), box(((bx0 + x) / 2, (y0 + y1) / 2, z), (x - bx0, y1 - y0 - .001, .012), 'cast_iron', .0015)]) for x, z in lugs[:2] for y0, y1 in ((H1 + .0182, H1 + .036), (H2 - .0002 - .002, H2 + .010))], *[bolt((bx0 + .007, y + FEET, z), X, .010, .024) for y, z in ((.046, z1 - .012), (.046, c[1] + .006), (.100, c[1] + .012))])
     return [V((c[0] + x, H2 + .016, top + .0065)) for x in (-.010, .016)]
 AC_PORTS = compressor()
 
@@ -427,15 +431,15 @@ def ps_pump():
     sp = V((vx + .017, vy, vz - .016)); part('co_ps_suction_pipe', cut(plate(hull([(0, 0, .0105), (.013, .008, .0055), (-.013, -.008, .0055)]), .004, sp + V((.002, 0, 0)), Y, Z, (), 'steel', .0004), [cyl(sp + V((-.004, y, z)), sp + V((.008, y, z)), .0030, 'steel', 18) for y, z in ((.013, .008), (-.013, -.008))]), tube(fillet_path([sp + V((.001, 0, 0)), sp + V((.012, 0, .000)), sp + V((.016, .030, .004)), sp + V((.018, .046, .006))], .010, 6), .0082, 'zinc_yellow', 24, wall=.0015), *[bolt(sp + V((.004, y, z)), X, .006, .012, 'zinc') for y, z in ((.013, .008), (-.013, -.008))]); suct = sp + V((.018, .046, .006))
     # pump bracket with slot and adjuster, main bracket on the engine
     m = (up[0] - .008, up[1] + .022); arm = extr(hull([(*up, .012), (*lw, .012), (c[0] - .035, c[1] + .003, .012)]), P2 + .0005, P2 + .0050, 'zinc_yellow', [(*lw, .0055)], .0008); cut(arm, cyl((c[0], 0, c[1]), (c[0], .1, c[1]), .0462, 'steel', 48)); part('co_ps_adjust_bracket', extr(hull([(*up, .012), (*m, .010)]), P2 + .0005, P2 + .0050, 'zinc_yellow', [round_poly([(m[0] - .004, m[1] - .004), (m[0] + .012, m[1] - .020), (m[0] + .018, m[1] - .014), (m[0] + .002, m[1] + .002)], .003)], .0008), arm, box((m[0] - .006, P2 + .012, m[1] + .012), (.018, .022, .003), 'zinc_yellow', .0008, rot=rotm('Y', -45)), bolt((m[0] - .008, P2 + .012, m[1] + .014), (-1, 0, 1), .008, .034))
-    a1, a2 = V((.083, .030, .4130)), V((.083, .040, .5160)); b1_, b2_ = V((lw[0], P2 + .012, lw[1])), V((m[0] + .004, P2 + .012, m[1] - .006)); k = 'cast_iron'
-    part('co_ps_bracket', *[lug(p + V((-.000, 0, 0)), p + V((.014, 0, 0)), .0125, .0053, k) for p in (a1, a2)], lug(b1_ + V((0, -.0065, 0)), b1_ + V((0, .013, 0)), .0120, .0053, k), lug(b2_ + V((0, -.0065, 0)), b2_ + V((0, .010, 0)), .0110, .0043, k), *[bar(p + V((x0, 0, 0)), q, .012, .012, Y, k) for p, x0, q in ((a1, .007, b1_), (a2, .007, b2_))], *[bolt(p + V((.014, 0, 0)), X, .010, .034) for p in (a1, a2)])
+    a1, a2 = V((.083, .030 + FEET, .4130)), V((.083, .040 + FEET, .5160)); b1_, b2_ = V((lw[0], P2 + .012, lw[1])), V((m[0] + .004, P2 + .012, m[1] - .006)); k = 'cast_iron'
+    part('co_ps_bracket', *[lug(p + V((-.000, 0, 0)), p + V((.014, 0, 0)), .0125, .0053, k) for p in (a1, a2)], lug(b1_ + V((0, -.0065, 0)), b1_ + V((0, .013, 0)), .0120, .0053, k), lug(b2_ + V((0, -.0065, 0)), b2_ + V((0, .010, 0)), .0110, .0043, k), bar(a1 + V((.007, 0, 0)), b1_, .012, .012, Y, k), bar(a2 + V((.007, .002, 0)), b2_ + V((.002, FEET + .014, 0)), .012, .012, Y, k), bar(b2_ + V((.002, FEET + .019, 0)), b2_ + V((.002, 0, 0)), .012, .012, Z, k), *[bolt(p + V((.014, 0, 0)), X, .010, .034) for p in (a1, a2)])
     part('co_ps_mount_bolts', bolt((lw[0], P0 + .016, lw[1]), (0, -1, 0), .010, .066), nut(b1_ + V((0, .013, 0)), Y, .010), bolt(b2_ + V((0, -.0125, 0)), (0, -1, 0), .008, .030), box(b2_ + V((0, -.0118, 0)), (.014, .002, .014), 'zinc', .0004)); return pt + V((0, 0, .022)), suct
 PS_OUT, PS_SUCT = ps_pump(); _at[0] = None; AC_PORTS, PS_OUT, PS_SUCT = [p + V((0, EY, 0)) for p in AC_PORTS], PS_OUT + V((0, EY, 0)), PS_SUCT + V((0, EY, 0))
 
 # ================================================================== coolant hoses, bottle
 def hoses():
     n = V(NECK_THERMO[0]); d = V(NECK_THERMO[1]).normalized(); r = .0195
-    part('co_hose_upper', rhose([RAD_IN - RD * .034, RAD_IN + RD * .008, *([(-.214, -.322, .648), (-.180, -.314, .676), (-.120, -.306, .684)] if B6 else [(-.200, -.322, .621), (-.152, -.286, .604), (-.127, -.250, .601), (-.1200, -.224, .606)][:1 if NECK_THERMO[0][1] < -.23 else 4] + ([(-.152, -.303, .607)] if NECK_THERMO[0][1] < -.23 else []) if NB else [(-.216, -.315, .630), (-.200, -.272, .616), (-.160, -.226, .612)]), n + d * .016, n - d * .024], r, turn=.6))          # 1990-93: in the open, over the air pipe
+    part('co_hose_upper', rhose([RAD_IN - RD * .034, RAD_IN + RD * .008, *([(-.214, -.322, .648), (-.180, -.314, .676), (-.120, -.306, .684)] if B6 else [(-.200, -.322, .621), (-.152, -.286, .604), (-.127, -.250, .601), (-.1200, -.224, .606)][:1 if NECK_THERMO[0][1] < -.23 else 4] + ([(-.152, -.303, .607)] if NECK_THERMO[0][1] < -.23 else []) if NB else [(-.216, -.336, .646), (-.187, -.307, .631), (-.1425, -.2865, .614), (-.100, -.2840, .604)]), n + d * .016, n - d * .024], r, turn=.6))          # 1990-93: in the open, over the air pipe
     i = V(NECK_INLET[0]); d = V(NECK_INLET[1]).normalized(); p1, p2 = V((.299, -.180, .490) if NB else (.306, -.166, .520)), V((.311, -.202, .350)); u = (p2 - p1).normalized()
     part('co_hose_lower_top', rhose([i - d * .024, i + d * .006, *([V((.2600, -.1260, .5700)), V((.2700, -.1470, .5400)), V((.2820, -.1660, .5190))] if NB else [i + d * .034 + V((0, -.008, -.010))]), p1 - u * .010, p1 + u * .024], r, turn=.6)); pp = [p1, p1 + u * .05, p2 - u * .05, p2]; md = p1.lerp(p2, .393) if NB else (p1 + p2) / 2
     part('co_pipe_lower', tube(pp, .0160, 'steel', 28, wall=.0015), bead(p1 + u * .004, u, .0160, 'steel'), bead(p2 - u * .004, u, .0160, 'steel'), box(md + V((-.022, 0, .004)), (.020, .016, .0025), 'steel', .0008), box(md + V((-.031, 0, .012)), (.0025, .016, .020), 'steel', .0008), bolt(md + V((-.030, 0, .016)), X, .006, .012))

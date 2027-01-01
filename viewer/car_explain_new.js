@@ -1,5 +1,5 @@
 /* Moving explanations of what only the second generation has: the intake camshaft that runs ahead (2001-05) and the turbocharger with its cooler (2004-05). */
-import {INK, Path, clamp, soft, part, mod, add3, lerp3, V} from './car_explain_fx.js?v=1';
+import {INK, Path, clamp, soft, part, mod, add3, lerp3, V} from './car_explain_fx.js?v=2';
 const rad = Math.PI / 180, turnAt = (x, z, y) => (r, deg) => [x + r * Math.cos(deg * rad), y, z + r * Math.sin(deg * rad)];          // angles as seen from the front: 0 to the car's left, 90 up, growing against the clock
 const ride = (fx, pts, o, n = 60) => fx.run(new Path(pts, n), {arrow: true, top: true, ...o});
 

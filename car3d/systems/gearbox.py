@@ -7,13 +7,17 @@ import numpy as np
 from fusion import *          # part, carve and flush from here: pieces become closed, fused solids
 from engine_if import BELL_BOLTS_BLOCK, BELL_BOLTS_PAN, BELL_DOWELS, FLYWHEEL_FACE_Y, CLUTCH_BOLT_R, STARTER
 MM = .001; K = (SHIFT[1] - BELL_Y) / .860; AX = (0, 1, 0)
-def P(x, d, z=0): return V((x * MM, BELL_Y + d * K * MM, MAIN_Z + z * MM))
-def D(y): return (y - BELL_Y) / (K * MM)          # car y -> d
+# the numbers d below were first read too short in the middle of the gearbox; ST puts them on the stations of the section drawing (joints, bearings, gears, speedometer gear). Two side photos give the joints within 6 mm of it.
+ST = [(0, 0), (120, 120), (148, 154), (171, 177), (193, 200.5), (238, 251.5), (279, 293.5), (303, 319), (342.5, 360), (366, 384.5), (386.5, 406), (410, 432), (454, 477.5), (474.4, 501), (500, 527), (620, 653), (665, 698), (772, 772), (2000, 2000)]; ST_ON = True
+def W(d): return float(np.interp(d, *zip(*ST))) if ST_ON and 0 < d < 772 else d
+def U(d): return float(np.interp(d, [b for _, b in ST], [a for a, _ in ST])) if ST_ON and 0 < d < 772 else d      # back again
+def P(x, d, z=0): return V((x * MM, BELL_Y + W(d) * K * MM, MAIN_Z + z * MM))
+def D(y): return U((y - BELL_Y) / (K * MM))          # car y -> d
 cos = lambda a: math.cos(math.radians(a)); sin = lambda a: math.sin(math.radians(a))
 CZ = (COUNTER[1] - MAIN_Z) / MM; CD = -CZ           # countershaft below the main shaft
 TEETH = {'in': (21, 38), '3': (25, 34), '2': (24, 23), '1': (26, 15), '5': (18, 40)}; REV = (27, 17, 13); REV_M = 3.1; HELIX = 26
 # --- small builders, all along the car's y
-def L(pr, x=0, z=0, mat='steel', seg=48, closed=False): return lathe([(d * K * MM, r * MM) for d, r in pr], P(x, 0, z), AX, seg, mat, 'l', closed)
+def L(pr, x=0, z=0, mat='steel', seg=48, closed=False): return lathe([(W(d) * K * MM, r * MM) for d, r in pr], P(x, 0, z), AX, seg, mat, 'l', closed)
 def C(d0, d1, r, mat='steel', x=0, z=0, seg=32, b=.5, r2=None): return cyl(P(x, d0, z), P(x, d1, z), r * MM, mat, seg, 'c', b * MM, None if r2 is None else r2 * MM)
 def R(d0, d1, ro, ri, mat='steel', x=0, z=0, seg=48, b=.4):
     b = min(b, (d1 - d0) / 3, (ro - ri) / 3); return L([(d0, ri + b), (d0, ro - b), (d0 + b, ro), (d1 - b, ro), (d1, ro - b), (d1, ri + b), (d1 - b, ri), (d0 + b, ri)], x, z, mat, seg, True)
@@ -23,10 +27,10 @@ def ball(at, r, mat='steel_polished', seg=14): return lathe([(r * MM * math.sin(
 def zl(at, pr, mat, seg=40, closed=False, ax=(0, 0, 1)): return lathe([(a * MM, r * MM) for a, r in pr], at, ax, seg, mat, 'z', closed)
 def turn(o, a, x=0, z=0): c = P(x, 0, z); apply(o); o.data.transform(Matrix.Translation(c) @ Matrix.Rotation(math.radians(a), 4, 'Y') @ Matrix.Translation(-c)); return o
 def rp(pair, k): return CD * TEETH[pair][k] / sum(TEETH[pair])
-def lead(d_main, d0, d1, r): return -90 + math.degrees((d_main - (d0 + d1) / 2) * K * math.tan(math.radians(HELIX)) / r)      # keeps slanted teeth in mesh when the partner stands further along
+def lead(d_main, d0, d1, r): return -90 + math.degrees((W(d_main) - (W(d0) + W(d1)) / 2) * K * math.tan(math.radians(HELIX)) / r)      # keeps slanted teeth in mesh when the partner stands further along
 def G(d0, d1, n, r, bore, hand, at, x=0, z=0, web=None, mat='steel', seg=5, gap=False, helix=HELIX):
     """gear with a tooth (or a gap) centred on angle `at`: 0 = car's left, 90 = down."""
-    o = gear(P(x, (d0 + d1) / 2, z), AX, n, r * MM, (d1 - d0) * K * MM, bore * MM, hand * helix, mat, 'g', 3, None if not web else tuple(q * MM for q in web))
+    o = gear((P(x, d0, z) + P(x, d1, z)) / 2, AX, n, r * MM, (W(d1) - W(d0)) * K * MM, bore * MM, hand * helix, mat, 'g', 3, None if not web else tuple(q * MM for q in web))
     return turn(o, at + (180 / n if gap else 0), x, z)
 def teeth(d0, d1, n, rt, rr, ro, mat='steel', x=0, z=0, ph=0, slots=(), pt='', cham=.8):
     """toothed ring: tips rt, roots rr (rt < rr = teeth inside), smooth side ro. slots: (angle, half width, radius). pt: 'f' / 'r' = ends of the teeth pointed."""
@@ -112,7 +116,7 @@ class Cast:
 def slab(pts, d0, d1, holes=(), mat='cast_alu', b=1.2, rnd=3):
     """plate square to the shaft from an outline in mm; holes: (x, z, r) or outlines"""
     o = round_poly(pts, rnd, 3) if rnd else pts
-    return plate([(x * MM, z * MM) for x, z in o], (d1 - d0) * K * MM, P(0, (d0 + d1) / 2, 0), holes=[tuple(q * MM for q in h) if not hasattr(h[0], '__len__') else [(x * MM, z * MM) for x, z in h] for h in holes], material=mat, bevel=b * MM, seg=1)
+    return plate([(x * MM, z * MM) for x, z in o], (W(d1) - W(d0)) * K * MM, (P(0, d0, 0) + P(0, d1, 0)) / 2, holes=[tuple(q * MM for q in h) if not hasattr(h[0], '__len__') else [(x * MM, z * MM) for x, z in h] for h in holes], material=mat, bevel=b * MM, seg=1)
 def dots(r, n, a0=0): return [(r * cos(a0 + 360 * k / n), r * sin(a0 + 360 * k / n)) for k in range(n)]
 
 MATS['gear_red'] = ('b3201c', 0, .5, {})                                                 # speedometer gear: the 23-tooth one is red
@@ -237,7 +241,7 @@ part('gb_mid_housing', IH.shell(366, 474.2, 5, 60), slab(octo(-3), 467, 474, [(0
      *[C(370, 470, 7.2, 'cast_alu', x * .985, z * .985, 20) for x, z in LUGS], *[IH.rib(a, 372, 468, 3.5, 4.5) for a in (84, 122, 355, 330, 200, 180, 235, 305)], Bx(0, 402, 86, 22, 26, 8, 'cast_alu', 2), Bx(91, 420, -28, 8, 24, 18, 'cast_alu', 2), lathe([(-.008, .0150), (.004, .0140), (.0045, .0090), (-.008, .0090)], DP, (0, 0, -1), 28, 'cast_alu', 'dr', True), smooth=40)
 part('gb_mid_gasket', *flange(474.25, 474.6, mat='gasket', b=.05)); part('gb_case_bolts', bolts(LUGS, 485.5, 8, 150)); part('gb_case_dowels', *[dowel(d, d + 15, 3.1, 1.6, x, z) for d in (334, 467) for x, z in DOW])
 # extension housing
-TE = D(1.0655); TC = (0, -4); RZ = 62.7                                                    # tail end; control rod above the main shaft
+TE = D(1.0850); TC = (0, -4); RZ = 62.7                                                    # tail end; control rod above the main shaft
 EX = Cast([(474.6, pol(octo(), TC)), (485, pol(octo(-1), TC)), (490, oval(15, -18, 76, 98, 3.2, TC)), (504, oval(14, -7, 73, 87, 3.0, TC)), (530, oval(9, 4, 66, 76, 2.8, TC)), (548, oval(5, 7.5, 60, 71, 2.7, TC)), (566, oval(1, 4, 52, 64, 2.6, TC)), (582, oval(0, -7, 47, 51, 2.4, TC)), (610, oval(0, -8, 45, 49, 2.3, TC)), (636, oval(0, -6, 43, 48, 2.2, TC)), (662, oval(0, -5, 41, 45, 2.2, TC)), (690, oval(0, -5, 38, 43, 2.1, TC)), (735, oval(0, -4, 35, 38, 2.0, TC)), (752, oval(0, -1, 33, 34, 2.0, TC)), (768, oval(0, 0, 31, 31, 2.0, TC)), (770, oval(0, 0, 29.6, 29.6, 2.0, TC)), (TE, oval(0, 0, 29.6, 29.6, 2.0, TC))])
 ext = [EX.shell(474.6, TE - .5, 5, 40), *flange(474.7, 485.5), *[EX.hoop(d, 4, 5) for d in (590, 676, 720)], *[EX.rib(a, 484, 766, 4, 4) for a in (12, 348, 200, 165, 235, 305)], EX.rib(330, 500, 600, 4, 4), EX.rib(30, 500, 600, 4, 4), R(734, 742, 33, 20.5, 'cast_alu'), L([(742, 33), (TE - 20, 29), (TE - 20, 21.3), (742, 21.3)], mat='cast_alu', closed=True)]
 # oil deflector ribs behind the flange, web down to the lower gusset
@@ -250,21 +254,21 @@ ext += trough(586, 700, 62, 58) + trough(700, 823, 72, 80) + [loft([[P(-18, d, z
 ext += [loft([[P(sd * 14, d, 42), P(sd * 18.4, d, 42), P(sd * 18.4, d, z), P(sd * 14, d, z)] for d, z in ((576, 20), (640, 26), (700, 24), (752, 24))], 'cast_alu') for sd in (-1, 1)] + [Bx(0, d, 34, 30, 5, 16, 'cast_alu', 1) for d in (642, 700, 751)]
 hood = Cast([(700, oval(0, RZ - 6, 19, 20, 2.8)), (735, oval(0, RZ - 4, 19.5, 22, 2.8)), (823, oval(0, RZ - 3, 22, 24, 3))]).shell(700, 823, 4, 12)
 cut(hood, loft([[P(sd * 30, d, z) for sd, d, z in ((-1, 690, 62), (-1, 736, 90), (-1, 690, 90))], [P(sd * 30, d, z) for sd, d, z in ((1, 690, 62), (1, 736, 90), (1, 690, 90))]], 'cast_alu')); ext.append(hood)      # its front edge is cut off at a slant
-PY = (.772, .827); pz0, pz1 = .2550, .3925; pm = (pz0 + pz1) / 2; pd = sum(PY) / 2           # frame between the flanges of the power plant frame, right side
+PY = (.796, .849); pz0, pz1 = .2550, .3925; pm = (pz0 + pz1) / 2; pd = sum(PY) / 2           # frame between the flanges of the power plant frame, right side
 cage = box((-.0885, pd, pm), (.043, .086, pz1 - pz0), 'cast_alu', .0025); hz = (pz1 - pz0) / 2 - .009      # a cast box: roof and floor with the bolt holes, two windows, ribs between them
 cut(cage, [plate(round_poly([(sd * .0215 - .0165, -hz), (sd * .0215 + .0165, -hz), (sd * .0215 + .0165, hz), (sd * .0215 - .0165, hz)], .006, 5), .036, (-.094, pd, pm), (0, 1, 0), (0, 0, 1), bevel=.0001) for sd in (-1, 1)] + [cyl((-.088, y, pz0 - .01), (-.088, y, pz1 + .01), .008, seg=32) for y in PY])
 ext += [cage] + [ring((-.088, y, z), (0, 0, 1), .0135, .008, .010, 'cast_alu', 32, .001) for y in PY for z in (pz0 + .005, pz1 - .005)]
 ext += [loft([[V((-.070, y, z)) for y, z in ((pd - .041, pz0 + .002), (pd + .041, pz0 + .002), (pd + .041, pz1 - .002), (pd - .041, pz1 - .002))], [P(-52, d, z) for d, z in ((488, -90), (580, -40), (580, 30), (488, 44))]], 'cast_alu')]      # shoulders that run into the housing
 ext += [cyl(P(-22, 642.5, -33.5), P(10, 642.5, -33.5), .0215, 'cast_alu', 48, bevel=.002)]      # bulge round the speedometer gear
-SG = 642.5; DZ = -33.5; TB4 = [(s * 18, d) for s in (-1, 1) for d in (694, 742)]              # speedometer gears; bosses under the tail
-ext.append(ring(P(-41, SG, DZ), (1, 0, 0), .0165, .0128, .026, 'cast_alu', 32, .001)); ext += [cyl(P(x, d, -30), P(x, d, -51), .008, 'cast_alu', 24, bevel=.001) for x, d in TB4]
+SG = 642.5; DZ = -33.5; TB4 = [(s * 18, U(d)) for s in (-1, 1) for d in (694, 742)]              # speedometer gears; bosses under the tail
+ext.append(ring(P(-41, SG, DZ), (1, 0, 0), .0165, .0128, .026, 'cast_alu', 32, .001)); ext += [cyl(P(x, d, -30), P(x, d, -50.9), .008, 'cast_alu', 24, bevel=.001) for x, d in TB4]
 ext += [cyl(P(-22, 541, 72), P(-50, 541, 72), .0125, 'cast_alu', 24, bevel=.001), cyl(P(48, 520, 57), P(70, 520, 62), .0135, 'cast_alu', 24, bevel=.001)]
 ext = fuse(ext); ROOM = Cast([(d, (c, [q - 5.5 for q in r])) for d, (c, r) in EX.q])      # keep the room inside free of what was built into it from outside
 def solid(d0, d1): return loft([[ROOM.pt(d, k) for k in range(NP)] for d in sorted({d0, d1} | {q[0] for q in ROOM.q if d0 < q[0] < d1})], 'cast_alu')
 room = solid(505, 566); cut(room, [Bx(0, 500, 74, 6, 30, 10, 'cast_alu', 0), R(546, 595, 15, 9.6, 'cast_alu', 0, RZ, 40, 1.2)]); fing = C(505, 532, 15.6, 'cast_alu', 0, RZ, 40); part('gb_extension', *[cut(o, [copy(room), copy(fing), Bx(37, 522, 70, 14, 50, 15.6, 'cast_alu', 0), solid(566, 733), cyl(P(-17, SG, DZ), P(5, SG, DZ), .0190, seg=48), cyl(P(-52, SG, DZ), P(-10, SG, DZ), .0128, seg=40), C(545, 592, 9.6, 'cast_alu', 0, RZ, 40), C(780, 815, 9.6, 'cast_alu', 0, RZ, 40), C(733, 750, 20.5, 'cast_alu', 0, 0, 48)]) if len(o.data.polygons) > 2000 else o for o in ext], smooth=40); [bpy.data.objects.remove(o) for o in (room, fing)]
 FT = [(-.034, 1.031), (.016, 1.037)]; zf = (.2505 - MAIN_Z) / MM; df = D(1.034)              # feet for the frame's rear plate
-br = [Bx(0, 716, -53, 56, 66, 4, 'cast_alu', 1.2), loft([[P(-34, d, z), P(28, d, z), P(28, d + 5, z), P(-34, d + 5, z)] for d, z in ((742, -53), (768, -74), (df - 13, zf + 4))], 'cast_alu')]
-br += [loft([[P(x + e, d, z) for d, z in ((690, -52), (748, -52), (df + 14, zf + 7), (df + 14, zf + 2), (df - 20, zf + 2))] for e in (0, 4)], 'cast_alu') for x in (-35, 25)] + [ring((x, y, .2590), (0, 0, 1), .0105, .0045, .012, 'cast_alu', 24, .001) for x, y in FT]
+br = [Bx(0, U(718), -53, 56, 66, 4, 'cast_alu', 1.2), loft([[P(-34, U(d), z), P(28, U(d), z), P(28, U(d + 5), z), P(-34, U(d + 5), z)] for d, z in ((742, -53), (768, -74), (df - 13, zf + 4))], 'cast_alu')]
+br += [loft([[P(x + e, U(d), z) for d, z in ((690, -52), (748, -52), (df + 14, zf + 7), (df + 14, zf + 2), (df - 20, zf + 2))] for e in (0, 4)], 'cast_alu') for x in (-35, 25)] + [ring((x, y, .2590), (0, 0, 1), .0105, .0045, .012, 'cast_alu', 24, .001) for x, y in FT]
 foot = Bx(-9, df, zf + 3.2, 78, 32, 6.4, 'cast_alu', 1.2); cut(foot, [cyl((x, y, .24), (x, y, .275), .0045) for x, y in FT]); part('gb_tail_bracket', foot, *br); part('gb_tail_bracket_bolts', *[bolt(P(x, d, -55), (0, 0, -1), .008, .018) for x, d in TB4])
 part('gb_tail_bush', R(TE - 78, TE - 20, 21.2, 19.25, 'brass', seg=64)); part('gb_output_seal', seal(TE - 16, TE - 5, 24.4, 19.15), L([(TE - 6, 25), (TE, 25), (TE, 21), (TE - 2, 19.3), (TE - 3.5, 20.5), (TE - 3.5, 23)], mat='rubber', seg=64, closed=True))
 part('gb_vent', cyl(P(4, 316, 78), P(4, 316, 93), .004, 'steel', 16, bevel=.0005), lathe([(0, 0), (0, .0062), (.003, .0076), (.009, .0076), (.0115, .006), (.012, 0)], P(4, 316, 90), (0, 0, 1), 20, 'steel'))
@@ -275,7 +279,7 @@ NO = 14.1 if D(FLYWHEEL_FACE_Y - .010) > 14.1 else D(FLYWHEEL_FACE_Y - .010)    
 part('gb_input_shaft', C(NO, 38.5, 7.5, b=1), L([(37, 0), (37, 7.4), (39, 9.6), (41, 9.6), (41, 0)]), teeth(FF + 4, 84, 22, 11.9, 10.5, 7, cham=1.5), C(41, 84, 8.6, 'steel'), L([(82, 0), (82, 9.5), (90, 9.8), (122, 10.4), (133, 14), (148, 14), (149, 15), (170, 15), (170.2, 19.5), (171, 20), (172, 20), (172, 0)], mat='steel_polished', seg=64),
      G(170.6, 190, 21, rp('in', 0), 13.2, 1, 90), L([(189.5, 20), (189.7, 21.4), (193.4, 21.4), (193.5, 30), (199.5, 31.4), (205, 30.6), (205, 26), (201, 25), (199.5, 13.2), (189.5, 13.2)], closed=True, seg=64), teeth(193.5, 199.5, 42, 38, 36, 29, pt='r'))
 part('gb_input_bearing', bearing(150, 169.5, 36, 15, 8)); part('gb_input_bearing_ring', snap(151, 1.8, 39.5, 34.5)); part('gb_input_ring', snap(148.6, 1.6, 18, 14.6)); part('gb_pilot_needles', needles(174, 196, 9.6, 13.1, 14))
-SE = D(1.050); S0 = D(.975)                                                              # splines for the sliding yoke, 24 teeth
+SE = D(1.0660); S0 = D(.975)                                                              # splines for the sliding yoke, 24 teeth
 part('gb_mainshaft', L([(174, 0), (174, 8.6), (175, 9.5), (199, 9.5), (200, 14), (209, 14), (209.5, 14.6), (222, 14.6), (222.5, 16), (258, 16), (258.5, 19.8), (261, 19.8), (261.2, 16), (290, 16), (291, 16.6), (315, 16.6), (316, 17.4), (369, 17.4), (370, 16.5), (401, 16.5), (402, 14.6), (428, 14.6), (429, 12.6), (482, 12.4), (486, 12.4), (487, 13.2), (560, 13), (625, 12.6), (632, 13.2), (654, 13.2), (655, 12.6), (S0 - 6, 12.4), (S0, 12.4), (S0, 0)], mat='steel_polished', seg=64),
      teeth(209, 222.5, 30, 16.4, 15, 8), teeth(291, 315, 32, 18.4, 16.8, 8), teeth(402, 420.5, 30, 16.2, 14.8, 8), teeth(S0 - 4, SE, 24, 13.9, 12.7, 8, cham=1.5), C(S0 - 5, SE, 10, 'steel'), L([(SE - .5, 0), (SE - .5, 12), (SE + 1, 10.8), (SE + 1, 0)]))
 def spin_gear(pid, key, d0, d1, dog0, dog1, rear, n, rt, bore, cav=None):
@@ -375,7 +379,7 @@ part('gb_turret_cover', cut(fuse([cv] + cvb)[0], [cyl(lk(-2), lk(60), .0054, seg
 part('gb_turret', tu, *bosses, *[tlug(x, b, 43, 57) for x, b in SB], *[tlug(x, b, 100, 118) for x, b in TL], TU.rib(0, 46, 96, 3, 4), lathe([(-.010, .0195), (-.010, .0245), (.0100, .0245), (.0100, .0195)], TH(0, 108), (0, 0, 1), 48, 'cast_alu', 'st', True))
 part('gb_turret_bridge', plate([(x * MM, b * MM) for x, b in round_poly([(-40, -54), (-22, -54), (-21, -39), (40, -39), (40, 38), (-21, 38), (-22, 54), (-40, 54)], [6, 6, 4, 7, 7, 4, 6, 6], 4)], .005, TH(0, 40.4), (1, 0, 0), (0, 1, 0), (), 'cast_alu', .001), loft([[P(-20, d, z), P(20, d, z), P(20, d, z + 5), P(-20, d, z + 5)] for d, z in ((770, 38.4), (790, 38), (DV - 20, 37.9))], 'cast_alu')); part('gb_turret_bolts', *[bolt(TH(x, 57, b), (0, 0, 1), .008, .018) for x, b in SB])
 part('gb_seat', zl(TH(0, BZ), ((-14.5, 13.5), (-14.5, 19.4), (6.5, 19.4), (6.5, 15.5), (4.5, 15.6), (0, 16.3), (-5, 15.6), (-9, 13.6)), 'natural_plastic', 48, True)); part('gb_wave_washer', tube([TH(17.5 * cos(a), BZ + 8.6 + .9 * sin(3 * a), 17.5 * sin(a)) for a in range(0, 360, 10)], .0011, 'steel', 8, closed=True))
-part('gb_lever_pins', cyl(TH(0, BZ, -13.6), TH(0, BZ, -32), .0028, 'steel', 20, bevel=.0005), cyl(TH(0, BZ, -30), TH(0, BZ, -33.5), .0048, 'steel', 20, bevel=.0006), cyl(TH(0, BZ, 13.6), TH(0, BZ, 23.8), .0028, 'steel', 20, bevel=.0005))
+part('gb_lever_pins', cyl(TH(0, BZ, -13.6), TH(0, BZ, -32), .0028, 'steel', 20, bevel=.0005), cyl(TH(0, BZ, -30), TH(0, BZ, -33.5), .0048, 'steel', 20, bevel=.0006))          # one screw from the front only, as in Mazda's section drawing and side photo
 KT = (SHIFT[2] - MAIN_Z) / MM - 14                                                       # end of the thread, inside the knob
 low = zl(TH(0, 0), [(BZ - 35.6, 0), (BZ - 35.2, 4), (BZ - 33.5, 6.4), (BZ - 30, 7), (BZ - 26.5, 6.2), (BZ - 22, 5.2), (BZ - 17, 6.4)] + [(BZ + 16 * sin(t), 16 * cos(t)) for t in range(-66, 61, 6)] + [(BZ + 15.5, 8), (BZ + 35, 8), (BZ + 36, 12), (BZ + 38.6, 12), (BZ + 39.6, 6.5), (BZ + 77, 6.5), (BZ + 77.6, 4.9), (BZ + 88, 4.9), (BZ + 89, 3.9), (BZ + 89, 0)], 'steel_polished')
 cut(low, [box(TH(0, BZ, sd * 14.5), (.0062, .006, .024), bevel=.001) for sd in (-1, 1)])      # two upright slots for the guide pins
@@ -435,7 +439,7 @@ for h, *g in (('gb_turret', 'gb_select_lock', 'gb_lever_bolts', 'gb_turret_bolts
               *[(f'gb_hub_{t}', f'gb_key_springs_{t}', f'gb_keys_{t}') for t in ('12', '34', '5r')], *[(f'gb_sleeve_{t}', f'gb_keys_{t}') for t in ('12', '34', '5r')], *[(f'gb_rail_{t}', f'gb_pins_{t}', f'gb_detent_ball_{t}', 'gb_interlock_pins', 'gb_interlock_rail_pin') for t in ('12', '34', '5r')], *[(f'gb_{q}_{t}', f'gb_pins_{t}') for q in ('fork', 'gate') for t in ('12', '34', '5r')],
               ('gb_rod', 'gb_rod_finger', 'gb_rod_cup'), ('gb_lever_boot', 'gb_lever_retainer', 'gb_lever_ring'), *([] if B6 else [('gb_gear2', 'gb_ring2_cone')]), ('gb_seat', 'gb_lever_pins'), *[(f'gb_{q}_{t}', f'gb_rail_{t}') for q in ('fork', 'gate') for t in ('12', '34', '5r')], ('gb_fork_boot', 'gb_fork'), ('gb_slave_boot', 'gb_slave_body', 'gb_slave_rod'), ('gb_release_collar', 'gb_fork_spring'), ('gb_line_bracket', 'gb_line_gearbox', 'gb_line_hose'),
               ('gb_turret_cover_gasket', 'gb_turret_bolts', 'gb_select_lock'), ('gb_tunnel_boot', 'gb_tunnel_boot_bolts', 'gb_lever')): carve(h, *g)
-clean('gb_mainshaft', 'gb_input_shaft', 'gb_countershaft', 'gb_rod_finger', 'gb_lever', 'gb_disc_plate')
-flush()
+clean('gb_gate_5r', 'gb_mainshaft', 'gb_input_shaft', 'gb_countershaft', 'gb_rod_finger', 'gb_lever', 'gb_disc_plate')
+SLIM.update({k: .6 for k in 'gb_case gb_extension gb_mid_housing gb_bearing_housing op_six_bell op_six_middle_case op_six_extension'.split()}); flush()
 if YEAR >= 1999: bpy.data.objects.remove(PARTS.pop('gb_speedo_sleeve'))      # the sensor stands in its hole
 export('gearbox')

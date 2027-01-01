@@ -11,7 +11,7 @@ const NEEDS = [['[data-t=lidsUp]', /^bd_lid_/], ['[data-m=fogs]', /^li_fog_/], [
 
 export async function loadYear(Q) {
   const [doc, list] = await Promise.all([J('car/parts.json?t=' + now()), J('car/years.json?t=' + now()).catch(() => ({base: [1996, 1997], years: {}}))]);
-  const y = +Q.get('year'), e = list.years[y], keys = doc.systems.map(s => s.k), L = !e ? [] : await Promise.all([...[...e.over].reverse(), y].map(q => J(`car/y${q}/index.json?v=${list.years[q].h}`)));          // the lowest layer first
+  const key = Q.get('year') || '', y = parseInt(key), e = list.years[key], keys = doc.systems.map(s => s.k), L = !e ? [] : await Promise.all([...[...e.over].reverse(), key].map(q => J(`car/y${q}/index.json?v=${list.years[q].h}`)));          // the lowest layer first
   const own = L.at(-1) || null, was = new Map(doc.parts.map(p => [p.i, p.b])), from = new Map(), TEXT = {};
   for (const l of L) {                                                          // the same sum as merge() in pack_years.py: changed pieces keep their place, new ones follow at the end
     if (l.base !== doc.v) console.warn(`${l.year} was packed over another state of the 1996-97 car: run pack_years.py again`);
@@ -24,9 +24,10 @@ export async function loadYear(Q) {
     return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}`, ...pick(l.sys[s.k]), ids} : {u: `car/${s.k}`, ...pick(s), ids})];
   }));
   for (const s of doc.systems) { const F = files.get(s.k), r = F.filter(f => f.lr).map(f => f.lr); s.bytes = F.reduce((n, f) => n + f.bytes, 0); s.lr = r.length ? r.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]) : undefined; }
-  const label = own ? String(y) : list.base.join('–').replace(/–19/, '–'), Y = own ? y : list.base[0];
+  const label = own ? own.label || key : list.base.join('–').replace(/–19/, '–'), Y = own ? y : list.base[0];
   const yr = {
-    y: Y, base: !own, doc, label, was, engine: {...BASE, ...own?.engine}, paints: own?.paints?.length ? own.paints : null, files: k => files.get(k),
+    y: Y, key: own ? key : String(Y), base: !own,          // y: the number of the year, for comparing; key: which car, `2004t` is the Mazdaspeed of 2004-05
+    doc, label, was, engine: {...BASE, ...own?.engine}, paints: own?.paints?.length ? own.paints : null, files: k => files.get(k),
     text: k => TEXT[k] ??= Promise.all([J(`car/text_${k}.json?v=${doc.systems[keys.indexOf(k)].th}`).catch(() => ({})), ...L.filter(l => l.sys[k]?.th).map(l => J(`car/y${l.year}/text_${k}.json?v=${l.sys[k].th}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
     /* how it comes apart; the middle lines of pipes for the explanations */
     apart: () => { const l = [...L].reverse().find(l => l.apart); return l ? J(`car/y${l.year}/apart.json?v=${l.apart}`) : doc.apart ? J('car/apart.json?v=' + doc.apart) : Promise.reject('no ways'); },
@@ -46,9 +47,9 @@ const CSS = `.yr{font:inherit;font-weight:700;border:1px solid #000;border-radiu
 .was{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s} .was.go{opacity:0}
 @media (max-width:899px){.yr{font-size:16px;min-height:44px;margin-right:7px} .dif summary{min-height:44px;display:flex;align-items:center} .dif h3 button{min-height:40px}}`;
 function start(yr, list, own, c) {
-  const $ = id => document.getElementById(id), {car, ID, P} = c, years = Object.keys(list.years).map(Number), base = list.base[0]; Object.assign(yr, {need: c.need, alone: c.alone}); if (!years.length) return; document.head.append(Object.assign(document.createElement('style'), {textContent: CSS}));
+  const $ = id => document.getElementById(id), {car, ID, P} = c, years = Object.keys(list.years), base = String(list.base[0]); Object.assign(yr, {need: c.need, alone: c.alone}); if (!years.length) return; document.head.append(Object.assign(document.createElement('style'), {textContent: CSS}));
   // picker
-  const h = document.querySelector('.top h1'), all = [...years, base].sort((a, b) => a - b); h.innerHTML = `<select class="yr" id="year" aria-label="Model year">${all.map(q => `<option value="${q}"${q === yr.y ? ' selected' : ''}>${q === base ? '1996–97' : q}</option>`).join('')}</select><span>Miata</span>`; $('year').onchange = e => go(+e.target.value);
+  const h = document.querySelector('.top h1'), all = [...years, base].sort((a, b) => parseInt(a) - parseInt(b) || a.length - b.length); h.innerHTML = `<select class="yr" id="year" aria-label="Model year">${all.map(q => `<option value="${q}"${q === yr.key ? ' selected' : ''}>${q === base ? '1996–97' : list.years[q].label || q}</option>`).join('')}</select><span>Miata</span>`; $('year').onchange = e => go(e.target.value);
   function go(q) {
     let pic = null; try { car.g.frame(true, car.ctl.target); pic = c.canvas.toDataURL('image/jpeg', .7); } catch {} const flat = c.cam.flat, o = c.save(), id = i => P[i]?.i, ids = l => l && [...l].map(id), {motor, ...ang} = o.ang;
     const st = {to_: q, ...o, ang, sel: o.sel >= 0 ? id(o.sel) : null, v: {...o.v, hide: ids(o.v.hide), only: ids(o.v.only)}, eye: o.eye.toArray(), to: o.to.toArray(), flat, paint: document.querySelector('#p-look [data-p][aria-pressed=true]')?.title, tab: c.app.dataset.tab, find: $('find').value, scroll: document.querySelector('.pages').scrollTop,
@@ -65,13 +66,13 @@ function start(yr, list, own, c) {
     // what is different
     const t = document.createElement('button'), page = document.createElement('div'), item = (d, k) => { const n = d.parts.length; return `<li><h3>${n ? `<button type="button" data-show="${k}">${esc(d.t)}</button>` : esc(d.t)}</h3><p>${esc(d.w)}</p><details><summary>${n ? `${n} part${n > 1 ? 's' : ''}, sources` : 'Sources'}</summary>${n ? `<div class="links">${d.parts.slice(0, 40).map(i => `<button type="button" class="mini" data-part="${i}">${esc(P[ID.get(i)].n)}</button>`).join('')}</div>` : ''}<ul>${d.src.map(([a, b]) => `<li>${b ? `<a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a>` : esc(a)}</li>`).join('')}${d.sure === 'one' ? '<li>Only one source.</li>' : ''}</ul></details></li>`; };
     const D = own.changes.map(d => ({...d, parts: d.parts.filter(i => ID.has(i))})), part = o => D.map((d, k) => !!d.opt === o ? item(d, k) : '').join('');
-    Object.assign(t, {type: 'button', id: 't-year', textContent: yr.y}); t.dataset.tab = 'year'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', false); $('tabs').prepend(t); page.className = 'page'; page.id = 'p-year'; page.hidden = true; document.querySelector('.pages').prepend(page);
+    Object.assign(t, {type: 'button', id: 't-year', textContent: own.label ? 'Turbo' : yr.y}); t.dataset.tab = 'year'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', false); $('tabs').prepend(t); page.className = 'page'; page.id = 'p-year'; page.hidden = true; document.querySelector('.pages').prepend(page);
     page.innerHTML = `<p>${esc(own.sum)}</p><h2>Different from 1996–97</h2><ul class="dif">${part(false)}</ul>${D.some(d => d.opt) ? `<h2>Options</h2><ul class="dif">${part(true)}</ul>` : ''}`;
     page.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.part) { const i = ID.get(b.dataset.part); c.reveal([i]); await car.select(i); c.focus([i]); return; } const l = D[b.dataset.show].parts.map(i => ID.get(i)); await c.need(l); c.alone(l); if (l.length === 1) await car.select(l[0]); c.focus(l); };
   }
   const paint = n => document.querySelector(`#p-look [data-p][title="${n}"]`)?.click(); if (yr.paints && yr.paints[0][0] !== 'Classic Red') paint(yr.paints[0][0]);
   // the view from before
-  let o = null; try { o = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); } catch {} if (!o || o.to_ !== yr.y) { if (own && !new URLSearchParams(location.search).has('part')) c.tab('year'); return; }
+  let o = null; try { o = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); } catch {} if (!o || o.to_ !== yr.key) { if (own && !new URLSearchParams(location.search).has('part')) c.tab('year'); return; }
   const V = a => c.cam.position.clone().fromArray(a), idx = l => l && l.map(i => ID.get(i)).filter(i => i !== undefined), only = idx(o.v.only), sel = o.sel && ID.has(o.sel) ? ID.get(o.sel) : -1; let img = null;
   if (o.pic) { img = Object.assign(new Image(), {src: o.pic, className: 'was', alt: ''}); c.stage.append(img); const off = () => { img?.classList.add('go'); const x = img; img = null; setTimeout(() => x?.remove(), 400); }; for (const k of ['pointerdown', 'wheel']) c.stage.addEventListener(k, off, {once: true, passive: true}); const t0 = performance.now(), look = setInterval(() => { const out = ['body', 'glass', 'lights', 'brakes'], plain = o.v.view === 'car' && !only && !o.cut && !o.apart && o.v.skin === 'solid'; if (!img || car.ready || performance.now() - t0 > 30000 || plain && yr.doc.systems.every(s => !out.includes(s.k) || s.state === 2)) { clearInterval(look); setTimeout(off, 250); } }, 150); }
   c.restore({...o, cut: null, ang: {...car.ang, ...o.ang}, v: {...o.v, hide: new Set(idx(o.v.hide)), only: only?.length ? new Set(only) : null}, sel, eye: V(o.eye), to: V(o.to)});

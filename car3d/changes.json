@@ -3144,6 +3144,7 @@
     "bd_wing_f_r",
     "bd_bumper_cover_f",
     "bd_nose_shield",
+    "bd_nose_retainer",
     "bd_mouth_post_l",
     "bd_mouth_post_r",
     "bd_mouth_grille",
@@ -3284,6 +3285,7 @@
    "parts": [
     "bd_bumper_cover_f",
     "bd_nose_shield",
+    "bd_nose_retainer",
     "bd_mouth_post_l",
     "bd_mouth_post_r",
     "bd_mouth_grille",
@@ -6713,6 +6715,97 @@
     ]
    ],
    "sure": "maker"
+  },
+  {
+   "id": "ca-radio-large",
+   "years": [
+    2001,
+    2005
+   ],
+   "t": "One large radio",
+   "w": "With the better sound system a single unit fills both slots. Silver from 2004, with a changer for six discs.",
+   "parts": [
+    "ca_radio",
+    "ca_radio_display",
+    "ca_radio_knob",
+    "ca_radio_knob_tune",
+    "ca_radio_buttons",
+    "ca_cd_player"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 7-2001",
+     "https://archive.org/details/2002-mazda-miata-brochure.-usa-7-2001.-part-no.-9999-92-0105-02-0"
+    ],
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-silver",
+   "years": [
+    2004,
+    2005
+   ],
+   "turbo": false,
+   "t": "Silver center panel",
+   "w": "Panel, radio and heater plate in silver, and silver rings round the vents.",
+   "parts": [
+    "ca_centre_panel",
+    "ca_heater_panel",
+    "ca_radio",
+    "ca_radio_buttons",
+    "ca_vent_l",
+    "ca_vent_r",
+    "ca_vent_cl",
+    "ca_vent_cr"
+   ],
+   "src": [
+    [
+     "Mazda US brochure 8-2003",
+     "https://archive.org/details/2004-mazda-miata-mx-5-brochure-page-0001"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "ca-interior-turbo",
+   "years": [
+    2004,
+    2005
+   ],
+   "turbo": true,
+   "t": "Own cabin trim",
+   "w": "A woven pattern on the center panel, red seams on wheel, gear knob and brake lever, and the name on the rev counter.",
+   "parts": [
+    "ca_centre_panel",
+    "ca_heater_panel",
+    "ca_radio",
+    "ca_radio_buttons",
+    "ca_vent_l",
+    "ca_vent_r",
+    "ca_vent_cl",
+    "ca_vent_cr",
+    "ca_wheel_stitching",
+    "ca_shift_knob",
+    "ca_tach",
+    "br_pb_grip"
+   ],
+   "src": [
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
   },
   {
    "id": "ca-dial-rings",

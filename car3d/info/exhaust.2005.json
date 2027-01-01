@@ -4,7 +4,8 @@
   2005
  ],
  "drop": [
-  "ex_cdcv"
+  "ex_cdcv",
+  "ex_tank_pressure_sensor"
  ],
  "parts": {
   "ex_leak_pump": {
@@ -106,6 +107,24 @@
     "ex_evap_filter_lid",
     "ex_hose_cdcv_filter",
     "ex_hose_filter_chamber"
+   ]
+  },
+  "ex_tpcv": {
+   "name": "Tank pressure control valve",
+   "group": "Fuel vapour",
+   "what": "Round plastic valve on top of the tank with two hose ends.",
+   "how": "It keeps a slight pressure in the tank, so the fuel gives off less vapour. Above that pressure it lets vapour go to the charcoal canister. When the fuel cools and shrinks, it opens the other way and lets air back in.",
+   "off": [
+    0,
+    -0.19,
+    0.982
+   ],
+   "step": 3,
+   "sure": "photos",
+   "with": [
+    "ex_vapor_valve",
+    "ex_hose_vapor",
+    "ex_hose_evap_tank"
    ]
   }
  }

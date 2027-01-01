@@ -632,7 +632,7 @@
    "name": "Alternator pulley",
    "group": "Alternator",
    "what": "Small grooved steel wheel at the front of the alternator, on the car's right side of the engine.",
-   "how": "The belt turns it about twice as fast as the crank, because it is half as large. So the alternator charges already at idle.",
+   "how": "The belt turns it a little more than twice as fast as the crank, because it is less than half as large. So the alternator charges already at idle.",
    "specs": [
     [
      "Grooves",
@@ -643,16 +643,16 @@
    "anim": {
     "k": "spin",
     "of": "crank",
-    "ratio": 1.9851,
+    "ratio": 2.194,
     "axis": [
      0,
      1,
      0
     ],
     "at": [
-     -0.1752,
+     -0.1648,
      0,
-     0.4289
+     0.439
     ]
    },
    "with": [
@@ -1642,7 +1642,7 @@
    "anim": {
     "k": "spin",
     "of": "crank",
-    "ratio": 1.1028,
+    "ratio": 1.0779,
     "axis": [
      0,
      1,
@@ -2044,7 +2044,7 @@
    "anim": {
     "k": "spin",
     "of": "crank",
-    "ratio": 1.0902,
+    "ratio": 1.0656,
     "axis": [
      0,
      1,
@@ -2053,7 +2053,7 @@
     "at": [
      0.164,
      0,
-     0.4871
+     0.4894
     ]
    },
    "with": [

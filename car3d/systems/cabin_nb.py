@@ -2,6 +2,30 @@
    Dashboard: thirteen photos of stock dashboards (eight of one taken out, five in cars) solved together for their cameras and 26 common points; the fixing windows at the ends and the steering wheel give the scale.
    Points meet within 3 to 6 mm. Panels, cluster, radio and console: single photos of the loose parts, straightened with known sizes (radio front 188 mm wide)."""
 # --- upper dash: rows (y, z) from the windscreen to the lower edge, every .05 of b; the same on both sides
+import os as _os
+TURBO = bool(_os.environ.get('CAR_TURBO')); SILVER = YEAR >= 2004                     # silver centre from 2004; the Mazdaspeed has a woven pattern on its frame instead
+SV, INK = ('wheel_silver', 'black_paint') if SILVER else ('black_plastic', 'gauge_mark'); FR_ = 'steel_dark' if TURBO else SV
+def weave(at, inside, a0, b0, a1, b1, face, p=.0017, l=.0023, w=.00062, mt='zinc'):
+    """Basket pattern: short strokes, each square to its neighbours. at(a, b) -> point on the surface, inside(a, b) -> bool, face: direction it is seen from."""
+    vs, fs = [], []; na, nb_ = int((a1 - a0) / p), int((b1 - b0) / p)
+    for i in range(na + 1):
+        for j in range(nb_ + 1):
+            a, b = a0 + i * p, b0 + j * p; k = 1 if (i + j) % 2 else -1; h = l / 2 * math.sqrt(.5); u = w / 2 * math.sqrt(.5); q = [(a - h + u * k, b - k * h - u), (a + h + u * k, b + k * h - u), (a + h - u * k, b + k * h + u), (a - h - u * k, b - k * h + u)]
+            if not all(inside(x, y) for x, y in q): continue
+            P = [at(x, y) for x, y in q]; n = (P[1] - P[0]).cross(P[2] - P[1]); P = P if n.dot(face) > 0 else P[::-1]; fs.append(tuple(range(len(vs), len(vs) + 4))); vs += P
+    return new('wv', vs, fs, mt)
+def face_out(o):
+    """Turns the skin of a closed piece outwards by the sign of its volume."""
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if sum(g.verts[0].co.dot(g.verts[i].co.cross(g.verts[i + 1].co)) for g in bm.faces for i in range(1, len(g.verts) - 1)) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(o.data); bm.free(); return o
+def in_poly(P, a, b): return sum((p[1] > b) != (q[1] > b) and a < (q[0] - p[0]) * (b - p[1]) / (q[1] - p[1]) + p[0] for p, q in zip(P, [*P[1:], P[0]])) % 2 == 1
+def rim_dist(P):
+    A = np.array([p[:2] for p in P], float); B = np.roll(A, -1, 0); D = B - A; L2 = (D * D).sum(1) + 1e-18
+    def f(a, b): q = np.array((a, b)); t = np.clip(((q - A) * D).sum(1) / L2, 0, 1); return float(np.sqrt(((A + D * t[:, None] - q) ** 2).sum(1)).min())
+    return f
+def vring(F):                                                      # silver ring that lies on the collar of a round vent
+    r = .0355; return [F.lathe([(.0006, r + .0004), (.0020, r + .0004), (.0040, r - .0010), (.0047, r - .0032), (.0037, r - .0060), (.0016, r - .0074), (.0006, r - .0066), (.0028, r - .0056), (.0037, r - .0032), (.0030, r - .0014), (.0010, r - .0003)], material='wheel_silver', closed=True, seg=64)] if SILVER else []
 YF = lambda x: .528 + .235 * (abs(x) / .66) ** 1.9
 PADN = [
     (.000, [(.529, .8430), (.531, .8535), (.583, .8640), (.670, .8710), (.760, .8700), (.835, .8590), (.888, .8385), (.924, .8080), (.9405, .7700), (.9400, .7225)]),
@@ -82,7 +106,7 @@ def dash_pad():
     dots = []
     for k, h in zip(('l', 'r', 'cl', 'cr'), vh):
         for r in (.0386, .0399, .0412, .0425, .0438, .0451, .0464, .0477, .0492, .0510, .0535, .0570, .0610, *((.0650, .0690, .0735, .0785, .0835) if k in 'lr' else ())): dots += onto(S, VF(k), circ(r, n=int(r * (1500 if r < .05 else 1100))), VENT[k][0][0], .34)
-    for r in (.0225, .0240, .0260, .0285, .0315): dots += onto(S, HZ, circ(r, n=int(r * 1100)), 0, .37)
+    for r in (.0222, .0232, .0242, .0252, .0263, .0276, .0290, .0305, .0320, .0335): dots += onto(S, HZ, circ(r, n=int(r * 2600)), 0, .37)
     keep = lambda p: abs(p[0]) < XE - .001 and p[1] < .449
     ends = [sx * (.606 + (XE - .606) * math.sin(math.radians(a))) for sx in (1, -1) for a in range(8, 90, 9)]
     pad = bent(out, [bag_ol(.0014)] + slots + vh + [dem_ol(sx, .0014) for sx in (1, -1)], S, .0045, -.00225, .0150, .0110, .0014, ends, dots=[p for p in dots if keep(p)])
@@ -128,6 +152,7 @@ def g_dash():
         ol = [(.0, .0015), (.12, .0015), (.12, zb), (0, zb)]
         o.append(bent(ccw(ol), ho, G, th, d0, .008, .009, .001))
         o.append(bent(ccw([(.004, -.0030), (.118, -.0030), (.118, .0140), (.004, .0140)]), [], G, .0012, -.0052, .008, .009, .0003))
+        o.append(fix_normals(loft([[p + V((0, y, z)) for y, z in ((.0006, .0002), (-.0030, -.0026), (-.0240, -.0036), (-.0240, -.0048), (-.0030, -.0040), (.0006, -.0012))] for p in (V(G(.017 + .101 * k / 12, -.0030, -.0052)) for k in range(13))], B_, 'fu')))
         zs = [.7190 - .0125 * k for k in range(19)]; o.append(loft([[V((sx * (XW(z) + .0006 + a), YL(z) - .0012 + .030 * ss((.535 - z) / .050) + y, z)) for a, y in ((0, 0), (.0018, 0), (.0018, -.0200), (0, -.0200))] for z in zs], B_))      # its inner edge, turned in beside the frame
         if sx < 0: o.append(slab_on(L, ccw([(-.1960, .004), (-.1800, .004), (-.1800, .130), (-.1960, .130)]), .0012, -.0050, c=.0003))
     for sx in (1, -1):
@@ -135,7 +160,7 @@ def g_dash():
         ws = [round_poly([(q * y, z) for y, z in W_], .003, 3) for W_ in WINS]; o.append(F.plate(ol, .003, -.0015, B_, ws, .0008))
         for k, W_ in enumerate(WINS):
             m = (sum(p[0] for p in W_) / 4, sum(p[1] for p in W_) / 4); g = lambda e: [(q * (y - math.copysign(e, y - m[0])), z - math.copysign(e, z - m[1])) for y, z in W_]
-            part(f"ca_dash_side_cover_{'l' if sx > 0 else 'r'}{k + 1}", F.plate(round_poly(g(.0006), .003, 3), .003, .0008, B_, bevel=.001), F.plate(round_poly(g(.004), .002, 2), .010, -.005, B_, [round_poly(g(.006), .001, 1)], .0003))
+            part(f"ca_dash_side_cover_{'l' if sx > 0 else 'r'}{k + 1}", F.plate(round_poly(g(.0006), .003, 3), .003, -.0030, B_, bevel=.001), F.plate(round_poly(g(.004), .002, 2), .007, .0010, B_, [round_poly(g(.006), .001, 1)], .0003))
     part('ca_dash_lower', *o)
     # cover below the column, with its raised middle and the two screws; a steel plate behind it takes the driver's knees
     hump = lambda x, b: .0150 * (1 - ss((abs(x - .346) - .052) / .030)) * (1 - ss((b - .150) / .075))
@@ -147,7 +172,7 @@ def g_dash():
 WINS = [[(.7520, .7240), (.7980, .7370), (.8090, .7120), (.7610, .7000)], [(.7440, .6000), (.7950, .6140), (.8050, .5910), (.7540, .5780)]]
 
 def g_duct():
-    for k, t in (('l', 6), ('r', 40), ('cl', 8), ('cr', 45)): part('ca_vent_' + k, eyeball(VF(k), t))
+    for k, t in (('l', 6), ('r', 40), ('cl', 42), ('cr', 45)): part('ca_vent_' + k, eyeball(VF(k), t), *vring(VF(k)))
     pb = B_
     for sx, n_ in ((1, 'l'), (-1, 'r')):
         n0 = (S(sx * .5905, .222, 1) - S(sx * .5905, .222)).normalized(); Sd = lambda x, b, d=0: S(x, b) + n0 * d      # straight in, square to the nozzle's middle
@@ -184,18 +209,24 @@ def frame_foot():
     Y = sorted({.9770, .9800, .9850, .9900, .9950, 1.0000, 1.1650, 1.1700, 1.1745, 1.1775, 1.1795, 1.1808} | {round(1.010 + .0125 * k, 4) for k in range(12)}); L_ = []
     for y in Y:
         w, x0, z = table(FHW, y)[0], FX(y), FZ(y); q = .0026; L_.append([V((x0 + s * (w - a), y, z - c)) for s in (1,) for a, c in ((.0022, .0060), (0, .0060), (0, q), (q * .3, q * .3), (q, 0))] + [V((x0 + (w - q) * t, y, z)) for t in (.6, .2, -.2, -.6)] + [V((x0 - (w - a), y, z - c)) for a, c in ((q, 0), (q * .3, q * .3), (0, q), (0, .0060), (.0022, .0060), (.0022, .0024))] + [V((x0 + (w - .0022) * t, y, z - .0024)) for t in (-.6, -.2, .2, .6)] + [V((x0 + w - .0022, y, z - .0024))])
-    f = loft(L_, B_); return neat(f, lambda e: [loft([[V((x, y, z)) for x, y in BTN(.0040 + e)] for z in (.49, .56)], B_)])
+    f = loft(L_, FR_); return neat(f, lambda e: [loft([[V((x, y, z)) for x, y in BTN(.0040 + e)] for z in (.49, .56)], FR_)])
 LIT = (.0685, -.0208); SLOT = (-.0885, -.0335, .0400, -.0062)
 def g_centre():
     q = .0085; op = rr(-.0941, .0004, .0941, .1741, .0022, 3); ho = [op, rr(*SLOT, .0070, 5), circ(.0148, *LIT, 40)]; A = [0, 18, 36, 54, 72, 90]
     ed = [(frame_outline(-q * (1 - math.sin(math.radians(t)))), -q * (1 - math.cos(math.radians(t)))) for t in A]; T_ = .0024
-    o = [N.plate(frame_outline(-q), T_, -T_ / 2, B_, ho, .0007, 2)]
+    o = [N.plate(frame_outline(-q), T_, -T_ / 2, FR_, ho, .0007, 2)]
     # rounded rim that runs back into the dash, with a wall of its own
-    o.append(loft([[N.p(a, b, d) for a, b in ol] for ol, d in ed + [(frame_outline(-.0004), -.0240), (frame_outline(-.0004 - T_), -.0240)] + [(offp(ol, -T_ * math.sin(math.radians(t))), d - T_ * math.cos(math.radians(t))) for (ol, d), t in list(zip(ed, A))[::-1]]], B_, 'rim', False, True))
-    o.append(loft([[N.p(a, b, d) for a, b in rr(-.0941 - e, .0004 - e, .0941 + e, .1741 + e, .0022 + e, 3)] for e, d in ((0, -.0008), (0, -.0150), (.0018, -.0150), (.0018, -.0008))], B_, 'in', False, True))
-    o.append(loft([[N.p(a, b, d) for a, b in rr(SLOT[0] + e, SLOT[1] + e, SLOT[2] - e, SLOT[3] - e, .0070 - e, 5)] for e, d in ((-.0016, -.0008), (0, -.0004), (.0012, -.0075), (.0045, -.0080), (.0045, -.0098), (-.0016, -.0098))], B_, 'sl', False, True))
+    o.append(loft([[N.p(a, b, d) for a, b in ol] for ol, d in ed + [(frame_outline(-.0004), -.0240), (frame_outline(-.0004 - T_), -.0240)] + [(offp(ol, -T_ * math.sin(math.radians(t))), d - T_ * math.cos(math.radians(t))) for (ol, d), t in list(zip(ed, A))[::-1]]], FR_, 'rim', False, True))
+    o.append(loft([[N.p(a, b, d) for a, b in rr(-.0941 - e, .0004 - e, .0941 + e, .1741 + e, .0022 + e, 3)] for e, d in ((0, -.0008), (0, -.0150), (.0018, -.0150), (.0018, -.0008))], FR_, 'in', False, True))
+    o.append(loft([[N.p(a, b, d) for a, b in rr(SLOT[0] + e, SLOT[1] + e, SLOT[2] - e, SLOT[3] - e, .0070 - e, 5)] for e, d in ((-.0016, -.0008), (0, -.0004), (.0012, -.0075), (.0045, -.0080), (.0045, -.0098), (-.0016, -.0098))], FR_, 'sl', False, True))
+    fo = [[N.p(a, b, d) for d in (-.0262, -.0276)] for a, b in frame_outline(-.0040) if b > .020]; fa = [[N.p(a, b, d) for d in (-.0276, -.0262)] for (a, b), (_, b_) in zip(frame_outline(.0080), frame_outline(-.0040)) if b_ > .020]; fj_ = fix_normals(loft([p + q_ for p, q_ in zip(fo, fa)], B_, 'fj'))
+    o.append(fj_)
     for s in (-1, 1): o += [N.plate(rr(s * .0535 - .0110, -.0690, s * .0535 + .0110, -.0400, .0015, 2), .0020, -.0200, B_, [(s * .0535, -.0585, .0030)], .0004)] + [box(N.p(s * .0535 + t * .0104, -.0455, -.0130), (.0016, .0120, .0150), B_, .0004, rot=Matrix.Rotation(math.radians(10), 3, 'X')) for t in (-1, 1)]
     for a, b, w, h in ((-.047, .1800, .0130, .0050), (.047, .1800, .0130, .0050), (-.0990, .1350, .0040, .0140), (.0990, .1350, .0040, .0140), (-.0975, .0300, .0040, .0140), (.0975, .0300, .0040, .0140)): o.append(N.plate(rr(a - w / 2, b - h / 2, a + w / 2, b + h / 2, .0008, 2), .0170, -.0270, B_, bevel=.0005))      # spring clips
+    if TURBO:
+        ol = frame_outline(0); di = rim_dist(ol); sl_ = rr(SLOT[0] - .0016, SLOT[1] - .0016, SLOT[2] + .0016, SLOT[3] + .0016, .0086, 5); up = lambda e_: -q * (1 - math.sqrt(max(0, 1 - (1 - min(1, e_ / q)) ** 2)))
+        o.append(weave(lambda a, b: N.p(a, b, up(di(a, b)) + .00015), lambda a, b: in_poly(ol, a, b) and di(a, b) > .0016 and not (-.0949 < a < .0949 and -.0004 < b < .1749) and not in_poly(sl_, a, b) and math.hypot(a - LIT[0], b - LIT[1]) > .0156, -.12, -.06, .12, .20, N.w))
+        bt = BTN(.0048); wy = lambda y: table(FHW, y)[0]; o.append(weave(lambda x, y: V((x, y, FZ(y) + .00015)), lambda x, y: .9785 < y < 1.1795 and abs(x - FX(y)) < wy(y) - .0030 and not in_poly(bt, x, y), -.11, .975, .11, 1.182, V((0, 0, 1))))
     part('ca_centre_panel', *o, frame_foot())
     part('ca_centre_panel_screws', *[screw(N.p(s * .0535, -.0585, -.0188), N.w, .0042, .014, 'zinc_yellow') for s in (-1, 1)])
     # orange ring of the lighter, its socket and the lighter
@@ -203,8 +234,8 @@ def g_centre():
     part('ca_lighter_socket', F.lathe([(-.050, .0112), (-.0035, .0112), (-.0012, .0124), (-.0012, .0106), (-.0040, .0102), (-.050, .0102)], material='steel_polished', closed=True, seg=40), F.lathe([(-.0480, .0088), (-.0480, .0100), (-.0440, .0100), (-.0440, .0088)], material='natural_plastic', closed=True), F.cyl(0, 0, -.0570, -.0490, .0110, B_, 24), F.cyl(0, 0, -.0630, -.0570, .006, 'brass', 18), F.lathe([(-.034, .0114), (-.0200, .0124), (-.0200, .0114), (-.034, .0113)], material='natural_plastic', closed=True))
     part('ca_lighter', F.lathe([(-.036, .0088), (-.004, .0094), (-.0035, .0097), (.0040, .0097), (.0052, .0112), (.0120, .0116), (.0142, .0106), (.0150, .0070), (.0151, 0)], material=B_, seg=44), F.lathe([(-.0420, .0085), (-.036, .0088), (-.024, .0090), (-.024, .0080), (-.0420, .0076)], material='steel', closed=True, seg=36), *[tube([F.p(math.cos(t) * r, math.sin(t) * r, -.0412) for t, r in ((k * TAU / 14, .0010 + k * .00012) for k in range(54))], .0004, 'copper', 5)], F.lines([[(-.5, 0), (.35, 0)], [(-.5, .14), (.35, .14)], [(-.5, 0), (-.5, .14)], [(.35, 0), (.35, .14)], [(.5, .05), (.42, .25), (.55, .42)]], 0, 0, .0152, .010, .0006))
     # hazard switch
-    part('ca_switch_hazard', HZ.lathe([(-.0060, .0193), (.0010, .0203), (.0040, .0200), (.0046, .0186), (.0020, .0150), (-.0040, .0128), (-.0060, .0128)], material=B_, closed=True, seg=48), HZ.lathe([(-.0140, .0118), (.0010, .0118), (.0024, .0110), (.0026, .0090), (.0018, 0)], material=G_, seg=40), HZ.lines(I_HAZ, 0, -.0004, .0028, .0085, .0011, 'lens_red'), HZ.plate(rr(-.0110, -.0110, .0110, .0110, .002), .0280, -.0200, B_, bevel=.0008), plug(HZ.p(0, 0, -.0400), -HZ.w, HZ.v, .018, .012, .012, 6))
-    airbag_switch(); heater(); radio_nb()
+    part('ca_switch_hazard', HZ.lathe([(-.0098, .0160), (-.0098, .0252), (-.0086, .0252), (-.0086, .0160)], material=B_, closed=True, seg=48), HZ.lathe([(-.0060, .0193), (.0010, .0203), (.0040, .0200), (.0046, .0186), (.0020, .0150), (-.0040, .0128), (-.0060, .0128)], material=B_, closed=True, seg=48), HZ.lathe([(-.0140, .0118), (.0010, .0118), (.0024, .0110), (.0026, .0090), (.0018, 0)], material=G_, seg=40), HZ.lines(I_HAZ, 0, -.0004, .0028, .0085, .0011, 'lens_red'), HZ.plate(rr(-.0110, -.0110, .0110, .0110, .002), .0280, -.0200, B_, bevel=.0008), plug(HZ.p(0, 0, -.0400), -HZ.w, HZ.v, .018, .012, .012, 6))
+    airbag_switch(); heater(); radio_dd() if YEAR >= 2001 else radio_nb()
 def airbag_switch():
     """Key switch and lamp for the passenger's air bag, a plate in the lower slot."""
     d = -.0088; a0, b0, a1, b1 = SLOT; F = N; K_ = (a0 + .0400, (b0 + b1) / 2 - .0006); L_ = (a0 + .0640, (b0 + b1) / 2 + .0002)
@@ -214,7 +245,7 @@ def airbag_switch():
 def heater():
     F = N; H = .0580; f = -.0030; TC, FC, MC = (-.0628, .0288), (0, .0363), (.0645, .0290); BT = {'ac': (-.0270, .0170), 'defrost': (.0275, .0163)}
     holes = [circ(.0108, *TC, 40), circ(.0082, *FC, 32), circ(.0108, *MC, 40), rr(-.0295, .0060, .0268, .0106, .0020, 4)] + [rr(a - w / 2, .0366, a + w / 2, .0538, .0040, 4) for a, w in BT.values()]
-    o = [F.plate(rr(-.0937, .0006, .0937, H - .0004, .0012, 2), .0026, f - .0013, B_, holes, .0006), F.plate(rr(-.0925, .0014, .0925, H - .0012, .0012, 2), .0120, f - .0084, B_, [rr(-.0905, .0034, .0905, H - .0032, .001, 1)], .0004)]
+    o = [F.plate(rr(-.0937, .0006, .0937, H - .0004, .0012, 2), .0026, f - .0013, SV, holes, .0006), *[F.plate(circ(r, *c, 72), .0003, f + .00005, B_, [circ(h, *c, 40)], 0, 1) for c, r, h in ((TC, .0247, .0108), (FC, .0166, .0082), (MC, .0251, .0108)) if SILVER], F.plate(rr(-.0925, .0014, .0925, H - .0012, .0012, 2), .0120, f - .0084, B_, [rr(-.0905, .0034, .0905, H - .0032, .001, 1)], .0004)]
     for c, r in ((TC, .0247), (FC, .0166), (MC, .0251)): o.append(F.lathe([(0, r + .0007), (.0008, r + .0004), (.0008, r - .0004), (.0002, r - .0010), (0, r - .0010)], *c, f, B_, 72, True))
     for a, w in BT.values(): o.append(F.plate(rr(a - w / 2, .0202, a + w / 2, .0364, .0040, 4), .0006, f + .0002, B_, bevel=.0002))
     o.append(F.plate(rr(-.0404, .0022, .0412, .0147, .0045, 5), .0006, f + .0002, B_, [rr(-.0300, .0055, .0273, .0111, .0022, 4)], .0002))
@@ -252,6 +283,36 @@ def key_(F, o, a, b, w, h, t, d, z=.0026, t2=None, r=.0016):
 def tri_(F, o, a, b, k, d, bar=False): o.append(F.quads([[(a - k, b), (a + k, b), (a, b + k * 1.1)]] + ([[(a - abs(k), b - abs(k) * .8), (a + abs(k), b - abs(k) * .8), (a + abs(k), b - abs(k) * .35), (a - abs(k), b - abs(k) * .35)]] if bar else []), d))
 def unit_(F, b0, b1, holes, deep, d=-.0030):
     return [F.plate(rr(-.0937, b0 + .0003, .0937, b1 - .0003, .0014, 2), .0030, d - .0015, B_, holes, .0006), F.plate(rr(-.0890, b0 + .0022, .0890, b1 - .0022, .001, 1), .0120, d - .0088, B_, [rr(-.0870, b0 + .0042, .0870, b1 - .0042, .001, 1)], .0004), F.plate(rr(-.0890, b0 + .0032, .0890, b1 - .0032, .001, 1), deep, d - .0150 - deep / 2, 'steel', bevel=.0005, seg=1)]
+def radio_dd():
+    """The large single unit of the better sound system, 2001-05: black, silver from 2004. Sizes from a straight photo of the front, 188 x 116 mm."""
+    F, d = N, -.0030; b0, b1 = .0580, .1740; y = lambda v: b1 - v; SL = rr(-.0600, y(.0247), .0662, y(.0200), .0008, 2); KN = {'vol': (-.0640, y(.0965)), 'tune': (.0640, y(.0965))}; KM = SV if SILVER else G_; GT = 'gauge_mark'
+    o = [F.plate(rr(-.0937, b0 + .0003, .0937, b1 - .0003, .0014, 2), .0030, d - .0015, SV, [SL] + [circ(.0060, *c, 28) for c in KN.values()], .0006)]
+    for u, v, e_ in ((b0, .1160, .1400), (.1160, b1, .1500)): o += [F.plate(rr(-.0890, u + .0022, .0890, v - .0022, .001, 1), .0120, d - .0088, B_, [rr(-.0870, u + .0042, .0870, v - .0042, .001, 1)], .0004), F.plate(rr(-.0890, u + .0012, .0890, v - .0012, .001, 1), e_, d - .0150 - e_ / 2, 'steel', bevel=.0005, seg=1)]
+    def tile(P, h, mt, r=.0012): return F.plate(round_poly(ccw([(a, y(v)) for a, v in P]), r, 3), .0034, d + h - .0017, mt, bevel=.0005)
+    def box4(a0, v0, a1, v1): return [(a0, v0), (a1, v0), (a1, v1), (a0, v1)]
+    tx = lambda t, a, v, z, h, m=INK, al='CENTER': F.text(t, a, y(v), z, d + h + .0001, m, 0, al)
+    chev = lambda a, v, k, h, m=INK: F.lines([[(-1, 0), (0, .5), (1, 0)]], a, y(v), d + h + .0001, k, .0006, m)
+    # blocks of the front, a hair proud, so that the joints between them show
+    o += [tile(box4(-.0832, .0040, -.0634, .0300), .0005, SV), tile(box4(.0718, .0040, .0832, .0300), .0005, SV), tile([(-.0505, .0752), (.0505, .0752), (.0405, .1120), (-.0405, .1120)], .0008, SV, .0014), tile([(-.0610, .0300), (.0610, .0300), (.0545, .0604), (-.0545, .0604)], .0012, 'black_plastic_gloss')]
+    o += [loft([[F.p(a, b, e_) for a, b in rr(-.0600 - e, y(.0247) - e, .0662 + e, y(.0200) + e, .0008 + e, 2)] for e_, e in ((d + .0002, .0022), (d + .0002, .0002), (d - .0140, 0), (d - .0140, .0012), (d - .0014, .0014))], B_, 'sl', False, True)]
+    o += [tile(box4(s * .0675 - .0135, .0640, s * .0675 + .0135, .0762), .0006, B_) for s in (-1, 1)] + [tx('VOL', -.0675, .0692, .0034, .0006, GT), tx('PUSH POWER', -.0675, .0738, .0026, .0006, GT), tx('TUNE', .0675, .0692, .0034, .0006, GT), tx('PUSH AUDIO CONT.', .0675, .0738, .0022, .0006, GT)]
+    o += [tx('DISC IN', -.0720, .0140, .0022, .0005, al='CENTER'), F.lathe([(0, .0007), (.0003, .0006), (.0003, 0)], -.0785, y(.0136), d + .0005, B_ if SILVER else G_, 12), tx('disc', -.0733, .0088, .0046, .0005), tx('BOSE', 0, .0352, .0044, .0012, GT), tx('Multi-Function Audio System', 0, .1040, .0040, .0008)]
+    part('ca_radio', *o, plug(F.p(.040, .1450, d - .1720), -F.w, F.v, .040, .018, .012, 16), plug(F.p(-.030, .0870, d - .1620), -F.w, F.v, .026, .014, .012, 8), F.cyl(-.055, .1360, d - .1650, d - .1780, .005, 'steel', 16))
+    part('ca_radio_display', F.plate(round_poly(ccw([(-.0490, y(.0385)), (.0490, y(.0385)), (.0462, y(.0560)), (-.0462, y(.0560))]), .0008, 2), .0010, d + .0009, 'primer_olive', bevel=.0002, seg=1))
+    for k_, c in KN.items(): part('ca_radio_knob' + ('' if k_ == 'vol' else '_tune'), F.lathe([(-.0060, .0056), (.0002, .0056), (.0002, .0146), (.0050, .0143), (.0054, .0132), (.0120, .0122), (.0138, .0112), (.0144, .0092), (.0142, 0)], *c, d + .0006, B_, 56), *[cyl(F.p(*polar(c, .0143, a * 7.5), d + .0012), F.p(*polar(c, .0141, a * 7.5), d + .0054), .0004, G_, 6) for a in range(48)])
+    o = []; X = [-.0612, -.0352, -.0090, .0172, .0432, .0694]
+    for (a0, a1), t in zip(zip(X, X[1:]), ('FM/AM', 'SAT', 'CD', 'MD/TAPE', 'CLOCK') if SILVER else ('FM1/2', 'AM', 'CD', 'MD/TAPE', 'CLOCK')): o += [tile(box4(a0 + .0003, .0048, a1 - .0003, .0162), .0018, KM), tx(t, (a0 + a1) / 2, .0118, .0040, .0018)]
+    o += [tile(box4(.0730, .0178, .0822, .0236), .0014, KM, .0006), F.quads([[(.0754, y(.0212)), (.0798, y(.0212)), (.0776, y(.0190))], [(.0754, y(.0224)), (.0798, y(.0224)), (.0798, y(.0217)), (.0754, y(.0217))]], d + .0015, INK)]
+    if SILVER: o += [tile(box4(-.0786, .0200, -.0666, .0262), .0014, KM, .0006), tx('LOAD', -.0726, .0243, .0030, .0014)]
+    o += [tile([(-.0832, .0316), (-.0622, .0316), (-.0562, .0616), (-.0832, .0616)], .0014, KM), tile([(.0622, .0316), (.0832, .0316), (.0832, .0616), (.0562, .0616)], .0014, KM)]
+    o += [tx(t, -.0712, v, .0033, .0014) for t, v in (('SEEK', .0438), ('TRACK', .0476), ('APC', .0514))] + [chev(-.0715, .0372, .0042, .0014), F.lines([[(-1, 0), (0, -.5), (1, 0)]], -.0702, y(.0560), d + .0015, .0042, .0006, INK), tx('SCAN', .0735, .0385, .0035, .0014), tx('AUTO-M', .0718, .0572, .0032, .0014)]
+    for v in (.0330, .0604): o += [F.lines([[(-1, 0), (1, 0)]], s * .0735, y(v), d + .0015, .0062, .0004, INK) for s in (-1, 1)]
+    X = [-.0530, -.0352, -.0176, 0, .0176, .0352, .0530]
+    for (a0, a1), (n_, t) in zip(zip(X, X[1:]), (('1', 'DISC'), ('2', 'DISC'), ('3', 'RPT'), ('4', 'RDM'), ('5', None), ('6', None))):
+        o += [tile(box4(a0 + .0002, .0628, a1 - .0002, .0738), .0018, KM), tx(n_, a0 + .0036, .0700, .0044, .0018)]
+        if t: o.append(tx(t, a0 + .0112, .0695, .0026, .0018))
+        else: sg = -1 if n_ == '5' else 1; o += [F.quads([[(a0 + .0110 + g - sg * .0012, y(.0683) + e), (a0 + .0110 + g - sg * .0012, y(.0683) - e), (a0 + .0110 + g + sg * .0012, y(.0683))][:: (1 if sg < 0 else -1)]], d + .0019, INK) for g in (-.0014, .0014) for e in (.0011,)]
+    part('ca_radio_buttons', *o)
 def radio_nb():
     """Radio with disc player above, cassette deck below: the pair of 1999-2000 cars with the better sound system."""
     F, d = N, -.0030; b0, b1 = .1160, .1740; Y0 = b1; y = lambda v: b1 - v; SL = rr(-.0610, y(.0195), .0570, y(.0150), .0018, 4); LC = rr(-.0480, y(.0368), .0230, y(.0252), .0010, 2); KN = (-.0690, y(.0440))
@@ -320,7 +381,7 @@ def g_cluster():
             y = polar(TA, .0445, a0)[1] - .0009 - k * .00142; e = [x for x in np.arange(TA[0] + .018, TA[0] + .0445, .0003) if a1 <= math.degrees(math.atan2(y - TA[1], x - TA[0])) <= a0 and .0265 <= math.hypot(x - TA[0], y - TA[1]) <= .0445]
             if len(e) > 2: o.append(C.quads([[(min(e), y - .0004), (max(e), y - .0002), (max(e), y + .0006), (min(e), y + .0004)]], m - .0002, 'lens_amber'))
     for k in range(9): o.append(tx(str(k), *polar(TA, .0338, interp(RPM, k * 1000)), .0072))
-    o += [tx('x1000r/min', TA[0] + .0005, TA[1] - .0208, .0042)] + movement(TA, .070, .056, .026); part('ca_tach', *o)
+    o += ([tx('MAZDASPEED', TA[0] + .0005, TA[1] - .0150, .0042), tx('x1000r/min', TA[0] + .0005, TA[1] - .0208, .0042)] if TURBO else [tx('x1000r/min', TA[0] + .0005, TA[1] - .0208, .0042)]) + movement(TA, .070, .056, .026); part('ca_tach', *o)
     def ndl(c, deg, ln, r, wd, tail):
         F = C.sub(c[0], c[1], FACE, deg); d = .0052; o = [F.plate([(.0, -wd / 2), (ln, -wd * .38), (ln, wd * .38), (.0, wd / 2)], .0010, d, GR, bevel=.0002, seg=1)]
         if tail: o.append(F.plate([(-tail, -wd * .75), (0, -wd * .75), (0, wd * .75), (-tail, wd * .75)], .0010, d, GR, bevel=.0002, seg=1))
@@ -368,16 +429,23 @@ def hood():
     s = 1 if (inn[5][36] - P[5][36]).dot(C.v) < 0 else -1; inn = inn if s > 0 else [[p * 2 - q for p, q in zip(r, t)] for r, t in zip(P, inn)]
     hd = fix_normals(loft(P + inn[::-1], B_, 'hd', False, True))
     room = lambda e: [loft([[W.p(a, b, d) for a, b in [(-.0700 - e, -.20), (.0700 + e, -.20), (.0700 + e, .030), (.0520 + e, .0560 + e), (-.0520 - e, .0560 + e), (-.0700 - e, .030)]] for d in (-.30, -.02)], B_)]
-    hd = neat(hd, room); part('ca_meter_hood', hd, *[box(S(x, b) + V((0, .010, -.012)), (.014, .018, .005), B_, .001) for x, b in ((.445, .190), (.250, .195))])
+    hd = neat(hd, room)
+    # between the glass and the column cover it goes on as a flat strip; at both sides it bends down to the hood's cut edge
+    HY = [.8668, .8700, .8750, .8800, .8850, .8900, .8950, .9000]; HZ_ = [.7530, .7524, .7503, .7480, .7468, .7448, .7392, .7322]; MZ = [.7532, .7536, .7540, .7544, .7548, .7552, .7556, .7560]; sr = []
+    for k in range(37):
+        dx = -.0715 + .143 * k / 36; w = ss((abs(dx) - .046) / .020); t_ = [V((.346 + dx, a, lerp(m_, h - .0002, w))) for a, h, m_ in zip(HY, HZ_, MZ)]; sr.append(t_ + [p - V((0, 0, .0018)) for p in t_[::-1]])
+    part('ca_meter_hood', hd, fix_normals(loft(sr, B_, 'st')), *[box(S(x, b) + V((0, .010, -.012)), (.014, .018, .005), B_, .001) for x, b in ((.445, .190), (.250, .195))])
 
 # --- switches: fog lamps, cruise control and dimmer left of the wheel, mirrors right of the ignition lock, bonnet release below
 def g_switch():
     G = G_
     at = sw_at
     def body(F, w, a=0): return [F.plate(rr(a - w / 2 + .0015, -.0160, a + w / 2 - .0015, .0160, .002), .0270, -.0230, B_, bevel=.001), plug(F.p(a, 0, -.0420), -F.w, F.v, .018, .013, .012, 6)]
-    F = at('fog'); fr = F.plate(rr(-.0228, -.0182, .0228, .0182, .0035, 4), .0100, -.0060, B_, [rr(-.0212, -.0166, -.0006, .0166, .0022, 3), rr(.0006, -.0166, .0212, .0166, .0022, 3)], .0008)
+    F = at('fog'); frame = lambda: F.plate(rr(-.0228, -.0182, .0228, .0182, .0035, 4), .0100, -.0060, B_, [rr(-.0212, -.0166, -.0006, .0166, .0022, 3), rr(.0006, -.0166, .0212, .0166, .0022, 3)], .0008)
     def push(a, *mark): return [F.plate(rr(a - .0098, -.0161, a + .0098, .0161, .0022, 4), .0100, -.0042, G, bevel=.0014, seg=3), F.plate(rr(a - .0042, .0108, a + .0042, .0120, .0004, 1), .0003, .0010, 'lens_amber', bevel=.0001, seg=1), *mark]
-    part('ca_switch_fog', fr, *push(-.0109, F.lines([[(x - .1, y) for x, y in l] for l in I_BEAM] + [[(.32, y), (.95, y - .20)] for y in (-.24, 0, .24)] + [[(.66, .42), (.58, .20), (.70, 0), (.58, -.22), (.68, -.50)]], -.0109, -.0010, .0010, .0062, .0006)), *body(F, .0200, -.0109))
+    part('ca_switch_fog', frame(), *push(-.0109, F.lines([[(x - .1, y) for x, y in l] for l in I_BEAM] + [[(.32, y), (.95, y - .20)] for y in (-.24, 0, .24)] + [[(.66, .42), (.58, .20), (.70, 0), (.58, -.22), (.68, -.50)]], -.0109, -.0010, .0010, .0062, .0006)), *body(F, .0200, -.0109))
+    if not LATE:      # 1999-2000: fog lamps were an extra; without them a smooth cap sits here, as on Mazda's blank switch B481-55-225. It brings the frame that the cruise switch sits in
+        part('ca_switch_fog_blank', frame(), F.plate(rr(-.0109 - .0098, -.0161, -.0109 + .0098, .0161, .0022, 4), .0100, -.0042, G, bevel=.0014, seg=3), F.plate(rr(-.0109 - .0085, -.0140, -.0109 + .0085, .0140, .002), .0120, -.0140, B_, bevel=.0005))
     part('ca_switch_cruise', *push(.0109, F.text('CRUISE', .0109, .0006, .0036, .0010), F.text('MAIN', .0109, -.0040, .0036, .0010)), *body(F, .0200, .0109))
     F = at('dim'); wh = [cyl(F.p(.0050, 0, -.0060), F.p(.0165, 0, -.0060), .0112, G, 44, bevel=.0006)] + [box(F.p(.01075, .0112 * math.sin(t), -.0060 + .0112 * math.cos(t)), (.0105, .0007, .0007), G, 0, rot=Matrix.Rotation(-t, 3, 'X')) for t in (k * TAU / 44 for k in range(44))]
     part('ca_switch_dimmer', F.plate(rr(-.0228, -.0182, .0228, .0182, .0035, 4), .0100, -.0060, B_, [rr(-.0212, -.0166, .0212, .0166, .0022, 3)], .0008), F.plate(rr(-.0210, -.0164, .0210, .0164, .0020, 3), .0040, -.0030, G, [rr(.0036, -.0128, .0180, .0128, .0014, 2)], .0006), F.lines(I_BULB, -.0092, -.0010, -.0008, .0105, .0008), F.plate(rr(-.0205, -.0155, .0205, .0155, .002), .0220, -.0290, B_, bevel=.001), plug(F.p(0, 0, -.0450), -F.w, F.v, .022, .013, .012, 4)); part('ca_dimmer_wheel', *wh)
@@ -387,6 +455,16 @@ def g_switch():
 
 # --- steering column: covers, levers, combination switch and lock on the same column as before; the lock stands 13 mm higher in the photos
 KY.at = W.p(.0880, -.0420, -.1480)
+g_column_ = g_column
+def g_column():
+    """The lock sits higher here, so the arm between lock and clamp comes closer to the column: it is hollowed out round the tube."""
+    keep = part
+    def part_(pid, *objs, **k):
+        if pid == 'ca_ignition_lock':
+            objs = [(apply(o), o)[1] for o in objs]; ax = W.p(0, 0, 0); near = lambda o: any((v.co - ax).cross(W.w).length < .0230 for v in o.data.vertices)
+            objs = [neat(o, lambda e: [W.cyl(0, 0, -.30, -.05, .0230 + e, 'cast_alu', 64)]) if near(o) else o for o in objs]
+        return keep(pid, *objs, **k)
+    globals()['part'] = part_; g_column_(); globals()['part'] = keep
 COLT[:] = [[-.2130, .066, .088, -.106, .049, .084], [-.195, .067, .092, -.104, .051, .084], [-.175, .068, .097, -.100, .053, .082], [-.150, .068, .096, -.092, .055, .078], [-.125, .067, .090, -.083, .055, .072], [-.100, .064, .079, -.073, .054, .066], [-.075, .061, .066, -.064, .053, .062], [-.058, .060, .061, -.057, .052, .060], [-.0525, .059, .060, -.055, .0505, .059], [-.050, .0565, .0575, -.0525, .048, .0565]]
 
 # --- steering wheel: Nardi, leather on an aluminium frame, three spokes, a loose cover with the air bag in the middle; outlines from a frontal photo through its solved camera
@@ -405,7 +483,7 @@ def g_wheel():
     st_ = []
     for a0, a1 in ((18, 162), (200, 250), (290, 340)):
         N_ = int((a1 - a0) / 1.65)
-        for i in range(N_ + 1): t = math.radians(a0 + (a1 - a0) * i / N_); ri = R0 - fat(t) + .0003; t2 = t + math.radians(.9); st_.append(tube([W.p(math.cos(t) * ri, math.sin(t) * ri, -.0028), W.p(math.cos(t2) * ri, math.sin(t2) * ri, .0028)], .0004, 'black_paint', 5))
+        for i in range(N_ + 1): t = math.radians(a0 + (a1 - a0) * i / N_); ri = R0 - fat(t) + .0003; t2 = t + math.radians(.9); st_.append(tube([W.p(math.cos(t) * ri, math.sin(t) * ri, -.0028), W.p(math.cos(t2) * ri, math.sin(t2) * ri, .0028)], .0005 if TURBO else .0004, 'mark_red' if TURBO else 'black_paint', 5))
     part('ca_wheel_stitching', *st_)
     # aluminium frame: plate with the hub, two side arms, one down; steel ring in the rim
     A = 'cast_alu'; o = [tube([W.p(math.cos(TAU * k / 72) * R0, math.sin(TAU * k / 72) * R0, 0) for k in range(72)], .0055, 'steel', 10, closed=True), W.lathe([(-.046, .0108), (-.046, .0165), (-.036, .0180), (-.024, .0190), (-.022, .0175), (-.022, .0150), (-.034, .0140), (-.034, .0108)], material=A, closed=True)]
@@ -430,11 +508,15 @@ def g_wheel():
         q = [wrap(flat(cover_ol(-.0026 - e), .0400, 0, bevel=.0004), lambda a, b, d: W.p(a, b, (cdome(a, b) - .0012 - e) if d > 0 else -.0400), .010, .010)]
         q += [W.plate(rr(*z, .002), .0240, -.0180, B, bevel=.0004) for z in ((.0600 - e, -.0060, .1150, .0190 + e), (-.1150, -.0060, -.0600 + e, .0190 + e), (-.0105 - e, -.1150, .0105 + e, -.0700))]; return q + [cyl(p_ - n_ * .030, p_ + n_ * .010, .0072 + e, B, 28, bevel=0) for p_, n_ in BK]
     o = [neat(pad, hollow)]
-    o += [tube([on(.0425 * math.cos(t), .0425 * math.sin(t), .0002) for t in (TAU * k / 80 for k in range(80))], .0013, B, 8, closed=True), wrap(flat(circ(.0400, n=72), .0016, 0, bevel=.0006), lambda a, b, d: on(a, b, d - .0002 - .0012 * ss((math.hypot(a, b) - .020) / .018)), .008, .008), wrap(flat(circ(.0190, n=56), .0030, 0, bevel=.0010), lambda a, b, d: on(a, b, d + .0010), .008, .008)] + [wrap(flat(circ(.0011, .0315 * math.cos(t), .0315 * math.sin(t), 14), .0004, 0, material='black_paint', bevel=.0001), lambda a, b, d: on(a, b, d + .0004), .02, .02) for t in (math.radians(30 + 60 * k) for k in range(6))]
-    if LATE: o += [wrap(flat(oval(0, 0, .0290, .0230, 14), .0008, 0, material='chrome', bevel=.0003), lambda a, b, d: on(a, b, d + .0028), .01, .01), wrap(flat(oval(0, 0, .0262, .0204, 14), .0008, 0, material='black_paint', bevel=.0002), lambda a, b, d: on(a, b, d + .0031), .01, .01)]
+    o += [tube([on(.0425 * math.cos(t), .0425 * math.sin(t), .0002) for t in (TAU * k / 80 for k in range(80))], .0013, B, 8, closed=True), wrap(flat(circ(.0400, n=72), .0016, 0, bevel=.0006), lambda a, b, d: on(a, b, d - .0002 - .0012 * ss((math.hypot(a, b) - .020) / .018)), .008, .008), *([] if LATE else [wrap(flat(circ(.0190, n=56), .0030, 0, bevel=.0010), lambda a, b, d: on(a, b, d + .0010), .008, .008)])] + ([wrap(flat(circ(.0011, .0315 * math.cos(t), .0315 * math.sin(t), 14), .0004, 0, material='black_paint', bevel=.0001), lambda a, b, d: on(a, b, d + .0004), .02, .02) for t in (math.radians(30 + 60 * k) for k in range(6))] if not LATE else [tube([on(.0362 * math.cos(t) + .0026 * math.cos(q), .0362 * math.sin(t) + .0026 * math.sin(q), -.0006) for q in (TAU * k / 16 for k in range(16))], .0005, G_, 6, closed=True) for t in (math.radians(z) for z in (35, 90, 145, 215, 270, 325))])
+    if LATE:                                                      # the maker's emblem of the nose, 59 mm wide, on a dark ground with a fine net
+        w_, h_ = .0590, .0495; el = lambda a, b, m=64: [(a * math.copysign(abs(math.cos(t)) ** .86, math.cos(t)), b * math.copysign(abs(math.sin(t)) ** .86, math.sin(t))) for t in np.linspace(0, TAU, m, endpoint=False)]; zb = lambda a, b: on(a, b, .0006)
+        wi = round_poly([(a * w_, c * h_) for a, c in [(-.36, .34), (-.19, .23), (-.06, .15), (0, .05), (.06, .15), (.19, .23), (.36, .34), (.45, .23), (.33, .18), (.19, .09), (.08, -.03), (0, -.18), (-.08, -.03), (-.19, .09), (-.33, .18), (-.45, .23)]], [.001, .003, .002, .001, .002, .003, .001, .001, .003, .003, .0015, .001, .0015, .003, .003, .001], 3)
+        o += [wrap(flat(el(w_ / 2 - .0004, h_ / 2 - .0004), .0016, 0, material='black_paint', bevel=.0003), lambda a, b, d: on(a, b, d + .0002), .01, .01), wrap(flat(el(w_ / 2, h_ / 2), .0030, 0, [el(w_ / 2 * .83, h_ / 2 * .845)], material='chrome', bevel=.0007), lambda a, b, d: on(a, b, d + .0006), .01, .01), wrap(flat(wi, .0026, 0, material='chrome', bevel=.0006), lambda a, b, d: on(a, b, d + .0006), .01, .01)]
+        e_ = el(w_ / 2 * .825, h_ / 2 * .84); o.append(weave(lambda a, b: on(a, b, .00115), lambda a, b: in_poly(e_, a, b) and not in_poly(wi, a, b), -.03, -.025, .03, .025, W.w, .0012, .0012, .00026, 'grey_plastic'))
     else: o += [wrap(flat(rr(-.0082, -.0118, .0082, .0118, .0016, 3), .0008, 0, material='chrome', bevel=.0002), lambda a, b, d: on(a, b, d + .0028), .01, .01), wrap(flat(rr(-.0074, -.0110, .0074, .0110, .0012, 3), .0008, 0, material='black_paint', bevel=.0002), lambda a, b, d: on(a, b, d + .0030), .01, .01)] + [wrap(text(t, (0, y, 0), z, (1, 0, 0), (0, 1, 0), .0002, 'label_white'), lambda a, b, d: on(a, b, d + .0036), 0, 0) for t, y, z in (('NARDI', .0080, .0030), ('ND', 0, .0090), ('TORINO', -.0080, .0026))]
     o += [wrap(text('SRS AIRBAG', (0, -.0660, 0), .0070, (1, 0, 0), (0, 1, 0), .0004, 'rubber'), lambda a, b, d: on(a, b, d + .0002), 0, 0)]; hn = [[(x * .0105, -.0545 + y * .0105) for x, y in l] for l in I_HORN]; o += [tube([on(a, b, .0002) for a, b in l], .0003, 'rubber', 5) for l in hn]; part('ca_airbag_driver', *o)
-    CI = (0, -.0100); sm = lambda e: offp(cover_ol(), e); part('ca_airbag_driver_bag', *[wrap(flat(sm(-.0190 - .0012 * k), .0052, 0, [circ(.0310, *CI, 48)] if k < 2 else [], material='label_white', bevel=.0024), lambda a, b, d, k=k: W.p(a, b, -.0060 + k * .0052 + d + .0005 * math.sin(a * 190 + k)), .010, .02) for k in range(3)])
+    CI = (0, -.0100); sm = lambda e: offp(cover_ol(), e); part('ca_airbag_driver_bag', *[face_out(wrap(flat(sm(-.0190 - .0012 * k), .0052, 0, [circ(.0310, *CI, 48)] if k < 2 else [], material='label_white', bevel=.0024), lambda a, b, d, k=k: W.p(a, b, -.0060 + k * .0052 + d + .0005 * math.sin(a * 190 + k)), .010, .02)) for k in range(3)])
     o = [W.plate(sm(-.0125), .0020, -.0104, 'zinc', [(*CI, .0290)], .0006), W.lathe([(-.0166, 0), (-.0166, .0250), (-.0152, .0282), (-.0134, .0284), (-.0134, .0370), (-.0116, .0370), (-.0116, .0284), (-.0010, .0282), (.0012, .0262), (.0012, 0)], *CI, 0, 'steel', 48)] + [cyl(W.p(*polar(CI, .0276, k * 30), -.0052), W.p(*polar(CI, .0287, k * 30), -.0052), .0018, 'rubber', 10, bevel=0) for k in range(12)]
     o += [nut(W.p(a, b, -.0116), -W.w, .005, 'zinc_yellow') for a, b in ((-.0660, .0270), (.0660, .0270), (-.0200, -.0760), (.0200, -.0760))]; o.append(plug(W.p(0, -.0320, -.0205), -W.w, W.v, .016, .010, .0078, 2, 'wire_Y')); part('ca_airbag_driver_inflator', *o)
 
@@ -460,7 +542,7 @@ def g_glove():
     o += [cyl(p_ - V((sg * .0030, 0, 0)), p_ + V((sg * .0010, 0, 0)), .0070, B_, 24, bevel=.0008) for p_, sg in HP] + [box(p_ + V((-sg * .0010, .0045, .0005)), (.0040, .0120, .0120), B_, .0008) for p_, sg in HP]; part('ca_glove_box', *o)
     part('ca_glove_latch', F.plate(rr(-.0438, -.0060, .0438, .0402, .0090, 5), .0046, -.0040, B_, bevel=.0016, seg=3), F.plate(rr(-.0400, -.0072, .0400, -.0036, .0010, 2), .0080, -.0060, B_, bevel=.0008), F.lathe([(-.0060, .0088), (-.0010, .0088), (.0002, .0078), (0, 0)], .0280, .0200, -.0008, 'steel_dark', 32), F.quads([[(.0274, .0160), (.0286, .0160), (.0286, .0240), (.0274, .0240)]], -.0004, 'rubber'), box(F.p(0, .0260, -.0160), (.050, .020, .012), B_, .002), box(F.p(0, .0390, -.0340), (.012, .020, .008), 'steel', .001))
     e = F.p(0, .0440, -.0425); part('ca_glove_striker', tube(fillet_path([e + V((-.014, -.022, .012)), e + V((-.014, 0, 0)), e + V((.014, 0, 0)), e + V((.014, -.022, .012))], .004), .0022, 'steel', 10), box(e + V((0, -.028, .014)), (.046, .016, .003), 'steel', .0008))
-    part('ca_glove_pins', *[join([cyl(p_ - V((sg * .0060, 0, 0)), p_ + V((sg * .0165, 0, 0)), .0030, 'white_plastic', 20, bevel=.0006), cyl(p_ + V((sg * .0165, 0, 0)), p_ + V((sg * .0185, 0, 0)), .0060, 'white_plastic', 24, bevel=.0005)]) for p_, sg in HP])
+    part('ca_glove_pins', *[join([cyl(p_ - V((sg * .0060, 0, 0)), p_ + V((sg * .0165, 0, 0)), .0030, 'black_plastic', 20, bevel=.0006), cyl(p_ + V((sg * .0165, 0, 0)), p_ + V((sg * .0185, 0, 0)), .0060, 'black_plastic', 24, bevel=.0005)]) for p_, sg in HP])
 
 # --- console between the seats: corners of the boot, ash tray, window switch and lid from two or three solved photos (2 to 5 mm), the rest from photos of loose consoles; same front screws as before
 TT = .4562
@@ -497,7 +579,7 @@ def g_console():
     tray = lambda e: rr(-.0592 - e, 1.2005 - e, .0282 + e, 1.2465 + e, .0060 + e, 4)
     wsw = lambda e: loft([[WSW.p(a * k + math.copysign(e, a), b + math.copysign(e, b), d) for a, b in round_poly(WQ, .0085, 5)] for d, k in ((-.0600, 1), (.0300, 1))], B)
     bt = BTN; foot = lambda e: loft([[V((x, y, z)) for x, z in ((FX(y) - w, FZ(y) - .0062 - e), (FX(y) + w, FZ(y) - .0062 - e), (FX(y) + w, .60), (FX(y) - w, .60))] for y, w in [(.95, .0960 + e)] + [(a, b + .0008 + e) for a, b in FHW if a > 1.0] + [(1.1818 + e, .0185 + e)]], B)
-    scr = lambda e: [cyl((s * .1200, 1.0146, .4685), (s * (.1078 - e), 1.0146, .4685), .0078 + e, B, 24) for s in (-1, 1)]
+    scr = lambda e: [cyl((s * .1200, 1.0146, .4715), (s * (.1078 - e), 1.0146, .4715), .0078 + e, B, 24) for s in (-1, 1)]
     h0, h1 = (1.5250, 1.6640) if LATE else (1.4400, 1.6640); hing = lambda e: [box((-.0600, (h0 + h1) / 2, .5180 - e + .02), (.0150 + 2 * e, h1 - h0 + 2 * e, .040), B, 0)]
     lat = lambda e: [box((.0500, 1.6475, .5150 - e + .02), (.0220 + 2 * e, .0480 + 2 * e, .040), B, 0)]
     lidc = lambda e: prism(lidplan(.0008 + e, out=.012), ZS_ - .0008 - e, .64)
@@ -505,7 +587,7 @@ def g_console():
     else: pk = lambda e: [prism(cup_ol(k, .0008 + e), (.4600, .4740)[k] - e, .64) for k in (0, 1)]
     cav = neat(cav, lambda e: [lidc(T_), prism(bo(.0022), ZB - .0022, .64), *pk(.0022), *scr(.0022), *hing(.0022), *lat(.0022), foot(T_)])
     body = neat(body, lambda e: [move(copy(cav), (e, e * .7, e * 1.3))]); bpy.data.objects.remove(cav); body = neat(body, lambda e: [lidc(0)]); body = neat(body, lambda e: [foot(e)])
-    body = neat(body, lambda e: [prism(bo(e), ZB, .64), wsw(e), prism(bt(.0150 + e), .40, .5235 + e)])
+    body = neat(body, lambda e: [prism(bo(e), ZB, .64), wsw(e), prism(bt(.0150 + e), .40, .5235 + e), prism(bt(.0038 + e), .50, .60)])      # room for the flange of the boot's ring from below, and the way through for ring and lever
     if not LATE: body = neat(body, lambda e: [prism(tray(e), TT, .64), prism(fr_(e), ZB + .0070, .64)]); body = neat(body, lambda e: [cyl((*CC, ZB), (*CC, ZB + .02), .0405 + e, B, 64, bevel=0), prism(rr(-.0120, 1.455, .0100, 1.475 + e, .002, 2), ZB + .0070, .64)])
     else: body = neat(body, lambda e: [prism(cup_ol(k, .0008 + e), (.4600, .4740)[k], .64) for k in (0, 1)])
     # room for the foot of the gearbox's rubber boot and its two rear bolts
@@ -520,7 +602,7 @@ def g_console():
     o += [lathe([(-.0030, .0022), (.0004, .0022), (.0004, .0036), (.0020, .0031), (.0024, .0012), (.0016, .0009), (.0016, 0)], (x, y, ZS_ - .0008), (0, 0, 1), 18, 'rubber') for x, y in ((.0615, y0 + (.0350 if LATE else .0850)), (.0630, 1.6890))]
     for v in body.data.vertices: v.co.y = min(v.co.y, 1.76 + (v.co.y - 1.76) * .60)
     part('ca_console', *o, smooth=32)
-    part('ca_console_screws', *([join([screw((-.0155, SY, TT + .0010), (0, 0, 1), .0055, .016, 'zinc_yellow'), ring((-.0155, SY, TT + .0001), (0, 0, 1), .0140, .0024, .0010, 'zinc_yellow', 28, .0002)])] if not LATE else []), *[join([screw((x, 1.5590, ZB + .0010), (0, 0, 1), .0055, .018, 'black_paint'), ring((x, 1.5590, ZB + .0001), (0, 0, 1), .0140, .0024, .0010, 'black_paint', 28, .0002)]) for x in (-.0350, .0255)], *[join([screw((s * .1095, 1.0146, .4685), (s, 0, 0), .0044, .012, 'zinc_yellow'), ring((s * .1085, 1.0146, .4685), (1, 0, 0), .0064, .0024, .0010, 'zinc_yellow', 24, .0002)]) for s in (-1, 1)])
+    part('ca_console_screws', *([join([screw((-.0155, SY, TT + .0010), (0, 0, 1), .0055, .016, 'zinc_yellow'), ring((-.0155, SY, TT + .0001), (0, 0, 1), .0140, .0024, .0010, 'zinc_yellow', 28, .0002)])] if not LATE else []), *[join([screw((x, 1.5590, ZB + .0010), (0, 0, 1), .0055, .018, 'black_paint'), ring((x, 1.5590, ZB + .0001), (0, 0, 1), .0140, .0024, .0010, 'black_paint', 28, .0002)]) for x in (-.0350, .0255)], *[join([screw((s * .1095, 1.0146, .4715), (s, 0, 0), .0044, .012, 'black_paint'), lathe([(0, .0030), (0, .0070), (.0010, .0072), (.0022, .0064), (.0030, .0044), (.0030, .0030)], (s * .1085, 1.0146, .4715), (s, 0, 0), 28, 'black_paint', 'la', True)]) for s in (-1, 1)])
     ztu = lambda y: TR(y) + .0016
     part('ca_console_bracket', *[loft([[V((s * a, 1.0146 + q, z)) for a, z in ((.0810, ztu(1.0146)), (.0810, ztu(1.0146) + .0020), (.0960, ztu(1.0146) + .0020), (.0985, .4600), (.0985, .4760), (.1005, .4760), (.1005, .4585), (.0985, ztu(1.0146)))] for q in (-.010, .010)], 'black_paint') for s in (-1, 1)], *[bolt((s * .0885, 1.0146, ztu(1.0146) + .0020), (0, 0, 1), .005, .012) for s in (-1, 1)])
     # lid: padded shell that rises from the front, flat black inner panel with the card holder
@@ -586,6 +668,13 @@ def g_shift_nb():
             if pid == 'ca_shift_boot': move_boot(q)
             elif pid == 'ca_shift_knob':
                 for v in q.data.vertices: v.co.z += .0125
+        if pid == 'ca_shift_knob' and TURBO:                        # red seam on the driver's side of the knob
+            pf = [tuple(p[:2]) for p in smooth_path([(a, b, 0) for a, b in [(.0060, .0151), (.0200, .0156), (.0340, .0178), (.0470, .0198), (.0560, .0205), (.0630, .0199), (.0690, .0172), (.0722, .0134)]], 4)]; pf = [p for i, p in enumerate(pf) if i % 2 == 0]
+            ob = [o for o in objs]; [bpy.data.objects.remove(o) for o in (*ob[1:-7], *ob[-6:])]; cr_ = [tuple(p[:2]) for p in smooth_path([(a, b, 0) for a, b in [(.0630, .0199), (.0690, .0172), (.0725, .0128), (.0742, .0070), (.0748, 0)]], 6)]
+            KF = Frame((0, SHIFT[1], .5500), u=(-1, 0, 0), v=(0, -1, 0)); w9 = .0062; dm = lambda a, b: float(np.interp(math.hypot(a, b), [r for _, r in cr_[::-1]], [z for z, _ in cr_[::-1]])) + .0002; sp = lambda a, b: (a * w9, b * w9, dm(a * w9, b * w9))
+            ln = [tube([KF.p(*sp(lerp(a, c, k / 8), lerp(b, d_, k / 8))) for k in range(9)], .00030, 'grey_plastic', 5) for (a, b), (c, d_) in (((-1.2, .6), (-1.2, -.6)), ((-.4, .6), (-.4, -.6)), ((.4, .6), (.4, -.6)), ((-1.2, 0), (1.2, 0)), ((1.2, 0), (1.2, -.6)))]
+            objs = (ob[0], ob[-7], *ln, *[KF.text(t, a * w9, b * w9, .0034, dm(a * w9, b * w9), 'grey_plastic', .0002) for t, a, b in (('1', -1.2, 1.05), ('3', -.4, 1.05), ('5', .4, 1.05), ('2', -1.2, -1.05), ('4', -.4, -1.05), ('6', .4, -1.05), ('R', 1.2, -1.05))])
+            pt = lambda p, e: V((math.sqrt(max(0, (p[1] + .0003) ** 2 - e * e)), SHIFT[1] + e, .5500 + p[0])); objs = (*objs, *[tube([pt(a, e), pt(b, 0)], .00042, 'mark_red', 5) for a, b in zip(pf, pf[1:]) for e in (.0030, -.0030)])
         return keep(pid, *objs, **k)
     globals()['part'] = part; g_shift(lambda e: [(x, y - .0125) for x, y in BTN(e)]); globals()['part'] = keep
     R_ = lambda e, z: [V((x, y, z + FZ(y) - .5310)) for x, y in BTN(e)]; o = [loft([R_(e, z) for e, z in ((.0034, .5200), (.0034, .5322), (.0028, .5334), (.0012, .5334), (.0006, .5322), (.0006, .5200))], B_, 'ri', False, True)]

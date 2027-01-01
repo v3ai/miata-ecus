@@ -6,7 +6,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SRC = open(os.path.join(HERE,
 SRC = '\n'.join(l for l in SRC.split('\n') if 'block_nb.py' not in l)
 def swap(a, b, n=1):
     global SRC; assert SRC.count(a) == n, (a[:70], SRC.count(a)); SRC = SRC.replace(a, b)
-NBY = int(os.environ['CAR_YEAR']); RATIO = 9.5 if NBY < 2001 else 10.0
+NBY = int(os.environ['CAR_YEAR']); TURBO = os.environ.get('CAR_TURBO') == '1'; RATIO = 9.5 if NBY < 2001 or TURBO else 10.0
+if TURBO:                                                                      # 2004-05: oil cooler with more plates (8 mm taller, an estimate) and the holes for the turbocharger, places settled with `intake` (estimates)
+    swap("C = 0 if B6 else .0290 ", "C = .0370 ")
+    swap("(.0215, .0412), (.0232, .0400), (.0240, .0372), (C - .0006, .0365), (C, .0355), (C, .0235), (C - .0010, .0225), (.0225, .0220), (.0215, .0130), (.0205, .0118),", "(.0295, .0412), (.0312, .0400), (.0320, .0372), (C - .0006, .0365), (C, .0355), (C, .0235), (C - .0010, .0225), (.0305, .0220), (.0295, .0130), (.0285, .0118),")
+    swap("*[cyl(q(.0212, .0170, TAU * k / 6), q(.0240, .0170, TAU * k / 6)", "*[cyl(q(.0292, .0170, TAU * k / 6), q(.0320, .0170, TAU * k / 6)")
+    swap("    AB = [] if B6 else", "    for x, y, z, r in ((.054, .2125, .5205, .0105), (.058, .360, .450, .0130), (.097, .285, .3895, .0115)): c.add(s_cyl((x - .020, y, z - ZC), (x, y, z - ZC), r, .001), .004)          # oil feed, coolant back, bracket\n    AB = [] if B6 else")
+    swap("for y, z in AB]\n    T += [cyl(w(x, REAR_Y", "for y, z in AB] + [cyl(V((x - d, y, z)), V((x + .02, y, z)), r, 'steel', 16) for x, y, z, r, d in ((.054, .2125, .5205, .0035, .014), (.058, .360, .450, .0060, .012), (.097, .285, .3895, .0044, .014))]\n    T += [cyl(w(x, REAR_Y")
+    swap("    o = c.mesh('pan', 'cast_alu', 23000); T = [", "    for x, y, z, r in ((.087, .180, .2965, .0150), (.086, .370, .285, .0125)): c.add(s_cyl((x - .012, y, z - ZC), (x, y, z - ZC), r, .001), .004)          # oil back from the turbo and from the separator\n    o = c.mesh('pan', 'cast_alu', 23000); T = [cyl(V((.055, .180, .2965)), V((.12, .180, .2965)), .0080, 'steel', 20), cyl(V((.055, .370, .285)), V((.12, .370, .285)), .0060, 'steel', 20), ")
 swap("    T += [cyl(q(0, y, top - .0011), q(0, y, top + .01), .0125, 'mach_alu', 48)]", "    T += []")                       # no dish
 swap("    bcut(o, T)\n    part('bk_piston_1', o, text('F', q(0, y - .0335 * K, top + .0001)", "    bcut(o, T); o, RISE = crown_pad(o, q, y, top)\n    part('bk_piston_1', o, text('F', q(0, y - .0335 * K, top + RISE + .0001)")
 swap("RIGID = False                                                              # pieces", '''def crown_pad(o, q, y, top):
@@ -25,8 +32,8 @@ swap("RIGID = False                                                             
 RIGID = False                                                              # pieces''')
 if NBY >= 2001:                                                                # support plate under the main caps instead of the baffle
     swap("        part(f'bk_main_cap_{n}', o, ", "        if n < 5: o = join([o, *[tb for s in (-1, 1) for tb in [boss_tube(w(s * PX, y, -.0415), w(s * PX, y, PZ + .0007))]]], 'cap')\n        part(f'bk_main_cap_{n}', o, ")
-    swap("    c.add(s_cyl((-.060, .212, .116), (-.092, .212, .116), .0135, .001), .006)", "    c.add(s_cyl((-.056, .226, .140), (-.0775, .226, .140), .0120, .001), .006); c.add(s_cap((-.064, .226, .140), (-.066, .226, .072), .0095), .006); c.add(s_cyl((-.060, .212, .116), (-.092, .212, .116), .0135, .001), .006)")          # seat of the oil pipe to the variable cam, ridge with its passage
-    swap("    T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14)", "    T += [cyl(w(-.10, .226, .140), w(-.064, .226, .140), .0059, 'steel', 16), cyl(w(-.067, .226, .140), w(-.076, .226, .068), .003, 'steel', 12)]\n    T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14)")
+    if not TURBO: swap("    c.add(s_cyl((-.060, .212, .116), (-.092, .212, .116), .0135, .001), .006)", "    c.add(s_cyl((-.056, .226, .140), (-.0775, .226, .140), .0120, .001), .006); c.add(s_cap((-.064, .226, .140), (-.066, .226, .072), .0095), .006); c.add(s_cyl((-.060, .212, .116), (-.092, .212, .116), .0135, .001), .006)")          # seat of the oil pipe to the variable cam, ridge with its passage
+    if not TURBO: swap("    T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14)", "    T += [cyl(w(-.10, .226, .140), w(-.064, .226, .140), .0059, 'steel', 16), cyl(w(-.067, .226, .140), w(-.076, .226, .068), .003, 'steel', 12)]\n    T += [cyl(w(-.10, .212, .116), w(-.076, .212, .116), .0048, 'steel', 14)")
     swap("@group\ndef mains():", """PX, PZ = .0155, -.0560                                                       # threads for the plate: way from the middle, height of the plate at the caps
 def boss_tube(a, b): return ring((a + b) / 2, (0, 0, 1), .0072, .0034, abs(a.z - b.z), 'cast_iron', 24, .0004)
 @group

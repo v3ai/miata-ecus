@@ -1,9 +1,9 @@
 /* Moving explanation: the starter, from the key to the flywheel. */
-import {INK, Path, helix, loop, clamp, mix, soft, part, mod, add3} from './car_explain_fx.js?v=1';
+import {INK, Path, helix, loop, clamp, mix, soft, part, mod, add3} from './car_explain_fx.js?v=2';
 
 const HOT = '#d3221a', YS = .170, TEETH = 124 / 8, pol = (c, r, deg) => [c[0] + r * Math.cos(deg * Math.PI / 180), c[1] + r * Math.sin(deg * Math.PI / 180)];
 const starter = {
-  knows: [1990, 1993], frame: 'co_st_rollers',
+  knows: [1990, 1993], frame: {piece: 'co_st_rollers', at: [-.1395, .2905, .411]},
   tints: {pull: [INK.current, 'co_st_sol_coils'], iron: [INK.field, 'co_st_plunger'], disc: [HOT, 'co_st_contact'], field: [INK.current, 'co_st_field'], pin: ['#ff8a00', ['co_st_pinion']]},
   glass: ['co_st_yoke', 'co_st_cover', 'co_st_housing', 'co_st_sol_case', 'co_st_sol_cap'], plain: ['co_st_cover', 'co_st_sol_cap'],
   solid: ['co_st_sol_coils', 'co_st_plunger', 'co_st_sol_spring', 'co_st_contact', 'co_st_fork', 'co_st_clutch', 'co_st_rollers', 'co_st_pinion', 'co_st_stop', 'co_st_armature', 'co_st_brushes', 'co_st_field', 'co_st_poles', 'co_st_motor_lead', 'bk_ring_gear', 'bk_flywheel'],

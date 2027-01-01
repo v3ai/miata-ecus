@@ -154,7 +154,7 @@ near_st = lambda q: abs(poly_dist(q, c_step)[0]) < 1e-3
 def ledge():
     q = np.stack([np.interp(np.linspace(0, 1, 150), np.linspace(0, 1, len(c_step)), c_step[:, i]) for i in (0, 1)], 1); q[:, 1] += GAP / 2 + .0012; e = boot_place(q, -.0012)[0]; x = e[:, 0]; ye = SEAL_Y(x) + .0105
     g = lambda dy, z: np.stack([x, np.maximum(e[:, 1] - dy, ye), z], 1); zl = np.full(len(x), .7303); return strip([full(e), full(g(.002, e[:, 2] + .0010)), full(g(.009, zl)), full(np.stack([x, ye, zl], 1)), full(np.stack([x, ye, zl - .013], 1))], 'paint', 'ledge')
-_tb = seam_back(c_tkb, -1, .0150); part('bd_rear_finisher', lock_dish(panel('finisher', fin_ln, [pl_hole], bstep=.005, hole_flange=0, hole_gap=-ROLL, fl_at=lambda q: np.where(near_st(q), .0005, FL), mirror_a0=True, sk=BOOT, tie=True)), ledge(), strip(_tb, 'paint', 'tongue_l'), strip([q * [-1, 1, 1] for q in _tb], 'paint', 'tongue_r'), *[cyl((x, y0, z), (x, 2.957 - .06 * x * x, z), .0028, 'zinc', 12) for x, y0, z in ((.225, 2.995, .640), (-.225, 2.995, .640), (.225, 3.000, .590), (-.225, 3.000, .590))], smooth=50)
+_tb = seam_back(c_tkb, -1, .0150); part('bd_rear_finisher', lock_dish(panel('finisher', fin_ln, [pl_hole], bstep=.005, hstep=.0014, hole_flange=0, hole_gap=-ROLL, fl_at=lambda q: np.where(near_st(q), .0005, FL), mirror_a0=True, sk=BOOT, tie=True)), ledge(), strip(_tb, 'paint', 'tongue_l'), strip([q * [-1, 1, 1] for q in _tb], 'paint', 'tongue_r'), *[cyl((x, y0, z), (x, 2.957 - .06 * x * x, z), .0028, 'zinc', 12) for x, y0, z in ((.225, 2.995, .640), (-.225, 2.995, .640), (.225, 3.000, .590), (-.225, 3.000, .590))], smooth=50)
 part('bd_fuel_door', panel('fuel', fuel, gap=.0015), smooth=50)
 
 # ------------------------------------------------------------------ rear bumper cover
@@ -233,6 +233,11 @@ else: part('bd_nose_shield', _cut(strip(sh, 'black_plastic', thick=.002), cyl((.
 g_ = lambda b: .13 + .27 * (2.90 - b) / .40; TP = [poly([(.016, 2.545), (g_(2.545) - .03, 2.545), (g_(2.86) - .03, 2.86), (.016, 2.86)], .025), poly([(.405, 2.58), (.415, 2.87), (g_(2.87) + .03, 2.87)], .02)]
 _cut = 2.885; _k = int(np.argmax(K.surf(c_ts[:, 0], c_ts[:, 1])[:, 1] > _cut)); _cx = np.linspace(K.surf(*c_ts[_k - 1:_k].T)[0, 0], 0, 30); c_cut = par(np.stack([_cx, np.full(30, _cut), [float(np.ravel(K.top_z(x, _cut))[0]) for x in _cx]], 1)); c_cut[0] = c_ts[_k - 1]; c_cut[-1, 0] = 0; trunk_in_ln = cat(A([c_te[-1]]), c_te[::-1], c_ts[:_k], c_cut)      # up to the rear cross member
 def rib_in(P, l): t = ss_((K.surf(P[:, 0], P[:, 1])[:, 1] - 2.836) / .014); return rib_lift(TP, .020)(P, l) * (1 - t) - .016 * t
+def socket_hole(o):
+    """Opening in the lid's frame behind the high brake lamp: its bulb socket with plug and wires comes out here."""
+    bm = bmesh.new(); bm.from_mesh(o.data); x0, y0, y1, z0, z1 = .0215, 2.8600, 2.9315, .7568, .7990
+    for co, no in (((x0, 0, 0), (1, 0, 0)), ((-x0, 0, 0), (1, 0, 0)), ((0, y0, 0), (0, 1, 0)), ((0, y1, 0), (0, 1, 0)), ((0, 0, z0), (0, 0, 1))): bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, dist=1e-6)
+    d = [f for f in bm.faces if abs((c := f.calc_center_median()).x) < x0 and y0 < c.y < y1 and z0 < c.z < z1]; assert d, 'no opening'; print('socket hole', len(d)); bmesh.ops.delete(bm, geom=d, context='FACES'); bm.to_mesh(o.data); bm.free(); return o
 def rear_member():
     """The low cross member at the rear edge of the lid: it presses on the rubber seal and carries the striker."""
     n = 90; rs = lambda q: np.stack([np.interp(np.linspace(0, 1, n), np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))] / np.linalg.norm(np.diff(q, axis=0), axis=1).sum(), q[:, i]) for i in (0, 1)], 1)
@@ -242,7 +247,7 @@ def rear_member():
         y = np.minimum(SEAL_Y(x) + dy, e[:, 1] - .006); k = np.clip((y - a[:, 1]) / (e[:, 1] - a[:, 1]), .05, .97)[:, None]; rows.append(np.stack([x, y, np.full(n, z)], 1) * (1 - w[:, None]) + (a + (e - a) * k) * w[:, None])
     k = ss_((.030 - x) / .012)[:, None] * A([0, -.35, -1]); rows[1:1] = [a + (rows[1] - a) * .30 + k * .009, a + (rows[1] - a) * .75 + k * .009]      # a dent in the middle: room for the bulb holder of the high brake lamp
     return strip([full(q) for q in rows + [e]], 'paint', 'rear_member')
-part('bd_trunk_frame', panel('trunk_in', trunk_in_ln, [ell((.45, 2.70), .007, .022), ell((.10, 2.475), .024, .008), ell((.22, 2.485), .024, .008)], gap=.014, roll=.001, flange=0, hole_flange=0, step=.0085, sk=PLAIN, mirror_a0=True, tie=True, lift=rib_in), rear_member(), smooth=60)
+part('bd_trunk_frame', panel('trunk_in', trunk_in_ln, [ell((.45, 2.70), .007, .022), ell((.10, 2.475), .024, .008), ell((.22, 2.485), .024, .008)], gap=.014, roll=.001, flange=0, hole_flange=0, step=.0085, sk=PLAIN, mirror_a0=True, tie=True, lift=rib_in), socket_hole(rear_member()), smooth=60)
 TAX = K.HINGES['trunk']['at']
 ARM = [(0.464, 2.615, 0.8216), (0.4638, 2.599, 0.8229), (0.4637, 2.5829, 0.8241), (0.4638, 2.5669, 0.8245), (0.464, 2.5509, 0.8231), (0.4641, 2.5361, 0.817), (0.4639, 2.5264, 0.8044), (0.4634, 2.5215, 0.7892), (0.463, 2.5176, 0.7736), (0.4631, 2.5125, 0.7583), (0.4636, 2.5052, 0.7441), (0.4644, 2.4954, 0.7314), (0.4652, 2.4837, 0.7204), (0.4659, 2.4707, 0.711), (0.4664, 2.4567, 0.7031), (0.4669, 2.4418, 0.6971), (0.4675, 2.426, 0.6943), (0.4681, 2.4107, 0.6981), (0.4689, 2.4007, 0.7104), (0.4695, 2.3953, 0.7255), (0.4702, 2.3917, 0.7412), (0.4709, 2.3888, 0.757), (0.4716, 2.3857, 0.7727), (0.4725, 2.3812, 0.7881), (0.4736, 2.3735, 0.8021), (0.475, 2.36, 0.81)]
 def thinge():
@@ -320,7 +325,7 @@ both('bd_door_handle_nuts', *[q for a_, b_ in STUD for q in (lathe([(.0216, .003
 both('bd_door_handle_rod', tube(fillet_path([HP(PIN_[0], PIN_[1] - .0045, -.0350), HP(PIN_[0], PIN_[1] + .0045, -.0350), HP(PIN_[0] + .020, .004, -.0370), (.744, yl - .030, LZ + .046), (.738, yl - .026, LZ + .030)], .005), .0020, 'zinc', 10), tube(fillet_path([kc - hn * .0325 - hv * .018, kc - hn * .0385 - hv * .019, (.732, yl - .040, LZ + .040), (.730, yl - .034, LZ + .024)], .004), .0018, 'zinc', 10))
 
 # ------------------------------------------------------------------ windscreen frame, cowl grille
-part('bd_ws_frame', windscreen_frame(), smooth=50); part('bd_cowl_grille', cowl_grille(), smooth=50)
+part('bd_ws_frame', windscreen_frame(), smooth=50); part('bd_cowl_grille', cowl_grille(True), smooth=50)
 
 # ------------------------------------------------------------------ badges
 eb = A([0, float(K.front_y(0, .612)), .612]); bn = V((0, *K.normal_at([eb])[0][1:])).normalized(); bu = -X_; bv = bn.cross(bu); bv = bv if bv.z > 0 else -bv; bo = V(eb) + bn * .0015; EL = lambda a, b, n=48: [(a * math.cos(t), b * math.sin(t)) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]

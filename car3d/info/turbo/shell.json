@@ -15,6 +15,7 @@
    "specs": [
     [
      "Lower end",
+     "above the charge air cooler",
      "estimate: photos from the front show nothing before the cooler, the end itself is hidden"
     ]
    ],
@@ -27,6 +28,47 @@
    "sure": "estimate",
    "with": [
     "sh_rad_support"
+   ]
+  },
+  "sh_under_cover_rear": {
+   "name": "Rear undertray",
+   "group": "Body: covers and braces",
+   "what": "A second black plastic plate behind the large tray under the engine. It reaches back to the front crossmember and hides the steering rack.",
+   "how": "Three screws hold it to the rear edge of the tray, two bolts to the crossmember. It keeps road spray off the rack and leads the air from the charge air cooler and the radiator out under the car.",
+   "specs": [
+    [
+     "Length",
+     "about 0.25 m",
+     "estimate after photos of a 2004 car from below; it follows the parts around it"
+    ]
+   ],
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_under_cover"
+   ]
+  },
+  "sh_brace_rear": {
+   "name": "Rear brace",
+   "group": "Body: covers and braces",
+   "what": "Five black steel tubes under the car that tie the rear subframe together and to the floor, with a flat pressed bar between the two front bolts.",
+   "how": "One tube runs across behind the differential, one runs forward on each side, and an arm on each side goes on to the end of the floor. Their ends are pressed flat and bolted beside the inner bolts of the lower arms. Mazda added it for 1994, so the axle does not steer by itself when it is pushed sideways. The Mazdaspeed has the flat bar as well. It runs below the nose of the final drive and below the exhaust pipe; its shape comes from a photo, its height is an estimate.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 0,
+   "sure": "photos",
+   "with": [
+    "sh_rail_r_l",
+    "sh_cross_member_3",
+    "sh_brace_tabs"
    ]
   }
  }

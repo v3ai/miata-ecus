@@ -1,5 +1,22 @@
 {
  "parts": {
+  "el_clips_f2": {
+   "name": "Front harness, branch to the ECU: clips",
+   "group": "Harness covers",
+   "what": "Plastic bands with a push-in peg that hold the harness to the body.",
+   "how": "Each peg snaps into a hole in the sheet metal. To take one off, squeeze the peg from behind or lift it with a forked tool.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "fails": "A harness with broken clips hangs into moving or hot parts."
+  },
   "el_ground_4": {
    "name": "Ground point 4",
    "group": "Grounds",

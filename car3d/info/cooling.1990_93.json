@@ -248,6 +248,84 @@
    ],
    "step": 7,
    "sure": "photos"
+  },
+  "co_ac_pulley": {
+   "name": "Compressor pulley",
+   "group": "Air conditioning compressor",
+   "what": "Grooved pulley low on the car's left side, turning on its own bearing.",
+   "how": "The belt turns it all the time, also when the air conditioning is off. It drives the compressor only when the magnet pulls the clutch plate against its smooth front face.",
+   "specs": [
+    [
+     "Diameter",
+     "120.65 mm",
+     "parts maker listing"
+    ],
+    [
+     "Grooves",
+     "4",
+     "parts maker listing"
+    ]
+   ],
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.1028,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.184,
+     0,
+     0.34
+    ]
+   },
+   "with": [
+    "co_belt_ps_ac",
+    "co_ac_clutch_plate",
+    "co_ac_clutch_bearing"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ps_pulley": {
+   "name": "Steering pump pulley",
+   "group": "Power steering pump",
+   "what": "Large sheet steel pulley with holes, high on the car's left side of the engine.",
+   "how": "The front belt turns it at nearly the speed of the crank. Through the holes one reaches the bolts behind it.",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1.0902,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.164,
+     0,
+     0.4871
+    ]
+   },
+   "with": [
+    "co_belt_ps_ac",
+    "co_ps_shaft",
+    "co_ps_pulley_nut"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "photos"
   }
  },
  "drop": [],

@@ -43,7 +43,7 @@ export async function car(folder, year = 1996, src = readFileSync(new URL('car.j
 }
 
 if (process.argv[1]?.endsWith('motion.mjs') && !process.argv[1].includes('test_')) {
-  const [, , folder, year, out] = process.argv, c = await car(folder, +year), st = {zero: {}}; for (let d = 0; d <= 720; d += 10) st['crank' + d] = {crank: d}; for (const k of ['input', 'output', 'wheel']) st[k] = {[k]: 10};
+  const [, , folder, year, out] = process.argv, c = await car(folder, year), st = {zero: {}}; for (let d = 0; d <= 720; d += 10) st['crank' + d] = {crank: d}; for (const k of ['input', 'output', 'wheel']) st[k] = {[k]: 10};
   for (const k of c.CTL) for (const v of /^(steer|shift|susp)/.test(k) ? [-1, -.5, .5, 1] : [.1, .25, .5, .75, 1]) st[`${k}:${v}`] = {[k]: v}; for (const [n, [x, y]] of Object.entries(c.GATE)) st['gear' + n] = {shift_x: x, shift_y: y}; st.motor = {motor: Object.fromEntries(c.MOTOR.map(([i]) => [c.P[i].i, 10]))};
   const res = {}; for (const [k, v] of Object.entries(st)) { c.hold(v); const o = res[k] = {}; c.P.forEach((p, i) => { const m = c.mat(p.i); if (m.some((x, j) => Math.abs(x - (j % 5 ? 0 : 1)) > 1e-7)) o[i] = m.map(x => +x.toFixed(7)); }); } writeFileSync(out, JSON.stringify({parts: c.P, out: res})); console.log(year, c.P.length, 'pieces', Object.keys(res).length, 'states');
 }

@@ -1,5 +1,124 @@
 {
  "parts": {
+  "el_batt_case": {
+   "name": "Battery case",
+   "group": "Battery",
+   "what": "The plastic box of the battery, with five walls that make six cells.",
+   "how": "Each of the six cells gives about 2.1 volts; in line they make 12.6 volts. The battery stands in a pocket of the boot floor, on the right under the mat; its top is level with the floor, to put weight on the rear wheels and to keep it cool.",
+   "with": [
+    "el_batt_tray",
+    "el_batt_lid"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "specs": [
+    [
+     "Type",
+     "S46A24L(S), 12 V, 32 Ah",
+     "Mazda 1999 workshop manual"
+    ],
+    [
+     "Size",
+     "235 x 125 x 160 mm",
+     "retailer data for the Panasonic original"
+    ],
+    [
+     "Depth of the pocket",
+     "about 180 mm",
+     "measured in photos"
+    ]
+   ],
+   "fails": "A cracked case leaks acid onto the boot floor, which then rusts from inside."
+  },
+  "el_batt_holddown": {
+   "name": "Battery hold-down",
+   "group": "Battery",
+   "what": "A black double rod from the side wall over the battery to the floor beside it.",
+   "how": "Its upper end hooks into a bracket on the wall, one bolt at its foot pulls it down. In a crash or on a bad road the battery must not move.",
+   "with": [
+    "el_batt_lid",
+    "el_batt_bracket"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "el_batt_tray": {
+   "name": "Battery tray",
+   "group": "Battery",
+   "what": "A plastic tray under the battery, on the floor of its pocket.",
+   "how": "It catches acid before that reaches the painted floor of the boot. Rinse it with water and baking soda if it is white with crust.",
+   "with": [
+    "el_batt_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "el_bracket_dash": {
+   "name": "Relay bracket behind the dash",
+   "group": "Fuses and relays",
+   "what": "A strip of sheet steel behind the left side of the dash.",
+   "how": "The relays of the fuel pump, the rear window heater and the blower sit on it side by side. The order in the row is an estimate.",
+   "with": [
+    "el_r_pump",
+    "el_r_defr",
+    "el_r_blow",
+    "el_r_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "el_branch_fog": {
+   "name": "Fog light harness: branches",
+   "group": "Harness covers",
+   "what": "The ribbed tubes that leave the main bundle for the single pieces.",
+   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops just before the plug. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "el_branch_fogsw": {
+   "name": "Lead to the fog light switch",
+   "group": "Harness covers",
+   "what": "The taped lead from the dash harness to the fog light switch.",
+   "how": "It is just long enough for its plug. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_p_fogsw"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
   "el_cfb_body": {
    "name": "Cabin fuse block",
    "group": "Fuses and relays",
@@ -697,11 +816,28 @@
    ],
    "fails": "Blown, these go dead: wipers and washer. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
   },
+  "el_fog_relay_box": {
+   "name": "Box of the fog light relay",
+   "group": "Fuses and relays",
+   "what": "A black box with the relay of the fog lights in it, at the left side of the engine bay.",
+   "how": "The box is a part of the loom of the fog lights. Its exact place is an estimate; Mazda’s wiring book only shows where its plug is. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_r_fog",
+    "el_x_x29"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
   "el_ground_1": {
    "name": "Ground point 1",
    "group": "Grounds",
    "what": "A bolt with ring terminals on the radiator support, at the right front of the engine bay.",
-   "how": "The black wires of these pieces end here: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump, ABS hydraulic unit. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, washer pump, ABS hydraulic unit. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     0.0,
@@ -716,7 +852,7 @@
    "name": "Ground point 2",
    "group": "Grounds",
    "what": "A bolt with ring terminals on the radiator support, at the left front of the engine bay.",
-   "how": "The black wires of these pieces end here: diagnosis box, left front turn and parking lamp, left front marker, left fog light, washer pump of cars with ABS. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: diagnosis box, left front turn and parking lamp, left front marker, washer pump of cars with ABS. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     0.0,
@@ -731,7 +867,7 @@
    "name": "Ground point 3",
    "group": "Grounds",
    "what": "A bolt with ring terminals behind the left side of the dash.",
-   "how": "The black wires of these pieces end here: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, fog light relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit, brake fluid level switch, seat belt buckle switch. The body then carries the current back to the battery.",
+   "how": "The black wires of these pieces end here: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit, brake fluid level switch, seat belt buckle switch. The body then carries the current back to the battery.",
    "with": [],
    "off": [
     0.0,
@@ -787,6 +923,21 @@
    "sure": "estimate",
    "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
   },
+  "el_ground_F": {
+   "name": "Ground point F",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the left inner wing, beside the fog light relay.",
+   "how": "The black wires of these pieces end here: fog light relay, left fog light, right fog light. The body then carries the current back to the battery. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [],
+   "off": [
+    -0.849,
+    0.0,
+    0.529
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
   "el_label_vacuum": {
    "name": "Vacuum hose label",
    "group": "Labels",
@@ -809,7 +960,7 @@
    "name": "Front harness, behind the dash: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 160 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 159 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -850,11 +1001,26 @@
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
+  "el_loom_fog": {
+   "name": "Fog light harness: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness “short cord”.",
+   "how": "It holds 6 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
   "el_loom_fr": {
    "name": "Front harness, right side of the engine bay: ribbed tube",
    "group": "Harness covers",
    "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
-   "how": "It holds 67 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "how": "It holds 65 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
    "with": [],
    "off": [
     0.0,
@@ -922,21 +1088,6 @@
     1.0
    ],
    "step": 7,
-   "sure": "photos",
-   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
-  },
-  "el_loom_trunk": {
-   "name": "Rear harness, trunk: tape",
-   "group": "Harness covers",
-   "what": "The black tape round the bundle. Mazda calls this harness R.",
-   "how": "It holds 16 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
-   "with": [],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
@@ -1168,9 +1319,9 @@
     "bk_crank_sensor"
    ],
    "off": [
-    0.67,
-    -0.55,
-    0.5
+    0.0,
+    0.0,
+    1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1296,7 +1447,7 @@
    "name": "Left fog light plug",
    "group": "Plugs",
    "what": "The black plug of the harness for: left fog light.",
-   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
     "li_fog_bulb_l"
    ],
@@ -1313,7 +1464,7 @@
    "name": "Right fog light plug",
    "group": "Plugs",
    "what": "The black plug of the harness for: right fog light.",
-   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "how": "Wires in it: black, orange. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
     "li_fog_bulb_r"
    ],
@@ -1330,7 +1481,7 @@
    "name": "Fog light relay plug",
    "group": "Plugs",
    "what": "The black plug of the harness for: fog light relay.",
-   "how": "Wires in it: black, red with a green stripe, orange, pink with a blue stripe. Press the tab and pull at the housing, never at the wires.",
+   "how": "Wires in it: red with a yellow stripe, black, red with a green stripe, orange, pink with a blue stripe. Press the tab and pull at the housing, never at the wires. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
     "el_r_fog"
    ],
@@ -1338,6 +1489,23 @@
     -0.0,
     -1.0,
     -0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_fogsw": {
+   "name": "Fog light switch plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: fog light switch.",
+   "how": "Wires in it: red with a yellow stripe, red, black, pink with a blue stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "ca_switch_fog"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1479,6 +1647,57 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
+  "el_p_tail_l": {
+   "name": "Left rear lamp plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: left rear lamp.",
+   "how": "Wires in it: black, green, red with a yellow stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_rear_lead_l"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_tail_r": {
+   "name": "Right rear lamp plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: right rear lamp.",
+   "how": "Wires in it: black, green, red with a yellow stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "li_rear_lead_r"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_trunkl": {
+   "name": "Trunk light plug",
+   "group": "Plugs",
+   "what": "The white plug of the harness for: trunk light.",
+   "how": "Wires in it: black, red with a white stripe. Press the tab and pull at the housing, never at the wires.",
+   "with": [
+    "li_boot_base"
+   ],
+   "off": [
+    0.94,
+    0.0,
+    0.34
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
   "el_p_vics": {
    "name": "Intake runner solenoid plug",
    "group": "Plugs",
@@ -1488,13 +1707,81 @@
     "in_vics_solenoid"
    ],
    "off": [
-    0.0,
-    1.0,
+    -0.8,
+    0.6,
     0.0
    ],
    "step": 2,
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_r_fog": {
+   "name": "Fog light relay",
+   "group": "Fuses and relays",
+   "what": "A switch worked by a magnet, in a black box of its own at the left side of the engine bay.",
+   "how": "The fog light switch pulls it in. The contact feeds both fog lights from their own fuse. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_r_fog_coil",
+    "el_r_fog_arm"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "fails": "Burnt contacts click but pass no current; a broken coil does not even click. Swap it with an equal relay to test it."
+  },
+  "el_r_fog_arm": {
+   "name": "Fog light relay: armature",
+   "group": "Fuses and relays",
+   "what": "The iron flap that the coil pulls down, with the moving contact at its end.",
+   "how": "A spring holds it up while the coil is off. When the coil draws, it snaps down with the click you hear, and its contact closes the heavy circuit. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_r_fog_coil",
+    "el_r_fog_con"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "el_r_fog_coil": {
+   "name": "Fog light relay: coil",
+   "group": "Fuses and relays",
+   "what": "The winding of thin copper wire on an iron core.",
+   "how": "A current of about a tenth to a fifth of an ampere makes the core a magnet and pulls the armature down. When the current stops, the falling field makes a voltage spike, which the driver in the ECU has to swallow. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_r_fog",
+    "el_r_fog_arm"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "el_r_fog_con": {
+   "name": "Fog light relay: contacts and pins",
+   "group": "Fuses and relays",
+   "what": "The fixed contact and the four flat pins under the relay.",
+   "how": "Two pins belong to the coil and two to the contact. The contact points are silver alloy; each switching burns them a little. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_r_fog_arm"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate"
   },
   "el_w_ab_1": {
    "name": "Air bag supply wire, blue with a white stripe",
@@ -2142,11 +2429,30 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
-  "el_w_fog_1": {
+  "el_w_fog_fog": {
    "name": "Fog lights wire, orange",
    "group": "Wiring: engine bay",
-   "what": "Orange wire in the front harness, left side of the engine bay.",
-   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: left fog light.",
+   "what": "Orange wires in the fog light harness.",
+   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: fog light relay, left fog light, right fog light. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "O",
+   "from": "Fog light relay",
+   "to": "Left fog light, Right fog light"
+  },
+  "el_w_fogc_1": {
+   "name": "Fog light relay, switch side wire, pink with a blue stripe",
+   "group": "Wiring: engine bay",
+   "what": "Pink with a blue stripe wire in the front harness, left side of the engine bay.",
+   "how": "The fog light switch pulls in the relay through it. Here it only passes through, from the front harness, behind the dash to the fog light harness.",
    "with": [
     "el_loom_fl"
    ],
@@ -2157,34 +2463,15 @@
    ],
    "step": 6,
    "sure": "photos",
-   "color": "O",
-   "from": "Left fog light",
-   "to": "front harness, behind the dash"
+   "color": "P/L",
+   "from": "front harness, behind the dash",
+   "to": "fog light harness"
   },
-  "el_w_fog_2": {
-   "name": "Fog lights wire, orange",
-   "group": "Wiring: engine bay",
-   "what": "Orange wire in the front harness, right side of the engine bay.",
-   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: right fog light.",
-   "with": [
-    "el_loom_fr"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "color": "O",
-   "from": "Right fog light",
-   "to": "front harness, behind the dash"
-  },
-  "el_w_fog_3": {
-   "name": "Fog lights wire, orange",
+  "el_w_fogc_2": {
+   "name": "Fog light relay, switch side wire, pink with a blue stripe",
    "group": "Wiring: dash",
-   "what": "Orange wire in the front harness, behind the dash.",
-   "how": "Live with the fog lights on. They work with the low beams only. In this harness it reaches: fog light relay.",
+   "what": "Pink with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The fog light switch pulls in the relay through it. Here it only passes through, from the front harness, left side of the engine bay to the instrument panel harness.",
    "with": [
     "el_loom_dash"
    ],
@@ -2195,15 +2482,91 @@
    ],
    "step": 9,
    "sure": "photos",
-   "color": "O",
+   "color": "P/L",
+   "from": "front harness, left side of the engine bay",
+   "to": "instrument panel harness"
+  },
+  "el_w_fogc_3": {
+   "name": "Fog light relay, switch side wire, pink with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Pink with a blue stripe wire in the instrument panel harness.",
+   "how": "The fog light switch pulls in the relay through it. In this harness it reaches: fog light switch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "P/L",
+   "from": "Fog light switch",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_fogc_fog": {
+   "name": "Fog light relay, switch side wire, pink with a blue stripe",
+   "group": "Wiring: engine bay",
+   "what": "Pink with a blue stripe wire in the fog light harness.",
+   "how": "The fog light switch pulls in the relay through it. In this harness it reaches: fog light relay. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "P/L",
    "from": "Fog light relay",
-   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay"
+   "to": "front harness, left side of the engine bay"
+  },
+  "el_w_fogc_fogsw": {
+   "name": "Fog light relay, switch side wire, pink with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Pink with a blue stripe wire in the instrument panel harness.",
+   "how": "The fog light switch pulls in the relay through it. In this harness it reaches: fog light switch. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "P/L",
+   "from": "Fog light switch",
+   "to": "front harness, behind the dash"
   },
   "el_w_fogf_1": {
    "name": "Fog light supply wire, red with a green stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a green stripe wire in the front harness, left side of the engine bay.",
+   "how": "Always live, behind the F.FOG fuse. Waits at the relay of the front fog lights; only on cars that have them. Here it only passes through, from the front harness, behind the dash to the fog light harness.",
+   "with": [
+    "el_loom_fl"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "front harness, behind the dash",
+   "to": "fog light harness"
+  },
+  "el_w_fogf_2": {
+   "name": "Fog light supply wire, red with a green stripe",
    "group": "Wiring: dash",
    "what": "Red with a green stripe wire in the front harness, behind the dash.",
-   "how": "Always live, behind the F.FOG fuse. Waits at the relay of the front fog lights; only on cars that have them. In this harness it reaches: cabin fuse block, fog light relay.",
+   "how": "Always live, behind the F.FOG fuse. Waits at the relay of the front fog lights; only on cars that have them. In this harness it reaches: cabin fuse block.",
    "with": [
     "el_loom_dash"
    ],
@@ -2216,7 +2579,26 @@
    "sure": "photos",
    "color": "R/G",
    "from": "Cabin fuse block",
-   "to": "Fog light relay"
+   "to": "front harness, left side of the engine bay"
+  },
+  "el_w_fogf_fog": {
+   "name": "Fog light supply wire, red with a green stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a green stripe wire in the fog light harness.",
+   "how": "Always live, behind the F.FOG fuse. Waits at the relay of the front fog lights; only on cars that have them. In this harness it reaches: fog light relay. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "R/G",
+   "from": "Fog light relay",
+   "to": "front harness, left side of the engine bay"
   },
   "el_w_fpc_1": {
    "name": "Pump relay, ECU side wire, light green",
@@ -2279,7 +2661,7 @@
    "name": "Ground wires to point 1, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, right side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, washer pump.",
    "with": [
     "el_loom_fr"
    ],
@@ -2292,13 +2674,13 @@
    "sure": "estimate",
    "color": "B",
    "from": "Second fan",
-   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Right fog light, Washer pump, ground point 1"
+   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Washer pump, ground point 1"
   },
   "el_w_g2_3": {
    "name": "Ground wires to point 2, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, left side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker, left fog light.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker.",
    "with": [
     "el_loom_fl"
    ],
@@ -2311,13 +2693,13 @@
    "sure": "estimate",
    "color": "B",
    "from": "Diagnosis box",
-   "to": "Left front turn and parking lamp, Left front marker, Left fog light, ground point 2"
+   "to": "Left front turn and parking lamp, Left front marker, ground point 2"
   },
   "el_w_g3_4": {
    "name": "Ground wires to point 3, black",
    "group": "Wiring: dash",
    "what": "Black wires in the front harness, behind the dash.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, fog light relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit.",
    "with": [
     "el_loom_dash"
    ],
@@ -2330,7 +2712,7 @@
    "sure": "estimate",
    "color": "B",
    "from": "Cabin fuse block",
-   "to": "Starter interlock switch, Ignition switch, Key-in switch, Blower relay, Fog light relay, Clutch switch, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
+   "to": "Starter interlock switch, Ignition switch, Key-in switch, Blower relay, Clutch switch, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
   },
   "el_w_g4_1": {
    "name": "Ground wires to point 4, black",
@@ -2370,6 +2752,44 @@
    "from": "Airflow meter",
    "to": "Cam sensor, Crank sensor, Ignition coil, cylinders 1 and 4, Ignition coil, cylinders 2 and 3, Radiator fan, ground point 5, emission harness, to the ECU"
   },
+  "el_w_g8_1": {
+   "name": "Ground wires to point 8, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the instrument panel harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: cruise main switch, dash light dimmer, instrument cluster, left, instrument cluster, middle, OBD-II plug.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Cruise main switch",
+   "to": "Dash light dimmer, Instrument cluster, left, Instrument cluster, middle, OBD-II plug, ground point 8, front harness, console branch"
+  },
+  "el_w_g8_fogsw": {
+   "name": "Ground wires to point 8, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the instrument panel harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: fog light switch. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Fog light switch",
+   "to": "ground point 8, front harness, console branch"
+  },
   "el_w_g9_1": {
    "name": "Ground wires to point 9, black",
    "group": "Wiring: floor and rear",
@@ -2388,6 +2808,25 @@
    "color": "B",
    "from": "Left rear lamp",
    "to": "Right rear lamp, Trunk light, Trunk light switch, Power antenna, ground point 9, rear harness, cabin, high brake light wires on the boot lid"
+  },
+  "el_w_gF_fog": {
+   "name": "Ground wires to point F, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the fog light harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point F, on the left inner wing, beside the fog light relay. In this harness they reach: fog light relay, left fog light, right fog light. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Fog light relay",
+   "to": "Left fog light, Right fog light, ground point F"
   },
   "el_w_head_2": {
    "name": "Headlight supply wire, red with a black stripe",
@@ -2501,7 +2940,7 @@
    "sure": "photos",
    "color": "R/Y",
    "from": "Left headlight",
-   "to": "front harness, behind the dash"
+   "to": "front harness, behind the dash, fog light harness"
   },
   "el_w_hll_2": {
    "name": "Left headlight supply wire, red with a yellow stripe",
@@ -2527,6 +2966,44 @@
    "group": "Wiring: dash",
    "what": "Red with a yellow stripe wire in the instrument panel harness.",
    "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: fog light switch.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Fog light switch",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_hll_fog": {
+   "name": "Left headlight supply wire, red with a yellow stripe",
+   "group": "Wiring: engine bay",
+   "what": "Red with a yellow stripe wire in the fog light harness.",
+   "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: fog light relay. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_fog"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Fog light relay",
+   "to": "front harness, left side of the engine bay"
+  },
+  "el_w_hll_fogsw": {
+   "name": "Left headlight supply wire, red with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a yellow stripe wire in the instrument panel harness.",
+   "how": "Live with the headlights on, behind the HEAD LH fuse. The light switch grounds the low or the high beam on the other side of the bulb. In this harness it reaches: fog light switch. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
     "el_loom_ins"
    ],
@@ -2811,7 +3288,26 @@
    "name": "Low beam wire, red",
    "group": "Wiring: dash",
    "what": "Red wire in the instrument panel harness.",
-   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: fog light switch, instrument cluster, left.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: instrument cluster, left.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R",
+   "from": "Instrument cluster, left",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_lo_fogsw": {
+   "name": "Low beam wire, red",
+   "group": "Wiring: dash",
+   "what": "Red wire in the instrument panel harness.",
+   "how": "The light switch grounds it for the low beams: on this car the bulbs are switched on the ground side. In this harness it reaches: fog light switch. It came with the fog lights, an extra in 1999 and 2000.",
    "with": [
     "el_loom_ins"
    ],
@@ -2824,7 +3320,7 @@
    "sure": "photos",
    "color": "R",
    "from": "Fog light switch",
-   "to": "Instrument cluster, left, front harness, behind the dash"
+   "to": "front harness, behind the dash"
   },
   "el_w_mafs_1": {
    "name": "Airflow signal wire, light green with a black stripe",
@@ -3187,6 +3683,44 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
+  "el_w_tns_4": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wires in the instrument panel harness.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: cruise main switch, dash light dimmer, instrument cluster, right.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Cruise main switch",
+   "to": "Dash light dimmer, Instrument cluster, right, front harness, behind the dash, front harness, console branch"
+  },
+  "el_w_tns_fogsw": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the instrument panel harness.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: fog light switch. It came with the fog lights, an extra in 1999 and 2000.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "R/B",
+   "from": "Fog light switch",
+   "to": "front harness, behind the dash, front harness, console branch"
+  },
   "el_w_vics_1": {
    "name": "Intake runner solenoid wire, white with a blue stripe",
    "group": "Wiring: engine",
@@ -3224,6 +3758,28 @@
    "color": "W/L",
    "from": "ECU",
    "to": "emission harness, engine"
+  },
+  "el_x_x29": {
+   "name": "Harness connector E4-02",
+   "group": "Plugs",
+   "what": "A connector with 3 places. It joins the front harness and the loom of the fog lights. Every car has this plug; the loom behind it only came with the fog lights, an extra.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.019,
+    0.095,
+    -0.995
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "3",
+     "Mazda 2000 wiring diagram, connector list"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
   },
   "op_abs_branch_f2": {
    "name": "Front harness, branch to the ABS computer: branches",
@@ -4659,7 +5215,7 @@
    "name": "Ground wires to point 1, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, right side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, right fog light, washer pump, ABS hydraulic unit.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 1, on the radiator support, at the right front of the engine bay. In this harness they reach: second fan, refrigerant pressure switch, right front turn and parking lamp, right front marker, washer pump, ABS hydraulic unit.",
    "with": [
     "el_loom_fr"
    ],
@@ -4672,13 +5228,13 @@
    "sure": "estimate",
    "color": "B",
    "from": "Second fan",
-   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Right fog light, Washer pump, ABS hydraulic unit, ground point 1"
+   "to": "Refrigerant pressure switch, Right front turn and parking lamp, Right front marker, Washer pump, ABS hydraulic unit, ground point 1"
   },
   "op_abs_w_g2_1": {
    "name": "Ground wires to point 2, black",
    "group": "Wiring: engine bay",
    "what": "Black wires in the front harness, left side of the engine bay.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker, left fog light, washer pump of cars with ABS.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, on the radiator support, at the left front of the engine bay. In this harness they reach: diagnosis box, left front turn and parking lamp, left front marker, washer pump of cars with ABS.",
    "with": [
     "el_loom_fl"
    ],
@@ -4691,7 +5247,7 @@
    "sure": "estimate",
    "color": "B",
    "from": "Diagnosis box",
-   "to": "Left front turn and parking lamp, Left front marker, Left fog light, Washer pump of cars with ABS, ground point 2"
+   "to": "Left front turn and parking lamp, Left front marker, Washer pump of cars with ABS, ground point 2"
   },
   "op_abs_w_g4_1": {
    "name": "Ground wires to point 4, black",
@@ -4734,6 +5290,9 @@
   "el_f_adf",
   "el_p_ecu_4",
   "el_w_adf_1",
+  "el_w_fog_1",
+  "el_w_fog_2",
+  "el_w_fog_3",
   "el_w_hi_6"
  ],
  "years": [

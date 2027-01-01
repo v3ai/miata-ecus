@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from hard import *
 import skin
-A = np.array
+A = np.array; YEAR = int(os.environ.get('CAR_YEAR') or 1996)
 def unit(v): v = np.asarray(v, float); n = np.linalg.norm(v); return v / n if n > 1e-12 else v
 def pchip(xk, yk, x):
     """Monotone cubic through (xk, yk[k, dim]) at the numbers x."""
@@ -92,6 +92,8 @@ STN = [_st(HY0, HY1, HZ0, HZK, [(.545, HY1 - .008, HZ0 - HZK * .297 - .016), edg
        _st(1.720, 1.720, 1.2185, .165, [(.560, 1.722, 1.156), edge(1.722, 1.130, .017), edge(1.722, 1.102, .018), edge(1.722, 1.066)]),
        _st(1.805, 1.798, 1.208, .170, [(.575, 1.795, 1.143), edge(1.788, 1.098, .020), edge(1.772, .970, .020), edge(1.752, belt_z(1.73) + .010, .016)]),
        _st(1.885, 1.872, 1.190, .155, [(.566, 1.867, 1.112), edge(1.852, 1.030, .012), edge(1.826, .930, .010), edge(1.806, float(np.interp(1.806, S_DECK[::-1][:, 1][::-1], S_DECK[::-1][:, 2][::-1])) + .004, .014)])]
+if YEAR >= 1999:      # the later top is stretched tight; heights from a level side photo whose camera was worked out from the door, the arches and the lamps: level from just behind the header to the third bow, then lower at the rear bow, which is flatter across
+    STN[3] = _st(1.720, 1.720, 1.2160, .158, STN[3][4:]); STN[4] = _st(1.805, 1.798, 1.1895, .115, STN[4][4:]); STN[5] = _st(1.885, 1.872, 1.1710, .100, STN[5][4:])
 _STN = [A(s) for s in STN]
 _N = 480; _g = np.linspace(0, 1, _N + 1); _s = A([pchip(TK, s, _g) for s in _STN]); _TOP = np.stack([pchip(PK, _s[:, j], _g) for j in range(_N + 1)], 1)
 def _look(T, p, a):
@@ -102,7 +104,8 @@ def top_pt(p, t):
     a = abs(t); q = _look(_TOP, p, a)
     r = lambda c, w: math.exp(-((p - c) / w) ** 2)
     fade = 1 if a < .75 else max(0, 1 - (a - .75) / .2)
-    q[2] += fade * (.0034 * r(.30, .022) + .0040 * r(.62, .024) - .0055 * r(.15, .085) - .0050 * r(.46, .080) - .0055 * r(.81, .090))                    # bows press up, the cloth hangs a little between
+    if YEAR >= 1999: q[2] += fade * (.0080 * r(.075, .045) + .0060 * r(.17, .095) + .0010 * r(.30, .022) + .0012 * r(.62, .024) - .0010 * r(.46, .080) - .0010 * r(.81, .070))
+    else: q[2] += fade * (.0034 * r(.30, .022) + .0040 * r(.62, .024) - .0055 * r(.15, .085) - .0050 * r(.46, .080) - .0055 * r(.81, .090))                    # bows press up, the cloth hangs a little between
     if a > .55: q[0] += .0030 * r(.64 + .10 * (a - .55), .030) * math.sin(math.pi * min(1, (a - .55) / .42)); q[0] += .0022 * math.sin(p * 46 + a * 9) * math.exp(-((p - .55) / .16) ** 2) * math.sin(math.pi * min(1, (a - .55) / .42)) + .0016 * math.sin(p * 60 - a * 14) * math.exp(-((p - .05) / .08) ** 2) * math.sin(math.pi * min(1, (a - .55) / .42))
     if t < 0: q[0] = -q[0]
     return q
@@ -114,7 +117,9 @@ def rail_pt(t): x = min(abs(t), 1) * _N; j = min(int(x), _N - 1); q = _RAIL[j] *
 def rear_pt(t, q):
     """Rear and quarter cloth: stretched between the rear bow and the rail on the body."""
     a = abs(t); b, r = top_pt(1, a), rail_pt(a); p = b + (r - b) * q; s = math.sin(math.pi * min(1, max(0, q))); n = unit((p[0] * .8, .55, .75))
-    p = p - n * s * (.0070 - .004 * min(1, a / .5)) + n * s * .0022 * math.sin(31 * a + 3 * q) * min(1, max(0, (a - .5) / .15)) * min(1, (1 - a) / .1)
+    if YEAR >= 1999: k = min(1, max(0, (a - .22) / .30)); s2 = 1 - abs(2 * min(1, max(0, q)) - 1) ** 4; p = p - n * (.0170 * (1 - k * k * (3 - 2 * k)) * s2 - .0012 * s * k)      # the heavy pane hangs a little inside the two seams beside it, which are stretched straight from the rear bow to the body: from the side they are the outline, as on the photo
+    else: p = p - n * s * (.0070 - .004 * min(1, a / .5))
+    p = p + n * s * .0022 * math.sin(31 * a + 3 * q) * min(1, max(0, (a - .5) / .15)) * min(1, (1 - a) / .1)
     if t < 0: p[0] = -p[0]
     return p
 def rear_x(x, q):
@@ -243,7 +248,7 @@ def ws_mould(i0, i1):
 _c = [int(np.argmin(np.linalg.norm(ED - S_WS[k], axis=1))) for k in (int(np.argmin(abs(S_WS[:, 2] - 1.02))),)][0]; part('gl_ws_moulding_top', ws_mould(_c, 220 - _c))
 _f = next(i for i in range(60) if _uv[i][1] > .012); part('gl_ws_moulding_l', ws_mould(_f, _c)); part('gl_ws_moulding_r', ws_mould(220 - _c, 220 - _f))
 def ws_strip(a, b, n): Q = [(a + (b - a) * i / n, -.006) for i in range(n + 1)]; return [WS(*q, .001) for q in Q], [WSN(*q) for q in Q]
-p, n = ws_strip(-1., 1., 56); part('gl_ws_moulding_bottom', sweep(p, [(-.016, -.003), (-.015, .001), (0, .0035), (.010, .003), (.014, -.003), (0, -.005)], n), *[cyl(tv(WS(u, -.004, -.006)), tv(WS(u, -.004, -.020)), .003, 'white_plastic', 10) for u in (-.9, -.6, -.3, 0, .3, .6, .9)])
+p, n = ws_strip(-1.014, 1.014, 56); part('gl_ws_moulding_bottom', sweep(p, [(-.016, -.003), (-.015, .001), (0, .0035), (.010, .003), (.014, -.003), (0, -.005)], n), *[cyl(tv(WS(u, -.004, -.006)), tv(WS(u, -.004, -.020)), .003, 'white_plastic', 10) for u in (-.9, -.6, -.3, 0, .3, .6, .9)])
 
 # inside mirror: foot on the header, ball arm, dimming head
 mb = A((0, WS_TOP[1] + .052, WS_TOP[2] - .016)); mc = A((0, WS_TOP[1] + .040, WS_TOP[2] - .108))
@@ -363,11 +368,11 @@ wire = lambda P: tube(P, .0009, 'steel', 8)
 both('gl_regulator_wire', wire([tv(end_t)] + around(pu_t, s0, q90, 0, 8) + [tv(p) for p in rin] + around(pu_b, s1, 0, r90, 8) + [tv(end_b)]), wire([tv(dp(0, .0207, .001)), tv(ex_t - du * .05)]), wire([tv(dp(0, -.0207, -.001)), tv(ex_b - du * .05)]),
      *[tube([tv(dp(.0207 * math.cos(t), .0207 * math.sin(t), -.004 + .0025 * t / TAU)) for t in np.linspace(-math.pi / 2, math.pi * 6.5 - TAU, 90)], .0009, 'steel', 8)])
 # motor: worm gearbox and can. It sits on the inner side of the drum case; its shaft drives the drum
-mz = -.030; ma = unit(dv * .9 + du * -.45); mo = dp(-.019, .010, mz)               # line of the armature, beside the worm wheel
+mz = -.030; ma = unit(dv * .9 + du * -.45); mp_ = dp(-.019, .010, mz); mo = mp_ - np.cross(dn, ma) * .010               # line of the armature, 22.5 mm beside the shaft of the worm wheel; the plug stays on its old line
 mside = np.cross(dn, ma)
 both('gl_window_motor', lathe([(-.0150, .006), (-.0150, .0285), (.0105, .0285), (.0115, .0275), (.0115, .0245), (.0105, .0235), (-.0105, .0235), (-.0105, .006)], tv(DRUM), tv(dn), 56, 'cast_alu', closed=True), *[obox(e - du * .012 + dn * 0, (.018, .014, .015), du, dv, 'cast_alu', .003) for e in (ex_t - du * .048, ex_b - du * .048)], lathe([(-.0135, 0), (-.0135, .024), (-.0115, .027), (.011, .027), (.0145, .025), (.0145, .010), (.0165, .009), (.0165, 0)], tv(dp(0, 0, mz)), tv(dn), 48, 'cast_alu'), cyl(tv(mo - ma * .034), tv(mo + ma * .030), .0105, 'cast_alu', 24, bevel=.002), lathe([(.026, 0), (.026, .0165), (.029, .0185), (.031, .0165), (.0315, .0165), (.080, .0165), (.084, .0145), (.086, .008), (.090, .0075), (.091, 0)], tv(mo), tv(ma), 40, 'black_paint'), obox(mo + ma * .029, (.050, .040, .004), mside, dn, 'cast_alu', .002),
      *[bolt(tv(mo + ma * .031 + mside * k), tv(ma), .004, .008, 'zinc') for k in (-.021, .021)], *[cyl(tv(dp(a, b, -.018)), tv(dp(a, b, .0145)), .0062, 'cast_alu', 18, bevel=.001) for a, b in mbolts], *[bolt(tv(dp(a, b, .0175)), tv(dn), .006, .012) for a, b in mbolts], *[obox(dp(a * .72, b * .72, -.006), (.030, .008, .014), dp(a, b, 0) - DRUM, dn, 'cast_alu', .002) for a, b in mbolts],
-     tube(smooth_path([tv(mo + ma * .034 + mside * .012 - dn * .010), tv(mo + ma * .050 + mside * .030 - dn * .012), tv(mo + ma * .110 + mside * .034 - dn * .004)], 8), .0032, 'black_plastic', 10), obox(mo + ma * .120 + mside * .034 - dn * .004, (.024, .015, .011), ma, dn, 'white_plastic', .0015), *[obox(mo + ma * .1335 + mside * (.034 + k) - dn * .004, (.006, .002, .0008), ma, mside, 'brass', 0) for k in (-.0035, .0035)])
+     tube(smooth_path([tv(mo + ma * .034 + mside * .012 - dn * .010), tv(mo + ma * .050 + mside * .030 - dn * .012), tv(mp_ + ma * .110 + mside * .034 - dn * .004)], 8), .0032, 'black_plastic', 10), obox(mp_ + ma * .120 + mside * .034 - dn * .004, (.024, .015, .011), ma, dn, 'white_plastic', .0015), *[obox(mp_ + ma * .1335 + mside * (.034 + k) - dn * .004, (.006, .002, .0008), ma, mside, 'brass', 0) for k in (-.0035, .0035)])
 wh = gear(tv(dp(0, 0, mz)), tv(dn), 38, .0185, .008, .005, 6, 'natural_plastic', seg=2, web=(.008, .0145, .002))
 both('gl_window_motor_wheel', wh, cyl(tv(dp(0, 0, mz - .010)), tv(dp(0, 0, -.0088)), .0049, 'steel', 20, bevel=.0004), *[obox(dp(.010 * math.cos(TAU * k / 3), .010 * math.sin(TAU * k / 3), -.0105), (.004, .005, .004), du, dn, 'steel', .0005) for k in range(3)])
 worm = tube([tv(mo + ma * (-.020 + .030 * i / 120) + (mside * math.cos(TAU * i / 12) + dn * math.sin(TAU * i / 12)) * .0040) for i in range(121)], .0009, 'steel', 6)
@@ -464,7 +469,8 @@ both('gl_top_cloth_side_front', roof(P_J, P_K, 12, T_J, 1.), *sides(P_J, P_K, 26
 def rf(t, q): return rear_pt(t, q)
 def trap(xt, xb, q0, q1, rt, rb, m=.03):
     ol = round_poly([(-xb, q1), (xb, q1), (xt, q0), (-xt, q0)], [rb, rb, rt, rt], 8); return [(rear_x(x, q), q) for x, q in dens(ol, m)]
-win = trap(.400, .449, .185, .925, .070, .070, .034); W0 = np.mean(A(win), axis=0)
+def pane_(xt, xb, q0, q1, rt, rb, L=.505): ol = round_poly([(-xb, q1 * L), (xb, q1 * L), (xt, q0 * L), (-xt, q0 * L)], [rb, rb, rt, rt], 10); return [(rear_x(x, q / L), q / L) for x, q in dens(ol, .022)]      # radii in metres on the cloth
+win = pane_(.367, .412, .235, .875, .082, .092) if YEAR >= 1999 else trap(.400, .449, .185, .925, .070, .070, .034); W0 = np.mean(A(win), axis=0)
 def ray(P, q):          # point of the closed outline P seen from W0 in the direction of q
     a = math.atan2(q[1] - W0[1], (q[0] - W0[0])); best = None
     for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
@@ -600,22 +606,8 @@ ST_ = P_A + A((-.022, .016, .100))
 both('gl_top_open_stopper', obox(ST_, (.026, .034, .040), (1, 0, 0), (0, 1, 0), 'rubber', .006), obox(ST_ + A((.006, -.018, 0)), (.030, .003, .044), (1, 0, 0), (0, 1, 0), 'black_paint', .001), bolt(tv(ST_ + A((-.0132, -.004, 0))), (-1, 0, 0), .006, .012))
 both('gl_top_end_plate', plate(round_poly([(-.030, -.022), (.034, -.022), (.034, .012), (.010, .024), (-.030, .024)], .006, 4), .002, tv(GP(1.772, .800, -.012)), (0, 1, 0), (0, 0, 1), [(.018, .000, .004), (-.012, .008, .004)], 'black_paint', .0005), obox(GP(1.772, .780, -.028), (.034, .062, .002), (1, 0, 0), (0, 1, 0), 'black_paint', .0006), *[lathe([(0, 0), (0, .0045), (.0012, .0040), (.0022, .002), (.0024, 0)], tv(GP(1.772 + a, .800 + b, -.011)), (1, 0, 0), 14, 'zinc') for a, b in ((.018, .0), (-.012, .008))], screw(GP(1.785, .781, -.030), (0, 0, 1), .005))
 
-# ==== latches ====
-def latch():
-    L = LATCH; b = hs(L[0], .040); y0 = b[1]; z0 = b[2]; x = L[0]; pv = A((x, y0 - .012, z0 - .013))
-    ol = round_poly([(-.026, -.036), (.026, -.036), (.026, .026), (.012, .040), (-.012, .040), (-.026, .026)], .008, 5)
-    base = [plate(ol, .005, (x, y0, z0 - .0024), (1, 0, 0), (0, 1, 0), [], 'black_paint', .0015), *[obox((x + s * .017, y0 - .012, z0 - .011), (.006, .030, .018), (1, 0, 0), (0, 1, 0), 'black_paint', .002) for s in (-1, 1)], *[screw((x + s * .016, y0 + .020, z0 - .0049), (0, 0, -1), .0050, 'zinc_yellow') for s in (-1, 1)], cyl((x - .022, *pv[1:]), (x + .022, *pv[1:]), .0040, 'zinc', 14, bevel=.0005)]
-    pad = []; pl_ = A((x, pv[1] + .052, pv[2] - .006)); sc = [(k, h) for k, h in ((.90, .006), (.98, .004), (1.0, .000), (.98, -.0045), (.90, -.0085), (.70, -.0105))]
-    ov = [(.0200 * math.copysign(abs(math.cos(t)) ** .75, math.cos(t)), .050 * math.copysign(abs(math.sin(t)) ** .75, math.sin(t))) for t in [TAU * k / 44 for k in range(44)]]
-    lever = [loft([[(pl_[0] + a * k, pl_[1] + b_ * (1 - (1 - k) * .45), pl_[2] + h + .004) for a, b_ in ov] for k, h in sc], 'black_plastic'), cyl((x - .0130, *pv[1:]), (x + .0130, *pv[1:]), .0088, 'black_plastic', 24, bevel=.001), obox((x, pv[1] + .010, pv[2] - .002), (.022, .026, .010), (1, 0, 0), (0, 1, 0), 'black_plastic', .003), obox((x, pv[1] + .030, pv[2] - .0135), (.013, .020, .004), (1, 0, 0), (0, 1, 0), 'black_plastic', .0015), cyl((x - .011, pv[1] - .006, pv[2] + .003), (x + .011, pv[1] - .006, pv[2] + .003), .0030, 'zinc', 12)]
-    hk = [A((x, pv[1] - .006, pv[2] + .003)), A((x, pv[1] - .024, pv[2] + .001)), A((x, pv[1] - .058, pv[2] - .001)), A((x, pv[1] - .078, pv[2] + .001)), A((x, pv[1] - .083, pv[2] + .010))]
-    hook = [cyl(tv(hk[0] - JX * .0075), tv(hk[0] + JX * .0075), .0060, 'zinc', 20, bevel=.001), cyl(tv(hk[0]), tv(hk[1]), .0040, 'zinc', 14), nut(tv(hk[1] + A((0, .004, 0))), (0, -1, 0), .007, 'zinc'), sweep([A(tuple(p)) for p in smooth_path([tv(q) for q in hk[1:]], 6)], rp(.012, .0055, .0018), (0, .3, 1), 'zinc')]
-    st = hk[-1] + A((0, .001, .003)); striker = [plate(round_poly([(-.024, -.005), (.024, -.005), (.024, .016), (-.024, .016)], .005, 4), .0030, tv(st + A((0, -.010, .0105))), (1, 0, 0), (0, 1, .10), [], 'zinc', .0008), cyl(tv(st + A((-.012, .0045, .0))), tv(st + A((.012, .0045, .0))), .0030, 'zinc', 12), *[obox(st + A((s * .0125, .001, .005)), (.003, .014, .014), (1, 0, 0), (0, 1, 0), 'zinc', .0008) for s in (-1, 1)], *[screw(st + A((s * .0185, -.007, .0088)), (0, -.1, -1), .0040, 'zinc_yellow', .0022) for s in (-1, 1)]]
-    return base, lever, hook, striker, pv
-if YEAR >= 1999: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glass_nb_latch.py')).read(), 'glass_nb_latch.py', 'exec'))
-else:
-    base, lever, hook, striker, LPV = latch()
-    both('gl_top_latch_base', *base); both('gl_top_latch_lever', *lever); both('gl_top_latch_hook', *hook); both('gl_top_striker', *striker)
+# ==== latches ==== sold as one piece for 1990 to 2000; only the sign on the button differs later
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glass_nb_latch.py')).read(), 'glass_nb_latch.py', 'exec'))
 
 # ==== other seals of the body ====
 def loop(P, n): return [A(tuple(q)) for q in smooth_path([tv(p) for p in P], n, True)]

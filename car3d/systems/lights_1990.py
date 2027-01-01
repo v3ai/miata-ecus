@@ -8,7 +8,9 @@ def tank_right():
     pc = V((-.4460, .1550, .6150)); M = Matrix.Translation(pc) @ Matrix.Rotation(math.radians(90), 4, 'Z') @ Matrix.Scale(-1, 4, (0, 1, 0)) @ Matrix.Translation(-V((.501, -.474, .315))); pump, grom = cp('pb', 'li_wash_pump', M), cp('gb', 'li_wash_pump_grommet', M)      # the same pump as later, here on the tank's front
     for o in (pump, grom): o.data.flip_normals()
     if 1991 <= YEAR <= 1993:          # cars with the ABS option have the later tank in front of the left wheel instead: the unit needs this corner
-        for k in ('tank', 'tank_bolts', 'pipe', 'clip', 'cap', 'shield', 'hose', 'hood_hose', 'pump', 'pump_grommet'): part('op_abs_wash_' + k, cp('ob', 'li_wash_' + k, Matrix()))
+        for k in ('tank', 'tank_bolts', 'pipe', 'clip', 'cap', 'shield', 'hood_hose', 'pump', 'pump_grommet'): part('op_abs_wash_' + k, cp('ob', 'li_wash_' + k, Matrix()))
+        s0 = V((.501, -.444, .284)); h9 = [s0, s0 + V((-.002, .030, .010)), V((.515, -.330, .420)), V((.5151, -.2566, .4448)), V((.5282, -.2012, .4988)), V((.5467, -.1470, .5530)), V((.5500, -.0911, .6089)), V((.5478, -.0352, .6648)), V((.5415, .0204, .7206)), V((.5320, .0777, .7730)), V((.5378, .1556, .7800)), V((.5672, .2280, .7890)), V((.600, .300, .792)), V((.615, .420, .796))]
+        one('op_abs_wash_hose', tube(smooth_path(h9, 8), .0034, 'rubber', 12), *[box(p, (.010, .008, .010), 'black_plastic', .001) for p in (h9[6], h9[10])])      # inboard of the front loom and clear of the air duct
     gone('li_wash_tank', 'li_wash_tank_bolts', 'li_wash_pipe', 'li_wash_clip', 'li_wash_cap', 'li_wash_shield', 'li_wash_hose', 'li_wash_hood_hose', 'li_wash_pump', 'li_wash_pump_grommet')
     part('li_wash_pump', pump); part('li_wash_pump_grommet', grom)
     R_ = lambda x0, x1, y0, y1, z, k=.28: [V(((x0 + x1) / 2 + a, (y0 + y1) / 2 + b, z)) for a, b in rrect(x1 - x0, y1 - y0, k)]; nk = V((-.4600, .2380, 0)); unit = [(a / hypot(a, b), b / hypot(a, b)) for a, b in rrect(1, 1, .28)]; C_ = lambda r, z: [V((nk.x + a * r, nk.y + b * r, z)) for a, b in unit]; top = .7600

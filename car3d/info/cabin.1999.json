@@ -216,6 +216,49 @@
    ],
    "step": 8,
    "sure": "estimate"
+  },
+  "ca_switch_fog": {
+   "name": "Fog lamp switch",
+   "group": "Dashboard switches",
+   "what": "Outer switch in the row beside the door, with a lamp sign.",
+   "how": "It sends current to the coil of the fog lamp relay, and the relay feeds the lamps in the front bumper. A lamp in the switch shows that they are on. Fog lamps were an extra in 1999 and 2000; without them a blank cover sits here.",
+   "with": [
+    "ca_dash_lower"
+   ],
+   "for": [
+    "ca_switch_fog_blank"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_switch_fog_blank": {
+   "name": "Blank cover, fog lamp switch",
+   "group": "Dashboard switches",
+   "what": "Smooth black cap without a sign, outer place in the row beside the door, next to the cruise control switch.",
+   "how": "It closes the place of the fog lamp switch. Fog lamps were an extra in 1999 and 2000, and only cars with them have the switch. Its look is taken from a photo of Mazda's blank for this opening, which is one piece with two smooth caps; how the place was closed beside a cruise control switch is an estimate.",
+   "specs": [
+    [
+     "Mazda part number of the blank",
+     "B481-55-225",
+     "parts dealer, for openings without any switch"
+    ]
+   ],
+   "with": [
+    "ca_dash_lower",
+    "ca_switch_cruise"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
   }
  }
 }

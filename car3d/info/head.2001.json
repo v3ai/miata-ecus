@@ -2882,7 +2882,7 @@
    "name": "Cylinder head",
    "group": "Cylinder head",
    "what": "Aluminium casting that closes the four cylinders from above. It holds the valves, both camshafts and the spark plugs. In this second kind each intake port ends in an oval flange of its own.",
-   "how": "Each cylinder has a pent-roof combustion chamber with two intake valves on the car's right, two exhaust valves on the left and the plug in the middle. The mixture enters by the ports on the right and the burnt gas leaves by the ports on the left, straight across the chamber. Coolant rises from the block into the hollow jacket round the chambers, plug wells and exhaust ports. Oil comes up through one small orifice, runs along to the cam bearings and tappets and falls back through the drain holes. The three bosses above the intake ports carry the fuel rail. The intake ports are said to be higher and straighter than before; how much is not known, so their height here is that of 1996-97.",
+   "how": "Each cylinder has a pent-roof combustion chamber with two intake valves on the car's right, two exhaust valves on the left and the plug in the middle. The mixture enters by the ports on the right and the burnt gas leaves by the ports on the left, straight across the chamber. Coolant rises from the block into the hollow jacket round the chambers, plug wells and exhaust ports. Oil comes up through one small orifice, runs along to the cam bearings and tappets and falls back through the drain holes. The three bosses above the intake ports carry the fuel rail. The intake ports sit about 9 mm higher than on the head of 1996-97 and run down to the valves more steeply.",
    "off": [
     0.0,
     0.0,
@@ -2907,6 +2907,16 @@
      "Compression ratio",
      "10.0 : 1",
      "Mazda specifications 1999-2005"
+    ],
+    [
+     "Middle of the intake ports",
+     "47 mm above the head's lower face here",
+     "photos of a used 2000 and a used 2001 head; about 9 mm higher than on the 1996-97 head, give or take 3 mm"
+    ],
+    [
+     "Bosses of the fuel rail",
+     "faces 7 mm below the joint of the cam cover, about 21 mm wide",
+     "measured in photos of a used 2000 head, give or take 3 mm"
     ]
    ]
   },
@@ -3727,6 +3737,63 @@
      "Bolt torque",
      "7.8 to 10.7 N·m",
      "Mazda 2005 workshop manual"
+    ]
+   ]
+  },
+  "hd_hanger_rear": {
+   "name": "Engine lifting eye, rear",
+   "group": "Cylinder head",
+   "what": "Bent steel bracket on the rear corner of the intake side, with a long slot in its upper end.",
+   "how": "A crane's hook goes into the slot when the engine is lifted out. The bracket is bolted to the rear face of the cylinder head, and its upper end leans outward over the end of the fuel rail. The front eye stands at the opposite corner, so the engine hangs level. While driving it has nothing to do.",
+   "off": [
+    -0.7,
+    0.7,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "with": [
+    "hd_head",
+    "hd_hanger_bolt_rear"
+   ],
+   "specs": [
+    [
+     "Width of the loop",
+     "about 37 mm",
+     "measured in photos of a used 2001 head"
+    ],
+    [
+     "Lean of the loop",
+     "about 25 degrees",
+     "measured in photos of a used 2001 head"
+    ],
+    [
+     "Lower edge of the side leg",
+     "about 1.5 cm higher than in the photos",
+     "estimate, so that it clears the fuel rail"
+    ]
+   ]
+  },
+  "hd_hanger_bolt_rear": {
+   "name": "Lifting eye bolt, rear",
+   "group": "Cylinder head",
+   "what": "Strong bolt that fastens the rear lifting eye to the rear face of the cylinder head.",
+   "how": "It must carry about half the engine's weight on the hook. For that reason it is thicker than the bolts near it. Its thread is in a boss on the head's rear face, near the intake side.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "hd_hanger_rear"
+   ],
+   "specs": [
+    [
+     "Tightening torque",
+     "38 to 51 N m",
+     "Mazda 1997 service manual"
     ]
    ]
   }

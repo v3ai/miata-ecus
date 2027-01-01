@@ -4,7 +4,7 @@ if int(os.environ.get('CAR_YEAR', 1996)) >= 1999: exec(compile(open(os.path.join
 import time, os
 import hard
 YR = int(os.environ.get('CAR_YEAR', 1996)); B6 = YR < 1994; THIN = YR < 1991          # short crank nose: 1990 and the first 1991 cars, to engine no. 209445
-if B6: hard.RAW = True; hard.CYL_Y, hard.BLOCK_Y, hard.PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.175          # 1990-93: written in the 1.8's lengths too, and closed up piece by piece (see "shorter" below)
+if B6: hard.RAW = True; hard.CYL_Y, hard.BLOCK_Y, hard.PULLEY_FRONT_Y = [-.045, .046, .137, .228], (-.100, .290), -.2055          # 1990-93: written in the 1.8's lengths too, and closed up piece by piece (see "shorter" below)
 EY = hard.CYL_Y[0] - .075                                                   # built with cylinder 1 at y .075 and moved to its place on export
 hard.CYL_Y = [y - EY for y in hard.CYL_Y]; hard.BLOCK_Y = tuple(y - EY for y in hard.BLOCK_Y); hard.BELL_Y -= EY; hard.PULLEY_FRONT_Y -= EY
 from lib import *
@@ -197,6 +197,8 @@ def block():
     LB = ((.047, .178), (.103, .186), (.200, .172), (.130, .135)); RB = ((.040, .110), (.098, .108), (.150, .060), (.052, .055), (.390, .125))
     for y, z in LB: c.add(s_cyl((-.045, y, z), (-.080, y, z), .0092, .001), .006)               # alternator strap, manifold bracket
     for y, z in RB: c.add(s_cyl((.045, y, z), (.082 if z < .1 else .074, y, z), .0092, .001), .006)   # exhaust side bosses
+    AB = [] if B6 else [(.046, .388), (.046, .346), (.100, .352)] + ([(.100, .386)] if YR >= 2001 else [])          # seats of the compressor's bracket, faces at x .1035
+    for y, z in AB: c.add(s_cyl((.075, y, z - ZC), (.1035, y, z - ZC), .0115, .001), .005)
     c.add(s_cap((.0615, .0395, .215), (.0635, .0395, .06), .011), .010); c.add(s_cap((.058, .3865, .215), (.062, .3865, .06), .010), .010)
     for s in (-1, 1):
         for y, z in ENGINE_MOUNT_BOLTS: c.add(s_cyl((s * .07, y, z - ZC), (s * .1015, y, z - ZC), .0118, .001), .006)
@@ -231,7 +233,7 @@ def block():
     for a, b, d in (((-.070, .3035, .235), (-.070, .3035, .075), (-.070, .327, .034)), ((-.069, .3865, .235), (-.069, .3865, .070), (-.070, .368, .030)), ((.0615, .0395, .235), (.063, .0395, .075), (.068, .055, .034)), ((.058, .3865, .235), (.060, .3865, .080), (.066, .368, .034))):
         c.sub(s_cap(a, b, .0065), .001); c.sub(s_cap(b, d, .0065), .001)
     for s in (-1, 1): c.sub(s_poly([(s * .092, .000), (s * .092, .040), (s * .112, .030), (s * .138, .010), (s * .138, .000)], 1, .4195, .44, .002), .002)     # pockets in the rear flange
-    o = c.mesh('block', 'black_paint', 48000)
+    o = c.mesh('block', 'black_paint', 42000)
     # machining
     B = lambda x0, x1, y0, y1, z0, z1: cbox((x0, y0, z0), (x1, y1, z1))
     T = [B(-.3, .3, -.1, .7, .2215, .4), B(-.3, .3, -.1, .7, -.2, RAIL), B(-.3, .3, -.1, FRONT_Y, -.3, .4), B(-.3, .3, END_PLATE_Y[0], .6, -.3, .4), B(-.053, .053, REAR_Y, .6, -.3, .1002), B(-.0507, .0507, -.1, .7, -.2, 0)]
@@ -251,6 +253,7 @@ def block():
     T += [cyl(V((x, .385, z)), V((x, .44, z)), .0052, 'steel', 16) for x, z in (BELL_BOLTS_BLOCK[0], BELL_BOLTS_BLOCK[1], BELL_BOLTS_BLOCK[3], BELL_BOLTS_BLOCK[4])] + [cyl(V((x, .412, z)), V((x, .44, z)), BELL_DOWEL_D / 2, 'steel', 20) for x, z in BELL_DOWELS]
     T += [cyl(V((s * .078, y, z)), V((s * .11, y, z)), .0044, 'steel', 12) for s in (-1, 1) for y, z in ENGINE_MOUNT_BOLTS]
     T += [cyl(w(-.060, y, z), w(-.09, y, z), .0036, 'steel', 12) for y, z in LB] + [cyl(w(.062, y, z), w(.09, y, z), .0036, 'steel', 12) for y, z in RB]
+    T += [cyl(V((.0865, y, z)), V((.12, y, z)), .0044, 'steel', 12) for y, z in AB]
     T += [cyl(w(x, REAR_Y - .015, z), w(x, .43, z), .0030, 'steel', 12) for x, z in REAR_COVER_BOLTS]
     T += [B(.0255, .0285, y - .0085, y - .0035, -.001, .0045) for y in MAIN_Y]                  # slots for the tangs of the main shells
     bcut(o, T)
@@ -442,7 +445,7 @@ def oilpump():
     c.add(s_box((.0960, .0041, -.0125), (.1095, .0212, .0060), .002), .004)                                                # foot for the crank sensor's bracket
     c.sub(s_box((-.0600, .0193, -.0455), (.0640, .05, .08)), .0005)                                                      # clearance for main cap 1
     c.sub(s_box((-.080, .0140, .020), (-.0600, .03, .036), .002), .001)
-    o = c.mesh('pump', 'cast_alu', 16000); fy = lambda y0, y1, x, z, r, n=32: cyl(w(x, y0, z), w(x, y1, z), r, 'mach_alu', n)
+    o = c.mesh('pump', 'cast_alu', 14000); fy = lambda y0, y1, x, z, r, n=32: cyl(w(x, y0, z), w(x, y1, z), r, 'mach_alu', n)
     lob = []                                                                                                          # recess for the cover plate, seven ears
     for k in range(140):
         t = TAU * k / 140; e = V((math.cos(t), math.sin(t))); r = .0500
@@ -506,7 +509,7 @@ def pan():
     for a in (-60, -30, 0, 30, 60): r = math.radians(a); c.add(s_web((.026 * math.sin(r), .340 + .026 * math.cos(r), SUMP + .002), (.055 * math.sin(r), .340 + .050 * math.cos(r), SUMP + .002), (.055 * math.sin(r), .340 + .050 * math.cos(r), SUMP + .022), .0013), .003)
     c.add(s_cyl((-.088, .352, -.138), (-.0600, .352, -.138), .0150, .001), .004)                                         # boss of the drain plug, right side
     c.add(s_cyl((.0990, .345, -.0290), (.070, .345, -.052), .0098, .001), .004)                                         # boss for the dipstick tube
-    o = c.mesh('pan', 'cast_alu', 27000); T = [cbox((-.3, .0200, top), (.3, REAR_Y, .3), 'mach_alu'), cbox((-.3, -.1, RAIL), (.3, .03, .3), 'mach_alu'), cbox((-.3, REAR_Y - .0002, RAIL), (.3, .6, .3), 'mach_alu'), cbox((-.3, END_PLATE_Y[0], -.3), (.3, .6, .3), 'mach_alu')]
+    o = c.mesh('pan', 'cast_alu', 23000); T = [cbox((-.3, .0200, top), (.3, REAR_Y, .3), 'mach_alu'), cbox((-.3, -.1, RAIL), (.3, .03, .3), 'mach_alu'), cbox((-.3, REAR_Y - .0002, RAIL), (.3, .6, .3), 'mach_alu'), cbox((-.3, END_PLATE_Y[0], -.3), (.3, .6, .3), 'mach_alu')]
     T += [cyl(w(0, -.1, 0), w(0, .030, 0), .0610, 'mach_alu', 64), cyl(w(0, .395, 0), w(0, .6, 0), .0640, 'mach_alu', 64)]
     T += [cyl(w(s * .0905, y, -.06), w(s * .0905, y, .02), .0034, 'steel', 12) for s in (-1, 1) for y in [.0085] + PAN_BOLT_Y] + [cyl(V((x, .38, z)), V((x, .5, z)), .0053, 'steel', 16) for x, z in BELL_BOLTS_PAN]
     T += [cyl(w(-.12, .352, -.138), w(-.05, .352, -.138), .0070, 'steel', 20), cyl(w(.0990 + .0145, .345, -.0290 + .0115), w(.060, .345, -.060), .0053, 'steel', 20)]
@@ -633,8 +636,10 @@ def nose():
     sp = plate(P, y0 - y1 - .0032, w(0, (y0 + y1) / 2, 0), (1, 0, 0), (0, 0, 1), holes=[kw] + [(a, b, .0026) for a, b in m4], material='steel', bevel=.0004)
     part('bk_crank_sprocket', sp, plate([(0, .0240), (.0014, .0268), (-.0014, .0268)], .0003, w(0, y1 + .0015, 0), (1, 0, 0), (0, 0, 1), material='label_white', bevel=.00005))
     disc = lambda y, th, r, holes, m='steel': plate([(r * math.cos(TAU * k / 72), r * math.sin(TAU * k / 72)) for k in range(72)], th, w(0, y, 0), (1, 0, 0), (0, 0, 1), holes=holes, material=m, bevel=.0002)
+    W = y1 + .0006; yb = PULLEY_Y[0] + .0002          # W: guide or sensor wheel, on the front of the belt wheel. In front of it a turned collar that carries the pulley
+    sp2 = lathe([(yb, .0150), (yb, .0270), (yb + .0006, .0276), (W - .0010, .0276), (W - .0010, .0150)], w(0, 0, 0), (0, 1, 0), 64, 'steel', closed=True); bcut(sp2, [cyl(w(x, .1, z), w(x, -.1, z), .0033, 'steel', 12) for x, z in m4]); part('bk_crank_boss', sp2)
     part('bk_belt_guide', disc(y0 - .0004, .0014, .0335, [kw]))
-    W = PULLEY_Y[0] + .0008; tw = []                                                                                    # sensor wheel: guide plate with four projections
+    tw = []                                                                                    # sensor wheel: guide plate with four projections
     for k in range(4):
         a = math.radians(90 * k + 35)
         tw += [(r * math.cos(a + b), r * math.sin(a + b)) for r, b in ((.0600, -.10), (.0712, -.075), (.0712, .075), (.0600, .10))] + [(.0600 * math.cos(a + b), .0600 * math.sin(a + b)) for b in np.linspace(.2, TAU / 4 - .2, 9)]
@@ -642,8 +647,9 @@ def nose():
     else: part('bk_trigger_wheel', plate(tw, .0018, w(0, W, 0), (1, 0, 0), (0, 0, 1), holes=[(0, 0, .0150)] + [(a, b, .0033) for a, b in m4], material='steel_dark', bevel=.0002))
     # pulley: hub, rubber ring, rim with two sets of four V grooves
     DI = .0050 if B6 else 0                                                                                             # room for the deep groove of the V belt
-    a, b = PULLEY_Y; R = PULLEY_R; q = [(a - .0002, .0580 - DI), (a - .0002, R - .0006), (a - .0008, R)]
+    a, b = PULLEY_Y; R = PULLEY_R_ALT; q = [(a - .0002, .0580 - DI), (a - .0002, R - .0006), (a - .0008, R)]
     for c0 in (ALT_BELT_Y, PS_BELT_Y):
+        if c0 == PS_BELT_Y and R != PULLEY_R: q += [(ALT_BELT_Y - .0088, R), (ALT_BELT_Y - .0094, R - .0006), (ALT_BELT_Y - .0094, PULLEY_R + .0008), (ALT_BELT_Y - .0102, PULLEY_R)]; R = PULLEY_R          # step from the large groove set to the small one
         if ALT_BELT_V and c0 == ALT_BELT_Y: q += [(c0 - u, R + v) for u, v in V_GROOVE]; continue
         e = c0 + 2 * RIB_PITCH; q += [(e + .0004, R)]
         for k in range(4): q += [(e - RIB_PITCH * (k + .12), R - .0002), (e - RIB_PITCH * (k + .42), R - .0026), (e - RIB_PITCH * (k + .58), R - .0026), (e - RIB_PITCH * (k + .88), R - .0002)]
@@ -651,17 +657,17 @@ def nose():
     q = [p for p in q if p[0] > b + .0010] + [(b + .0006, R), (b, R - .0006), *([(b, .0600), (b + .0005, .0595), (b + .0125, .0595), (b + .0125, .0575 - DI)] if B6 else [(b, .0585 - DI), (b + .0010, .0575 - DI)]), (a - .0012, .0575 - DI)]
     rim = lathe(q, w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True); rb = b + (.0127 if B6 else .0014); rub = lathe([(a - .0014, .0545 - DI), (a - .0014, .0580 - DI), (rb, .0580 - DI), (rb, .0545 - DI)], w(0, 0, 0), (0, 1, 0), 96, 'rubber', closed=True)
     hub = lathe([(a, .0150), (a, .0300), (a - .0040, .0330), (a - .0040, .0520 - DI), (a - .0012, .0530 - DI), (a - .0012, .0548 - DI), (b + .0012, .0548 - DI), (b + .0008, .0540 - DI), (b + .0008, .0512 - DI), (b + .0030, .0500 - DI), (a - .0090, .0480 - DI), (a - .0090, .0350), (a - .0072, .0310), (a - .0072, .0150)], w(0, 0, 0), (0, 1, 0), 96, 'black_paint', closed=True)
-    bcut(hub, [cyl(w(x, .1, z), w(x, -.1, z), .0033, 'steel', 14) for x, z in m4]); mk = lambda deg, m: box(w(math.sin(math.radians(deg)) * (R - .0002), b + .0012, math.cos(math.radians(deg)) * (R - .0002)), (.0008, .0026, .0014), m, .0001, rot=Matrix.Rotation(math.radians(deg), 3, 'Y'))
+    bcut(hub, [cyl(w(x, .1, z), w(x, -.1, z), .0033, 'steel', 14) for x, z in m4]); RA = PULLEY_R_ALT; mk = lambda deg, m: box(w(math.sin(math.radians(deg)) * (RA - .0002), a - .0020, math.cos(math.radians(deg)) * (RA - .0002)), (.0008, .0026, .0014), m, .0001, rot=Matrix.Rotation(math.radians(deg), 3, 'Y'))
     if B6:                                                                                                              # front face of the 1.6's pulley: a ring with arc shaped windows, four with the short nose, eight with the long one
         n = 4 if THIN else 8; arc = lambda c: [(r_ * math.cos(t), r_ * math.sin(t)) for r_, t in [(.0600, c - .245 + .49 * k / 12) for k in range(13)] + [(.0555 + .0045 * math.cos(u), c + .245 + .0045 * math.sin(u) / .0555) for u in [math.pi * k / 8 for k in range(1, 8)]] + [(.0510, c + .245 - .49 * k / 12) for k in range(13)] + [(.0555 - .0045 * math.cos(u), c - .245 - .0045 * math.sin(u) / .0555) for u in [math.pi * k / 8 for k in range(1, 8)]]]
         hub = join([hub, plate([((R - .0012) * math.cos(TAU * k / 96), (R - .0012) * math.sin(TAU * k / 96)) for k in range(96)], .0018, w(0, b - .0010, 0), (1, 0, 0), (0, 0, 1), holes=[[(.0452 * math.cos(TAU * k / 64), .0452 * math.sin(TAU * k / 64)) for k in range(64)]] + [arc(TAU * k / n + TAU / 16) for k in range(n)], material='black_paint', bevel=.0005)])
     part('bk_pulley', rim, rub, hub, mk(0, 'label_white'), mk(10, 'wire_Y'))                                              # two notches: TDC and 10 degrees before it, which passes the pointer first
-    part('bk_pulley_plate', disc(a - .0082, .0020, .0285, [(0, 0, .0150)] + [(x, z, .0033) for x, z in m4], 'zinc'), *[bolt(w(x, a - .0092, z), (0, -1, 0), .006, .022, 'zinc_yellow') for x, z in m4])
-    h = w(0, y1 + .0014, 0); part('bk_crank_bolt', cyl(h, h - V((0, .0045, 0)), .0142, 'steel_dark', 40, bevel=.0006), loft([[h - V((0, d, 0)) + V((math.sin(TAU * k / 6), 0, math.cos(TAU * k / 6))) * r for k in range(6)] for d, r in ((.0044, .0121), (.0140, .0121), (.0150, .0110))], 'steel_dark'), cyl(h, h + V((0, .036, 0)), .0067, 'steel_dark', 20, bevel=.0008))
+    part('bk_pulley_plate', disc(a - .0082, .0020, .0285, [(0, 0, .0150)] + [(x, z, .0033) for x, z in m4], 'zinc'), *[bolt(w(x, a - .0092, z), (0, -1, 0), .006, .032, 'zinc_yellow') for x, z in m4])
+    h = w(0, yb, 0); part('bk_crank_bolt', cyl(h, h - V((0, .0045, 0)), .0142, 'steel_dark', 40, bevel=.0006), loft([[h - V((0, d, 0)) + V((math.sin(TAU * k / 6), 0, math.cos(TAU * k / 6))) * r for k in range(6)] for d, r in ((.0044, .0121), (.0140, .0121), (.0150, .0110))], 'steel_dark'), cyl(h, h + V((0, .056, 0)), .0067, 'steel_dark', 20, bevel=.0008))
     if YR < 1996: return                                                                                                   # crank position sensor: 1996-97 only
     # crank position sensor on the oil pump's left foot, looking at the projections
     zt = -.0010; tip = .0712 + .0010; c0 = w(tip, W, zt); X = V((1, 0, 0)); body = [cyl(c0, c0 + X * .0035, .0026, 'steel', 16), cyl(c0 + X * .0015, c0 + X * .0240, .0080, 'black_plastic', 32, bevel=.0008), box(c0 + X * .0290 + V((0, -.001, .003)), (.0120, .0150, .0260), 'black_plastic', .0025), box(c0 + X * .0215 + V((0, -.0130, .001)), (.0040, .0160, .0150), 'black_plastic', .0018)]
-    br = [plate(round_poly([(.0892, -.0110), (.1092, -.0110), (.1092, .0035), (.0940, .0060), (.0892, .0125)], .002), .0024, w(0, .0028, 0), (1, 0, 0), (0, 0, 1), holes=[(.1025, -.0045, .0034)], material='zinc_yellow', bevel=.0003), box(w(tip + .0182, -.0232, .0015), (.0024, .0530, .0220), 'zinc_yellow', .0006)]
+    br = [plate(round_poly([(.0892, -.0110), (.1092, -.0110), (.1092, .0035), (.0940, .0060), (.0892, .0125)], .002), .0024, w(0, .0028, 0), (1, 0, 0), (0, 0, 1), holes=[(.1025, -.0045, .0034)], material='zinc_yellow', bevel=.0003), box(w(tip + .0182, -.0278, .0015), (.0024, .0622, .0220), 'zinc_yellow', .0006)]
     bcut(br[1], [cyl(c0, c0 + X * .05, .0083, 'steel', 24)])
     wire = tube(smooth_path([c0 + X * .0290 + V((0, -.001, .015)), c0 + V((.031, 0, .028)), c0 + V((.038, 0, .046)), c0 + V((.040, 0, .062))], 8), .0034, 'hose', 12); plug = box(c0 + V((.040, 0, .073)), (.018, .013, .022), 'black_plastic', .002)          # short lead; the car's connector sits on top
     part('bk_crank_sensor', *body, *br, wire, plug, bolt(w(.1025, .0016, -.0045), (0, -1, 0), .006, .014, 'zinc_yellow'), bolt(c0 + X * .0235 + V((0, -.0150, .001)), (1, 0, 0), .006, .012, 'zinc_yellow'))

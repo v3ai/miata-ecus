@@ -1,5 +1,5 @@
 /* Moving explanations: headlight lids, wipers, window, horn. */
-import {INK, Path, helix, loop, clamp, mix, soft, part, mod, press, lerp3, add3, V} from './car_explain_fx.js?v=1';
+import {INK, Path, helix, loop, clamp, mix, soft, part, mod, press, lerp3, add3, V} from './car_explain_fx.js?v=2';
 
 const motor = (K, id, ax, at, ratio) => { let t0 = 0, m = 0; return (S, on, dir = 1) => { const dt = clamp(S.t - t0, 0, .2); t0 = S.t; m += dt * 260 * on * dir; K.hold({motor: {[id]: m}}); return dt; }; };
 /* ---- headlight lids */
@@ -24,7 +24,7 @@ const wipers = {
   view: {dir: [-.12, -1, .55], fit: ['li_wm_can', 'li_wip_blade_l', 'li_wip_blade_r', 'li_wip_link_long', [.35, .8, 1.10], [-.2, .8, 1.10]], side: .1}, ctl: {kind: 'slider', label: 'One turn of the wheel'},
   make(K) {
     const {fx} = K, run = motor(K, 'li_wm_armature'), w = K.box('li_wm_wheel'), C = [-.44, w.lo[1] - .002, .79], ring = fx.run(new Path(Array.from({length: 15}, (_, i) => { const a = -.8 + i / 14 * 3; return [C[0] - .034 * Math.sin(a), C[1], C[2] + .034 * Math.cos(a)]; })), {r: .003, gap: .013, arrow: true, top: true}), cur = fx.run(new Path([[-.440, .312, .700], [-.462, .330, .728], [-.480, .350, .744], [-.500, .352, .735]], 20), {r: .0024, gap: .010, top: true});
-    return S => { const u = S.k === 'park' ? S.u : 0, off = S.k === 'park' && u > .86, x = S.x; S.off = off; run(S, off ? 0 : 1); K.hold({wiper: x * 2}); S.l1 = K.now('li_wip_link_long', [-.02, .500, .768]); S.l2 = K.now('li_wip_link_short', [.299, .504, .772]); K.tint('arm', off ? 0 : .6); K.tint('wheel', .55); K.tint('crank', .6); K.tint('sw', S.k === 'park' ? off ? .85 : .35 : 0); ring.set(S.t * .035, off ? 0 : 1); cur.set(S.t * .04, off ? 0 : 1); };
+    return S => { const u = S.k === 'park' ? S.u : 0, off = S.k === 'park' && u > .86, x = S.x; S.off = off; run(S, off ? 0 : 1); K.hold({wiper: x * 2}); S.l1 = K.now('li_wip_link_long', [-.02, .4375, .777]); S.l2 = K.now('li_wip_link_short', [.299, .504, .772]); K.tint('arm', off ? 0 : .6); K.tint('wheel', .55); K.tint('crank', .6); K.tint('sw', S.k === 'park' ? off ? .85 : .35 : 0); ring.set(S.t * .035, off ? 0 : 1); cur.set(S.t * .04, off ? 0 : 1); };
   },
   steps: [
     {n: 'Motor and worm', k: 'gear', dur: 7, x: u => u, still: .4, view: {dir: [-.35, -1, .5], fit: ['li_wm_can', 'li_wm_gearcase', 'li_wm_crank'], side: .27}, hide: ['li_wip_*', 'li_wm_cam_switch'], say: 'The motor spins fast. A worm on its shaft turns the yellow wheel, slowly and with much force. A crank (blue) sits on the axle of the wheel.', labels: [['Motor', 'li_wm_armature'], ['Worm', S => [-.440, .352, .757]], ['Worm wheel', S => [-.440, .340, .803]], ['Crank', 'li_wm_crank']]},

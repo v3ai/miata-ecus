@@ -3355,8 +3355,8 @@
   "gl_top_latch_base_l": {
    "name": "Latch bracket, left",
    "group": "Soft top latches",
-   "what": "The black bracket of the latch on the underside of the header.",
-   "how": "It holds the pivot of the lever and passes the pull of the hook on to the header.",
+   "what": "The black bracket of the roof latch under the front bar of the roof, with the lock button at its rear end. Three bolts hold it, two on the inner side and one on the outer.",
+   "how": "It carries the axle of the lever and passes the pull of the loop on to the roof. The button locks the shut lever; press it and the lever comes free.",
    "off": [
     0.0,
     0.0,
@@ -3368,20 +3368,20 @@
     "gl_top_header",
     "gl_top_latch_lever_l"
    ],
+   "ride": "gl_top_header",
    "specs": [
     [
      "Bolt torque",
      "4.2–6.2 N·m",
      "Mazda 1990 manual"
     ]
-   ],
-   "ride": "gl_top_header"
+   ]
   },
   "gl_top_latch_base_r": {
    "name": "Latch bracket, right",
    "group": "Soft top latches",
-   "what": "The black bracket of the latch on the underside of the header.",
-   "how": "It holds the pivot of the lever and passes the pull of the hook on to the header.",
+   "what": "The black bracket of the roof latch under the front bar of the roof, with the lock button at its rear end. Three bolts hold it, two on the inner side and one on the outer.",
+   "how": "It carries the axle of the lever and passes the pull of the loop on to the roof. The button locks the shut lever; press it and the lever comes free.",
    "off": [
     0.0,
     0.0,
@@ -3393,20 +3393,20 @@
     "gl_top_header",
     "gl_top_latch_lever_r"
    ],
+   "ride": "gl_top_header",
    "specs": [
     [
      "Bolt torque",
      "4.2–6.2 N·m",
      "Mazda 1990 manual"
     ]
-   ],
-   "ride": "gl_top_header"
+   ]
   },
   "gl_top_latch_lever_l": {
    "name": "Latch lever, left",
    "group": "Soft top latches",
-   "what": "The black hand lever above the visor. Shut, its broad end points to the rear.",
-   "how": "The hook hangs on the lever a little beside its pivot. Turning the lever moves the hook to and fro and pulls the header on to the seal. In the last bit of its way it goes past the dead centre, so the pull of the roof keeps it shut.",
+   "what": "The black oval lever above the sun visor. It is a hollow cover; shut, its free end points forward.",
+   "how": "Press the lock button, then pull the free end down and to the rear. The axle of the loop moves forward with it, over the axle of the lever, and the loop comes off the windscreen header. To shut it, push the lever up until the button clicks.",
    "off": [
     0.0,
     0.0,
@@ -3419,34 +3419,58 @@
     "gl_top_latch_hook_l"
    ],
    "ride": "gl_top_header",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.44,
-     1.2027,
-     1.1339
-    ],
-    "deg": [
-     0,
-     -165.0
-    ],
-    "span": [
-     0,
-     0.12
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      145
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      -145
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
   },
   "gl_top_latch_lever_r": {
    "name": "Latch lever, right",
    "group": "Soft top latches",
-   "what": "The black hand lever above the visor. Shut, its broad end points to the rear.",
-   "how": "The hook hangs on the lever a little beside its pivot. Turning the lever moves the hook to and fro and pulls the header on to the seal. In the last bit of its way it goes past the dead centre, so the pull of the roof keeps it shut.",
+   "what": "The black oval lever above the sun visor. It is a hollow cover; shut, its free end points forward.",
+   "how": "Press the lock button, then pull the free end down and to the rear. The axle of the loop moves forward with it, over the axle of the lever, and the loop comes off the windscreen header. To shut it, push the lever up until the button clicks.",
    "off": [
     0.0,
     0.0,
@@ -3459,34 +3483,58 @@
     "gl_top_latch_hook_r"
    ],
    "ride": "gl_top_header",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     -0.44,
-     1.2027,
-     1.1339
-    ],
-    "deg": [
-     0,
-     -165.0
-    ],
-    "span": [
-     0,
-     0.12
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      145
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4391,
+      1.2234,
+      1.1273
+     ],
+     "deg": [
+      0,
+      -145
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
   },
   "gl_top_latch_hook_l": {
-   "name": "Latch hook, left",
+   "name": "Latch loop, left",
    "group": "Soft top latches",
-   "what": "The threaded hook in front of the latch lever.",
-   "how": "It grips the striker on the windscreen header. Its nut makes it longer or shorter; that sets how hard the roof is pulled on to its seals.",
+   "what": "Two steel side plates with a cross bar at the front and a threaded rod with its adjusting nut at the rear. Shut, the lever hides all of it.",
+   "how": "The bar lies behind a steel lip on the windscreen header and pulls the roof forward on to its seals. In the last bit of the way the pull goes past the dead centre, so it keeps the lever shut. The nut makes the loop longer or shorter.",
    "off": [
     0.0,
     0.0,
@@ -3500,34 +3548,58 @@
    ],
    "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
    "ride": "gl_top_latch_lever_l",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     0.44,
-     1.1967,
-     1.1369
-    ],
-    "deg": [
-     0,
-     160.0
-    ],
-    "span": [
-     0,
-     0.12
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      -80
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      -0.1268
+     ],
+     "at": [
+      0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      80
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
   },
   "gl_top_latch_hook_r": {
-   "name": "Latch hook, right",
+   "name": "Latch loop, right",
    "group": "Soft top latches",
-   "what": "The threaded hook in front of the latch lever.",
-   "how": "It grips the striker on the windscreen header. Its nut makes it longer or shorter; that sets how hard the roof is pulled on to its seals.",
+   "what": "Two steel side plates with a cross bar at the front and a threaded rod with its adjusting nut at the rear. Shut, the lever hides all of it.",
+   "how": "The bar lies behind a steel lip on the windscreen header and pulls the roof forward on to its seals. In the last bit of the way the pull goes past the dead centre, so it keeps the lever shut. The nut makes the loop longer or shorter.",
    "off": [
     0.0,
     0.0,
@@ -3541,34 +3613,58 @@
    ],
    "fails": "Set too long, the header leaks; too short, the cloth and lever are overstrained.",
    "ride": "gl_top_latch_lever_r",
-   "anim": {
-    "k": "swing",
-    "on": "top",
-    "axis": [
-     1.0,
-     0.0,
-     0.0
-    ],
-    "at": [
-     -0.44,
-     1.1967,
-     1.1369
-    ],
-    "deg": [
-     0,
-     160.0
-    ],
-    "span": [
-     0,
-     0.12
-    ]
-   }
+   "anim": [
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      -80
+     ],
+     "span": [
+      0,
+      0.12
+     ]
+    },
+    {
+     "k": "swing",
+     "on": "top",
+     "axis": [
+      0.9919,
+      0,
+      0.1268
+     ],
+     "at": [
+      -0.4389,
+      1.2414,
+      1.1258
+     ],
+     "deg": [
+      0,
+      80
+     ],
+     "span": [
+      0.9,
+      1
+     ]
+    }
+   ]
   },
   "gl_top_striker_l": {
    "name": "Latch striker, left",
    "group": "Soft top latches",
-   "what": "The steel loop screwed to the underside of the windscreen header.",
-   "how": "The latch hook catches behind its bar and pulls. The hardtop uses the same strikers.",
+   "what": "The black block with two bolts under the windscreen header. A steel lip sticks out of its rear end.",
+   "how": "The bar of the latch loop lies in the groove in front of the lip, and the lip holds it against the pull of the lever. The same block holds the front of a hardtop.",
    "off": [
     0.0,
     0.0,
@@ -3590,8 +3686,8 @@
   "gl_top_striker_r": {
    "name": "Latch striker, right",
    "group": "Soft top latches",
-   "what": "The steel loop screwed to the underside of the windscreen header.",
-   "how": "The latch hook catches behind its bar and pulls. The hardtop uses the same strikers.",
+   "what": "The black block with two bolts under the windscreen header. A steel lip sticks out of its rear end.",
+   "how": "The bar of the latch loop lies in the groove in front of the lip, and the lip holds it against the pull of the lever. The same block holds the front of a hardtop.",
    "off": [
     0.0,
     0.0,

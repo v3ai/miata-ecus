@@ -803,7 +803,7 @@
   "in_air_pipe_4": {
    "name": "Air pipe No. 4",
    "group": "Charge air pipes and cooler",
-   "what": "Long aluminium pipe down through the inner wing and round the front of the body rail to the cooler.",
+   "what": "Long aluminium pipe down through the inner wing and under the body rail to the cooler.",
    "how": "The hot pressed air goes down to the cooler through it, and already loses a little heat to the wind on the way.",
    "with": [
     "in_air_hose_5",
@@ -827,7 +827,7 @@
   "in_air_hose_6": {
    "name": "Air hose No. 6",
    "group": "Charge air pipes and cooler",
-   "what": "Short straight hose at the left end of the cooler.",
+   "what": "Short hose at the left end of the cooler, near its bottom.",
    "how": "It joins pipe No. 4 with the cooler. Rubber takes up shaking and small errors of position, which a stiff pipe could not.",
    "with": [
     "in_air_pipe_4",
@@ -893,7 +893,7 @@
   "in_ic_tank_l": {
    "name": "Cooler end, left",
    "group": "Charge air pipes and cooler",
-   "what": "Aluminium end piece that narrows to a pipe.",
+   "what": "Aluminium end piece that narrows to a pipe at the bottom.",
    "how": "It spreads the air from the pipe over all the tubes, so that the whole cooler does its share of the work.",
    "with": [
     "in_ic_core",
@@ -951,7 +951,7 @@
   "in_air_hose_7": {
    "name": "Air hose No. 7",
    "group": "Charge air pipes and cooler",
-   "what": "Short straight hose at the right end of the cooler.",
+   "what": "Short hose at the right end of the cooler, near its bottom.",
    "how": "It joins the cooler with pipe No. 5. Two clamps hold it against the pressure inside.",
    "with": [
     "in_ic_tank_r",
@@ -975,7 +975,7 @@
   "in_air_pipe_5": {
    "name": "Air pipe No. 5",
    "group": "Charge air pipes and cooler",
-   "what": "Long aluminium pipe from the cooler round the right body rail and up into the engine bay.",
+   "what": "Long aluminium pipe from the cooler under the right body rail and up into the engine bay.",
    "how": "The cooled charge air comes back up through it to the throttle body.",
    "with": [
     "in_air_hose_7",

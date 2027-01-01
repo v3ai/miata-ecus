@@ -7,7 +7,7 @@ import {Gfx} from './car_gfx.js?v=3';
 import {Nav} from './car_nav.js?v=1';
 import {Apart} from './car_apart.js?v=1';
 import {makeHooks} from './car_hooks.js?v=1';
-import {loadYear} from './car_year.js?v=1';
+import {loadYear} from './car_year.js?v=2';
 import * as M from './electrical.js?v=2';
 
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -76,12 +76,12 @@ const VIEWS = {           // name, systems it needs, eye, what it looks at, angl
 let v = {view: 'car', skin: 'solid', hide: new Set(), only: null}, past = []; const mode = {strokes: false, flow: false};
 function change(f, keep) { if (!keep) { past.push({...v, hide: new Set(v.hide), only: v.only && new Set(v.only)}); if (past.length > 60) past.shift(); } f(v); show(); }
 /* pieces that were an option are hidden until asked for; a piece's `fr` lists what it stands in for, and that goes away then. out: which option hides a piece while it is off (0) or on (1) */
-// from 1999 on the front cover has the holes for the fog lamps, so they are always there; before that they are an option that starts off
-const FOGS = parseInt(window.carYear?.y) >= 1999, OPTS = [...FOGS ? [] : [['fogs', 'Fog lights', /^(li_fog_|el_p_fog|el_fog_|el_w_fog_)/]], ['steel', 'Steel wheels', /^op_\w+_steel/], ['manual', 'Manual steering', /^op_rack_/], ['lsd', 'Limited slip differential', /^op_(vlsd|torsen)/], ['hardtop', 'Hard top', /^op_ht_/], ['other', 'Other options', /^op_/]], OUT = new Map();
-for (const o of OPTS) { P.forEach((p, i) => { if (o[2].test(p.i) && !OUT.has(i)) { OUT.set(i, [o[0], 0]); o.n = 1; for (const f of [p.fr || []].flat()) if (ID.has(f)) OUT.set(ID.get(f), [o[0], 1]); } }); mode[o[0]] = false; }
+// every car from 2001 on has fog lamps; before that they are an option that starts off, in 1999-2000 with a front cover of its own
+const FOGS = parseInt(window.carYear?.y) >= 2001, OPTS = [...FOGS ? [] : [['fogs', 'Fog lights', /^(li_fog_|el_fog_|el_(loom|branch|p|r)_fog|el_ground_F$|el_w_fog_|el_w_\w+_fog(sw)?$|bd_fog_ring_|bd_bumper_cover_f_fog$|ca_switch_fog$)/]], ['steel', 'Steel wheels', /^op_\w+_steel/], ['manual', 'Manual steering', /^op_rack_/], ['lsd', 'Limited slip differential', /^op_(vlsd|torsen)/], ['hardtop', 'Hard top', /^op_ht_/], ['other', 'Other options', /^op_/]], OUT = new Map();
+for (const o of OPTS) { P.forEach((p, i) => { if (o[2].test(p.i) && !OUT.has(i)) { OUT.set(i, [o[0], 0]); o.n = 1; for (const f of [p.fr || []].flat()) if (ID.has(f)) { const t = ID.get(f), q = OUT.get(t); if (!q?.[1]) OUT.set(t, [o[0], 1]); else if (!q.includes(o[0])) q.push(o[0]); } } }); mode[o[0]] = false; }
 if (FOGS) mode.fogs = true;
 const roof = raised => { if (!mode.hardtop) return; if (raised && !want.top) { mode.hardtop = false; show(); drawCtl(); } else { want.top = C.top = 1; force = true; openText(); } };          // the soft top lies folded below the hard top; raising it takes the hard top off
-const optHides = i => { const o = OUT.get(i); return !!o && !!mode[o[0]] === !!o[1]; };
+const optHides = i => { const o = OUT.get(i); return !!o && (o[1] ? o.some(k => mode[k] === true) : !mode[o[0]]); };          // [option, 0]: belongs to it; [option, 1, more options ..]: makes room for any of them
 function shown(i) {
   const k = kind(i), id = P[i].i; if (!loaded[i]) return 0; const h = hooks._.shown(i); if (h !== null) return h; if (v.hide.has(i) || optHides(i)) return 0; if (v.only) return v.only.has(i) ? 1 : 0;
   if (mode.strokes) return !inEngine(i) ? 0 : k !== 'block' && k !== 'head' ? 0 : SPIN.has(i) || /spark_plug_\d/.test(id) ? 1 : 2;
@@ -249,7 +249,7 @@ function hovering(now) { if (!hover || now - hover.t < 70) return; const i = g.p
 async function select(i, quiet) {
   if (i === sel) return; sel = i; const w = i < 0 || !yr.base ? [] : (P[i].w || []).filter(x => BY[x]); wireSel = w.find(x => M.present(s, BY[x]) && BY[x].type !== 'coil') || w[0] || null; marks(); panel(); treeMarks(true); cutMarks(); if (!quiet) saveUrl(true); if (i < 0) return;
   if (!loaded[i]) await getSystem(SYS[P[i].s]); if (sel !== i || g.mode[i]) return;                    // hidden: bring it to light
-  if (optHides(i)) { const o = OUT.get(i); mode[o[0]] = !o[1]; roof(); drawCtl(); } if (v.only) change(v => v.only.add(i)); else { mode.strokes = mode.flow = false; tints(); change(v => { v.hide.delete(i); if (!shown(i)) { v.view = 'car'; if (!shown(i)) v.skin = 'solid'; } }); } marks();
+  if (optHides(i)) { const o = OUT.get(i); if (o[1]) o.forEach(k => { if (k in mode) mode[k] = false; }); else mode[o[0]] = true; roof(); drawCtl(); } if (v.only) change(v => v.only.add(i)); else { mode.strokes = mode.flow = false; tints(); change(v => { v.hide.delete(i); if (!shown(i)) { v.view = 'car'; if (!shown(i)) v.skin = 'solid'; } }); } marks();
 }
 function marks() { g.sel.fill(0); if (wireSel) { const c = new Set(circuit(wireSel).flat().map(e => e.id)); P.forEach((p, i) => { if (kind(i) === 'electric' && p.w?.some(w => c.has(w))) g.sel[i] = 2; }); } if (sel >= 0) g.sel[sel] |= 1; dirty = true; }
 function saveUrl(push) { const u = new URL(location), put = (k, x) => x ? u.searchParams.set(k, x) : u.searchParams.delete(k); put('part', sel >= 0 && P[sel].i); put('view', v.view !== 'car' && v.view); if (u.href !== location.href) try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch {} }
@@ -429,8 +429,8 @@ if (ID.has(Q.get('part'))) { const i = ID.get(Q.get('part')); select(i, true).th
    And a telephone short of memory may take the picture away: start again then, but not over and over. */
 let left = false; addEventListener('pagehide', e => { if (e.persisted) { left = true; g.r.forceContextLoss(); } }); addEventListener('pageshow', e => { if (e.persisted && left) location.reload(); });
 canvas.addEventListener('webglcontextlost', () => { if (left) return; try { const t = +sessionStorage.getItem('car-lost') || 0; sessionStorage.setItem('car-lost', Date.now()); if (Date.now() - t > 6e4) location.reload(); } catch {} });
-window.car = {hooks, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && sharp() && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
+window.car = {hooks, OPTS, mode, optHides, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && sharp() && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
 yr.start({...env, car: window.car, open, groups, tab, need: l => need([...new Set(l.map(kind))]), alone: l => change(v => { v.only = new Set(l); }), reveal: l => change(v => { for (const i of l) v.hide.delete(i); if (v.only && !l.every(i => v.only.has(i))) v.only = null; })});
 await Promise.all(SYS.filter(S => only ? only.includes(S.k) : OUTSIDE.includes(S.k)).map(getSystem)); if (!only && !small) for (const S of SYS) await getSystem(S); window.car.ready = true;
 if (!thrifty) (async () => { for (const S of SYS) if (S.state === 2 && !S.fstate) { S.quiet = true; await getFull(S); } })();          // the rest, for when one looks closer
-import('./car_explain.js?v=1').then(m => m.default?.(hooks)).catch(e => console.warn('explanations', e));
+import('./car_explain.js?v=2').then(m => m.default?.(hooks)).catch(e => console.warn('explanations', e));

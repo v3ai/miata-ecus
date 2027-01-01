@@ -4,15 +4,14 @@ swap("J = [(17, 0), (15.5, 5.06), (-8, 5.06), (-8, 15.8), (-7, 16.95),", "J = [*
 swap("(9.4, 12.96), (20.9, 12.96)", "(9.4, 12.96), *([(13.8, 12.96), (13.8, 12), (16.2, 12), (16.2, 12.96)] if k == 'in' else []), (20.9, 12.96)")          # groove that takes the oil from the cap
 swap("end = 414.8 if k == 'ex' else 383.6", "end = 414.8 if k == 'ex' else 397.5")
 swap("(end - .6, 13.8), (end, 13.2), (end, 0)]", "(390.4, 13.8), (390.6, 17), (end - .4, 17), (end, 16.6), (end, 0)]")
-swap("o.append(cyl(P(x, -8, CZ + 11), P(x, -14.5, CZ + 11), .0025, 'steel', 14, bevel=.0004))", "o.append(cyl(P(x, -24 if k == 'in' else -8, CZ + 11), P(x, -30 if k == 'in' else -14.5, CZ + 11), .0025, 'steel', 14, bevel=.0004)); o[0] = sub(o[0], rod((x, -26, CZ - 9.4), (x, 16, CZ - 9.4), 1.6, 12), rod((x, 15, CZ - 9), (x, 15, CZ - 14), 1.6, 12)) if k == 'in' else o[0]; o += [prism([(x + r * math.cos(math.radians(a)), CZ + r * math.sin(math.radians(a))) for r, a in ((16, c - 11), (21, c - 9), (21.3, c), (21, c + 9), (16, c + 11))], 390.7, 397.3, 'steel_dark', .3) for c in (20, 110, 155, 290)] if k == 'in' else []")
+swap("o.append(cyl(P(x, -8, CZ + 11), P(x, -20, CZ + 11), .0025, 'steel', 14, bevel=.0004))", "o.append(cyl(P(x, -24 if k == 'in' else -8, CZ + 11), P(x, -30 if k == 'in' else -14.5, CZ + 11), .0025, 'steel', 14, bevel=.0004)); o[0] = sub(o[0], rod((x, -26, CZ - 9.4), (x, 16, CZ - 9.4), 1.6, 12), rod((x, 15, CZ - 9), (x, 15, CZ - 14), 1.6, 12)) if k == 'in' else o[0]; o += [prism([(x + r * math.cos(math.radians(a)), CZ + r * math.sin(math.radians(a))) for r, a in ((16, c - 11), (21, c - 9), (21.3, c), (21, c + 9), (16, c + 11))], 390.7, 397.3, 'steel_dark', .3) for c in (20, 110, 155, 290)] if k == 'in' else []")
 swap("    for (k, x), phase in zip(", "    global PHASE; PHASE = ph[0]\n    for (k, x), phase in zip(")
 # --- cover
 swap("* (45 - g), (abs(math.sin(t)) ** .86) * (43 - g))", "* ((48 if s < 0 else 45) - g), (abs(math.sin(t)) ** .86) * ((50 if s < 0 else 46) - g))")
-swap("[mk(-30, 1.07), mk(-35.4, 1.07), mk(-36.6, 1.035), mk(-38.2, 1.01), mk(-42 + g, .985), mk(-44.6 + g, .955), mk(-46 + g, .915), mk(-46.5 + g, .87)], 'cast_alu'))",
-     "[mk(y_ + (g if y_ < -40 else 0), k_) for y_, k_ in (((-30, 1), (-74, 1), (-80, .97), (-84.5, .92), (-88, .85), (-89.5, .78)) if s < 0 else ((-30, 1), (-58, 1), (-63.5, .97), (-68, .92), (-71.5, .85), (-73, .78)))], 'cast_alu'))\n        if s > 0: add(o, slab(rp([(-48, -65 + g), (48, -65 + g), (48, -20), (-48, -20)], 3, 3), z0_, TOP + 15 - g))")
-swap("rod((0, -40.5, TOP + 8), (0, -26, TOP + 8), 7.5, 24), side([(-40, TOP + 1), (-28, TOP + 1), (-28, TOP + 14), (-40, TOP + 12)], -7, 7), rod((143, -14, TOP + 1), (143, -14, TOP + 9), 8.5, 24))", "rod((124, -58, TOP + 1), (124, -58, 153), 8.5, 24), slab([(112, -64), (124, -66), (132, -58), (132, -30), (112, -30)], TOP + 1, TOP + 12))")
-swap("sub(i, rod((0, -45, TOP + 8), (0, -24, TOP + 8), 7, 20))", "pass")
-swap("[rod((0, -45, TOP + 8), (0, -30, TOP + 8), 2.8, 12)]", "[rod((124, -58, TOP - 5), (124, -58, 170), 3.4, 14)]")
+swap("corner(loft([mk(-46, 1.07), mk(-52.4, 1.07), mk(-53.8, 1.035), mk(-56, 1.01), mk(-65 + g, .985), mk(-69 + g, .955), mk(-71.2 + g, .915), mk(-72 + g, .87)], 'cast_alu'), s, g))",
+     "loft([mk(y_ + (g if y_ < -40 else 0), k_) for y_, k_ in (((-46, 1), (-74, 1), (-80, .97), (-84.5, .92), (-88, .85), (-89.5, .78)) if s < 0 else ((-46, 1), (-58, 1), (-63.5, .97), (-68, .92), (-71.5, .85), (-73, .78)))], 'cast_alu'))\n        if s > 0: add(o, slab(rp([(-48, -65 + g), (48, -65 + g), (48, -20), (-48, -20)], 3, 3), z0_, TOP + 15 - g))")
+swap("[add(o, rod((x, PIPE_Y, TOP + 1), (x, PIPE_Y, TOP + 11.5), 7, 24), slab([(x - 7, PIPE_Y), (x + 7, PIPE_Y), (x + 7, -48), (x - 7, -48)], TOP + 1, TOP + 10.5)) for x in PIPE_X]", "add(o, rod((124, -58, TOP + 1), (124, -58, 153), 8.5, 24), slab([(112, -64), (124, -66), (132, -58), (132, -30), (112, -30)], TOP + 1, TOP + 12))")
+swap("[rod((x, PIPE_Y, TOP + 3), (x, PIPE_Y, TOP + 20), 2.6, 12) for x in PIPE_X]", "[rod((124, -58, TOP - 5), (124, -58, 170), 3.4, 14)]")
 swap("for y in COMB_Y: add(o, rod((14, y - 14.5, TOP + 6)", "for y in (): add(o, rod((14, y - 14.5, TOP + 6)")
 swap("    i = cover_solid(3.6)\n", """    # flat top for the oil valve's case, six seats for the coils beside the valley, box in its floor, seat of the cam sensor, two posts at the rear for the oil pipe
     add(o, slab(rp(OCV_PAD, 6, 4), 150, 191), slab(rp([(-18, 104), (18, 104), (18, 138), (-18, 138)], 4, 3), 146, 160), rod((-54, 244.6, 180), (-54, 244.6, 191.7), 7.5, 24))
@@ -25,19 +24,19 @@ swap("sub(o, rod((14, y - 14.5, TOP + 7), (14, y - 14.5, 160), 2.25, 12))\n", ""
     sub(o, rod((-73.5, 21, 150), (-73.5, 21, 200), 10.5, 28), rod((-58, 62, 170), (-58, 62, 200), 6, 20), *[rod((x, y, 172), (x, y, 200), 2.95, 12) for x, y in OCV_B], rod((-54, 244.6, 184.5), (-54, 244.6, 200), 2.95, 12), *[rod((12, y, z - 13), (12, y, z + 5), 2.1, 12) for y, z in COILS],
         rod((-68.6, 394, 140), (-68.6, 394, 200), 10.6, 32), rod((-86, 394, 172), (-86, 394, 200), 2.95, 12), *[rod((x, 418, 145), (x, 418, 180), 2.95, 12) for x in POSTS])
 """)
-swap("[(-92, 194), (-42, 194), (-42, 397), (-92, 397)][::-1], 164, [(-87, 200), (-48, 200), (-48, 286), (-86, 304), (-86, 390), (-48, 390)], [(-70, 286), (-80, 340), (-80, 380)]", "[(-92, 194), (-42, 194), (-42, 374), (-92, 374)][::-1], 164, [(-87, 200), (-48, 200), (-48, 286), (-86, 304), (-86, 367), (-48, 367)], [(-70, 286), (-80, 325), (-80, 345)]")
+swap("*BAFFLE_IN, top=175", "[(-92, 194), (-42, 194), (-42, 374), (-92, 374)][::-1], 164, [(-87, 200), (-48, 200), (-48, 286), (-86, 304), (-86, 367), (-48, 367)], [(-70, 286), (-80, 325), (-80, 345)], top=175")
 swap("*title('DOHC 16-VALVE', -63, 210, 187.2, 189), *logo(61, 215, 187.2)", "*title('DOHC 16-VALVE', 61, 264, 187.2, 189), *logo(-60, 318, 187.2)")
 # --- timing cover: deeper bulges that carry on those of the cam cover, a shelf between them
 swap("    def hump90(s, g=0):", """    def hump(s, g=0):
-        w, zb, D = (48, 60, 57) if s < 0 else (45, 60, 41); c = s * CX; Q = []
+        w, zb, D = (48, 60, 36) if s < 0 else (45, 60, 20); c = s * CX; Q = []
         for z in (60, 63, 67, 72, 77, 82, 88, 100, 131):
             t = min(1, (z - zb) / 26); d = 2 + (D - 2) * t * t * (3 - 2 * t); h = 26 + (w - 26) * min(1, (z - zb) / 34) - g; k = min(12, d * .6)
-            Q.append([P(x, y, z + g) for x, y in rp([(c - h, -27.5 + g), (c + h, -27.5 + g), (c + h, -30 - d + g), (c - h, -30 - d + g)], [0, 0, k, k], 4)])
+            Q.append([P(x, y, z + g) for x, y in rp([(c - h, FU + 2.5 + g), (c + h, FU + 2.5 + g), (c + h, FU - d + g), (c - h, FU - d + g)], [0, 0, k, k], 4)])
         o = loft(Q, 'black_plastic')
-        if s > 0: add(o, loft([[P(x, y + g, z) for y, z in ((-27.5, 131 + g), (-63 , 131 + g), (-63, 124 + g), (-34, 104 + g), (-27.5, 104 + g))] for x in (-50, 50)], 'black_plastic'))
+        if s > 0: add(o, loft([[P(x, y + g, z) for y, z in ((FU + 2.5, 131 + g), (-63 , 131 + g), (-63, 124 + g), (FU - 2, 104 + g), (FU + 2.5, 104 + g))] for x in (-50, 50)], 'black_plastic'))
         return o
     def hump90(s, g=0):""")
-swap("    lip = tube([P(x, F - .3, 131) for x in (-141, 141)], .0016, 'black_plastic', 10)", "    lip = tube([P(x, y, 131) for x, y in ((-141, F - .3), (-122.5, F - .3), (-121.5, -66), (-115, -87), (-32, -87), (-27, -66), (-25, -63.4), (30, -63.4), (35, -70.6), (112, -70.6), (118, -56), (119, F - .3), (141, F - .3))], .0016, 'black_plastic', 10)")
+_a = SRC.index('    if B6: lip = tube('); _b = SRC.index('\n    if B6:  ', _a); SRC = SRC[:_a] + "    lip = tube([P(x, y, 131) for x, y in ((-141, F - .3), (-122.5, F - .3), (-121.5, -66), (-115, -87), (-32, -87), (-27, -66), (-25, -63.4), (30, -63.4), (35, -70.6), (112, -70.6), (118, -56), (119, F - .3), (141, F - .3))], .0016, 'black_plastic', 10)" + SRC[_b:]          # upper edge of the timing cover
 OCV_PAD = [(-103, 10), (-28, 10), (-28, 101), (-97, 101)]; OCV_B = [(-95, 18), (-50, 18), (-36, 91.5), (-84, 92)]; POSTS = (-17.4, -58)
 COILS = [(96, 179), (113, 169), (187, 169), (231, 179), (296, 169), (370, 169)]
 # === after
@@ -47,11 +46,11 @@ X = -CX; lat = lambda pr, m, seg=48, closed=False: lathe([(a / 1e3, r / 1e3) for
 sect = lambda r, a, b, n=14: [pol(r, a + (b - a) * i / n) for i in range(n + 1)]
 def build_actuator():
     LAND = [90 * i + 45 for i in range(4)]                                       # four rooms, each 58 degrees wide; four vanes: number and size are estimates
-    c = lat([(-7, 17.3), (-7, 47), (-44, 47), (-44, 17.3)], 'steel', 64, True); sub(c, rod((X, -12, CZ), (X, -60, CZ), 28, 48), *[prism(sect(20, 90 * i - 29, 90 * i + 29) + sect(42, 90 * i - 29, 90 * i + 29)[::-1], -50, -12) for i in range(4)], *[rod((*pol(38, a)[:1], -26, pol(38, a)[1]), (pol(38, a)[0], -60, pol(38, a)[1]), 2.95, 12) for a in LAND])
+    c = lat([(-10.9, 17.3), (-10.9, 47), (-44, 47), (-44, 17.3)], 'steel', 64, True); sub(c, rod((X, -15, CZ), (X, -60, CZ), 28, 48), *[prism(sect(20, 90 * i - 29, 90 * i + 29) + sect(42, 90 * i - 29, 90 * i + 29)[::-1], -50, -15) for i in range(4)], *[rod((*pol(38, a)[:1], -26, pol(38, a)[1]), (pol(38, a)[0], -60, pol(38, a)[1]), 2.95, 12) for a in LAND])
     part('hd_cam_pulley_in', c, gearwheel(X, CZ, 46, BY0 - .1, BY1 + .4, 46.2, PHASE, 'steel'), *[text('I', P(*(lambda q: (q[0], BY0 - .3, q[1]))(pol(49, 90))), .0062, (1, 0, 0), (0, 0, 1), .0004, 'label_white')], smooth=30)
-    r = lat([(-12.15, 15.95), (-12.15, 27.8), (-43.85, 27.8), (-43.85, 17.5), (-32, 17.5), (-32, 6.4), (-24.1, 6.4), (-24.1, 15.95)], 'steel_polished', 64, True)
-    add(r, *[prism(sect(24, 90 * i - 28, 90 * i + 8) + sect(41.8, 90 * i - 28, 90 * i + 8)[::-1], -43.85, -12.15, 'steel_polished') for i in range(4)]); sub(r, rod((X, -20, CZ + 11), (X, -36, CZ + 11), 2.6, 14), rod((X, -22, CZ - 9.4), (X, -28, CZ - 9.4), 1.6, 12), rod((X, -27, CZ - 9.4), (pol(31, 290)[0], -27, pol(31, 290)[1]), 1.6, 12))
-    part('hd_vvt_rotor', r, *[prism(sect(41.7, 90 * i - 11.5, 90 * i - 8.5, 3) + sect(41.95, 90 * i - 11.5, 90 * i - 8.5, 3)[::-1], -43.6, -12.4, 'black_plastic') for i in range(4)])
+    r = lat([(-15.15, 15.95), (-15.15, 27.8), (-43.85, 27.8), (-43.85, 17.5), (-32, 17.5), (-32, 6.4), (-24.1, 6.4), (-24.1, 15.95)], 'steel_polished', 64, True)
+    add(r, *[prism(sect(24, 90 * i - 8, 90 * i + 28) + sect(41.8, 90 * i - 8, 90 * i + 28)[::-1], -43.85, -15.15, 'steel_polished') for i in range(4)]); sub(r, rod((X, -20, CZ + 11), (X, -36, CZ + 11), 2.6, 14), rod((X, -22, CZ - 9.4), (X, -28, CZ - 9.4), 1.6, 12), rod((X, -27, CZ - 9.4), (pol(31, 250)[0], -27, pol(31, 250)[1]), 1.6, 12))
+    part('hd_vvt_rotor', r, *[prism(sect(41.7, 90 * i + 8.5, 90 * i + 11.5, 3) + sect(41.95, 90 * i + 8.5, 90 * i + 11.5, 3)[::-1], -43.6, -15.4, 'black_plastic') for i in range(4)])
     pl = lat([(-44.15, 18.9), (-44.15, 47), (-51, 47), (-52, 46), (-52, 28), (-62, 27.5), (-62, 18.9)], 'steel', 64, True); sub(pl, *[rod((pol(38, a)[0], -40, pol(38, a)[1]), (pol(38, a)[0], -60, pol(38, a)[1]), 3.2, 12) for a in LAND], *[rod((pol(23.2, a)[0], -52, pol(23.2, a)[1]), (pol(23.2, a)[0], -70, pol(23.2, a)[1]), 1.95, 10) for a in (90, 210, 330)]); part('hd_vvt_plate', pl)
     part('hd_vvt_plate_screws', *[fb((pol(38, a)[0], -52, pol(38, a)[1]), (0, -1, 0), 6, 22, 'steel_dark') for a in LAND])
     part('hd_cam_pulley_bolt_in', ring(P(X, -33.3, CZ), (0, 1, 0), .0165, .0064, .0026, 'zinc_yellow', 36, .0004), fb((X, -34.6, CZ), (0, -1, 0), 12, 50))

@@ -1,8 +1,8 @@
 /* Moving explanations of what only the early cars have: the airflow meter with a flap, the throttle switch, the coils with a separate igniter (all 1.6 l, 1990-93)
    the cam angle sensor that works alone (1990-95) and the first ABS unit (1991-94, one valve for each way). `knows`: the model years these were made for. */
-import {INK, Path, helix, loop, clamp, mix, soft, part, mod, press, add3, CYL_Y} from './car_explain_fx.js?v=1';
-import spark from './car_explain_spark.js?v=1';
-import sensors, {tooth, braking} from './car_explain_sensors.js?v=1';
+import {INK, Path, helix, loop, clamp, mix, soft, part, mod, press, add3, CYL_Y} from './car_explain_fx.js?v=2';
+import spark from './car_explain_spark.js?v=2';
+import sensors, {tooth, braking} from './car_explain_sensors.js?v=2';
 
 /* ---- airflow meter with a flap. The flap's shaft stands upright at P, the big wing reaches 60 mm to the right wall, air flows to the front (-y) */
 const P = [.340, -.050], WING = .060, ZC = .7035, RIGHT = .2845, open_ = a => 6 + 70 * Math.pow(clamp(a), .7), sig = a => 3.8 - 2.9 * Math.pow(clamp(a), .6);          // degrees; volts: 3.8 with the flap shut, about 3.3 at idle, then falling (viewer/pins.py)

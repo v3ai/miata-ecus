@@ -120,7 +120,7 @@
     "bd_beam_f",
     "bd_wing_f_l",
     "bd_wing_f_r",
-    "bd_nose_shield"
+    "bd_nose_retainer"
    ],
    "fails": "The paint cracks when it is bent hard, and the lower lip scrapes on kerbs.",
    "specs": [
@@ -759,7 +759,7 @@
      1
     ],
     "at": [
-     0.785,
+     0.8,
      0.66,
      0.5
     ],
@@ -804,7 +804,7 @@
      1
     ],
     "at": [
-     -0.785,
+     -0.8,
      0.66,
      0.5
     ],

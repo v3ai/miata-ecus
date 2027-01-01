@@ -958,7 +958,7 @@
   "in_coil_bracket": {
    "name": "Coil bracket",
    "group": "Ignition coils",
-   "what": "Pressed steel plate behind the cylinder head that carries both coils.",
+   "what": "Pressed steel plate behind the cylinder head that carries both coils. Its two upper ears are bolted to two lugs behind the cam cover.",
    "how": "It holds the coils to the engine, so the plug wires do not flex, and it is also the ground path of the coil cases.",
    "specs": [
     [
@@ -1314,7 +1314,7 @@
   "in_box_lower": {
    "name": "Air box, lower half",
    "group": "Air cleaner",
-   "what": "Black plastic box behind the left headlight. Its lower inner edge is hollowed for the lower radiator hose; the depth of this hollow is estimated.",
+   "what": "Black plastic box behind the left headlight. Its lower inner edge is hollowed for the lower radiator hose; the depth of this hollow is estimated. Photos of three cars from above show the box a little further out than here, by about 10 to 25 mm.",
    "how": "The fresh air duct enters at its side. Air fills the space below the filter and passes up through the paper. The large volume also swallows part of the intake noise.",
    "with": [
     "in_box_filter",

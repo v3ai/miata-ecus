@@ -1570,6 +1570,11 @@
      "Bolts of the power plant frame",
      "104-123 Nm",
      "Mazda manual 1997"
+    ],
+    [
+     "Place of its rear end",
+     "3 mm in front of the lever here; drawings and a photo show it 2 to 18 mm behind",
+     "this model; estimate"
     ]
    ],
    "with": [
@@ -4337,11 +4342,11 @@
    ]
   },
   "gb_lever_pins": {
-   "name": "Lever guide pins",
+   "name": "Lever guide screw",
    "group": "Shift lever and linkage",
-   "what": "Two steel pins in the turret, one in front of the lever ball and one behind it.",
-   "how": "They reach into upright slots of the ball. That stops the lever from twisting round itself, while it stays free to tilt both ways.",
-   "fails": "Worn pins or slots let the lever rattle.",
+   "what": "Steel screw with a round pin at its end. It sits in the front of the turret and reaches into the lever ball.",
+   "how": "Its pin slides in an upright slot of the ball. That stops the lever from twisting round itself, while it stays free to tilt both ways.",
+   "fails": "A worn pin or slot lets the lever rattle.",
    "with": [
     "gb_lever",
     "gb_turret",
@@ -4856,7 +4861,7 @@
     ],
     "at": [
      0.0,
-     0.88997,
+     0.92002,
      0.3115
     ]
    }

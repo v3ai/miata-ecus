@@ -8,6 +8,7 @@ part('gb_speed_sensor', zl(P(-29, SG, DZ), ((0, 5.4), (0, 12.2), (12, 12.2), (12
      ring(P(-43, SG, DZ), (1, 0, 0), .0125, .0100, .0028, 'rubber', 32), box(P(-57, SG + 18, DZ + 6), (.004, .024, .013), 'black_plastic', .0015), ring(P(-57, SG + 24, DZ + 6), (1, 0, 0), .0055, .0032, .0044, 'steel', 24, .0003))
 sk = box(P(-83, SG, DZ), (.022, .0165, .0135), 'black_plastic', .002); cut(sk, box(P(-88, SG, DZ), (.020, .0130, .0100), 'black_plastic', .001))          # connector, two pins
 PEND['gb_speed_sensor'][0].extend(fuse([sk])); PEND['gb_speed_sensor'][0].extend([box(P(-83, SG + s * 3.4, DZ), (.016, .0009, .0025), 'brass', .0002) for s in (-1, 1)])
+PY6 = [(x, W(d)) for x, d in TB4]; SG5, TB5 = SG, TB4; SG = W(SG); TB4 = PY6; EXQ = [(W(d), q) for d, q in EX.q]; ST_ON = False      # the six-speed's stations below are its own; only sensor, frame bolts and tail are the five-speed's
 # ===================================================================================================================== six-speed
 part = lambda pid, *o, **k: PART5('op_six_' + pid.removeprefix('gb_').removeprefix('op_six_'), *o, **k)
 SIX = lambda *q: ['op_six_' + i for i in q]
@@ -51,7 +52,7 @@ part('gb_middle_case', *mid, smooth=40); part('gb_case_plug', bolt(PL6, (-1, 0, 
 part('gb_sealant', *[fl6(d - .15, d + .15, mat='gasket', b=.02) for d in (JF, JR)])
 part('gb_case_bolts', bolts(B6L, JF + 11, 8, 32), bolts(B6L, JR + 11.2, 8, 32)); part('gb_case_dowels', *[R(d - 7, d + 7, 3.15, 1.6, 'steel', x, z, 18, .3) for d in (JF, JR) for x, z in D6L])
 # --- extension
-EX6 = Cast([(JR, pol(octo(), TC)), (440, oval(8, -21, 82, 106, 3.2, TC)), (470, oval(10, -15, 78, 100, 3.1, TC)), (497, oval(11, -8, 75, 94, 3.0, TC)), (524, oval(11, 3, 72, 85, 3.0, TC)), (548, oval(5, 5, 61, 74, 2.7, TC))] + [q for q in EX.q if q[0] >= 566])
+EX6 = Cast([(JR, pol(octo(), TC)), (440, oval(8, -21, 82, 106, 3.2, TC)), (470, oval(10, -15, 78, 100, 3.1, TC)), (497, oval(11, -8, 75, 94, 3.0, TC)), (524, oval(11, 3, 72, 85, 3.0, TC)), (548, oval(5, 5, 61, 74, 2.7, TC))] + [q for q in EXQ if q[0] >= 566])
 e6 = [EX6.shell(JR + .2, TE - .5, 5, 30), fl6(JR + .2, JR + 11.2), *[EX6.hoop(d, 4, 5) for d in (582, 672)], *[EX6.rib(a, JR + 10, 766, 4, 4) for a in (12, 348, 200, 165, 235, 305)], EX6.rib(270, JR + 10, 630, 4, 4), EX6.hoop(500, 4, 5), R(734, 742, 33, 20.5, 'cast_alu'), L([(742, 33), (TE - 20, 29), (TE - 20, 21.3), (742, 21.3)], mat='cast_alu', closed=True)]
 cg = box((-.0885, pd, pm), (.043, .086, pz1 - pz0), 'cast_alu', .0025)                      # the frame's seat: a box with two windows, open below (the five-speed's bolt pattern)
 cut(cg, [plate(round_poly([(sd * .0185 - .0125, -hz), (sd * .0185 + .0125, -hz), (sd * .0185 + .0125, hz), (sd * .0185 - .0125, hz)], .005, 5), .036, (-.094, pd, pm), (0, 1, 0), (0, 0, 1), bevel=.0001) for sd in (-1, 1)] + [cyl((-.088, y, pz0 - .01), (-.088, y, pz1 + .01), .0080, seg=32) for y in PY])
@@ -145,3 +146,4 @@ for h, *g in (('bell', 'gb_bell_bolts', 'gb_bell_dowels', 'gb_front_cover', 'gb_
               ('mainshaft', 'gb_speedo_rings', 'gb_speedo_ball', 'rear_rings', 'gb_rear_ring'), ('counter_shaft', 'gb_counter_front_ring', 'rear_rings'), ('input_shaft', 'gb_input_ring'), *[('hub_' + t, 'key_springs_' + t, 'keys_' + t) for t in RL], *[('sleeve_' + t, 'keys_' + t) for t in RL],
               *[('rail_' + t, 'fork_pins', 'detents', 'interlock_pins') for t in RL], *[(f'{q}_{t}', 'fork_pins', 'rail_' + t) for q in ('fork', 'gate') for t in RL], ('gb_lever_boot', 'lever_retainer')): carve(*[i if i.startswith('gb_') else 'op_six_' + i for i in (h, *g)])
 clean('op_six_input_shaft', 'op_six_mainshaft', 'op_six_counter_shaft')
+ST_ON = True; SG, TB4 = SG5, TB5

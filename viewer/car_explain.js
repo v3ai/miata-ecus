@@ -58,7 +58,7 @@ export const LIST = [
   ['airbag', 'Air bag', /^ca_(airbag|clock_spring)|^el_bag_unit/, 'extra', 'Cabin'],
   ['belt', 'Seat belt reel', /^tr_belt_/, 'more', 'Cabin'],
 ];
-export const FILES = {nb: () => import('./car_explain_nb.js?v=1'), new: () => import('./car_explain_new.js?v=1'), early: () => import('./car_explain_early.js?v=1'), extra: () => import('./car_explain_extra.js?v=1'), more: () => import('./car_explain_more.js?v=1'), spark: () => import('./car_explain_spark.js?v=1'), pedals: () => import('./car_explain_pedals.js?v=1'), start: () => import('./car_explain_start.js?v=1'), sensors: () => import('./car_explain_sensors.js?v=1'), air: () => import('./car_explain_air.js?v=1'), engine: () => import('./car_explain_engine.js?v=1'), drive: () => import('./car_explain_drive.js?v=1'), power: () => import('./car_explain_power.js?v=1')};
+export const FILES = {nb: () => import('./car_explain_nb.js?v=2'), new: () => import('./car_explain_new.js?v=2'), early: () => import('./car_explain_early.js?v=2'), extra: () => import('./car_explain_extra.js?v=2'), more: () => import('./car_explain_more.js?v=2'), spark: () => import('./car_explain_spark.js?v=2'), pedals: () => import('./car_explain_pedals.js?v=2'), start: () => import('./car_explain_start.js?v=2'), sensors: () => import('./car_explain_sensors.js?v=2'), air: () => import('./car_explain_air.js?v=2'), engine: () => import('./car_explain_engine.js?v=2'), drive: () => import('./car_explain_drive.js?v=2'), power: () => import('./car_explain_power.js?v=2')};
 
 /** Which explanations hold for the year that is shown. One is left out when a piece it shows is missing or changed (3 mm), unless it says that it knows this year (`knows: [first, last]`, with `frame` where the pieces
     lie differently: car_explain_run.js). When all its pieces have only been moved together, as with an engine that stands further back, the explanation moves along by itself. */
@@ -75,7 +75,7 @@ async function fitting(list, yr) {
 
 export default async function (hooks) {
   const yr = window.carYear || {y: 1996, base: true}; let list = LIST.filter(x => !x[5] || yr.y >= x[5][0] && yr.y <= x[5][1]); if (!yr.base) list = await fitting(list, yr);
-  let runner; const go = k => (runner ??= import('./car_explain_run.js?v=1')).then(m => m.start(hooks, k)).catch(e => { runner = null; console.error('explanation', e); });
+  let runner; const go = k => (runner ??= import('./car_explain_run.js?v=2')).then(m => m.start(hooks, k)).catch(e => { runner = null; console.error('explanation', e); });
   for (const [k, , re] of list) hooks.explain(id => re.test(id), () => go(k));
   window.car.explain = go; window.car.explains = list.map(x => x[0]); const k = new URLSearchParams(location.search).get('explain'); if (k && list.some(x => x[0] === k)) go(k);
 }

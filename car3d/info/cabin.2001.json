@@ -4,7 +4,8 @@
   2005
  ],
  "drop": [
-  "ca_ash_tray_bulb"
+  "ca_ash_tray_bulb",
+  "ca_cd_player"
  ],
  "parts": {
   "ca_lamp_beam": {
@@ -263,6 +264,205 @@
      "Mazda 2005 manual"
     ]
    ]
+  },
+  "ca_switch_fog": {
+   "name": "Fog lamp switch",
+   "group": "Dashboard switches",
+   "what": "Outer switch in the row beside the door, with a lamp sign.",
+   "how": "It sends current to the coil of the fog lamp relay, and the relay feeds the lamps in the front bumper. A lamp in the switch shows that they are on. Only cars with fog lamps have it, others have a blank cover here.",
+   "with": [
+    "ca_dash_lower"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "ca_radio": {
+   "name": "Radio with disc player",
+   "group": "Radio",
+   "what": "One large black unit that fills both slots: source keys on top, the disc slot, a wide display, six station keys, two round knobs and a closed panel below. A plate under the disc slot names the maker of the loudspeakers.",
+   "how": "It has a constant feed for clock and stations and a switched one from the key. A wire raises the power antenna when the set is switched on. This is the unit of the better sound system; cars without it had a smaller radio above an open pocket.",
+   "with": [
+    "ca_radio_knob",
+    "ca_radio_knob_tune",
+    "ca_radio_buttons",
+    "ca_radio_display",
+    "ca_centre_panel"
+   ],
+   "wire": [
+    "radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "photos",
+   "notes": "The front is made after photos of a loose unit and of one in the car. The depth of the housing and the places of the plugs are estimates.",
+   "specs": [
+    [
+     "Front",
+     "188 × 116 mm",
+     "photo of the front, scaled to the width of a double slot, ±2 mm"
+    ]
+   ]
+  },
+  "ca_radio_knob": {
+   "name": "Volume knob",
+   "group": "Radio",
+   "what": "Large round knob at the lower left of the radio, with a knurled foot, marked VOL, PUSH POWER.",
+   "how": "Push for on and off, turn for volume. The knurled foot gives the fingers a hold without looking.",
+   "with": [
+    "ca_radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "notes": {
+    "turn": {
+     "axis": [
+      0,
+      0.985,
+      0.174
+     ]
+    }
+   }
+  },
+  "ca_radio_knob_tune": {
+   "name": "Tuning knob",
+   "group": "Radio",
+   "what": "Its twin at the lower right, marked TUNE, PUSH AUDIO CONT.",
+   "how": "Turned, it changes the station by hand. Pushed, it goes through bass, treble, fade and balance, and then turning sets them.",
+   "with": [
+    "ca_radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos",
+   "notes": {
+    "turn": {
+     "axis": [
+      0,
+      0.985,
+      0.174
+     ]
+    }
+   }
+  },
+  "ca_radio_buttons": {
+   "name": "Radio buttons",
+   "group": "Radio",
+   "what": "The keys for source, stations, search, scan, clock and eject.",
+   "how": "The upper row chooses the source: radio, disc, a tape or minidisc player, and the clock. The keys 1 to 6 are stations and, when a disc plays, functions such as repeat and random. The long key at the left searches for stations and jumps from track to track, the one at the right plays the start of each.",
+   "with": [
+    "ca_radio",
+    "ca_radio_display"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "ca_radio_display": {
+   "name": "Radio display",
+   "group": "Radio",
+   "what": "Wide liquid crystal field in a glossy black strip across the radio.",
+   "how": "It shows the station, the clock or the number of the track. Lit from behind it is amber, like the other signs of the dashboard; switched off it is a dull olive.",
+   "with": [
+    "ca_radio"
+   ],
+   "wire": [
+    "radio"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "photos"
+  },
+  "ca_centre_panel": {
+   "name": "Centre panel",
+   "group": "Centre panel",
+   "what": "Frame that runs from the radio down to the foot of the gear lever, with openings for the radio, the heater control, the air bag switch and the lighter.",
+   "how": "The console comes off first. Then two screws at the foot are taken out and the panel is pulled to the rear out of six clips: two at the top and two on each side. The plug of the lighter is drawn off last.",
+   "with": [
+    "ca_heater_panel",
+    "ca_radio",
+    "ca_switch_airbag",
+    "ca_lighter_ring",
+    "ca_centre_panel_screws",
+    "ca_console"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "measured"
+  },
+  "ca_airbag_driver": {
+   "name": "Driver's air bag, cover",
+   "group": "Steering wheel",
+   "what": "The large cover over the spokes with a round field in the middle and the winged emblem in it, marked SRS AIRBAG below. The whole cover is the horn button.",
+   "how": "Its skin has a thin line on the back. When the bag fills, the skin tears there and opens. It is one part with the bag and is never repaired. The cover floats on springs: a push anywhere on it closes the horn contacts below.",
+   "specs": [
+    [
+     "Bolts",
+     "7.9–11.7 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Wait after the battery is off",
+     "more than 1 min",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "with": [
+    "ca_airbag_driver_bag",
+    "ca_airbag_driver_inflator",
+    "ca_airbag_driver_bolts",
+    "ca_horn_contacts"
+   ],
+   "wire": [
+    "bag"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "photos",
+   "ride": "ca_wheel",
+   "notes": {
+    "press": {
+     "axis": [
+      0,
+      -0.946,
+      -0.326
+     ],
+     "mm": 2
+    }
+   }
   }
  }
 }

@@ -58,72 +58,6 @@
    "fails": "A loose or rusty bolt here gives strange faults everywhere: weak lights, slow cranking, wrong gauges.",
    "color": "B"
   },
-  "el_batt_case": {
-   "name": "Battery case",
-   "group": "Battery",
-   "what": "The plastic box of the battery, with five walls that make six cells.",
-   "how": "Each of the six cells gives about 2.1 volts; in line they make 12.6 volts. The battery stands low in the boot, on the right under the lining, to put weight on the rear wheels and to keep it cool.",
-   "with": [
-    "el_batt_tray",
-    "el_batt_lid"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 5,
-   "sure": "estimate",
-   "specs": [
-    [
-     "Type",
-     "S46A24L(S), 12 V, 32 Ah",
-     "Mazda 1999 workshop manual"
-    ],
-    [
-     "Size",
-     "235 x 125 x 160 mm",
-     "retailer data for the Panasonic original"
-    ]
-   ],
-   "fails": "A cracked case leaks acid onto the boot floor, which then rusts from inside."
-  },
-  "el_batt_holddown": {
-   "name": "Battery hold-down",
-   "group": "Battery",
-   "what": "A black double rod from the side wall over the battery down to the floor.",
-   "how": "Its upper end hooks into a bracket on the wall, one bolt at its foot pulls it down. In a crash or on a bad road the battery must not move.",
-   "with": [
-    "el_batt_lid",
-    "el_batt_bracket"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 2,
-   "sure": "photos"
-  },
-  "el_bracket_dash": {
-   "name": "Relay bracket behind the dash",
-   "group": "Fuses and relays",
-   "what": "A strip of sheet steel behind the left side of the dash.",
-   "how": "The relays of the fuel pump, the rear window heater, the blower and the fog lights sit on it side by side. The order in the row is an estimate.",
-   "with": [
-    "el_r_pump",
-    "el_r_defr",
-    "el_r_blow",
-    "el_r_fog"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "estimate"
-  },
   "el_bracket_left": {
    "name": "Bracket of relays and main fuse block",
    "group": "Fuses and relays",
@@ -359,7 +293,7 @@
   "el_dlc2": {
    "name": "OBD-II socket",
    "group": "Fuses and relays",
-   "what": "The 16-pin test socket under the dash, in every US car since 1996.",
+   "what": "The 16-pin test socket under the dash, in every US car since 1996. It sits behind the lower edge of the dash, under the gauges.",
    "how": "A scan tool plugged in here talks to the ECU over one wire, reads fault codes and live values, and clears the check-engine lamp. It has battery voltage all the time.",
    "with": [
     "el_p_dlc2"
@@ -370,12 +304,12 @@
     -0.287
    ],
    "step": 2,
-   "sure": "photos",
+   "sure": "estimate",
    "specs": [
     [
      "Place",
      "under the left side of the dash",
-     "Mazda 2000 wiring diagram, section U"
+     "Mazda 2000 wiring diagram, section U; the exact spot is an estimate"
     ]
    ]
   },
@@ -680,7 +614,7 @@
    "name": "Front harness, console branch: tape",
    "group": "Harness covers",
    "what": "The black tape round the bundle. Mazda calls this harness F.",
-   "how": "It holds 41 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "how": "It holds 39 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
@@ -735,6 +669,21 @@
    "step": 3,
    "sure": "photos",
    "ride": "trunk",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_trunk": {
+   "name": "Rear harness, trunk: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 18 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
   "el_mfb_body": {
@@ -1140,8 +1089,8 @@
    "with": [],
    "off": [
     0.0,
-    -1.0,
-    0.0
+    -0.349,
+    0.937
    ],
    "step": 2,
    "sure": "estimate",
@@ -1309,23 +1258,6 @@
    "off": [
     0.707,
     0.707,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_fogsw": {
-   "name": "Fog light switch plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: fog light switch.",
-   "how": "Wires in it: red with a yellow stripe, red, black, pink with a blue stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "ca_switch_fog"
-   ],
-   "off": [
-    0.0,
-    -1.0,
     0.0
    ],
    "step": 2,
@@ -1512,9 +1444,9 @@
     "in_inj_1"
    ],
    "off": [
-    -0.96,
+    -0.902,
     0.0,
-    -0.28
+    -0.431
    ],
    "step": 2,
    "sure": "estimate",
@@ -1529,9 +1461,9 @@
     "in_inj_2"
    ],
    "off": [
-    -0.96,
+    -0.902,
     0.0,
-    -0.28
+    -0.431
    ],
    "step": 2,
    "sure": "estimate",
@@ -1546,9 +1478,9 @@
     "in_inj_3"
    ],
    "off": [
-    -0.96,
+    -0.902,
     0.0,
-    -0.28
+    -0.431
    ],
    "step": 2,
    "sure": "estimate",
@@ -1563,9 +1495,9 @@
     "in_inj_4"
    ],
    "off": [
-    -0.96,
+    -0.902,
     0.0,
-    -0.28
+    -0.431
    ],
    "step": 2,
    "sure": "estimate",
@@ -1951,40 +1883,6 @@
    "sure": "estimate",
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
-  "el_p_tail_l": {
-   "name": "Left rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: left rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, green with a black stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_l"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_tail_r": {
-   "name": "Right rear lamp plug",
-   "group": "Plugs",
-   "what": "The grey plug of the harness for: right rear lamp.",
-   "how": "Wires in it: black, green, red with a yellow stripe, red with a black stripe, green with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
-   "with": [
-    "li_rear_lead_r"
-   ],
-   "off": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
   "el_p_tnsr": {
    "name": "Parking light relay plug",
    "group": "Plugs",
@@ -2014,23 +1912,6 @@
     0.0,
     -0.8,
     0.6
-   ],
-   "step": 2,
-   "sure": "estimate",
-   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
-  },
-  "el_p_trunkl": {
-   "name": "Trunk light plug",
-   "group": "Plugs",
-   "what": "The white plug of the harness for: trunk light.",
-   "how": "Wires in it: black, red with a white stripe. Press the tab and pull at the housing, never at the wires.",
-   "with": [
-    "li_boot_base"
-   ],
-   "off": [
-    0.0,
-    0.707,
-    0.707
    ],
    "step": 2,
    "sure": "estimate",
@@ -2507,74 +2388,6 @@
    "how": "Two pins belong to the coil and two to the contact. The contact points are silver alloy; each switching burns them a little.",
    "with": [
     "el_r_defr_arm"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 5,
-   "sure": "estimate"
-  },
-  "el_r_fog": {
-   "name": "Fog light relay",
-   "group": "Fuses and relays",
-   "what": "A switch worked by a magnet, behind the left side of the dash, on a bracket; only on cars with front fog lights.",
-   "how": "The fog light switch pulls it in. The contact feeds both fog lights from their own fuse.",
-   "with": [
-    "el_r_fog_coil",
-    "el_r_fog_arm"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "fails": "Burnt contacts click but pass no current; a broken coil does not even click. Swap it with an equal relay to test it."
-  },
-  "el_r_fog_arm": {
-   "name": "Fog light relay: armature",
-   "group": "Fuses and relays",
-   "what": "The iron flap that the coil pulls down, with the moving contact at its end.",
-   "how": "A spring holds it up while the coil is off. When the coil draws, it snaps down with the click you hear, and its contact closes the heavy circuit.",
-   "with": [
-    "el_r_fog_coil",
-    "el_r_fog_con"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 3,
-   "sure": "estimate"
-  },
-  "el_r_fog_coil": {
-   "name": "Fog light relay: coil",
-   "group": "Fuses and relays",
-   "what": "The winding of thin copper wire on an iron core.",
-   "how": "A current of about a tenth to a fifth of an ampere makes the core a magnet and pulls the armature down. When the current stops, the falling field makes a voltage spike, which the driver in the ECU has to swallow.",
-   "with": [
-    "el_r_fog",
-    "el_r_fog_arm"
-   ],
-   "off": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "step": 4,
-   "sure": "estimate"
-  },
-  "el_r_fog_con": {
-   "name": "Fog light relay: contacts and pins",
-   "group": "Fuses and relays",
-   "what": "The fixed contact and the four flat pins under the relay.",
-   "how": "Two pins belong to the coil and two to the contact. The contact points are silver alloy; each switching burns them a little.",
-   "with": [
-    "el_r_fog_arm"
    ],
    "off": [
     0.0,
@@ -5553,44 +5366,6 @@
    "from": "Hazard switch",
    "to": "instrument panel harness"
   },
-  "el_w_fogc_1": {
-   "name": "Fog light relay, switch side wire, pink with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Pink with a blue stripe wire in the front harness, behind the dash.",
-   "how": "The fog light switch pulls in the relay through it. In this harness it reaches: fog light relay.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "P/L",
-   "from": "Fog light relay",
-   "to": "instrument panel harness"
-  },
-  "el_w_fogc_2": {
-   "name": "Fog light relay, switch side wire, pink with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Pink with a blue stripe wire in the instrument panel harness.",
-   "how": "The fog light switch pulls in the relay through it. In this harness it reaches: fog light switch.",
-   "with": [
-    "el_loom_ins"
-   ],
-   "off": [
-    0.0,
-    0.6,
-    0.8
-   ],
-   "step": 8,
-   "sure": "photos",
-   "color": "P/L",
-   "from": "Fog light switch",
-   "to": "front harness, behind the dash"
-  },
   "el_w_fp_1": {
    "name": "Fuel pump wire, red with a blue stripe",
    "group": "Wiring: dash",
@@ -5857,30 +5632,11 @@
    "from": "ECU",
    "to": "emission harness, engine"
   },
-  "el_w_g8_1": {
-   "name": "Ground wires to point 8, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the instrument panel harness.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: fog light switch, cruise main switch, dash light dimmer, instrument cluster, left, instrument cluster, middle.",
-   "with": [
-    "el_loom_ins"
-   ],
-   "off": [
-    0.0,
-    0.6,
-    0.8
-   ],
-   "step": 8,
-   "sure": "estimate",
-   "color": "B",
-   "from": "Fog light switch",
-   "to": "Cruise main switch, Dash light dimmer, Instrument cluster, left, Instrument cluster, middle, ground point 8, front harness, console branch"
-  },
   "el_w_g8_2": {
    "name": "Ground wires to point 8, black",
    "group": "Wiring: dash",
    "what": "Black wires in the front harness, console branch.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: switch for the passenger’s air bag, fan switch, defroster button, hazard switch, radio, cigarette lighter, window switches, OBD-II plug.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 8, at the left end of the dash frame. In this harness they reach: switch for the passenger’s air bag, fan switch, defroster button, hazard switch, radio, cigarette lighter, window switches.",
    "with": [
     "el_loom_con"
    ],
@@ -5893,7 +5649,7 @@
    "sure": "estimate",
    "color": "B",
    "from": "Switch for the passenger’s air bag",
-   "to": "Fan switch, Defroster button, Hazard switch, Radio, Cigarette lighter, Window switches, OBD-II plug, instrument panel harness"
+   "to": "Fan switch, Defroster button, Hazard switch, Radio, Cigarette lighter, Window switches, instrument panel harness"
   },
   "el_w_g9_2": {
    "name": "Ground wires to point 9, black",
@@ -6622,7 +6378,7 @@
    "name": "Diagnosis line wire, green with a white stripe",
    "group": "Wiring: dash",
    "what": "Green with a white stripe wire in the instrument panel harness.",
-   "how": "The diagnosis data line (K-line) to the 16-pin plug under the dash and to the box in the engine bay. Here it only passes through, from the front harness, behind the dash to the front harness, console branch.",
+   "how": "The diagnosis data line (K-line) to the 16-pin plug under the dash and to the box in the engine bay. In this harness it reaches: OBD-II plug.",
    "with": [
     "el_loom_ins"
    ],
@@ -6634,29 +6390,10 @@
    "step": 8,
    "sure": "photos",
    "color": "G/W",
-   "from": "front harness, behind the dash",
-   "to": "front harness, console branch"
+   "from": "OBD-II plug",
+   "to": "front harness, behind the dash"
   },
   "el_w_kln_4": {
-   "name": "Diagnosis line wire, green with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a white stripe wire in the front harness, console branch.",
-   "how": "The diagnosis data line (K-line) to the 16-pin plug under the dash and to the box in the engine bay. In this harness it reaches: OBD-II plug.",
-   "with": [
-    "el_loom_con"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    1.0
-   ],
-   "step": 7,
-   "sure": "photos",
-   "color": "G/W",
-   "from": "OBD-II plug",
-   "to": "instrument panel harness"
-  },
-  "el_w_kln_5": {
    "name": "Diagnosis line wire, green with a white stripe",
    "group": "Wiring: dash",
    "what": "Green with a white stripe wire in the emission harness, to the ECU.",
@@ -7981,7 +7718,7 @@
    "name": "Always-on supply wire, blue with a red stripe",
    "group": "Wiring: dash",
    "what": "Blue with a red stripe wire in the instrument panel harness.",
-   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: instrument cluster, left.",
+   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: instrument cluster, left, OBD-II plug.",
    "with": [
     "el_loom_ins"
    ],
@@ -7994,13 +7731,13 @@
    "sure": "photos",
    "color": "L/R",
    "from": "Instrument cluster, left",
-   "to": "front harness, behind the dash, front harness, console branch"
+   "to": "OBD-II plug, front harness, behind the dash, front harness, console branch"
   },
   "el_w_room_3": {
    "name": "Always-on supply wire, blue with a red stripe",
    "group": "Wiring: dash",
    "what": "Blue with a red stripe wire in the front harness, console branch.",
-   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: radio, OBD-II plug.",
+   "how": "Always live, behind the ROOM fuse. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior light, the test socket and the antenna. In this harness it reaches: radio.",
    "with": [
     "el_loom_con"
    ],
@@ -8013,7 +7750,7 @@
    "sure": "photos",
    "color": "L/R",
    "from": "Radio",
-   "to": "OBD-II plug, instrument panel harness"
+   "to": "instrument panel harness"
   },
   "el_w_room_5": {
    "name": "Always-on supply wire, blue with a red stripe",
@@ -8945,25 +8682,6 @@
    "color": "R/B",
    "from": "front harness, right side of the engine bay",
    "to": "front harness, left side of the engine bay, front harness, along the left sill, instrument panel harness"
-  },
-  "el_w_tns_4": {
-   "name": "Parking, tail and dash lights wire, red with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a black stripe wires in the instrument panel harness.",
-   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: fog light switch, cruise main switch, dash light dimmer, instrument cluster, right.",
-   "with": [
-    "el_loom_ins"
-   ],
-   "off": [
-    0.0,
-    0.6,
-    0.8
-   ],
-   "step": 8,
-   "sure": "photos",
-   "color": "R/B",
-   "from": "Fog light switch",
-   "to": "Cruise main switch, Dash light dimmer, Instrument cluster, right, front harness, behind the dash, front harness, console branch"
   },
   "el_w_tns_5": {
    "name": "Parking, tail and dash lights wire, red with a black stripe",

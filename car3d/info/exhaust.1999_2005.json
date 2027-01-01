@@ -529,7 +529,7 @@
   "ex_silencer_shell": {
    "name": "Main silencer",
    "group": "Main silencer",
-   "what": "Flat oval steel case, about 50 cm long, across the tail of the car.",
+   "what": "Flat oval steel case, about 50 cm long, across the tail of the car. It lies almost square to the car; up to 1997 it stood at a slant.",
    "how": "Inside are three chambers with pipes that overlap. The gas must turn round twice before it can leave, and the chambers are tuned so that sound waves meet their own echo and cancel. Low engine notes are taken out here.",
    "fails": "On short trips water stays inside and rusts it from within, first at the lowest seam.",
    "with": [
@@ -541,8 +541,8 @@
     "ex_silencer_end_r"
    ],
    "off": [
-    0.9864,
-    -0.1644,
+    0.999,
+    -0.0454,
     0
    ],
    "step": 4,
@@ -561,8 +561,8 @@
     "ex_hanger_silencer_l"
    ],
    "off": [
-    0.9864,
-    -0.1644,
+    0.999,
+    -0.0454,
     0
    ],
    "step": 3,
@@ -580,8 +580,8 @@
     "ex_silencer_end_l"
    ],
    "off": [
-    0.9864,
-    -0.1644,
+    0.999,
+    -0.0454,
     0
    ],
    "step": 5,
@@ -601,8 +601,8 @@
     "ex_silencer_end_r"
    ],
    "off": [
-    -0.9864,
-    0.1644,
+    -0.999,
+    0.0454,
     0.0
    ],
    "step": 1,
@@ -1580,6 +1580,22 @@
    ],
    "step": 2,
    "sure": "estimate"
+  },
+  "ex_shield_silencer": {
+   "name": "Heat shield above the silencer",
+   "group": "Heat shields",
+   "what": "Thin pressed sheet under the boot floor, above the main silencer. It reaches further left than the one up to 1997, over the bend of the inlet pipe.",
+   "how": "It keeps the heat of the silencer from the boot floor, the spare wheel and the luggage.",
+   "with": [
+    "ex_silencer_shell"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
   }
  }
 }

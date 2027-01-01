@@ -4,6 +4,9 @@ Sources: 1999 workshop manual (exploded views of intake, fuel rail, gas valve, v
 air box, purge valve) and six photos of three 1999 cars from above, solved together on the bolts of the cam cover: places +-10 mm on the engine, +-20 mm at the wings.
 Same frame as intake.py: engine pieces in the engine's own y (car y + .120), then moved by EY; body pieces in car axes."""
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'intake.py')).read()
+SRC = SRC.replace('(CX + k * .0725, CP - .0247, .737), Y, .008, .026)', '(CX + k * .0725, CP - .0247, .737), Y, .008, .017)')          # coil bracket: its ears are held by short bolts in tabs behind the cam cover
+SRC = SRC.replace('bolt((CX, CP + .003, .643), Y, .008, .044)', 'bolt((CX, CP + .003, .643), Y, .008, .056)')          # its lower bolt reaches the boss on the rear of the head
+SRC = SRC.replace('(-.0200, .345, .7460), (-.0285, .371, .7690)', '(-.0200, .345, .7450), (-.0285, .371, .7615)')          # lead 1 keeps its lower way here: only the bracket of 1994-97 asks for the higher one
 def base(a, b, *swaps):
     """Run a stretch of intake.py, from the text a up to the text b, with changes."""
     i = SRC.index(a); s = SRC[i:SRC.index(b, i)]
@@ -34,6 +37,7 @@ def runner(i, long, ext=0.):
     a, b = CYL_Y[i], YE[i]
     if long: q = [(-.104, .6040, 0), (-.140, .5975, .05), (-.180, .5950, .28), (-.214, .6040, .55), (-.2385, .6290, .82), (-.2500, .6510, .97)]
     else: q = [(-.084, .6045, 0), (-.112, .6035, 0), (-.138, .6040, .10), (-.158, .6170, .40), (-.170, .6440, .75), (-.1735, .6680, .95)]
+    if not long: h = (0, .016, .007, 0)[i]; q = [(x - h * k, z, f) for (x, z, f), k in zip(q, (0, 0, .15, .65, 1, .85))]          # the two middle runners pass further out: room for the plugs of injectors 2 and 3
     p = [V((x, a + (b - a) * f, z + VP(x))) for x, z, f in q]; v = VL if long else VS
     if long and not N1: p = [V((-.084, a, PZ))] + p
     if ext and (not long or not N1): p = [V((PX + ext, a, PZ))] + p
@@ -63,7 +67,7 @@ def b_lower():
     t = [inn, B((PX + .099, .21, .64), (.2, .6, .4)), plate(rr(.7, .4, .001), .080, fp(.19, 0, .040), Y, FVv), *([cyl(fp(.040, VS, SHN), fp(.306, VS, SHN), .0036, seg=16)] if N1 else [so(0, -.017, .010), cyl((VX, .010, VZ), (VX, CYL_Y[3] + .039, VZ), .0032, seg=14)]), B((EGRP[0], EGRP[1] + .015, EGRP[2]), (.09, .030, .062)), cyl((EGRP[0], .33, .6615), (-.232, .283, .654), .0090, seg=24),
          tube(smooth_path([V((EGRP[0], .330, .6375))] + [V(p) for p in EGC[:]] + [V((GASP[0], .41, .584))], 4), .0075, seg=14), B((GASP[0], GASP[1] + .01, GASP[2]), (.08, .02, .08)), B((-.205, .218, .5555), (.06, .08, .026))]
     t += [cyl((PX - .03, y, z), (PX + .01, y, z), .0044, seg=16) for y, z in FB] + [cyl((x, y, z - .005), (x, y, z + .016), .0045, seg=16) for x, y, z in FEET] + [cyl(fp(y, v, .01), fp(y, v, -.030), .0044, seg=14) for y, v in JB]
-    t += [cyl((PX - .0147, y, z), (PX - (.026 if z > PZ else .0245), y, z), .0085 if z > PZ else .0081, seg=20) for y, z in FB] + [cyl(V((-.080, y, .620 + DP)) - V((-.66, 0, .75)) * .006, V((-.080, y, .620 + DP)) + V((-.66, 0, .75)) * .034, .0083, seg=24) for y in CYL_Y]
+    t += [cyl((PX - .0147, y, z), (PX - (.026 if z > PZ else .0245), y, z), .0085 if z > PZ else .0081, seg=20) for y, z in FB] + [cyl(V((-.085, y, .620 + DP)) - V((-.66, 0, .75)) * .006, V((-.085, y, .620 + DP)) + V((-.66, 0, .75)) * .034, .0083, seg=24) for y in CYL_Y]
     t += [cyl((EGRP[0] + k * .020, .31, EGRP[2]), (EGRP[0] + k * .020, .33, EGRP[2]), .0034, seg=12) for k in (-1, 1)]
     cut(m, t)
     part('in_manifold', m, barb((-.208, .061, .600), (0, -1, -.05), .0030, .016), *[cyl(fp(y, v, -.028), fp(y, v, .001), .0039, 'zinc_yellow', 12) for y, v in JB[3:]])
@@ -128,7 +132,7 @@ else:
         part('in_vtcs_diaphragm', L([(.0050, .0050), (.0050, .0125), (.0030, .0155), (.0050, .0194), (.0060, .0194), (.0042, .0155), (.0062, .0125), (.0062, .0050)], 'rubber'), cyl(c + a * .0062, c + a * .0074, .0115, 'steel', 28, bevel=.0003)); part('in_vtcs_spring', spring(c + a * .0075, c + a * .0218, .0090, .0010, 5, 'steel', 8))
         q = RE + Y * -.0040; part('in_vtcs_rod', tube([c + a * .0062, c - a * .0120, c.lerp(q, .6), q], .0017, 'steel', 10), cyl(q + Y * -.0022, q + Y * .0070, .0024, 'steel', 14), ring(q + Y * .0060, Y, .0040, .0023, .0008, 'steel', 16, .0002))
     b_vtcs()
-base("part('in_manifold_gasket'", "def b_brace()")
+base("part('in_manifold_gasket'", "def b_brace()", ("flange_outline(-.0008)", "flange_outline(.0010)"))          # a strip of 1.2 mm stays above the higher ports
 def b_brace():
     P = smooth_path([(-.205, .218, .5610), (-.198, .2185, .548), (-.176, .226, .522), (-.146, .237, .508), (-.106, .246, .515), (-.066, .2505, .533)], 5); n = len(P) - 1; sec = []
     for i, p in enumerate(P):
@@ -167,9 +171,10 @@ base("part('in_cable_outer'", "# -----------------------------------------------
 
 # ------------------------------------------------------------------------------------------------ fuel rail on three bosses of the head, damper at its rear end, no return
 base("AX = V((-.53", "def b_rail()")
-AX = V((-.66, 0, .75)).normalized(); AP = AX.cross(Y).normalized(); ip = lambda y, d: V((-.080, y, .620 + DP)) + AX * d; RC = ip(0, .0765)        # lean: the rail is seen from above just outside the edge of the cam cover (photo of a turbo car)
-RB = [CYL_Y[0] + d for d in (.039, .1345, .230)]; RF, RD = V((-.1380, 0, DECK_Z + .1035)), V((-.72, 0, .69)).normalized(); RQ = Y.cross(RD).normalized()
-if RQ.z < 0: RQ = -RQ                                                       # from the bolt towards the rail
+AX = V((-.66, 0, .75)).normalized(); AP = AX.cross(Y).normalized(); ip = lambda y, d: V((-.085, y, .620 + DP)) + AX * d; RC = ip(0, .0765)
+cut(PARTS['in_manifold_gasket'], [cyl(ip(y, -.006), ip(y, .034), .0083, seg=24) for y in CYL_Y])          # the injectors pass its upper edge
+RB = [CYL_Y[0] + d for d in (.039, .1345, .230)]; RF, RD = V((-.1170, 0, DECK_Z + .1266)), V((-.67, 0, .74)).normalized(); RQ = Y.cross(RD).normalized()          # bosses: solved from two photos of a used 1999-2000 head, +-3 mm; they stand right under the joint of the cam cover, the rail lies outside of them
+if RQ.z > 0: RQ = -RQ                                                       # from the bolt towards the rail
 RY0, RY1 = (.049, .372) if N1 else (.048, .417)          # ends of the rail: used rails of 1999-2000 and of 2001-05, scaled on the injector cups, 91 mm apart
 TIP = RC + V((-.0095, .445, -.0430)); A2 = V((.12, 0, -.99)).normalized(); U2 = V((-.99, 0, -.12)).normalized(); D2 = RC + Y * .393 + U2 * .0175 + A2 * .0060          # 2001-05: end of the feed pipe; seat of damper No. 2 beside the rail
 def b_rail():
@@ -177,17 +182,17 @@ def b_rail():
     for y in CYL_Y: o.append(lathe([(.056, .0067), (.056, .0084), (.0575, .0092), (.060, .0084), (.0695, .0084), (.0695, .0067)], ip(y, 0), AX, 28, q, closed=True))
     for y in RB:
         p = RF + Y * y
-        o += [plate(rr(.030, .020, .003), .0026, p + RD * .0058, Y, RQ, [(0, 0, .0052)], q, .0005)] + [plate(round_poly([(-.010, 0), (.0125, 0), (.0125, .0125), (.004, .0125), (-.010, .004)], .0015), .0024, p + Y * k * .0142 + RD * .0050, RQ, RD, (), q, .0004) for k in (-1, 1)]
+        o += [plate(round_poly([(-.015, -.0078), (.015, -.0078), (.015, .0100), (-.015, .0100)], .003), .0026, p + RD * .0058, Y, RQ, [(0, 0, .0052)], q, .0005)] + [plate(round_poly([(-.010, 0), (.0125, 0), (.0125, .0125), (.004, .0125), (-.010, .004)], .0015), .0024, p + Y * k * .0142 + RD * .0050, RQ, RD, (), q, .0004) for k in (-1, 1)]
     e = RC + RD * .0124
-    if N1: f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .335, e + Y * .363 - RQ * .003, RC + V((-.0093, .379, .0055))]
+    if N1: f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .335, e + Y * .363 + RQ * .003, RC + V((-.0093, .379, .0055))]
     else:          # straight feed pipe beside the rail, held at the rail's rear end, then bent down; its bare tip takes the quick connector of the hose
         f = [RC + Y * .0555 + RD * .006, e + Y * .0555, e + Y * .066, e + Y * .150, e + Y * .260, e + Y * .400, e + Y * .425, e + V((-.0005, .441, -.0060)), TIP + Z * .034, TIP + Z * .016, TIP]
         o += [box(RC + Y * .4125 + RD * .0060, (.0215, .0110, .0170), q, .0012, rot=frame((0, 0, 0), RD, Y).to_3x3()), ring(TIP + Z * .0180, Z, .0060, .0040, .0016, q, 20, .0003)]
         o += [plate(rr(.056, .027, .007), .0030, D2 - A2 * .0016, Y, U2, [(k * .0205, .0040, .0034) for k in (-1, 1)] + [(0, .0000, .0052)], q, .0005), cyl(RC + Y * D2.y, D2 - A2 * .0060, .0052, q, 16), cyl(D2 - A2 * .0060, D2, .0050, q, 16)]
     f = smooth_path(f, 5); o.append(tube(f, .0042, q, 14, wall=.0008))
-    o += [plate(rr(.016, .018, .002), .0016, RC + Y * y - AP * .0085 + AX * .012, Y, AX, [rr(.008, .008, .001)], q, .0003) for y in (.100, .292)]          # tabs for the loom's clips
+    o += [plate(rr(.016, .018, .002), .0016, RC + Y * y + AP * .0085 + AX * .012, Y, AX, [rr(.008, .008, .001)], q, .0003) for y in (.100, .292)]          # tabs for the loom's clips
     part('in_rail', *o); part('in_rail_bolts', *[bolt(RF + Y * y + RD * .0072, RD, .008, .026, 'zinc') for y in RB])
-    part('in_rail_insulators', *[lathe([(0, .0044), (0, .0100), (.0044, .0100), (.0044, .0044)], RF + Y * y, RD, 28, 'black_plastic', closed=True) for y in RB])
+    part('in_rail_insulators', *[lathe([(0, .0044), (0, .0080), (.0044, .0080), (.0044, .0044)], RF + Y * y, RD, 28, 'black_plastic', closed=True) for y in RB])
 b_rail(); inj(0)
 for i in (1, 2, 3):
     for k in ('', 'seal_', 'coil_', 'needle_', 'spring_'): same(f'in_inj_{k}{i + 1}', f'in_inj_{k}1', Matrix.Translation((0, CYL_Y[i] - CYL_Y[0], 0)))
@@ -284,14 +289,15 @@ else:
     hose_('in_hose_fuel_rail', [B1 - Z * .008, B1 + Z * .006, B1 + V((.0020, .0020, .0240)), (-.3820, .066, .7230), (-.3560, .092, .7150), (-.3360, .125, .6780), (-.3200, .170, .6320), (-.2850, .228, .6080), (-.2300, .282, .6020), (-.1800, .316, .6040), (-.1480, .3270, .6060), TE2 - Z * .018, TE2 - Z * .004, TE2 + Z * .010], (B1, Z), (TE2, Z))
 
 # ------------------------------------------------------------------------------------------------ air box and meter (car axes)
-MX, MZ, MO = .296, .690, -.224                      # axis of the meter; MO: from the y in which b_maf is written to the car's
+BOX = .010                     # the box stands this much further out than it is written below. Three cars seen from above ask for 10 to 25 mm more; the spring tower under the rim leaves no room (estimate)
+MX, MZ, MO = .302, .690, -.224                      # axis of the meter; MO: from the y in which b_maf is written to the car's
 X0, X1, Y0, Y1 = .2360, .405, -.250, .018; XM, YM = (X0 + X1) / 2, (Y0 + Y1) / 2; YL = Y1 - Y0; XL = X1 - X0; ZF = .632            # rim of the box and height of its joint
 def b_box():
     q = 'black_plastic'; r4 = lambda z, a, b, c, d, r: rrs(z, X0 + a, X1 - b, Y0 + c, Y1 - d, r)
-    o = loft([r4(.5335, .022, .062, .110, .020, .018), r4(.5370, .018, .058, .100, .016, .020), r4(.5700, .012, .034, .050, .010, .020), r4(.5950, .008, .012, .014, .007, .016), r4(ZF - .004, .004, .004, .004, .004, .014)], q)
-    i = loft([r4(.5365, .022, .062, .110, .020, .016), r4(.5410, .0205, .0595, .101, .0185, .018), r4(.5720, .0148, .0368, .052, .0128, .018), r4(.5960, .0108, .0148, .017, .0098, .014), r4(ZF + .02, .0066, .0066, .0066, .0066, .012)], q)
+    o = loft([r4(.5335, .022, .074, .110, .020, .018), r4(.5370, .018, .070, .100, .016, .020), r4(.5700, .012, .043, .050, .010, .020), r4(.5950, .008, .012, .014, .007, .016), r4(ZF - .004, .004, .004, .004, .004, .014)], q)
+    i = loft([r4(.5365, .022, .074, .110, .020, .016), r4(.5410, .0205, .0715, .101, .0185, .018), r4(.5720, .0148, .0458, .052, .0128, .018), r4(.5960, .0108, .0148, .017, .0098, .014), r4(ZF + .02, .0066, .0066, .0066, .0066, .012)], q)
     IL = V((X1 - .010, -.120, .5930)); ov = lambda d, k: [(IL.x + d, IL.y + a, IL.z + b) for a, b in rr(.074 * k, .050 * k, .0245 * k, 6)]            # oval mouth on the wing side
-    nk = lambda d: box((.2425 + d / 2, -.140, .5565 + d / 2), (.125 + d, .130 + 2 * d, .113 + d), q, .009 + d, 3)            # hollow in the lower inner edge: the lower radiator hose passes there
+    nk = lambda d: box((.2425 - BOX + d / 2, -.140, .5565 + d / 2), (.125 + d, .130 + 2 * d, .113 + d), q, .009 + d, 3)            # hollow in the lower inner edge: the lower radiator hose passes there
     cut(o, nk(0)); cut(i, nk(.0026)); cut(o, [i, loft([ov(-.06, .92), ov(.06, .92)], q)])
     e = [plate(rr(XL + .010, YL + .010, .014), .0060, (XM, YM, ZF - .003), X, Y, [rr(XL - .012, YL - .012, .010)], q, .0008), loft([ov(-.012, 1.), ov(.030, 1.), ov(.030, .93), ov(-.012, .93)], q, 'inlet', closed=True)]
     for k in range(9): y = Y0 + .034 + k * .0265; e += [box((X0 + .0035, y, ZF - (.0110 if -.212 < y < -.068 else .024)), (.0060, .0030, .011 if -.212 < y < -.068 else .036), q, .0006, 1)] + ([box((X1 - .0035, y, ZF - .022), (.0070, .0030, .032), q, .0006, 1)] if abs(y - IL.y) > .045 else [])
@@ -310,20 +316,21 @@ def b_box():
     dm = lambda w: [rrs(ZF + (.006 if not w else -.02), X0 + .003 + w, X1 - .003 - w, DF + w, Y1 - .003 - w, .018), rrs(.690, X0 + .009 + w, X1 - .010 - w, DF + .002 + w, Y1 - .009 - w, .020), rrs(.7205 - w * .4, X0 + .013 + w, X1 - .015 - w, DF + .004 + w, Y1 - .014 - w, .024), rrs(.7350 - w * .8, X0 + .021 + w, X1 - .024 - w, DF + .010 + w, Y1 - .023 - w, .026), rrs(.7420 - w, X0 + .036 + w, X1 - .040 - w, DF + .022 + w, Y1 - .038 - w, .024)]
     lo = lambda w: [rrs(ZF + (.002 if not w else -.02), X0 + .002 + w, X1 - .002 - w, Y0 + .002 + w, Y1 - .003 - w, .014), rrs(ZF + .020 - w * .2, X0 + .007 + w, X1 - .007 - w, Y0 + .007 + w, Y1 - .009 - w, .016), rrs(ZF + .0245 - w, X0 + .012 + w, X1 - .012 - w, Y0 + .012 + w, Y1 - .013 - w, .014)]
     sh = lambda w: [rrs(ZF + (.004 if not w else -.02), .352 + w, X1 - .003 - w, Y0 + .012 + w, -.090, .012), rrs(.6780, .354 + w, X1 - .009 - w, Y0 + .018 + w, -.090, .014), rrs(.6900 - w, .360 + w, X1 - .016 - w, Y0 + .026 + w, -.090, .012)]      # shoulder beside the meter
-    s = cast([loft(dm(0), q), loft(lo(0), q), loft(sh(0), q), cyl((MX, DF - .008, MZ), (MX, DF + .014, MZ), .0480, seg=48), box((X0 + .034, -.171, ZF + .022), (.034, .052, .024), bevel=.003)], .0021, 3, 19000, q)
-    cut(s, [loft(dm(.0028), q), loft(lo(.0028), q), loft(sh(.0028), q), cyl((MX, -.40, MZ), (MX, DF - .0095, MZ), .0465, seg=48), cyl((MX, DF - .03, MZ), (MX, DF + .03, MZ), .0440, seg=48)] + [cyl((X0 + .010, y + MO, .650), (X0 + .036, y + MO, .650), .0032, seg=12) for y in (.034, .066)] + [cyl((X1 - .035, -.052, .690), (X1 + .01, -.052, .690), .0072, seg=20)])
+    s = cast([loft(dm(0), q), loft(lo(0), q), loft(sh(0), q), cyl((MX, DF - .008, MZ), (MX, DF + .014, MZ), .0480, seg=48), box((X0 + .040, -.171, ZF + .022), (.034, .052, .024), bevel=.003)], .0021, 3, 19000, q)
+    cut(s, [loft(dm(.0028), q), loft(lo(.0028), q), loft(sh(.0028), q), cyl((MX, -.40, MZ), (MX, DF - .0095, MZ), .0465, seg=48), cyl((MX, DF - .03, MZ), (MX, DF + .03, MZ), .0440, seg=48)] + [cyl((X0 + .010, y + MO, .650), (X0 + .036, y + MO, .650), .0032, seg=12) for y in (.034, .066)] + [cyl((X1 - .035, -.052, .690), (X1 + .01, -.052, .690), .0072, seg=20), box((MX, MO + .053, .7420), (.0712, .0592, .0210), bevel=.001)])
     e = [plate(rr(XL + .012, YL + .012, .014), .0050, (XM, YM, ZF + .0045), X, Y, [rr(XL - .012, YL - .012, .010)], q, .0008)]
     for k in range(12): y = Y0 + .018 + k * .0208; e += [plate(round_poly([(0, 0), (.0095, 0), (0, .034)], .0008), .0022, (X0 + .0015 if k > 5 else X0 + .003, y, ZF + .006), -X, Z, (), q, .0003), plate(round_poly([(0, 0), (.0095, 0), (0, .034)], .0008), .0022, (X1 - .0050, y, ZF + .006), X, Z, (), q, .0003)]
     for x, y, dx, dy in ((X0 - .004, Y0 + .060, 1, 0), (X0 - .004, Y1 - .060, 1, 0), (X1 + .004, Y0 + .100, -1, 0), (X1 + .004, Y1 - .060, -1, 0), (XM, Y0 - .004, 0, 1)):     # spring clips over the joint
         a = V((dy, dx, 0)); a = V((abs(a.x), abs(a.y), 0)); i_ = V((dx, dy, 0)); e.append(plate(rr(.016, .024, .002), .0010, V((x, y, ZF)) - i_ * .0012, a, Z, (), 'steel', .0002)); e += [box(V((x, y, ZF + s_ * .0118)) + i_ * .0020, (.0070 if dx else .016, .0070 if dy else .016, .0010), 'steel', .0002, 1) for s_ in (-1, 1)]
     part('in_box_lid', s, *e, text('BP4W', (.383, -.215, .6903), .010, Y, -X, .0004, q))
     c = V((X1 - .014, -.052, .690)); part('in_iat', lathe([(-.034, 0), (-.034, .0030), (-.030, .0046), (-.006, .0050), (-.004, .0066), (.004, .0068), (.0045, .0110), (.007, .0110), (.0075, .0088), (.016, .0088), (.016, 0)], c + X * .002, X, 28, q), ring(c + X * .0050, X, .0105, .0069, .0024, 'rubber', 28, .0008), sock(c + X * .0170, X, Z, 2, .0185, .0140, .020))
-b_box()
+ib = set(PARTS); b_box()
 base("def b_maf():", "b_maf()\n", ("text('B6BF', (MX, .064, z0 + .0190), .009, X, Y, .0004, q), text('197400-0030', (MX, .050, z0 + .0190), .0055, X, Y, .0004, q), ", "plate(round_poly([(0, .011), (-.0115, -.008), (.0115, -.008)], .001), .0004, (MX, .058, z0 + .0191), X, Y, [round_poly([(0, .0075), (-.0082, -.006), (.0082, -.006)], .0006)], q, .0001), "), ("box((MX, .053, z0 + .0095), (.064, .052, .019)", "box((MX, .053, z0 + .0095), (.070, .058, .019)"), ("(.059, .047, .024)", "(.065, .053, .024)"),
      (".2485", "MX - .0445 - .0"), (".2660", "MX - .0270"), (".2492", "MX - .0438"), (".2483", "MX - .0447"), ("(MX - .031, .053, z0 + .009), (-1, 0, 0), Z, 5, .034", "(MX - .034, .053, z0 + .009), (-1, 0, 0), Z, 3, .028"), ("for k in range(5)]\n    part('in_maf_board'", "for k in (1, 2, 3)]\n    part('in_maf_board'"))
 i0 = set(PARTS); b_maf(); PARTS.pop('in_maf_iat', None); group([k for k in PARTS if k not in i0], (0, MO, 0)); MY = MO - .012
+group([k for k in PARTS if k not in ib], (BOX, 0, 0)); MX += BOX
 def b_duct():
-    P = smooth_path([(.409, -.120, .593), (.427, -.1195, .5945), (.446, -.118, .606), (.462, -.116, .634), (.479, -.115, .664), (.505, -.115, .682), (.534, -.116, .676), (.557, -.117, .653), (.570, -.118, .626), (.578, -.118, .602)], 6)
+    P = smooth_path([(.409 + BOX, -.120, .593), (.427 + BOX, -.1195, .5945), (.453, -.118, .606), (.466, -.116, .634), (.479, -.115, .664), (.505, -.115, .682), (.534, -.116, .676), (.557, -.117, .653), (.570, -.118, .626), (.578, -.118, .602)], 6)
     f = lambda t: clamp(t / .45); d = sweep(P, lambda t: (.0400 - .0045 * f(t) + .0065 * clamp((t - .90) / .10) ** 2, .0278 + .0075 * f(t) + .0065 * clamp((t - .90) / .10) ** 2, 3.6 - 1.6 * f(t)), Y, 'black_plastic', .0026, 40)
     tb = V((.580, -.172, .655)); part('in_duct', d, plate(rr(.032, .032, .012), .006, tb, X, Y, [(0, 0, .0085)], 'black_plastic', .001), box(tb + V((-.010, .027, -.003)), (.024, .034, .007), 'black_plastic', .002), ring(tb, Z, .0083, .0045, .0110, 'zinc_yellow', 24, .0004), bolt(tb + Z * .0060, Z, .006, .022))
 b_duct()
@@ -331,7 +338,7 @@ b_duct()
 # ------------------------------------------------------------------------------------------------ air hose in front of the engine
 CY, CZ = -.298, .694
 def b_xover():
-    q = 'black_plastic'; P = smooth_path([(MX, MY + .024, MZ), (MX, MY + .002, MZ), (MX, MY - .010, MZ), (.2885, -.2660, .6905), (.2700, -.2860, .6915), (.2440, -.2965, .6925), (.2150, -.2985, .693), (.1700, CY, CZ), (.1250, CY, CZ), (.0600, CY, CZ), (-.0600, CY, CZ), (-.1250, -.2965, .695), (-.1640, -.2885, .6965), (-.1900, -.2700, .698), (TX, -.2470, .7000), (TX, LIP + .004, TZ), (TX, LIP + .0185, TZ)], 8)
+    q = 'black_plastic'; P = smooth_path([(MX, MY + .024, MZ), (MX, MY + .002, MZ), (MX, MY - .010, MZ), (.3045, -.2660, .6905), (.2850, -.2860, .6915), (.2540, -.2965, .6925), (.2150, -.2985, .693), (.1700, CY, CZ), (.1250, CY, CZ), (.0600, CY, CZ), (-.0600, CY, CZ), (-.1250, -.2965, .695), (-.1640, -.2885, .6965), (-.1900, -.2700, .698), (TX, -.2470, .7000), (TX, LIP + .004, TZ), (TX, LIP + .0185, TZ)], 8)
     S = [0.]
     for a, b in zip(P, P[1:]): S.append(S[-1] + (b - a).length)
     N = 420; pts = []; k = 0
