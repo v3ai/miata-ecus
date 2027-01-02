@@ -285,7 +285,7 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
 - [ ] **R21 and R22 are not fitted** (NOV-02): without them the current firmware reads the A/C request and clutch switches as pressed all the time.
   Fit 4.7k 0603 (C23162).
 - [ ] **No series resistor at the injector and valve drivers' inputs** (NOV-03, A1; ST asks for at least 150 ohm): rework Q1 to Q8 by hand with 220 ohm, or
-  accept it ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards)).
+  accept it ([VERIFICATION.md](VERIFICATION.md#the-ordered-rev-09-boards); [why there are no clamp diodes either](research/injector_clamps_and_inductance.md)).
 - [ ] **Heater fuse F1 can trip in a hot cabin:** the 3 A part holds about 2 A at 60 °C and a cold heater draws up to 2.25 A. If the wideband
   times out on a hot day, fit the 5 A part (2920L500/30GR, C19078763, same pads).
 - [ ] **Vias in the solder pads may not have been filled** (about 470 of them): check the JLCPCB order record. If they were not, look at the Q1
@@ -314,8 +314,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   PWR-18 for Q20); temperatures in the closed case at high load, the 85 °C parts included (TOOL-15, THM-03, for D7); each year's
   ignition output at the real igniter or coil, hot, at 7000 rpm (IGN-02); current and voltage drop in the single 12 V cavity
   (PWR-05); the output fuses' hold current when hot (OUT-22, PWR-24).
-- [ ] **Measure an injector's inductance** with an LCR meter (A3); it sets every clamp energy and board temperature
-  ([VERIFICATION.md, Open items](VERIFICATION.md#open-items)).
+- [ ] **Measure an injector's inductance** (A3); it sets every clamp energy and board temperature
+  ([VERIFICATION.md, Open items](VERIFICATION.md#open-items)). Best from a current trace: an LCR meter does not read the working figure. Searched
+  2027-01-01: nothing published for the Miata's own; others of the type point to 9 to 17 mH ([what was found](research/injector_clamps_and_inductance.md)).
 - [ ] **Board temperature at sustained high rpm** (Heat, N8): measure the module on a motherboard, in its case, at
   load ([VERIFICATION.md](VERIFICATION.md#open-items)).
 - [ ] **Plug an AEM 30-3427 harness into J2** (nobody has): the plug must latch in the JST header, the wire colours must match the print

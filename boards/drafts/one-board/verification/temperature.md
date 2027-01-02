@@ -24,7 +24,8 @@ Chip temperatures in C, printed case, **40 C air outside the case**, running lon
 - **A pull is not the steady state** (1989-93, 20 mH, from cruise): the clamps are 28 C warmer after 10 s, 39 C after 60 s, 52 C once settled. In the worst case they pass 150 C within about 10 s of leaving cruise.
 
 ## What the figures rest on
-- **Injector coil.** No published inductance for the Miata injector was found. Others of the type: 7.35 mH at 14.4 ohm, 8.5 mH, and 23.5 to 32.8 mH (one bench measurement). At 16.5 ohm the
+- **Injector coil.** No published inductance for the Miata injector was found. Others of the type: 9 to 17 mH (Bosch), and one bench trace, published as 23.5 to 32.8 mH but about
+  13 mH once the coil's resistance is taken off ([sources, 2027-01-01](../../../../research/injector_clamps_and_inductance.md)). Two earlier figures, 7.35 and 8.5 mH, have no source on record. At 16.5 ohm the
   clamps stay under 150 C at 40 C air up to the 24 mH simulated (about 143 C, interpolated). Resistance: 13.8 ohm for the 1990-93 injector (a seller's figure; Mazda gives 12 to 16), 16.5 ohm hot, copper at about 70 C.
   Earlier figures used 12 ohm, which nearly doubles the clamp heat (16.9 against 9.0 mJ per shot at 20 mH).
 - **Case.** Top gap 24.5 mm, bottom gap 4.6 mm, 3 mm plastic, radiation 0.9; board level, free air round the case. On carpet the clamps are about 11 C hotter. In a plain bright aluminium box

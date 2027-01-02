@@ -258,8 +258,9 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 ## Things to know before ordering
 - **[ORDERING.md](ORDERING.md)** is the ordering guide for the current boards: what to buy where, board settings at
   JLCPCB, the placement preview, stock and order sequence.
-- **Measure one injector's inductance first** (LCR meter, injector unplugged). The heat the injector clamps put into
-  the board scales with it, and it is not known for Miata injectors: the design is sized for 20 mH, earlier revisions
+- **Measure one injector's inductance first** ([how](research/injector_clamps_and_inductance.md#measuring-one)). The heat the injector clamps put into
+  the board scales with it, and it is not published for Miata injectors
+  ([others of the type: 9 to 17 mH](research/injector_clamps_and_inductance.md)): the design is sized for 20 mH, earlier revisions
   assumed 8 mH. At sustained 7200 rpm with 20 mH injectors the board model puts the processor 43 °C above the air
   around the board on 1994–2005 cars and 61 °C on stock-wired 1989–93 cars, against a 105 °C junction rating.
   That is the standard grade every other Miata plug-in ECU read uses, and it stays. Numbers:
