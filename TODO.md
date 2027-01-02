@@ -411,6 +411,9 @@ The rework list is [BRING-UP.md](ordered-boards/2026-11/BRING-UP.md).
   ([README](README.md#making-a-release)).
 
 ## Competitors
+- [ ] **From the stock ECUs and the other plug-ins** ([comparison, 2027-01-01](research/how_stock_and_other_ecus_drive_outputs.md)), to decide for the next revision: case to ground
+  through capacitors instead of straight (first measure whether a stock case touches the body when bolted in); about 1 k pull-ups on the switch inputs (stock about 20 mA, ours about 3 mA);
+  injector dead time in the base tunes matched to our 36 V clamp; reading back the idle and purge outputs to find a broken wire.
 - [ ] **How competitors orient the MAP sensor** (ours: barb straight at the bottom edge).
 - [ ] **Compare the ones not yet written up** (Beer Money, Haltech, Adaptronic, MS Labs) the way
   [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md) does the others.

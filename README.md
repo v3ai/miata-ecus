@@ -302,7 +302,7 @@ Check the plug's wiring and the sensor's pins on your car before fitting R28: se
 | `case/` | Cases for 3D printing, shaped like the stock ones, for the current boards and the ones ordered in November 2026: first draft, not printed yet ([case/README.md](case/README.md)) |
 | `scripts/` | The design source. Every board is generated from Python: parts, netlist, placement, a grid router, schematic generation, release packaging |
 | `mb/ecu_mb.pretty/` | Project footprints (harness headers named by OEM terminal, the flat MPX5700AP, USB-C, M4 case hole) |
-| `research/` | Pinout research for 1996–2005 (sources compared per pin); the rev 0.10 design audit (every figure the board relies on, its source, and what could not be checked); ST's pin data files; the stock ECUs' outline and case screws, measured from photographs |
+| `research/` | Pinout research for 1996–2005 (sources compared per pin); the rev 0.10 design audit (every figure the board relies on, its source, and what could not be checked); ST's pin data files; [how the stock ECUs and the competitors drive and ground their outputs](research/how_stock_and_other_ecus_drive_outputs.md); the stock ECUs' outline and case screws, measured from photographs |
 | `bom/` | Complete BOMs with prices, one CSV per year range: daughterboard, motherboard and the extra parts for the car installation ([how to read them](bom/README.md)) |
 | `ordered-boards/2026-11/` | The board set ordered in November 2026 (daughterboard rev 0.9), as ordered: prototypes, not for sale |
 | `review/2026-11/` | The November 2026 design review: findings, next steps for the next batch, the full report and the working notes ([start here](review/2026-11/README.md)) |

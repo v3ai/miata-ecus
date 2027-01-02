@@ -865,7 +865,7 @@ What that means (rev 0.11 figures, of the socketed module; for the current one u
   matters most for the processor: the STM32F407VGT6 (like its alternate, the STM32F405VGT6) is the 85 °C grade (suffix 6: −40 to 85 °C ambient, 105 °C
   junction; suffix 7: −40 to 105 °C ambient, 125 °C junction, per ST's ordering information and ST's own forum). It is inside that up to about 65-73 °C air in sequential years and 49-60 °C on a stock-wired 1989-93 car. The
   STM32F407VGT7 (125 °C junction) fits the same pads and was in stock at LCSC on 2026-11-13 at about five times the price.
-  Decided 2026-11-15: the standard grade stays, as on every other board read
+  Decided 2026-11-15: the standard grade stays, as on most other boards read (corrected 2027-01-01: Hellen's 1996-97 and 1999-2000 boards use suffix 7)
   ([research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md)).
 - **Clamp TVSs** (150 °C since 2026-11-15): inside their rating to 98-107 °C air on sequential cars. On a
   stock-wired 1989-93 car, one driver per wire: to 33-46 °C in batch mode and 78-88 °C in sequential mode. With
@@ -1436,7 +1436,7 @@ Desk checks only: nothing of this revision has been built.
 
 ### What other Miata plug-in ECUs do (2026-11-15)
 [research/other_miata_pnp_boards.md](research/other_miata_pnp_boards.md): the open designs read (rusEFI Hellen and
-uaEFI, Speeduino's NA6 board) and the makers that publish a figure (Link, ME) all use 85 °C-grade processors; all
+uaEFI, Speeduino's NA6 board) and the makers that publish a figure (Link, ME) use 85 °C-grade processors (corrected 2027-01-01: except Hellen's 1996-97 and 1999-2000 boards, which use the 105 °C grade); all
 let the driver chip's own clamp take the injector turn-off energy, as this board did up to rev 0.9; and the answer
 given for the 1990-93 paired wiring is a sequential conversion in the car, which the 1989-95 motherboard already
 supports (JP1 and JP2 on SEQ, injectors 3 and 4 to pins 2Y and 2Z, manual cars only). Nothing in it was measured.

@@ -4,7 +4,9 @@ Asked: for the choices still open on rev 0.10 (processor temperature grade, wher
 heat goes, the wideband lead), what do other plug-in ECUs for these cars do?
 
 Read for this: the design files of the open-hardware boards (parts lists and schematics from their GitHub
-repositories), and the makers' own pages and manuals for the closed ones. Where a figure comes from a sibling
+repositories), and the makers' own pages and manuals for the closed ones. **Corrected 2027-01-01:** Hellen's injector
+driver and the processor grade of two Hellen boards. How all of them drive and ground things, the stock ECUs included:
+[how_stock_and_other_ecus_drive_outputs.md](how_stock_and_other_ecus_drive_outputs.md). Where a figure comes from a sibling
 part's datasheet, or a maker says nothing, the table says so. Nothing here was measured.
 
 ## Processor and temperature rating
@@ -12,6 +14,7 @@ part's datasheet, or a maker says nothing, the table says so. Nothing here was m
 | ECU | Processor | Temperature the maker states |
 |---|---|---|
 | rusEFI Hellen64, 1990-95 | STM32F407ZGT6 (parts list) | none |
+| rusEFI Hellen64, 1996-97 and 1999-2000 | STM32F407ZGT7, the 105 °C grade (parts lists) | none |
 | rusEFI Hellen72, 2001-05 | STM32F407IGT6 (parts list) | none |
 | rusEFI uaEFI (universal) | STM32F429VIT6 on its processor module (parts list) | none |
 | Speeduino NA6 PNP v1.3 | Arduino Mega 2560 plugged onto the board | none |
@@ -19,8 +22,8 @@ part's datasheet, or a maker says nothing, the table says so. Nothing here was m
 | ME221 / ME442 | "120 MHz 32-bit" | −20 to 85 °C |
 | AMP EFI (the former DIYAutoTune MSPNP) | MS3Pro-based | none found |
 
-- Every STM32 in the open designs is the suffix-6 part: −40 to 85 °C ambient, 105 °C junction. That is the grade
-  this board's STM32F407VGT6 has. Nobody found uses the 105 °C / 125 °C suffix-7 grade.
+- Most STM32s in the open designs are the suffix-6 part: −40 to 85 °C ambient, 105 °C junction. That is the grade
+  this board's STM32F407VGT6 has. Hellen's 1996-97 and 1999-2000 boards use the 105 °C / 125 °C suffix-7 grade.
 - The two makers that state a figure stop at 85 °C inside the case.
 - What ECUs see in a cabin, from one forum thread with logged internal temperatures: about 52 °C after half an
   hour at 25 °C outside; a trainer gives 65 °C as a typical maximum and calls 77 °C (170 °F) too hot. That is one
@@ -31,7 +34,7 @@ part's datasheet, or a maker says nothing, the table says so. Nothing here was m
 | ECU | Injector drivers | Where the coil's turn-off energy goes | Two injectors on one wire (1990-93 harness) |
 |---|---|---|---|
 | Speeduino NA6 PNP v1.3 | two VNLD5090 (dual), four channels | the driver's own clamp (ST: 41 to 52 V for this family). No clamp parts outside it; the diodes on that sheet feed the indicator lights | one driver channel for the two injectors ([below](#how-the-others-fire-the-paired-injectors-2026-11-15)) |
-| rusEFI Hellen (output module 0.3) | AUIPS2041L in SOT-223 | the driver's own clamp (63 to 75 V on the sibling AUIPS2051L; the 2041's own sheet was not read). Freewheel diodes only on the general-purpose outputs | the part is listed at 1.4 A, less than two 12 to 16 Ω injectors draw; the uaEFI page says its board "was designed for one injector per driver" |
+| rusEFI Hellen (all four Miata boards) | ZXMS6005SG in SOT-223 (the output module's default, AUIPS2041L, is replaced in every Miata parts list) | the driver's own clamp, 60 to 70 V, 480 mJ. Freewheel diodes only on the general-purpose outputs | one driver for the two injectors; the uaEFI page says its board "was designed for one injector per driver" |
 | ME221 / ME442, 1989-95 | not published | not published | one output per pair before 1993 ("Injector 1 (&3 <1993)"); high-impedance injectors only |
 | AMP EFI, 1990-93 | four channels, high-impedance | not published | sequential needs the harness "repinned at the ECU", except the 1993 California cars |
 
@@ -69,8 +72,8 @@ part's datasheet, or a maker says nothing, the table says so. Nothing here was m
 
 ## What this means for the open choices
 
-1. **Processor grade.** The 85 °C part is what everyone uses, and 85 °C inside the case is where the commercial
-   units stop. Keeping the STM32F407VGT6 is in line with all of them. The model's thin spot remains one combination:
+1. **Processor grade.** The 85 °C part is what most use (not Hellen's 1996-97 and 1999-2000 boards), and 85 °C inside the case is where the commercial
+   units stop. Keeping the STM32F407VGT6 is in line with most of them. The model's thin spot remains one combination:
    a 1989-93 car on the stock paired wiring, with high-inductance injectors, held at high rpm in a hot cabin.
 2. **Clamps on the 1989-95 motherboard.** Nobody does this. The usual fix for the same cars is the sequential
    conversion, which this motherboard already supports, and which removes the extra heat at its source.
@@ -136,6 +139,7 @@ the numbers are in VERIFICATION.md, "1989-93: one driver per injector wire".
 - rusEFI 1991 Miata build thread: https://rusefi.com/forum/viewtopic.php?p=41337
 - Speeduino NA6 PNP v1.3 schematic: `PNPs/Miata NA6/Latest` in https://github.com/speeduino/Hardware (commit ee6a924, 2026-04-04); board notes: https://gitea.interbiznw.com/speeduino/wiki.js/src/branch/master/boards/MX5_PNP.md
 - ST VNL5090 family datasheet: https://www.st.com.cn/resource/en/datasheet/vnl5090n3-e.pdf
+- Diodes Inc. ZXMS6005SGQ datasheet: https://www.diodes.com/assets/Datasheets/ZXMS6005SGQ.pdf
 - Infineon AUIPS2051L datasheet (sibling of the AUIPS2041L): https://www.mouser.com/datasheet/2/196/international%20rectifier_auips2051-1168736.pdf ; AUIPS2041L listing: https://www.digikey.de/en/products/detail/infineon-technologies/AUIPS2041L/3455087
 - Link G4X plug-in specifications: https://linkecu.com/documentation/G4X%20PlugIn%20ECU%20Specifications.pdf ; MX5X: https://nzperformance.co.nz/products/mx5x
 - ME221 specifications: https://merchandising.demon-tweeks.com/DT/product-images/manuals-instructions-guides/atp_me221-ecu-specs-may23.pdf ; ME221 / ME442 1989-95 install guide: https://sps-motorsportshop.com/media/pdf/25/1a/70/ME221_ME442-MX58995-Install-Guide.pdf
