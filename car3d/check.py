@@ -15,7 +15,7 @@ def info(s, year=int(os.environ.get('CAR_YEAR', 1996))):
             if a <= year <= b: [r.pop(k, 0) for k in d.get('drop', [])]; r.update(d.get('parts', {}))
     return r
 for f in glob.glob(O + '/[a-z]*.json'): allids.update({k: os.path.basename(f)[:-5] for k in json.load(open(f))})
-KINDS = {'link', 'spin', 'piston', 'rod', 'valve', 'swing', 'slide'}; CTRL = set('hood trunk door_l door_r lids top window_l window_r steer throttle clutch_pedal brake_pedal shift_x shift_y wiper susp_fl susp_fr susp_rl susp_rr park_brake antenna key tach speedo temp fuel oil'.split())
+KINDS = {'link', 'spin', 'piston', 'rod', 'valve', 'swing', 'slide'}; CTRL = set('hood trunk door_l door_r lids top window_l window_r steer throttle clutch_pedal brake_pedal shift_x shift_y wiper susp_fl susp_fr susp_rl susp_rr park_brake antenna selector at_button key tach speedo temp fuel oil'.split())
 for s in names:
     E = []; w = E.append
     try: G = json.load(open(f'{O}/{s}.json')); I = info(s)

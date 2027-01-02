@@ -1,9 +1,9 @@
 /* The "Our board" view of the electrics page: the currents on our real 1996-97 board while the simulated car runs.
    Circuit: board_circuit.js. Copper: board_copper.js. Markers and shares: board_currents.js. Picture: board_flow_scene.js. */
-import * as M from './electrical.js?v=2';
+import * as M from './electrical.js?v=3';
 import {readCopper} from './board_copper.js?v=1';
-import * as B from './board_circuit.js?v=1';
-import {CopperFlow, Markers, VIEWS, SENSE, shareOf, netShown, strength, ends, follow} from './board_currents.js?v=1';
+import * as B from './board_circuit.js?v=2';
+import {CopperFlow, Markers, VIEWS, SENSE, shareOf, netShown, strength, ends, follow} from './board_currents.js?v=2';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const fig = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
@@ -68,7 +68,7 @@ export function mount(root, side, api) {
   /* ---- loading, once ---- */
   const get = f => fetch(f + '?v=one-137').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const loading = (async () => {
-    const [net, table, tx, pn, mod] = await Promise.all([get('n9697_flow.json'), get('n9697_parts.json'), get('part_texts.json').catch(() => null), get('pins.json').catch(() => null), import('./board_flow_scene.js?v=1')]);
+    const [net, table, tx, pn, mod] = await Promise.all([get('n9697_flow.json'), get('n9697_parts.json'), get('part_texts.json').catch(() => null), get('pins.json').catch(() => null), import('./board_flow_scene.js?v=2')]);
     if (tx) TX = {...tx.all, ...tx.year?.['9697']}; if (pn) PN = {J201: Object.fromEntries(Object.entries(pn.cars['9697']).map(([k, v]) => [k, v[1]])), ...Object.fromEntries(Object.entries(pn.board).map(([r, v]) => [r, Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x[0]]))]))};
     const cu = readCopper(net); c = B.buildCircuit(cu, table.parts); flow = new CopperFlow(c); marks = new Markers(flow, innerWidth < 900 ? 700 : 1800); st.table = table; const box = Object.fromEntries(table.parts.map(p => [p.ref, p])); st.box = box;
     const size = await get('n9697_traces.json').then(t => t.pads); for (const p of cu.pads) { const q = size[p.ref]; let hw = 40, hh = 40, s = 0, bd = 1e9; if (q) for (let i = 0; i < q.length; i += 8) if (String(q[i]) === p.no) { const d = Math.hypot(q[i + 2] - cu.X[p.node], q[i + 3] - cu.Y[p.node]); if (d < bd) { bd = d; const turn = Math.abs(q[i + 6] % 180 - 90) < 45; hw = q[i + (turn ? 5 : 4)] / 2; hh = q[i + (turn ? 4 : 5)] / 2; s = q[i + 7]; } } pads.push({...p, x: cu.X[p.node], y: cu.Y[p.node], hw, hh, side: s}); }

@@ -36,13 +36,17 @@ export const LIST = [
   ['wipers', 'Wipers', /^li_wi?[mp]_|^li_wip|^ca_stalk_wiper$/, 'power', 'Electrics'],
   ['windows', 'Power window', /^gl_(regulator|window_motor|door_glass)|^tr_window_(switch|rocker)/, 'power', 'Electrics'],
   ['horn', 'Horn', /^li_horn|^ca_horn/, 'power', 'Electrics'],
-  ['clutch', 'Clutch pedal', /^(br_pedal_clutch|br_pedal_bracket_clutch|gb_clutch|gb_cm_|gb_slave|gb_line|gb_fork(_spring|_stud|_boot)?$|gb_release|gb_disc|gb_diaphragm|gb_fulcrum|gb_pressure|bk_flywheel)/, 'pedals', 'Driving'],
-  ['synchro', 'Gear change', /^gb_(sleeve|hub|ring\d|ring_r|keys|key_springs|gear\d|gear_r|shift|lever)/, 'drive', 'Driving'],
-  ['gearbox6', 'Six-speed gearbox', /^op_six_(?!pinion|ring_gear)/, 'nb', 'Driving', [1999, 2005]],
+  ['clutch', 'Clutch pedal', /^(br_pedal_clutch|br_pedal_bracket_clutch|gb_clutch|gb_cm_|gb_slave|gb_line|gb_fork(_spring|_stud|_boot)?$|gb_release|gb_disc|gb_diaphragm|gb_fulcrum|gb_pressure|bk_flywheel)/, 'pedals', 'Driving', , 'manual'],
+  ['synchro', 'Gear change', /^gb_(sleeve|hub|ring\d|ring_r|keys|key_springs|gear\d|gear_r|shift|lever)/, 'drive', 'Driving', , 'manual'],
+  ['gearbox6', 'Six-speed gearbox', /^op_six_(?!pinion|ring_gear)/, 'nb', 'Driving', [1999, 2005], 'manual'],
+  ['converter', 'Torque converter', /^at_(conv_(?!housing)|drive_|pump_|input_shaft)/, 'auto', 'Driving', , 'auto'],
+  ['planets', 'Planetary gears', /^at_(od|front|rear)_(pinion|ring|carrier|sun)|^at_sun$/, 'auto', 'Driving', , 'auto'],
+  ['change', 'Automatic gear change', /^at_(?!conv_|pump_|drive_|input_shaft)(.*_(drum|piston|springs|steels|frictions|retainer|band|servo|owc|hub|support|shaft)|sun_shell|valve_.*|sol_.*|governor.*|vacuum.*|throttle_cam|strainer|accumulator|main_case|od_case|pan|oil_tubes|low_.*)$/, 'auto', 'Driving', , 'auto'],
+  ['lever', 'Gear lever and parking lock', /^at_(lever|knob|gate|shift_lock|select_|park_|detent_|manual_|range_switch|distributor)/, 'auto', 'Driving', , 'auto'],
   ['diff', 'Differential', /^dr_(ring_gear|pinion|diff_case|side_gear|spider|diff_housing|diff_carrier)/, 'drive', 'Driving'],
-  ['torsen', 'Limited slip differential', /^op_torsen2_/, 'nb', 'Driving', [1999, 2005]],
-  ['cone', 'Limited slip differential', /^op_cone_/, 'nb', 'Driving', [2003, 2005]],
-  ['viscous', 'Limited slip differential', /^op_vlsd|^dr_(ring_gear|diff_housing|diff_carrier)$/, 'early', 'Driving', [1990, 1993]],
+  ['torsen', 'Limited slip differential', /^op_torsen2_/, 'nb', 'Driving', [1999, 2005], 'manual'],
+  ['cone', 'Limited slip differential', /^op_cone_/, 'nb', 'Driving', [2003, 2005], 'manual'],
+  ['viscous', 'Limited slip differential', /^op_vlsd|^dr_(ring_gear|diff_housing|diff_carrier)$/, 'early', 'Driving', [1990, 1993], 'manual'],
   ['brake', 'Brake pedal', /^br_(pedal_brake|pedal_bracket$|booster|mc_|pbv|pipe|hose|vacuum|disc|caliper|piston|pad_|bracket_[fr]|dustseal|shim|slidepins|bleeder|shield)/, 'pedals', 'Driving'],
   ['abs', 'Anti-lock brakes (ABS)', /^br_abs/, 'sensors', 'Driving', [1995, 1997]],
   ['abs99', 'Anti-lock brakes (ABS)', /^(op_abs_(?!wash)|br_abs)/, 'nb', 'Driving', [1999, 2005]],
@@ -58,14 +62,14 @@ export const LIST = [
   ['airbag', 'Air bag', /^ca_(airbag|clock_spring)|^el_bag_unit/, 'extra', 'Cabin'],
   ['belt', 'Seat belt reel', /^tr_belt_/, 'more', 'Cabin'],
 ];
-export const FILES = {nb: () => import('./car_explain_nb.js?v=3'), new: () => import('./car_explain_new.js?v=2'), early: () => import('./car_explain_early.js?v=2'), extra: () => import('./car_explain_extra.js?v=2'), more: () => import('./car_explain_more.js?v=2'), spark: () => import('./car_explain_spark.js?v=2'), pedals: () => import('./car_explain_pedals.js?v=2'), start: () => import('./car_explain_start.js?v=2'), sensors: () => import('./car_explain_sensors.js?v=2'), air: () => import('./car_explain_air.js?v=2'), engine: () => import('./car_explain_engine.js?v=2'), drive: () => import('./car_explain_drive.js?v=2'), power: () => import('./car_explain_power.js?v=2')};
+export const FILES = {auto: () => import('./car_explain_auto.js?v=1'), nb: () => import('./car_explain_nb.js?v=3'), new: () => import('./car_explain_new.js?v=2'), early: () => import('./car_explain_early.js?v=2'), extra: () => import('./car_explain_extra.js?v=2'), more: () => import('./car_explain_more.js?v=2'), spark: () => import('./car_explain_spark.js?v=2'), pedals: () => import('./car_explain_pedals.js?v=2'), start: () => import('./car_explain_start.js?v=2'), sensors: () => import('./car_explain_sensors.js?v=2'), air: () => import('./car_explain_air.js?v=2'), engine: () => import('./car_explain_engine.js?v=2'), drive: () => import('./car_explain_drive.js?v=2'), power: () => import('./car_explain_power.js?v=2')};
 
 /** Which explanations hold for the year that is shown. One is left out when a piece it shows is missing or changed (3 mm), unless it says that it knows this year (`knows: [first, last]`, with `frame` where the pieces
     lie differently: car_explain_run.js). When all its pieces have only been moved together, as with an engine that stands further back, the explanation moves along by itself. */
 async function fitting(list, yr) {
   const car = window.car, now = i => car.ID.has(i) ? car.P[car.ID.get(i)].b : null, old = yr.was, all6 = [0, 1, 2, 3, 4, 5], ids = l => [l || []].flat().flatMap(x => /[*?]/.test(x) ? (r => [...old.keys()].filter(i => r.test(i)))(new RegExp('^' + x.replaceAll('*', '[a-z0-9_]*').replaceAll('?', '[0-9]') + '$')) : [x]);
-  const files = Object.fromEntries(await Promise.all([...new Set(list.map(x => x[3]))].map(async f => [f, (await FILES[f]()).default])));
-  return list.filter(([k, , , f]) => {
+  const files = Object.fromEntries(await Promise.all([...new Set(list.map(x => x[3]))].filter(f => f !== 'auto').map(async f => [f, (await FILES[f]()).default])));
+  return list.filter(([k, , , f]) => { if (f === 'auto') return true;          // written for every box: car_explain_auto.js
     const d = files[f][k]; if (!d || d.off) return false; const all = [d.solid, d.glass, d.view, ...d.steps.flatMap(s => [s.solid, s.glass, s.view])].flatMap(x => ids(x?.fit ? x.fit.filter(y => typeof y === 'string') : x?.dir ? [] : x));
     if (d.knows && yr.y >= d.knows[0] && yr.y <= d.knows[1]) return all.every(i => d.maybe?.includes(i) || now(i)); if (all.some(i => !old.has(i) || !now(i))) return false;
     const by = i => { const a = old.get(i), b = now(i); return [0, 1, 2].map(q => (b[q] + b[q + 3] - a[q] - a[q + 3]) / 2); }, m = [0, 1, 2].map(q => all.map(i => by(i)[q]).sort((x, y) => x - y)[all.length >> 1]), far = Math.hypot(...m) > .0008;
@@ -74,8 +78,8 @@ async function fitting(list, yr) {
 }
 
 export default async function (hooks) {
-  const yr = window.carYear || {y: 1996, base: true}; let list = LIST.filter(x => !x[5] || yr.y >= x[5][0] && yr.y <= x[5][1]); if (!yr.base) list = await fitting(list, yr);
-  let runner; const go = k => (runner ??= import('./car_explain_run.js?v=3')).then(m => m.start(hooks, k)).catch(e => { runner = null; console.error('explanation', e); });
-  for (const [k, , re] of list) hooks.explain(id => re.test(id), () => go(k));
-  window.car.explain = go; window.car.explains = list.map(x => x[0]); const k = new URLSearchParams(location.search).get('explain'); if (k && list.some(x => x[0] === k)) go(k);
+  const yr = window.carYear || {y: 1996, base: true}; const car = window.car, boxed = x => !x[6] || (x[6] === 'auto') === !!car.mode?.auto; let list = LIST.filter(x => x[6] !== 'auto' || car.AUTO).filter(x => !x[5] || yr.y >= x[5][0] && yr.y <= x[5][1]); if (!yr.base) list = await fitting(list, yr);
+  let runner; const go = async k => { const w = LIST.find(x => x[0] === k)?.[6]; if (w && car.setBox) await car.setBox(w === 'auto'); return open(k); }, open = k => (runner ??= import('./car_explain_run.js?v=4')).then(m => m.start(hooks, k)).catch(e => { runner = null; console.error('explanation', e); });
+  for (const x of list) hooks.explain(id => boxed(x) && x[2].test(id), () => go(x[0]));
+  window.car.explain = go; Object.defineProperty(window.car, 'explains', {configurable: true, get: () => list.filter(boxed).map(x => x[0])}); const k = new URLSearchParams(location.search).get('explain'); if (k && list.some(x => x[0] === k)) go(k);
 }

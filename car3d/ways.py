@@ -244,11 +244,11 @@ def options(doc, parts, stock):
             if s.get('ids') and j in s['ids']: s['ids'].append(k)
     doc['of'] = of
 
-def build(parts, systems, O, to, work, say=print):
+def build(parts, systems, O, to, work, say=print, only=None, name='apart.json'):
     """Called by pack.py: marks the pieces that are not closed (`op`: a cut shows them as a line) and writes to/apart.json; -> its mark. Ready plans are kept in the folder work. A changed system takes some minutes."""
     import solid
     M = {}; at = {s['k']: k for k, s in enumerate(systems)}; code = hashlib.sha1(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read() for f in ('ways.py', 'apart.py', 'mesh.py', 'solid.py'))).hexdigest()
-    sig = hashlib.sha1(json.dumps([code, [s['h'] for s in systems], [[p['i'], p['g'], p.get('o'), p.get('t'), p.get('r'), p.get('w')] for p in parts]]).encode()).hexdigest()[:10]; os.makedirs(work, exist_ok=True); f = to + '/apart.json'; keep = work + '/last.json'
+    sig = hashlib.sha1(json.dumps([code, [s['h'] for s in systems], [[p['i'], p['g'], p.get('o'), p.get('t'), p.get('r'), p.get('w')] for p in parts]]).encode()).hexdigest()[:10]; os.makedirs(work, exist_ok=True); f = f'{to}/{name}'; keep = work + '/last.json'          # only: work out these pieces (numbers) instead of all but the options, see ways_auto.py
     if os.path.exists(f) and os.path.exists(keep):
         last = json.load(open(keep))
         if last['sig'] == sig:
@@ -260,7 +260,7 @@ def build(parts, systems, O, to, work, say=print):
     A = [M.get(p['i'], (np.zeros((3, 3)), np.array([[0, 1, 2]]))) for p in parts]; marks = [[p['i'], p.get('o'), p.get('t'), p.get('r'), p['g'], hashlib.sha1(V.tobytes() + F.tobytes()).hexdigest()] for p, (V, F) in zip(parts, A)]; store = Store(work, marks); op = []
     for k, (V, F) in enumerate(A):
         if store.get('open', [k], lambda _: solid.is_open(V, F, *solid.look(V, F))): op.append(k); parts[k]['op'] = 1
-    say(f'  {len(op)} pieces are not closed; {time.time() - t:.0f} s'); stock = [k for k, p in enumerate(parts) if not p['i'].startswith('op_')]; one = len(stock) < len(parts)
+    say(f'  {len(op)} pieces are not closed; {time.time() - t:.0f} s'); stock = [k for k, p in enumerate(parts) if not p['i'].startswith(('op_', 'at_'))] if only is None else only; one = len(stock) < len(parts)
     if one: every, parts, A = parts, [parts[k] for k in stock], [A[k] for k in stock]; store.marks = [marks[k] for k in stock]          # pieces of an option take the way of what they stand in for, see options()
     w = World(parts, systems, A); say(f'  {len(w.tk)} pairs touch; {time.time() - t:.0f} s'); c = Ways(w, store, say); crew(w, [u.tolist() for u in c.units], store, max(1, (os.cpu_count() or 2) * 2 // 3), say); doc = {'sig': sig, **c.all()}; notes = c.notes
     if one: options(doc, every, stock)
@@ -314,4 +314,4 @@ if __name__ == '__main__':
     for s in P['systems']: m, _ = Me.load(f"{O}/{s['k']}.glb"); M.update({k: v[:2] for k, v in m.items()})
     M = Me.forest([M.get(p['i'], (np.zeros((3, 3)), np.array([[0, 1, 2]]))) for p in P['parts']]); n = len(P['parts']); t = Me.crossing(M, np.zeros((n, 3)), np.arange(n), 0); touching = np.sort(t[:, 0] * n + t[:, 1]); y = np.array([(p['b'][1] + p['b'][4]) / 2 for p in P['parts']])
     for k in a or ['car', 'engine', 'gearbox']:
-        ids = [i for i, p in enumerate(P['parts']) if not p['i'].startswith('op_') and (k not in VIEW or VIEW[k](P['systems'][p['s']]['k'], y[i]))]; r, w = count(M, touching, doc, k, ids); print(f'{k}: at 5, 10 ... 100 % {r}; {len(w)} different pairs', *(f"   {P['parts'][x]['i']} x {P['parts'][y_]['i']} at {v}" for (x, y_), v in list(w.items())[:40]), sep='\n')
+        ids = [i for i, p in enumerate(P['parts']) if not p['i'].startswith(('op_', 'at_')) and (k not in VIEW or VIEW[k](P['systems'][p['s']]['k'], y[i]))]; r, w = count(M, touching, doc, k, ids); print(f'{k}: at 5, 10 ... 100 % {r}; {len(w)} different pairs', *(f"   {P['parts'][x]['i']} x {P['parts'][y_]['i']} at {v}" for (x, y_), v in list(w.items())[:40]), sep='\n')

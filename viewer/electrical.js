@@ -71,7 +71,7 @@ add('k_ig2', 'Ignition switch: IG2', 'sw', 'W', 'IG2', 'power', {on: key('on'), 
 add('k_st', 'Ignition switch: START', 'sw', 'W', 'ST', 'start', {on: key('start'), info: 'Only while you hold the key against the spring.'});
 fuse('f_cig', 'CIGAR', 'ACC', 'CIG', 15); fuse('f_eng', 'ENGINE', 'IG1', 'ENG', 15); fuse('f_met', 'METER', 'IG1', 'MET', 15);
 fuse('f_htr', 'HEATER', 'IG2', 'HTR', 30); fuse('f_wip', 'WIPER', 'IG2', 'WIP', 20); fuse('f_pw', 'POWER WIND', 'IG2', 'PW', 30);
-add('interlock', 'Starter interlock switch (clutch pedal)', 'sw', 'ST', 'STS', 'start', {on: s => s.clutch, info: 'The starter only turns with the clutch pressed to the floor. The first stretch of wire after it is plain brown.'});
+add('interlock', 'Starter interlock switch (clutch pedal)', 'sw', 'ST', 'STS', 'start', {on: s => s.auto ? s.sel === 'P' || s.sel === 'N' : s.clutch, info: 'The starter only turns with the clutch pressed to the floor. The first stretch of wire after it is plain brown.'});
 add('solenoid', 'Starter solenoid', 'coil', 'STS', G, 'start', {ohm: 1.4, est: true, info: 'Pulls the starter gear into the flywheel and closes the heavy contact.'});
 fuse('f_sts', 'ST SIGN', 'STS', 'P1C', 10, 'start'); E.at(-1).info = 'Feeds only ECU pin 1C. Not used on 1997 cars with a manual gearbox.';
 add('in_1c', 'ECU 1C: starter signal', 'pinr', 'P1C', G, 'start', {ohm: 10000, pin: '1C', when: stock, info: 'Tells the stock ECU that the engine is being cranked. 1996 cars only. Our ECU works it out from the rpm.'});
@@ -107,8 +107,8 @@ add('d_3m', 'ECU 3M: oxygen sensor heater', 'drv', 'P3M', G, 'engine', {pin: '3M
 add('o2r', 'Rear oxygen sensor heater', 'res', 'MET', G, 'engine', {ohm: 13, info: 'Grounded in the harness on 1996 cars, so it heats whenever the key is on. On 1997 cars the ECU switches it on 4Z.'});
 const pull = (id, pin, ohm, info, when) => add(id, `ECU ${pin}: pull-up`, 'pinr', 'MR', 'P' + pin, pin === '1K' || pin === '1P' ? 'ac' : 'engine', {pin, ohm, info, when, pullup: 1});
 pull('pu_1l', '1L', 4700, 'Holds the wire at battery voltage until a switch grounds it.');
-add('sw_clutch', 'Clutch switch', 'sw', 'P1L', G, 'engine', {on: s => s.clutch});
-add('sw_neutral', 'Neutral switch', 'sw', 'P1L', G, 'engine', {on: s => s.gear === 'N'});
+add('sw_clutch', 'Clutch switch', 'sw', 'P1L', G, 'engine', {on: s => s.clutch && !s.auto});
+add('sw_neutral', 'Neutral switch', 'sw', 'P1L', G, 'engine', {on: s => s.auto ? s.sel === 'P' || s.sel === 'N' : s.gear === 'N'});
 pull('pu_3p', '3P', 4700, 'Our ECU has no connection here.', stock);
 add('sw_ps', 'Power steering pressure switch', 'sw', 'P3P', G, 'engine', {on: s => s.steer && s.running});
 
@@ -412,22 +412,22 @@ export function step(s, dt) {
   s.fuelP = s.i.pump > 1 ? Math.min(1, s.fuelP + dt * 1.6) : Math.max(0, s.fuelP - dt * (s.running ? 1.5 : .004));
   const starter = s.i.starter > 50, coils = (v.IG1 || 0) > 7;
   const burn = s.ecuOn && s.spark && coils && s.pw > 0 && s.fuelP > .5;
-  const ratio = s.gear !== 'N' && !s.clutch ? RATIO[s.gear] * 37.7 : 0, wheel = ratio * s.speed;
-  const idle = idleRpm(s), cutWas = s.revCut || s.overrun;
+  const ratio = !s.auto && s.gear !== 'N' && !s.clutch ? RATIO[s.gear] * 37.7 : 0, wheel = ratio * s.speed;
+  const idle = idleRpm(s), cutWas = s.revCut || s.overrun; let drive = 0;          // drive: what an automatic gearbox gives the car, m/s² (car_auto.js)
   if (!s.running) {
     s.crankT = starter && burn ? s.crankT + dt : 0;
     s.rpm = starter ? near(s.rpm, 20 * (v.BAT || 10), dt * 7) : ratio && s.speed > 3 ? near(s.rpm, wheel, dt * 8) : near(s.rpm, 0, dt * 5);
     if (s.rpm < 8) s.rpm = 0;
-    s.runT = 0;
+    s.runT = 0; if (s.auto) drive = s.auto(s, dt, {idle, free: 0, limit: 7200});
     if (s.crankT > .7 || (!starter && burn && s.rpm > 500)) { s.running = true; s.hotStart = s.clt > 90 && s.iat > 70; s.rpm = Math.max(s.rpm, 500); say('The engine fires and runs.', 'eng'); }
   } else {
     s.runT += dt;
     const limit = s.ecu === 'ours' ? (s.clt < 0 ? 4500 : s.clt < 40 ? 4500 + s.clt * 25 : s.clt < 70 ? 5500 + (s.clt - 40) * 56.7 : 7200) : 7200;
     s.revCut = s.rpm > limit ? true : s.rpm < limit - (s.ecu === 'ours' ? 50 : 200) ? false : s.revCut;
     const free = idle + s.throttle / 100 * 6900 + (s.runT < 1.2 && s.throttle < 2 ? 500 : 0);
-    if (ratio) s.rpm = Math.max(Math.min(idle, 1000), wheel, near(s.rpm, Math.min(free, 2600), dt * 2) * (wheel < 1200 ? 1 : 0));
+    if (s.auto) drive = s.auto(s, dt, {idle, free, limit}); else if (ratio) s.rpm = Math.max(Math.min(idle, 1000), wheel, near(s.rpm, Math.min(free, 2600), dt * 2) * (wheel < 1200 ? 1 : 0));
     else s.rpm = near(s.rpm, s.revCut ? limit - 250 : free, dt * (s.throttle > 2 ? 3 : 2));
-    s.overrun = s.ecu !== 'ours' && s.throttle < 1 && s.rpm > 1900 && !!ratio;
+    s.overrun = s.ecu !== 'ours' && s.throttle < 1 && s.rpm > 1900 && (s.auto ? s.gear !== 'N' : !!ratio);
     if (!burn && !cutWas && !s.overrun && !s.revCut) {   // a deliberate cut is no stall
       s.running = false;
       const why = !coils ? 'no spark: the coils have no power' : !s.ecuOn ? 'the ECU has no power' : s.fuelP <= .5 ? 'no fuel: the pump has stopped' : 'no fuel or spark';
@@ -437,11 +437,11 @@ export function step(s, dt) {
   s.map = s.rpm < 60 ? 101 : s.running ? near(s.map, 101 - 71 * Math.exp(-.125 * s.throttle / Math.max(.5, s.rpm / 1000)) + (s.out.ac ? 4 : 0), dt * 8) : 92;
 
   // road speed: 1.8 engine, 1100 kg with the driver
-  let acc = 0;
+  let acc = drive;
   if (s.running && ratio && !s.revCut) acc = (s.throttle / 100 * 140 * Math.min(1, 1.25 - Math.abs(s.rpm - 5000) / 9000) - (s.throttle < 1 && wheel > idle ? 25 : 0) + (wheel < idle ? 12 : 0)) * RATIO[s.gear] * 4.1 / .288 * .88 / 1100;
   const ms = s.speed / 3.6;
   acc -= ms > 0 ? .14 + .0005 * ms * ms + (s.brake ? (s.slip ? 4 : 8) : 0) + (s.park ? 3 : 0) : 0;
-  if (ms === 0 && (s.brake || s.park)) acc = Math.min(0, acc);
+  if (ms === 0 && (s.brake || s.park || s.auto && s.sel === 'P')) acc = Math.min(0, acc);
   s.speed = Math.max(0, Math.min(200, (ms + acc * dt) * 3.6)); if (acc <= 0 && s.speed < .3) s.speed = 0;
 
   // coolant, about ten times faster than a real car

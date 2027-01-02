@@ -1,0 +1,108 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "parts": {
+  "at_ring_gear": {
+   "name": "Ring gear, automatic",
+   "group": "Differential: ring and pinion",
+   "what": "The big gear of the differential, with 41 curved teeth on its flat side.",
+   "how": "The small pinion drives it, so it turns 4.1 times slower than the propeller shaft but with 4.1 times the force. It also turns the drive through a right angle, from along the car to across it. The curved teeth slide into each other bit by bit, two or three at a time, which makes them quiet and strong. Its lower part dips into the oil and throws it over all bearings. The five-speed cars of these years have 43 teeth here: the converter helps when moving off, so the automatic can do with a longer axle.",
+   "fails": "A whine that changes with gas on and gas off means worn or badly set teeth. Ring and pinion are lapped as a pair and only replaced as a pair.",
+   "specs": [
+    [
+     "Axle ratio",
+     "4.10 to 1 (41 : 10)",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Diameter",
+     "178 mm here (\"7-inch\")",
+     "usual name of the unit; size estimated"
+    ],
+    [
+     "Play between the teeth",
+     "0.09 to 0.11 mm",
+     "Mazda 1996 workshop manual"
+    ],
+    [
+     "Play may vary by",
+     "at most 0.07 mm",
+     "Mazda 1996 workshop manual"
+    ]
+   ],
+   "with": [
+    "at_pinion",
+    "dr_ring_gear_bolts",
+    "dr_diff_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "ride": "dr_diff_case",
+   "for": [
+    "dr_ring_gear"
+   ]
+  },
+  "at_pinion": {
+   "name": "Drive pinion, automatic",
+   "group": "Differential: ring and pinion",
+   "what": "The small gear with ten curved teeth and its shaft, made from one piece of steel.",
+   "how": "The propeller shaft turns it, and it turns the ring gear. Its centre lies lower than the centre of the ring gear. That offset is what makes the pair \"hypoid\": the pinion can be bigger and stronger, and the propeller shaft lies lower. The teeth slide along each other under great pressure, so they need special GL-5 oil. In this model the pinion was cut by rolling the ring gear through it, so the teeth truly fit.",
+   "fails": "Chipped teeth come from hard clutch drops. Worn pinion bearings let it move away from the ring and it starts to howl.",
+   "specs": [
+    [
+     "Axle ratio",
+     "4.10 to 1 (41 : 10)",
+     "Mazda specifications 1999-2005"
+    ],
+    [
+     "Offset below the ring gear",
+     "28 mm",
+     "this model; estimate from the manual's drawings"
+    ],
+    [
+     "Preload of its bearings",
+     "0.9 to 1.3 N·m of turning force",
+     "Mazda 1996 workshop manual"
+    ]
+   ],
+   "with": [
+    "at_ring_gear",
+    "dr_pinion_bearing_rear",
+    "dr_companion_flange"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0,
+     1.977,
+     0.272
+    ]
+   },
+   "for": [
+    "dr_pinion"
+   ]
+  }
+ },
+ "drop": []
+}

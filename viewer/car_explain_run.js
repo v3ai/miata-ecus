@@ -1,9 +1,9 @@
 /* "See how it works" in car.html: plays the moving explanations. car_explain.js lists them, car_explain_<area>.js hold what each one shows, car_explain_fx.js draws the invisible.
    An explanation: {t: title, view, solid, glass, tints, ctl, steps, note, values, plot, make}. See car3d/explain.md. */
 import * as THREE from 'three';
-import * as M from './electrical.js?v=2';
+import * as M from './electrical.js?v=3';
 import {Fx, Path, glass, helix, loop, clamp, mix, soft, part, mod, V, INK, lerp3, add3} from './car_explain_fx.js?v=2';
-import {LIST, FILES} from './car_explain.js?v=3';
+import {LIST, FILES} from './car_explain.js?v=4';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), set = (el, t) => { if (el && el._t !== t) el.textContent = el._t = t; };
 const CSS = `.app.explaining,.app.explaining.pick{grid-template-columns:minmax(0,1fr)} .explaining .left,.explaining .side,.explaining .tip{display:none!important} .explaining .stage{grid-column:1;grid-row:1/-1}

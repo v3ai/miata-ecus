@@ -1,0 +1,681 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "at_key_solenoid",
+  "at_key_unit"
+ ],
+ "parts": {
+  "at_lever_base": {
+   "name": "Selector base with guide plate",
+   "group": "Selector lever",
+   "for": [
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts"
+   ],
+   "what": "Painted steel plate on the tunnel, over the hole where the manual car has its lever boot. An arched plate stands on it, on the driver’s side, with a stepped window.",
+   "how": "Four bolts hold it in the tunnel, each through a rubber sleeve, so less gearbox noise comes up. The lever turns on a long bolt between its cheeks. A pin on the lever runs in the stepped window: the steps stop the lever until the button on the knob is pressed. The button is needed from P to R, R to P, N to R, D to 2 and 2 to 1. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_push_rod",
+    "at_shift_lock",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Gap between pin and window in P",
+     "0.89 to 0.99 mm in front, 0.51 to 0.61 mm behind",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in N, in front",
+     "0.61 to 0.71 mm",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in D, behind",
+     "1.50 to 1.60 mm",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ]
+  },
+  "at_lever": {
+   "name": "Selector lever",
+   "group": "Selector lever",
+   "for": [
+    "gb_lever",
+    "gb_lever_ring",
+    "gb_lever_damper"
+   ],
+   "what": "Steel tube that turns on a long bolt across the base. It replaces the gear lever of the manual car, which goes straight into the gearbox.",
+   "how": "It only swings forward and back: P in front, then R, N, D, 2 and 1. It does not touch the gearbox itself. Its lower end pushes a rod that turns the selector shaft on the gearbox. The swing of 33 degrees from P to 1 was read from Mazda’s drawing of 1990-94 and is an estimate; the letters of a selector from 2002 point to a little more.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_adjust_lever",
+    "at_push_rod",
+    "at_lever_cover",
+    "at_knob"
+   ],
+   "specs": [
+    [
+     "Swing, P to 1",
+     "33 degrees, estimated",
+     "read from a Mazda drawing"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     -0.016,
+     1.088,
+     0.45409
+    ],
+    "deg": [
+     0,
+     33
+    ]
+   }
+  },
+  "at_adjust_lever": {
+   "name": "Adjustment lever",
+   "group": "Selector lever",
+   "for": [],
+   "what": "The lower arm of the selector, on the passenger’s side. A lock nut holds it to the lever, its lower end carries the rod to the gearbox.",
+   "how": "To adjust: loosen the lock nut, put the lever and the gearbox both in P, tighten the nut. So lever and gearbox agree in every position. The lower end moves about 28 mm from P to 1. The way it bends outwards to the rod is estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_select_rod"
+   ],
+   "specs": [
+    [
+     "Lock nut",
+     "19 to 28 N·m",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ],
+   "fails": "Wrongly adjusted, the pointer and the gearbox do not agree. Then the engine may not start in P, or the car may roll in P.",
+   "ride": "at_lever"
+  },
+  "at_knob": {
+   "name": "Selector knob",
+   "group": "Selector lever",
+   "for": [
+    "ca_shift_knob"
+   ],
+   "what": "Black, soft T-shaped grip, set across the car, with the button that frees the lever in its left end.",
+   "how": "Two screws from the front hold it on the lever. The release button and the O/D OFF button are on the left end, within reach of the thumb. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob_button",
+    "at_od_switch",
+    "at_lever_cover"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-030A, later -030B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "ride": "at_lever"
+  },
+  "at_knob_button": {
+   "name": "Release button",
+   "group": "Selector lever",
+   "for": [],
+   "what": "Button in the left end of the knob.",
+   "how": "Pressing it pushes the rod in the lever down. It is needed to leave P, to go back to R or P, and to go from D down to 2 and from 2 to 1. It is not needed from R to N, between N and D, or back up to D.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0042,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00176,
+      0,
+      0
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00244,
+      0,
+      0
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00144,
+      0,
+      0
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00216,
+      0,
+      0
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_od_switch": {
+   "name": "O/D OFF button",
+   "group": "Selector lever",
+   "for": [],
+   "what": "Small push button on the left of the knob, below the release button.",
+   "how": "It switches the fourth gear, the overdrive, off and on again. Off is useful for hills: the gearbox then changes only between first, second and third. A lamp in the instruments shows O/D OFF while it is off.",
+   "off": [
+    0.2991,
+    0.66321,
+    -0.68607
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_computer",
+    "ca_lamp_hold"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-040A, -040B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "ride": "at_knob",
+   "anim": {
+    "k": "slide",
+    "on": "at_button",
+    "by": [
+     -0.00045,
+     -0.00099,
+     0.00103
+    ]
+   }
+  },
+  "at_gate": {
+   "name": "Selector panel",
+   "group": "Gear indicator",
+   "for": [
+    "ca_shift_plate"
+   ],
+   "what": "Black panel in the console, in place of the boot frame: a slot for the lever, a window for the letters, and a small lid in front.",
+   "how": "Under the small lid is the emergency release. If the lever is stuck in P, for example with a flat battery, lift the lid and push down with a screwdriver. Then the lever can go to N and the car can be pushed. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate_slide",
+    "ca_console"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-64-350B, later -350C",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_indicator": {
+   "name": "Position letters",
+   "group": "Gear indicator",
+   "for": [],
+   "what": "White letters on a black strip, left of the slot, under a clear cover: P, R, N, D, 2, 1.",
+   "how": "P locks the gearbox, R is reverse, N is neutral, D uses all four gears. 2 keeps to second gear, 1 to first gear. The letters are only here: the instruments of this car do not repeat them. The letters 2 and 1 follow from a small drawing and the shift table of 1993, so they are probable.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_gate_slide",
+    "at_indicator_bulb"
+   ],
+   "specs": [
+    [
+     "Highest speed in 2",
+     "64 mph",
+     "Mazda owner’s book"
+    ],
+    [
+     "Highest speed in 1",
+     "36 mph",
+     "Mazda owner’s book"
+    ]
+   ]
+  },
+  "at_indicator_bulb": {
+   "name": "Indicator bulb",
+   "group": "Gear indicator",
+   "for": [],
+   "what": "Small bulb in a socket under the letters.",
+   "how": "It lights the letters from below when the lights are on. Its place under the panel is estimated. Its two wires share the plug of the shift lock.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate"
+   ],
+   "specs": [
+    [
+     "Part number, socket and cable",
+     "NA03-55-280A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_shift_lock": {
+   "name": "Shift lock",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Black box on the selector base. Inside are a small motor, its end switch and relays.",
+   "how": "It keeps the lever in P until the ignition is on and the foot is on the brake. That way nobody moves off by accident. The signal comes from the brake light switch. It is there from the first cars of 1990. The size of the box is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock_pin",
+    "at_lever_base",
+    "at_p_switch",
+    "br_switch_stop"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-AT0A",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Fuses",
+     "METER 10 A and ROOM 10 A",
+     "Mazda workshop manual 1990"
+    ]
+   ],
+   "fails": "Lever stuck in P with the brake pressed: often the brake light switch or a fuse. The lid on the panel gives the emergency release."
+  },
+  "at_p_switch": {
+   "name": "P position switch",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Small switch at the front edge of the guide plate.",
+   "how": "It closes only when the lever is in P and the release button is out. It tells the shift lock that the lever is really in P. Its place in front of the window is in Mazda’s drawing of 1990-94.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_push_rod",
+    "at_shift_lock"
+   ],
+   "specs": []
+  },
+  "at_interlock_cable": {
+   "name": "Key interlock cable",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Cable from the selector to the ignition lock.",
+   "how": "The key can be turned to LOCK and pulled out only when the lever is in P. And with the key in LOCK the lever stays in P. From 1994 a magnet does this instead of the cable. The cable’s way behind the dash is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "ca_ignition_lock"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-300A, from January 1990 -300B",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_computer": {
+   "name": "Gearbox computer",
+   "group": "Gearbox computer",
+   "for": [],
+   "what": "Flat metal box behind the left end of the dash, apart from the engine computer.",
+   "how": "It switches the lock-up of the converter and the overdrive. The gear changes themselves are still made by oil pressure in the gearbox, so this computer has much less to do than the later ones. The place is Mazda’s, above the fuse box; size and exact position are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_od_switch",
+    "at_range_switch",
+    "at_kickdown_switch"
+   ],
+   "specs": [
+    [
+     "Plug",
+     "16 places, one plug",
+     "Mazda workshop manual 1990"
+    ]
+   ]
+  },
+  "at_brake_pedal": {
+   "name": "Brake pedal, wide",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_brake"
+   ],
+   "what": "Brake pedal with a wide plate at its lower end. It hangs where the pedal of the manual car hangs.",
+   "how": "With no clutch pedal there is room for a wider pedal, which is easy to hit quickly. Pivot, rod to the booster and brake light switch are the same. The width is estimated.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_booster_inrod",
+    "at_brake_pad",
+    "br_pedal_brake_spring",
+    "br_switch_stop",
+    "br_pedal_pivot_brake"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-43-030",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "brake_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.41,
+     0.478,
+     0.718
+    ],
+    "deg": [
+     0,
+     15
+    ]
+   }
+  },
+  "at_brake_pad": {
+   "name": "Brake pedal rubber, wide",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_brake_pad"
+   ],
+   "what": "Wide rubber cover on the brake pedal.",
+   "how": "Its ribs keep a wet shoe from slipping off. It is pulled over the edge of the steel plate, without glue. Width and pattern are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_brake_pedal"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "0268-43-028",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "A rubber worn smooth is slippery when wet.",
+   "ride": "at_brake_pedal"
+  },
+  "at_clutch_hole_cover": {
+   "name": "Cover of the clutch hole",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_clutch",
+    "br_pedal_clutch_pad",
+    "br_pedal_clutch_spring",
+    "br_pedal_pivot_clutch",
+    "br_pedal_bracket_clutch",
+    "br_switch_clutch",
+    "br_switch_interlock",
+    "el_p_sw_clutch",
+    "el_p_interlock"
+   ],
+   "what": "Small plate with a gasket over the hole in the bulkhead where the manual car has its clutch master cylinder.",
+   "how": "The automatic has no clutch pedal. The body is the same, so the hole is closed from the engine side. Otherwise water, noise and fumes would come in. The plate is in the parts catalogue, its shape is estimated.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_bulkhead"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-43-090, gasket NA01-41-443",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_kickdown_switch": {
+   "name": "Kickdown switch",
+   "group": "Pedals",
+   "for": [],
+   "what": "Switch with two contacts beside the accelerator pedal, behind its upper arm.",
+   "how": "Near the end of the pedal’s way the arm presses the switch. The first contact closes at 3/4 of the way: the gearbox leaves fourth gear. The second closes at 7/8: a solenoid in the gearbox makes it change down further. From 1994 the throttle sensor does this. The switch is set by its two nuts.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_tip",
+    "br_pedal_throttle",
+    "br_pedal_throttle_mount",
+    "at_kickdown_relay"
+   ],
+   "specs": [
+    [
+     "First contact",
+     "3.5 to 4.5 mm in, at 3/4 of the pedal",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Second contact",
+     "6.0 to 6.5 mm in, at 7/8 of the pedal",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Plug",
+     "4 places",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Part number",
+     "H118-66-470",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Set too far away, the car does not change down when the pedal is on the floor."
+  },
+  "at_kickdown_tip": {
+   "name": "Kickdown switch plunger",
+   "group": "Pedals",
+   "for": [],
+   "what": "White plunger of the kickdown switch.",
+   "how": "The arm of the accelerator pedal touches it after about half of its way and pushes it in. The place was worked out from the two contact points that Mazda gives.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_switch",
+    "br_pedal_throttle"
+   ],
+   "specs": [],
+   "anim": {
+    "k": "slide",
+    "on": "throttle",
+    "by": [
+     0,
+     0.0085,
+     0
+    ],
+    "span": [
+     0.53,
+     1
+    ]
+   }
+  },
+  "at_kickdown_relay": {
+   "name": "Kickdown relay",
+   "group": "Pedals",
+   "for": [],
+   "what": "Small relay in the engine bay, behind the other relays on the left.",
+   "how": "It switches the current for the kickdown solenoid in the gearbox, when the kickdown switch at the pedal tells it to. Mazda’s drawing gives only the area, by the left front wheel arch; exact place, holder and size are estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_switch",
+    "at_sol_kickdown",
+    "el_lid_relay"
+   ],
+   "specs": [
+    [
+     "Plug",
+     "4 places",
+     "Mazda workshop manual 1990"
+    ]
+   ]
+  }
+ }
+}

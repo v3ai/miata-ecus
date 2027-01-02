@@ -1,0 +1,6493 @@
+{
+ "notes": "The automatic gearbox (1994-97: NC4A-EL). Written together with its two other years by one list; numbers without a source are estimates.",
+ "parts": {
+  "at_conv_cover": {
+   "name": "Converter cover",
+   "group": "Automatic: converter",
+   "what": "The front half of the torque converter, a closed steel drum full of oil.",
+   "how": "The drive plate of the engine is bolted to it, so it always turns with the crankshaft. Its rear edge is welded to the pump half. The small pin in the middle sits in a bush in the crankshaft and keeps both in line.",
+   "specs": [
+    [
+     "Largest diameter",
+     "254 mm",
+     "sellers of rebuilt converters"
+    ]
+   ],
+   "with": [
+    "at_conv_shell",
+    "at_conv_lockup",
+    "at_drive_plate"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_conv_shell": {
+   "name": "Converter shell",
+   "group": "Automatic: converter",
+   "what": "The rear half of the torque converter with its neck.",
+   "how": "The curved blades of the pump are fixed inside. The neck runs in the front of the gearbox and drives the oil pump with two flats, so there is oil pressure only while the engine turns.",
+   "fails": "A worn neck cuts the seal behind it: oil drips out of the bell housing.",
+   "with": [
+    "at_conv_cover",
+    "at_conv_pump",
+    "at_pump_seal",
+    "at_pump_inner"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   },
+   "for": [
+    "gb_clutch_bolts",
+    "gb_clutch_cover",
+    "gb_clutch_straps",
+    "gb_diaphragm",
+    "gb_disc_hub",
+    "gb_disc_lining_f",
+    "gb_disc_lining_r",
+    "gb_disc_plate",
+    "gb_disc_spring_1",
+    "gb_disc_spring_2",
+    "gb_disc_spring_3",
+    "gb_disc_spring_4",
+    "gb_disc_spring_5",
+    "gb_disc_spring_6",
+    "gb_fulcrum_rings",
+    "gb_pressure_plate"
+   ]
+  },
+  "at_conv_pump": {
+   "name": "Converter pump blades",
+   "group": "Automatic: converter",
+   "what": "A ring of curved blades inside the rear half of the converter.",
+   "how": "They turn with the engine and throw the oil outwards and across into the turbine. This flow of oil is the only link between engine and wheels as long as the lock-up clutch is open. That is why the car can stand in D with the engine running.",
+   "with": [
+    "at_conv_shell",
+    "at_conv_turbine",
+    "at_conv_stator"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_conv_turbine": {
+   "name": "Converter turbine",
+   "group": "Automatic: converter",
+   "what": "The driven wheel in the converter. It sits on the splines of the input shaft.",
+   "how": "The oil from the pump hits its blades and pushes it round. It always turns a little slower than the pump; the difference is the slip. The slower it turns against the pump, the harder the oil pushes.",
+   "with": [
+    "at_conv_pump",
+    "at_input_shaft",
+    "at_conv_lockup"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_in",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_conv_stator": {
+   "name": "Converter stator",
+   "group": "Automatic: converter",
+   "what": "A small wheel with slanted blades between turbine and pump.",
+   "how": "The oil leaves the turbine flowing backwards against the engine. The stator stands still and turns this flow round, so that it helps to push the pump. This is what makes the converter stronger than a plain coupling when moving off. At speed it is let go and turns along.",
+   "with": [
+    "at_conv_owc",
+    "at_conv_pump",
+    "at_conv_turbine",
+    "at_pump_cover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "at_conv_owc": {
+   "name": "Stator one-way clutch and bearings",
+   "group": "Automatic: converter",
+   "what": "Rollers between two rings in the middle of the stator, with thrust bearings on both sides.",
+   "how": "The inner ring sits on a fixed tube of the oil pump. Oil pushing the stator backwards jams the rollers and holds it; oil pushing it forwards frees them. So it changes by itself from helping to turning along.",
+   "fails": "If it slips, the car moves off weakly; if it stays jammed, it gets hot and slow at speed.",
+   "with": [
+    "at_conv_stator",
+    "at_pump_cover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 9,
+   "sure": "estimate"
+  },
+  "at_conv_lockup": {
+   "name": "Lock-up clutch",
+   "group": "Automatic: converter",
+   "what": "A thin steel disc with a friction ring near its edge, just behind the cover.",
+   "how": "At steady speed oil pressure pushes it forwards onto the cover. Then engine and turbine are joined solidly, nothing slips, and the engine turns slower for the same speed. In town it stays open, because the slip makes the drive soft.",
+   "with": [
+    "at_conv_cover",
+    "at_conv_damper",
+    "at_conv_turbine"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_in",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_conv_damper": {
+   "name": "Lock-up damper",
+   "group": "Automatic: converter",
+   "what": "Springs between the lock-up disc and the hub of the turbine.",
+   "how": "With the clutch locked, every push of a cylinder would reach the gears. The springs give way a little and smooth this out, like the springs in a clutch disc of the manual car.",
+   "with": [
+    "at_conv_lockup",
+    "at_conv_turbine"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_in",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_pump_body": {
+   "name": "Oil pump body",
+   "group": "Automatic: oil pump",
+   "what": "The front cover of the gearbox behind the converter, with the pocket for the two pump gears.",
+   "how": "It carries the converter’s neck in a bush and holds the seal. Oil is sucked up from the pan through it and leaves with pressure for all clutches, bands and the converter.",
+   "with": [
+    "at_pump_inner",
+    "at_pump_outer",
+    "at_pump_cover",
+    "at_pump_seal"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate"
+  },
+  "at_pump_seal": {
+   "name": "Converter seal",
+   "group": "Automatic: oil pump",
+   "what": "A rubber ring with a lip around the neck of the converter.",
+   "how": "It keeps the oil inside where the turning neck leaves the gearbox. The space in front of it must stay dry.",
+   "fails": "A hard or cut lip: red oil drips from the bell housing, most of all after the car has stood.",
+   "with": [
+    "at_pump_body",
+    "at_conv_shell"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "at_pump_cover": {
+   "name": "Oil pump cover",
+   "group": "Automatic: oil pump",
+   "what": "The plate behind the pump gears with a long fixed tube in its middle.",
+   "how": "The tube holds the inner ring of the stator’s one-way clutch, and the input shaft runs through it. Channels in the plate lead the oil to the converter and back, and to the first clutches.",
+   "with": [
+    "at_pump_body",
+    "at_conv_owc",
+    "at_input_shaft"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate"
+  },
+  "at_pump_bolts": {
+   "name": "Oil pump bolts",
+   "group": "Automatic: oil pump",
+   "what": "The bolts that hold the two halves of the oil pump together.",
+   "how": "The two plates must lie flat on each other, because thin channels full of oil under pressure run between them. So they are tightened evenly and crosswise.",
+   "with": [
+    "at_pump_body",
+    "at_pump_cover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate"
+  },
+  "at_case_bolts": {
+   "name": "Long case bolts",
+   "group": "Automatic: cases and pan",
+   "what": "The long bolts from the front through pump and overdrive case into the main case.",
+   "how": "They hold the whole front of the gearbox together. The bell housing and the converter must come off before they can be reached.",
+   "with": [
+    "at_pump_body",
+    "at_od_case",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 10,
+   "sure": "estimate"
+  },
+  "at_input_shaft": {
+   "name": "Input shaft",
+   "group": "Automatic: shafts",
+   "what": "The shaft in the middle, from the turbine of the converter to the overdrive set.",
+   "how": "The turbine sits on its front splines. It turns as fast as the turbine and brings the whole drive into the gearbox. The hole along its middle leads oil to the lock-up clutch.",
+   "with": [
+    "at_conv_turbine",
+    "at_od_carrier",
+    "at_pump_cover"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_in",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   },
+   "for": [
+    "gb_c_retainer_f",
+    "gb_c_retainer_r",
+    "gb_c_washers_f",
+    "gb_c_washers_r",
+    "gb_counter5",
+    "gb_counter_brg_centre",
+    "gb_counter_brg_front",
+    "gb_counter_brg_rear",
+    "gb_counter_brg_ring",
+    "gb_counter_front_ring",
+    "gb_counter_front_shim",
+    "gb_counter_nut",
+    "gb_counter_rev",
+    "gb_counter_shim",
+    "gb_counter_spacer",
+    "gb_counter_spacer_f",
+    "gb_countershaft",
+    "gb_idler",
+    "gb_idler_bolt",
+    "gb_idler_bush",
+    "gb_idler_shaft",
+    "gb_idler_washers",
+    "gb_input_bearing",
+    "gb_input_bearing_ring",
+    "gb_input_ring",
+    "gb_input_seal",
+    "gb_input_shaft",
+    "gb_input_shim",
+    "gb_pilot_needles"
+   ]
+  },
+  "at_od_ring": {
+   "name": "Overdrive ring gear",
+   "group": "Automatic: overdrive set",
+   "what": "The ring with teeth inside, around the pinions of the overdrive set.",
+   "how": "It is the way out of the overdrive set and turns the shaft to the gears behind. In first to third gear it turns with the input shaft. In fourth the sun stands still, the pinions roll on it, and the ring is turned faster than the input.",
+   "with": [
+    "at_od_carrier",
+    "at_od_sun",
+    "at_mid_shaft"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_mid_shaft": {
+   "name": "Shaft behind the overdrive set",
+   "group": "Automatic: shafts",
+   "what": "A short hollow shaft from the overdrive ring gear to the clutches of the main gears.",
+   "how": "It hands the drive on from the overdrive set to the three-speed gear train behind it. That makes the gearbox two gearboxes in a row: one with two steps, one with three and reverse.",
+   "with": [
+    "at_od_ring"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 17,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_thrust_bearings": {
+   "name": "Thrust bearings",
+   "group": "Automatic: shafts",
+   "what": "Flat rings with needles between them, at several places along the shafts.",
+   "how": "Gears with slanted teeth push along the shaft as well as round. These bearings take that push where two pieces turn at different speeds against each other.",
+   "specs": [
+    [
+     "Outer diameters",
+     "70, 53, 47 and 35 mm",
+     "Mazda overhaul instructions 1990-94, 1990-97"
+    ]
+   ],
+   "with": [
+    "at_sun"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate"
+  },
+  "at_tail_seal": {
+   "name": "Rear seal",
+   "group": "Automatic: cases and pan",
+   "what": "The rubber ring at the very end of the gearbox, around the sleeve of the propeller shaft.",
+   "how": "The sleeve slides in and out as the rear axle moves. The lip keeps the oil in while it slides and turns.",
+   "fails": "Oil on the frame and the tunnel behind the gearbox.",
+   "with": [
+    "at_extension",
+    "dr_slip_yoke"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [
+    "gb_output_seal",
+    "gb_tail_bush"
+   ]
+  },
+  "at_extension_bolts": {
+   "name": "Extension housing bolts",
+   "group": "Automatic: cases and pan",
+   "what": "The bolts that hold the rear housing to the main case.",
+   "how": "The power plant frame pulls at the rear housing, so these bolts carry part of the drive’s push and not only the joint.",
+   "with": [
+    "at_extension",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "at_pan_gasket": {
+   "name": "Oil pan gasket",
+   "group": "Automatic: cases and pan",
+   "what": "The flat gasket between the oil pan and the case.",
+   "how": "It seals the long joint below the gearbox. It is renewed whenever the pan is taken off for the strainer.",
+   "with": [
+    "at_pan",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "at_pan_bolts": {
+   "name": "Oil pan bolts",
+   "group": "Automatic: cases and pan",
+   "what": "The ring of small bolts around the oil pan.",
+   "how": "They only have to press the gasket evenly. Too tight, and the edge of the pan bends between them and leaks.",
+   "with": [
+    "at_pan"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 1,
+   "sure": "estimate"
+  },
+  "at_valve_plate": {
+   "name": "Separator plate",
+   "group": "Automatic: oil control",
+   "what": "A thin steel plate with many small holes between the two halves of the valve body.",
+   "how": "Its holes join the channels above and below, and their size decides how fast oil flows. So it sets how gently a clutch fills and how soft a gear change feels.",
+   "with": [
+    "at_valve_upper",
+    "at_valve_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "at_valve_bolts": {
+   "name": "Valve body bolts",
+   "group": "Automatic: oil control",
+   "what": "The bolts that hold the valve body to the underside of the case.",
+   "how": "They are of different lengths, and each must go back into its own hole. Tightened unevenly they bend the valve body, and its valves stick.",
+   "with": [
+    "at_valve_lower",
+    "at_valve_upper",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 4,
+   "sure": "estimate"
+  },
+  "at_strainer": {
+   "name": "Oil strainer",
+   "group": "Automatic: oil control",
+   "what": "A flat sieve at the lowest place of the valve body.",
+   "how": "The pump sucks all oil through it. It keeps bits of worn clutch lining away from the fine valves. It can be reached after the pan is off.",
+   "fails": "Clogged, it starves the pump: whining, late gears, slipping clutches.",
+   "with": [
+    "at_valve_lower",
+    "at_pan"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "at_detent_plate": {
+   "name": "Lever plate with notches",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A steel plate on the lever shaft inside the gearbox, with one notch for each position.",
+   "how": "A spring roller falls into the notches, so the lever clicks into P, R, N, D and the two low positions. The plate also moves the manual valve and the rod of the parking lock.",
+   "with": [
+    "at_manual_shaft",
+    "at_manual_valve",
+    "at_park_rod"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "deg": [
+     0,
+     32
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.062,
+     0.741,
+     0.305
+    ]
+   }
+  },
+  "at_park_pin": {
+   "name": "Parking pawl pin",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The pin on which the parking pawl swings.",
+   "how": "In P the whole weight of a car on a hill pulls at the pawl, and this pin passes the force to the case.",
+   "with": [
+    "at_park_pawl"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 14,
+   "sure": "estimate"
+  },
+  "at_vent": {
+   "name": "Breather",
+   "group": "Automatic: cases and pan",
+   "what": "A small bent pipe at the top of the gearbox.",
+   "how": "Oil and air swell as they get warm. The pipe lets the air out, so the seals are not pushed open. Its open end points down to keep water out. The exact place is estimated.",
+   "with": [
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [
+    "gb_vent"
+   ]
+  },
+  "at_bell_bolts": {
+   "name": "Bell housing bolts",
+   "group": "Automatic: cases and pan",
+   "what": "The bolts between the bell housing and the engine.",
+   "how": "They sit where those of the manual gearbox sit, because both gearboxes fit the same engine. The converter must be unbolted from the drive plate before they come out.",
+   "with": [
+    "at_conv_housing",
+    "bk_block"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "for": [
+    "gb_bell_bolts",
+    "gb_bell_dowels"
+   ]
+  },
+  "at_ppf": {
+   "name": "Power plant frame, automatic",
+   "group": "Automatic: power plant frame",
+   "what": "The long aluminium beam between gearbox and differential, in the form made for the automatic.",
+   "how": "It does the same job as on the manual car: it keeps the nose of the differential from rising when the car pulls away. The oil pan lies where the manual car’s beam begins, so this one starts further back.",
+   "fails": "Never lift the car on it: it bends.",
+   "specs": [
+    [
+     "Mazda part number",
+     "NA03-39-710 (manual NA01)",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Straightness check, floor to beam",
+     "50.5 to 62.5 mm (manual 60 to 72)",
+     "Mazda manual 2005"
+    ]
+   ],
+   "with": [
+    "at_ppf_bolts",
+    "at_ppf_nuts_front",
+    "at_extension",
+    "dr_diff_carrier"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [
+    "dr_ppf",
+    "dr_ppf_bracket",
+    "dr_ppf_bracket_bolts"
+   ]
+  },
+  "at_ppf_bolts": {
+   "name": "Front bolts of the frame",
+   "group": "Automatic: power plant frame",
+   "what": "The two long bolts that clamp the power plant frame to the rear housing of the gearbox.",
+   "how": "They go right through the beam from below. The height of the beam over the floor is set before they are pulled tight.",
+   "with": [
+    "at_ppf",
+    "at_extension",
+    "at_ppf_nuts_front"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [
+    "dr_ppf_bolts_front"
+   ]
+  },
+  "at_ppf_nuts_front": {
+   "name": "Threaded sleeves of the frame",
+   "group": "Automatic: power plant frame",
+   "what": "The two sleeves with a thread at the top of the frame.",
+   "how": "The long bolts end in them. They sit in the aluminium beam so that steel meets steel in the thread.",
+   "with": [
+    "at_ppf",
+    "at_ppf_bolts"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [
+    "dr_ppf_nuts_front"
+   ]
+  },
+  "at_cooler_fittings": {
+   "name": "Oil cooler connections",
+   "group": "Automatic: cases and pan",
+   "what": "The two pipe connections on the side of the gearbox.",
+   "how": "The converter heats the oil whenever it slips. One pipe takes it to a cooler in the foot of the radiator, the other brings it back to grease the gears.",
+   "with": [
+    "at_od_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "at_filler_boss": {
+   "name": "Seat of the filler tube",
+   "group": "Automatic: cases and pan",
+   "what": "The opening in the case for the tube with the dipstick.",
+   "how": "Oil is filled in and measured through the tube, which ends in the engine bay. The level is read with the engine running and the oil warm.",
+   "with": [
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "at_select_arm": {
+   "name": "Arm on the gearbox",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A small steel arm on the lever shaft at the side of the gearbox.",
+   "how": "The rod from the gear lever pulls it. It has six positions, and the switch beside it tells which one it is in. How far it turns, 32 degrees from P to the last position, is estimated.",
+   "with": [
+    "at_select_rod",
+    "at_manual_shaft",
+    "at_range_switch"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "deg": [
+     0,
+     32
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.105,
+     0.741,
+     0.305
+    ]
+   }
+  },
+  "at_select_rod": {
+   "name": "Rod from the lever",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The long rod between the lever in the cabin and the arm on the gearbox.",
+   "how": "It is the only mechanical link of the lever. It picks a range and the parking lock; the gears inside that range the gearbox picks alone. Its length is adjusted so that the lever and the notches agree.",
+   "with": [
+    "at_select_arm"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "selector",
+    "by": [
+     0,
+     -0.0276,
+     0
+    ]
+   },
+   "for": [
+    "gb_detent_ball_12",
+    "gb_detent_ball_34",
+    "gb_detent_ball_5r",
+    "gb_detent_lower_5r",
+    "gb_detent_plug_12",
+    "gb_detent_plug_34",
+    "gb_detent_plug_5r",
+    "gb_detent_seat_12",
+    "gb_detent_seat_34",
+    "gb_detent_seat_5r",
+    "gb_detent_spring_12",
+    "gb_detent_spring_34",
+    "gb_detent_spring_5r",
+    "gb_fork_12",
+    "gb_fork_34",
+    "gb_fork_5r",
+    "gb_gate_12",
+    "gb_gate_34",
+    "gb_gate_5r",
+    "gb_interlock_pins",
+    "gb_interlock_rail_pin",
+    "gb_lever_bolts",
+    "gb_lever_boot",
+    "gb_lever_pins",
+    "gb_lever_retainer",
+    "gb_pins_12",
+    "gb_pins_34",
+    "gb_pins_5r",
+    "gb_rail_12",
+    "gb_rail_34",
+    "gb_rail_5r",
+    "gb_rail_clip_5r",
+    "gb_rail_spring_5r",
+    "gb_rod",
+    "gb_rod_bushes",
+    "gb_rod_cup",
+    "gb_rod_finger",
+    "gb_rod_seals",
+    "gb_seat",
+    "gb_select_lock",
+    "gb_wave_washer"
+   ]
+  },
+  "at_conv_housing": {
+   "name": "Bell housing, automatic",
+   "group": "Automatic: cases and pan",
+   "what": "The large front casting around the converter.",
+   "how": "It bolts to the engine in the same places as the manual gearbox and holds the starter. The converter turns inside it without touching.",
+   "specs": [
+    [
+     "Bell face to pump",
+     "about 157 mm",
+     "scaled from two drawings, estimate"
+    ]
+   ],
+   "with": [
+    "at_bell_bolts",
+    "at_od_case",
+    "at_conv_shell"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "for": [
+    "gb_case",
+    "gb_fork",
+    "gb_fork_boot",
+    "gb_fork_spring",
+    "gb_fork_stud",
+    "gb_front_cover",
+    "gb_front_cover_bolts",
+    "gb_front_gasket",
+    "gb_release_collar",
+    "gb_release_race",
+    "gb_slave_ball",
+    "gb_slave_bleeder",
+    "gb_slave_body",
+    "gb_slave_bolts",
+    "gb_slave_boot",
+    "gb_slave_cup",
+    "gb_slave_piston",
+    "gb_slave_rod",
+    "gb_slave_spring"
+   ]
+  },
+  "at_conv_studs": {
+   "name": "Converter studs",
+   "group": "Automatic: converter",
+   "what": "Four threaded studs on the front of the converter.",
+   "how": "The drive plate of the engine is held to them with four nuts, reached one after the other through an opening under the engine.",
+   "specs": [
+    [
+     "Number",
+     "4",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Circle",
+     "235 mm",
+     "sellers of rebuilt converters"
+    ]
+   ],
+   "with": [
+    "at_conv_cover",
+    "at_drive_plate"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_pump_inner": {
+   "name": "Inner gear of the oil pump",
+   "group": "Automatic: oil pump",
+   "what": "The small gear of the oil pump.",
+   "how": "The neck of the converter turns it, so it turns with the engine. Its teeth press into the larger gear around it. Where the teeth part, oil is sucked in; where they meet, it is pressed out.",
+   "with": [
+    "at_pump_outer",
+    "at_conv_shell"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_pump_outer": {
+   "name": "Outer gear of the oil pump",
+   "group": "Automatic: oil pump",
+   "what": "The ring gear around the small pump gear, set off to one side.",
+   "how": "The small gear takes it along, and the crescent-shaped gap between both carries the oil from the suction side to the pressure side.",
+   "specs": [
+    [
+     "Play to the body",
+     "0.05 to 0.20 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_pump_inner",
+    "at_pump_body"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "crank",
+    "ratio": 0.81818,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.462,
+     0.3382
+    ]
+   }
+  },
+  "at_od_case": {
+   "name": "Overdrive case",
+   "group": "Automatic: cases and pan",
+   "what": "The round middle casting between bell housing and main case.",
+   "how": "It holds the overdrive set with its band, and the accumulator and servo sit on it. A three-speed gearbox became a four-speed one by putting this case in front.",
+   "with": [
+    "at_conv_housing",
+    "at_main_case",
+    "at_od_band",
+    "at_od_servo"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 14,
+   "sure": "photos"
+  },
+  "at_direct_drum": {
+   "name": "Drum of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "A steel drum at the front of the overdrive set. The overdrive band lies around the shell fixed to it.",
+   "how": "In first to third gear and reverse the clutch inside locks the sun to the rest of the overdrive set, and all of it turns as one piece. In fourth the band holds the drum still.",
+   "with": [
+    "at_direct_frictions",
+    "at_od_shell",
+    "at_od_sun"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_direct_piston": {
+   "name": "Piston of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "A ring-shaped piston inside the direct clutch drum.",
+   "how": "Oil behind it presses the plates together; springs push it back. Oil pressure is on here all the time except in fourth gear.",
+   "with": [
+    "at_direct_drum",
+    "at_direct_springs"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_direct_springs": {
+   "name": "Springs of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "A ring of small coil springs with its plate.",
+   "how": "They push the piston back as soon as the oil pressure goes, so the plates run free of each other.",
+   "with": [
+    "at_direct_piston"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_direct_steels": {
+   "name": "Steel plates of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "Smooth steel rings between the lined plates. Their outer teeth sit in the drum.",
+   "how": "They turn with the drum and the sun. Pressed against the lined plates they lock the overdrive set into one piece. The number of plates is worked out from the parts catalogue, which counts all clutches together.",
+   "with": [
+    "at_direct_frictions",
+    "at_direct_drum"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_direct_frictions": {
+   "name": "Lined plates of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "Steel rings with paper-like lining. Their inner teeth sit on the ring gear’s hub.",
+   "how": "They run in oil and may slip for a moment while they take hold. That makes the change soft, and the oil carries the heat away. The number of plates is worked out from the parts catalogue, which counts all clutches together.",
+   "specs": [
+    [
+     "Thickness",
+     "1.40 to 1.60 mm",
+     "Mazda overhaul instructions 1990-94"
+    ],
+    [
+     "Number",
+     "3",
+     "left over from the numbers in the Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "at_direct_steels",
+    "at_od_ring"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_direct_retainer": {
+   "name": "End plate ring of the direct clutch",
+   "group": "Automatic: overdrive set",
+   "what": "The snap ring that closes the plates into the drum.",
+   "how": "The piston presses the whole pack against it. Rings of different thickness set the play of the clutch.",
+   "specs": [
+    [
+     "Play",
+     "1.60 to 1.80 mm, others",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_direct_drum"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_od_band": {
+   "name": "Overdrive band",
+   "group": "Automatic: overdrive set",
+   "what": "A steel belt with lining around the drum of the overdrive set.",
+   "how": "In fourth gear the servo pulls it tight. It holds the sun still, and the overdrive set turns faster out than in: engine speed falls by more than a quarter.",
+   "fails": "Worn lining: no fourth gear, or the engine revs up as it goes in.",
+   "with": [
+    "at_od_servo",
+    "at_od_shell",
+    "at_direct_drum"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate"
+  },
+  "at_od_servo": {
+   "name": "Servo of the overdrive band",
+   "group": "Automatic: overdrive set",
+   "what": "A cylinder under the overdrive case, right of the middle, with a three-cornered cover.",
+   "how": "Oil pushes its piston, and a rod tightens the band. Oil on the other side and a spring open it again. The exact place is estimated.",
+   "specs": [
+    [
+     "Spring, free length",
+     "47.0 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_od_band",
+    "at_od_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "at_od_sun": {
+   "name": "Overdrive sun gear",
+   "group": "Automatic: overdrive set",
+   "what": "The gear in the middle of the overdrive set.",
+   "how": "Locked to the other gears it turns with them, and nothing changes. Held still by the band, it makes the pinions roll around it: that is fourth gear.",
+   "specs": [
+    [
+     "Teeth",
+     "28",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_od_pinion_1",
+    "at_od_shell"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_od_shell": {
+   "name": "Overdrive shell",
+   "group": "Automatic: overdrive set",
+   "what": "A steel bell from the sun gear out to the drum of the direct clutch.",
+   "how": "It reaches around the gears and joins the sun in the middle with the drum outside, so clutch and band can work on the sun.",
+   "with": [
+    "at_od_sun",
+    "at_direct_drum"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_s0",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_od_carrier": {
+   "name": "Overdrive pinion carrier",
+   "group": "Automatic: overdrive set",
+   "what": "The cage with the four pinions of the overdrive set.",
+   "how": "The input shaft turns it. The pinions go round with it and push the ring gear along, and how fast that turns depends on what the sun does.",
+   "with": [
+    "at_input_shaft",
+    "at_od_pinion_1",
+    "at_od_ring"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_in",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_od_owc": {
+   "name": "Overdrive one-way clutch",
+   "group": "Automatic: overdrive set",
+   "what": "Rollers between two rings in the overdrive set.",
+   "how": "It keeps the sun from turning faster backwards while the engine pulls. So the drive does not break off while the change between third and fourth hands over from clutch to band.",
+   "with": [
+    "at_direct_drum",
+    "at_od_ring"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 15,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_drum_support": {
+   "name": "Drum support",
+   "group": "Automatic: cases and pan",
+   "what": "A wall with a long tube between overdrive case and main case.",
+   "how": "The front clutch drum turns on its tube. Channels inside bring oil to the clutches, and small iron rings seal the gaps.",
+   "specs": [
+    [
+     "Play of the rings in their grooves",
+     "0.04 to 0.16 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_support_bolts",
+    "at_front_drum"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "at_support_bolts": {
+   "name": "Bolts of the drum support",
+   "group": "Automatic: cases and pan",
+   "what": "The ring of bolts that hold the drum support to the overdrive case.",
+   "how": "The support must sit exactly in the middle, so Mazda has a centring tool for it. Only then are these bolts tightened.",
+   "with": [
+    "at_drum_support"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 17,
+   "sure": "estimate"
+  },
+  "at_front_drum": {
+   "name": "Front clutch drum",
+   "group": "Automatic: clutches and brakes",
+   "what": "The drum of the clutch for third, fourth and reverse. The second gear band lies around it.",
+   "how": "It is fixed to the common sun gear through a shell. The clutch inside can drive the sun; the band outside can hold it still for second gear.",
+   "with": [
+    "at_front_frictions",
+    "at_second_band",
+    "at_sun_shell"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_piston": {
+   "name": "Piston of the front clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The ring-shaped piston in the front clutch drum.",
+   "how": "Oil behind it closes the clutch in third and fourth gear and in reverse. Springs bring it back.",
+   "with": [
+    "at_front_drum",
+    "at_front_springs"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_springs": {
+   "name": "Springs of the front clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Small coil springs behind the piston of the front clutch.",
+   "how": "They open the clutch at once when the oil pressure goes, for the change back from third to second.",
+   "specs": [
+    [
+     "Free length",
+     "30.5 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_front_piston"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_steels": {
+   "name": "Steel plates of the front clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Steel rings with teeth on the outside, in the front clutch drum.",
+   "how": "They turn with the drum and the sun gear. Between them lie the lined plates, which turn with the shaft from the overdrive set.",
+   "specs": [
+    [
+     "Number",
+     "5",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "at_front_frictions",
+    "at_front_drum"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_frictions": {
+   "name": "Lined plates of the front clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Lined rings with teeth on the inside, in the front clutch.",
+   "how": "Pressed together with the steel plates they drive the sun gear. With the rear clutch closed as well, all gears turn as one: third gear, straight through.",
+   "fails": "Worn plates: the engine revs up on the way into third, or reverse is missing.",
+   "specs": [
+    [
+     "Number",
+     "4",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Thickness",
+     "1.40 to 1.60 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_front_steels",
+    "at_rear_drum"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_retainer": {
+   "name": "End plate ring of the front clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The snap ring that closes the front clutch.",
+   "how": "The piston presses the plates against it. Its thickness sets the play of the clutch.",
+   "specs": [
+    [
+     "Play of the clutch",
+     "0.90 to 1.10 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_front_drum"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_drum": {
+   "name": "Rear clutch drum",
+   "group": "Automatic: clutches and brakes",
+   "what": "The drum of the clutch for driving forwards.",
+   "how": "The shaft from the overdrive set turns it all the time. Its front part carries the lined plates of the front clutch.",
+   "with": [
+    "at_rear_frictions",
+    "at_front_frictions",
+    "at_mid_shaft"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_piston": {
+   "name": "Piston of the rear clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The ring-shaped piston in the rear clutch drum.",
+   "how": "Oil pushes it as soon as the lever goes into D or one of the two low positions. The small jolt when putting the lever into D is this clutch closing.",
+   "with": [
+    "at_rear_drum",
+    "at_rear_springs"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_springs": {
+   "name": "Springs of the rear clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Small coil springs behind the piston of the rear clutch.",
+   "how": "They hold the clutch open in P, R and N, so that the engine does not pull the car along.",
+   "with": [
+    "at_rear_piston"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_steels": {
+   "name": "Steel plates of the rear clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Steel rings with teeth on the outside, in the rear clutch drum.",
+   "how": "They turn with the drum and take the lined plates along when the piston presses. The first one is slightly dished and softens the first touch.",
+   "with": [
+    "at_rear_frictions"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_frictions": {
+   "name": "Lined plates of the rear clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The lined rings of the clutch for all forward gears.",
+   "how": "They sit on a hub that turns the front ring gear. This clutch is closed in first to fourth gear and carries the whole pull of the engine, multiplied by the converter when moving off.",
+   "fails": "Worn plates: the engine revs up, but the car hardly moves forwards.",
+   "specs": [
+    [
+     "Sets of plates",
+     "5",
+     "Mazda overhaul instructions 1990-94"
+    ],
+    [
+     "Thickness",
+     "1.40 to 1.60 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_rear_steels",
+    "at_rear_hub"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_hub",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_retainer": {
+   "name": "End plate ring of the rear clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The snap ring that closes the rear clutch.",
+   "how": "The pack of plates is pressed against it. Its thickness sets the play.",
+   "specs": [
+    [
+     "Play of the clutch",
+     "0.80 to 1.00 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_rear_drum"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_mid",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_hub": {
+   "name": "Hub of the rear clutch",
+   "group": "Automatic: planetary gears",
+   "what": "The toothed hub inside the rear clutch, joined to the front ring gear.",
+   "how": "It takes the drive from the lined plates and gives it to the ring gear of the front planetary set.",
+   "with": [
+    "at_rear_frictions",
+    "at_front_ring"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_hub",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_second_band": {
+   "name": "Second gear band",
+   "group": "Automatic: clutches and brakes",
+   "what": "A steel belt with lining around the front clutch drum.",
+   "how": "In second gear the servo pulls it tight and holds the common sun gear still. The change from first to second is nothing but this band taking hold.",
+   "fails": "Worn or badly set: the engine revs up between first and second.",
+   "with": [
+    "at_front_drum",
+    "at_second_servo"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 18,
+   "sure": "estimate"
+  },
+  "at_second_servo": {
+   "name": "Servo of the second gear band",
+   "group": "Automatic: clutches and brakes",
+   "what": "The cylinder in the main case that works the second gear band.",
+   "how": "Oil on its lower side tightens the band. For third gear the same oil that closes the front clutch also pushes the servo open, so one takes over from the other.",
+   "specs": [
+    [
+     "Return spring, free length",
+     "37.0 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_second_band"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 8,
+   "sure": "estimate"
+  },
+  "at_sun": {
+   "name": "Common sun gear",
+   "group": "Automatic: planetary gears",
+   "what": "One long gear in the middle that serves both rear planetary sets.",
+   "how": "It has two rows of teeth of different size. In second gear it is held still, in third and fourth it turns with everything else, in reverse it is the driven piece, and in first it turns backwards.",
+   "specs": [
+    [
+     "Teeth",
+     "39 in front, 30 behind",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun_shell",
+    "at_front_pinion_1",
+    "at_rear_pinion_1"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_sun_shell": {
+   "name": "Sun gear shell",
+   "group": "Automatic: planetary gears",
+   "what": "A thin steel bell from the front clutch drum round the front set to the sun gear.",
+   "how": "The sun lies deep inside, its clutch and band far outside. This bell joins them around the outside of the front ring gear.",
+   "with": [
+    "at_front_drum",
+    "at_sun"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_sun",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_ring": {
+   "name": "Front ring gear",
+   "group": "Automatic: planetary gears",
+   "what": "The ring with inner teeth of the front planetary set.",
+   "how": "In every forward gear the rear clutch turns it, and it pushes the front pinions round. In reverse it turns along without load.",
+   "specs": [
+    [
+     "Teeth",
+     "72",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_rear_hub",
+    "at_front_pinion_1"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_hub",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_front_carrier": {
+   "name": "Front pinion carrier",
+   "group": "Automatic: planetary gears",
+   "what": "The cage with the three front pinions. It sits on the output shaft.",
+   "how": "Whatever the pinions do, their cage takes it to the output shaft and so to the wheels. In second gear they roll on the standing sun and turn the cage more slowly than the ring.",
+   "with": [
+    "at_front_pinion_1",
+    "at_output_shaft"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_carrier": {
+   "name": "Rear pinion carrier",
+   "group": "Automatic: planetary gears",
+   "what": "The cage with the three rear pinions, joined to the low and reverse drum.",
+   "how": "In first gear and reverse it stands still, held by the one-way clutch or the brake. Its pinions then turn on the spot and turn the direction of the sun round for the ring gear.",
+   "with": [
+    "at_rear_pinion_1",
+    "at_connecting_drum",
+    "at_low_owc"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_rc",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_rear_ring": {
+   "name": "Rear ring gear",
+   "group": "Automatic: planetary gears",
+   "what": "The ring with inner teeth of the rear planetary set.",
+   "how": "It is fixed to the output shaft through a flange. In reverse the sun drives it over the pinions, and that turns it backwards: the car backs up.",
+   "specs": [
+    [
+     "Teeth",
+     "72",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_drive_flange",
+    "at_rear_pinion_1"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_drive_flange": {
+   "name": "Flange of the rear ring gear",
+   "group": "Automatic: planetary gears",
+   "what": "The disc that joins the rear ring gear to the output shaft.",
+   "how": "It has teeth outside for the ring and splines inside for the shaft. Snap rings hold it in place.",
+   "with": [
+    "at_rear_ring",
+    "at_output_shaft"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_connecting_drum": {
+   "name": "Connecting drum",
+   "group": "Automatic: clutches and brakes",
+   "what": "A drum from the rear pinion carrier back to the low and reverse brake.",
+   "how": "The lined plates of the brake sit on it, and the one-way clutch lies inside. So both can hold the rear carrier still.",
+   "with": [
+    "at_rear_carrier",
+    "at_low_frictions",
+    "at_low_owc"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 20,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_rc",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_low_owc": {
+   "name": "Low one-way clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "Rollers between the connecting drum and a ring fixed to the case.",
+   "how": "In first gear in D the carrier tries to turn backwards and the rollers jam: it stands. When second gear takes over, they let go by themselves, without any valve. For the same reason the engine does not brake in first gear in D.",
+   "with": [
+    "at_connecting_drum",
+    "at_low_race"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate"
+  },
+  "at_low_race": {
+   "name": "Inner ring of the one-way clutch",
+   "group": "Automatic: clutches and brakes",
+   "what": "The fixed ring under the rollers, bolted to the rear wall of the case.",
+   "how": "It takes the whole turning force of first gear into the case. Its outside is ground smooth for the rollers.",
+   "with": [
+    "at_low_owc",
+    "at_low_race_bolts",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate"
+  },
+  "at_low_race_bolts": {
+   "name": "Bolts of the inner ring",
+   "group": "Automatic: clutches and brakes",
+   "what": "The bolts that hold the ring of the one-way clutch to the case.",
+   "how": "They come from behind, through the rear wall of the case, and can be reached when the output shaft is out.",
+   "with": [
+    "at_low_race"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate"
+  },
+  "at_low_steels": {
+   "name": "Steel plates of the low and reverse brake",
+   "group": "Automatic: clutches and brakes",
+   "what": "Steel rings whose outer teeth sit in the main case.",
+   "how": "They cannot turn. Pressed on the lined plates they hold the rear carrier still, in reverse and in the lowest position of the lever.",
+   "specs": [
+    [
+     "Number",
+     "4",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "with": [
+    "at_low_frictions",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate"
+  },
+  "at_low_frictions": {
+   "name": "Lined plates of the low and reverse brake",
+   "group": "Automatic: clutches and brakes",
+   "what": "Lined rings on the connecting drum.",
+   "how": "In R and in the lowest position of the lever the piston presses them against the steel plates. In the lowest position this lets the engine brake the car downhill, which the one-way clutch alone cannot do.",
+   "specs": [
+    [
+     "Number",
+     "4",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Thickness",
+     "1.80 to 2.05 mm",
+     "Mazda overhaul instructions 1990-94"
+    ],
+    [
+     "Play",
+     "0.80 to 1.05 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_low_steels",
+    "at_connecting_drum"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "at_rc",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_low_retainer": {
+   "name": "Snap ring of the low and reverse brake",
+   "group": "Automatic: clutches and brakes",
+   "what": "The ring in the case that closes the brake.",
+   "how": "The plates are pressed against it. It is taken out with a screwdriver, one end first.",
+   "with": [
+    "at_low_steels"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate"
+  },
+  "at_low_piston": {
+   "name": "Piston of the low and reverse brake",
+   "group": "Automatic: clutches and brakes",
+   "what": "A large ring-shaped piston in the rear wall of the case.",
+   "how": "Oil behind it closes the brake. It gets out of its seat by blowing air into the oil channel.",
+   "with": [
+    "at_low_steels",
+    "at_low_spring"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 22,
+   "sure": "estimate"
+  },
+  "at_low_spring": {
+   "name": "Return ring of the brake piston",
+   "group": "Automatic: clutches and brakes",
+   "what": "A dished spring ring in front of the large piston.",
+   "how": "It pushes the piston back when the oil pressure goes, so the car does not stay held in reverse.",
+   "with": [
+    "at_low_piston"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 22,
+   "sure": "estimate"
+  },
+  "at_output_shaft": {
+   "name": "Output shaft",
+   "group": "Automatic: shafts",
+   "what": "The long shaft from the planetary gears to the rear end of the gearbox.",
+   "how": "Its rear splines turn the sliding sleeve of the propeller shaft. On it also sit the parking gear and the drive of the speedometer.",
+   "with": [
+    "at_front_carrier",
+    "at_drive_flange",
+    "dr_slip_yoke",
+    "at_distributor"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 19,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   },
+   "for": [
+    "gb_gear1",
+    "gb_gear2",
+    "gb_gear3",
+    "gb_gear5",
+    "gb_gear_r",
+    "gb_hub34_ring",
+    "gb_hub_12",
+    "gb_hub_34",
+    "gb_hub_5r",
+    "gb_key_springs_12",
+    "gb_key_springs_34",
+    "gb_key_springs_5r",
+    "gb_keys_12",
+    "gb_keys_34",
+    "gb_keys_5r",
+    "gb_main_nut",
+    "gb_mainshaft",
+    "gb_needles1",
+    "gb_needles2",
+    "gb_needles3",
+    "gb_needles5",
+    "gb_needles_r",
+    "gb_race1",
+    "gb_race_r",
+    "gb_rear_bearing",
+    "gb_rear_ring",
+    "gb_rear_washer",
+    "gb_ring1",
+    "gb_ring2",
+    "gb_ring2_cone",
+    "gb_ring2_inner",
+    "gb_ring3",
+    "gb_ring4",
+    "gb_ring5",
+    "gb_ring_r",
+    "gb_sleeve_12",
+    "gb_sleeve_34",
+    "gb_sleeve_5r",
+    "gb_washer1",
+    "gb_washer_r"
+   ]
+  },
+  "at_distributor": {
+   "name": "Oil distributor with parking gear",
+   "group": "Automatic: shafts",
+   "what": "A sleeve on the output shaft with sealing rings and a toothed wheel.",
+   "how": "In P the pawl falls between its teeth and the rear wheels cannot turn. On the older gearbox the rings lead oil to the governor and back.",
+   "with": [
+    "at_park_pawl",
+    "at_output_shaft"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_park_pawl": {
+   "name": "Parking pawl",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A strong steel hook beside the toothed wheel on the output shaft.",
+   "how": "In P a cone on a spring rod pushes it between the teeth. If a tooth is in the way, the spring waits until the car rolls a little: that is the click when the car settles.",
+   "fails": "Put into P while rolling, it rattles over the teeth and wears.",
+   "with": [
+    "at_distributor",
+    "at_park_rod",
+    "at_park_pin"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 13,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "span": [
+     0,
+     0.2
+    ],
+    "deg": [
+     0,
+     11
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -0.06,
+     0.865,
+     0.363
+    ]
+   }
+  },
+  "at_park_rod": {
+   "name": "Parking rod",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A thin rod with a cone at its end, from the lever plate to the pawl.",
+   "how": "The lever pulls it back and forth inside the gearbox. In P the cone pushes the pawl in and holds it there.",
+   "with": [
+    "at_park_pawl",
+    "at_detent_plate"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "selector",
+    "by": [
+     0,
+     0.0143,
+     0
+    ]
+   }
+  },
+  "at_main_case": {
+   "name": "Main case",
+   "group": "Automatic: cases and pan",
+   "what": "The aluminium case around the clutches and planetary gears.",
+   "how": "Everything that has to stand still is held by it: the band, the brake plates, the one-way clutch. Its underside is full of channels that lead the oil from the valve body to each of them.",
+   "specs": [
+    [
+     "Oil",
+     "6.7 l dry, 4.0 l at a change (1990-93); 7.3 l dry (1994)",
+     "repair manual 1993-97"
+    ]
+   ],
+   "with": [
+    "at_od_case",
+    "at_extension",
+    "at_valve_upper",
+    "at_pan"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "photos",
+   "for": [
+    "gb_bearing_cover",
+    "gb_bearing_cover_bolts",
+    "gb_bearing_housing",
+    "gb_case_bolts",
+    "gb_case_dowels",
+    "gb_case_gasket_f",
+    "gb_centre_bearing",
+    "gb_centre_shim",
+    "gb_drain_plug",
+    "gb_filler_plug",
+    "gb_mid_gasket",
+    "gb_mid_housing",
+    "gb_thrust_ball",
+    "gb_thrust_washer"
+   ]
+  },
+  "at_extension": {
+   "name": "Extension housing",
+   "group": "Automatic: cases and pan",
+   "what": "The long rear housing around the output shaft.",
+   "how": "It carries the shaft’s end in a bush and holds the rear seal. The power plant frame is clamped to its right side.",
+   "with": [
+    "at_main_case",
+    "at_output_shaft",
+    "at_ppf",
+    "at_tail_seal"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "for": [
+    "gb_extension",
+    "gb_tail_bracket",
+    "gb_tail_bracket_bolts",
+    "gb_turret",
+    "gb_turret_bolts",
+    "gb_turret_bridge",
+    "gb_turret_cover",
+    "gb_turret_cover_bolts",
+    "gb_turret_cover_gasket"
+   ]
+  },
+  "at_pan": {
+   "name": "Oil pan, gearbox",
+   "group": "Automatic: cases and pan",
+   "what": "The flat steel pan under the gearbox. At the front left it is wider, because the servo of the brake band hangs there.",
+   "how": "It holds the oil that the strainer sucks from. A little fine grey dust on its floor is normal wear of the linings; chips of metal are not.",
+   "with": [
+    "at_pan_gasket",
+    "at_strainer"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "at_valve_lower": {
+   "name": "Valve body, lower half",
+   "group": "Automatic: oil control",
+   "what": "The lower half of an aluminium block full of channels and sliding valves.",
+   "how": "This is the gearbox’s computer made of oil. Pressures push small pistons to and fro, and each opens or closes the way to a clutch or band.",
+   "with": [
+    "at_valve_plate",
+    "at_valve_upper",
+    "at_manual_valve"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "for": [
+    "gb_cm_body",
+    "gb_cm_boot",
+    "gb_cm_cap",
+    "gb_cm_clamp",
+    "gb_cm_cups",
+    "gb_cm_fluid",
+    "gb_cm_gasket",
+    "gb_cm_nuts",
+    "gb_cm_pin",
+    "gb_cm_piston",
+    "gb_cm_reservoir",
+    "gb_cm_ring",
+    "gb_cm_rod",
+    "gb_cm_spring",
+    "gb_line_body",
+    "gb_line_bracket",
+    "gb_line_gearbox",
+    "gb_line_hose"
+   ]
+  },
+  "at_valve_upper": {
+   "name": "Valve body, upper half",
+   "group": "Automatic: oil control",
+   "what": "The upper half of the valve body, against the case.",
+   "how": "In its bores slide the shift valves for 1-2, 2-3 and 3-4. Each has a spring at one end. What pushes at the other end decides when the gear changes.",
+   "with": [
+    "at_valve_plate",
+    "at_main_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate"
+  },
+  "at_manual_valve": {
+   "name": "Manual valve",
+   "group": "Automatic: oil control",
+   "what": "A sliding valve that the gear lever moves.",
+   "how": "It sends the main oil pressure to forwards, reverse or nowhere. In N both ways are closed, and all clutches of the main gears open.",
+   "with": [
+    "at_valve_upper",
+    "at_detent_pin"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "selector",
+    "by": [
+     0,
+     0.0235,
+     0
+    ]
+   }
+  },
+  "at_accumulator": {
+   "name": "Accumulator",
+   "group": "Automatic: oil control",
+   "what": "A small cylinder with a spring-loaded piston on the left of the overdrive case.",
+   "how": "It fills at the same time as the clutch or band behind it and so takes the first rush of oil. The pressure rises slowly and the change is soft. The exact place is estimated.",
+   "specs": [
+    [
+     "Spring, free length",
+     "39.7 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_od_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "at_range_switch": {
+   "name": "Inhibitor switch",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The switch around the lever shaft on the right side of the gearbox.",
+   "how": "It lets the starter work only in P and N, and it turns on the backup lamps in R. It must be set so that its marks agree with the lever.",
+   "fails": "Out of place: the starter does nothing in P but works in N.",
+   "with": [
+    "at_manual_shaft",
+    "at_select_arm"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [
+    "gb_switch_neutral",
+    "gb_switch_reverse"
+   ]
+  },
+  "at_manual_shaft": {
+   "name": "Lever shaft",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The short cross shaft from the arm outside to the plate inside.",
+   "how": "It brings the lever’s movement through the wall of the case. A small seal keeps the oil in.",
+   "with": [
+    "at_select_arm",
+    "at_detent_plate",
+    "at_range_switch"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "deg": [
+     0,
+     32
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.062,
+     0.741,
+     0.305
+    ]
+   }
+  },
+  "at_speedo_drive": {
+   "name": "Speedometer drive gear",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The worm gear on the output shaft.",
+   "how": "It turns a small gear in a sleeve on the left, and that turns the speedometer cable. So the speedometer measures the output of the gearbox.",
+   "with": [
+    "at_speedo_sleeve",
+    "at_output_shaft"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 11,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_speedo_sleeve": {
+   "name": "Speedometer sleeve",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The sleeve with the small driven gear, in the side of the extension housing.",
+   "how": "The cable to the instrument is screwed to it. It comes out with one bolt.",
+   "with": [
+    "at_speedo_drive",
+    "at_extension"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [
+    "gb_speed_sensor",
+    "gb_speedo_ball",
+    "gb_speedo_bolt",
+    "gb_speedo_drive",
+    "gb_speedo_driven",
+    "gb_speedo_rings",
+    "gb_speedo_sleeve"
+   ]
+  },
+  "at_od_pinion_1": {
+   "name": "Overdrive pinion 1",
+   "group": "Automatic: overdrive set",
+   "what": "One of the four small gears between sun and ring of the overdrive set.",
+   "how": "In first to third gear it does not turn on its pin at all, because the whole set goes round as one. In fourth it rolls around the standing sun and pushes the ring ahead.",
+   "specs": [
+    [
+     "Teeth",
+     "22",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_od_sun",
+    "at_od_ring",
+    "at_od_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p0",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.3775
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_in",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_od_pinion_2": {
+   "name": "Overdrive pinion 2",
+   "group": "Automatic: overdrive set",
+   "what": "One of the four small gears between sun and ring of the overdrive set.",
+   "how": "In first to third gear it does not turn on its pin at all, because the whole set goes round as one. In fourth it rolls around the standing sun and pushes the ring ahead.",
+   "specs": [
+    [
+     "Teeth",
+     "22",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_od_sun",
+    "at_od_ring",
+    "at_od_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p0",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      -0.0325,
+      0.305,
+      0.345
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_in",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_od_pinion_3": {
+   "name": "Overdrive pinion 3",
+   "group": "Automatic: overdrive set",
+   "what": "One of the four small gears between sun and ring of the overdrive set.",
+   "how": "In first to third gear it does not turn on its pin at all, because the whole set goes round as one. In fourth it rolls around the standing sun and pushes the ring ahead.",
+   "specs": [
+    [
+     "Teeth",
+     "22",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_od_sun",
+    "at_od_ring",
+    "at_od_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p0",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      -0.0,
+      0.305,
+      0.3125
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_in",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_od_pinion_4": {
+   "name": "Overdrive pinion 4",
+   "group": "Automatic: overdrive set",
+   "what": "One of the four small gears between sun and ring of the overdrive set.",
+   "how": "In first to third gear it does not turn on its pin at all, because the whole set goes round as one. In fourth it rolls around the standing sun and pushes the ring ahead.",
+   "specs": [
+    [
+     "Teeth",
+     "22",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_od_sun",
+    "at_od_ring",
+    "at_od_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 16,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p0",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0325,
+      0.305,
+      0.345
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_in",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_front_pinion_1": {
+   "name": "Front pinion 1",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the front planetary set.",
+   "how": "The ring pushes it, the sun holds or turns it, and its pin takes the cage and the output shaft along. That one set of teeth can do several jobs is the trick of planetary gears.",
+   "specs": [
+    [
+     "Teeth",
+     "16",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_front_ring",
+    "at_front_carrier"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p1",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.38107
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "output",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_front_pinion_2": {
+   "name": "Front pinion 2",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the front planetary set.",
+   "how": "The ring pushes it, the sun holds or turns it, and its pin takes the cage and the output shaft along. That one set of teeth can do several jobs is the trick of planetary gears.",
+   "specs": [
+    [
+     "Teeth",
+     "16",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_front_ring",
+    "at_front_carrier"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p1",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      -0.03124,
+      0.305,
+      0.32696
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "output",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_front_pinion_3": {
+   "name": "Front pinion 3",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the front planetary set.",
+   "how": "The ring pushes it, the sun holds or turns it, and its pin takes the cage and the output shaft along. That one set of teeth can do several jobs is the trick of planetary gears.",
+   "specs": [
+    [
+     "Teeth",
+     "16",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_front_ring",
+    "at_front_carrier"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p1",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.03124,
+      0.305,
+      0.32696
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "output",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_rear_pinion_1": {
+   "name": "Rear pinion 1",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the rear planetary set.",
+   "how": "In first gear and reverse its cage stands still. It then only turns on its pin and reverses the direction between sun and ring.",
+   "specs": [
+    [
+     "Teeth",
+     "21",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_rear_ring",
+    "at_rear_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p2",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.37815
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_rc",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_rear_pinion_2": {
+   "name": "Rear pinion 2",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the rear planetary set.",
+   "how": "In first gear and reverse its cage stands still. It then only turns on its pin and reverses the direction between sun and ring.",
+   "specs": [
+    [
+     "Teeth",
+     "21",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_rear_ring",
+    "at_rear_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p2",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      -0.02871,
+      0.305,
+      0.32842
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_rc",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_rear_pinion_3": {
+   "name": "Rear pinion 3",
+   "group": "Automatic: planetary gears",
+   "what": "One of the three small gears of the rear planetary set.",
+   "how": "In first gear and reverse its cage stands still. It then only turns on its pin and reverses the direction between sun and ring.",
+   "specs": [
+    [
+     "Teeth",
+     "21",
+     "worked out from the printed ratios"
+    ]
+   ],
+   "with": [
+    "at_sun",
+    "at_rear_ring",
+    "at_rear_carrier"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 21,
+   "sure": "estimate",
+   "anim": [
+    {
+     "k": "spin",
+     "of": "at_p2",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.02871,
+      0.305,
+      0.32842
+     ]
+    },
+    {
+     "k": "spin",
+     "of": "at_rc",
+     "ratio": 1,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      0.0,
+      0.305,
+      0.345
+     ]
+    }
+   ]
+  },
+  "at_detent_pin": {
+   "name": "Pin of the manual valve",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The small pin that joins the lever plate to the manual valve.",
+   "how": "It stands in the groove of the valve. When the lever plate swings, the pin pushes the valve along.",
+   "with": [
+    "at_detent_plate",
+    "at_manual_valve"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "deg": [
+     0,
+     32
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.062,
+     0.741,
+     0.305
+    ]
+   }
+  },
+  "at_turbine_sensor": {
+   "name": "Turbine speed sensor",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A magnetic pickup at the front of the overdrive case.",
+   "how": "It counts how fast the input side turns. Together with the speed of the car the computer knows whether a clutch slips, and it takes the engine back a little during each change. The exact place is estimated.",
+   "with": [
+    "at_direct_drum",
+    "at_od_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "at_solenoid_plug": {
+   "name": "Plug of the solenoids",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "The round plug in the left side of the case, just above the pan.",
+   "how": "The wires of the four shift solenoids in the pan leave the gearbox here, sealed against the oil. A cable takes them over the top of the gearbox to the row of plugs on the right. The exact place is estimated.",
+   "with": [
+    "at_sol_12",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate"
+  },
+  "at_sol_12": {
+   "name": "Solenoid 1-2",
+   "group": "Automatic: oil control",
+   "what": "One of four small electric valves on the valve body, in the oil pan. Three of them sit in a row on its right side.",
+   "how": "The computer switches it to let the gearbox go from first to second and back. It works a shift valve with oil, so a small current moves a strong clutch. The exact place is estimated.",
+   "with": [
+    "at_valve_lower",
+    "at_sol_wires"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "at_sol_23": {
+   "name": "Solenoid 2-3",
+   "group": "Automatic: oil control",
+   "what": "One of four small electric valves on the valve body, in the oil pan. Three of them sit in a row on its right side.",
+   "how": "The computer switches it for the change between second and third. If the current fails, the valve takes its rest position and the car still drives in one gear. The exact place is estimated.",
+   "with": [
+    "at_valve_lower",
+    "at_sol_wires"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "at_sol_34": {
+   "name": "Solenoid 3-4",
+   "group": "Automatic: oil control",
+   "what": "One of four small electric valves on the valve body, in the oil pan. Three of them sit in a row on its right side.",
+   "how": "The computer switches it for overdrive. With the HOLD button pressed fourth gear stays out. The exact place is estimated.",
+   "with": [
+    "at_valve_lower",
+    "at_sol_wires"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "at_sol_32": {
+   "name": "Solenoid 3-2",
+   "group": "Automatic: oil control",
+   "what": "One of four small electric valves on the valve body, in the oil pan. This one sits on the left in front.",
+   "how": "It times the change down from third to second, where a clutch has to let go and a band has to take hold at the same moment. The exact place is estimated.",
+   "with": [
+    "at_valve_lower",
+    "at_sol_wires"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 3,
+   "sure": "photos"
+  },
+  "at_plug_bracket": {
+   "name": "Bracket for the plugs",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A steel plate on the right side of the overdrive case.",
+   "how": "It carries the plugs of the gearbox in one place, one each for the turbine sensor, the solenoids, the lock-up solenoid and the lever switch. They can be pulled apart there from below, without touching the parts themselves. Before the oil pan can come off the cables must be free. Mazda’s drawings show it on this side; its exact place is estimated.",
+   "with": [
+    "at_od_case",
+    "at_box_plugs"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.4,
+   "sure": "estimate"
+  },
+  "at_box_plugs": {
+   "name": "Plugs of the gearbox",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "Four black plugs side by side on the right of the gearbox, the largest for the lever switch.",
+   "how": "Here the gearbox’s own cables meet the wires of the car. To take the gearbox out, a mechanic pulls them apart and leaves every sensor and valve in its place. That the plugs sit on the right side is probable, their exact place is estimated.",
+   "fails": "Water or oil in a plug: wrong gears or no lock-up although all parts are good.",
+   "with": [
+    "at_plug_bracket",
+    "at_box_cables"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.2,
+   "sure": "estimate"
+  },
+  "at_box_cables": {
+   "name": "Cables on the gearbox",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "Cables in black sleeves from the electric parts of the gearbox to the row of plugs.",
+   "how": "Those from the left side run over the top, the one from the lever switch runs along the right edge of the pan. They keep clear of the exhaust, which is on the left. Their exact way is estimated.",
+   "with": [
+    "at_box_plugs",
+    "at_plug_bracket",
+    "at_range_switch"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.3,
+   "sure": "estimate"
+  },
+  "at_sol_wires": {
+   "name": "Wires of the solenoids",
+   "group": "Automatic: oil control",
+   "what": "Thin wires along the underside of the valve body.",
+   "how": "They join the four solenoids to the plug in the side of the case. The ground goes through the solenoids’ own screws, so there is one wire for each. They lie in the oil all their life. How the wires run is estimated.",
+   "with": [
+    "at_sol_12",
+    "at_solenoid_plug",
+    "at_valve_lower"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2.8,
+   "sure": "photos"
+  },
+  "at_temp_sensor": {
+   "name": "Oil temperature sensor",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A small sensor screwed into the connection of the front cooler pipe, on the left side.",
+   "how": "Its resistance falls as the oil gets warm, and so the gearbox computer knows the temperature. The manual says it is threaded into the bolt of the cooler pipe; which of the two pipes it is, is an estimate.",
+   "specs": [
+    [
+     "Resistance at 20 °C",
+     "2.5 kΩ",
+     "repair manual 1997"
+    ],
+    [
+     "Resistance at 60 °C",
+     "0.6 kΩ",
+     "repair manual 1997"
+    ]
+   ],
+   "with": [
+    "at_cooler_fittings"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.2,
+   "sure": "estimate"
+  },
+  "at_sol_lockup": {
+   "name": "Lock-up solenoid",
+   "group": "Automatic: oil control",
+   "what": "A small electric valve at the lower left, right behind the bell housing.",
+   "how": "The gearbox computer gives it current in third and fourth gear at steady speed. Then oil flows to the other side of the lock-up disc and presses it onto the cover. The exact place is estimated.",
+   "with": [
+    "at_conv_lockup",
+    "at_od_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_drive_plate": {
+   "name": "Drive plate",
+   "group": "Automatic: drive plate",
+   "for": [
+    "bk_flywheel",
+    "bk_ring_gear"
+   ],
+   "what": "Thin steel plate with a toothed ring on its edge, bolted to the rear end of the crankshaft.",
+   "how": "It takes the place of the flywheel. The heavy, oil-filled torque converter behind it does the work of the flywheel’s mass, so the plate only has to pass the turning force on. It is thin on purpose: it gives a little when the converter swells under pressure. The starter’s pinion turns the engine at the toothed ring. The bolt circles are known; thickness, windows and bends of the plate are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate_bolts",
+    "at_drive_adapter",
+    "at_backing_plate"
+   ],
+   "specs": [
+    [
+     "Converter bolt circle",
+     "235 mm, 4 studs",
+     "converter rebuilders"
+    ],
+    [
+     "Out of true, at most",
+     "0.5 mm",
+     "Nissan manual of the sister gearbox"
+    ]
+   ],
+   "fails": "A cracked plate knocks at idle, much like a worn engine bearing."
+  },
+  "at_drive_plate_bolts": {
+   "name": "Drive plate bolts and nuts",
+   "group": "Automatic: drive plate",
+   "for": [
+    "bk_flywheel_bolts"
+   ],
+   "what": "Six bolts into the crankshaft and four nuts on the studs of the converter.",
+   "how": "The bolts carry the full torque of the engine; their threads need sealant, because the holes reach into the oil. The nuts sit on the engine’s side of the plate. With the gearbox in place they are reached one after the other, turning the engine by hand between them. The length of the bolts is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "at_drive_plate",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Converter nuts",
+     "37 to 54 N·m",
+     "repair manual 1993 to 1997"
+    ],
+    [
+     "Crankshaft bolts",
+     "6",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_drive_adapter": {
+   "name": "Drive plate adapter",
+   "group": "Automatic: drive plate",
+   "for": [
+    "bk_pilot_bearing"
+   ],
+   "what": "Small stepped steel bush in the middle of the drive plate.",
+   "how": "It sits in the recess at the end of the crankshaft. The round nose of the converter slides into it, so crankshaft, plate and converter turn about one line. No bearing is needed here: nose and crankshaft always turn together. Its steps and its length are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Nose of the converter",
+     "21 mm",
+     "converter rebuilders"
+    ]
+   ]
+  },
+  "at_backing_plate": {
+   "name": "Backing plate",
+   "group": "Automatic: drive plate",
+   "for": [],
+   "what": "Round steel disc with six holes between the drive plate and the heads of its bolts.",
+   "how": "It spreads the pressure of the six bolts, so the thin drive plate does not tear at the holes. Its size is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "at_drive_plate",
+    "at_drive_plate_bolts"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "FT31-19-063",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_radiator": {
+   "name": "Oil cooler in the radiator",
+   "group": "Automatic: oil cooler",
+   "for": [],
+   "what": "Brass tube inside the radiator’s lower tank, with two nipples for the hoses of the automatic gearbox.",
+   "how": "The converter heats its oil whenever it slips. The pump of the gearbox sends the oil through this tube, and the coolant round it takes the heat away. On a cold morning it works the other way round and warms the oil. Length and thickness of the tube and the exact place of the nipples are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "co_rad_tank_bottom"
+   ],
+   "specs": [
+    [
+     "Place",
+     "in the radiator’s tank",
+     "Mazda 1999 manual, parts catalogue 1992"
+    ]
+   ],
+   "fails": "If the tube leaks, oil and coolant mix. Pink, milky oil in the gearbox means a new radiator and soon a new gearbox."
+  },
+  "at_cooler_pipe_f": {
+   "name": "Oil pipe, front fitting",
+   "group": "Automatic: oil cooler",
+   "what": "Steel pipe along the right side of the engine, over the converter housing and down to the front fitting on the left of the gearbox.",
+   "how": "The pump in the gearbox drives the oil all the time the engine runs. One pipe takes it to the cooler in the radiator, the other brings it back. Which of the two fittings is the way out is not settled here. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_r"
+   ],
+   "fails": "Rust through at the clamps: red oil under the car, and the gearbox soon slips."
+  },
+  "at_cooler_pipe_r": {
+   "name": "Oil pipe, rear fitting",
+   "group": "Automatic: oil cooler",
+   "what": "Second steel pipe, just below the first one, to the rear fitting.",
+   "how": "It runs beside the other pipe all the way. Both end in an eye with a hollow bolt: the oil goes through the bolt into the gearbox, sealed by a soft washer on each side. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_f"
+   ],
+   "specs": [
+    [
+     "Washers",
+     "14 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_cooler_hoses": {
+   "name": "Oil cooler hoses",
+   "group": "Automatic: oil cooler",
+   "what": "Two short rubber hoses between the radiator and the steel pipes.",
+   "how": "The engine shakes on its rubber mounts and the radiator does not. The hoses take up that movement. They must be made for hot oil; water hose swells and bursts. Their length is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_radiator",
+    "at_cooler_clips",
+    "at_cooler_pipe_f",
+    "at_cooler_pipe_r"
+   ],
+   "fails": "Old hoses harden, and oil drips at the clips."
+  },
+  "at_cooler_clips": {
+   "name": "Hose clips",
+   "group": "Automatic: oil cooler",
+   "what": "Four spring clips on the oil hoses.",
+   "how": "A spring clip follows the rubber as it gets warm and cold, so it keeps the same grip. Press the two ears together with pliers to open it. The shape of the clips is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses"
+   ],
+   "specs": [
+    [
+     "Size",
+     "16 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_cooler_brackets": {
+   "name": "Pipe clamps",
+   "group": "Automatic: oil cooler",
+   "what": "Two blocks that hold both pipes side by side, each with a small plate and one bolt, and their brackets.",
+   "how": "They keep the pipes from rattling against the engine and against each other. Loose pipes crack where they are bent. Where they are bolted to the engine is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_pipe_f",
+    "at_cooler_pipe_r"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "M6 x 25",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_filler_tube": {
+   "name": "Filler tube",
+   "group": "Automatic: filling and checking",
+   "what": "Tube in two pieces from the gearbox up to the firewall, behind the intake manifold.",
+   "how": "New oil goes in here from the top, with a long funnel. The lower piece is bolted to the gearbox, the upper piece is pushed into it with a sealing ring. The exact course of the tube and the places of its brackets are estimates.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_dipstick"
+   ],
+   "specs": [
+    [
+     "Oil, dry gearbox",
+     "6.7 l",
+     "repair manual 1990 to 1997"
+    ],
+    [
+     "Oil type",
+     "M-III or Dexron II",
+     "repair manual 1990 to 1997"
+    ],
+    [
+     "Bolts",
+     "M6 x 12",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_dipstick": {
+   "name": "Gearbox dipstick",
+   "group": "Automatic: filling and checking",
+   "what": "Long thin wire with a plug on top, in the filler tube. The engine has its own dipstick on the other side.",
+   "how": "It shows how much oil is in the gearbox. Check it warm, with the engine idling and the lever in P: then converter and pipes are full, as in driving. Its length follows the drawn tube and is an estimate.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_filler_tube"
+   ],
+   "fails": "Brown oil with a burnt smell means worn clutches inside."
+  },
+  "at_starter": {
+   "name": "Starter of the automatic",
+   "group": "Automatic: starter",
+   "for": [
+    "co_st_yoke",
+    "co_st_cover",
+    "co_st_bolts",
+    "co_st_housing",
+    "co_st_sol_case",
+    "co_st_sol_coils",
+    "co_st_plunger",
+    "co_st_sol_spring",
+    "co_st_contact",
+    "co_st_sol_cap",
+    "co_st_motor_lead"
+   ],
+   "what": "Starter with a reduction gear, used from 1994 to 1997 with the automatic gearbox only.",
+   "how": "It does the same job as the starter of the manual car, but a small, fast motor turns the pinion through a gear. That gives more pull for the same size. The drawn size is that of the manual car’s starter, so length and outline are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "starter"
+   ],
+   "with": [
+    "at_starter_motor",
+    "at_starter_gears",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Power",
+     "1.4 kW",
+     "starter rebuilder"
+    ],
+    [
+     "Bolts",
+     "37 to 52 N·m",
+     "repair manual 1994"
+    ]
+   ]
+  },
+  "at_starter_motor": {
+   "name": "Starter motor, inside",
+   "group": "Automatic: starter",
+   "for": [
+    "co_st_poles",
+    "co_st_field",
+    "co_st_armature",
+    "co_st_bushes",
+    "co_st_brushholder",
+    "co_st_brushes",
+    "co_st_brush_springs"
+   ],
+   "what": "Armature with its commutator between permanent magnets, and the brushes.",
+   "how": "The field comes from magnets and not from coils as in the manual car’s starter. All the current goes through the armature. The sizes of the magnets and the armature are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_starter",
+    "at_starter_gears"
+   ],
+   "specs": [
+    [
+     "Commutator, smallest",
+     "30.8 mm",
+     "repair manual 1994"
+    ],
+    [
+     "Brushes new / shortest",
+     "17.5 / 12.0 mm",
+     "repair manual 1994"
+    ]
+   ],
+   "fails": "Worn brushes: the starter only clicks."
+  },
+  "at_starter_gears": {
+   "name": "Planetary gear and pinion",
+   "group": "Automatic: starter",
+   "for": [
+    "co_st_clutch",
+    "co_st_rollers",
+    "co_st_pinion",
+    "co_st_stop",
+    "co_st_fork"
+   ],
+   "what": "Three small gears inside a fixed toothed ring, then the shaft with the one-way clutch and the pinion.",
+   "how": "The armature’s small gear drives the three planets, and they roll round inside the ring. Their carrier turns more slowly than the armature, with more force. The fork pushes the pinion into the teeth of the drive plate. The number of teeth of the planetary gear is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_starter",
+    "at_starter_motor",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Pinion",
+     "8 teeth",
+     "starter rebuilder"
+    ],
+    [
+     "Gap to its stop",
+     "0.5 to 2.0 mm",
+     "repair manual 1994"
+    ]
+   ]
+  },
+  "at_lever_base": {
+   "name": "Selector base with guide plate",
+   "group": "Automatic: selector lever",
+   "for": [
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts"
+   ],
+   "what": "Painted steel plate on the tunnel, over the hole where the manual car has its lever boot. An arched plate stands on it, on the driver’s side, with a stepped window.",
+   "how": "Four bolts hold it in the tunnel, each through a rubber sleeve, so less gearbox noise comes up. The lever turns on a long bolt between its cheeks. A pin on the lever runs in the stepped window: the steps stop the lever until the button on the knob is pressed. The button is needed from P to R, R to P, N to R, D to S and S to L. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_push_rod",
+    "at_shift_lock",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Gap between pin and window in P",
+     "0.89 to 0.99 mm in front, 0.51 to 0.61 mm behind",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in N, in front",
+     "0.61 to 0.71 mm",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in D, behind",
+     "1.50 to 1.60 mm",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ]
+  },
+  "at_lever": {
+   "name": "Selector lever",
+   "group": "Automatic: selector lever",
+   "for": [
+    "gb_lever",
+    "gb_lever_ring",
+    "gb_lever_damper"
+   ],
+   "what": "Steel tube that turns on a long bolt across the base. It replaces the gear lever of the manual car, which goes straight into the gearbox.",
+   "how": "It only swings forward and back: P in front, then R, N, D, S and L. It does not touch the gearbox itself. Its lower end pushes a rod that turns the selector shaft on the gearbox. The swing of 33 degrees from P to L was read from Mazda’s drawing of 1990-94 and is an estimate; the letters of a selector from 2002 point to a little more.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_adjust_lever",
+    "at_push_rod",
+    "at_lever_cover",
+    "at_knob"
+   ],
+   "specs": [
+    [
+     "Swing, P to L",
+     "33 degrees, estimated",
+     "read from a Mazda drawing"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     -0.016,
+     1.088,
+     0.45409
+    ],
+    "deg": [
+     0,
+     33
+    ]
+   }
+  },
+  "at_push_rod": {
+   "name": "Push rod and guide pin",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "Thin rod inside the lever, with a pin across its lower end.",
+   "how": "A spring pushes the rod up, so the pin sits against the steps of the guide plate. The button on the knob pushes the rod down, the pin comes free and the lever can pass the next step. How far it moves is estimated from the drawing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_lever_base",
+    "at_knob_button",
+    "at_shift_lock_pin"
+   ],
+   "specs": [],
+   "ride": "at_lever",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00152,
+      -0.00467
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.0,
+      -0.00064,
+      0.00196
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.0,
+      -0.00088,
+      0.00272
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00052,
+      -0.0016
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00078,
+      -0.0024
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_adjust_lever": {
+   "name": "Adjustment lever",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "The lower arm of the selector, on the passenger’s side. A lock nut holds it to the lever, its lower end carries the rod to the gearbox.",
+   "how": "To adjust: loosen the lock nut, put the lever and the gearbox both in P, tighten the nut. So lever and gearbox agree in every position. The lower end moves about 28 mm from P to L. The way it bends outwards to the rod is estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_select_rod"
+   ],
+   "specs": [
+    [
+     "Lock nut",
+     "19 to 28 N·m",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ],
+   "fails": "Wrongly adjusted, the pointer and the gearbox do not agree. Then the engine may not start in P, or the car may roll in P.",
+   "ride": "at_lever"
+  },
+  "at_lever_cover": {
+   "name": "Lever sleeve",
+   "group": "Automatic: selector lever",
+   "for": [
+    "ca_shift_boot",
+    "ca_shift_boot_2",
+    "ca_shift_boot_3",
+    "ca_shift_boot_4",
+    "ca_shift_boot_5",
+    "ca_shift_boot_6",
+    "ca_shift_boot_7"
+   ],
+   "what": "Smooth round plastic sleeve below the knob.",
+   "how": "It covers the steel tube down to the panel. The automatic has no leather boot: its lever moves in one line only, so a narrow slot with a slide is enough.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob",
+    "at_gate"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_knob": {
+   "name": "Selector knob",
+   "group": "Automatic: selector lever",
+   "for": [
+    "ca_shift_knob"
+   ],
+   "what": "Black, soft T-shaped grip, set across the car, with the button that frees the lever in its left end.",
+   "how": "Two screws from the front hold it on the lever. The release button and the HOLD button are on the left end, within reach of the thumb. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob_button",
+    "at_od_switch",
+    "at_lever_cover"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_knob_button": {
+   "name": "Release button",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "Button in the left end of the knob.",
+   "how": "Pressing it pushes the rod in the lever down. It is needed to leave P, to go back to R or P, and to go from D down to S and from S to L. It is not needed from R to N, between N and D, or back up to D.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0042,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00176,
+      0,
+      0
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00244,
+      0,
+      0
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00144,
+      0,
+      0
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00216,
+      0,
+      0
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_od_switch": {
+   "name": "HOLD button",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "Small push button on the left of the knob, below the release button.",
+   "how": "It holds the gear that belongs to the lever position, D, S or L, instead of letting the computer change up and down. A lamp in the instruments shows HOLD. Switching the ignition off cancels it. The manual of 1997 puts it on the lever; its exact place on the knob is taken from the other years.",
+   "off": [
+    0.2991,
+    0.66321,
+    -0.68607
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_computer",
+    "ca_lamp_hold"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": {
+    "k": "slide",
+    "on": "at_button",
+    "by": [
+     -0.00045,
+     -0.00099,
+     0.00103
+    ]
+   }
+  },
+  "at_gate": {
+   "name": "Selector panel",
+   "group": "Automatic: gear indicator",
+   "for": [
+    "ca_shift_plate"
+   ],
+   "what": "Black panel in the console, in place of the boot frame: a slot for the lever, a window for the letters, and a small lid in front.",
+   "how": "Under the small lid is the emergency release. If the lever is stuck in P, for example with a flat battery, lift the lid and push down with a screwdriver. Then the lever can go to N and the car can be pushed. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate_slide",
+    "ca_console"
+   ],
+   "specs": []
+  },
+  "at_gate_slide": {
+   "name": "Slot slide with pointer",
+   "group": "Automatic: gear indicator",
+   "for": [],
+   "what": "Curved, ribbed grey strip just under the panel, with a red mark beside the letters.",
+   "how": "It moves with the lever and closes the slot in front of it. Behind the lever the slot stays open, as on the 2002 selector. Its red mark stands beside the letter of the chosen position. The ribbed slide is in Mazda’s drawing of 1992; the red mark is known only from a later car and is assumed here.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_lever",
+    "at_indicator"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_indicator": {
+   "name": "Position letters",
+   "group": "Automatic: gear indicator",
+   "for": [],
+   "what": "White letters on a black strip, left of the slot, under a clear cover: P, R, N, D, S, L.",
+   "how": "P locks the gearbox, R is reverse, N is neutral, D uses all four gears. S and L keep to the lower gears. The letters are only here: the instruments of this car do not repeat them.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_gate_slide",
+    "at_indicator_bulb"
+   ],
+   "specs": [
+    [
+     "Positions",
+     "P R N D S L",
+     "Mazda wiring diagrams 1994 and 1997"
+    ]
+   ]
+  },
+  "at_indicator_bulb": {
+   "name": "Indicator bulb",
+   "group": "Automatic: gear indicator",
+   "for": [],
+   "what": "Small bulb in a socket under the letters.",
+   "how": "It lights the letters from below when the lights are on. Its place under the panel is estimated. Its wires are cut short here: Mazda's diagrams for these years do not show where they plug in.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate"
+   ],
+   "specs": []
+  },
+  "at_shift_lock": {
+   "name": "Shift lock",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Black box on the selector base that locks the lever in P.",
+   "how": "It keeps the lever in P until the ignition is on and the foot is on the brake. That way nobody moves off by accident. The signal comes from the brake light switch. The size of the box is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock_pin",
+    "at_lever_base",
+    "at_p_switch",
+    "br_switch_stop"
+   ],
+   "specs": [],
+   "fails": "Lever stuck in P with the brake pressed: often the brake light switch or a fuse. The lid on the panel gives the emergency release."
+  },
+  "at_shift_lock_pin": {
+   "name": "Shift lock pin",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Small steel pin out of the shift lock box.",
+   "how": "In P it lies under the guide pin of the lever. The release button cannot push the rod down, so the lever stays. With the ignition on and the brake pressed the box pulls the pin back. Mazda’s drawings do not show this inner part: pin and movement are an estimate.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "anim": [
+    {
+     "k": "slide",
+     "on": "brake_pedal",
+     "by": [
+      0.005,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.005,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.02
+     ]
+    }
+   ]
+  },
+  "at_p_switch": {
+   "name": "P position switch",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Small switch at the front edge of the guide plate.",
+   "how": "It closes only when the lever is in P and the release button is out. With it the key interlock knows that the lever is really in P, and lets the key come out. Its place in front of the window is in Mazda’s drawing of 1990-94.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_push_rod",
+    "at_shift_lock"
+   ],
+   "specs": []
+  },
+  "at_key_solenoid": {
+   "name": "Key interlock solenoid",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Small magnet at the ignition lock, under the covers of the steering column.",
+   "how": "While the lever is not in P, the magnet keeps the key from turning to LOCK, so it cannot be pulled out. The cars before 1994 use a cable for this. Size and exact place are estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "ca_ignition_lock",
+    "at_key_unit",
+    "at_p_switch"
+   ],
+   "specs": []
+  },
+  "at_key_unit": {
+   "name": "Key interlock unit",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Small box of electronics behind the left end of the dash.",
+   "how": "It looks at the key, at the P position switch and at the ignition, and switches the magnet at the ignition lock. A small resistor belongs to it; it is not drawn. Mazda names the place only roughly (behind the left side of the dash), so size and place are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_key_solenoid",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Fuses 1994",
+     "METER 10 A, STOP 15 A, CIGAR 15 A, ROOM 10 A",
+     "Mazda manual 1994"
+    ],
+    [
+     "Fuses 1997",
+     "METER 15 A, STOP 15 A, CIGAR 15 A",
+     "Mazda manual 1997"
+    ]
+   ]
+  },
+  "at_computer": {
+   "name": "Gearbox computer",
+   "group": "Automatic: gearbox computer",
+   "for": [],
+   "what": "Flat metal box behind the left end of the dash, apart from the engine computer.",
+   "how": "It decides when to change gear and switches the solenoids in the gearbox. It uses the speed, the throttle sensor and the lever position. It also closes the lock-up of the converter. The place is Mazda’s, printed for 1997 and probable for 1994 to 1996; size and exact position are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_od_switch",
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Plugs",
+     "two, 16 and 20 places",
+     "Mazda wiring diagrams 1994 and 1997"
+    ]
+   ]
+  },
+  "at_brake_pedal": {
+   "name": "Brake pedal, wide",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_brake"
+   ],
+   "what": "Brake pedal with a wide plate at its lower end. It hangs where the pedal of the manual car hangs.",
+   "how": "With no clutch pedal there is room for a wider pedal, which is easy to hit quickly. Pivot, rod to the booster and brake light switch are the same. The wide pedal is printed for 1990 to 1992 and taken over here, so it is probable. The width is estimated.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_booster_inrod",
+    "at_brake_pad",
+    "br_pedal_brake_spring",
+    "br_switch_stop",
+    "br_pedal_pivot_brake"
+   ],
+   "specs": [],
+   "anim": {
+    "k": "swing",
+    "on": "brake_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.41,
+     0.478,
+     0.718
+    ],
+    "deg": [
+     0,
+     15
+    ]
+   }
+  },
+  "at_brake_pad": {
+   "name": "Brake pedal rubber, wide",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_brake_pad"
+   ],
+   "what": "Wide rubber cover on the brake pedal.",
+   "how": "Its ribs keep a wet shoe from slipping off. It is pulled over the edge of the steel plate, without glue. Width and pattern are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_brake_pedal"
+   ],
+   "specs": [],
+   "fails": "A rubber worn smooth is slippery when wet.",
+   "ride": "at_brake_pedal"
+  },
+  "at_clutch_hole_cover": {
+   "name": "Cover of the clutch hole",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_clutch",
+    "br_pedal_clutch_pad",
+    "br_pedal_clutch_spring",
+    "br_pedal_pivot_clutch",
+    "br_pedal_bracket_clutch",
+    "br_switch_clutch",
+    "br_switch_interlock",
+    "el_p_sw_clutch",
+    "el_p_interlock"
+   ],
+   "what": "Small plate with a gasket over the hole in the bulkhead where the manual car has its clutch master cylinder.",
+   "how": "The automatic has no clutch pedal. The body is the same, so the hole is closed from the engine side. Otherwise water, noise and fumes would come in. The plate is printed for 1990 to 1992; here it is assumed.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_bulkhead"
+   ],
+   "specs": []
+  },
+  "at_w_sol12": {
+   "name": "Solenoid A wire, blue with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a yellow stripe.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol12",
+   "color": "L/Y",
+   "from": "Gearbox computer 2E",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol23": {
+   "name": "Solenoid B wire, orange",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, orange.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "O",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol23",
+   "color": "O",
+   "from": "Gearbox computer 2G",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol34": {
+   "name": "Solenoid C wire, blue",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol34",
+   "color": "L",
+   "from": "Gearbox computer 2I",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol32": {
+   "name": "Solenoid 3-2 wire, blue with an orange stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with an orange stripe.",
+   "how": "Through it the computer times the change down from third to second.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/O",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol32",
+   "color": "L/O",
+   "from": "Gearbox computer 2M",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_lockup": {
+   "name": "Lock-up solenoid wire, yellow with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a black stripe.",
+   "how": "Through it the computer closes the lock-up clutch of the converter.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_lock"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lockup",
+   "color": "Y/B",
+   "from": "Gearbox computer 2K",
+   "to": "Lock-up solenoid"
+  },
+  "at_w_turb1": {
+   "name": "Turbine sensor wire, yellow with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a green stripe.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_turb1",
+   "color": "Y/G",
+   "from": "Gearbox computer 2J",
+   "to": "Turbine speed sensor"
+  },
+  "at_w_turb2": {
+   "name": "Turbine sensor wire, yellow with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a blue stripe.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_turb2",
+   "color": "Y/L",
+   "from": "Gearbox computer 2L",
+   "to": "Turbine speed sensor"
+  },
+  "at_w_temp": {
+   "name": "Oil temperature wire, green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The resistance of the sensor falls as the oil gets warm; the computer reads it here.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_temp"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_temp",
+   "color": "G",
+   "from": "Gearbox computer 1G",
+   "to": "Oil temperature sensor"
+  },
+  "at_w_rng_d": {
+   "name": "Lever position wire D, yellow",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow.",
+   "how": "It carries battery voltage while the lever stands in D. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_d",
+   "color": "Y",
+   "from": "Gearbox computer 2D",
+   "to": "Inhibitor switch"
+  },
+  "at_w_rng_s": {
+   "name": "Lever position wire S, yellow with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a red stripe.",
+   "how": "It carries battery voltage while the lever stands in S. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_s",
+   "color": "Y/R",
+   "from": "Gearbox computer 2F",
+   "to": "Inhibitor switch"
+  },
+  "at_w_rng_l": {
+   "name": "Lever position wire L, yellow with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a white stripe.",
+   "how": "It carries battery voltage while the lever stands in L. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_l",
+   "color": "Y/W",
+   "from": "Gearbox computer 2H",
+   "to": "Inhibitor switch"
+  },
+  "at_w_button": {
+   "name": "HOLD button wire, blue with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "The button on the lever holds the gear through this wire: it connects it to ground.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_button",
+   "color": "L/B",
+   "from": "Gearbox computer 1H",
+   "to": "HOLD button"
+  },
+  "at_w_button_gnd": {
+   "name": "Ground of the HOLD button, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back from the button to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_button_gnd",
+   "color": "B",
+   "from": "HOLD button",
+   "to": "ground"
+  },
+  "at_w_start_in": {
+   "name": "Start wire from the key, black with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "From the key. The switch lets the current through to the starter only in P and N, so the engine cannot be started in a gear. From there it runs on inside the harness that every car has.",
+   "for": [
+    "el_w_st_to_interlock",
+    "el_w_sts_to_interlock"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_start_in",
+   "color": "B/L",
+   "from": "Inhibitor switch",
+   "to": "Ignition switch, START"
+  },
+  "at_w_start": {
+   "name": "Start wire to the starter, black with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a red stripe.",
+   "how": "The starter’s signal, after the switch. It joins the starter’s wire in the engine harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_start",
+   "color": "B/R",
+   "from": "Inhibitor switch",
+   "to": "Starter"
+  },
+  "at_w_rng_feed": {
+   "name": "Supply of the lever switch, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on; the switch passes it on to one of its contacts. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_feed",
+   "color": "B/Y",
+   "from": "Inhibitor switch",
+   "to": "METER fuse"
+  },
+  "at_w_rev": {
+   "name": "Reversing light wire, red with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a green stripe.",
+   "how": "It carries battery voltage while the lever stands in R. It joins the wire of the reversing lights in the gearbox harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rev",
+   "color": "R/G",
+   "from": "Inhibitor switch",
+   "to": "Reversing lights"
+  },
+  "at_w_lock_brake": {
+   "name": "Brake signal for the shift lock, green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The shift lock lets the lever leave P only while this wire says that the brake is pressed. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_brake",
+   "color": "G",
+   "from": "Shift lock",
+   "to": "Brake light switch"
+  },
+  "at_w_lock_feed": {
+   "name": "Supply of the shift lock, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_feed",
+   "color": "B/Y",
+   "from": "Shift lock",
+   "to": "METER fuse"
+  },
+  "at_w_lock_stop": {
+   "name": "Supply of the shift lock, white with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It comes from the STOP fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_stop",
+   "color": "W/G",
+   "from": "Shift lock",
+   "to": "STOP fuse"
+  },
+  "at_w_lock_gnd": {
+   "name": "Ground of the shift lock, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_gnd",
+   "color": "B",
+   "from": "Shift lock",
+   "to": "Ground"
+  },
+  "at_w_key_lock": {
+   "name": "Wire between key unit and shift lock, light green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green.",
+   "how": "It tells the key unit whether the lever stands in P. Only then the key can be taken out.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_lock",
+   "color": "LG",
+   "from": "Key interlock unit M",
+   "to": "Shift lock"
+  },
+  "at_w_key_sol": {
+   "name": "Key solenoid wire, blue with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "The unit pulls the solenoid at the ignition lock through this wire.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_sol",
+   "color": "L/W",
+   "from": "Key interlock unit A",
+   "to": "Key solenoid"
+  },
+  "at_w_key_sol_feed": {
+   "name": "Supply of the key solenoid, white with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It is always live. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_sol_feed",
+   "color": "W/G",
+   "from": "Key solenoid",
+   "to": "STOP fuse"
+  },
+  "at_w_key_e": {
+   "name": "Key interlock unit, place E, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It goes to the resistor of the key solenoid. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_e",
+   "color": "L/R",
+   "from": "Key interlock unit E",
+   "to": "Resistor of the key solenoid"
+  },
+  "at_w_key_i": {
+   "name": "Key interlock unit, place I, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "It goes to the ground. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_i",
+   "color": "B",
+   "from": "Key interlock unit I",
+   "to": "Ground"
+  },
+  "at_w_key_q": {
+   "name": "Key interlock unit, place Q, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It goes to the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_q",
+   "color": "B/Y",
+   "from": "Key interlock unit Q",
+   "to": "METER fuse"
+  },
+  "at_w_key_s": {
+   "name": "Key interlock unit, place S, blue with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "It goes to the CIGAR fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_s",
+   "color": "L/B",
+   "from": "Key interlock unit S",
+   "to": "CIGAR fuse"
+  },
+  "at_w_c_1b": {
+   "name": "Gearbox computer, place 1B, blue with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a green stripe.",
+   "how": "It leads to the HOLD lamp in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1b",
+   "color": "L/G",
+   "from": "Gearbox computer 1B",
+   "to": "HOLD lamp in the cluster"
+  },
+  "at_w_c_1c": {
+   "name": "Gearbox computer, place 1C, green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "It leads to the engine computer, place 1R. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1c",
+   "color": "G",
+   "from": "Gearbox computer 1C",
+   "to": "Engine computer 1R"
+  },
+  "at_w_c_1d": {
+   "name": "Gearbox computer, place 1D, brown with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, brown with a white stripe.",
+   "how": "It leads to the engine computer, place 1L. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "BR/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1d",
+   "color": "BR/W",
+   "from": "Gearbox computer 1D",
+   "to": "Engine computer 1L"
+  },
+  "at_w_c_1e": {
+   "name": "Gearbox computer, place 1E, green with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a blue stripe.",
+   "how": "It leads to the engine computer, place 1T. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1e",
+   "color": "G/L",
+   "from": "Gearbox computer 1E",
+   "to": "Engine computer 1T"
+  },
+  "at_w_c_1k": {
+   "name": "Gearbox computer, place 1K, blue with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "It leads to the engine computer, place 4Y. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1k",
+   "color": "L/W",
+   "from": "Gearbox computer 1K",
+   "to": "Engine computer 4Y"
+  },
+  "at_w_c_1m": {
+   "name": "Gearbox computer, place 1M, light green with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a black stripe.",
+   "how": "It leads to the cruise control unit. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1m",
+   "color": "LG/B",
+   "from": "Gearbox computer 1M",
+   "to": "Cruise control unit"
+  },
+  "at_w_c_1n": {
+   "name": "Gearbox computer, place 1N, white",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white.",
+   "how": "It leads to the engine computer, place 4F. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1n",
+   "color": "W",
+   "from": "Gearbox computer 1N",
+   "to": "Engine computer 4F"
+  },
+  "at_w_c_1o": {
+   "name": "Gearbox computer, place 1O, red",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red.",
+   "how": "It leads to the engine computer, place 3L and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1o",
+   "color": "R",
+   "from": "Gearbox computer 1O",
+   "to": "Engine computer 3L, throttle sensor"
+  },
+  "at_w_c_1p": {
+   "name": "Gearbox computer, place 1P, green with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a red stripe.",
+   "how": "It leads to the speed sensor in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1p",
+   "color": "G/R",
+   "from": "Gearbox computer 1P",
+   "to": "Speed sensor in the cluster"
+  },
+  "at_w_c_2a": {
+   "name": "Gearbox computer, place 2A, light green with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a white stripe.",
+   "how": "It leads to the engine computer, place 3I and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2a",
+   "color": "LG/W",
+   "from": "Gearbox computer 2A",
+   "to": "Engine computer 3I, throttle sensor"
+  },
+  "at_w_c_2b": {
+   "name": "Gearbox computer, place 2B, black with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "It comes from the ignition switch, START. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2b",
+   "color": "B/L",
+   "from": "Gearbox computer 2B",
+   "to": "Ignition switch, START"
+  },
+  "at_w_c_2o": {
+   "name": "Gearbox computer, place 2O, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It comes from the ROOM fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2o",
+   "color": "L/R",
+   "from": "Gearbox computer 2O",
+   "to": "ROOM fuse"
+  },
+  "at_w_c_2p": {
+   "name": "Gearbox computer, place 2P, black with a light green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a light green stripe.",
+   "how": "It is the way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/LG",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2p",
+   "color": "B/LG",
+   "from": "Gearbox computer 2P",
+   "to": "Ground"
+  },
+  "at_w_c_2q": {
+   "name": "Gearbox computer, place 2Q, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2q",
+   "color": "B/Y",
+   "from": "Gearbox computer 2Q",
+   "to": "METER fuse"
+  },
+  "at_w_c_2t": {
+   "name": "Gearbox computer, place 2T, red with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a black stripe.",
+   "how": "It leads to the engine computer, place 3F and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2t",
+   "color": "R/B",
+   "from": "Gearbox computer 2T",
+   "to": "Engine computer 3F, throttle sensor"
+  },
+  "at_p_turb": {
+   "name": "Plug of the turbine sensor",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a green stripe, yellow with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -0.821,
+    -0.571
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_turbine_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_sol": {
+   "name": "Plug of the solenoids",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a yellow stripe, orange, blue, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_solenoid_plug"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "4",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_lock": {
+   "name": "Plug of the lock-up solenoid",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_box_plugs"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_rng": {
+   "name": "Plug of the lever switch",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow, yellow with a red stripe, yellow with a white stripe, black with a blue stripe, black with a red stripe, black with a yellow stripe, red with a green stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_sw_neutral",
+    "el_p_sw_neutral",
+    "el_w_g6_to_sw_neutral",
+    "el_w_p1l_to_sw_neutral",
+    "el_branch_to_sw_bup",
+    "el_p_sw_bup",
+    "el_w_bup_to_sw_bup",
+    "el_w_met_to_sw_bup"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "7",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_temp": {
+   "name": "Plug of the oil temperature sensor",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: green. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_temp_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_tcm1": {
+   "name": "First plug of the gearbox computer",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: green, blue with a black stripe, blue with a green stripe, green, brown with a white stripe, green with a blue stripe, blue with a white stripe, light green with a black stripe, white, red, green with a red stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "for": [
+    "el_w_g2_to_sw_clutch",
+    "el_w_p1l_to_sw_clutch"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "11",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_tcm2": {
+   "name": "Second plug of the gearbox computer",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a yellow stripe, orange, blue, blue with an orange stripe, yellow with a black stripe, yellow with a green stripe, yellow with a blue stripe, yellow, yellow with a red stripe, yellow with a white stripe, light green with a white stripe, black with a blue stripe, blue with a red stripe, black with a light green stripe, black with a yellow stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "16",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_key": {
+   "name": "Plug of the key interlock unit",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: light green, blue with a white stripe, blue with a red stripe, black, black with a yellow stripe, blue with a black stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_unit"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "6",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_ksol": {
+   "name": "Plug of the key solenoid",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a white stripe, white with a green stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_solenoid"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_sel": {
+   "name": "Plug at the lever",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a black stripe, black, green, black with a yellow stripe, white with a green stripe, black, light green. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "7",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_loom_box": {
+   "name": "Harness of the automatic gearbox",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the gearbox along the engine harness, through the right rubber ring in the firewall and behind the dash to its left end. In the ring it runs inside the front harness.",
+   "how": "It holds 14 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_sol12"
+   ]
+  },
+  "at_loom_leads": {
+   "name": "Leads to the plugs of the gearbox",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. The short leads that fan out to the plugs on the gearbox.",
+   "how": "It holds 15 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_w_turb1"
+   ]
+  },
+  "at_loom_computer": {
+   "name": "Harness of the gearbox computer",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. The last piece of the harness, to the two plugs of the computer.",
+   "how": "It holds 27 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_sol12"
+   ]
+  },
+  "at_loom_lever": {
+   "name": "Harness of the lever",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the lever under the console and behind the dash to its left end.",
+   "how": "It holds 7 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_button"
+   ]
+  },
+  "at_loom_key": {
+   "name": "Harness of the key interlock",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. The leads to the unit and to the solenoid at the ignition lock.",
+   "how": "It holds 7 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_key_lock"
+   ]
+  },
+  "at_loom_bands": {
+   "name": "Bands of tape",
+   "group": "Automatic: harness covers",
+   "what": "Bands of tape that hold the harness of the automatic gearbox to the harness beside it.",
+   "how": "In the car with the automatic all these wires run in one harness. Here the added ones lie beside it, so that one can see which they are.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_loom_box"
+   ]
+  }
+ }
+}

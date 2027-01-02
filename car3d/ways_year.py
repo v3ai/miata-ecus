@@ -130,7 +130,7 @@ def build(parts, systems, O, to, work, near=(), pairs=None, say=print):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'work': helper(*sys.argv[2:4]); sys.exit()
-    P = json.load(open(os.environ.get('CAR_PARTS') or D + '/../viewer/car/parts.json')); A, marks = meshes(P['parts'], P['systems'], os.environ['CAR_OUT']); keep = [k for k, p in enumerate(P['parts']) if not p['i'].startswith('op_')]
+    P = json.load(open(os.environ.get('CAR_PARTS') or D + '/../viewer/car/parts.json')); A, marks = meshes(P['parts'], P['systems'], os.environ['CAR_OUT']); keep = [k for k, p in enumerate(P['parts']) if not p['i'].startswith(('op_', 'at_'))]
     import ways_year as Y; Y.Known.pairs = Y.Pairs(os.environ.get('CAR_PAIRS')); w = Y.Known([P['parts'][k] for k in keep], P['systems'], [A[k] for k in keep]); w.pairs.save(); s = ways.Store(sys.argv[2], [marks[k] for k in keep]); S = ways.Sort(w); T = [t for t in ways.Sides(w, s).tasks([np.where(S.to == k)[0].tolist() for k in range(len(S.unit))]) if os.path.exists(s.file('flat', t)) and not all(w.P[i]['g'].startswith('Wiring:') for i in t)]; n = int(sys.argv[3]) if len(sys.argv) > 3 else 12; good = 0; T = T[::max(1, len(T) // n)][:n]
     for t in T:
         z = time.time(); old, a = s.get('flat', t, None); new, b = ways.inner(w, t, ways.Store(None, s.marks), ''); same = json.dumps([old, a], default=lambda x: np.asarray(x).tolist()) == json.dumps([new, b], default=lambda x: np.asarray(x).tolist()); good += same; print(f"{w.P[t[0]]['i']} and {len(t) - 1} others: {'same' if same else 'DIFFERENT'}, {time.time() - z:.0f} s", flush=True)

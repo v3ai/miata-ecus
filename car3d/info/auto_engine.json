@@ -1,0 +1,443 @@
+{
+ "parts": {
+  "at_drive_plate": {
+   "name": "Drive plate",
+   "group": "Drive plate",
+   "for": [
+    "bk_flywheel",
+    "bk_ring_gear"
+   ],
+   "what": "Thin steel plate with a toothed ring on its edge, bolted to the rear end of the crankshaft.",
+   "how": "It takes the place of the flywheel. The heavy, oil-filled torque converter behind it does the work of the flywheel’s mass, so the plate only has to pass the turning force on. It is thin on purpose: it gives a little when the converter swells under pressure. The starter’s pinion turns the engine at the toothed ring. The bolt circles are known; thickness, windows and bends of the plate are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate_bolts",
+    "at_drive_adapter",
+    "at_backing_plate"
+   ],
+   "specs": [
+    [
+     "Converter bolt circle",
+     "235 mm, 4 studs",
+     "converter rebuilders"
+    ],
+    [
+     "Out of true, at most",
+     "0.5 mm",
+     "Nissan manual of the sister gearbox"
+    ]
+   ],
+   "fails": "A cracked plate knocks at idle, much like a worn engine bearing."
+  },
+  "at_drive_plate_bolts": {
+   "name": "Drive plate bolts and nuts",
+   "group": "Drive plate",
+   "for": [
+    "bk_flywheel_bolts"
+   ],
+   "what": "Six bolts into the crankshaft and four nuts on the studs of the converter.",
+   "how": "The bolts carry the full torque of the engine; their threads need sealant, because the holes reach into the oil. The nuts sit on the engine’s side of the plate. With the gearbox in place they are reached one after the other, turning the engine by hand between them. The length of the bolts is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "at_drive_plate",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Converter nuts",
+     "37 to 54 N·m",
+     "repair manual 1993 to 1997"
+    ],
+    [
+     "Crankshaft bolts",
+     "6",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_drive_adapter": {
+   "name": "Drive plate adapter",
+   "group": "Drive plate",
+   "for": [
+    "bk_pilot_bearing"
+   ],
+   "what": "Small stepped steel bush in the middle of the drive plate.",
+   "how": "It sits in the recess at the end of the crankshaft. The round nose of the converter slides into it, so crankshaft, plate and converter turn about one line. No bearing is needed here: nose and crankshaft always turn together. Its steps and its length are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 10,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Nose of the converter",
+     "21 mm",
+     "converter rebuilders"
+    ]
+   ]
+  },
+  "at_backing_plate": {
+   "name": "Backing plate",
+   "group": "Drive plate",
+   "for": [],
+   "what": "Round steel disc with six holes between the drive plate and the heads of its bolts.",
+   "how": "It spreads the pressure of the six bolts, so the thin drive plate does not tear at the holes. Its size is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "at_drive_plate",
+    "at_drive_plate_bolts"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "FT31-19-063",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_radiator": {
+   "name": "Oil cooler in the radiator",
+   "group": "Oil cooler",
+   "for": [],
+   "what": "Brass tube inside the radiator’s lower tank, with two nipples for the hoses of the automatic gearbox.",
+   "how": "The converter heats its oil whenever it slips. The pump of the gearbox sends the oil through this tube, and the coolant round it takes the heat away. On a cold morning it works the other way round and warms the oil. Length and thickness of the tube and the exact place of the nipples are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "co_rad_tank_bottom"
+   ],
+   "specs": [
+    [
+     "Place",
+     "in the radiator’s tank",
+     "Mazda 1999 manual, parts catalogue 1992"
+    ]
+   ],
+   "fails": "If the tube leaks, oil and coolant mix. Pink, milky oil in the gearbox means a new radiator and soon a new gearbox."
+  },
+  "at_cooler_pipe_f": {
+   "name": "Oil pipe, front fitting",
+   "group": "Oil cooler",
+   "what": "Steel pipe along the right side of the engine, over the converter housing and down to the front fitting on the left of the gearbox.",
+   "how": "The pump in the gearbox drives the oil all the time the engine runs. One pipe takes it to the cooler in the radiator, the other brings it back. Which of the two fittings is the way out is not settled here. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_r"
+   ],
+   "fails": "Rust through at the clamps: red oil under the car, and the gearbox soon slips."
+  },
+  "at_cooler_pipe_r": {
+   "name": "Oil pipe, rear fitting",
+   "group": "Oil cooler",
+   "what": "Second steel pipe, just below the first one, to the rear fitting.",
+   "how": "It runs beside the other pipe all the way. Both end in an eye with a hollow bolt: the oil goes through the bolt into the gearbox, sealed by a soft washer on each side. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_f"
+   ],
+   "specs": [
+    [
+     "Washers",
+     "14 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_cooler_hoses": {
+   "name": "Oil cooler hoses",
+   "group": "Oil cooler",
+   "what": "Two short rubber hoses between the radiator and the steel pipes.",
+   "how": "The engine shakes on its rubber mounts and the radiator does not. The hoses take up that movement. They must be made for hot oil; water hose swells and bursts. Their length is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_radiator",
+    "at_cooler_clips",
+    "at_cooler_pipe_f",
+    "at_cooler_pipe_r"
+   ],
+   "fails": "Old hoses harden, and oil drips at the clips."
+  },
+  "at_cooler_clips": {
+   "name": "Hose clips",
+   "group": "Oil cooler",
+   "what": "Four spring clips on the oil hoses.",
+   "how": "A spring clip follows the rubber as it gets warm and cold, so it keeps the same grip. Press the two ears together with pliers to open it. The shape of the clips is an estimate.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses"
+   ],
+   "specs": [
+    [
+     "Size",
+     "16 mm",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_cooler_brackets": {
+   "name": "Pipe clamps",
+   "group": "Oil cooler",
+   "what": "Two blocks that hold both pipes side by side, each with a small plate and one bolt, and their brackets.",
+   "how": "They keep the pipes from rattling against the engine and against each other. Loose pipes crack where they are bent. Where they are bolted to the engine is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_pipe_f",
+    "at_cooler_pipe_r"
+   ],
+   "specs": [
+    [
+     "Bolts",
+     "M6 x 25",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_filler_tube": {
+   "name": "Filler tube",
+   "group": "Filling and checking",
+   "what": "Tube in two pieces from the gearbox up to the firewall, behind the intake manifold.",
+   "how": "New oil goes in here from the top, with a long funnel. The lower piece is bolted to the gearbox, the upper piece is pushed into it with a sealing ring. The exact course of the tube and the places of its brackets are estimates.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_dipstick"
+   ],
+   "specs": [
+    [
+     "Oil, dry gearbox",
+     "6.7 l",
+     "repair manual 1990 to 1997"
+    ],
+    [
+     "Oil type",
+     "M-III or Dexron II",
+     "repair manual 1990 to 1997"
+    ],
+    [
+     "Bolts",
+     "M6 x 12",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_dipstick": {
+   "name": "Gearbox dipstick",
+   "group": "Filling and checking",
+   "what": "Long thin wire with a plug on top, in the filler tube. The engine has its own dipstick on the other side.",
+   "how": "It shows how much oil is in the gearbox. Check it warm, with the engine idling and the lever in P: then converter and pipes are full, as in driving. Its length follows the drawn tube and is an estimate.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_filler_tube"
+   ],
+   "fails": "Brown oil with a burnt smell means worn clutches inside."
+  },
+  "at_starter": {
+   "name": "Starter of the automatic",
+   "group": "Starter",
+   "for": [
+    "co_st_yoke",
+    "co_st_cover",
+    "co_st_bolts",
+    "co_st_housing",
+    "co_st_sol_case",
+    "co_st_sol_coils",
+    "co_st_plunger",
+    "co_st_sol_spring",
+    "co_st_contact",
+    "co_st_sol_cap",
+    "co_st_motor_lead"
+   ],
+   "what": "Starter with a reduction gear, used from 1994 to 1997 with the automatic gearbox only.",
+   "how": "It does the same job as the starter of the manual car, but a small, fast motor turns the pinion through a gear. That gives more pull for the same size. The drawn size is that of the manual car’s starter, so length and outline are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "starter"
+   ],
+   "with": [
+    "at_starter_motor",
+    "at_starter_gears",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Power",
+     "1.4 kW",
+     "starter rebuilder"
+    ],
+    [
+     "Bolts",
+     "37 to 52 N·m",
+     "repair manual 1994"
+    ]
+   ]
+  },
+  "at_starter_motor": {
+   "name": "Starter motor, inside",
+   "group": "Starter",
+   "for": [
+    "co_st_poles",
+    "co_st_field",
+    "co_st_armature",
+    "co_st_bushes",
+    "co_st_brushholder",
+    "co_st_brushes",
+    "co_st_brush_springs"
+   ],
+   "what": "Armature with its commutator between permanent magnets, and the brushes.",
+   "how": "The field comes from magnets and not from coils as in the manual car’s starter. All the current goes through the armature. The sizes of the magnets and the armature are estimates.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_starter",
+    "at_starter_gears"
+   ],
+   "specs": [
+    [
+     "Commutator, smallest",
+     "30.8 mm",
+     "repair manual 1994"
+    ],
+    [
+     "Brushes new / shortest",
+     "17.5 / 12.0 mm",
+     "repair manual 1994"
+    ]
+   ],
+   "fails": "Worn brushes: the starter only clicks."
+  },
+  "at_starter_gears": {
+   "name": "Planetary gear and pinion",
+   "group": "Starter",
+   "for": [
+    "co_st_clutch",
+    "co_st_rollers",
+    "co_st_pinion",
+    "co_st_stop",
+    "co_st_fork"
+   ],
+   "what": "Three small gears inside a fixed toothed ring, then the shaft with the one-way clutch and the pinion.",
+   "how": "The armature’s small gear drives the three planets, and they roll round inside the ring. Their carrier turns more slowly than the armature, with more force. The fork pushes the pinion into the teeth of the drive plate. The number of teeth of the planetary gear is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_starter",
+    "at_starter_motor",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Pinion",
+     "8 teeth",
+     "starter rebuilder"
+    ],
+    [
+     "Gap to its stop",
+     "0.5 to 2.0 mm",
+     "repair manual 1994"
+    ]
+   ]
+  }
+ }
+}

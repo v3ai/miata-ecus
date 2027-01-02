@@ -1,0 +1,2220 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "parts": {
+  "at_manual_valve": {
+   "name": "Manual valve",
+   "group": "Automatic: oil control",
+   "what": "A sliding valve that the gear lever moves.",
+   "how": "It sends the main oil pressure to forwards, reverse or nowhere. In N both ways are closed, and all clutches of the main gears open.",
+   "with": [
+    "at_valve_lower",
+    "at_detent_pin"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "selector",
+    "by": [
+     0,
+     0.0318,
+     0
+    ]
+   }
+  },
+  "at_governor": {
+   "name": "Governor",
+   "group": "Automatic: oil control",
+   "what": "A weight with two valves that turns with the output shaft.",
+   "how": "The faster the car goes, the harder the valves are flung outwards, and the more oil pressure they let through. This pressure tells the valve body how fast the car is, without any wire.",
+   "with": [
+    "at_governor_valves",
+    "at_distributor",
+    "at_governor_tube"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_valves": {
+   "name": "Governor valves",
+   "group": "Automatic: oil control",
+   "what": "The two small sliding valves in the governor, each with a spring.",
+   "how": "One works at low speed, the other takes over above it. So the pressure rises evenly from walking pace to top speed.",
+   "specs": [
+    [
+     "Springs, free length",
+     "21.8 and 26.7 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_governor"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_bolts": {
+   "name": "Governor bolts",
+   "group": "Automatic: oil control",
+   "what": "The bolts that hold the governor to the oil distributor.",
+   "how": "They also seal the joint with the oil channels between both pieces.",
+   "with": [
+    "at_governor",
+    "at_distributor"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_tube": {
+   "name": "Governor tube",
+   "group": "Automatic: oil control",
+   "what": "A thin steel pipe along the left side of the gearbox.",
+   "how": "It takes the oil pressure of the governor from the rear end to the valve body. Mazda’s instructions have it taken off first of all.",
+   "with": [
+    "at_governor",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_vacuum_unit": {
+   "name": "Vacuum unit",
+   "group": "Automatic: oil control",
+   "what": "A small metal can with a hose connection, low on the left side.",
+   "how": "A thin hose brings the suction of the intake pipe. Much suction means the driver is asking for little: the gearbox changes up early and softly. With the pedal down the suction goes, the pressure rises and the changes come later and firmer. The exact place is estimated.",
+   "fails": "A leaking diaphragm lets the engine suck in gearbox oil: blue smoke and hard changes.",
+   "with": [
+    "at_vacuum_rod",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_vacuum_rod": {
+   "name": "Rod of the vacuum unit",
+   "group": "Automatic: oil control",
+   "what": "A thin rod from the vacuum unit to a valve in the valve body.",
+   "how": "It passes on the movement of the diaphragm. Rods of different length set the pressure.",
+   "with": [
+    "at_vacuum_unit",
+    "at_valve_upper"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "at_sol_kickdown": {
+   "name": "Kickdown solenoid",
+   "group": "Automatic: oil control",
+   "what": "An electric valve low on the left side, behind the vacuum unit.",
+   "how": "With the pedal almost at the floor a switch gives it current. It lets pressure at the shift valves, and the gearbox goes down a gear for more pull. The exact place is estimated.",
+   "specs": [
+    [
+     "Switch closes at",
+     "7/8 of the pedal",
+     "repair manual 1993-97"
+    ]
+   ],
+   "with": [
+    "at_valve_upper",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_sol_od_cancel": {
+   "name": "Overdrive solenoid",
+   "group": "Automatic: oil control",
+   "what": "The largest electric valve, on the left where the two cases meet.",
+   "how": "With current it closes the way to fourth gear. That happens with the O/D OFF button, with a cold engine and when the pedal goes far down. The exact place is estimated.",
+   "specs": [
+    [
+     "Fourth goes out at",
+     "6/8 of the pedal",
+     "repair manual 1993-97"
+    ]
+   ],
+   "with": [
+    "at_od_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_oil_switch": {
+   "name": "Oil pressure switch",
+   "group": "Automatic: oil control",
+   "what": "A small switch on the left of the overdrive case.",
+   "how": "It tells the control unit when the pressure for fourth gear is there. The unit allows the lock-up clutch only then. The exact place is estimated.",
+   "with": [
+    "at_od_case",
+    "at_sol_lockup"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_plug_bracket": {
+   "name": "Bracket for the plugs",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A steel plate on the right side of the overdrive case.",
+   "how": "It carries the plugs of the gearbox in one place, six of them one above the other. They can be pulled apart there from below, without touching the parts themselves. Before the oil pan can come off the cables must be free. Mazda’s drawings show it on this side; its exact place is estimated.",
+   "with": [
+    "at_od_case",
+    "at_box_plugs"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.4,
+   "sure": "estimate"
+  },
+  "at_box_plugs": {
+   "name": "Plugs of the gearbox",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "Six small plugs one above the other on the right of the gearbox.",
+   "how": "Here the gearbox’s own cables meet the wires of the car. To take the gearbox out, a mechanic pulls them apart and leaves every sensor and valve in its place. That the plugs sit on the right side is probable, their exact place is estimated. Four of them belong to the kickdown, overdrive and lock-up solenoids and the oil pressure switch. The other two are most likely for the lever switch.",
+   "fails": "Water or oil in a plug: wrong gears or no lock-up although all parts are good.",
+   "with": [
+    "at_plug_bracket",
+    "at_box_cables"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.2,
+   "sure": "estimate"
+  },
+  "at_sol_lockup": {
+   "name": "Lock-up solenoid",
+   "group": "Automatic: oil control",
+   "what": "A small electric valve at the lower left, right behind the bell housing.",
+   "how": "The small control unit gives it current in fourth gear above about 69 km/h. Then oil flows to the other side of the lock-up disc and presses it onto the cover. The exact place is estimated.",
+   "with": [
+    "at_conv_lockup",
+    "at_od_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_vacuum_pipe": {
+   "name": "Vacuum pipe",
+   "group": "Automatic: vacuum signal",
+   "what": "Thin steel pipe with a rubber hose at each end, from the intake manifold to the round vacuum unit on the left of the gearbox.",
+   "how": "It tells the gearbox how hard the engine works. With little throttle the vacuum is strong, the gears change early and softly. With the pedal far down the vacuum is gone, so the oil pressure rises and the gears change later and harder. From 1994 on a computer does this. The course of the pipe and the place where the hose leaves the manifold are estimates.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_vacuum_unit",
+    "in_manifold"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "BU55-19-910A",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "A split hose: late, hard shifts and a rough idle. If the vacuum unit leaks, the engine sucks gearbox oil and smokes white."
+  },
+  "at_lever_base": {
+   "name": "Selector base with guide plate",
+   "group": "Automatic: selector lever",
+   "for": [
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts"
+   ],
+   "what": "Painted steel plate on the tunnel, over the hole where the manual car has its lever boot. An arched plate stands on it, on the driver’s side, with a stepped window.",
+   "how": "Four bolts hold it in the tunnel, each through a rubber sleeve, so less gearbox noise comes up. The lever turns on a long bolt between its cheeks. A pin on the lever runs in the stepped window: the steps stop the lever until the button on the knob is pressed. The button is needed from P to R, R to P, N to R, D to 2 and 2 to 1. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_push_rod",
+    "at_shift_lock",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Gap between pin and window in P",
+     "0.89 to 0.99 mm in front, 0.51 to 0.61 mm behind",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in N, in front",
+     "0.61 to 0.71 mm",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in D, behind",
+     "1.50 to 1.60 mm",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ]
+  },
+  "at_lever": {
+   "name": "Selector lever",
+   "group": "Automatic: selector lever",
+   "for": [
+    "gb_lever",
+    "gb_lever_ring",
+    "gb_lever_damper"
+   ],
+   "what": "Steel tube that turns on a long bolt across the base. It replaces the gear lever of the manual car, which goes straight into the gearbox.",
+   "how": "It only swings forward and back: P in front, then R, N, D, 2 and 1. It does not touch the gearbox itself. Its lower end pushes a rod that turns the selector shaft on the gearbox. The swing of 33 degrees from P to 1 was read from Mazda’s drawing of 1990-94 and is an estimate; the letters of a selector from 2002 point to a little more.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_adjust_lever",
+    "at_push_rod",
+    "at_lever_cover",
+    "at_knob"
+   ],
+   "specs": [
+    [
+     "Swing, P to 1",
+     "33 degrees, estimated",
+     "read from a Mazda drawing"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     -0.016,
+     1.088,
+     0.45409
+    ],
+    "deg": [
+     0,
+     33
+    ]
+   }
+  },
+  "at_adjust_lever": {
+   "name": "Adjustment lever",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "The lower arm of the selector, on the passenger’s side. A lock nut holds it to the lever, its lower end carries the rod to the gearbox.",
+   "how": "To adjust: loosen the lock nut, put the lever and the gearbox both in P, tighten the nut. So lever and gearbox agree in every position. The lower end moves about 28 mm from P to 1. The way it bends outwards to the rod is estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_select_rod"
+   ],
+   "specs": [
+    [
+     "Lock nut",
+     "19 to 28 N·m",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ],
+   "fails": "Wrongly adjusted, the pointer and the gearbox do not agree. Then the engine may not start in P, or the car may roll in P.",
+   "ride": "at_lever"
+  },
+  "at_knob": {
+   "name": "Selector knob",
+   "group": "Automatic: selector lever",
+   "for": [
+    "ca_shift_knob"
+   ],
+   "what": "Black, soft T-shaped grip, set across the car, with the button that frees the lever in its left end.",
+   "how": "Two screws from the front hold it on the lever. The release button and the O/D OFF button are on the left end, within reach of the thumb. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob_button",
+    "at_od_switch",
+    "at_lever_cover"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-030A, later -030B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "ride": "at_lever"
+  },
+  "at_knob_button": {
+   "name": "Release button",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "Button in the left end of the knob.",
+   "how": "Pressing it pushes the rod in the lever down. It is needed to leave P, to go back to R or P, and to go from D down to 2 and from 2 to 1. It is not needed from R to N, between N and D, or back up to D.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0042,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00176,
+      0,
+      0
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00244,
+      0,
+      0
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00144,
+      0,
+      0
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00216,
+      0,
+      0
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_od_switch": {
+   "name": "O/D OFF button",
+   "group": "Automatic: selector lever",
+   "for": [],
+   "what": "Small push button on the left of the knob, below the release button.",
+   "how": "It switches the fourth gear, the overdrive, off and on again. Off is useful for hills: the gearbox then changes only between first, second and third. A lamp in the instruments shows O/D OFF while it is off.",
+   "off": [
+    0.2991,
+    0.66321,
+    -0.68607
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_computer",
+    "ca_lamp_hold"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-040A, -040B",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "ride": "at_knob",
+   "anim": {
+    "k": "slide",
+    "on": "at_button",
+    "by": [
+     -0.00045,
+     -0.00099,
+     0.00103
+    ]
+   }
+  },
+  "at_gate": {
+   "name": "Selector panel",
+   "group": "Automatic: gear indicator",
+   "for": [
+    "ca_shift_plate"
+   ],
+   "what": "Black panel in the console, in place of the boot frame: a slot for the lever, a window for the letters, and a small lid in front.",
+   "how": "Under the small lid is the emergency release. If the lever is stuck in P, for example with a flat battery, lift the lid and push down with a screwdriver. Then the lever can go to N and the car can be pushed. Shape after Mazda’s drawings, sizes estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate_slide",
+    "ca_console"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-64-350B, later -350C",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_indicator": {
+   "name": "Position letters",
+   "group": "Automatic: gear indicator",
+   "for": [],
+   "what": "White letters on a black strip, left of the slot, under a clear cover: P, R, N, D, 2, 1.",
+   "how": "P locks the gearbox, R is reverse, N is neutral, D uses all four gears. 2 keeps to second gear, 1 to first gear. The letters are only here: the instruments of this car do not repeat them. The letters 2 and 1 follow from a small drawing and the shift table of 1993, so they are probable.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_gate_slide",
+    "at_indicator_bulb"
+   ],
+   "specs": [
+    [
+     "Highest speed in 2",
+     "64 mph",
+     "Mazda owner’s book"
+    ],
+    [
+     "Highest speed in 1",
+     "36 mph",
+     "Mazda owner’s book"
+    ]
+   ]
+  },
+  "at_indicator_bulb": {
+   "name": "Indicator bulb",
+   "group": "Automatic: gear indicator",
+   "for": [],
+   "what": "Small bulb in a socket under the letters.",
+   "how": "It lights the letters from below when the lights are on. Its place under the panel is estimated. Its two wires share the plug of the shift lock.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate"
+   ],
+   "specs": [
+    [
+     "Part number, socket and cable",
+     "NA03-55-280A",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_shift_lock": {
+   "name": "Shift lock",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Black box on the selector base. Inside are a small motor, its end switch and relays.",
+   "how": "It keeps the lever in P until the ignition is on and the foot is on the brake. That way nobody moves off by accident. The signal comes from the brake light switch. It is there from the first cars of 1990. The size of the box is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock_pin",
+    "at_lever_base",
+    "at_p_switch",
+    "br_switch_stop"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-AT0A",
+     "Mazda parts catalogue 1992"
+    ],
+    [
+     "Fuses",
+     "METER 10 A and ROOM 10 A",
+     "Mazda workshop manual 1990"
+    ]
+   ],
+   "fails": "Lever stuck in P with the brake pressed: often the brake light switch or a fuse. The lid on the panel gives the emergency release."
+  },
+  "at_p_switch": {
+   "name": "P position switch",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Small switch at the front edge of the guide plate.",
+   "how": "It closes only when the lever is in P and the release button is out. It tells the shift lock that the lever is really in P. Its place in front of the window is in Mazda’s drawing of 1990-94.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_push_rod",
+    "at_shift_lock"
+   ],
+   "specs": []
+  },
+  "at_interlock_cable": {
+   "name": "Key interlock cable",
+   "group": "Automatic: shift lock and key interlock",
+   "for": [],
+   "what": "Cable from the selector to the ignition lock.",
+   "how": "The key can be turned to LOCK and pulled out only when the lever is in P. And with the key in LOCK the lever stays in P. From 1994 a magnet does this instead of the cable. The cable’s way behind the dash is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "ca_ignition_lock"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-46-300A, from January 1990 -300B",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_computer": {
+   "name": "Gearbox computer",
+   "group": "Automatic: gearbox computer",
+   "for": [],
+   "what": "Flat metal box behind the left end of the dash, apart from the engine computer.",
+   "how": "It switches the lock-up of the converter and the overdrive. The gear changes themselves are still made by oil pressure in the gearbox, so this computer has much less to do than the later ones. The place is Mazda’s, above the fuse box; size and exact position are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_od_switch",
+    "at_range_switch",
+    "at_kickdown_switch"
+   ],
+   "specs": [
+    [
+     "Plug",
+     "16 places, one plug",
+     "Mazda workshop manual 1990"
+    ]
+   ]
+  },
+  "at_brake_pedal": {
+   "name": "Brake pedal, wide",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_brake"
+   ],
+   "what": "Brake pedal with a wide plate at its lower end. It hangs where the pedal of the manual car hangs.",
+   "how": "With no clutch pedal there is room for a wider pedal, which is easy to hit quickly. Pivot, rod to the booster and brake light switch are the same. The width is estimated.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_booster_inrod",
+    "at_brake_pad",
+    "br_pedal_brake_spring",
+    "br_switch_stop",
+    "br_pedal_pivot_brake"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-43-030",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "brake_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.41,
+     0.478,
+     0.718
+    ],
+    "deg": [
+     0,
+     15
+    ]
+   }
+  },
+  "at_brake_pad": {
+   "name": "Brake pedal rubber, wide",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_brake_pad"
+   ],
+   "what": "Wide rubber cover on the brake pedal.",
+   "how": "Its ribs keep a wet shoe from slipping off. It is pulled over the edge of the steel plate, without glue. Width and pattern are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_brake_pedal"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "0268-43-028",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "A rubber worn smooth is slippery when wet.",
+   "ride": "at_brake_pedal"
+  },
+  "at_clutch_hole_cover": {
+   "name": "Cover of the clutch hole",
+   "group": "Automatic: pedals",
+   "for": [
+    "br_pedal_clutch",
+    "br_pedal_clutch_pad",
+    "br_pedal_clutch_spring",
+    "br_pedal_pivot_clutch",
+    "br_pedal_bracket_clutch",
+    "br_switch_clutch",
+    "br_switch_interlock",
+    "el_p_sw_clutch",
+    "el_p_interlock"
+   ],
+   "what": "Small plate with a gasket over the hole in the bulkhead where the manual car has its clutch master cylinder.",
+   "how": "The automatic has no clutch pedal. The body is the same, so the hole is closed from the engine side. Otherwise water, noise and fumes would come in. The plate is in the parts catalogue, its shape is estimated.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_bulkhead"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "NA03-43-090, gasket NA01-41-443",
+     "Mazda parts catalogue 1992"
+    ]
+   ]
+  },
+  "at_kickdown_switch": {
+   "name": "Kickdown switch",
+   "group": "Automatic: pedals",
+   "for": [],
+   "what": "Switch with two contacts beside the accelerator pedal, behind its upper arm.",
+   "how": "Near the end of the pedal’s way the arm presses the switch. The first contact closes at 3/4 of the way: the gearbox leaves fourth gear. The second closes at 7/8: a solenoid in the gearbox makes it change down further. From 1994 the throttle sensor does this. The switch is set by its two nuts.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_tip",
+    "br_pedal_throttle",
+    "br_pedal_throttle_mount",
+    "at_kickdown_relay"
+   ],
+   "specs": [
+    [
+     "First contact",
+     "3.5 to 4.5 mm in, at 3/4 of the pedal",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Second contact",
+     "6.0 to 6.5 mm in, at 7/8 of the pedal",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Plug",
+     "4 places",
+     "Mazda transmission manual 1990-94"
+    ],
+    [
+     "Part number",
+     "H118-66-470",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "Set too far away, the car does not change down when the pedal is on the floor."
+  },
+  "at_kickdown_tip": {
+   "name": "Kickdown switch plunger",
+   "group": "Automatic: pedals",
+   "for": [],
+   "what": "White plunger of the kickdown switch.",
+   "how": "The arm of the accelerator pedal touches it after about half of its way and pushes it in. The place was worked out from the two contact points that Mazda gives.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_switch",
+    "br_pedal_throttle"
+   ],
+   "specs": [],
+   "anim": {
+    "k": "slide",
+    "on": "throttle",
+    "by": [
+     0,
+     0.0085,
+     0
+    ],
+    "span": [
+     0.53,
+     1
+    ]
+   }
+  },
+  "at_kickdown_relay": {
+   "name": "Kickdown relay",
+   "group": "Automatic: pedals",
+   "for": [],
+   "what": "Small relay in the engine bay, behind the other relays on the left.",
+   "how": "It switches the current for the kickdown solenoid in the gearbox, when the kickdown switch at the pedal tells it to. Mazda’s drawing gives only the area, by the left front wheel arch; exact place, holder and size are estimated.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_switch",
+    "at_sol_kickdown",
+    "el_lid_relay"
+   ],
+   "specs": [
+    [
+     "Plug",
+     "4 places",
+     "Mazda workshop manual 1990"
+    ]
+   ]
+  },
+  "at_w_oil": {
+   "name": "Oil pressure switch wire, blue with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "It tells the computer whether there is oil pressure at the overdrive clutch.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_oil"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_oil",
+   "color": "L/W",
+   "from": "Gearbox computer 1F",
+   "to": "Oil pressure switch"
+  },
+  "at_w_od": {
+   "name": "Overdrive solenoid wire, blue with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a yellow stripe.",
+   "how": "Through it the computer switches the solenoid that cancels overdrive.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_od"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_od",
+   "color": "L/Y",
+   "from": "Gearbox computer 1K",
+   "to": "Overdrive solenoid"
+  },
+  "at_w_lockup": {
+   "name": "Lock-up solenoid wire, blue",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue.",
+   "how": "Through it the computer closes the lock-up clutch of the converter.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_lock"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lockup",
+   "color": "L",
+   "from": "Gearbox computer 1N",
+   "to": "Lock-up solenoid"
+  },
+  "at_w_od_feed": {
+   "name": "Supply of the overdrive solenoid, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_od"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_od_feed",
+   "color": "B/Y",
+   "from": "Overdrive solenoid",
+   "to": "METER fuse"
+  },
+  "at_w_lockup_feed": {
+   "name": "Supply of the lock-up solenoid, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_lock"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lockup_feed",
+   "color": "B/Y",
+   "from": "Lock-up solenoid",
+   "to": "METER fuse"
+  },
+  "at_w_kick": {
+   "name": "Kickdown solenoid wire, white with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a black stripe.",
+   "how": "The relay sends battery voltage through it when the accelerator is pressed almost to the floor.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_kdrel",
+    "at_p_kick"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kick",
+   "color": "W/B",
+   "from": "Kickdown relay",
+   "to": "Kickdown solenoid"
+  },
+  "at_w_kick_coil": {
+   "name": "Kickdown relay, computer side, blue with an orange stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with an orange stripe.",
+   "how": "The computer grounds this wire to pull the relay, which then feeds the kickdown solenoid.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_kdrel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/O",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kick_coil",
+   "color": "L/O",
+   "from": "Gearbox computer 1M",
+   "to": "Kickdown relay"
+  },
+  "at_w_kick_feed1": {
+   "name": "Supply of the kickdown relay, coil, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It feeds the coil of the relay. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_kdrel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kick_feed1",
+   "color": "B/Y",
+   "from": "Kickdown relay",
+   "to": "METER fuse"
+  },
+  "at_w_kick_feed2": {
+   "name": "Supply of the kickdown relay, contact, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It feeds the contact of the relay. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_kdrel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kick_feed2",
+   "color": "B/Y",
+   "from": "Kickdown relay",
+   "to": "METER fuse"
+  },
+  "at_w_kd_switch": {
+   "name": "Kickdown switch wire, black with an orange stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with an orange stripe.",
+   "how": "The contact closes at seven eighths of the pedal’s way; the computer then pulls the kickdown relay.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_kdsw"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/O",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kd_switch",
+   "color": "B/O",
+   "from": "Gearbox computer 1D",
+   "to": "Kickdown switch"
+  },
+  "at_w_kd_43": {
+   "name": "4-3 switch wire, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "The contact closes at three quarters of the pedal’s way; the gearbox then leaves overdrive.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_kdsw"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kd_43",
+   "color": "L/R",
+   "from": "Gearbox computer 1E",
+   "to": "Kickdown switch"
+  },
+  "at_w_kd_feed1": {
+   "name": "Supply of the kickdown switch, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It feeds the first contact of the switch. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_kdsw"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kd_feed1",
+   "color": "B/Y",
+   "from": "Kickdown switch",
+   "to": "METER fuse"
+  },
+  "at_w_kd_feed2": {
+   "name": "Supply of the 4-3 switch, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It feeds the second contact of the switch. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_kdsw"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_kd_feed2",
+   "color": "B/Y",
+   "from": "Kickdown switch",
+   "to": "METER fuse"
+  },
+  "at_w_button": {
+   "name": "O/D OFF button wire, blue with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "The button on the lever switches fourth gear off through this wire. The lamp in the instrument cluster hangs on it too.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_button",
+   "color": "L/B",
+   "from": "Gearbox computer 1C",
+   "to": "O/D OFF button"
+  },
+  "at_w_button_feed": {
+   "name": "Supply of the O/D OFF button, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_button_feed",
+   "color": "B/Y",
+   "from": "O/D OFF button",
+   "to": "METER fuse"
+  },
+  "at_w_bulb": {
+   "name": "Gate lamp wire, red",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red.",
+   "how": "It feeds the small lamp that lights the letters at the lever. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_bulb",
+   "color": "R",
+   "from": "Lamp at the lever",
+   "to": "dash harness"
+  },
+  "at_w_bulb_gnd": {
+   "name": "Gate lamp wire, second, red with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a black stripe.",
+   "how": "The way back from the small lamp at the lever. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_bulb_gnd",
+   "color": "R/B",
+   "from": "Lamp at the lever",
+   "to": "dash harness"
+  },
+  "at_w_start_in": {
+   "name": "Start wire from the key, black with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "From the key. The switch lets the current through to the starter only in P and N, so the engine cannot be started in a gear. From there it runs on inside the harness that every car has.",
+   "for": [
+    "el_w_st_to_interlock",
+    "el_w_sts_to_interlock"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_start_in",
+   "color": "B/L",
+   "from": "Inhibitor switch",
+   "to": "Ignition switch, START"
+  },
+  "at_w_start": {
+   "name": "Start wire to the starter, black with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a red stripe.",
+   "how": "The starter’s signal, after the switch. It joins the starter’s wire in the engine harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/R",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_start",
+   "color": "B/R",
+   "from": "Inhibitor switch",
+   "to": "Starter"
+  },
+  "at_w_rng_feed": {
+   "name": "Supply of the lever switch, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on; the switch passes it on to one of its contacts. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_rng_feed",
+   "color": "B/Y",
+   "from": "Inhibitor switch",
+   "to": "METER fuse"
+  },
+  "at_w_rev": {
+   "name": "Reversing light wire, red with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a green stripe.",
+   "how": "It carries battery voltage while the lever stands in R. It joins the wire of the reversing lights in the gearbox harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/G",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_rev",
+   "color": "R/G",
+   "from": "Inhibitor switch",
+   "to": "Reversing lights"
+  },
+  "at_w_lock_brake": {
+   "name": "Brake signal for the shift lock, green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The shift lock lets the lever leave P only while this wire says that the brake is pressed. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lock_brake",
+   "color": "G",
+   "from": "Shift lock",
+   "to": "Brake light switch"
+  },
+  "at_w_lock_gnd": {
+   "name": "Ground of the shift lock, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lock_gnd",
+   "color": "B",
+   "from": "Shift lock",
+   "to": "Ground"
+  },
+  "at_w_lock_feed": {
+   "name": "Supply of the shift lock, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lock_feed",
+   "color": "B/Y",
+   "from": "Shift lock",
+   "to": "METER fuse"
+  },
+  "at_w_lock_room": {
+   "name": "Supply of the shift lock, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It comes from the ROOM fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_lock_room",
+   "color": "L/R",
+   "from": "Shift lock",
+   "to": "ROOM fuse"
+  },
+  "at_w_c_1a": {
+   "name": "Gearbox computer, place 1A, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_c_1a",
+   "color": "B/Y",
+   "from": "Gearbox computer 1A",
+   "to": "METER fuse"
+  },
+  "at_w_c_1b": {
+   "name": "Gearbox computer, place 1B, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "It is the way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_c_1b",
+   "color": "B",
+   "from": "Gearbox computer 1B",
+   "to": "Ground"
+  },
+  "at_w_c_1h": {
+   "name": "Gearbox computer, place 1H, light green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green.",
+   "how": "It leads to the engine computer. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_c_1h",
+   "color": "LG",
+   "from": "Gearbox computer 1H",
+   "to": "Engine computer"
+  },
+  "at_w_c_1j": {
+   "name": "Gearbox computer, place 1J, light green with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a black stripe.",
+   "how": "It leads to the cruise control unit. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/B",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_c_1j",
+   "color": "LG/B",
+   "from": "Gearbox computer 1J",
+   "to": "Cruise control unit"
+  },
+  "at_w_c_1l": {
+   "name": "Gearbox computer, place 1L, green with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a red stripe.",
+   "how": "It leads to the speed sensor in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/R",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ],
+   "net": "at_c_1l",
+   "color": "G/R",
+   "from": "Gearbox computer 1L",
+   "to": "Speed sensor in the cluster"
+  },
+  "at_p_kick": {
+   "name": "Plug of the kickdown solenoid",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: white with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_box_plugs"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_oil": {
+   "name": "Plug of the oil pressure switch",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a white stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_oil_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_od": {
+   "name": "Plug of the overdrive solenoid",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a yellow stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_box_plugs"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_lock": {
+   "name": "Plug of the lock-up solenoid",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_box_plugs"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_rng1": {
+   "name": "Plug of the lever switch, starter",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: black with a blue stripe, black with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_sw_neutral",
+    "el_p_sw_neutral",
+    "el_w_g6_to_sw_neutral",
+    "el_w_p1l_to_sw_neutral"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_rng2": {
+   "name": "Plug of the lever switch, reversing lights",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: black with a yellow stripe, red with a green stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_sw_bup",
+    "el_p_sw_bup",
+    "el_w_bup_to_sw_bup",
+    "el_w_met_to_sw_bup"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_tcm1": {
+   "name": "Plug of the gearbox computer",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a white stripe, blue with a yellow stripe, blue, blue with an orange stripe, black with an orange stripe, blue with a red stripe, blue with a black stripe, black with a yellow stripe, black, light green, light green with a black stripe, green with a red stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "for": [
+    "el_w_g2_to_sw_clutch",
+    "el_w_p1l_to_sw_clutch"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "12",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_kdsw": {
+   "name": "Plug of the kickdown switch",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: black with an orange stripe, blue with a red stripe, black with a yellow stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "4",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_kdrel": {
+   "name": "Plug of the kickdown relay",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: white with a black stripe, blue with an orange stripe, black with a yellow stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_kickdown_relay"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "4",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_p_sel": {
+   "name": "Plug at the lever",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a black stripe, black with a yellow stripe, red, red with a black stripe, green, black, black with a yellow stripe, blue with a red stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "8",
+     "Mazda 1990 workshop manual, pages Z-62 to Z-67, taken over for 1991 to 1993"
+    ]
+   ]
+  },
+  "at_loom_box": {
+   "name": "Harness of the automatic gearbox",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the gearbox along the engine harness, through the right rubber ring in the firewall and behind the dash to its left end. In the ring it runs inside the front harness.",
+   "how": "It holds 9 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_oil"
+   ]
+  },
+  "at_loom_leads": {
+   "name": "Leads to the plugs of the gearbox",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. The short leads that fan out to the plugs on the gearbox.",
+   "how": "It holds 10 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_w_kick"
+   ]
+  },
+  "at_loom_computer": {
+   "name": "Harness of the gearbox computer",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. The last piece of the harness, to the plug of the computer.",
+   "how": "It holds 12 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_oil"
+   ]
+  },
+  "at_loom_lever": {
+   "name": "Harness of the lever",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the lever under the console and behind the dash to its left end.",
+   "how": "It holds 8 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_button"
+   ]
+  },
+  "at_loom_key": {
+   "name": "Lead of the kickdown switch",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the switch at the accelerator to the harness behind the dash.",
+   "how": "It holds 4 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_kd_switch"
+   ]
+  },
+  "at_loom_relay": {
+   "name": "Lead of the kickdown relay",
+   "group": "Automatic: harness covers",
+   "what": "Black tape round the wires. From the relay in the engine bay through the left rubber ring in the firewall, there inside the front harness.",
+   "how": "It holds 4 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_w_kick"
+   ]
+  }
+ },
+ "drop": [
+  "at_key_solenoid",
+  "at_key_unit",
+  "at_loom_bands",
+  "at_p_key",
+  "at_p_ksol",
+  "at_p_rng",
+  "at_p_sol",
+  "at_p_tcm2",
+  "at_p_temp",
+  "at_p_turb",
+  "at_sol_12",
+  "at_sol_23",
+  "at_sol_32",
+  "at_sol_34",
+  "at_sol_wires",
+  "at_solenoid_plug",
+  "at_starter",
+  "at_starter_gears",
+  "at_starter_motor",
+  "at_temp_sensor",
+  "at_turbine_sensor",
+  "at_w_button_gnd",
+  "at_w_c_1c",
+  "at_w_c_1d",
+  "at_w_c_1e",
+  "at_w_c_1k",
+  "at_w_c_1m",
+  "at_w_c_1n",
+  "at_w_c_1o",
+  "at_w_c_1p",
+  "at_w_c_2a",
+  "at_w_c_2b",
+  "at_w_c_2o",
+  "at_w_c_2p",
+  "at_w_c_2q",
+  "at_w_c_2t",
+  "at_w_key_e",
+  "at_w_key_i",
+  "at_w_key_lock",
+  "at_w_key_q",
+  "at_w_key_s",
+  "at_w_key_sol",
+  "at_w_key_sol_feed",
+  "at_w_lock_stop",
+  "at_w_rng_d",
+  "at_w_rng_l",
+  "at_w_rng_s",
+  "at_w_sol12",
+  "at_w_sol23",
+  "at_w_sol32",
+  "at_w_sol34",
+  "at_w_temp",
+  "at_w_turb1",
+  "at_w_turb2"
+ ]
+}

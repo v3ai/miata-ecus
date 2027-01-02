@@ -5271,26 +5271,6 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
-  "el_w_p1l_4": {
-   "name": "Clutch and neutral wire, brown with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
-   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: clutch switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "net": "P1L",
-   "color": "BR/W",
-   "from": "Clutch switch",
-   "to": "Cruise control unit, front harness, right side of the engine bay, front harness, branch to the ECU"
-  },
   "el_w_p1l_5": {
    "name": "Clutch and neutral wire, brown with a white stripe",
    "group": "Wiring: dash",
@@ -5931,6 +5911,26 @@
    "color": "L/O",
    "from": "Washer pump",
    "to": "front harness, behind the dash"
+  },
+  "el_w_p1l_4": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Cruise control unit",
+   "to": "front harness, right side of the engine bay, front harness, branch to the ECU"
   }
  },
  "drop": [

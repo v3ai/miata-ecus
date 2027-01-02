@@ -1,0 +1,1369 @@
+{
+ "years": [
+  2001,
+  2005
+ ],
+ "parts": {
+  "at_w_sol_a": {
+   "name": "Solenoid A wire, yellow with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a green stripe.",
+   "how": "Through it the computer switches a small valve in the gearbox. The two valves A and B together decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/G",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_sol_a",
+   "color": "Y/G",
+   "from": "Gearbox computer AQ",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol_b": {
+   "name": "Solenoid B wire, blue",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue.",
+   "how": "Through it the computer switches a small valve in the gearbox. The two valves A and B together decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_sol_b",
+   "color": "L",
+   "from": "Gearbox computer AN",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_lockup": {
+   "name": "Lock-up solenoid wire, blue with an orange stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with an orange stripe.",
+   "how": "Through it the computer closes the lock-up clutch of the converter.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/O",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_lockup",
+   "color": "L/O",
+   "from": "Gearbox computer AO",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_turb1": {
+   "name": "Input speed sensor wire, red",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_turb1",
+   "color": "R",
+   "from": "Gearbox computer W",
+   "to": "Input speed sensor"
+  },
+  "at_w_turb2": {
+   "name": "Input speed sensor wire, white",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_turb2",
+   "color": "W",
+   "from": "Gearbox computer Z",
+   "to": "Input speed sensor"
+  },
+  "at_w_out1": {
+   "name": "Speed sensor wire, orange",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, orange.",
+   "how": "One of the two wires of the sensor. From it the computer knows how fast the car goes.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_out"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "O",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_out1",
+   "color": "O",
+   "from": "Gearbox computer AF",
+   "to": "Speed sensor"
+  },
+  "at_w_out2": {
+   "name": "Speed sensor wire, yellow",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow.",
+   "how": "One of the two wires of the sensor. From it the computer knows how fast the car goes.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_out"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_out2",
+   "color": "Y",
+   "from": "Gearbox computer AE",
+   "to": "Speed sensor"
+  },
+  "at_w_rng_1": {
+   "name": "Lever position wire 1, light green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green.",
+   "how": "It carries battery voltage while the lever stands in 1. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_1",
+   "color": "LG",
+   "from": "Gearbox computer A",
+   "to": "Range switch"
+  },
+  "at_w_rng_2": {
+   "name": "Lever position wire 2, pink with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, pink with a blue stripe.",
+   "how": "It carries battery voltage while the lever stands in 2. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "P/L",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_2",
+   "color": "P/L",
+   "from": "Gearbox computer B",
+   "to": "Range switch"
+  },
+  "at_w_rng_d": {
+   "name": "Lever position wire D, yellow with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a black stripe.",
+   "how": "It carries battery voltage while the lever stands in D. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_d",
+   "color": "Y/B",
+   "from": "Gearbox computer C",
+   "to": "Range switch"
+  },
+  "at_w_rng_r": {
+   "name": "Lever position wire R, red with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a yellow stripe.",
+   "how": "It carries battery voltage while the lever stands in R. The reversing lights hang on the same wire.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_r",
+   "color": "R/Y",
+   "from": "Gearbox computer D",
+   "to": "Range switch"
+  },
+  "at_w_rng_n": {
+   "name": "Lever position wire N, brown with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, brown with a black stripe.",
+   "how": "It carries battery voltage while the lever stands in N. The wires of P and N are joined on the way to the computer; here they meet near the gearbox.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "BR/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_n",
+   "color": "BR/B",
+   "from": "Gearbox computer F",
+   "to": "Range switch"
+  },
+  "at_w_rng_p": {
+   "name": "Lever position wire P, brown with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, brown with a black stripe.",
+   "how": "It carries battery voltage while the lever stands in P. The wires of P and N are joined on the way to the computer; here they meet near the gearbox.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "BR/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_p",
+   "color": "BR/B",
+   "from": "Gearbox computer F",
+   "to": "Range switch"
+  },
+  "at_w_button": {
+   "name": "O/D OFF button wire, green with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a white stripe.",
+   "how": "The button on the lever switches fourth gear off through this wire: it connects it to ground.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/W",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_button",
+   "color": "G/W",
+   "from": "Gearbox computer K",
+   "to": "O/D OFF button"
+  },
+  "at_w_button_gnd": {
+   "name": "Ground of the O/D OFF button, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back from the button to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_button_gnd",
+   "color": "B",
+   "from": "O/D OFF button",
+   "to": "ground"
+  },
+  "at_w_bulb": {
+   "name": "Gate lamp wire, red with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a black stripe.",
+   "how": "It belongs to the small lamp that lights the letters at the lever. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_bulb",
+   "color": "R/B",
+   "from": "Lamp at the lever",
+   "to": "dash harness"
+  },
+  "at_w_bulb_gnd": {
+   "name": "Gate lamp wire, second, grey with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, grey with a red stripe.",
+   "how": "The other wire of the small lamp at the lever. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "GY/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_bulb_gnd",
+   "color": "GY/R",
+   "from": "Lamp at the lever",
+   "to": "dash harness"
+  },
+  "at_w_start_in": {
+   "name": "Start wire from the key, white with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a black stripe.",
+   "how": "From the key. The switch lets the current through to the starter only in P and N, so the engine cannot be started in a gear. From there it runs on inside the harness that every car has.",
+   "for": [
+    "el_branch_to_interlock",
+    "el_w_g3_to_interlock",
+    "el_w_st_to_interlock",
+    "el_w_sts_to_interlock"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_start_in",
+   "color": "W/B",
+   "from": "Range switch",
+   "to": "Ignition switch, START"
+  },
+  "at_w_start": {
+   "name": "Start wire to the starter, black with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a red stripe.",
+   "how": "The starter’s signal, after the switch. It joins the starter’s wire in the engine harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_start",
+   "color": "B/R",
+   "from": "Range switch",
+   "to": "Starter"
+  },
+  "at_w_rng_feed": {
+   "name": "Supply of the lever switch, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on; the switch passes it on to one of its contacts. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_rng_feed",
+   "color": "B/Y",
+   "from": "Range switch",
+   "to": "METER fuse"
+  },
+  "at_w_lock_brake": {
+   "name": "Brake signal for the shift lock, green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The shift lock lets the lever leave P only while this wire says that the brake is pressed. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_lock_brake",
+   "color": "G",
+   "from": "Shift lock",
+   "to": "Brake light switch"
+  },
+  "at_w_lock_feed": {
+   "name": "Supply of the shift lock, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_lock_feed",
+   "color": "B/Y",
+   "from": "Shift lock",
+   "to": "METER fuse"
+  },
+  "at_w_lock_stop": {
+   "name": "Supply of the shift lock, white with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It comes from the STOP fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_lock_stop",
+   "color": "W/G",
+   "from": "Shift lock",
+   "to": "STOP fuse"
+  },
+  "at_w_lock_gnd": {
+   "name": "Ground of the shift lock, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_lock_gnd",
+   "color": "B",
+   "from": "Shift lock",
+   "to": "Ground"
+  },
+  "at_w_key_lock": {
+   "name": "Wire between key unit and shift lock, light green",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green.",
+   "how": "It tells the key unit whether the lever stands in P. Only then the key can be taken out.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_lock",
+   "color": "LG",
+   "from": "Key interlock unit K",
+   "to": "Shift lock"
+  },
+  "at_w_key_sol": {
+   "name": "Key solenoid wire, blue with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "The unit pulls the solenoid at the ignition lock through this wire.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_sol",
+   "color": "L/W",
+   "from": "Key interlock unit A",
+   "to": "Key solenoid"
+  },
+  "at_w_key_sol_feed": {
+   "name": "Supply of the key solenoid, white with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It is always live. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_sol_feed",
+   "color": "W/G",
+   "from": "Key solenoid",
+   "to": "STOP fuse"
+  },
+  "at_w_key_c": {
+   "name": "Key interlock unit, place C, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It goes to the resistor of the key solenoid. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_c",
+   "color": "L/R",
+   "from": "Key interlock unit C",
+   "to": "Resistor of the key solenoid"
+  },
+  "at_w_key_g": {
+   "name": "Key interlock unit, place G, black",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "It goes to the ground. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_g",
+   "color": "B",
+   "from": "Key interlock unit G",
+   "to": "Ground"
+  },
+  "at_w_key_o": {
+   "name": "Key interlock unit, place O, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It goes to the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_o",
+   "color": "B/Y",
+   "from": "Key interlock unit O",
+   "to": "METER fuse"
+  },
+  "at_w_key_p": {
+   "name": "Key interlock unit, place P, blue with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "It goes to the RADIO fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_key_p",
+   "color": "L/B",
+   "from": "Key interlock unit P",
+   "to": "RADIO fuse"
+  },
+  "at_w_c_l": {
+   "name": "Gearbox computer, place L, red with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a white stripe.",
+   "how": "It leads to the O/D OFF lamp in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/W",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_l",
+   "color": "R/W",
+   "from": "Gearbox computer L",
+   "to": "O/D OFF lamp in the cluster"
+  },
+  "at_w_c_o": {
+   "name": "Gearbox computer, place O, pink with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, pink with a black stripe.",
+   "how": "It leads to the engine computer, place 4Z. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "P/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_o",
+   "color": "P/B",
+   "from": "Gearbox computer O",
+   "to": "Engine computer 4Z"
+  },
+  "at_w_c_r": {
+   "name": "Gearbox computer, place R, light green with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a red stripe.",
+   "how": "It leads to the engine computer, place 4L and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_r",
+   "color": "LG/R",
+   "from": "Gearbox computer R",
+   "to": "Engine computer 4L, throttle sensor"
+  },
+  "at_w_c_t": {
+   "name": "Gearbox computer, place T, brown with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, brown with a red stripe.",
+   "how": "It leads to the cruise control unit. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "BR/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_t",
+   "color": "BR/R",
+   "from": "Gearbox computer T",
+   "to": "Cruise control unit"
+  },
+  "at_w_c_u": {
+   "name": "Gearbox computer, place U, green with a black stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a black stripe.",
+   "how": "It leads to the engine computer, place 4V and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/B",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_u",
+   "color": "G/B",
+   "from": "Gearbox computer U",
+   "to": "Engine computer 4V, throttle sensor"
+  },
+  "at_w_c_ac": {
+   "name": "Gearbox computer, place AC, black with a white stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a white stripe.",
+   "how": "It leads to the instrument cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/W",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_ac",
+   "color": "B/W",
+   "from": "Gearbox computer AC",
+   "to": "Instrument cluster"
+  },
+  "at_w_c_ag": {
+   "name": "Gearbox computer, place AG, green with an orange stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with an orange stripe.",
+   "how": "It leads to the engine computer, place 3O, engine speed. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/O",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_ag",
+   "color": "G/O",
+   "from": "Gearbox computer AG",
+   "to": "Engine computer 3O, engine speed"
+  },
+  "at_w_c_al": {
+   "name": "Gearbox computer, place AL, violet with a green stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, violet with a green stripe.",
+   "how": "It leads to the engine computer, place 4AC. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "V/G",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_al",
+   "color": "V/G",
+   "from": "Gearbox computer AL",
+   "to": "Engine computer 4AC"
+  },
+  "at_w_c_ap": {
+   "name": "Gearbox computer, place AP, black with a blue stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "It is the way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_ap",
+   "color": "B/L",
+   "from": "Gearbox computer AP",
+   "to": "Ground"
+  },
+  "at_w_c_ar": {
+   "name": "Gearbox computer, place AR, blue with a red stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It comes from the ROOM fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_ar",
+   "color": "L/R",
+   "from": "Gearbox computer AR",
+   "to": "ROOM fuse"
+  },
+  "at_w_c_as": {
+   "name": "Gearbox computer, place AS, black with a yellow stripe",
+   "group": "Automatic: wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ],
+   "net": "at_c_as",
+   "color": "B/Y",
+   "from": "Gearbox computer AS",
+   "to": "METER fuse"
+  },
+  "at_p_sol": {
+   "name": "Plug of the solenoids",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a green stripe, blue, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.692,
+    0.0,
+    0.722
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_solenoid_plug"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "3",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_turb": {
+   "name": "Plug of the input speed sensor",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: red, white. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.882,
+    0.0,
+    0.471
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_turbine_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_out": {
+   "name": "Plug of the speed sensor",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: orange, yellow. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_vss",
+    "el_p_vss",
+    "el_w_spa_to_vss",
+    "el_w_spb_to_vss"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_output_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_rng": {
+   "name": "Plug of the range switch",
+   "group": "Automatic: plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: light green, pink with a blue stripe, yellow with a black stripe, red with a yellow stripe, brown with a black stripe, brown with a black stripe, white with a black stripe, black with a red stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_sw_neutral",
+    "el_p_sw_neutral",
+    "el_w_g4_to_sw_neutral",
+    "el_w_neu_to_sw_neutral",
+    "el_branch_to_sw_bup",
+    "el_p_sw_bup",
+    "el_w_bup_to_sw_bup",
+    "el_w_g4_to_sw_bup",
+    "el_w_met_to_sw_bup"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "9",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_tcm1": {
+   "name": "Plug of the gearbox computer",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a green stripe, blue, blue with an orange stripe, red, white, orange, yellow, light green, pink with a blue stripe, yellow with a black stripe, red with a yellow stripe, brown with a black stripe, green with a white stripe, red with a white stripe, pink with a black stripe, light green with a red stripe, brown with a red stripe, green with a black stripe, black with a white stripe, green with an orange stripe, violet with a green stripe, black with a blue stripe, blue with a red stripe, black with a yellow stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "for": [
+    "el_w_clu_to_sw_clutch",
+    "el_w_g3_to_sw_clutch"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "24",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_key": {
+   "name": "Plug of the key interlock unit",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: light green, blue with a white stripe, blue with a red stripe, black, black with a yellow stripe, blue with a black stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_unit"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "6",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_ksol": {
+   "name": "Plug of the key solenoid",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a white stripe, white with a green stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_solenoid"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  },
+  "at_p_sel": {
+   "name": "Plug at the lever",
+   "group": "Automatic: plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: green with a white stripe, black, red with a black stripe, grey with a red stripe, green, black with a yellow stripe, white with a green stripe, black, light green. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "9",
+     "wiring diagrams 2003 and 2005, taken over for 2001, 2002 and 2004"
+    ]
+   ]
+  }
+ },
+ "drop": []
+}

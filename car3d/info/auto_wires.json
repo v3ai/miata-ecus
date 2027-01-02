@@ -1,0 +1,1523 @@
+{
+ "parts": {
+  "at_w_sol12": {
+   "name": "Solenoid A wire, blue with a yellow stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a yellow stripe.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol12",
+   "color": "L/Y",
+   "from": "Gearbox computer 2E",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol23": {
+   "name": "Solenoid B wire, orange",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, orange.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "O",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol23",
+   "color": "O",
+   "from": "Gearbox computer 2G",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol34": {
+   "name": "Solenoid C wire, blue",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue.",
+   "how": "Through it the computer switches a small valve in the gearbox. The valves decide the gear.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol34",
+   "color": "L",
+   "from": "Gearbox computer 2I",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_sol32": {
+   "name": "Solenoid 3-2 wire, blue with an orange stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with an orange stripe.",
+   "how": "Through it the computer times the change down from third to second.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_sol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/O",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_sol32",
+   "color": "L/O",
+   "from": "Gearbox computer 2M",
+   "to": "Solenoids in the gearbox"
+  },
+  "at_w_lockup": {
+   "name": "Lock-up solenoid wire, yellow with a black stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a black stripe.",
+   "how": "Through it the computer closes the lock-up clutch of the converter.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_lock"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lockup",
+   "color": "Y/B",
+   "from": "Gearbox computer 2K",
+   "to": "Lock-up solenoid"
+  },
+  "at_w_turb1": {
+   "name": "Turbine sensor wire, yellow with a green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a green stripe.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_turb1",
+   "color": "Y/G",
+   "from": "Gearbox computer 2J",
+   "to": "Turbine speed sensor"
+  },
+  "at_w_turb2": {
+   "name": "Turbine sensor wire, yellow with a blue stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a blue stripe.",
+   "how": "One of the two wires of the sensor. It gives a small alternating voltage that gets faster with the speed of the gearbox input.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_turb"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_turb2",
+   "color": "Y/L",
+   "from": "Gearbox computer 2L",
+   "to": "Turbine speed sensor"
+  },
+  "at_w_temp": {
+   "name": "Oil temperature wire, green",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The resistance of the sensor falls as the oil gets warm; the computer reads it here.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_temp"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_temp",
+   "color": "G",
+   "from": "Gearbox computer 1G",
+   "to": "Oil temperature sensor"
+  },
+  "at_w_rng_d": {
+   "name": "Lever position wire D, yellow",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow.",
+   "how": "It carries battery voltage while the lever stands in D. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_d",
+   "color": "Y",
+   "from": "Gearbox computer 2D",
+   "to": "Inhibitor switch"
+  },
+  "at_w_rng_s": {
+   "name": "Lever position wire S, yellow with a red stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a red stripe.",
+   "how": "It carries battery voltage while the lever stands in S. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_s",
+   "color": "Y/R",
+   "from": "Gearbox computer 2F",
+   "to": "Inhibitor switch"
+  },
+  "at_w_rng_l": {
+   "name": "Lever position wire L, yellow with a white stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, yellow with a white stripe.",
+   "how": "It carries battery voltage while the lever stands in L. So the computer knows the position of the lever.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2",
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "Y/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_l",
+   "color": "Y/W",
+   "from": "Gearbox computer 2H",
+   "to": "Inhibitor switch"
+  },
+  "at_w_button": {
+   "name": "HOLD button wire, blue with a black stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "The button on the lever holds the gear through this wire: it connects it to ground.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_button",
+   "color": "L/B",
+   "from": "Gearbox computer 1H",
+   "to": "HOLD button"
+  },
+  "at_w_button_gnd": {
+   "name": "Ground of the HOLD button, black",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back from the button to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_button_gnd",
+   "color": "B",
+   "from": "HOLD button",
+   "to": "ground"
+  },
+  "at_w_start_in": {
+   "name": "Start wire from the key, black with a blue stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "From the key. The switch lets the current through to the starter only in P and N, so the engine cannot be started in a gear. From there it runs on inside the harness that every car has.",
+   "for": [
+    "el_w_st_to_interlock",
+    "el_w_sts_to_interlock"
+   ],
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_start_in",
+   "color": "B/L",
+   "from": "Inhibitor switch",
+   "to": "Ignition switch, START"
+  },
+  "at_w_start": {
+   "name": "Start wire to the starter, black with a red stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a red stripe.",
+   "how": "The starter’s signal, after the switch. It joins the starter’s wire in the engine harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_start",
+   "color": "B/R",
+   "from": "Inhibitor switch",
+   "to": "Starter"
+  },
+  "at_w_rng_feed": {
+   "name": "Supply of the lever switch, black with a yellow stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It carries battery voltage while the ignition is on; the switch passes it on to one of its contacts. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rng_feed",
+   "color": "B/Y",
+   "from": "Inhibitor switch",
+   "to": "METER fuse"
+  },
+  "at_w_rev": {
+   "name": "Reversing light wire, red with a green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a green stripe.",
+   "how": "It carries battery voltage while the lever stands in R. It joins the wire of the reversing lights in the gearbox harness.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_rng"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_rev",
+   "color": "R/G",
+   "from": "Inhibitor switch",
+   "to": "Reversing lights"
+  },
+  "at_w_lock_brake": {
+   "name": "Brake signal for the shift lock, green",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "The shift lock lets the lever leave P only while this wire says that the brake is pressed. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_brake",
+   "color": "G",
+   "from": "Shift lock",
+   "to": "Brake light switch"
+  },
+  "at_w_lock_feed": {
+   "name": "Supply of the shift lock, black with a yellow stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_feed",
+   "color": "B/Y",
+   "from": "Shift lock",
+   "to": "METER fuse"
+  },
+  "at_w_lock_stop": {
+   "name": "Supply of the shift lock, white with a green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It comes from the STOP fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_stop",
+   "color": "W/G",
+   "from": "Shift lock",
+   "to": "STOP fuse"
+  },
+  "at_w_lock_gnd": {
+   "name": "Ground of the shift lock, black",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "The way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_lock_gnd",
+   "color": "B",
+   "from": "Shift lock",
+   "to": "Ground"
+  },
+  "at_w_key_lock": {
+   "name": "Wire between key unit and shift lock, light green",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green.",
+   "how": "It tells the key unit whether the lever stands in P. Only then the key can be taken out.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_sel"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_lock",
+   "color": "LG",
+   "from": "Key interlock unit M",
+   "to": "Shift lock"
+  },
+  "at_w_key_sol": {
+   "name": "Key solenoid wire, blue with a white stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "The unit pulls the solenoid at the ignition lock through this wire.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key",
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_sol",
+   "color": "L/W",
+   "from": "Key interlock unit A",
+   "to": "Key solenoid"
+  },
+  "at_w_key_sol_feed": {
+   "name": "Supply of the key solenoid, white with a green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, white with a green stripe.",
+   "how": "It is always live. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_ksol"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_sol_feed",
+   "color": "W/G",
+   "from": "Key solenoid",
+   "to": "STOP fuse"
+  },
+  "at_w_key_e": {
+   "name": "Key interlock unit, place E, blue with a red stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It goes to the resistor of the key solenoid. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_e",
+   "color": "L/R",
+   "from": "Key interlock unit E",
+   "to": "Resistor of the key solenoid"
+  },
+  "at_w_key_i": {
+   "name": "Key interlock unit, place I, black",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black.",
+   "how": "It goes to the ground. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_i",
+   "color": "B",
+   "from": "Key interlock unit I",
+   "to": "Ground"
+  },
+  "at_w_key_q": {
+   "name": "Key interlock unit, place Q, black with a yellow stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It goes to the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_q",
+   "color": "B/Y",
+   "from": "Key interlock unit Q",
+   "to": "METER fuse"
+  },
+  "at_w_key_s": {
+   "name": "Key interlock unit, place S, blue with a black stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a black stripe.",
+   "how": "It goes to the CIGAR fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_key"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_key_s",
+   "color": "L/B",
+   "from": "Key interlock unit S",
+   "to": "CIGAR fuse"
+  },
+  "at_w_c_1b": {
+   "name": "Gearbox computer, place 1B, blue with a green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a green stripe.",
+   "how": "It leads to the HOLD lamp in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1b",
+   "color": "L/G",
+   "from": "Gearbox computer 1B",
+   "to": "HOLD lamp in the cluster"
+  },
+  "at_w_c_1c": {
+   "name": "Gearbox computer, place 1C, green",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, green.",
+   "how": "It leads to the engine computer, place 1R. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1c",
+   "color": "G",
+   "from": "Gearbox computer 1C",
+   "to": "Engine computer 1R"
+  },
+  "at_w_c_1d": {
+   "name": "Gearbox computer, place 1D, brown with a white stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, brown with a white stripe.",
+   "how": "It leads to the engine computer, place 1L. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "BR/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1d",
+   "color": "BR/W",
+   "from": "Gearbox computer 1D",
+   "to": "Engine computer 1L"
+  },
+  "at_w_c_1e": {
+   "name": "Gearbox computer, place 1E, green with a blue stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a blue stripe.",
+   "how": "It leads to the engine computer, place 1T. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1e",
+   "color": "G/L",
+   "from": "Gearbox computer 1E",
+   "to": "Engine computer 1T"
+  },
+  "at_w_c_1k": {
+   "name": "Gearbox computer, place 1K, blue with a white stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a white stripe.",
+   "how": "It leads to the engine computer, place 4Y. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1k",
+   "color": "L/W",
+   "from": "Gearbox computer 1K",
+   "to": "Engine computer 4Y"
+  },
+  "at_w_c_1m": {
+   "name": "Gearbox computer, place 1M, light green with a black stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a black stripe.",
+   "how": "It leads to the cruise control unit. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1m",
+   "color": "LG/B",
+   "from": "Gearbox computer 1M",
+   "to": "Cruise control unit"
+  },
+  "at_w_c_1n": {
+   "name": "Gearbox computer, place 1N, white",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, white.",
+   "how": "It leads to the engine computer, place 4F. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1n",
+   "color": "W",
+   "from": "Gearbox computer 1N",
+   "to": "Engine computer 4F"
+  },
+  "at_w_c_1o": {
+   "name": "Gearbox computer, place 1O, red",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, red.",
+   "how": "It leads to the engine computer, place 3L and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1o",
+   "color": "R",
+   "from": "Gearbox computer 1O",
+   "to": "Engine computer 3L, throttle sensor"
+  },
+  "at_w_c_1p": {
+   "name": "Gearbox computer, place 1P, green with a red stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, green with a red stripe.",
+   "how": "It leads to the speed sensor in the cluster. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm1"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "G/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_1p",
+   "color": "G/R",
+   "from": "Gearbox computer 1P",
+   "to": "Speed sensor in the cluster"
+  },
+  "at_w_c_2a": {
+   "name": "Gearbox computer, place 2A, light green with a white stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, light green with a white stripe.",
+   "how": "It leads to the engine computer, place 3I and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "LG/W",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2a",
+   "color": "LG/W",
+   "from": "Gearbox computer 2A",
+   "to": "Engine computer 3I, throttle sensor"
+  },
+  "at_w_c_2b": {
+   "name": "Gearbox computer, place 2B, black with a blue stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a blue stripe.",
+   "how": "It comes from the ignition switch, START. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/L",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2b",
+   "color": "B/L",
+   "from": "Gearbox computer 2B",
+   "to": "Ignition switch, START"
+  },
+  "at_w_c_2o": {
+   "name": "Gearbox computer, place 2O, blue with a red stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, blue with a red stripe.",
+   "how": "It comes from the ROOM fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "L/R",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2o",
+   "color": "L/R",
+   "from": "Gearbox computer 2O",
+   "to": "ROOM fuse"
+  },
+  "at_w_c_2p": {
+   "name": "Gearbox computer, place 2P, black with a light green stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a light green stripe.",
+   "how": "It is the way back to the body. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/LG",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2p",
+   "color": "B/LG",
+   "from": "Gearbox computer 2P",
+   "to": "Ground"
+  },
+  "at_w_c_2q": {
+   "name": "Gearbox computer, place 2Q, black with a yellow stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, black with a yellow stripe.",
+   "how": "It comes from the METER fuse. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "B/Y",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2q",
+   "color": "B/Y",
+   "from": "Gearbox computer 2Q",
+   "to": "METER fuse"
+  },
+  "at_w_c_2t": {
+   "name": "Gearbox computer, place 2T, red with a black stripe",
+   "group": "Wiring",
+   "what": "A wire in the harness of the automatic gearbox, red with a black stripe.",
+   "how": "It leads to the engine computer, place 3F and the throttle sensor. From there it runs on inside the harness that every car has.",
+   "off": [
+    0.0,
+    0.898,
+    0.439
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_p_tcm2"
+   ],
+   "specs": [
+    [
+     "Colour",
+     "R/B",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ],
+   "net": "at_c_2t",
+   "color": "R/B",
+   "from": "Gearbox computer 2T",
+   "to": "Engine computer 3F, throttle sensor"
+  },
+  "at_p_turb": {
+   "name": "Plug of the turbine sensor",
+   "group": "Plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a green stripe, yellow with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -0.821,
+    -0.571
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_turbine_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_sol": {
+   "name": "Plug of the solenoids",
+   "group": "Plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a yellow stripe, orange, blue, blue with an orange stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_solenoid_plug"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "4",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_lock": {
+   "name": "Plug of the lock-up solenoid",
+   "group": "Plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_box_plugs"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_rng": {
+   "name": "Plug of the lever switch",
+   "group": "Plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: yellow, yellow with a red stripe, yellow with a white stripe, black with a blue stripe, black with a red stripe, black with a yellow stripe, red with a green stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "for": [
+    "el_branch_to_sw_neutral",
+    "el_p_sw_neutral",
+    "el_w_g6_to_sw_neutral",
+    "el_w_p1l_to_sw_neutral",
+    "el_branch_to_sw_bup",
+    "el_p_sw_bup",
+    "el_w_bup_to_sw_bup",
+    "el_w_met_to_sw_bup"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "7",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_temp": {
+   "name": "Plug of the oil temperature sensor",
+   "group": "Plugs",
+   "what": "A black plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: green. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out. Shape and size are estimated.",
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_temp_sensor"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "1",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_tcm1": {
+   "name": "First plug of the gearbox computer",
+   "group": "Plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: green, blue with a black stripe, blue with a green stripe, green, brown with a white stripe, green with a blue stripe, blue with a white stripe, light green with a black stripe, white, red, green with a red stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "for": [
+    "el_w_g2_to_sw_clutch",
+    "el_w_p1l_to_sw_clutch"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "11",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_tcm2": {
+   "name": "Second plug of the gearbox computer",
+   "group": "Plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a yellow stripe, orange, blue, blue with an orange stripe, yellow with a black stripe, yellow with a green stripe, yellow with a blue stripe, yellow, yellow with a red stripe, yellow with a white stripe, light green with a white stripe, black with a blue stripe, blue with a red stripe, black with a light green stripe, black with a yellow stripe, red with a black stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_computer"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "16",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_key": {
+   "name": "Plug of the key interlock unit",
+   "group": "Plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: light green, blue with a white stripe, blue with a red stripe, black, black with a yellow stripe, blue with a black stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_unit"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "6",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_ksol": {
+   "name": "Plug of the key solenoid",
+   "group": "Plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a white stripe, white with a green stripe. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_key_solenoid"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "2",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_p_sel": {
+   "name": "Plug at the lever",
+   "group": "Plugs",
+   "what": "A white plug on the harness of the automatic gearbox.",
+   "how": "Wires in it: blue with a black stripe, black, green, black with a yellow stripe, white with a green stripe, black, light green. Press the tab and pull at the housing, never at the wires. Shape and size are estimated.",
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock"
+   ],
+   "specs": [
+    [
+     "Wires",
+     "7",
+     "wiring diagram 1997, taken over for 1996"
+    ]
+   ]
+  },
+  "at_loom_box": {
+   "name": "Harness of the automatic gearbox",
+   "group": "Harness covers",
+   "what": "Black tape round the wires. From the gearbox along the engine harness, through the right rubber ring in the firewall and behind the dash to its left end. In the ring it runs inside the front harness.",
+   "how": "It holds 14 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    -0.6,
+    0.8
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_sol12"
+   ]
+  },
+  "at_loom_leads": {
+   "name": "Leads to the plugs of the gearbox",
+   "group": "Harness covers",
+   "what": "Black tape round the wires. The short leads that fan out to the plugs on the gearbox.",
+   "how": "It holds 15 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_w_turb1"
+   ]
+  },
+  "at_loom_computer": {
+   "name": "Harness of the gearbox computer",
+   "group": "Harness covers",
+   "what": "Black tape round the wires. The last piece of the harness, to the two plugs of the computer.",
+   "how": "It holds 27 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_sol12"
+   ]
+  },
+  "at_loom_lever": {
+   "name": "Harness of the lever",
+   "group": "Harness covers",
+   "what": "Black tape round the wires. From the lever under the console and behind the dash to its left end.",
+   "how": "It holds 7 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_button"
+   ]
+  },
+  "at_loom_key": {
+   "name": "Harness of the key interlock",
+   "group": "Harness covers",
+   "what": "Black tape round the wires. The leads to the unit and to the solenoid at the ignition lock.",
+   "how": "It holds 7 wires together and keeps them from chafing. Mazda’s books show where the plugs sit and which wires they hold; the way between them is estimated.",
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_w_key_lock"
+   ]
+  },
+  "at_loom_bands": {
+   "name": "Bands of tape",
+   "group": "Harness covers",
+   "what": "Bands of tape that hold the harness of the automatic gearbox to the harness beside it.",
+   "how": "In the car with the automatic all these wires run in one harness. Here the added ones lie beside it, so that one can see which they are.",
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_loom_box"
+   ]
+  }
+ }
+}

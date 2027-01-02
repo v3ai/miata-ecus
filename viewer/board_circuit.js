@@ -5,7 +5,7 @@
    typical values. est:true marks what neither gives: loads and sensors of the car that Mazda does not specify, how much the
    processors take, how often the CAN bus talks. Left out: the charging of small capacitors (a few microseconds after each edge)
    and the 2.3 MHz ripple of the 5 V converter, which is shown as its average. */
-import {wave} from './electrical.js?v=2';
+import {wave} from './electrical.js?v=3';
 
 const num = v => { const m = /^([\d.]+)\s*([kM]?)/.exec(v.replace(/^4x/, '')); return m ? +m[1] * ({k: 1e3, M: 1e6}[m[2]] || 1) : NaN; };
 export const INJ = {R: 14, L: .014}, IAC = {R: 11.5, L: .012, hz: 300}, HTR = {R: 8, hz: 400}, ESR_HZ = 3000;      // L, the heater's 8 ohm and its 400 Hz, 3 kHz: estimates

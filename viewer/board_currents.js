@@ -1,7 +1,7 @@
 /* Joins the circuit (board_circuit.js: how much current goes from pin to pin) and the copper (board_copper.js: which way it takes),
    and moves the markers along it. No page code in here, so scripts/test_board_flow.mjs can check all of it. */
 import {factorNet, currents, solveNet} from './board_copper.js?v=1';
-import {injections} from './board_circuit.js?v=1';
+import {injections} from './board_circuit.js?v=2';
 
 /** +1: markers move with the conventional current, -1: with the electrons, exactly the other way. */
 export const SENSE = {conventional: 1, electron: -1};

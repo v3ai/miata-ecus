@@ -2233,25 +2233,6 @@
    "from": "Main fuse block",
    "to": "Radiator fan relay, Second fan relay, A/C relay"
   },
-  "el_w_clu_1": {
-   "name": "Clutch switch wire, brown with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
-   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: clutch switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "color": "BR/W",
-   "from": "Clutch switch",
-   "to": "Cruise control unit, emission harness, to the ECU"
-  },
   "el_w_clu_2": {
    "name": "Clutch switch wire, brown with a white stripe",
    "group": "Wiring: dash",
@@ -2688,25 +2669,6 @@
    "color": "B",
    "from": "Diagnosis box",
    "to": "Left front turn and parking lamp, Left front marker, ground point 2"
-  },
-  "el_w_g3_4": {
-   "name": "Ground wires to point 3, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the front harness, behind the dash.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "estimate",
-   "color": "B",
-   "from": "Cabin fuse block",
-   "to": "Starter interlock switch, Ignition switch, Key-in switch, Blower relay, Clutch switch, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
   },
   "el_w_g4_1": {
    "name": "Ground wires to point 4, black",
@@ -5278,6 +5240,63 @@
    "color": "B",
    "from": "ABS computer",
    "to": "front harness, behind the dash"
+  },
+  "el_w_g3_4": {
+   "name": "Ground wires to point 3, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, ignition switch, key-in switch, blower relay, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Cabin fuse block",
+   "to": "Ignition switch, Key-in switch, Blower relay, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
+  },
+  "el_w_clu_1": {
+   "name": "Clutch switch wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR/W",
+   "from": "Cruise control unit",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_clu_to_sw_clutch": {
+   "name": "Clutch switch wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: clutch switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "BR/W",
+   "from": "Clutch switch",
+   "to": "Front harness, behind the dash"
   }
  },
  "drop": [

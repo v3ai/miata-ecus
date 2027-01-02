@@ -131,6 +131,7 @@ def pack(y, ROOT, TO, skip, ways_on, see=False):
         keep = own(s, under[-1]) - own(s, y) if under and not f else set()          # not built for this year, and its texts end with the year below: they still hold
         if f: G = Glb(light.ready(open(f + '.glb', 'rb').read(), s, f'{ROOT}/.light')[0][0]); box = {i: b['min'] + b['max'] for i, b in json.load(open(f + '.json')).items()}
         else: G = None; box = {i: old[i]['b'] for i in here}
+        if s == 'auto' and (turbo(y) or os.path.exists(f'{ROOT}/out_{y}/auto.none')): box = {}          # the Mazdaspeed came with the six-speed gearbox only; auto.none: the automatic of this year is not built yet, and that of the car below is another one
         have = [i for i in box if i not in gone and (G is None or i in G.at)]; have = [i for i in have if not (i.startswith('el_our_') and y != 1997 and (G is None and src.get(i) == 'base' or G is not None and i in packed('base', s).at and packed('base', s).mark(i) == G.mark(i)))]           # our board is another one in other years, only 1997 has that of the base
         lost = [i for i in here if i not in set(have)]; changed, fresh, T, bare = [], [], {}, []
         for i in have:
@@ -167,6 +168,7 @@ def pack(y, ROOT, TO, skip, ways_on, see=False):
         import ways_year
         if os.path.exists(f'{to}/apart.json'): shutil.copy(f'{to}/apart.json', to + '.new/apart.json')
         new['apart'] = ways_year.build(now, full, work, to + '.new', work + '/.apart', [f'{ROOT}/out/.apart', *sorted(glob.glob(f'{ROOT}/pack_*/.apart'))], ROOT + '/pairs'); bytes_ += os.path.getsize(to + '.new/apart.json')
+        import ways_auto; ways_auto.build(now, full, work, to + '.new', work + '/.apart_auto', [work + '/.apart', f'{ROOT}/out/.apart_auto', *sorted(glob.glob(f'{ROOT}/pack_*/.apart_auto'))], ROOT + '/pairs'); bytes_ += os.path.getsize(to + '.new/apart_auto.json') if os.path.exists(to + '.new/apart_auto.json') else 0
         for p in now:                                                         # `op` (not closed) belongs to the record: write it where it changed
             if p.get('op') != old.get(p['i'], {}).get('op') and not any(p['i'] == q['i'] for q in new['parts']): new['parts'].append(p)
     if see:

@@ -397,54 +397,6 @@
    "from": "front harness, right side of the engine bay",
    "to": "battery and gearbox harness"
   },
-  "el_w_g6_5": {
-   "name": "Ground wires to point 6, black",
-   "group": "Wiring: battery cable",
-   "what": "Black wires in the battery and gearbox harness.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: neutral switch.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "estimate",
-   "wire": [
-    "mainrc",
-    "ecu",
-    "d_1u",
-    "d_4u",
-    "d_4v",
-    "d_4w",
-    "d_4x",
-    "d_4q",
-    "d_4t",
-    "d_4p",
-    "d_4o",
-    "d_4j",
-    "d_3m",
-    "d_1a",
-    "d_1b",
-    "d_1g",
-    "in_1h",
-    "in_1q",
-    "d_1e",
-    "ecumem",
-    "cas",
-    "coil14",
-    "coil23",
-    "sw_neutral",
-    "wm_lo",
-    "wm_hi"
-   ],
-   "net": "G",
-   "color": "B",
-   "from": "Neutral switch",
-   "to": "engine harness"
-  },
   "el_w_g6_6": {
    "name": "Ground wires to point 6, black",
    "group": "Wiring: dash",
@@ -979,6 +931,102 @@
    "step": 7,
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_g6_to_sw_neutral": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the battery and gearbox harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: neutral switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Neutral switch",
+   "to": "Battery and gearbox harness"
+  },
+  "el_w_g6_5": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the battery and gearbox harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "engine harness",
+   "to": "Battery and gearbox harness"
   }
  },
  "drop": [

@@ -5223,42 +5223,6 @@
    "from": "Power antenna",
    "to": "rear harness, cabin"
   },
-  "el_w_g2_1": {
-   "name": "Ground wires to point 2, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the front harness, behind the dash.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 2, behind the left side of the dash. In this harness they reach: clutch switch, light, turn and wiper switches, lid relay, flasher unit, clock spring: horn and driver’s air bag, warning unit, air bag computer, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "estimate",
-   "wire": [
-    "sw_clutch",
-    "sw_hl",
-    "sw_tns",
-    "rhr_c",
-    "fls_il",
-    "fls_ir",
-    "sw_horn",
-    "belt_t",
-    "sw_belt",
-    "bag",
-    "bag2",
-    "bagl",
-    "cruise",
-    "crz_b"
-   ],
-   "net": "G",
-   "color": "B",
-   "from": "Clutch switch",
-   "to": "Light, turn and wiper switches, Lid relay, Flasher unit, Clock spring: horn and driver’s air bag, Warning unit, Air bag computer, Cruise control unit, ground point 2, rear harness, cabin"
-  },
   "el_w_g2_2": {
    "name": "Ground wires to point 2, black",
    "group": "Wiring: floor and rear",
@@ -5617,57 +5581,6 @@
    "color": "B",
    "from": "front harness, right side of the engine bay",
    "to": "battery and gearbox harness"
-  },
-  "el_w_g6_5": {
-   "name": "Ground wires to point 6, black",
-   "group": "Wiring: battery cable",
-   "what": "Black wires in the battery and gearbox harness.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: rear oxygen sensor, neutral switch.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "estimate",
-   "wire": [
-    "mainrc",
-    "ecu",
-    "in_1c",
-    "d_1u",
-    "d_4u",
-    "d_4v",
-    "d_4w",
-    "d_4x",
-    "d_4q",
-    "d_4t",
-    "d_4p",
-    "d_4o",
-    "d_4j",
-    "d_3m",
-    "d_1a",
-    "d_1b",
-    "d_1g",
-    "in_1h",
-    "in_1q",
-    "d_1e",
-    "ecumem",
-    "in_1j",
-    "cas",
-    "coil14",
-    "coil23",
-    "o2r",
-    "sw_neutral",
-    "wm_lo",
-    "wm_hi"
-   ],
-   "net": "G",
-   "color": "B",
-   "from": "Rear oxygen sensor",
-   "to": "Neutral switch, engine harness"
   },
   "el_w_g6_6": {
    "name": "Ground wires to point 6, black",
@@ -6929,31 +6842,6 @@
    "color": "W/R",
    "from": "Cabin fuse block",
    "to": "front harness, right side of the engine bay"
-  },
-  "el_w_bup_1": {
-   "name": "Reversing lights wire, red with a green stripe",
-   "group": "Wiring: battery cable",
-   "what": "Red with a green stripe wire in the battery and gearbox harness.",
-   "how": "Live in reverse with the key on. Lights both reversing lights. In this harness it reaches: reversing light switch.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "sw_bup",
-    "r_l",
-    "r_r"
-   ],
-   "net": "BUP",
-   "color": "R/G",
-   "from": "Reversing light switch",
-   "to": "rear harness, trunk"
   },
   "el_w_bup_2": {
    "name": "Reversing lights wire, red with a green stripe",
@@ -9072,46 +8960,6 @@
    "from": "front harness, right side of the engine bay",
    "to": "battery and gearbox harness"
   },
-  "el_w_met_4": {
-   "name": "Meter supply wire, black with a yellow stripe",
-   "group": "Wiring: battery cable",
-   "what": "Black with a yellow stripe wire in the battery and gearbox harness.",
-   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the oxygen sensor heaters and the cruise switch. In this harness it reaches: rear oxygen sensor, reversing light switch.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "f_met",
-    "l_chg",
-    "o2f",
-    "o2r",
-    "sw_tl",
-    "sw_tr",
-    "sw_bup",
-    "gauges",
-    "l_mil",
-    "l_brk",
-    "l_bag",
-    "l_abs",
-    "g_tmp",
-    "g_fl",
-    "g_oil",
-    "l_belt",
-    "bag",
-    "sw_crz"
-   ],
-   "net": "MET",
-   "color": "B/Y",
-   "from": "Rear oxygen sensor",
-   "to": "Reversing light switch, engine harness"
-  },
   "el_w_met_5": {
    "name": "Meter supply wire, black with a yellow stripe",
    "group": "Wiring: dash",
@@ -9979,56 +9827,6 @@
    "color": "BR/W",
    "from": "front harness, right side of the engine bay",
    "to": "battery and gearbox harness"
-  },
-  "el_w_p1l_3": {
-   "name": "Clutch and neutral wire, brown with a white stripe",
-   "group": "Wiring: battery cable",
-   "what": "Brown with a white stripe wire in the battery and gearbox harness.",
-   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: neutral switch.",
-   "with": [
-    "el_loom_bat"
-   ],
-   "off": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "step": 6,
-   "sure": "photos",
-   "wire": [
-    "pu_1l",
-    "sw_clutch",
-    "sw_neutral"
-   ],
-   "net": "P1L",
-   "color": "BR/W",
-   "from": "Neutral switch",
-   "to": "engine harness"
-  },
-  "el_w_p1l_4": {
-   "name": "Clutch and neutral wire, brown with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
-   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: clutch switch, cruise control unit.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "pu_1l",
-    "sw_clutch",
-    "sw_neutral"
-   ],
-   "net": "P1L",
-   "color": "BR/W",
-   "from": "Clutch switch",
-   "to": "Cruise control unit, front harness, right side of the engine bay, front harness no. 2, to the ECU"
   },
   "el_w_p1l_5": {
    "name": "Clutch and neutral wire, brown with a white stripe",
@@ -11965,30 +11763,6 @@
    "from": "Instrument cluster, right",
    "to": "front harness, behind the dash"
   },
-  "el_w_st_1": {
-   "name": "Key: START wire, black with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a blue stripe wire in the front harness, behind the dash.",
-   "how": "Live only while the key is held in START. It goes to the switch on the clutch pedal first. In this harness it reaches: ignition switch, starter interlock switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "k_st",
-    "interlock"
-   ],
-   "net": "ST",
-   "color": "B/L",
-   "from": "Ignition switch",
-   "to": "Starter interlock switch"
-  },
   "el_w_stop_1": {
    "name": "Brake light and horn supply wire, white with a green stripe",
    "group": "Wiring: engine bay",
@@ -12145,31 +11919,6 @@
    "net": "STS",
    "color": "B/R",
    "from": "Starter",
-   "to": "front harness, right side of the engine bay"
-  },
-  "el_w_sts_3": {
-   "name": "Starter signal wire, black with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a red stripe wire in the front harness, behind the dash.",
-   "how": "Live while cranking with the clutch down. Pulls in the starter’s solenoid. The first stretch is plain brown. In this harness it reaches: starter interlock switch.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "photos",
-   "wire": [
-    "interlock",
-    "solenoid",
-    "f_sts"
-   ],
-   "net": "STS",
-   "color": "B/R",
-   "from": "Starter interlock switch",
    "to": "front harness, right side of the engine bay"
   },
   "el_w_tail_1": {
@@ -19233,6 +18982,542 @@
    ],
    "step": 3,
    "sure": "estimate"
+  },
+  "el_w_p1l_4": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "pu_1l",
+    "sw_clutch",
+    "sw_neutral"
+   ],
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Cruise control unit",
+   "to": "front harness, right side of the engine bay, front harness no. 2, to the ECU"
+  },
+  "el_w_sts_to_interlock": {
+   "name": "Starter signal wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live while cranking with the clutch down. Pulls in the starter’s solenoid. The first stretch is plain brown. In this harness it reaches: starter interlock switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "interlock",
+    "solenoid",
+    "f_sts"
+   ],
+   "net": "STS",
+   "color": "B/R",
+   "from": "Starter interlock switch",
+   "to": "Front harness, behind the dash"
+  },
+  "el_w_p1l_to_sw_neutral": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: battery cable",
+   "what": "Brown with a white stripe wire in the battery and gearbox harness.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: neutral switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "pu_1l",
+    "sw_clutch",
+    "sw_neutral"
+   ],
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Neutral switch",
+   "to": "Battery and gearbox harness"
+  },
+  "el_w_met_4": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Black with a yellow stripe wire in the battery and gearbox harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the oxygen sensor heaters and the cruise switch. In this harness it reaches: rear oxygen sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_met",
+    "l_chg",
+    "o2f",
+    "o2r",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_mil",
+    "l_brk",
+    "l_bag",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "bag",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Rear oxygen sensor",
+   "to": "engine harness"
+  },
+  "el_w_st_1": {
+   "name": "Key: START wire, black with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a blue stripe wire in the front harness, behind the dash.",
+   "how": "Live only while the key is held in START. It goes to the switch on the clutch pedal first. In this harness it reaches: ignition switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "k_st",
+    "interlock"
+   ],
+   "net": "ST",
+   "color": "B/L",
+   "from": "Ignition switch",
+   "to": "Front harness, behind the dash"
+  },
+  "el_branch_to_sw_neutral": {
+   "name": "Lead to the neutral switch",
+   "group": "Harness covers",
+   "what": "The cover round the lead to the neutral switch.",
+   "how": "Only the car with the manual gearbox has this lead. It is just long enough for its plug.",
+   "with": [
+    "el_p_sw_neutral",
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "el_w_p1l_3": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: battery cable",
+   "what": "Brown with a white stripe wire in the battery and gearbox harness.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "pu_1l",
+    "sw_clutch",
+    "sw_neutral"
+   ],
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "engine harness",
+   "to": "Battery and gearbox harness"
+  },
+  "el_w_g2_to_sw_clutch": {
+   "name": "Ground wires to point 2, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, behind the left side of the dash. In this harness they reach: clutch switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "wire": [
+    "sw_clutch",
+    "sw_hl",
+    "sw_tns",
+    "rhr_c",
+    "fls_il",
+    "fls_ir",
+    "sw_horn",
+    "belt_t",
+    "sw_belt",
+    "bag",
+    "bag2",
+    "bagl",
+    "cruise",
+    "crz_b"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Clutch switch",
+   "to": "Front harness, behind the dash"
+  },
+  "el_w_met_to_sw_bup": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Black with a yellow stripe wire in the battery and gearbox harness.",
+   "how": "Live in ON and START. Feeds the cluster, the turn switch, the reversing lights, the oxygen sensor heaters and the cruise switch. In this harness it reaches: reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "f_met",
+    "l_chg",
+    "o2f",
+    "o2r",
+    "sw_tl",
+    "sw_tr",
+    "sw_bup",
+    "gauges",
+    "l_mil",
+    "l_brk",
+    "l_bag",
+    "l_abs",
+    "g_tmp",
+    "g_fl",
+    "g_oil",
+    "l_belt",
+    "bag",
+    "sw_crz"
+   ],
+   "net": "MET",
+   "color": "B/Y",
+   "from": "Reversing light switch",
+   "to": "Battery and gearbox harness"
+  },
+  "el_w_st_to_interlock": {
+   "name": "Key: START wire, black with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a blue stripe wire in the front harness, behind the dash.",
+   "how": "Live only while the key is held in START. It goes to the switch on the clutch pedal first. In this harness it reaches: starter interlock switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "k_st",
+    "interlock"
+   ],
+   "net": "ST",
+   "color": "B/L",
+   "from": "Starter interlock switch",
+   "to": "Front harness, behind the dash"
+  },
+  "el_w_bup_to_sw_bup": {
+   "name": "Reversing lights wire, red with a green stripe",
+   "group": "Wiring: battery cable",
+   "what": "Red with a green stripe wire in the battery and gearbox harness.",
+   "how": "Live in reverse with the key on. Lights both reversing lights. In this harness it reaches: reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "sw_bup",
+    "r_l",
+    "r_r"
+   ],
+   "net": "BUP",
+   "color": "R/G",
+   "from": "Reversing light switch",
+   "to": "Battery and gearbox harness"
+  },
+  "el_w_g2_1": {
+   "name": "Ground wires to point 2, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 2, behind the left side of the dash. In this harness they reach: light, turn and wiper switches, lid relay, flasher unit, clock spring: horn and driver’s air bag, warning unit, air bag computer, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "wire": [
+    "sw_clutch",
+    "sw_hl",
+    "sw_tns",
+    "rhr_c",
+    "fls_il",
+    "fls_ir",
+    "sw_horn",
+    "belt_t",
+    "sw_belt",
+    "bag",
+    "bag2",
+    "bagl",
+    "cruise",
+    "crz_b"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Light, turn and wiper switches",
+   "to": "Lid relay, Flasher unit, Clock spring: horn and driver’s air bag, Warning unit, Air bag computer, Cruise control unit, ground point 2, rear harness, cabin"
+  },
+  "el_w_sts_3": {
+   "name": "Starter signal wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live while cranking with the clutch down. Pulls in the starter’s solenoid. The first stretch is plain brown.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "interlock",
+    "solenoid",
+    "f_sts"
+   ],
+   "net": "STS",
+   "color": "B/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "Front harness, behind the dash"
+  },
+  "el_w_p1l_to_sw_clutch": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: clutch switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "pu_1l",
+    "sw_clutch",
+    "sw_neutral"
+   ],
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Clutch switch",
+   "to": "Front harness, behind the dash"
+  },
+  "el_w_bup_1": {
+   "name": "Reversing lights wire, red with a green stripe",
+   "group": "Wiring: battery cable",
+   "what": "Red with a green stripe wire in the battery and gearbox harness.",
+   "how": "Live in reverse with the key on. Lights both reversing lights.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "sw_bup",
+    "r_l",
+    "r_r"
+   ],
+   "net": "BUP",
+   "color": "R/G",
+   "from": "rear harness, trunk",
+   "to": "Battery and gearbox harness"
+  },
+  "el_branch_to_sw_bup": {
+   "name": "Lead to the reversing light switch",
+   "group": "Harness covers",
+   "what": "The cover round the lead to the reversing light switch.",
+   "how": "Only the car with the manual gearbox has this lead. It is just long enough for its plug.",
+   "with": [
+    "el_p_sw_bup",
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 5,
+   "sure": "estimate"
+  },
+  "el_w_g6_5": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the battery and gearbox harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: rear oxygen sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "in_1c",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "in_1j",
+    "cas",
+    "coil14",
+    "coil23",
+    "o2r",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Rear oxygen sensor",
+   "to": "engine harness"
+  },
+  "el_w_g6_to_sw_neutral": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the battery and gearbox harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: neutral switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "in_1c",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "in_1j",
+    "cas",
+    "coil14",
+    "coil23",
+    "o2r",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Neutral switch",
+   "to": "Battery and gearbox harness"
   }
  }
 }

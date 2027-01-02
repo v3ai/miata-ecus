@@ -7,7 +7,7 @@ D = os.path.dirname(os.path.abspath(__file__)); O = os.environ['CAR_OUT']; a = s
 if '--to' in a: k = a.index('--to'); TO = a[k + 1]; del a[k:k + 2]
 ORDER = ['body', 'glass', 'lights', 'brakes', 'cabin', 'trim', 'shell', 'suspension', 'block', 'head', 'intake', 'exhaust', 'cooling', 'gearbox', 'driveline', 'electric']     # loaded in this order: outside first
 NAME = dict(body='Body panels', glass='Glass, top and seals', lights='Lights, wipers, horn', brakes='Brakes, wheels, pedals', cabin='Dashboard and controls', trim='Seats and trim', shell='Body shell', suspension='Suspension and steering',
-            block='Engine block', head='Cylinder head', intake='Intake, fuel injection, spark', exhaust='Exhaust and fuel tank', cooling='Cooling, belts, heater, A/C', gearbox='Clutch and gearbox', driveline='Drive shafts and differential', options='Options', electric='Electrics and wiring')
+            block='Engine block', head='Cylinder head', intake='Intake, fuel injection, spark', exhaust='Exhaust and fuel tank', cooling='Cooling, belts, heater, A/C', gearbox='Clutch and gearbox', driveline='Drive shafts and differential', options='Options', auto='Automatic gearbox', electric='Electrics and wiring')
 try: import DracoPy, meshoptimizer
 except ImportError as e: sys.exit(f'{e.name} is missing, nothing has been packed. car3d/README.md says how to install it.')
 import light, inside
@@ -27,11 +27,11 @@ for k, s in enumerate(got):
         parts.append(p); t = {x: q[x] for x in ('what', 'how', 'fails', 'specs', 'with', 'sure') if q.get(x)}
         if t: text[i] = t
     tj = tidy(text).encode(); raw, z = light.ready(g, s, O + '/.light'); [open(f'{TO}/{s}{x}.glb.gz', 'wb').write(y) for x, y in zip(('', '.light'), z)]; built.append(dict(k=s, h=sha(g))); open(f'{TO}/text_{s}.json', 'wb').write(tj)
-    systems.append({'k': s, 'n': NAME.get(s, s.capitalize()), **light.index(raw, z), 'th': sha(tj), 'tris': sum(b['tris'] for b in box.values())}); total += len(z[0]) + len(z[1]) + len(tj)
+    systems.append({'k': s, 'n': NAME.get(s, s.capitalize()), **({'ask': True} if s == 'auto' else {}), **light.index(raw, z), 'th': sha(tj), 'tris': sum(b['tris'] for b in box.values())}); total += len(z[0]) + len(z[1]) + len(tj)
     print(f'{s:11} {len(box):5} parts {systems[-1]["tris"]:9,} triangles {len(z[0]) / 1e6:6.2f} MB, light {light.triangles(raw[1]):9,} {len(z[1]) / 1e6:5.2f} MB')
 way = ''
-if not a: import ways; way = ways.build(parts, built, O, TO, O + '/.apart'); total += os.path.getsize(TO + '/apart.json')
-body = tidy({'systems': systems, 'parts': parts, 'apart': way}); see = {} if a else inside.build({s['k']: f"{TO}/{s['k']}.light.glb.gz" for s in systems}, O + '/.light', key=[(b['k'], b['h']) for b in built if b['k'] != 'options']); out = ('{"v":"%s",' % sha(body.encode()) + body[1:-1] + (',"inside":' + tidy(see) if see else '') + '}').encode(); open(f'{TO}/parts.json', 'wb').write(out); total += len(out)
+if not a: import ways; way = ways.build(parts, built, O, TO, O + '/.apart'); import ways_auto; ways_auto.build(parts, built, O, TO, O + '/.apart_auto', (O + '/.apart',), os.environ.get('CAR_PAIRS')); total += os.path.getsize(TO + '/apart.json')
+body = tidy({'systems': systems, 'parts': parts, 'apart': way}); see = {} if a else inside.build({s['k']: f"{TO}/{s['k']}.light.glb.gz" for s in systems}, O + '/.light', key=[(b['k'], b['h']) for b in built if b['k'] not in ('options', 'auto')]); out = ('{"v":"%s",' % sha(body.encode()) + body[1:-1] + (',"inside":' + tidy(see) if see else '') + '}').encode(); open(f'{TO}/parts.json', 'wb').write(out); total += len(out)
 if not a:
     for f in glob.glob(TO + '/*.glb*') + glob.glob(TO + '/text_*.json'):
         if os.path.basename(f).replace('text_', '').split('.')[0] not in got or f.endswith('.glb'): os.remove(f); print('  removed', os.path.basename(f))

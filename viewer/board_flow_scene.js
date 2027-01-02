@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {strength} from './board_currents.js?v=1';
+import {strength} from './board_currents.js?v=2';
 
 const V = '?v=one-137', PRE = 'n9697_', GAP = 26;                     // mm between the copper sheets when the board is taken apart
 const INK = {p: [1, .16, .08], g: [.2, .47, 1], s: [.1, .82, .3], x: [.95, .95, .95]};       // supply, ground, signal, inside a part

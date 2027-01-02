@@ -1,0 +1,39 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "drop": [
+  "at_starter",
+  "at_starter_motor",
+  "at_starter_gears"
+ ],
+ "parts": {
+  "at_vacuum_pipe": {
+   "name": "Vacuum pipe",
+   "group": "Vacuum signal",
+   "what": "Thin steel pipe with a rubber hose at each end, from the intake manifold to the round vacuum unit on the left of the gearbox.",
+   "how": "It tells the gearbox how hard the engine works. With little throttle the vacuum is strong, the gears change early and softly. With the pedal far down the vacuum is gone, so the oil pressure rises and the gears change later and harder. From 1994 on a computer does this. The course of the pipe and the place where the hose leaves the manifold are estimates.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_vacuum_unit",
+    "in_manifold"
+   ],
+   "specs": [
+    [
+     "Part number",
+     "BU55-19-910A",
+     "Mazda parts catalogue 1992"
+    ]
+   ],
+   "fails": "A split hose: late, hard shifts and a rough idle. If the vacuum unit leaks, the engine sucks gearbox oil and smokes white."
+  }
+ }
+}

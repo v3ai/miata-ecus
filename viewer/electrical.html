@@ -137,7 +137,7 @@ tr.none td{color:var(--muted)} tr.none td.v{font-weight:400}
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as M from './electrical.js?v=2';
+import * as M from './electrical.js?v=3';
 const {PARTS, BY, NETS, SYSTEMS, FUSES, OURS, SCOPE, MAZDA96} = M;
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
@@ -477,7 +477,7 @@ let flow = null, flowing = null;
 function openBoard(on) {
   document.querySelector('.app').classList.toggle('bf-on', on); $('board-side').hidden = !on; flow?.show(on); if (!on || flow || flowing) return;
   $('board-view').innerHTML = '<p class="note">Loading…</p>';
-  flowing = import('./board_flow.js?v=1').then(m => { flow = m.mount($('board-view'), $('board-side'), {car: () => s, setCar: x => { s = x; tour = null; latch = 0; pressEcu(); buildAll(); }, ours: () => $('ecu').querySelector('[data-v=ours]').click(),
+  flowing = import('./board_flow.js?v=2').then(m => { flow = m.mount($('board-view'), $('board-side'), {car: () => s, setCar: x => { s = x; tour = null; latch = 0; pressEcu(); buildAll(); }, ours: () => $('ecu').querySelector('[data-v=ours]').click(),
     start: () => { s = M.newCar('ours'); pressEcu(); s.clutch = true; latch = 0; M.step(s, .05); buildAll(); tour = {t: 13, i: 1, end: 1}; turnKey('acc'); }}); flow.show(tab === 'board'); }).catch(e => { console.error(e); flowing = null; $('board-view').innerHTML = '<p class="note">This view did not load. Check your connection, then choose another view and come back.</p>'; });
 }
 for (const n of TABS) $('tab-' + n).onclick = () => show(n);

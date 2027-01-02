@@ -1558,6 +1558,348 @@
    "step": 4,
    "sure": "photos",
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_w_bup_1": {
+   "name": "Reversing lights wire, red with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Red with a yellow stripe wire in the engine harness, tunnel and battery.",
+   "how": "Live in reverse with the key on. Lights both reversing lights. In this harness it reaches: reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "R/Y",
+   "from": "Reversing light switch",
+   "to": "engine harness"
+  },
+  "el_w_met_4": {
+   "name": "Meter supply wire, black with a yellow stripe",
+   "group": "Wiring: battery cable",
+   "what": "Black with a yellow stripe wire in the engine harness, tunnel and battery.",
+   "how": "Live in ON and START. Feeds the cluster, the reversing lights, the cruise switch and the switch for the passenger’s air bag. In this harness it reaches: reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "B/Y",
+   "from": "Reversing light switch",
+   "to": "engine harness"
+  },
+  "el_w_st_1": {
+   "name": "Key: START wire, white with a black stripe",
+   "group": "Wiring: dash",
+   "what": "White with a black stripe wires in the front harness, behind the dash.",
+   "how": "Live only while the key is held in START. It goes to the switch on the clutch pedal first. In this harness it reaches: cabin fuse block, starter interlock switch, ignition switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/B",
+   "from": "Cabin fuse block",
+   "to": "Starter interlock switch, Ignition switch"
+  },
+  "el_w_sts_3": {
+   "name": "Starter signal wire, black with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Black with a red stripe wire in the front harness, behind the dash.",
+   "how": "Live while cranking with the clutch down. Pulls in the starter’s solenoid. In this harness it reaches: starter interlock switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "B/R",
+   "from": "Starter interlock switch",
+   "to": "front harness, right side of the engine bay"
+  },
+  "el_w_g4_6": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the engine harness, tunnel and battery.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, on the right side wall behind the dash. In this harness they reach: neutral switch, reversing light switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Neutral switch",
+   "to": "Reversing light switch, engine harness"
+  },
+  "el_w_neu_1": {
+   "name": "Neutral switch wire, violet",
+   "group": "Wiring: engine bay",
+   "what": "Violet wire in the front harness, right side of the engine bay.",
+   "how": "Grounded by the switch on the gearbox while no gear is in. Here it only passes through, from the front harness, behind the dash to the engine harness.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "V",
+   "from": "front harness, behind the dash",
+   "to": "engine harness"
+  },
+  "el_w_neu_2": {
+   "name": "Neutral switch wire, violet",
+   "group": "Wiring: engine",
+   "what": "Violet wire in the engine harness.",
+   "how": "Grounded by the switch on the gearbox while no gear is in. Here it only passes through, from the front harness, right side of the engine bay to the engine harness, tunnel and battery.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "V",
+   "from": "front harness, right side of the engine bay",
+   "to": "engine harness, tunnel and battery"
+  },
+  "el_w_neu_3": {
+   "name": "Neutral switch wire, violet",
+   "group": "Wiring: battery cable",
+   "what": "Violet wire in the engine harness, tunnel and battery.",
+   "how": "Grounded by the switch on the gearbox while no gear is in. In this harness it reaches: neutral switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "V",
+   "from": "Neutral switch",
+   "to": "engine harness"
+  },
+  "el_w_neu_4": {
+   "name": "Neutral switch wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the front harness, behind the dash.",
+   "how": "Grounded by the switch on the gearbox while no gear is in. Here it only passes through, from the front harness, right side of the engine bay to the emission harness, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "V",
+   "from": "front harness, right side of the engine bay",
+   "to": "emission harness, to the ECU"
+  },
+  "el_w_neu_5": {
+   "name": "Neutral switch wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the emission harness, to the ECU.",
+   "how": "Grounded by the switch on the gearbox while no gear is in. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_em"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "V",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_spa_3": {
+   "name": "Speed sensor wire, yellow",
+   "group": "Wiring: battery cable",
+   "what": "Yellow wire in the engine harness, tunnel and battery.",
+   "how": "One end of the coil in the speed sensor on the gearbox. This car has no speedometer cable. In this harness it reaches: speed sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "Y",
+   "from": "Speed sensor",
+   "to": "engine harness"
+  },
+  "el_w_spb_1": {
+   "name": "Speed sensor, return wire, orange",
+   "group": "Wiring: engine bay",
+   "what": "Orange wire in the front harness, right side of the engine bay.",
+   "how": "The other end of the coil in the speed sensor. Here it only passes through, from the front harness, behind the dash to the engine harness.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "front harness, behind the dash",
+   "to": "engine harness"
+  },
+  "el_w_spb_2": {
+   "name": "Speed sensor, return wire, orange",
+   "group": "Wiring: engine",
+   "what": "Orange wire in the engine harness.",
+   "how": "The other end of the coil in the speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the engine harness, tunnel and battery.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "front harness, right side of the engine bay",
+   "to": "engine harness, tunnel and battery"
+  },
+  "el_w_spb_3": {
+   "name": "Speed sensor, return wire, orange",
+   "group": "Wiring: battery cable",
+   "what": "Orange wire in the engine harness, tunnel and battery.",
+   "how": "The other end of the coil in the speed sensor. In this harness it reaches: speed sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "color": "O",
+   "from": "Speed sensor",
+   "to": "engine harness"
+  },
+  "el_w_spb_4": {
+   "name": "Speed sensor, return wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the front harness, behind the dash.",
+   "how": "The other end of the coil in the speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "O",
+   "from": "front harness, right side of the engine bay",
+   "to": "instrument panel harness"
+  },
+  "el_w_spb_5": {
+   "name": "Speed sensor, return wire, orange",
+   "group": "Wiring: dash",
+   "what": "Orange wire in the instrument panel harness.",
+   "how": "The other end of the coil in the speed sensor. In this harness it reaches: instrument cluster, middle.",
+   "with": [
+    "el_loom_ins"
+   ],
+   "off": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "step": 8,
+   "sure": "photos",
+   "color": "O",
+   "from": "Instrument cluster, middle",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_clu_1": {
+   "name": "Clutch switch wire, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch. It tells the ECU that the engine is cut from the wheels, and stops the cruise control. In this harness it reaches: clutch switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "color": "W/G",
+   "from": "Clutch switch",
+   "to": "Cruise control unit, emission harness, to the ECU"
+  },
+  "el_w_g3_4": {
+   "name": "Ground wires to point 3, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 3, behind the left side of the dash. In this harness they reach: cabin fuse block, starter interlock switch, ignition switch, key-in switch, blower relay, fog light relay, clutch switch, light and turn switch, wiper switch, clock spring: horn and driver’s air bag, flasher unit, air bag computer, mirror switch, cruise control unit, immobiliser unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "color": "B",
+   "from": "Cabin fuse block",
+   "to": "Starter interlock switch, Ignition switch, Key-in switch, Blower relay, Fog light relay, Clutch switch, Light and turn switch, Wiper switch, Clock spring: horn and driver’s air bag, Flasher unit, Air bag computer, Mirror switch, Cruise control unit, Immobiliser unit, ground point 3, front harness, left side of the engine bay, front harness, along the left sill"
   }
  }
 }

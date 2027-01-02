@@ -34,7 +34,7 @@ Metres. x+ = the car's LEFT (US driver's side). y = 0 at the front axle, growing
 - `anim` (optional): how it moves; the crank turns by angle A (degrees), all angles right-handed about `axis` through `at`:
   `{"k":"spin","of":"crank","ratio":1,"axis":[0,1,0],"at":[x,y,z]}`; `of` may be `crank`, `input` (gearbox input = crank with the clutch closed), `output` (after the chosen gear), `wheel` (left/right road wheels), `fan`, or a gear name (`g1`…`g5`, `gr`: turns with that gear's ratio);
   `{"k":"piston","cyl":1}`, `{"k":"rod","cyl":1}`; `{"k":"valve","cyl":1,"side":"in","dir":[x,y,z]}` (dir = opening direction; also for its lifter, and spring with `"squash":1`);
-  `{"k":"swing","on":"<control>","axis":…,"at":…,"deg":[from,to]}` and `{"k":"slide","on":"<control>","by":[x,y,z]}`; controls: `hood trunk door_l door_r lids top window_l window_r steer throttle clutch_pedal brake_pedal shift_x shift_y wiper susp_fl susp_fr susp_rl susp_rr`.
+  `{"k":"swing","on":"<control>","axis":…,"at":…,"deg":[from,to]}` and `{"k":"slide","on":"<control>","by":[x,y,z]}`; controls: `hood trunk door_l door_r lids top window_l window_r steer throttle clutch_pedal brake_pedal shift_x shift_y wiper susp_fl susp_fr susp_rl susp_rr`; for the automatic (system `auto`, pieces `at_`) also `selector` (0 = P, in steps of .2 to 1 = the lowest position) and `at_button` (overdrive off, hold).
   The crank turns clockwise seen from the front of the car, which is right-handed about `[0,1,0]`: ratio +1.
 
 ## Motion rules (what the page does with `anim` and `ride`)

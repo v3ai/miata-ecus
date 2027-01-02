@@ -103,15 +103,15 @@ function moduleFailed(net=true){if(window.carReady)return;if(!able){const m=docu
 if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStorage.removeItem(K);}catch{}const m=document.getElementById('msg');m.hidden=false;m.textContent='The 3D view did not load. It needs WebGL 2 and the internet.';}
 var able=!!(window.Worker&&window.WebAssembly&&window.DecompressionStream&&window.BigInt);if(!able)moduleFailed();</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="car_load.js?v=1"></script>
+<script type="module" src="car_load.js?v=2"></script>
 <link rel="modulepreload" href="lib/three.module.min.js">
-<link rel="modulepreload" href="car_year.js?v=4">
+<link rel="modulepreload" href="car_year.js?v=5">
 <link rel="modulepreload" href="car_gfx.js?v=4">
 <link rel="modulepreload" href="car_cut.js?v=1">
 <link rel="modulepreload" href="car_nav.js?v=1">
 <link rel="modulepreload" href="car_apart.js?v=1">
 <link rel="modulepreload" href="car_hooks.js?v=1">
-<link rel="modulepreload" href="electrical.js?v=2">
-<script type="module" src="car.js?v=13" onerror="moduleFailed()"></script>
+<link rel="modulepreload" href="electrical.js?v=3">
+<script type="module" src="car.js?v=14" onerror="moduleFailed()"></script>
 </body>
 </html>

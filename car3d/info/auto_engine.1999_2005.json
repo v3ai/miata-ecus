@@ -1,0 +1,325 @@
+{
+ "years": [
+  1999,
+  2005
+ ],
+ "drop": [
+  "at_backing_plate",
+  "at_starter",
+  "at_starter_motor",
+  "at_starter_gears"
+ ],
+ "parts": {
+  "at_drive_plate": {
+   "name": "Drive plate",
+   "group": "Drive plate",
+   "for": [
+    "bk_flywheel",
+    "bk_ring_gear"
+   ],
+   "what": "Thin steel plate with a toothed ring on its edge, bolted to the rear end of the crankshaft.",
+   "how": "It takes the place of the flywheel. The heavy, oil-filled torque converter behind it does the work of the flywheel’s mass, so the plate only has to pass the turning force on. It is thin on purpose: it gives a little when the converter swells under pressure. The starter’s pinion turns the engine at the toothed ring. The bolt circles are known; thickness, windows and bends of the plate are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate_bolts",
+    "at_drive_adapter"
+   ],
+   "specs": [
+    [
+     "Converter bolt circle",
+     "228.6 mm, 6 bolts",
+     "converter rebuilders"
+    ],
+    [
+     "Crankshaft bolts",
+     "97 to 103 N·m",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "fails": "A cracked plate knocks at idle, much like a worn engine bearing."
+  },
+  "at_drive_plate_bolts": {
+   "name": "Drive plate bolts",
+   "group": "Drive plate",
+   "for": [
+    "bk_flywheel_bolts"
+   ],
+   "what": "Six bolts into the crankshaft and six smaller ones into the converter.",
+   "how": "The bolts in the middle carry the full torque of the engine; their threads need sealant, because the holes reach into the oil. The outer six go in from the engine’s side. With the gearbox in place they are reached one after the other, turning the engine by hand between them. The length of the bolts is an estimate.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "at_drive_plate",
+    "bk_crank"
+   ],
+   "specs": [
+    [
+     "Crankshaft bolts",
+     "97 to 103 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Converter bolts",
+     "35 to 49 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_drive_adapter": {
+   "name": "Drive plate adapter",
+   "group": "Drive plate",
+   "for": [
+    "bk_pilot_bearing"
+   ],
+   "what": "Steel disc with six holes and a short hub, on the gearbox side of the drive plate.",
+   "how": "The six bolts press it on the plate, so the thin sheet does not tear. Its hub sits in the end of the crankshaft, and the round nose of the converter slides into the hub: so all three turn about one line. Its steps and its length are estimates.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "ride": "bk_crank",
+   "with": [
+    "bk_crank",
+    "at_drive_plate"
+   ],
+   "specs": [
+    [
+     "Nose of the converter",
+     "21 mm",
+     "converter rebuilders"
+    ]
+   ]
+  },
+  "at_cooler_pipe_f": {
+   "name": "Oil pipe, front fitting",
+   "group": "Oil cooler",
+   "what": "Steel pipe along the right side of the engine and under the housing’s edge to the front fitting, just above the oil pan of the gearbox.",
+   "how": "The pump in the gearbox drives the oil all the time the engine runs. One pipe takes it to the cooler in the radiator, the other brings it back. Which of the two fittings is the way out is not settled here. A nut with a flared pipe end seals metal on metal. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_r"
+   ],
+   "fails": "Rust through at the clamps: red oil under the car, and the gearbox soon slips.",
+   "specs": [
+    [
+     "Pipe nut",
+     "32 to 46 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_cooler_pipe_r": {
+   "name": "Oil pipe, rear fitting",
+   "group": "Oil cooler",
+   "what": "Second steel pipe, just below the first one, to the rear fitting on the right of the gearbox.",
+   "how": "It runs beside the other pipe and ends in the same kind of nut. Hold the fitting with a second wrench when you loosen the nut, or the fitting turns in the soft case. The exact course of the pipe is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_hoses",
+    "at_cooler_brackets",
+    "at_cooler_pipe_f"
+   ],
+   "specs": [
+    [
+     "Pipe nut",
+     "32 to 46 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_cooler_brackets": {
+   "name": "Pipe clamps",
+   "group": "Oil cooler",
+   "what": "Three blocks that hold both pipes side by side, each with a small plate and one bolt, and two brackets.",
+   "how": "They keep the pipes from rattling against the engine and against each other. Loose pipes crack where they are bent. Where they are bolted to the engine is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_cooler_pipe_f",
+    "at_cooler_pipe_r"
+   ],
+   "specs": [
+    [
+     "Clamp bolts",
+     "4.0 to 5.8 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_filler_tube": {
+   "name": "Filler tube",
+   "group": "Filling and checking",
+   "what": "Tube from the right side of the gearbox up behind the intake manifold, in front of the firewall.",
+   "how": "New oil goes in here from the top, with a long funnel. At the bottom the tube is pushed into the gearbox with a sealing ring. Two brackets hold it, one low at the housing and one high. The exact course of the tube and the places of its brackets are estimates.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_dipstick"
+   ],
+   "specs": [
+    [
+     "Oil, dry gearbox",
+     "6.7 l",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Oil type",
+     "M-III or Dexron II",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Bracket bolts",
+     "7.9 to 10.7 N·m",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_throttle_cable": {
+   "name": "Gearbox throttle cable",
+   "group": "Throttle signal",
+   "what": "Cable from the throttle body to the right side of the gearbox, beside the cable of the gas pedal.",
+   "how": "It tells the gearbox how far the throttle is open. With more throttle the oil pressure rises, so the clutches inside hold the higher force of the engine. Two nuts on the threaded sleeve set its length. The course between throttle and gearbox is an estimate.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "for": [],
+   "with": [
+    "at_throttle_cable_wire",
+    "at_throttle_cable_cam",
+    "in_cable_bracket"
+   ],
+   "specs": [
+    [
+     "Nuts",
+     "12 to 16 N·m",
+     "Mazda 1999 manual"
+    ],
+    [
+     "Smallest bend",
+     "radius 200 mm; drawn tighter here",
+     "Mazda 1999 manual"
+    ]
+   ],
+   "fails": "Set too loose: low pressure, slipping gears and burnt clutches. Set too tight: hard shifts."
+  },
+  "at_throttle_cable_wire": {
+   "name": "Gearbox cable wire",
+   "group": "Throttle signal",
+   "what": "Steel wire inside the cable, with a small stop piece pressed on.",
+   "how": "The stop piece is the measure for setting the cable: with the throttle closed it stands about 1 mm off the end of the sleeve. How far the wire moves is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "throttle",
+    "by": [
+     0,
+     -0.026,
+     -0.018
+    ]
+   },
+   "for": [],
+   "with": [
+    "at_throttle_cable",
+    "at_throttle_cable_cam"
+   ],
+   "specs": [
+    [
+     "Gap at the stop",
+     "0.8 to 1.5 mm, throttle closed",
+     "Mazda 1999 manual"
+    ]
+   ]
+  },
+  "at_throttle_cable_cam": {
+   "name": "Second cable groove",
+   "group": "Throttle signal",
+   "what": "Extra groove on the cable wheel of the throttle body, only on cars with the automatic.",
+   "how": "It turns with the throttle shaft and pulls the gearbox cable, while the pedal’s cable turns the wheel beside it. This wire runs below the shaft, so opening the throttle pulls it out. On the car both grooves are one piece; here the second one is drawn apart. The size of the groove is an estimate.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "anim": {
+    "k": "swing",
+    "on": "throttle",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "at": [
+     -0.224,
+     -0.19,
+     0.7
+    ],
+    "deg": [
+     0,
+     -82
+    ]
+   },
+   "for": [],
+   "with": [
+    "at_throttle_cable_wire",
+    "in_tb_cam"
+   ]
+  }
+ }
+}

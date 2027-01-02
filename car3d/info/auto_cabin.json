@@ -1,0 +1,724 @@
+{
+ "parts": {
+  "at_lever_base": {
+   "name": "Selector base with guide plate",
+   "group": "Selector lever",
+   "for": [
+    "gb_tunnel_boot",
+    "gb_tunnel_boot_bolts"
+   ],
+   "what": "Painted steel plate on the tunnel, over the hole where the manual car has its lever boot. An arched plate stands on it, on the driver’s side, with a stepped window.",
+   "how": "Four bolts hold it in the tunnel, each through a rubber sleeve, so less gearbox noise comes up. The lever turns on a long bolt between its cheeks. A pin on the lever runs in the stepped window: the steps stop the lever until the button on the knob is pressed. The button is needed from P to R, R to P, N to R, D to S and S to L. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_push_rod",
+    "at_shift_lock",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Gap between pin and window in P",
+     "0.89 to 0.99 mm in front, 0.51 to 0.61 mm behind",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in N, in front",
+     "0.61 to 0.71 mm",
+     "Mazda, lever adjustment 1990-94"
+    ],
+    [
+     "Gap in D, behind",
+     "1.50 to 1.60 mm",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ]
+  },
+  "at_lever": {
+   "name": "Selector lever",
+   "group": "Selector lever",
+   "for": [
+    "gb_lever",
+    "gb_lever_ring",
+    "gb_lever_damper"
+   ],
+   "what": "Steel tube that turns on a long bolt across the base. It replaces the gear lever of the manual car, which goes straight into the gearbox.",
+   "how": "It only swings forward and back: P in front, then R, N, D, S and L. It does not touch the gearbox itself. Its lower end pushes a rod that turns the selector shaft on the gearbox. The swing of 33 degrees from P to L was read from Mazda’s drawing of 1990-94 and is an estimate; the letters of a selector from 2002 point to a little more.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_adjust_lever",
+    "at_push_rod",
+    "at_lever_cover",
+    "at_knob"
+   ],
+   "specs": [
+    [
+     "Swing, P to L",
+     "33 degrees, estimated",
+     "read from a Mazda drawing"
+    ]
+   ],
+   "anim": {
+    "k": "swing",
+    "on": "selector",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     -0.016,
+     1.088,
+     0.45409
+    ],
+    "deg": [
+     0,
+     33
+    ]
+   }
+  },
+  "at_push_rod": {
+   "name": "Push rod and guide pin",
+   "group": "Selector lever",
+   "for": [],
+   "what": "Thin rod inside the lever, with a pin across its lower end.",
+   "how": "A spring pushes the rod up, so the pin sits against the steps of the guide plate. The button on the knob pushes the rod down, the pin comes free and the lever can pass the next step. How far it moves is estimated from the drawing.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_lever_base",
+    "at_knob_button",
+    "at_shift_lock_pin"
+   ],
+   "specs": [],
+   "ride": "at_lever",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00152,
+      -0.00467
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.0,
+      -0.00064,
+      0.00196
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.0,
+      -0.00088,
+      0.00272
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00052,
+      -0.0016
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0,
+      0.00078,
+      -0.0024
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_adjust_lever": {
+   "name": "Adjustment lever",
+   "group": "Selector lever",
+   "for": [],
+   "what": "The lower arm of the selector, on the passenger’s side. A lock nut holds it to the lever, its lower end carries the rod to the gearbox.",
+   "how": "To adjust: loosen the lock nut, put the lever and the gearbox both in P, tighten the nut. So lever and gearbox agree in every position. The lower end moves about 28 mm from P to L. The way it bends outwards to the rod is estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_select_rod"
+   ],
+   "specs": [
+    [
+     "Lock nut",
+     "19 to 28 N·m",
+     "Mazda, lever adjustment 1990-94"
+    ]
+   ],
+   "fails": "Wrongly adjusted, the pointer and the gearbox do not agree. Then the engine may not start in P, or the car may roll in P.",
+   "ride": "at_lever"
+  },
+  "at_lever_cover": {
+   "name": "Lever sleeve",
+   "group": "Selector lever",
+   "for": [
+    "ca_shift_boot",
+    "ca_shift_boot_2",
+    "ca_shift_boot_3",
+    "ca_shift_boot_4",
+    "ca_shift_boot_5",
+    "ca_shift_boot_6",
+    "ca_shift_boot_7"
+   ],
+   "what": "Smooth round plastic sleeve below the knob.",
+   "how": "It covers the steel tube down to the panel. The automatic has no leather boot: its lever moves in one line only, so a narrow slot with a slide is enough.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob",
+    "at_gate"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_knob": {
+   "name": "Selector knob",
+   "group": "Selector lever",
+   "for": [
+    "ca_shift_knob"
+   ],
+   "what": "Black, soft T-shaped grip, set across the car, with the button that frees the lever in its left end.",
+   "how": "Two screws from the front hold it on the lever. The release button and the HOLD button are on the left end, within reach of the thumb. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "at_lever",
+    "at_knob_button",
+    "at_od_switch",
+    "at_lever_cover"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_knob_button": {
+   "name": "Release button",
+   "group": "Selector lever",
+   "for": [],
+   "what": "Button in the left end of the knob.",
+   "how": "Pressing it pushes the rod in the lever down. It is needed to leave P, to go back to R or P, and to go from D down to S and from S to L. It is not needed from R to N, between N and D, or back up to D.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": [
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.0042,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.06
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00176,
+      0,
+      0
+     ],
+     "span": [
+      0.125,
+      0.2
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.00244,
+      0,
+      0
+     ],
+     "span": [
+      0.33,
+      0.4
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00144,
+      0,
+      0
+     ],
+     "span": [
+      0.62,
+      0.7
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      -0.00216,
+      0,
+      0
+     ],
+     "span": [
+      0.82,
+      0.9
+     ]
+    }
+   ]
+  },
+  "at_od_switch": {
+   "name": "HOLD button",
+   "group": "Selector lever",
+   "for": [],
+   "what": "Small push button on the left of the knob, below the release button.",
+   "how": "It holds the gear that belongs to the lever position, D, S or L, instead of letting the computer change up and down. A lamp in the instruments shows HOLD. Switching the ignition off cancels it. The manual of 1997 puts it on the lever; its exact place on the knob is taken from the other years.",
+   "off": [
+    0.2991,
+    0.66321,
+    -0.68607
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_knob",
+    "at_computer",
+    "ca_lamp_hold"
+   ],
+   "specs": [],
+   "ride": "at_knob",
+   "anim": {
+    "k": "slide",
+    "on": "at_button",
+    "by": [
+     -0.00045,
+     -0.00099,
+     0.00103
+    ]
+   }
+  },
+  "at_gate": {
+   "name": "Selector panel",
+   "group": "Gear indicator",
+   "for": [
+    "ca_shift_plate"
+   ],
+   "what": "Black panel in the console, in place of the boot frame: a slot for the lever, a window for the letters, and a small lid in front.",
+   "how": "Under the small lid is the emergency release. If the lever is stuck in P, for example with a flat battery, lift the lid and push down with a screwdriver. Then the lever can go to N and the car can be pushed. The linkage of 1994 is described like the one of 1990, so the shape is taken from there; no picture of this one was found.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate_slide",
+    "ca_console"
+   ],
+   "specs": []
+  },
+  "at_gate_slide": {
+   "name": "Slot slide with pointer",
+   "group": "Gear indicator",
+   "for": [],
+   "what": "Curved, ribbed grey strip just under the panel, with a red mark beside the letters.",
+   "how": "It moves with the lever and closes the slot in front of it. Behind the lever the slot stays open, as on the 2002 selector. Its red mark stands beside the letter of the chosen position. The ribbed slide is in Mazda’s drawing of 1992; the red mark is known only from a later car and is assumed here.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_lever",
+    "at_indicator"
+   ],
+   "specs": [],
+   "ride": "at_lever"
+  },
+  "at_indicator": {
+   "name": "Position letters",
+   "group": "Gear indicator",
+   "for": [],
+   "what": "White letters on a black strip, left of the slot, under a clear cover: P, R, N, D, S, L.",
+   "how": "P locks the gearbox, R is reverse, N is neutral, D uses all four gears. S and L keep to the lower gears. The letters are only here: the instruments of this car do not repeat them.",
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "with": [
+    "at_gate",
+    "at_gate_slide",
+    "at_indicator_bulb"
+   ],
+   "specs": [
+    [
+     "Positions",
+     "P R N D S L",
+     "Mazda wiring diagrams 1994 and 1997"
+    ]
+   ]
+  },
+  "at_indicator_bulb": {
+   "name": "Indicator bulb",
+   "group": "Gear indicator",
+   "for": [],
+   "what": "Small bulb in a socket under the letters.",
+   "how": "It lights the letters from below when the lights are on. Its place under the panel is estimated. Its wires are cut short here: Mazda's diagrams for these years do not show where they plug in.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_indicator",
+    "at_gate"
+   ],
+   "specs": []
+  },
+  "at_shift_lock": {
+   "name": "Shift lock",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Black box on the selector base that locks the lever in P.",
+   "how": "It keeps the lever in P until the ignition is on and the foot is on the brake. That way nobody moves off by accident. The signal comes from the brake light switch. The size of the box is estimated.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock_pin",
+    "at_lever_base",
+    "at_p_switch",
+    "br_switch_stop"
+   ],
+   "specs": [],
+   "fails": "Lever stuck in P with the brake pressed: often the brake light switch or a fuse. The lid on the panel gives the emergency release."
+  },
+  "at_shift_lock_pin": {
+   "name": "Shift lock pin",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Small steel pin out of the shift lock box.",
+   "how": "In P it lies under the guide pin of the lever. The release button cannot push the rod down, so the lever stays. With the ignition on and the brake pressed the box pulls the pin back. Mazda’s drawings do not show this inner part: pin and movement are an estimate.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "at_shift_lock",
+    "at_push_rod"
+   ],
+   "specs": [],
+   "anim": [
+    {
+     "k": "slide",
+     "on": "brake_pedal",
+     "by": [
+      0.005,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "k": "slide",
+     "on": "selector",
+     "by": [
+      0.005,
+      0,
+      0
+     ],
+     "span": [
+      0,
+      0.02
+     ]
+    }
+   ]
+  },
+  "at_p_switch": {
+   "name": "P position switch",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Small switch at the front edge of the guide plate.",
+   "how": "It closes only when the lever is in P and the release button is out. With it the key interlock knows that the lever is really in P, and lets the key come out. Its place in front of the window is in Mazda’s drawing of 1990-94.",
+   "off": [
+    1,
+    0,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_lever_base",
+    "at_push_rod",
+    "at_shift_lock"
+   ],
+   "specs": []
+  },
+  "at_key_solenoid": {
+   "name": "Key interlock solenoid",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Small magnet at the ignition lock, under the covers of the steering column.",
+   "how": "While the lever is not in P, the magnet keeps the key from turning to LOCK, so it cannot be pulled out. The cars before 1994 use a cable for this. Size and exact place are estimated.",
+   "off": [
+    -1,
+    0,
+    0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "with": [
+    "ca_ignition_lock",
+    "at_key_unit",
+    "at_p_switch"
+   ],
+   "specs": []
+  },
+  "at_key_unit": {
+   "name": "Key interlock unit",
+   "group": "Shift lock and key interlock",
+   "for": [],
+   "what": "Small box of electronics behind the left end of the dash.",
+   "how": "It looks at the key, at the P position switch and at the ignition, and switches the magnet at the ignition lock. A small resistor belongs to it; it is not drawn. Mazda names the place only roughly (behind the left side of the dash), so size and place are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_key_solenoid",
+    "at_p_switch"
+   ],
+   "specs": [
+    [
+     "Fuses 1994",
+     "METER 10 A, STOP 15 A, CIGAR 15 A, ROOM 10 A",
+     "Mazda manual 1994"
+    ],
+    [
+     "Fuses 1997",
+     "METER 15 A, STOP 15 A, CIGAR 15 A",
+     "Mazda manual 1997"
+    ]
+   ]
+  },
+  "at_computer": {
+   "name": "Gearbox computer",
+   "group": "Gearbox computer",
+   "for": [],
+   "what": "Flat metal box behind the left end of the dash, apart from the engine computer.",
+   "how": "It decides when to change gear and switches the solenoids in the gearbox. It uses the speed, the throttle sensor and the lever position. It also closes the lock-up of the converter. The place is Mazda’s, printed for 1997 and probable for 1994 to 1996; size and exact position are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "with": [
+    "at_od_switch",
+    "at_range_switch"
+   ],
+   "specs": [
+    [
+     "Plugs",
+     "two, 16 and 20 places",
+     "Mazda wiring diagrams 1994 and 1997"
+    ]
+   ]
+  },
+  "at_brake_pedal": {
+   "name": "Brake pedal, wide",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_brake"
+   ],
+   "what": "Brake pedal with a wide plate at its lower end. It hangs where the pedal of the manual car hangs.",
+   "how": "With no clutch pedal there is room for a wider pedal, which is easy to hit quickly. Pivot, rod to the booster and brake light switch are the same. The wide pedal is printed for 1990 to 1992 and taken over here, so it is probable. The width is estimated.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "with": [
+    "br_booster_inrod",
+    "at_brake_pad",
+    "br_pedal_brake_spring",
+    "br_switch_stop",
+    "br_pedal_pivot_brake"
+   ],
+   "specs": [],
+   "anim": {
+    "k": "swing",
+    "on": "brake_pedal",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "at": [
+     0.41,
+     0.478,
+     0.718
+    ],
+    "deg": [
+     0,
+     15
+    ]
+   }
+  },
+  "at_brake_pad": {
+   "name": "Brake pedal rubber, wide",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_brake_pad"
+   ],
+   "what": "Wide rubber cover on the brake pedal.",
+   "how": "Its ribs keep a wet shoe from slipping off. It is pulled over the edge of the steel plate, without glue. Width and pattern are estimated.",
+   "off": [
+    0,
+    1,
+    0
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "at_brake_pedal"
+   ],
+   "specs": [],
+   "fails": "A rubber worn smooth is slippery when wet.",
+   "ride": "at_brake_pedal"
+  },
+  "at_clutch_hole_cover": {
+   "name": "Cover of the clutch hole",
+   "group": "Pedals",
+   "for": [
+    "br_pedal_clutch",
+    "br_pedal_clutch_pad",
+    "br_pedal_clutch_spring",
+    "br_pedal_pivot_clutch",
+    "br_pedal_bracket_clutch",
+    "br_switch_clutch",
+    "br_switch_interlock",
+    "el_p_sw_clutch",
+    "el_p_interlock"
+   ],
+   "what": "Small plate with a gasket over the hole in the bulkhead where the manual car has its clutch master cylinder.",
+   "how": "The automatic has no clutch pedal. The body is the same, so the hole is closed from the engine side. Otherwise water, noise and fumes would come in. The plate is printed for 1990 to 1992; here it is assumed.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "with": [
+    "sh_bulkhead"
+   ],
+   "specs": []
+  }
+ }
+}

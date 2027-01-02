@@ -1,0 +1,315 @@
+{
+ "years": [
+  1990,
+  1993
+ ],
+ "parts": {
+  "at_manual_valve": {
+   "name": "Manual valve",
+   "group": "Automatic: oil control",
+   "what": "A sliding valve that the gear lever moves.",
+   "how": "It sends the main oil pressure to forwards, reverse or nowhere. In N both ways are closed, and all clutches of the main gears open.",
+   "with": [
+    "at_valve_lower",
+    "at_detent_pin"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 7,
+   "sure": "estimate",
+   "anim": {
+    "k": "slide",
+    "on": "selector",
+    "by": [
+     0,
+     0.0318,
+     0
+    ]
+   }
+  },
+  "at_governor": {
+   "name": "Governor",
+   "group": "Automatic: oil control",
+   "what": "A weight with two valves that turns with the output shaft.",
+   "how": "The faster the car goes, the harder the valves are flung outwards, and the more oil pressure they let through. This pressure tells the valve body how fast the car is, without any wire.",
+   "with": [
+    "at_governor_valves",
+    "at_distributor",
+    "at_governor_tube"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "photos",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_valves": {
+   "name": "Governor valves",
+   "group": "Automatic: oil control",
+   "what": "The two small sliding valves in the governor, each with a spring.",
+   "how": "One works at low speed, the other takes over above it. So the pressure rises evenly from walking pace to top speed.",
+   "specs": [
+    [
+     "Springs, free length",
+     "21.8 and 26.7 mm",
+     "Mazda overhaul instructions 1990-94"
+    ]
+   ],
+   "with": [
+    "at_governor"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_bolts": {
+   "name": "Governor bolts",
+   "group": "Automatic: oil control",
+   "what": "The bolts that hold the governor to the oil distributor.",
+   "how": "They also seal the joint with the oil channels between both pieces.",
+   "with": [
+    "at_governor",
+    "at_distributor"
+   ],
+   "off": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "step": 12,
+   "sure": "estimate",
+   "anim": {
+    "k": "spin",
+    "of": "output",
+    "ratio": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     0.0,
+     0.305,
+     0.345
+    ]
+   }
+  },
+  "at_governor_tube": {
+   "name": "Governor tube",
+   "group": "Automatic: oil control",
+   "what": "A thin steel pipe along the left side of the gearbox.",
+   "how": "It takes the oil pressure of the governor from the rear end to the valve body. Mazda’s instructions have it taken off first of all.",
+   "with": [
+    "at_governor",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_vacuum_unit": {
+   "name": "Vacuum unit",
+   "group": "Automatic: oil control",
+   "what": "A small metal can with a hose connection, low on the left side.",
+   "how": "A thin hose brings the suction of the intake pipe. Much suction means the driver is asking for little: the gearbox changes up early and softly. With the pedal down the suction goes, the pressure rises and the changes come later and firmer. The exact place is estimated.",
+   "fails": "A leaking diaphragm lets the engine suck in gearbox oil: blue smoke and hard changes.",
+   "with": [
+    "at_vacuum_rod",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_vacuum_rod": {
+   "name": "Rod of the vacuum unit",
+   "group": "Automatic: oil control",
+   "what": "A thin rod from the vacuum unit to a valve in the valve body.",
+   "how": "It passes on the movement of the diaphragm. Rods of different length set the pressure.",
+   "with": [
+    "at_vacuum_unit",
+    "at_valve_upper"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 3,
+   "sure": "estimate"
+  },
+  "at_sol_kickdown": {
+   "name": "Kickdown solenoid",
+   "group": "Automatic: oil control",
+   "what": "An electric valve low on the left side, behind the vacuum unit.",
+   "how": "With the pedal almost at the floor a switch gives it current. It lets pressure at the shift valves, and the gearbox goes down a gear for more pull. The exact place is estimated.",
+   "specs": [
+    [
+     "Switch closes at",
+     "7/8 of the pedal",
+     "repair manual 1993-97"
+    ]
+   ],
+   "with": [
+    "at_valve_upper",
+    "at_main_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_sol_od_cancel": {
+   "name": "Overdrive solenoid",
+   "group": "Automatic: oil control",
+   "what": "The largest electric valve, on the left where the two cases meet.",
+   "how": "With current it closes the way to fourth gear. That happens with the O/D OFF button, with a cold engine and when the pedal goes far down. The exact place is estimated.",
+   "specs": [
+    [
+     "Fourth goes out at",
+     "6/8 of the pedal",
+     "repair manual 1993-97"
+    ]
+   ],
+   "with": [
+    "at_od_case"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_oil_switch": {
+   "name": "Oil pressure switch",
+   "group": "Automatic: oil control",
+   "what": "A small switch on the left of the overdrive case.",
+   "how": "It tells the control unit when the pressure for fourth gear is there. The unit allows the lock-up clutch only then. The exact place is estimated.",
+   "with": [
+    "at_od_case",
+    "at_sol_lockup"
+   ],
+   "off": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  },
+  "at_plug_bracket": {
+   "name": "Bracket for the plugs",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "A steel plate on the right side of the overdrive case.",
+   "how": "It carries the plugs of the gearbox in one place, six of them one above the other. They can be pulled apart there from below, without touching the parts themselves. Before the oil pan can come off the cables must be free. Mazda’s drawings show it on this side; its exact place is estimated.",
+   "with": [
+    "at_od_case",
+    "at_box_plugs"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.4,
+   "sure": "estimate"
+  },
+  "at_box_plugs": {
+   "name": "Plugs of the gearbox",
+   "group": "Automatic: lever linkage and sensors",
+   "what": "Six small plugs one above the other on the right of the gearbox.",
+   "how": "Here the gearbox’s own cables meet the wires of the car. To take the gearbox out, a mechanic pulls them apart and leaves every sensor and valve in its place. That the plugs sit on the right side is probable, their exact place is estimated. Four of them belong to the kickdown, overdrive and lock-up solenoids and the oil pressure switch. The other two are most likely for the lever switch.",
+   "fails": "Water or oil in a plug: wrong gears or no lock-up although all parts are good.",
+   "with": [
+    "at_plug_bracket",
+    "at_box_cables"
+   ],
+   "off": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "step": 1.2,
+   "sure": "estimate"
+  },
+  "at_sol_lockup": {
+   "name": "Lock-up solenoid",
+   "group": "Automatic: oil control",
+   "what": "A small electric valve at the lower left, right behind the bell housing.",
+   "how": "The small control unit gives it current in fourth gear above about 69 km/h. Then oil flows to the other side of the lock-up disc and presses it onto the cover. The exact place is estimated.",
+   "with": [
+    "at_conv_lockup",
+    "at_od_case"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos"
+  }
+ },
+ "drop": [
+  "at_sol_12",
+  "at_sol_23",
+  "at_sol_32",
+  "at_sol_34",
+  "at_sol_wires",
+  "at_solenoid_plug",
+  "at_temp_sensor",
+  "at_turbine_sensor"
+ ]
+}

@@ -1,6 +1,6 @@
 /* Fetching. This file needs nothing else of the page, so it starts at once: the index of the pieces (car_year.js), and the outside of the car, while three.js is still on its way.
    The workers (car_mesh.js) fetch and unpack; what comes back is ready for the graphics card. */
-import {loadYear} from './car_year.js?v=4';
+import {loadYear} from './car_year.js?v=5';
 export const Q = new URLSearchParams(location.search), OUTSIDE = ['body', 'glass', 'lights', 'brakes'], only = Q.get('load')?.split(',');
 export const small = matchMedia('(max-width:899px)').matches || matchMedia('(pointer:coarse)').matches && screen.width < 1100;
 const crew = [], jobs = new Map(), home = new Map(), early = new Map(), MOST = Math.max(1, Math.min(small ? 3 : 4, (navigator.hardwareConcurrency || 4) - 1)); let n = 0;

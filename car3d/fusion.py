@@ -144,7 +144,7 @@ def thin(o, share):
     for k in (share, share + .05, share + .1, share + .17, share + .25):
         if k >= .95: break
         o.data = src.copy(); m = o.modifiers.new('thin', 'DECIMATE'); m.ratio = k; m.use_collapse_triangulate = True; apply(o); o.data, n = mend(o.data); log.append(n)
-        if n <= bad and abs(vol_(o) - v0) <= 5e-4 * abs(v0): return
+        if n <= bad and closed(o) and abs(vol_(o) - v0) <= 5e-4 * abs(v0): return
     o.data = old; print('thin: undone', o.name, 'before', bad, 'open or double', log)
 def part(pid, *objs, smooth=35, raw=False):
     """like lib.part, but the pieces are made solid first; they are finished in flush()"""
