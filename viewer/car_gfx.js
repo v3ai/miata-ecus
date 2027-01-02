@@ -4,6 +4,9 @@
 import * as THREE from 'three';
 import {Caps} from './car_cut.js?v=1';
 
+/* A piece's number comes with the direction, as its fourth part: 8 bytes a point. (A list of its own with 2 bytes a point is something Metal, on every iPhone and Mac, cannot read: Safari would make a second copy.) */
+THREE.ShaderChunk.batching_pars_vertex = THREE.ShaderChunk.batching_pars_vertex.replace('attribute float batchId;', 'attribute vec2 numbered;\n#define batchId floor(numbered.y * 32767. + .5)');
+
 const W = 256;                                                   // width of the per-piece textures
 const V3 = THREE.Vector3, tmpM = new THREE.Matrix4();
 /* surface texture by material name: [name, tile in car/tex/detail.webp, its size in metres, relief, change of gloss, change of colour] (car3d/textures.py) */
@@ -102,7 +105,7 @@ export class Gfx {
     this.scene = new THREE.Scene(); this.pickScene = new THREE.Scene(); this.maskScene = new THREE.Scene();
     this.cam = camera(); this.tone = new Array(n); this.batches = []; this.belts = []; this.mats = new Map();
     // every piece comes twice, light (few triangles) and full: off = how far the light one is off (m), has = 1 light there, 2 full there; full / fullS = which one is drawn, in the picture and in the shadows; want = pieces that should be full but are not there yet
-    this.off = new Float32Array(n); this.has = new Uint8Array(n); this.full = new Uint8Array(n); this.fullS = new Uint8Array(n); this.want = new Set(); this.sharp = this.small ? 1.1 : .6; this.closed = false; this.dirs = [];
+    this.off = new Float32Array(n); this.has = new Uint8Array(n); this.full = new Uint8Array(n); this.fullS = new Uint8Array(n); this.want = new Set(); this.used = new Float64Array(n); this.sharp = this.small ? 1.1 : .6; this.closed = false; this.turn = 0; this.failed = 9; this.failT = 0; this.dirs = [];
     // per piece: matrix, glow and mark, what to draw (0 nothing, 1 solid, 2 see-through), its ball
     const H = Math.max(1, Math.ceil(n * 4 / W)), h2 = Math.max(1, Math.ceil(n / W)), data = (a, h, t) => { const x = new THREE.DataTexture(a, W, h, THREE.RGBAFormat, t); x.needsUpdate = true; return x; };
     this.mat = new Float32Array(W * H * 4); this.tMat = data(this.mat, H, THREE.FloatType); this.st = new Uint8Array(W * h2 * 4); this.tSt = data(this.st, h2, THREE.UnsignedByteType);
@@ -114,7 +117,7 @@ export class Gfx {
     this.count = 0; this.max = this.soft ? 6 : this.small ? 16 : 28; this.lights(); this.passes(); this.special(); this.caps = new Caps(this);
   }
   async textures(url) {
-    const im = await createImageBitmap(await (await fetch(url)).blob()), s = im.width, c = document.createElement('canvas'); c.width = s; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+    const im = await createImageBitmap(await (await fetch(url, {cache: 'force-cache'})).blob()), s = im.width, c = document.createElement('canvas'); c.width = s; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
     const t = new THREE.DataArrayTexture(new Uint8Array(x.getImageData(0, 0, s, im.height).data.buffer), s, s, im.height / s); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = this.soft ? 1 : this.small ? 2 : 4; t.needsUpdate = true;
     this.u.tDetail.value = t;
   }
@@ -127,7 +130,8 @@ export class Gfx {
     const room = new THREE.Mesh(wall, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide})); env.add(room);
     plane(9, 44, [1, .99, .97], 6, [-9, 40, 0]); plane(9, 44, [1, .99, .97], 6, [9, 40, 0]); plane(5, 44, [.96, .98, 1], 5, [-38, 17, 0], [0, 4, 0]); plane(5, 44, [1, .99, .96], 3.6, [38, 19, 4], [0, 4, 0]); plane(24, 4, [1, 1, 1], 3.4, [0, 15, 46], [0, 3, 0]); plane(30, 3, [1, 1, 1], 2.6, [0, 17, -46], [0, 3, 0]);
     const pm = new THREE.PMREMGenerator(this.r); this.env = pm.fromScene(env, .008).texture; this.scene.environment = this.env;
-    room.material.color.setScalar(.1); env.children.slice(1).forEach((m, i) => m.material.color.multiplyScalar(i < 2 ? .14 : .07)); this.envDark = pm.fromScene(env, .008).texture; pm.dispose();     // the same room at night
+    pm.dispose();
+    this.night = () => { if (this.envDark) return this.envDark; const pm = new THREE.PMREMGenerator(this.r); room.material.color.setScalar(.1); env.children.slice(1).forEach((m, i) => m.material.color.multiplyScalar(i < 2 ? .14 : .07)); this.envDark = pm.fromScene(env, .008).texture; pm.dispose(); return this.envDark; };     // the same room at night, made when it is first needed
     const S = this.soft ? 512 : this.small ? 1024 : 2048, mk = k => { const l = new THREE.DirectionalLight(0xffffff, k); l.castShadow = true; l.shadow.mapSize.set(S, S); l.shadow.bias = -.0004; l.shadow.autoUpdate = false; this.scene.add(l, l.target); return l; };
     this.key = mk(1.7); this.key.color.set(0xfffaf2); this.sky = mk(0);
     this.head = new THREE.DirectionalLight(0xffffff, .35); this.scene.add(this.head, this.head.target);     // a weak lamp at the viewer's side, so that nothing is ever black
@@ -173,15 +177,15 @@ void main() {
   }
 
   /* ---- materials by the names of car3d/lib.py; colour, metal and gloss come with the model */
-  material(name, src) {
-    let m = this.mats.get(name); if (m) return m;
+  material(name, src) { let m = this.mats.get(name); if (m) return m; m = this.make(name, src); this.mats.set(name, m); if (/^paint/.test(name)) this.setPaint(this.paint); return m; }
+  make(name, src) {
     const glass = /^(glass|lens|fluid|natural)/.test(name), paint = name === 'paint', coat = paint || /gloss|^label/.test(name), cloth = /^(cloth|soft_top|carpet)/.test(name), d = DETAIL.find(x => x[0].test(name));
     const c = src?.color?.clone() ?? new THREE.Color(.5, .5, .5), P = {color: c, metalness: src?.metalness ?? 0, roughness: Math.max(.03, src?.roughness ?? .5), side: THREE.DoubleSide};
     if (glass) Object.assign(P, {transparent: true, opacity: src?.opacity ?? .3, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor}); if (/^glass/.test(name)) P.opacity = {glass: .1, glass_cover: .015, glass_smoke: .1}[name] ?? .05;
     if (/^glass/.test(name)) P.side = THREE.FrontSide;          // a pane has two faces: only the near one shines
     if (/^lens_(red|amber)/.test(name)) { P.opacity = /_reflex/.test(name) ? 1 : /_deep/.test(name) ? .5 : /_low/.test(name) ? .66 : /_mid/.test(name) ? .78 : .84; P.depthWrite = true; }
     if (coat) Object.assign(P, {clearcoat: paint ? 1 : .6, clearcoatRoughness: paint ? .025 : .12, specularIntensity: paint ? .25 : 1}); if (cloth) Object.assign(P, {sheen: .5, sheenRoughness: .6, sheenColor: c.clone().multiplyScalar(2.2).addScalar(.02)});
-    m = coat || cloth ? new THREE.MeshPhysicalMaterial(P) : new THREE.MeshStandardMaterial(P); m.name = name; m.envMapIntensity = {gauge_face: .3, glass: .6}[name] ?? (/^lens_(red|amber)/.test(name) ? .3 : 1);          // little light gets to the gauges inside the car: they and their cover (glass_cover, uGlass 3) hardly shine
+    const m = coat || cloth ? new THREE.MeshPhysicalMaterial(P) : new THREE.MeshStandardMaterial(P); m.name = name; m.envMapIntensity = {gauge_face: .3, glass: .6}[name] ?? (/^lens_(red|amber)/.test(name) ? .3 : 1);          // little light gets to the gauges inside the car: they and their cover (glass_cover, uGlass 3) hardly shine
     const sel = /amber/.test(name) ? [0, 1, 0] : /red/.test(name) ? [1, 0, 0] : /lens|glass_clear|reflector|filament|gauge_face|natural/.test(name) ? [0, 0, 1] : [0, 0, 0], glow = /amber/.test(name) ? [2.1, .62, .01] : /red/.test(name) ? [1.9, .02, .012] : name === 'filament' ? [30, 22, 12] : name === 'gauge_face' ? [.35, .3, .2] : [5, 4.4, 3.2];
     { const q = /_(?:reflex_|g)(\d)/.exec(name); if (q) { const k = .04 + .96 * ((7 - q[1]) / 7) ** 2.2; if (sel[2]) sel[2] = k; else for (let i = 0; i < 3; i++) glow[i] *= k; } if (/_reflex$/.test(name)) for (let i = 0; i < 3; i++) glow[i] *= .1; }          // prisms further from the bulb are darker; a reflector catches only a little
     // a white bulb: the filament is brightest, then its glass; the reflector shines where its facets face the viewer; a clear cover adds little, so that one sees through to them
@@ -192,7 +196,7 @@ void main() {
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>' + PARS_F).replace('#include <clipping_planes_fragment>', CUT).replace('#include <emissivemap_fragment>', DETAIL_F).replace('#include <lights_fragment_begin>', LIGHTS_F).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance *= uEnvD;').replace('#include <opaque_fragment>', OUT_F);
     }; m.customProgramCacheKey = () => 'car';
     if (name === 'tyre') m.defines = {...m.defines, TYRE: 1}; if (this.cut) m.defines = {...m.defines, CUT: 1};
-    this.mats.set(name, m); if (/^paint/.test(name)) this.setPaint(this.paint); return m;
+    return m;
   }
   setPaint(p) {
     this.paint = p; const c = new THREE.Color('#' + p.hex), m = this.mats.get('paint'), u = this.mats.get('paint_under');
@@ -201,43 +205,41 @@ void main() {
   setCut(plane) {          // plane: Vector4 (direction, distance) or null
     const on = !!plane; if (on) this.u.uCut.value.copy(plane); if (on !== this.cut) { this.cut = on; for (const m of [...this.mats.values(), ...this.extra]) { m.defines = {...m.defines}; if (on) m.defines.CUT = 1; else delete m.defines.CUT; m.needsUpdate = true; } } this.stale = true;
   }
-  setDark(on) { this.dark = on; this.scene.environment = on ? this.envDark : this.env; this.key.intensity = on ? .16 : 1.7; this.head.intensity = on ? .06 : .35; this.res.u.uBg.value.setScalar(on ? .004 : 1); this.fin.u.uLine.value.setScalar(on ? 1 : 0); this.fin.u.uHalo.value.setScalar(on ? 0 : 1); this.mGhost.uniforms.uG.value.set(...(on ? [.5, .6, .7, .7] : [.2, .26, .32, 1])); this.floor.material.opacity = on ? .2 : .55; this.stale = true; }
+  setDark(on) { this.dark = on; this.scene.environment = on ? this.night() : this.env; this.key.intensity = on ? .16 : 1.7; this.head.intensity = on ? .06 : .35; this.res.u.uBg.value.setScalar(on ? .004 : 1); this.fin.u.uLine.value.setScalar(on ? 1 : 0); this.fin.u.uHalo.value.setScalar(on ? 0 : 1); this.mGhost.uniforms.uG.value.set(...(on ? [.5, .6, .7, .7] : [.2, .26, .32, 1])); this.floor.material.opacity = on ? .2 : .55; this.stale = true; }
 
-  /* ---- pieces. prims: [{part, name, src, pos, nor, idx, m (Matrix4)}]. All of them go into one pool: one buffer for the points, one for the triangles, sorted by material and piece. o.key: name of the
-     pool, o.light: these are the light meshes, off: how far each is off; o.room: how many points and triangles more to make room for, so that later calls with the same key can go into the same pool */
-  async add(prims, breathe, o = {}) {
-    const belts = new Map(), by = new Map(); for (const p of prims) { const m = p.belt ? belts : by, k = p.belt ? p.name + '|' + p.part : p.name, l = m.get(k); if (l) l.push(p); else m.set(k, [p]); }
-    const bit = o.light ? 1 : 2, done = new Set(prims.map(p => p.part)), made = []; if (o.light) for (const p of prims) this.off[p.part] = Math.max(this.off[p.part], p.off || 0);
-    const lists = [...by.values()]; if (lists.length) made.push(await this.pour(lists, breathe, o)); for (const l of belts.values()) made.push(await this.pour([l], breathe, {...o, key: null, belt: l[0].belt}));
-    for (const i of done) { this.has[i] |= bit; this.full[i] = this.fullS[i] = this.has[i] === 2 ? 1 : 0; this.want.delete(i); } this.stale = true;
+  /* ---- the programs of the graphics card. Making one takes long (a tenth of a second and more) and everything waits for it if it is needed at once: so they are made while the meshes are still on their way,
+     and those for cutting when the page has nothing else to do. One stand-in for every kind of material; what is the same for two materials is made once. */
+  async warm(cut) {
+    const {r} = this, side = r.extensions.has('KHR_parallel_shader_compile'), geo = new THREE.BufferGeometry(), s = new THREE.Scene(), put = (m, to = s) => { const o = new THREE.Mesh(geo, m); o.isBatchedMesh = true; o._matricesTexture = this.tMat; to.add(o); }, was = r.getRenderTarget(), all = [], go = (sc, cam, to, on) => { r.setRenderTarget(to); all.push(side ? r.compileAsync(sc, cam, on) : r.compile(sc, cam, on)); }, on = this.cut;
+    this.cut = !!cut; const mk = (this.stand ??= {})[+!!cut] = ['steel', 'paint', 'cloth', 'tyre', 'glass', 'lens_red'].map(n => this.make(n, null)); this.cut = on; for (const m of mk) put(m);
+    if (!cut) { put(this.mDepth); go(s, this.cam, this.rt.a0, this.scene); go(this.ao.s, this.qc, this.rt.ao0); go(this.res.s, this.qc, this.rt.live); go(this.fin.s, this.qc, null); const f = new THREE.Scene(); f.add(new THREE.Mesh(geo, this.floor.material)); go(f, this.cam, this.rt.a0, this.scene); }
+    else { go(s, this.cam, this.rt.a0, this.scene); const f = new THREE.Scene(); for (const m of [this.mPick, this.mMask]) put(m, f); go(f, this.cam, this.rt.pick, f); }
+    r.setRenderTarget(was); await Promise.all(all);
   }
-  async pour(lists, breathe, o) {
-    const n3 = new THREE.Matrix3(), gl = this.r.getContext(); let nv = 0, ni = 0, t0 = performance.now(), L = 0; for (const l of lists) { l.sort((a, b) => a.part - b.part); L += l.length; for (const p of l) { nv += p.pos.count; ni += p.idx ? p.idx.count : p.pos.count; } }
-    let b = o.key && this.batches.find(b => b.key === o.key && b.nv + nv <= b.maxV && b.ni + ni <= b.maxI); if (!b) b = this.store(o, o.belt ? nv : Math.max(nv, o.room?.[0] || 0), o.belt ? ni : Math.max(ni, o.room?.[1] || 0));
-    const v0 = b.nv, i0 = b.ni; b.nv += nv; b.ni += ni;          // the place is taken now: another system may be pouring at the same time
-    const P = new Float32Array(nv * 3), N = new Int16Array(nv * 4), B = this.n > 65535 ? new Uint32Array(nv) : new Uint16Array(nv), I = new Uint32Array(ni), more = {parts: [], start: [], count: [], mat: []}; let v = 0, i = 0;
-    for (const l of lists) { const name = l[0].name, mat = this.material(name, l[0].src);
-      for (const p of l) {
-        const a = p.pos.array, na = p.nor.array, c = p.pos.count, e = p.m.elements, flip = p.m.determinant() < 0, s = p.nor.itemSize, m = p.idx ? p.idx.count : c, g = n3.getNormalMatrix(p.m).elements, ix = p.idx?.array, w = v + v0;
-        for (let k = 0, q = v; k < c; k++, q++) {
-          const x = a[k * 3], y = a[k * 3 + 1], z = a[k * 3 + 2]; P[q * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[q * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[q * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
-          const X = na[k * s], Y = na[k * s + 1], Z = na[k * s + 2], U = g[0] * X + g[3] * Y + g[6] * Z, T = g[1] * X + g[4] * Y + g[7] * Z, R = g[2] * X + g[5] * Y + g[8] * Z, f = 32767 / (Math.sqrt(U * U + T * T + R * R) || 1); N[q * 4] = U * f; N[q * 4 + 1] = T * f; N[q * 4 + 2] = R * f;
-        }
-        B.fill(p.part, v, v + c); more.parts.push(p.part); more.start.push((i + i0) * 4); more.count.push(m); more.mat.push(name); { const n = p.main ? 1e9 : m; if (n > (this.tone[p.part]?.n || 0)) this.tone[p.part] = {n, m: mat}; }
-        if (!ix) for (let k = 0; k < m; k++) I[i + k] = w + k; else if (flip) for (let k = 0; k < m; k += 3) { I[i + k] = ix[k] + w; I[i + k + 1] = ix[k + 2] + w; I[i + k + 2] = ix[k + 1] + w; } else for (let k = 0; k < m; k++) I[i + k] = ix[k] + w;
-        v += c; i += m; if (performance.now() - t0 > 12) { await breathe(); t0 = performance.now(); }
-      }
-    }
-    if (o.belt) { const g = b.geo, dyn = (n, a, k, norm) => { const t = new THREE.BufferAttribute(a, k, norm); g.setAttribute(n, t); return t; }; dyn('position', P, 3).setUsage(THREE.DynamicDrawUsage); dyn('normal', N, 4, true).setUsage(THREE.DynamicDrawUsage); dyn('batchId', B, 1); g.setIndex(new THREE.BufferAttribute(I, 1)); b.belt = this.belt(o.belt, g); this.belts.push(b.belt); }
-    else for (const [k, a, at] of [['position', P, v0 * 12], ['normal', N, v0 * 8], ['batchId', B, v0 * B.BYTES_PER_ELEMENT], ['index', I, i0 * 4]]) { gl.bindBuffer(gl.COPY_WRITE_BUFFER, b.buf[k]); gl.bufferSubData(gl.COPY_WRITE_BUFFER, at, a); await breathe(); }          // straight to the graphics card, nothing stays here
-    b.tris += ni / 3; this.sort(b, more); return b;
+
+  /* ---- pieces. r: meshes that a worker has laid out (car_mesh.js). All of them go into one pool: one buffer for the points, one for the triangles, sorted by material and piece. o.key: name of the pool,
+     o.light: these are the light meshes, off: how far each is off; o.room: how many points and triangles more to make room for, so that later calls with the same key can go into the same pool */
+  async take(r, breathe, o = {}) {
+    for (const [n, l] of Object.entries(r.looks)) this.material(n, {color: new THREE.Color(...l.c), metalness: l.m, roughness: l.r, opacity: l.o}); if (o.light) for (const i in r.off) this.off[i] = Math.max(this.off[i], r.off[i]);
+    const bit = o.light ? 1 : 2, done = new Set(); if (r.parts.length) await this.pour(r, breathe, o); for (const b of r.belts) await this.pour(b, breathe, {...o, key: null, room: null, belt: o.belts[b.parts[0]]}); for (const x of [r, ...r.belts]) for (const i of x.parts) done.add(i);
+    for (const i of done) { this.has[i] |= bit; this.full[i] = this.fullS[i] = this.has[i] === 2 ? 1 : 0; this.want.delete(i); this.used[i] = performance.now(); } this.stale = true; return done;
+  }
+  async pour(r, breathe, o) {
+    const gl = this.r.getContext(), {P, N, I} = r, nv = P.length / 3, ni = I.length; let b = o.key && this.batches.find(b => b.key === o.key && b.nv + nv <= b.maxV && b.ni + ni <= b.maxI); if (!b && o.light && o.room && this.batches.some(b => b.key === o.key)) o = {...o, room: null}; const whole = !b && !o.room;          // the room was not enough: what is left gets a pool of its own
+    if (!b) b = this.store(o, Math.max(nv, o.room?.[0] || 0), Math.max(ni, o.room?.[1] || 0), (o.belt || whole) && r); const v0 = b.nv, i0 = b.ni; b.nv += nv; b.ni += ni;          // the place is taken now: another system may be pouring at the same time
+    if (v0) for (let k = 0; k < ni; k++) I[k] += v0; r.parts.forEach((i, q) => { const n = r.main[q] ? 1e9 : r.count[q]; if (n > (this.tone[i]?.n || 0)) this.tone[i] = {n, m: this.mats.get(r.mat[q])}; });
+    if (o.belt) { b.belt = this.belt(o.belt, b.geo); this.belts.push(b.belt); }
+    else if (!whole) for (const [k, a, at] of [['position', P, v0 * 12], ['turn', N, v0 * 8], ['index', I, i0 * 4]]) for (let q = 0, n = 2 ** 21 / a.BYTES_PER_ELEMENT; q < a.length; q += n) { gl.bindBuffer(gl.COPY_WRITE_BUFFER, b.buf[k]); gl.bufferSubData(gl.COPY_WRITE_BUFFER, at + q * a.BYTES_PER_ELEMENT, a, q, Math.min(n, a.length - q)); if (q + n < a.length || a === I) await breathe(); }          // straight to the graphics card, nothing stays here
+    b.tris += ni / 3; this.sort(b, {parts: r.parts, start: r.start.map(x => (x + i0) * 4), count: r.count, mat: r.mat}); return b;
   }
   /* An empty pool: its buffers, and the objects that draw from it: one for each material, and one each for see-through, picking, marking, cut faces and shadows, which take all materials at once. */
-  store(o, nv, ni) {
+  store(o, nv, ni, full) {
     const gl = this.r.getContext(), geo = new THREE.BufferGeometry(), b = {key: o.key || null, light: !!o.light, geo, buf: {}, maxV: nv, maxI: ni, nv: 0, ni: 0, tris: 0, parts: [], start: [], count: [], mat: [], mats: new Map(), objs: []}; geo.boundingSphere = new THREE.Sphere(new V3(), 100);
-    if (!o.belt) { const big = this.n > 65535; for (const [k, size, type, el] of [['position', 3, gl.FLOAT, 4], ['normal', 4, gl.SHORT, 2], ['batchId', 1, big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, big ? 4 : 2], ['index', 1, gl.UNSIGNED_INT, 4]]) {
+    const two = d => { geo.attributes.normal = new THREE.InterleavedBufferAttribute(d, 4, 0, true); geo.attributes.numbered = new THREE.InterleavedBufferAttribute(d, 2, 2, true); };
+    if (o.belt) { geo.setAttribute('position', new THREE.BufferAttribute(full.P, 3).setUsage(THREE.DynamicDrawUsage)); two(new THREE.InterleavedBuffer(full.N, 4).setUsage(THREE.DynamicDrawUsage)); geo.setIndex(new THREE.BufferAttribute(full.I, 1)); }
+    else for (const [k, size, type, el, a] of [['position', 3, gl.FLOAT, 4, full.P], ['turn', 4, gl.SHORT, 2, full.N], ['index', 1, gl.UNSIGNED_INT, 4, full.I]]) {
       const x = b.buf[k] = gl.createBuffer(), n = k === 'index' ? ni : nv; if (k === 'index') { const old = gl.getParameter(gl.VERTEX_ARRAY_BINDING); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, x); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); gl.bindVertexArray(old); }          // what a buffer is for is settled the first time it is bound
-      gl.bindBuffer(gl.COPY_WRITE_BUFFER, x); gl.bufferData(gl.COPY_WRITE_BUFFER, n * size * el, gl.STATIC_DRAW); const at = new THREE.GLBufferAttribute(x, type, size, el, n); at.normalized = k === 'normal'; if (k === 'index') { at.array = new Uint32Array(1); geo.index = at; } else geo.attributes[k] = at; } }
+      gl.bindBuffer(gl.COPY_WRITE_BUFFER, x); gl.bufferData(gl.COPY_WRITE_BUFFER, a || n * size * el, gl.STATIC_DRAW); const at = new THREE.GLBufferAttribute(x, type, size, el, n); if (k === 'index') { at.array = new Uint32Array(1); geo.index = at; } else geo.attributes[k] = at; if (k === 'turn') { at.stride = 4; two(at); } }          // `turn` itself is not used by any program: it stands there so that three.js knows the buffer before the two that read from it
     const list = () => ({s: new Int32Array(1), c: new Int32Array(1), n: 0}); for (const [k, mt, scene] of [['Ghost', this.mGhost, this.scene], ['Pick', this.mPick, this.pickScene], ['Mask', this.mMask, this.maskScene], ['Cap', this.caps.mCount, this.caps.scene]]) { const li = k === 'Pick' ? 'mask' : k.toLowerCase(); b[li] ??= list(); b['m' + k] = this.obj(b, mt, b[li], scene); } b.mGhost.renderOrder = 3;
     b.shadow = [list(), list()]; const o2 = b.mShadow = this.obj(b, this.mNone, b.shadow[0], this.scene), use = (o, li) => { o._multiDrawStarts = li.s; o._multiDrawCounts = li.c; o._multiDrawCount = li.n; }; o2.castShadow = o2.visible = true; o2.customDepthMaterial = this.mDepth; o2.renderOrder = -9;
     o2.onBeforeShadow = (r, x, cam, sc) => use(o2, b.shadow[sc === this.sky.shadow.camera ? 1 : 0]); o2.onAfterShadow = () => { o2._multiDrawCount = 0; }; o2.onBeforeRender = () => { o2._multiDrawCount = 0; };          // it exists for the shadows only
@@ -253,10 +255,15 @@ void main() {
       x.n++; b.opaque[q] = x.glass ? 0 : 1; });
     for (const x of b.mats.values()) { x.s = new Int32Array(x.n); x.c = new Int32Array(x.n); x.n = 0; } b.of = b.mat.map(n => b.mats.get(n)); for (const o of b.objs) { o._multiDrawStarts = o.list.s; o._multiDrawCounts = o.list.c; o._multiDrawCount = 0; }
   }
-  /** Takes a pool away again (full meshes nobody looks at any more, on a telephone). */
-  drop(key) {
-    const gl = this.r.getContext(); this.batches = this.batches.filter(b => { if (b.key !== key && b.owner !== key) return true; for (const o of b.objs) o.removeFromParent(); b.geo.dispose(); for (const k in b.buf) gl.deleteBuffer(b.buf[k]); if (b.belt) this.belts = this.belts.filter(x => x !== b.belt);
-      for (const i of b.parts) { this.has[i] &= b.light ? 2 : 1; this.full[i] = this.fullS[i] = 0; } return false; }); this.stale = true;
+  /** Takes a pool away again. */
+  drop(b) {
+    const gl = this.r.getContext(); this.batches = this.batches.filter(x => x !== b); for (const o of b.objs) o.removeFromParent(); b.geo.dispose(); for (const k in b.buf) gl.deleteBuffer(b.buf[k]); if (b.belt) this.belts = this.belts.filter(x => x !== b.belt);
+    for (const i of b.parts) { this.has[i] &= b.light ? 2 : 1; this.full[i] = this.fullS[i] = 0; } this.stale = true;
+  }
+  /** Full meshes nobody has looked at for a while go again when there are more than `tris` triangles or `n` pools of them: the pool first of which least is in use. Pieces of it that are still wanted come back by themselves. */
+  trim(tris, n, now, rest) {
+    const l = this.batches.filter(b => !b.light && b.parts.every(i => this.has[i] === 3)); let t = l.reduce((n, b) => n + b.tris, 0), c = l.length; for (const b of l) { let k = 0; b.parts.forEach((i, q) => { if (now - this.used[i] < rest) k += b.count[q] / 3; }); b.use = k / b.tris; }
+    for (const b of l.sort((a, b) => a.use - b.use)) { if (t <= tris && c <= n || b.use > .4) break; this.drop(b); t -= b.tris; c--; } return c < l.length;
   }
   /* A toothed belt runs along a closed line {path: [[x, height], ...]}: every point keeps its distance to the line and goes on along it. */
   belt(b, geo) {
@@ -308,13 +315,14 @@ void main() {
   /* deep (on a telephone): pieces inside the closed car that need no shadow of their own; */
   /* which pieces throw a shadow into what this lamp (0 key, 1 sky) covers: within its beam and bigger than a point of its map, light ones where that is finer than the map */
   casters(n, c, r, d, px) {
-    const {pos, ball, mode, has, off, closed, fullS} = this, v = this.casts ??= new Uint8Array(this.n), R = r * 1.4143;
-    for (let i = 0; i < this.n; i++) { v[i] = 0; if (mode[i] !== 1 || closed && (this.deep?.[i] || !this.shows(i, -d.x, -d.y, -d.z))) continue; const b = ball[i * 4 + 3]; if (b < px * .5) continue; const x = pos[i * 3] - c.x, y = pos[i * 3 + 1] - c.y, z = pos[i * 3 + 2] - c.z, t = x * d.x + y * d.y + z * d.z, q = R + b; if (x * x + y * y + z * z - t * t > q * q) continue; v[i] = 1; fullS[i] = has[i] === 2 || has[i] === 3 && off[i] > px * .75 ? 1 : 0; }
+    const {pos, ball, mode, has, off, closed, fullS} = this, least = px * (this.live && this.small ? 1.5 : .5), sharp = this.live && !this.small, v = this.casts ??= new Uint8Array(this.n), R = r * 1.4143;
+    for (let i = 0; i < this.n; i++) { v[i] = 0; if (mode[i] !== 1) continue; if (sharp && has[i] === 1 && off[i] > px * .75 && Math.hypot(pos[i * 3] - c.x, pos[i * 3 + 1] - c.y, pos[i * 3 + 2] - c.z) < r + ball[i * 4 + 3]) this.want.add(i); if (closed && (this.deep?.[i] || !this.shows(i, -d.x, -d.y, -d.z))) continue; const b = ball[i * 4 + 3]; if (b < least) continue; const x = pos[i * 3] - c.x, y = pos[i * 3 + 1] - c.y, z = pos[i * 3 + 2] - c.z, t = x * d.x + y * d.y + z * d.z, q = R + b; if (x * x + y * y + z * z - t * t > q * q) continue; v[i] = 1; fullS[i] = has[i] === 2 || has[i] === 3 && off[i] > px * .75 ? 1 : 0; }
     for (const b of this.batches) this.fill(b.shadow[n], b, i => v[i], fullS, true);
   }
   /* what the shadow maps have to cover: everything, or close up only what is near the point looked at, so that shadows stay sharp */
   fit() { const b = this.box, B = Math.min(b.r, 9), r = Math.max(.02, this.dist * 5); return r < B * .8 ? {c: this.aim.clone(), r} : {c: b.c, r: B}; }
   shadows(n) {
+    this.live = !n;          // while something moves a telephone leaves out the shadows of very small pieces
     const b = this.box, B = Math.min(b.r, 9), f = this.fit(), r = f.r, c = f.c, away = B * 2.2 + (r < B ? c.distanceTo(b.c) : 0), put = (l, d) => { l.target.position.copy(c); l.position.copy(c).addScaledVector(d, away); l.target.updateMatrixWorld(); l.updateMatrixWorld(); const k = l.shadow.camera, far = away + r + B * 1.8 + .5; k.left = k.bottom = -r; k.right = k.top = r; k.near = B * .01; k.far = far; k.updateProjectionMatrix(); const px = r * 2 / l.shadow.mapSize.x; this.casters(l === this.sky ? 1 : 0, c, r, d, px); l.shadow.normalBias = px * 1.6; l.shadow.bias = -1.5 * px / far; };
     const h = (i, b) => { let f = 1, x = 0; while (i) { f /= b; x += f * (i % b); i = Math.floor(i / b); } return x; };
     put(this.key, new V3(-.42 + (n ? (h(n, 5) - .5) * .5 : 0), 1, .5 + (n ? (h(n, 7) - .5) * .5 : 0)).normalize()); if (n) { const u = h(n, 2), a = 6.28318 * h(n, 3), s = Math.sqrt(u); put(this.sky, new V3(s * Math.cos(a), Math.sqrt(1 - u) + .06, s * Math.sin(a)).normalize()); }
@@ -337,7 +345,7 @@ void main() {
       if (this.count) this.stale = true;                          // the shadows of the refined picture were cast from another direction
       this.depth(this.dist); cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); if (this.stale || !this.box) this.box = this.bounds();
       this.floor.visible = this.ground && cam.position.y > .02 && this.box.lo.y < .12; this.pool.visible = this.dark && this.floor.visible && this.pool.material.uniforms.uB.value.length() > .01; this.head.position.copy(cam.position); this.head.target.position.copy(target); this.head.target.updateMatrixWorld(); this.head.updateMatrixWorld();
-      this.cull(2); this.u.uEnvD.value = 1; this.sky.intensity = 0; if (this.stale) { this.shadows(0); this.lit = this.fit(); } this.stale = false; this.count = 0; this.maskDirty = true; this.shoot(this.rt.a0, this.rt.ao0, this.rt.live, 0, this.dark ? .5 : this.soft ? 0 : .9);
+      this.cull(2); this.u.uEnvD.value = 1; this.sky.intensity = 0; const lag = this.small && this.lit && !this.count && !this.soft && ++this.turn % 3; if (this.stale && !lag) { this.shadows(0); this.lit = this.fit(); this.stale = false; } this.count = 0; this.maskDirty = true; this.shoot(this.rt.a0, this.rt.ao0, this.rt.live, 0, this.dark ? .5 : this.soft ? 0 : .9);
     } else if (this.count < this.max) {
       const n = ++this.count; if (n === 1) this.cull(.7);
       cam.setViewOffset(this.W, this.H, n * .7549 % 1 - .5, n * .5698 % 1 - .5, this.W, this.H); const f = this.dark ? 0 : cam.position.y < .1 ? .3 : .5; this.u.uEnvD.value = 1 - f; this.sky.intensity = f * 3.6; this.shadows(n + 3); this.lit = this.fit();
@@ -364,6 +372,10 @@ void main() {
   /** The pieces one can see now (coarse). While only hidden pieces move the picture can stay as it is. */
   look() { this.rt.see.setSize(200, Math.max(20, Math.round(200 * this.h / this.w))); this.cam.clearViewOffset(); const a = this.ids(null, this.rt.see), s = new Set(); for (let k = 0; k < a.length; k += 4) s.add(a[k] - 1); return s; }
   /** The live picture's sharpness follows the speed of the machine. dt: ms since the last frame while something moves. */
-  tune(dt) { if (this.soft) return; const s = this.scale; this.ema = this.ema ? this.ema * .9 + dt * .1 : 16; if (this.ema > 42 && s > .5) { this.scale = Math.max(.5, s - .15); this.ema = 25; } else if (this.ema < 14 && s < 1) { this.scale = Math.min(1, s + .1); this.ema = 25; } if (s !== this.scale) this.sizeLive(); if (this.ema > 60) this.max = Math.min(this.max, 10); }
-  stats() { return {calls: this.last?.calls, triangles: this.last?.triangles, batches: this.batches.length, held: this.batches.reduce((n, b) => n + b.tris, 0), light: this.batches.reduce((n, b) => n + (b.light ? b.tris : 0), 0), bytes: this.batches.reduce((n, b) => n + b.maxV * 22 + b.maxI * 4, 0), shadow: this.batches.reduce((n, b) => n + [0, 1].reduce((n, k) => { for (let i = 0; i < b.shadow[k].n; i++) n += b.shadow[k].c[i] / 3; return n; }, 0), 0), wait: this.want.size}; }
+  tune(dt) {
+    if (this.soft || dt > 400) return; const s = this.scale, now = performance.now(); this.ema = this.ema ? this.ema * .85 + dt * .15 : 18; if (now - this.failT > 8000) this.failed = 9;
+    if (this.ema > 27 && s > .5) { this.failed = s; this.failT = now; this.scale = Math.max(.5, s - .15); this.ema = 20; } else if (this.ema < 18.5 && s < 1 && s + .1 < this.failed) { this.scale = Math.min(1, s + .1); this.ema = 20; }
+    if (s !== this.scale) this.sizeLive(); if (this.ema > 60) this.max = Math.min(this.max, 10);
+  }
+  stats() { return {calls: this.last?.calls, triangles: this.last?.triangles, batches: this.batches.length, held: this.batches.reduce((n, b) => n + b.tris, 0), light: this.batches.reduce((n, b) => n + (b.light ? b.tris : 0), 0), bytes: this.batches.reduce((n, b) => n + b.maxV * 20 + b.maxI * 4, 0), shadow: this.batches.reduce((n, b) => n + [0, 1].reduce((n, k) => { for (let i = 0; i < b.shadow[k].n; i++) n += b.shadow[k].c[i] / 3; return n; }, 0), 0), wait: this.want.size}; }
 }

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1996 Miata in 3D, every piece – Singularity Boards</title>
 <meta name="description" content="A whole 1996 Miata in 3D. Click any piece to see what it is, how it works and how it is wired. Take it apart, start it, watch it run.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
+<script>/* ask for the index at once, before the rest of the page is there (car_year.js) */
+var early={};for(const u of ['car/parts.json','car/years.json']){early[u]=fetch(u,{cache:'no-cache',priority:'high'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});early[u].catch(()=>{});}</script>
+<link rel="preload" href="lib/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Jost;font-weight:100 900;font-display:swap;src:url(lib/jost.woff2) format("woff2")}
 /* Same look as electrical.html: black on white, Jost, hairlines, square corners. The only colours are the car's own. */
 :root{--black:#000;--white:#fff;--muted:#595959;--rule:#d6d6d6;--hover:#f2f2f2;--red:#d3221a;--font:Jost,"Century Gothic",Futura,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -44,6 +45,7 @@ input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
 .tip{position:absolute;left:0;top:0;z-index:3;background:#000;color:#fff;font-size:.875rem;line-height:1.2;padding:5px 9px;pointer-events:none;max-width:260px}
 /* an explanation of one component runs (car_hooks.js): the page's own controls make room */
 .explaining .below,.explaining .bar{display:none} .explain{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px 14px calc(12px + env(safe-area-inset-bottom))} .explain-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.miss{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;background:#fff;border:1px solid #000;white-space:nowrap}
 .msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;z-index:1;color:var(--muted)}
 
 .find{width:100%;min-height:40px;border:1px solid #000;padding:0 10px;background:#fff;border-radius:0;margin-bottom:10px;-webkit-appearance:none;appearance:none} .find::placeholder{color:var(--muted)}
@@ -90,27 +92,26 @@ input[type=range]{width:100%;margin:6px 0 2px;accent-color:#000}
     <div class="load" id="load"><i></i></div>
     <div class="bar"><div class="seg" id="views" role="group" aria-label="View"></div><span class="sp"></span><div class="seg" id="skin" role="group" aria-label="Body"></div></div>
     <div class="tip" id="tip" hidden></div><div class="msg" id="msg" hidden></div>
+    <div class="miss" id="miss" role="status" hidden><span>Some parts did not load.</span><button type="button" class="mini">Try again</button></div>
     <div class="below"><div class="cutbar" id="cutbar" role="group" aria-label="Cut" hidden><div class="seg" id="cutdir"></div><button type="button" class="mini" id="cutflip">Flip</button><input type="range" id="cutat" min="0" max="1000" value="500" aria-label="Where to cut"><button type="button" class="mini" id="cutstraight" aria-pressed="false">Straight on</button><div class="seg" id="cutwhat" hidden></div></div>
     <div class="foot"><label class="apart">Take apart <input type="range" id="apart" min="0" max="400" value="0"></label><button type="button" class="mini" id="cut" aria-pressed="false">Cut</button><button type="button" class="mini" id="pops" aria-pressed="false">Pop-ups</button><button type="button" class="mini" id="whole">Whole view</button><button type="button" class="mini" id="undo" disabled>Undo</button><button type="button" class="mini" id="all" hidden>Show all</button></div></div>
   </div>
   <aside class="side" id="side" aria-label="Piece" hidden></aside>
 </main>
-<script>/* a broken connection: load the page again by itself, three times, then say so */
-function moduleFailed(net=true){if(window.carReady)return;const K='car-again';let n=3;try{n=+sessionStorage.getItem(K)||0;sessionStorage.setItem(K,n+1);}catch{}
-if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStorage.removeItem(K);}catch{}const m=document.getElementById('msg');m.hidden=false;m.textContent='The 3D view did not load. It needs WebGL 2 and the internet.';}</script>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
-<link rel="modulepreload" href="car_gfx.js?v=3">
+<script>/* a broken connection: load the page again by itself, three times, then say so; a browser that lacks something: say so at once */
+function moduleFailed(net=true){if(window.carReady)return;if(!able){const m=document.getElementById('msg');m.hidden=false;m.textContent='This browser is too old for the 3D view. It works in Safari 16.4, Chrome 90, Firefox 113 and later.';return;}const K='car-again';let n=3;try{n=+sessionStorage.getItem(K)||0;sessionStorage.setItem(K,n+1);}catch{}
+if(net&&n<3){setTimeout(()=>location.reload(),700*(n+1));return;}try{sessionStorage.removeItem(K);}catch{}const m=document.getElementById('msg');m.hidden=false;m.textContent='The 3D view did not load. It needs WebGL 2 and the internet.';}
+var able=!!(window.Worker&&window.WebAssembly&&window.DecompressionStream&&window.BigInt);if(!able)moduleFailed();</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="car_load.js?v=1"></script>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="car_year.js?v=4">
+<link rel="modulepreload" href="car_gfx.js?v=4">
 <link rel="modulepreload" href="car_cut.js?v=1">
 <link rel="modulepreload" href="car_nav.js?v=1">
 <link rel="modulepreload" href="car_apart.js?v=1">
 <link rel="modulepreload" href="car_hooks.js?v=1">
 <link rel="modulepreload" href="electrical.js?v=2">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js">
-<script type="module" src="car.js?v=12" onerror="moduleFailed()"></script>
+<script type="module" src="car.js?v=13" onerror="moduleFailed()"></script>
 </body>
 </html>

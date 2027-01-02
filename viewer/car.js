@@ -1,22 +1,21 @@
 /* The page around the 3D car: loading, views, taking it apart, the parts list, the panel of a piece, driving. car_gfx.js draws, electrical.js is the
    car's electrical system. The pieces, their texts and how they move come from car3d/ (car3d/SPEC.md); car3d/pack.py writes them to car/. */
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
-import {Gfx} from './car_gfx.js?v=3';
+import {year, mesh, about as facts, light, seen as line, small, only, OUTSIDE} from './car_load.js?v=1';
+import {Gfx} from './car_gfx.js?v=4';
 import {Nav} from './car_nav.js?v=1';
 import {Apart} from './car_apart.js?v=1';
 import {makeHooks} from './car_hooks.js?v=1';
-import {loadYear} from './car_year.js?v=4';
 import * as M from './electrical.js?v=2';
 
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const set = (el, t) => { if (el && el.textContent !== t) el.textContent = t; }, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), A = Math.abs, V3 = THREE.Vector3;
-const Q = new URLSearchParams(location.search), {PARTS, BY, NETS} = M, phone = matchMedia('(max-width:899px)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), small = phone.matches || matchMedia('(pointer:coarse)').matches && screen.width < 1100;
+const Q = new URLSearchParams(location.search), {PARTS, BY, NETS} = M, phone = matchMedia('(max-width:899px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
 const app = $('app'), canvas = $('c'), v3 = a => new V3(a[0], a[2], -a[1]);         // the model has z up and y to the rear; the drawing has y up and z to the front
 
 /* ---------------------------------------------------------------- the index of the pieces */
-let yr; try { yr = await loadYear(Q); } catch (e) { moduleFailed(); throw e; }          // the model year: car_year.js
+if (!window.able) throw new Error('this browser is too old');          // car.html has said so
+let yr; try { yr = await year; } catch (e) { moduleFailed(); throw e; }          // the model year: car_year.js
 const doc = yr.doc, {crank: CRANK_Z, throw: THROW, rod: ROD, cyl: CYL_Y, bore: BORE, deck: DECK_Z} = yr.engine; let FINAL = yr.engine.final;
 const SYS = doc.systems, P = doc.parts, N = P.length, ID = new Map(P.map((p, i) => [p.i, i])), sysOf = k => SYS.findIndex(s => s.k === k), kind = i => SYS[P[i].s].k;
 SYS.forEach(s => { s.state = 0; s.list = []; }); P.forEach((p, i) => SYS[p.s].list.push(i));
@@ -29,42 +28,35 @@ let camMoved = true, dirty = true; const redraw = moved => { dirty = true; if (m
 const ctl = new Nav(cam, canvas, {pick: (x, y) => { g.depth(ctl.dist); return g.hit(x, y)?.d || 0; }, bounds: () => g.box || g.bounds(), quick: () => soft || calm.matches, onflat: () => { cutMarks(); camMoved = true; }});
 
 /* ---------------------------------------------------------------- loading */
-let loader; const newLoader = () => { loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/').preload()); }; newLoader();
-const breathe = ms => new Promise(r => setTimeout(r, ms)), loaded = new Uint8Array(N); let wanted = 0, came = 0;
-const only = Q.get('load')?.split(','), OUTSIDE = ['body', 'glass', 'lights', 'brakes'], thrifty = small || soft || navigator.connection?.saveData;
-/* Every system comes twice: light (few triangles, all one sees from further away, and the shadows) and full, which is only fetched when something of it is so big on screen that the difference would show;
-   with a good computer and line the full ones follow by themselves. A telephone gives them back when they are no longer needed. A system without a light file (no lh) comes full at once. */
-const files = s => yr.files(s.k);
-let bodyHere; const bodyFirst = new Promise(r => { bodyHere = r; }); setTimeout(bodyHere, 15000);          // on a slow line the body comes alone, so that there is a car to see soon
-async function fetchPrims(url, s, ids, first) {
-  if (!first && OUTSIDE.includes(s.k) && (!only || only.includes('body'))) await bodyFirst; const r = await fetch(url, {priority: first ? 'high' : 'auto'}); if (!r.ok) throw new Error(url + ' ' + r.status); const rd = r.body.getReader(), chunks = [];
-  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); came += value.length; bar(); } if (first) bodyHere();
-  let b = new Blob(chunks); if (chunks[0][0] === 0x1f) b = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();         // some servers unpack it themselves
-  const f = await loader.parseAsync(await b.arrayBuffer(), ''), prims = []; f.scene.updateMatrixWorld(true);
-  f.scene.traverse(o => { if (!o.isMesh) return; let q = o, i, e = 0, main; while (q && i === undefined) { i = ID.get(q.userData.name); e = q.userData.e || e; main ??= q.userData.m; q = q.parent; } if (i === undefined || ids && !ids.has(P[i].i)) return; const m = o.material, G = o.geometry; if (!G.attributes.normal) G.computeVertexNormals(); prims.push({part: i, belt: P[i].bt, off: e, main: !!main && main === m.name, name: m.name === 'glass_clear' && s.k === 'cabin' ? 'glass_cover' : m.name || 'steel', src: m, pos: G.attributes.position, nor: G.attributes.normal, idx: G.index, m: o.matrixWorld}); });
-  return prims;
-}
-/* k: '' = the first of a system that comes, light if there is one, 'f' = the full one on top */
-function load(s, k, urls, bytes, add, tries = 0) {
-  if (s[k + 'state']) return s[k + 'ready']; s[k + 'state'] = 1; wanted += bytes; bar();
-  return s[k + 'ready'] = (async () => { for (const [u, ids, light] of urls) await add(await fetchPrims(u, s, ids, !k && s.k === 'body'), light); s[k + 'state'] = 2; lamps(); show(); bar(); })()
-    .catch(e => { s[k + 'state'] = 0; wanted -= bytes; bar(); if (tries > 2) { console.error(e); return; } console.warn(s.k + ': again', e); return breathe(800 * (tries + 1)).then(() => { newLoader(); return load(s, k, urls, bytes, add, tries + 1); }); });          // a broken connection: try again
-}
-const ROOM = [OUTSIDE, SYS.map(s => s.k).filter(k => !OUTSIDE.includes(k))].map(l => l.reduce((n, k) => { const r = SYS.find(s => s.k === k)?.lr || [0, 0]; return [n[0] + r[0] * 1.12 | 0, n[1] + r[1]]; }, [0, 0]));
+/* Every system comes twice: light (few triangles, all one sees from further away, and the shadows) and full. Of the full file only those pieces are unpacked that are so big on screen that the difference
+   would show, and they go again when nobody has looked at them for a while. A system without a light file (no lh) comes full at once. A system with `ask` in the index comes only when it is asked for with need(). */
+const breathe = ms => new Promise(r => setTimeout(r, ms)), loaded = new Uint8Array(N), due = new Uint8Array(N), thrifty = small || soft || navigator.connection?.saveData, SELF = SYS.filter(s => !s.ask), files = s => yr.files(s.k), BELTS = P.map(p => p.bt);
+const ROOM = [OUTSIDE, SELF.map(s => s.k).filter(k => !OUTSIDE.includes(k))].map(l => l.reduce((n, k) => { const r = SYS.find(s => s.k === k)?.lr || [0, 0]; return [n[0] + r[0] * 1.06 | 0, n[1] + r[1] * 1.02 | 0]; }, [0, 0]));
+/* a file; a broken connection: try again */
+async function file(url, o, bytes) { line.wanted += bytes; bar(); for (let t = 0; ; t++) try { return await mesh(url, t ? {...o, again: true} : o, bytes || 1e5); } catch (e) { if (t > 2 || t && /another version/.test(e.message)) { line.wanted -= bytes; console.error(e); throw e; } console.warn('again', e); await breathe(800 * (t + 1)); } }
 function getSystem(s) {
-  const F = files(s), out = OUTSIDE.includes(s.k); return load(s, '', F.map(f => f.lh ? [`${f.u}.light.glb.gz?v=${f.lh}`, f.ids, true] : [`${f.u}.glb.gz?v=${f.h}`, f.ids, false]), F.reduce((n, f) => n + (f.lh ? f.lb : f.bytes), 0), async (prims, light) => {
-    await g.add(prims, breathe, light ? {light, key: small && !out ? s.k + '.' : 'light' + +!out, room: small && !out ? null : ROOM[+!out]} : {key: s.k}); for (const p of prims) loaded[p.part] = 1; }).then(() => { for (const i of s.list) loaded[i] = 1; });
+  if (s.state) return s.ready; s.state = 1; const out = OUTSIDE.includes(s.k);
+  return s.ready = Promise.all(light(yr, s.k).map(async x => { const r = await file(x.url, facts(yr, s.k, x.f.ids), x.bytes), done = await g.take(r, breathe, {belts: BELTS, light: x.light, key: !x.light ? 'full' : small && !out ? null : 'light' + +!out, room: !x.light || small && !out ? null : ROOM[+!out]}); for (const i of done) loaded[i] = 1; show(); }))
+    .then(() => { s.state = 2; if (missed.delete(s)) tell(); for (const i of s.list) loaded[i] = 1; lamps(); show(); bar(); }, e => { s.state = 0; missed.add(s); if (/another version/.test(e?.message)) renewed = true; bar(); tell(); });
 }
-function getFull(s) { const F = files(s).filter(f => f.lh); return F.length ? load(s, 'f', F.map(f => [`${f.u}.glb.gz?v=${f.h}`, f.ids, false]), F.reduce((n, f) => n + f.bytes, 0), async prims => { await g.add(prims, breathe, {key: s.k}); s.used = performance.now(); force = true; }) : null; }
+/* what did not come in spite of trying: say so, and try again when it is asked for or the line is back */
+let renewed = false; const missed = new Set(), tell = () => { const m = $('miss'); m.hidden = !missed.size; if (renewed) { m.firstChild.textContent = 'This page has been renewed.'; m.lastChild.textContent = 'Load it again'; } }, retry = () => { if (renewed) return location.reload(); const l = [...missed]; missed.clear(); tell(); return Promise.all(l.map(getSystem)); }; $('miss').querySelector('button').onclick = retry; addEventListener('online', () => missed.size && retry());
+/* these pieces of a system in full */
+const have = new Set(); function getFull(s, list) {
+  const ask = new Set(list.map(i => P[i].i));
+  for (const f of files(s)) { const ids = f.lh ? [...f.ids].filter(i => ask.has(i)) : []; if (!ids.length) continue; const l = ids.map(i => ID.get(i)), url = `${f.u}.glb.gz?v=${f.h}`, new_ = !have.has(url); have.add(url); for (const i of l) due[i] = 1; s.fstate = 1; s.due = (s.due || 0) + 1;
+    file(url, {...facts(yr, s.k, ids), keep: true}, new_ ? f.bytes : 0).then(r => g.take(r, breathe, {belts: BELTS, key: small ? null : 'full', room: small ? null : [25e4, 9e5]})).then(done => { for (const i of l) if (!done.has(i)) g.off[i] = 0; force = true; redraw(true); }, () => { have.delete(url); return breathe(15000); })          // no line: once more in a while
+      .finally(() => { for (const i of l) due[i] = 0; s.fstate = --s.due ? 1 : 2; bar(); }); }
+}
 /* after a picture: what has to be sharper? */
 let asked = 0; function sharpen(now) {
-  if (now - asked < 150) return; asked = now; const k = new Set(); for (const i of g.want) k.add(P[i].s); for (const j of k) { SYS[j].used = now; if (SYS[j].state === 2) getFull(SYS[j]); }
-  if (!small) return; for (let i = 0; i < N; i++) if (g.full[i] && g.vis[i]) SYS[P[i].s].used = now;
-  const l = SYS.filter(s => s.fstate === 2).sort((a, b) => a.used - b.used); let t = l.reduce((n, s) => n + s.tris, 0); for (const s of l) { if (t < 1.5e6 || now - s.used < 8000) break; g.drop(s.k); s.fstate = 0; t -= s.tris; redraw(true); }
+  if (now - asked < 150 || fly || SYS.some(s => OUTSIDE.includes(s.k) && s.state === 1)) return; asked = now; for (let i = 0; i < N; i++) if (g.full[i] && g.vis[i]) g.used[i] = now;
+  const by = new Map(); for (const i of g.want) if (!due[i]) { const s = SYS[P[i].s]; if (s.state === 2) by.has(s) ? by.get(s).push(i) : by.set(s, [i]); } for (const [s, l] of by) getFull(s, l);
+  if (g.trim(small ? 6e5 : 9e6, small ? 6 : 14, now, small ? 3000 : 20000)) redraw(true);
 }
-const sharp = () => { for (const i of g.want) { const s = SYS[P[i].s]; if (s.fstate !== 2 && files(s).some(f => f.lh)) return false; } return true; };
-function bar() { const busy = SYS.some(s => s.state === 1 || s.fstate === 1 && !s.quiet); $('load').hidden = !busy; $('load').firstChild.style.width = Math.min(100, wanted ? came / wanted * 100 : 0) + '%'; }
-const need = ks => Promise.all(ks.map(k => SYS[sysOf(k)]).filter(Boolean).map(getSystem));
+const sharp = () => !g.want.size;
+function bar() { const busy = SYS.some(s => s.state === 1 || s.fstate === 1); $('load').hidden = !busy; $('load').firstChild.style.width = Math.min(100, line.wanted ? line.came / line.wanted * 100 : 0) + '%'; }
+line.tell = bar; const need = ks => Promise.all(ks.map(k => SYS[sysOf(k)]).filter(Boolean).map(getSystem));
 
 /* ---------------------------------------------------------------- what is shown */
 const SKIN = ['body', 'shell', 'glass', 'trim'], ENGINE = ['block', 'head', 'intake', 'exhaust', 'cooling'], GEARS = ['gearbox', 'driveline'];
@@ -99,7 +91,7 @@ function shown(i) {
 function show() {
   for (let i = 0; i < N; i++) g.mode[i] = shown(i); shut(); onGround(); gas.visible = mode.strokes; g.res.u.uExp.value = v.view === 'inside' && !v.only ? 1.7 : 1.15; spread(); redraw(true); if (cut.on) { place(); cutBounds(true); cutMarks(); }
   $('pops').hidden = ![...LIDS].some(i => g.mode[i]); $('undo').disabled = !past.length; $('all').hidden = !v.only && !v.hide.size; press('views', v.view); press('skin', v.skin); treeMarks();
-  if (small && !only && !v.only) { const miss = VIEWS[v.view][1] || (v.skin === 'solid' && v.view === 'car' && !cut.on ? [] : SYS.map(s => s.k)); if (miss.length) need(miss); }
+  if (small && !only && !v.only) { const miss = VIEWS[v.view][1] || (v.skin === 'solid' && v.view === 'car' && !cut.on ? [] : SYS.filter(s => !s.ask || mode.auto).map(s => s.k)); if (miss.length) need(miss); }
 }
 /* Is the car closed, as it stands there? Then nobody sees what doc.inside lists (car3d/inside.py), and it is not drawn. */
 const CLOSED = !!doc.inside; if (CLOSED) g.setInside({d: doc.inside.d.map(a => [a[0], a[2], -a[1]]), m: doc.inside.m}, k => ID.get(k)); if (CLOSED) { const lo = new V3(9e9, 9e9, 9e9), hi = lo.clone().negate(); for (const {b, s} of P) if (SYS[s].k !== 'options') { lo.min(new V3(b[0], b[2], -b[4])); hi.max(new V3(b[3], b[5], -b[1])); } g.real = {lo, hi}; } if (doc.inside?.cabin) { const out = new Set(doc.inside.cabin), [a, b] = doc.inside.box; g.cabin = {out: Uint8Array.from(P, p => out.has(p.i)), lo: [a[0], a[2], -b[1]], hi: [b[0], b[2], -a[1]]}; }
@@ -390,7 +382,7 @@ const groupOf = i => SYS[P[i].s].list.filter(j => P[j].g === P[i].g), asmOf = i 
 const sideOf = i => /_([fr]?[lr])(?:_\d+)?$/.exec(P[i].i)?.[1], sideGroup = i => { const s = sideOf(i); return s ? groupOf(i).filter(j => (sideOf(j) || s) === s) : groupOf(i); };          // the group of a piece that is there left and right: its own side
 function cutWhat() { if (!v.only) return 'all'; const n = v.only.size; return n === 1 ? 'piece' : n === sideGroup(sel).length && v.only.has(sel) && sideGroup(sel).every(i => v.only.has(i)) ? 'group' : asmOf(sel).length === n ? 'asm' : ''; }
 async function cutShow(k) { const i = sel, l = k === 'all' ? null : k === 'piece' ? [i] : k === 'group' ? sideGroup(i) : asmOf(i); change(v => { v.only = l && new Set(l); }); if (l) await need([...new Set(l.map(kind))]); place(); cutBounds(); l ? cam.flat ? straight() : focus(l) : cam.flat ? straight() : home(); cutMarks(); }
-function setCut(on, d) { cut.on = on; if (on && small && !only && !v.only && !VIEWS[v.view][1]) need(SYS.map(s => s.k)); if (!on && cam.flat) ctl.leaveFlat(); if (on) cutDir(d || cut.dir); else cutApply(); cutMarks(); }
+function setCut(on, d) { cut.on = on; if (on && small && !only && !v.only && !VIEWS[v.view][1]) need(SYS.filter(s => !s.ask || mode.auto).map(s => s.k)); if (!on && cam.flat) ctl.leaveFlat(); if (on) cutDir(d || cut.dir); else cutApply(); cutMarks(); }
 /** Square to the cut, without perspective, filling the picture. Turning the view leaves it again (car_nav.js). */
 function straight() {
   const s = cut.flip ? -1 : 1, n = cut.n.clone().multiplyScalar(s), b = bounds(cut.n, cut.at), c = b.c.addScaledVector(cut.n, cut.at - b.c.dot(cut.n)), yaw = Math.PI / 2, top = A(n.y) > .99, r = top ? new V3(0, 0, -1) : new V3(n.z, 0, -n.x).normalize(), u = r.clone().cross(n).multiplyScalar(-1); let w = 0, h = 0;
@@ -425,9 +417,10 @@ let env; const hooks = makeHooks(env = {P, ID, app, cam, canvas, scene: g.scene,
 
 /* ---------------------------------------------------------------- the loop: draws only when something changed, then refines the picture and rests */
 function resize() { const r = $('stage').getBoundingClientRect(), w = Math.max(40, Math.round(r.width)), h = Math.max(40, Math.round(r.height)); if (w === g.w && h === g.h) return; g.size(w, h, soft ? 1 : Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); camMoved = true; }
+let built = false; Promise.race([g.warm(), breathe(6000)]).catch(() => {}).then(() => { built = true; redraw(true); });
 let last = performance.now(), uiT = 0, still = 0, more = true, chainT = 0;
 function loop(now) {
-  requestAnimationFrame(loop); const ms = now - last, dt = Math.min(.1, ms / 1000); last = now;
+  requestAnimationFrame(loop); if (!built) return; const ms = now - last, dt = Math.min(.1, ms / 1000); last = now;
   if (fly) { const f = fly; f.t = Math.min(1, f.t + dt / .7); const k = f.t * f.t * (3 - 2 * f.t), to = (a, b) => a + (b - a) * k; cam.fov = to(f.f0, f.f1); ctl.put(f.c0.clone().lerp(f.c1, k), to(f.y0, f.y1), to(f.t0, f.t1), f.l0 * Math.pow(f.l1 / f.l0, k)); camMoved = true; if (f.t === 1) { fly = null; f.after?.(); } }
   hooks._.tick(dt, now / 1000); run(dt); if (ctl.update(dt)) camMoved = true; if (camMoved) seen = null;
   shut(); if (camMoved || dirty) { camMoved = dirty = false; more = g.frame(true, ctl.target); if (!still) g.tune(ms); still = 0; } else { still++; if (more && still > (soft ? 1 : 5)) more = g.frame(false, ctl.target); hovering(now); }
@@ -437,7 +430,6 @@ function loop(now) {
 
 /* ---------------------------------------------------------------- go */
 M.step(s, .05); drawLook(); { const k = Q.get('view'); if (k in VIEWS) v.view = k; } resize(); new ResizeObserver(resize).observe($('stage')); show(); home(v.view, true); drawCtl(); requestAnimationFrame(loop);
-g.textures('car/tex/detail.webp?v=1').then(() => redraw(), () => {});
 if (ID.has(Q.get('part'))) { const i = ID.get(Q.get('part')); select(i, true).then(() => focus([i])); }
 /* Memory. A browser may keep a page that one has left (another model year loads the page anew), with everything the graphics card holds for it: give that back, and start afresh when somebody returns.
    And a telephone short of memory may take the picture away: start again then, but not over and over. */
@@ -445,8 +437,10 @@ let left = false; addEventListener('pagehide', e => { if (e.persisted) { left = 
 canvas.addEventListener('webglcontextlost', () => { if (left) return; try { const t = +sessionStorage.getItem('car-lost') || 0; sessionStorage.setItem('car-lost', Date.now()); if (Date.now() - t > 6e4) location.reload(); } catch {} });
 window.car = {hooks, OPTS, mode, optHides, setOpt, cut, setCut, straight, setApart, bounds, waysReady, get ways() { return ways; }, EXP, g, P, ID, SYS, ang, C, want, select, setView, circuit, loaded, cam, ctl, get s() { return s; }, get sel() { return sel; }, get v() { return v; }, stats: () => g.stats(), idle: () => !more && sharp() && !dirty && !camMoved && !fly, moved: i => [...g.mat.slice(i * 16, i * 16 + 16)]};
 yr.start({...env, car: window.car, open, groups, tab, need: l => need([...new Set(l.map(kind))]), alone: l => { putOn(l); change(v => { v.only = new Set(l); }); }, reveal: l => { putOn(l); change(v => { for (const i of l) v.hide.delete(i); if (v.only && !l.every(i => v.only.has(i))) v.only = null; }); }});
-await Promise.all(SYS.filter(S => only ? only.includes(S.k) : OUTSIDE.includes(S.k)).map(getSystem)); if (!only && !small) for (const S of SYS) await getSystem(S); window.car.ready = true;
-/* A telephone gets the whole car too, in its light form: one system after the other, first what shows through the windows, an open door or the folded top, then the engine bay and the rest. */
-if (!only && small) (async () => { const first = ['trim', 'cabin', 'shell', 'intake', 'head', 'cooling']; for (const S of [...first.map(k => SYS[sysOf(k)]), ...SYS].filter(Boolean)) { await getSystem(S); await breathe(30); } window.car.whole = true; })();
-if (!thrifty) (async () => { for (const S of SYS) if (S.state === 2 && !S.fstate) { S.quiet = true; await getFull(S); } })();          // the rest, for when one looks closer
+/* the outside first, then the rest, two or three files at a time; on a telephone what shows through the windows, an open door or the folded top comes before the engine bay, and the page is ready before that */
+const lanes = (l, n) => Promise.all(Array.from({length: n}, async () => { for (let S; S = l.shift();) await getSystem(S); })), FIRST = ['trim', 'cabin', 'shell', 'intake', 'head', 'cooling'].map(k => SYS[sysOf(k)]).filter(Boolean);
+await Promise.all(SELF.filter(S => only ? only.includes(S.k) : OUTSIDE.includes(S.k)).map(getSystem)); g.textures('car/tex/detail.webp?v=1').then(() => redraw(), () => {});
+if (!only && !small) await lanes([...SELF], 3); window.car.ready = true; if (!only && small) lanes([...new Set([...FIRST, ...SELF])], 2).then(() => { window.car.whole = true; }); else window.car.whole = true;
+if (!soft) setTimeout(() => g.warm(true).catch(() => {}), 2500);          // what a cut needs
+if (!thrifty && !only) (async () => { for (const S of SELF) for (const f of files(S)) if (f.lh) { const u = `${f.u}.glb.gz?v=${f.h}`; if (!have.has(u)) { have.add(u); await mesh(u, {keep: true}, f.bytes).catch(() => have.delete(u)); } } })();          // the full files, packed as they are, for when one looks closer
 import('./car_explain.js?v=3').then(m => m.default?.(hooks)).catch(e => console.warn('explanations', e));

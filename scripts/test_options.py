@@ -8,7 +8,7 @@ a = sys.argv[1:]; W = os.path.abspath(a.pop(a.index('--page') + 1)) if '--page' 
 def ok(what, x, more=''): print('ok  ' if x else 'BAD ', what, more, flush=True); x or bad.append(what)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=os.path.dirname(W))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+http.server.ThreadingHTTPServer.request_queue_size = 128; srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=os.path.dirname(W))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 Y = json.load(open(W + '/car/years.json')); base = str(Y['base'][0]); S = [s['k'] for s in json.load(open(W + '/car/parts.json'))['systems']]
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

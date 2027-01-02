@@ -1,35 +1,44 @@
 /* Which model year is shown. car/years.json says which there are; the 1996-97 car is the base, every other year is a thin layer over it (car/y<year>/, written by
    car3d/pack_years.py, explained in car3d/YEARS.md). This file puts the layers together before the page starts, draws the year picker and the list of what is different, and
    carries the view over when the year is changed (the page loads again with ?year=). Nothing of a year is fetched before it is picked. */
-const J = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }, now = () => Math.floor(Date.now() / 6e4), KEEP = 'car-year';
+/* An address with ?v= is made from what the file holds, so what the browser still has is right and need not be asked for; but it must be that file: while a new version of the site is put up it may be another one. */
+const sha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-1', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+const J = async (u, cache) => { const v = /[?]v=([0-9a-f]{8,})/.exec(u)?.[1], r = await fetch(u, {cache: cache || (v ? 'force-cache' : 'default')}); if (!r.ok) throw new Error(u + ' ' + r.status); if (!v || !globalThis.crypto?.subtle) return r.json(); const b = await r.arrayBuffer(), h = await sha(b);
+  if (!h.startsWith(v)) { if (cache !== 'reload') return J(u, 'reload'); if (/index[.]json/.test(u)) { if (mixed()) await new Promise(() => {}); throw new Error('another version: ' + u); } } return JSON.parse(new TextDecoder().decode(b)); };
+const fresh = u => window.early?.[u]?.catch(() => J(u, 'no-cache')) ?? J(u, 'no-cache'), KEEP = 'car-year';          // fresh: asks whether it is still the same, and only then fetches it; car.html has asked already
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const BASE = {crank: .345, rod: .133, deck: .5665, throw: .0425, bore: .083, final: 4.1, cyl: [-.045, .046, .137, .228]};          // the engine and final drive of 1996-97, from car3d/hard.py
 /* controls that make no sense without these pieces */
 const NEEDS = [['[data-t=lidsUp]', /^bd_lid_/], ['[data-m=fogs]', /^li_fog_/], ['[data-t=ac]', /^co_ac_/]];
 
+/* The index and the year are of two versions: the site is just being renewed. Load the page again in a moment, twice at most. */
+function mixed() { try { const k = +sessionStorage.getItem('car-mixed') || 0; sessionStorage.setItem('car-mixed', k + 1); if (k > 1) return false; } catch { return false; } setTimeout(() => location.reload(), 2500); return true; }
+
 export async function loadYear(Q) {
-  const [doc, list] = await Promise.all([J('car/parts.json?t=' + now()), J('car/years.json?t=' + now()).catch(() => ({base: [1996, 1997], years: {}}))]);
+  const [doc, list] = await Promise.all([fresh('car/parts.json'), fresh('car/years.json').catch(() => ({base: [1996, 1997], years: {}}))]);
   const key = Q.get('year') || '', y = parseInt(key), e = list.years[key], keys = doc.systems.map(s => s.k), L = !e ? [] : await Promise.all([...[...e.over].reverse(), key].map(q => J(`car/y${q}/index.json?v=${list.years[q].h}`)));          // the lowest layer first
-  const own = L.at(-1) || null, was = new Map(doc.parts.map(p => [p.i, p.b])), from = new Map(), TEXT = {};
+  const own = L.at(-1) || null, was = new Map(doc.parts.map(p => [p.i, p.b])), ALL = doc.parts.map(p => p.s), from = new Map(), TEXT = {};
   for (const l of L) {                                                          // the same sum as merge() in pack_years.py: changed pieces keep their place, new ones follow at the end
-    if (l.base !== doc.v) console.warn(`${l.year} was packed over another state of the 1996-97 car: run pack_years.py again`);
+    if (l.base !== doc.v && mixed()) await new Promise(() => {}); if (l.base !== doc.v) console.warn(`${l.year} was packed over another state of the 1996-97 car: run pack_years.py again`);
     const drop = new Set(l.drop), more = new Map(l.parts.map(p => [p.i, p])), out = []; for (const p of doc.parts) if (!drop.has(p.i)) { out.push(more.get(p.i) || p); more.delete(p.i); } doc.parts = [...out, ...more.values()];
     for (const s of Object.values(l.sys)) for (const i of s.ids || []) from.set(i, l);
   }
+  const had = new Map(); for (const s of ALL) had.set(s, (had.get(s) || 0) + 1);
   const pick = ({h, bytes, lh, lb, lr}) => ({h, bytes, lh, lb, lr}); if (own) doc.inside = own.inside;          // what shows of the closed car is another matter in another year
   const files = new Map(doc.systems.map((s, k) => {                             // where the meshes of a system come from: a file that has nothing of this year is not fetched
     const by = new Map(); for (const p of doc.parts) if (p.s === k) { const l = from.get(p.i) || null; by.has(l) ? by.get(l).add(p.i) : by.set(l, new Set([p.i])); }
-    return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}`, ...pick(l.sys[s.k]), ids} : {u: `car/${s.k}`, ...pick(s), ids})];
+    return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}`, ...pick(l.sys[s.k]), ids, part: ids.size / l.sys[s.k].ids.length} : {u: `car/${s.k}`, ...pick(s), ids, part: ids.size / (had.get(k) || ids.size)})];
   }));
-  for (const s of doc.systems) { const F = files.get(s.k), r = F.filter(f => f.lr).map(f => f.lr); s.bytes = F.reduce((n, f) => n + f.bytes, 0); s.lr = r.length ? r.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]) : undefined; }
+  for (const s of doc.systems) { const F = files.get(s.k), r = F.filter(f => f.lr).map(f => f.lr.map(x => x * f.part));          // a file may hold pieces that this year does not have
+    s.bytes = F.reduce((n, f) => n + f.bytes, 0); s.lr = r.length ? r.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]) : undefined; }
   const first = list.base.join('–').replace(/–19/, '–'), label = own ? own.label || key : first, Y = own ? y : list.base[0], like = !own || y === 1997;          // like: the electrics, the ECU and the explanations of the base hold (1997)
   const yr = {
     y: Y, key: own ? key : String(Y), base: like, first,          // y: the number of the year, for comparing; key: which car, `2004t` is the Mazdaspeed of 2004-05
     doc, label, was, engine: {...BASE, ...own?.engine}, paints: own?.paints?.length ? own.paints : null, files: k => files.get(k),
     text: k => TEXT[k] ??= Promise.all([J(`car/text_${k}.json?v=${doc.systems[keys.indexOf(k)].th}`).catch(() => ({})), ...L.filter(l => l.sys[k]?.th).map(l => J(`car/y${l.year}/text_${k}.json?v=${l.sys[k].th}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
     /* how it comes apart; the middle lines of pipes for the explanations */
-    apart: () => { const l = [...L].reverse().find(l => l.apart); return l ? J(`car/y${l.year}/apart.json?v=${l.apart}`) : doc.apart ? J('car/apart.json?v=' + doc.apart) : Promise.reject('no ways'); },
-    lines: () => Promise.all([J('car/explain.json?t=' + now()).catch(() => ({})), ...L.filter(l => l.explain).map(l => J(`car/y${l.year}/explain.json?v=${l.explain}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
+    apart: () => { const l = [...L].reverse().find(l => l.apart); return l ? J(`car/y${l.year}/apart.json`, 'no-cache') : doc.apart ? J('car/apart.json', 'no-cache') : Promise.reject('no ways'); },
+    lines: () => Promise.all([J('car/explain.json', 'no-cache').catch(() => ({})), ...L.filter(l => l.explain).map(l => J(`car/y${l.year}/explain.json?v=${l.explain}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
     /* the circuits are those of 1996-97 */
     wiring: id => `<section><h3>Wiring</h3><p class="muted">Worked out for 1996 and 1997 only.</p><div class="acts"><a class="mini" href="car.html?part=${encodeURIComponent(id)}">See it on the ${first} car</a></div></section>`,
     start: c => start(yr, list, own, c),
