@@ -9,7 +9,7 @@
    "name": "Cluster front plate",
    "group": "Instrument cluster",
    "what": "Black plate with the openings for the five dials and the warning lamps.",
-   "how": "Each dial sits at the bottom of a short funnel. The two big dials have a thin bright ring round them, which the 1996-97 cars lost. The plate hides the gaps between the instruments.",
+   "how": "Each dial sits at the bottom of a short funnel. The two big dials have a thin bright ring round them, which is gone in 1996. The plate hides the gaps between the instruments.",
    "with": [
     "ca_cluster_lens",
     "ca_cluster_case"
@@ -26,7 +26,7 @@
    "name": "Map lamp, passenger’s side",
    "group": "Map lamps",
    "what": "Small lamp with its own slide switch in the side panel, between centre panel and glove box.",
-   "how": "The slide switch sits in the upper half, a clear window below. It lights the passenger’s knees and a map without blinding the driver. The 1996-97 cars have an open pocket in this place.",
+   "how": "The slide switch sits in the upper half, a clear window below. It lights the passenger’s knees and a map without blinding the driver. From 1996 there is an open pocket in this place.",
    "specs": [
     [
      "Bulb",

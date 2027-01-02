@@ -195,6 +195,26 @@
    "from": "Airflow meter",
    "to": "Radiator fan, Second fan, Right headlight, Right headlight motor, Right fog light, Right front turn and parking lamp, Right front marker, Washer pump, Igniter, ground point 3"
   },
+  "el_w_g4_1": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, behind the right end of the dash, upper. Here it only passes through, from the ground point 4 to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "net": "G",
+   "color": "B",
+   "from": "ground point 4",
+   "to": "front harness, branch to the ECU"
+  },
   "el_w_met_1": {
    "name": "Meter supply wire, black with a yellow stripe",
    "group": "Wiring: engine bay",
@@ -445,9 +465,9 @@
     "op_abs_sensor_fl"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    0.03,
+    0.692,
+    0.722
    ],
    "step": 2,
    "sure": "estimate",
@@ -462,9 +482,9 @@
     "op_abs_sensor_fr"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    -0.03,
+    0.692,
+    0.722
    ],
    "step": 2,
    "sure": "estimate",
@@ -479,9 +499,9 @@
     "op_abs_sensor_rl"
    ],
    "off": [
-    0.0,
-    0.196,
-    0.981
+    -0.72,
+    -0.47,
+    0.51
    ],
    "step": 2,
    "sure": "estimate",
@@ -496,9 +516,9 @@
     "op_abs_sensor_rr"
    ],
    "off": [
-    0.0,
-    0.196,
-    0.981
+    0.72,
+    -0.47,
+    0.51
    ],
    "step": 2,
    "sure": "estimate",

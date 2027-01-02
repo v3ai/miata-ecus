@@ -7,7 +7,7 @@ import {Gfx} from './car_gfx.js?v=3';
 import {Nav} from './car_nav.js?v=1';
 import {Apart} from './car_apart.js?v=1';
 import {makeHooks} from './car_hooks.js?v=1';
-import {loadYear} from './car_year.js?v=3';
+import {loadYear} from './car_year.js?v=4';
 import * as M from './electrical.js?v=2';
 
 const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

@@ -58,8 +58,8 @@
    ],
    "off": [
     0.0,
-    0.604,
-    0.797
+    -0.92,
+    0.392
    ],
    "step": 1,
    "sure": "estimate",
@@ -773,7 +773,7 @@
    "name": "Wire to ECU pin 2O, red with a white stripe",
    "group": "Wiring: dash",
    "what": "Red with a white stripe wire in the front harness, behind the dash.",
-   "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -790,20 +790,20 @@
    "net": "3B",
    "color": "R/W",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3b_3": {
    "name": "Wire to ECU pin 2O, red with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The airflow signal: a voltage that rises with the air the engine draws, 1 to 2 volts at idle. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -971,7 +971,7 @@
    "name": "Fuel injection supply wire, white with a green stripe",
    "group": "Wiring: engine",
    "what": "White with a green stripe wire in the engine harness.",
-   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: main fuse block, alternator.",
+   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: main fuse block, alternator, control plug.",
    "with": [
     "el_loom_eng"
    ],
@@ -989,7 +989,7 @@
    "net": "INJF",
    "color": "W/G",
    "from": "Main fuse block",
-   "to": "Alternator"
+   "to": "Alternator, control plug"
   },
   "el_w_met_5": {
    "name": "Meter supply wire, black with a yellow stripe",
@@ -1049,7 +1049,7 @@
    "name": "EGR vent wire, yellow",
    "group": "Wiring: dash",
    "what": "Yellow wire in the front harness, behind the dash.",
-   "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1063,20 +1063,20 @@
    "net": "P4O",
    "color": "Y",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4o_3": {
    "name": "EGR vent wire, yellow",
-   "group": "Wiring: dash",
-   "what": "Yellow wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow wire in the front harness no. 2, to the ECU.",
    "how": "The vent side of the EGR control. The ECU grounds it to close the EGR valve again. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",

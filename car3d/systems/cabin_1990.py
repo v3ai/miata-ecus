@@ -84,7 +84,7 @@ if YEAR < 1994:
         slots = []
         for sx in (1, -1):
             for k in range(16): x0 = sx * (.062 + k * .0225); slots.append(rr(min(x0, x0 + sx * .019), .078, max(x0, x0 + sx * .019), .0875, .002, 2))
-        pad = bent([(-.629, .012), (-.629, 0), (.629, 0), (.629, .25), (hd[0][0], .25)] + hd + [(hd[-1][0], .25), (-.629, .25)], slots + [onto(TS, vent_d(sx), DEM(.001, sx), .579 * sx, .204) for sx in (1, -1)], TS, .0045, -.00225, .0150, .0120, .0014, ends)
+        pad = bent([(-.629, .012), (-.629, 0), (.629, 0), (.629, .25), (hd[0][0], .25)] + hd + [(hd[-1][0], .25), (-.629, .25)], slots + [onto(TS, vent_d(sx), DEM(.001, sx), .579 * sx, .204) for sx in (1, -1)], reach(TS), .0045, -.00225, .0150, .0120, .0014, ends)
         o = [neat(pad, hood)]
         lipx = lambda a, b: [lerp(a, b, k / 60) for k in range(61)]
         o += [tube([TS(x, .2490, -.0040) for x in lipx(a, b)], .0036, M_, 10) for a, b in ((-.6285, hd[-1][0] - .006), (hd[0][0] + .006, .6285))]           # rolled edge

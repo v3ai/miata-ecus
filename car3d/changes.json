@@ -6,6 +6,7 @@
   "1993": "As 1992, with a round emblem on the nose and power mirrors as an option. The last year of the 1.6.",
   "1994": "The first 1.8. Two air bags, bigger brakes, a stiffer body. Still without OBD II.",
   "1995": "As 1994. The oil pressure gauge no longer shows numbers, and one box controls both air bags.",
+  "1997": "As 1996, with new door panels and small changes in the wiring of the engine computer. The last year of this body.",
   "1999": "A new body with fixed headlamps, a glass rear window and a new cabin. Still a 1.8, with more power. There was no 1998 model in the US.",
   "2000": "As 1999, with other option packages.",
   "2001": "New nose with twin headlamps and a stiffer body. The intake cam is now variable, and the key has a chip.",
@@ -1790,7 +1791,7 @@
     1995
    ],
    "t": "ABS computer in the footwell",
-   "w": "It sits beside the engine computer on the passenger side.",
+   "w": "It sits under the carpet in front of the passenger.",
    "parts": [
     "br_abs_ecu"
    ],
@@ -2464,18 +2465,17 @@
    "id": "el-ecu-place",
    "years": [
     1990,
-    1995
+    1993
    ],
    "t": "Engine computer in the footwell",
-   "w": "Under the carpet on the passenger side, with 48 pins in two plugs. In 1996 it moved behind the seat.",
+   "w": "Under the carpet in front of the passenger, on the side of the console, with 48 pins in two plugs. From 1994 it sits behind the passenger seat.",
    "parts": [
     "el_ecu_case",
     "el_ecu_lid",
     "el_ecu_board",
     "el_ecu_header",
     "el_ecu_bracket",
-    "el_our_board",
-    "el_our_case",
+    "el_ecu_cover",
     "el_p_ecu_1",
     "el_p_ecu_3",
     "el_p_ecu_4",
@@ -2561,23 +2561,140 @@
    ],
    "src": [
     [
+     "Mazda 1990 MX-5 Miata workshop manual, page F-127 (engine control unit)",
+     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
+    ],
+    [
+     "MegaSquirtPNP installation guide, 1990-93 Miata",
+     "https://www.megasquirtpnp.com/docs/mspnp_g2_mm9093.php?isModel=1"
+    ],
+    [
+     "Beer Money Motorsports, Miata quick start guide",
+     "https://www.beermoneymotorsports.com/pages/miata-quick-start-guide"
+    ],
+    [
      "Service manual set 1991-93",
      "https://www.mellens.net/mazda/Mazda-Miata-1991-1993/index.html"
+    ]
+   ],
+   "sure": "maker"
+  },
+  {
+   "id": "el-ecu-94",
+   "years": [
+    1994,
+    1995
+   ],
+   "t": "Engine computer with 48 pins",
+   "w": "It already sits behind the passenger seat, with two plugs. From 1996 it has 64 pins in three plugs.",
+   "parts": [
+    "el_ecu_case",
+    "el_ecu_lid",
+    "el_ecu_board",
+    "el_ecu_header",
+    "el_ecu_bracket",
+    "el_p_ecu_1",
+    "el_p_ecu_3",
+    "el_p_ecu_4",
+    "el_loom_f2",
+    "el_branch_f2",
+    "el_clips_f2",
+    "el_w_1d_1",
+    "el_w_1d_2",
+    "el_w_1d_3",
+    "el_w_1d_4",
+    "el_w_1i_1",
+    "el_w_1i_2",
+    "el_w_1i_3",
+    "el_w_1m_1",
+    "el_w_1m_2",
+    "el_w_1m_3",
+    "el_w_3b_1",
+    "el_w_3b_2",
+    "el_w_3b_3",
+    "el_w_3c_1",
+    "el_w_3c_2",
+    "el_w_3c_3",
+    "el_w_3d_1",
+    "el_w_3d_2",
+    "el_w_3d_3",
+    "el_w_3d_4",
+    "el_w_3d_5",
+    "el_w_3f_1",
+    "el_w_3f_2",
+    "el_w_3f_3",
+    "el_w_3f_4",
+    "el_w_3g_1",
+    "el_w_3g_2",
+    "el_w_3g_3",
+    "el_w_3h_1",
+    "el_w_3h_2",
+    "el_w_3h_3",
+    "el_w_3i_1",
+    "el_w_3i_2",
+    "el_w_3i_3",
+    "el_w_3i_4",
+    "el_w_3i_5",
+    "el_w_3j_1",
+    "el_w_3j_2",
+    "el_w_3j_3",
+    "el_w_3k_1",
+    "el_w_3k_2",
+    "el_w_3k_3",
+    "el_w_3l_1",
+    "el_w_3l_2",
+    "el_w_3l_3",
+    "el_w_3l_4",
+    "el_w_3n_1",
+    "el_w_3n_2",
+    "el_w_3n_3",
+    "el_w_3o_1",
+    "el_w_3o_2",
+    "el_w_3o_3",
+    "el_w_3o_4",
+    "el_w_3o_5",
+    "el_w_4e_1",
+    "el_w_4e_2",
+    "el_w_4e_3",
+    "el_w_4f_1",
+    "el_w_4f_2",
+    "el_w_4f_3",
+    "el_w_4g_1",
+    "el_w_4g_2",
+    "el_w_4g_3",
+    "el_w_4h_1",
+    "el_w_4h_2",
+    "el_w_4h_3",
+    "el_w_4l_1",
+    "el_w_4l_2",
+    "el_w_4l_3",
+    "el_w_4l_4",
+    "el_w_4n_1",
+    "el_w_4n_2",
+    "el_w_4n_3",
+    "el_w_4r_1",
+    "el_w_4r_2",
+    "el_w_4r_3"
+   ],
+   "src": [
+    [
+     "MegaSquirtPNP installation guide, 1994-95 Miata",
+     "https://www.megasquirtpnp.com/docs/mspnp_g2_mm9495.php?isModel=1"
+    ],
+    [
+     "Flyin' Miata, ECU installation for 1994 and 1995",
+     "https://www.miataturbo.net/attachments/ecus-tuning-54/troubleshooting-coolant-temp-issue-fmii-x-miata-link-ecu-108515/94_95_link_ecu_installation-241870d1692749414"
+    ],
+    [
+     "Targa Miata, build diary",
+     "https://targamiata.com/diary.php?UID=116"
     ],
     [
      "Service manual set 1994",
      "https://www.mellens.net/mazda/Mazda-Miata-1994/index.html"
     ],
     [
-     "Service manual set 1997",
-     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
-    ],
-    [
      "Wiring diagrams 1991 and 1994-96"
-    ],
-    [
-     "Mazda workshop manual and parts catalogue 1990",
-     "https://archive.org/details/1990-mazda-mx-5-miata-workshop-manual"
     ]
    ],
    "sure": "maker"
@@ -3145,8 +3262,6 @@
     "bd_bumper_cover_f",
     "bd_nose_shield",
     "bd_nose_retainer",
-    "bd_mouth_post_l",
-    "bd_mouth_post_r",
     "bd_mouth_grille",
     "li_turn_bulb_l",
     "li_turn_bulb_park_l",
@@ -3286,8 +3401,6 @@
     "bd_bumper_cover_f",
     "bd_nose_shield",
     "bd_nose_retainer",
-    "bd_mouth_post_l",
-    "bd_mouth_post_r",
     "bd_mouth_grille",
     "li_turn_bulb_l",
     "li_turn_bulb_park_l",
@@ -4140,7 +4253,7 @@
     2000
    ],
    "t": "Higher compression",
-   "w": "9.5 to 1. The engine of 1996-97 has 9.0.",
+   "w": "9.5 to 1. In 1996 it is 9.0.",
    "parts": [
     "bk_piston_1",
     "bk_piston_2",
@@ -4174,7 +4287,7 @@
     2005
    ],
    "t": "Higher compression",
-   "w": "10.0 to 1. The engine of 1996-97 has 9.0.",
+   "w": "10.0 to 1. In 1996 it is 9.0.",
    "parts": [
     "bk_piston_1",
     "bk_piston_2",
@@ -6652,7 +6765,7 @@
     1995
    ],
    "t": "Bright rings round the dials",
-   "w": "A thin chrome ring round the speedometer and the tachometer. The 1996-97 cars have none.",
+   "w": "A thin chrome ring round the speedometer and the tachometer. In 1996 there are none.",
    "parts": [
     "ca_cluster_mask"
    ],
@@ -6927,8 +7040,8 @@
     1999,
     2000
    ],
-   "t": "Engine computer with 64 pins",
-   "w": "Three plugs. Our board does not fit.",
+   "t": "Engine computer at the pedals",
+   "w": "It sits between the clutch pedal and the brake pedal, with its plugs towards the driver. In 1996 it is behind the passenger seat.",
    "parts": [
     "el_ecu_board",
     "el_ecu_bracket",
@@ -6937,9 +7050,7 @@
     "el_ecu_lid",
     "el_p_ecu_1",
     "el_p_ecu_3",
-    "el_p_ecu_4",
-    "el_our_board",
-    "el_our_case"
+    "el_p_ecu_4"
    ],
    "src": [
     [
@@ -6971,7 +7082,7 @@
     2005
    ],
    "t": "Engine computer with 72 pins",
-   "w": "Three plugs. Our board does not fit.",
+   "w": "It sits between the clutch pedal and the brake pedal, with three plugs towards the driver.",
    "parts": [
     "el_ecu_board",
     "el_ecu_bracket",
@@ -6980,9 +7091,7 @@
     "el_ecu_lid",
     "el_p_ecu_1",
     "el_p_ecu_3",
-    "el_p_ecu_4",
-    "el_our_board",
-    "el_our_case"
+    "el_p_ecu_4"
    ],
    "src": [
     [
@@ -7509,6 +7618,64 @@
    ],
    "sure": "several",
    "opt": 1
+  },
+  {
+   "id": "tr-97-door",
+   "years": [
+    1997,
+    1997
+   ],
+   "t": "New door panels",
+   "w": "The black upper pad gets deeper towards the rear. In 1996 its lower edge runs straight to the end.",
+   "parts": [
+    "tr_door_card_l",
+    "tr_door_card_r"
+   ],
+   "src": [
+    [
+     "Mitchell collision estimating guide \"Mazda Miata 1990-97\", pp. 220-232",
+     "https://www.mellens.net/mazda/mazda_miata_extra_manual/1990_1997_supplement.pdf"
+    ],
+    [
+     "Dated photos"
+    ]
+   ],
+   "sure": "several"
+  },
+  {
+   "id": "el-97-ecu",
+   "years": [
+    1997,
+    1997
+   ],
+   "t": "Engine computer wiring",
+   "w": "The computer now switches the heater of the rear oxygen sensor. In 1996 the heater is always on with the ignition. The wires that tell it of cranking and of the rear window defroster are gone, and three wires have other colors.",
+   "parts": [
+    "el_w_p4z_1",
+    "el_w_p4z_2",
+    "el_w_p4z_3",
+    "el_w_p4z_4",
+    "el_w_p4z_5",
+    "el_w_3c_1",
+    "el_w_3c_2",
+    "el_w_3c_3",
+    "el_w_4e_1",
+    "el_w_4e_2",
+    "el_w_4e_3",
+    "el_w_4h_1",
+    "el_w_4h_2",
+    "el_w_4h_3"
+   ],
+   "src": [
+    [
+     "Service manual set 1997",
+     "https://www.mellens.net/mazda/Mazda-Miata-1997/index.html"
+    ],
+    [
+     "Wiring diagrams 1991 and 1994-96"
+    ]
+   ],
+   "sure": "maker"
   }
  ]
 }

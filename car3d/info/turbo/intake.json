@@ -803,7 +803,7 @@
   "in_air_pipe_4": {
    "name": "Air pipe No. 4",
    "group": "Charge air pipes and cooler",
-   "what": "Long aluminium pipe down through the inner wing and under the body rail to the cooler.",
+   "what": "Long black pipe down through the inner wing and under the body rail to the cooler. Its front end shows in the mouth of the bumper.",
    "how": "The hot pressed air goes down to the cooler through it, and already loses a little heat to the wind on the way.",
    "with": [
     "in_air_hose_5",
@@ -893,7 +893,7 @@
   "in_ic_tank_l": {
    "name": "Cooler end, left",
    "group": "Charge air pipes and cooler",
-   "what": "Aluminium end piece that narrows to a pipe at the bottom.",
+   "what": "Black plastic end piece that narrows to a pipe at the bottom. Metal tabs fold over its edge and hold it on the tubes.",
    "how": "It spreads the air from the pipe over all the tubes, so that the whole cooler does its share of the work.",
    "with": [
     "in_ic_core",
@@ -910,7 +910,7 @@
   "in_ic_tank_r": {
    "name": "Cooler end, right",
    "group": "Charge air pipes and cooler",
-   "what": "Aluminium end piece like the one on the left.",
+   "what": "Black plastic end piece like the one on the left.",
    "how": "It collects the cooled air from the tubes into one pipe, which leads back to the engine.",
    "with": [
     "in_ic_core",
@@ -975,7 +975,7 @@
   "in_air_pipe_5": {
    "name": "Air pipe No. 5",
    "group": "Charge air pipes and cooler",
-   "what": "Long aluminium pipe from the cooler under the right body rail and up into the engine bay.",
+   "what": "Long black pipe from the cooler under the right body rail and up into the engine bay. Its front end shows in the mouth of the bumper.",
    "how": "The cooled charge air comes back up through it to the throttle body.",
    "with": [
     "in_air_hose_7",

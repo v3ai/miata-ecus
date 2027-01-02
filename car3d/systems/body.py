@@ -193,7 +193,6 @@ c_mk = rb_par(K.OPENINGS['marker_r']['centre']); mk_r = slot(None, .127, .037, c
 rbL = panel('rbl', rb_outline(False), [mk_r], sk=REAR, weld=[mid_], hole_flange=.02); rbR = mirror(panel('rbr', rb_outline(True), [mk_r], sk=REAR, weld=[mid_], hole_flange=.02), 'rbm')
 def seam_mid(o): bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if abs(v.co.x) < 2e-4], dist=4e-4); bm.to_mesh(o.data); bm.free(); return o
 part('bd_bumper_cover_r', seam_mid(join([rbL, rbR])), smooth=50)
-both('bd_mouth_post', plate(round_poly([(-.640, .236), (-.592, .236), (-.602, .330), (-.612, .424), (-.632, .424), (-.634, .330)], .006), .004, (.135, 0, 0), (0, 1, 0), (0, 0, 1), material='black_plastic', bevel=.0008), plate(round_poly([(.126, .236), (.144, .236), (.142, .424), (.128, .424)], .002), .004, (0, -.6365, 0), (1, 0, 0), (0, .02, 1), material='black_plastic', bevel=.0008))      # uprights in the nose opening
 xs = np.linspace(-.60, .60, 41); part('bd_beam_f', beam([(x, float(K.front_y(abs(x), .47)) + .024) for x in xs], .418, .512, .062, 'black_plastic'), smooth=40)
 stay = lambda s: join([box((s * .25, -.660, .465), (.075, .085, .080), 'steel_dark', .004), box((s * .25, -.618, .470), (.120, .006, .110), 'steel_dark', .002)] + [bolt((s * .25 + dx, -.621, .470 + dz), (0, -1, 0), .008, .02) for dx in (-.048, .048) for dz in (-.038, .038)])
 part('bd_beam_stay_f_l', stay(1)); part('bd_beam_stay_f_r', stay(-1))

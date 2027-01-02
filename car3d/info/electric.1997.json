@@ -1,0 +1,996 @@
+{
+ "parts": {
+  "el_f_sts": {
+   "name": "ST SIGN fuse, 10 A",
+   "group": "Fuses and relays",
+   "what": "The ST SIGN fuse in the main fuse block.",
+   "how": "Not used on a 1997 car with a manual gearbox: the wire to the ECU is gone. The thin metal strip melts when more than 10 A flows for long, and so protects the wire behind it.",
+   "with": [
+    "el_mfb_body"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 3,
+   "sure": "photos",
+   "wire": [
+    "f_sts"
+   ],
+   "specs": [
+    [
+     "Rating",
+     "10 A",
+     "Mazda 1997 workshop manual, fuse table"
+    ]
+   ],
+   "fails": "Blown, everything behind it goes dead. A new fuse that blows at once means a short circuit; a bigger one would burn the wire."
+  },
+  "el_ecu_board": {
+   "name": "ECU board",
+   "group": "Computers",
+   "what": "The circuit board of the stock engine computer.",
+   "how": "The big square chip is the processor. It reads the sensors, looks up fuel and spark in its tables and works the injectors, coils and valves through the row of power transistors at the edge. The silver can is the quartz that gives the clock.",
+   "with": [
+    "el_ecu_case",
+    "el_ecu_header"
+   ],
+   "off": [
+    0.0,
+    -0.92,
+    0.392
+   ],
+   "step": 3,
+   "sure": "estimate",
+   "wire": [
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "pu_1l",
+    "pu_3p",
+    "d_1a",
+    "d_1b",
+    "pu_1p",
+    "pu_1k",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem"
+   ],
+   "specs": [
+    [
+     "Board",
+     "154.0 x 159.1 mm",
+     "measured from photographs of opened stock ECUs"
+    ]
+   ],
+   "fails": "Old electrolytic capacitors leak and eat the copper tracks. A fishy smell and a wrong idle are typical signs."
+  },
+  "el_p_ecu_1": {
+   "name": "ECU plug 1",
+   "group": "Plugs",
+   "what": "Harness plug 1 of the engine computer, 22 places.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 4 sits on the door side and plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; front and rear row take turns.",
+   "with": [
+    "el_ecu_header"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 2,
+   "sure": "photos",
+   "wire": [
+    "d_1u",
+    "pu_1l",
+    "d_1a",
+    "d_1b",
+    "pu_1p",
+    "pu_1k",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e"
+   ]
+  },
+  "el_p_crank": {
+   "name": "Crank pulley sensor plug",
+   "group": "Plugs",
+   "what": "The grey plug of the harness for: crank pulley sensor (Mazda’s number: B1-25).",
+   "how": "Wires in it: green with an orange stripe, green with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "bk_crank_sensor"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_o2f": {
+   "name": "Front oxygen sensor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: front oxygen sensor (Mazda’s number: B1-06).",
+   "how": "Wires in it: black with a yellow stripe, red with a white stripe, blue with a red stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_o2f_lead"
+   ],
+   "off": [
+    0.0,
+    -0.406,
+    0.914
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "o2f"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_o2r": {
+   "name": "Rear oxygen sensor plug",
+   "group": "Plugs",
+   "what": "The black plug of the harness for: rear oxygen sensor (Mazda’s number: B1-23).",
+   "how": "Wires in it: black with a yellow stripe, violet, red with a blue stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "with": [
+    "ex_o2r_lead"
+   ],
+   "off": [
+    -0.301,
+    -0.954,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "o2r"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_ground_6": {
+   "name": "Ground point 6",
+   "group": "Grounds",
+   "what": "A bolt with ring terminals on the intake manifold, at the rear.",
+   "how": "The black wires of these pieces end here: main fuse block, ECU, cam angle sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, neutral switch, wiper motor. The body then carries the current back to the battery.",
+   "with": [],
+   "off": [
+    -0.958,
+    0.0,
+    0.287
+   ],
+   "step": 4,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "fails": "Rust or paint under the ring makes all the pieces on it weak or odd at the same time. Clean it to bare metal."
+  },
+  "el_w_g6_1": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, right side of the engine bay.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: main fuse block.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Main fuse block",
+   "to": "front harness, along the firewall, front harness, behind the dash, engine harness"
+  },
+  "el_w_g6_2": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: engine bay",
+   "what": "Black wires in the front harness, along the firewall.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: cam angle sensor, ignition coil, cylinders 1 and 4, ignition coil, cylinders 2 and 3, wiper motor.",
+   "with": [
+    "el_loom_fw"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Cam angle sensor",
+   "to": "Ignition coil, cylinders 1 and 4, Ignition coil, cylinders 2 and 3, Wiper motor, front harness, right side of the engine bay, front harness, behind the dash, injection harness"
+  },
+  "el_w_g6_3": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: engine",
+   "what": "Black wires in the injection harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. Here it only passes through, from the ground point 6 to the front harness, along the firewall.",
+   "with": [
+    "el_loom_inj"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "ground point 6",
+   "to": "front harness, along the firewall"
+  },
+  "el_w_g6_4": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: engine",
+   "what": "Black wires in the engine harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. Here it only passes through, from the front harness, right side of the engine bay to the battery and gearbox harness.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "front harness, right side of the engine bay",
+   "to": "battery and gearbox harness"
+  },
+  "el_w_g6_5": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: battery cable",
+   "what": "Black wires in the battery and gearbox harness.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: neutral switch.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "Neutral switch",
+   "to": "engine harness"
+  },
+  "el_w_g6_6": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, along the firewall, front harness no. 2, to the ECU"
+  },
+  "el_w_g6_7": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the front harness no. 2, to the ECU.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "ecu",
+    "d_1u",
+    "d_4u",
+    "d_4v",
+    "d_4w",
+    "d_4x",
+    "d_4q",
+    "d_4t",
+    "d_4p",
+    "d_4o",
+    "d_4j",
+    "d_3m",
+    "d_1a",
+    "d_1b",
+    "d_1g",
+    "in_1h",
+    "in_1q",
+    "d_1e",
+    "ecumem",
+    "cas",
+    "coil14",
+    "coil23",
+    "sw_neutral",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_def_4": {
+   "name": "Rear window heater wire, red with a white stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a white stripe wire in the rear harness, trunk.",
+   "how": "Live while the rear window of the hardtop is being heated. In this harness it reaches: defroster relay, hardtop window heater plug.",
+   "with": [
+    "el_loom_trunk"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "wire": [
+    "defr",
+    "defh"
+   ],
+   "net": "DEF",
+   "color": "R/W",
+   "from": "Defroster relay",
+   "to": "Hardtop window heater plug"
+  },
+  "el_w_p4z_1": {
+   "name": "Rear oxygen sensor heater wire, violet",
+   "group": "Wiring: engine bay",
+   "what": "Violet wire in the front harness, right side of the engine bay.",
+   "how": "The ground side of the rear oxygen sensor’s heater. The ECU closes it above 70 °C coolant; on a 1996 car it is grounded in the harness. Here it only passes through, from the front harness, behind the dash to the engine harness.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "o2r"
+   ],
+   "net": "P4Z",
+   "color": "V",
+   "from": "front harness, behind the dash",
+   "to": "engine harness"
+  },
+  "el_w_p4z_2": {
+   "name": "Rear oxygen sensor heater wire, violet",
+   "group": "Wiring: engine",
+   "what": "Violet wire in the engine harness.",
+   "how": "The ground side of the rear oxygen sensor’s heater. The ECU closes it above 70 °C coolant; on a 1996 car it is grounded in the harness. Here it only passes through, from the front harness, right side of the engine bay to the battery and gearbox harness.",
+   "with": [
+    "el_loom_eng"
+   ],
+   "off": [
+    -0.707,
+    0.0,
+    0.707
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "o2r"
+   ],
+   "net": "P4Z",
+   "color": "V",
+   "from": "front harness, right side of the engine bay",
+   "to": "battery and gearbox harness"
+  },
+  "el_w_p4z_3": {
+   "name": "Rear oxygen sensor heater wire, violet",
+   "group": "Wiring: battery cable",
+   "what": "Violet wire in the battery and gearbox harness.",
+   "how": "The ground side of the rear oxygen sensor’s heater. The ECU closes it above 70 °C coolant; on a 1996 car it is grounded in the harness. In this harness it reaches: rear oxygen sensor.",
+   "with": [
+    "el_loom_bat"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "o2r"
+   ],
+   "net": "P4Z",
+   "color": "V",
+   "from": "Rear oxygen sensor",
+   "to": "engine harness"
+  },
+  "el_w_p4z_4": {
+   "name": "Rear oxygen sensor heater wire, violet",
+   "group": "Wiring: dash",
+   "what": "Violet wire in the front harness, behind the dash.",
+   "how": "The ground side of the rear oxygen sensor’s heater. The ECU closes it above 70 °C coolant; on a 1996 car it is grounded in the harness. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "o2r"
+   ],
+   "net": "P4Z",
+   "color": "V",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p4z_5": {
+   "name": "Rear oxygen sensor heater wire, violet",
+   "group": "Wiring: floor and rear",
+   "what": "Violet wire in the front harness no. 2, to the ECU.",
+   "how": "The ground side of the rear oxygen sensor’s heater. The ECU closes it above 70 °C coolant; on a 1996 car it is grounded in the harness. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "o2r"
+   ],
+   "net": "P4Z",
+   "color": "V",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3c_1": {
+   "name": "Wire to ECU pin 3C, blue with a red stripe",
+   "group": "Wiring: engine bay",
+   "what": "Blue with a red stripe wire in the front harness, along the firewall.",
+   "how": "The signal of the front oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. In this harness it reaches: front oxygen sensor.",
+   "with": [
+    "el_loom_fw"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "o2f",
+    "ecu"
+   ],
+   "net": "3C",
+   "color": "L/R",
+   "from": "Front oxygen sensor",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3c_2": {
+   "name": "Wire to ECU pin 3C, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
+   "how": "The signal of the front oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "o2f",
+    "ecu"
+   ],
+   "net": "3C",
+   "color": "L/R",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_3c_3": {
+   "name": "Wire to ECU pin 3C, blue with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a red stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The signal of the front oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "o2f",
+    "ecu"
+   ],
+   "net": "3C",
+   "color": "L/R",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4e_1": {
+   "name": "Wire to ECU pin 4E, green with an orange stripe",
+   "group": "Wiring: engine bay",
+   "what": "Green with an orange stripe wire in the front harness, right side of the engine bay.",
+   "how": "The other end of the coil in the crank pulley sensor. In this harness it reaches: crank pulley sensor.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4E",
+   "color": "G/O",
+   "from": "Crank pulley sensor",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4e_2": {
+   "name": "Wire to ECU pin 4E, green with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Green with an orange stripe wire in the front harness, behind the dash.",
+   "how": "The other end of the coil in the crank pulley sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4E",
+   "color": "G/O",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_4e_3": {
+   "name": "Wire to ECU pin 4E, green with an orange stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Green with an orange stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The other end of the coil in the crank pulley sensor. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4E",
+   "color": "G/O",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4h_1": {
+   "name": "Wire to ECU pin 4H, green with a black stripe",
+   "group": "Wiring: engine bay",
+   "what": "Green with a black stripe wire in the front harness, right side of the engine bay.",
+   "how": "One end of the coil in the crank pulley sensor. Mazda used it to spot misfires. The 1996 car has other colours here. In this harness it reaches: crank pulley sensor.",
+   "with": [
+    "el_loom_fr"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4H",
+   "color": "G/B",
+   "from": "Crank pulley sensor",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4h_2": {
+   "name": "Wire to ECU pin 4H, green with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Green with a black stripe wire in the front harness, behind the dash.",
+   "how": "One end of the coil in the crank pulley sensor. Mazda used it to spot misfires. The 1996 car has other colours here. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4H",
+   "color": "G/B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_4h_3": {
+   "name": "Wire to ECU pin 4H, green with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Green with a black stripe wire in the front harness no. 2, to the ECU.",
+   "how": "One end of the coil in the crank pulley sensor. Mazda used it to spot misfires. The 1996 car has other colours here. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "ecu"
+   ],
+   "net": "4H",
+   "color": "G/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_loom_fr": {
+   "name": "Front harness, right side of the engine bay: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness F.",
+   "how": "It holds 65 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_fw": {
+   "name": "Front harness, along the firewall: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 33 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_inj": {
+   "name": "Injection harness: ribbed tube",
+   "group": "Harness covers",
+   "what": "The ribbed plastic tube round the bundle. Mazda calls this harness INJ.",
+   "how": "It holds 19 different wires together and keeps them from chafing on sheet metal and away from heat and oil. The tube is slit along its length, so a wire can be added or mended.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 4,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_dash": {
+   "name": "Front harness, behind the dash: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "how": "It holds 151 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_f2": {
+   "name": "Front harness no. 2, to the ECU: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness F2.",
+   "how": "It holds 66 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  },
+  "el_loom_rear": {
+   "name": "Rear harness, cabin: tape",
+   "group": "Harness covers",
+   "what": "The black tape round the bundle. Mazda calls this harness R.",
+   "how": "It holds 19 different wires together and keeps them from chafing on sheet metal. The tape is wound with half its width overlapping; near a plug it stops, so that the wires can spread to their places.",
+   "with": [],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 7,
+   "sure": "photos",
+   "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
+  }
+ },
+ "drop": [
+  "el_w_def_1",
+  "el_w_def_2",
+  "el_w_def_3",
+  "el_w_p1c_1",
+  "el_w_p1c_2",
+  "el_w_p1c_3"
+ ],
+ "years": [
+  1997,
+  1997
+ ]
+}

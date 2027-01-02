@@ -75,6 +75,70 @@
    ],
    "fails": "Water from a leaking windscreen or top runs down the pillar beside it and turns its contacts green."
   },
+  "el_ecu_bracket": {
+   "name": "ECU brackets",
+   "group": "Computers",
+   "what": "Two sheet steel arms, one below and one at the top corner next to the plugs.",
+   "how": "The lower arm is screwed to the front side. It steps down and to the right to a stud on the steep front wall, just above the edge of the carpet. The upper arm goes to a stud at the bracket of the brake pedal; its shape is simplified. Two nuts, and the computer comes out with its arms on.",
+   "with": [
+    "el_ecu_case"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 6,
+   "sure": "photos",
+   "specs": [
+    [
+     "Foot",
+     "about 44 mm wide, 60 mm beyond the corner of the case",
+     "estimated from photos in three cars and of loose computers"
+    ],
+    [
+     "Fixing",
+     "one nut below, one above",
+     "Mazda 1999 workshop manual, PCM removal; photos of loose computers with both arms"
+    ]
+   ]
+  },
+  "el_ecu_case": {
+   "name": "ECU case",
+   "group": "Computers",
+   "what": "The grey metal shell of the stock engine computer.",
+   "how": "It stands on edge between the clutch and the brake pedal, like a book on a shelf: label to the right, plugs to the driver, a narrow side down. The case leads the heat of the output transistors away and shields the board from radio noise.",
+   "with": [
+    "el_ecu_lid",
+    "el_ecu_board",
+    "el_ecu_bracket"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 5,
+   "sure": "photos",
+   "specs": [
+    [
+     "Place",
+     "between clutch and brake pedal",
+     "Mazda 1999 workshop manual, PCM removal; photos in a car of 1999-2000 and in a turbo car of 2004-05"
+    ],
+    [
+     "Size",
+     "about 160 x 172 x 30 mm",
+     "estimated: board of 1996 measured, outline from photographs"
+    ],
+    [
+     "Lean",
+     "plug side about 11 degrees above level",
+     "fitted to photos in three cars, 5 to 23 degrees"
+    ]
+   ],
+   "fails": "Water that runs in at the windscreen can reach it from above."
+  },
   "el_ecu_header": {
    "name": "ECU header",
    "group": "Computers",
@@ -88,8 +152,8 @@
    ],
    "off": [
     0.0,
-    0.0,
-    -1.0
+    0.982,
+    0.191
    ],
    "step": 4,
    "sure": "photos",
@@ -104,13 +168,13 @@
   "el_ecu_lid": {
    "name": "ECU lid",
    "group": "Computers",
-   "what": "The side of the engine computer with its number label.",
+   "what": "The side of the engine computer with its number label. It looks to the right, towards the brake pedal.",
    "how": "The number on the label tells which car the software is for: a computer from another year, gearbox or state may fit the plugs and still run badly.",
    "with": [
     "el_ecu_case"
    ],
    "off": [
-    1.0,
+    -1.0,
     0.0,
     0.0
    ],
@@ -1308,14 +1372,14 @@
    "name": "ECU plug 1",
    "group": "Plugs",
    "what": "Harness plug 1 of the engine computer, 22 places.",
-   "how": "It belongs to the front harness: supply, lamps, fans and alternator. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "how": "It belongs to the front harness: supply, lamps, fans and alternator. It is pushed in towards the front of the car; the lock tab looks to the right. Pull it only with the key out and never by its wires. From top to bottom the plugs are 3, 2 and 1.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
     0.0,
-    0.0,
-    -1.0
+    0.982,
+    0.191
    ],
    "step": 2,
    "sure": "photos",
@@ -1331,14 +1395,14 @@
    "name": "ECU plug 2",
    "group": "Plugs",
    "what": "Harness plug 2 of the engine computer, 16 places.",
-   "how": "It belongs to the emission harness: the sensors and valves on the engine. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "how": "It belongs to the emission harness: the sensors and valves on the engine. It is pushed in towards the front of the car; the lock tab looks to the right. Pull it only with the key out and never by its wires. From top to bottom the plugs are 3, 2 and 1.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
     0.0,
-    0.0,
-    -1.0
+    0.982,
+    0.191
    ],
    "step": 2,
    "sure": "photos",
@@ -1354,14 +1418,14 @@
    "name": "ECU plug 3",
    "group": "Plugs",
    "what": "Harness plug 3 of the engine computer, 26 places.",
-   "how": "It belongs to the emission harness: the sensors and valves on the engine. It clicks into the header. Pull it only with the key out and never by its wires.",
+   "how": "It belongs to the emission harness: the sensors and valves on the engine. It is pushed in towards the front of the car; the lock tab looks to the right. Pull it only with the key out and never by its wires. From top to bottom the plugs are 3, 2 and 1.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
     0.0,
-    0.0,
-    -1.0
+    0.982,
+    0.191
    ],
    "step": 2,
    "sure": "photos",

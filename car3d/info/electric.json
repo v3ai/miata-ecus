@@ -1858,7 +1858,7 @@
    "name": "ECU case",
    "group": "Computers",
    "what": "The aluminium shell of the stock engine computer.",
-   "how": "It sits upright behind the passenger seat, under the carpet, away from heat and water. The case leads the heat of the output transistors away and shields the board from radio noise.",
+   "how": "It stands upright behind the passenger seat, under the carpet, with its plugs down and its label to the front. That pose comes from a single source, the guide of a maker of plug-in computers. The case leads the heat of the output transistors away and shields the board from radio noise.",
    "with": [
     "el_ecu_lid",
     "el_ecu_board",
@@ -1991,7 +1991,7 @@
    "name": "ECU plug 1",
    "group": "Plugs",
    "what": "Harness plug 1 of the engine computer, 22 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 4 sits on the door side and plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; front and rear row take turns.",
    "with": [
     "el_ecu_header"
    ],
@@ -2021,7 +2021,7 @@
    "name": "ECU plug 3",
    "group": "Plugs",
    "what": "Harness plug 3 of the engine computer, 16 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 4 sits on the door side and plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; front and rear row take turns.",
    "with": [
     "el_ecu_header"
    ],
@@ -2041,7 +2041,7 @@
    "name": "ECU plug 4",
    "group": "Plugs",
    "what": "Harness plug 4 of the engine computer, 26 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 4 sits on the door side and plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; front and rear row take turns.",
    "with": [
     "el_ecu_header"
    ],
@@ -2457,23 +2457,42 @@
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
   "el_p_alt": {
-   "name": "Alternator plug",
+   "name": "Alternator, control plug plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: alternator (Mazda’s number: A-03, A-04).",
-   "how": "Wires in it: white, white with a green stripe, white with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "what": "The grey plug of the harness for: alternator, control plug (Mazda’s number: A-03).",
+   "how": "Wires in it: white with a green stripe, white with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
    "with": [
     "co_alt_terminals"
    ],
    "off": [
-    -0.892,
     0.0,
-    0.451
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
    "wire": [
-    "alternator",
     "alt_l"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_altb": {
+   "name": "Alternator, output cable eyes",
+   "group": "Plugs",
+   "what": "The cable eyes of the harness for: alternator, output (Mazda’s number: A-04).",
+   "how": "Wires in it: white. Bolted under a nut; take the battery off before touching it.",
+   "with": [
+    "co_alt_terminals"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "alternator"
    ],
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
@@ -2975,9 +2994,9 @@
     "gb_switch_neutral"
    ],
    "off": [
-    -0.958,
     0.0,
-    0.287
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -3827,7 +3846,7 @@
    ],
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
    "step": 2,
@@ -3847,8 +3866,8 @@
    ],
    "off": [
     0.0,
-    -0.707,
-    -0.707
+    -0.975,
+    -0.221
    ],
    "step": 2,
    "sure": "estimate",
@@ -4182,12 +4201,12 @@
    "what": "The white plug of the harness for: left mirror motor.",
    "how": "Wires in it: brown with a yellow stripe, brown with a black stripe, light green. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "gl_mirror_base_l"
+    "gl_mirror_actuator_l"
    ],
    "off": [
-    -0.408,
-    -0.408,
-    -0.816
+    0.0,
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4203,12 +4222,12 @@
    "what": "The white plug of the harness for: right mirror motor.",
    "how": "Wires in it: brown with a black stripe, brown, light green with a black stripe. Press the tab and pull at the housing, never at the wires.",
    "with": [
-    "gl_mirror_base_r"
+    "gl_mirror_actuator_r"
    ],
    "off": [
-    0.408,
-    -0.408,
-    -0.816
+    0.0,
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4224,9 +4243,9 @@
     "tr_door_speaker_l"
    ],
    "off": [
-    0.451,
     0.0,
-    -0.892
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4242,9 +4261,9 @@
     "tr_door_speaker_r"
    ],
    "off": [
-    -0.451,
     0.0,
-    -0.892
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -4542,9 +4561,9 @@
     "br_abssensor_fl"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    0.03,
+    0.692,
+    0.722
    ],
    "step": 2,
    "sure": "estimate",
@@ -4559,9 +4578,9 @@
     "br_abssensor_fr"
    ],
    "off": [
-    0.0,
-    1.0,
-    0.0
+    -0.03,
+    0.692,
+    0.722
    ],
    "step": 2,
    "sure": "estimate",
@@ -4576,9 +4595,9 @@
     "br_abssensor_rl"
    ],
    "off": [
-    0.0,
-    0.196,
-    0.981
+    -0.72,
+    -0.47,
+    0.51
    ],
    "step": 2,
    "sure": "estimate",
@@ -4593,9 +4612,9 @@
     "br_abssensor_rr"
    ],
    "off": [
-    0.0,
-    0.196,
-    0.981
+    0.72,
+    -0.47,
+    0.51
    ],
    "step": 2,
    "sure": "estimate",
@@ -7166,7 +7185,7 @@
    "name": "Charge lamp wire, white with a black stripe",
    "group": "Wiring: engine",
    "what": "White with a black stripe wire in the engine harness.",
-   "how": "From the charge lamp to the alternator. The lamp lights as long as the alternator does not charge. In this harness it reaches: alternator.",
+   "how": "From the charge lamp to the alternator. The lamp lights as long as the alternator does not charge. In this harness it reaches: alternator, control plug.",
    "with": [
     "el_loom_eng"
    ],
@@ -7183,7 +7202,7 @@
    ],
    "net": "CHG",
    "color": "W/B",
-   "from": "Alternator",
+   "from": "Alternator, control plug",
    "to": "front harness, right side of the engine bay"
   },
   "el_w_chg_3": {
@@ -8632,7 +8651,7 @@
    "name": "Fuel injection supply wire, white with a green stripe",
    "group": "Wiring: engine",
    "what": "White with a green stripe wire in the engine harness.",
-   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: alternator.",
+   "how": "Always live. Feeds the main relay’s contact, and tells the alternator’s regulator the battery voltage. In this harness it reaches: alternator, control plug.",
    "with": [
     "el_loom_eng"
    ],
@@ -8649,7 +8668,7 @@
    ],
    "net": "INJF",
    "color": "W/G",
-   "from": "Alternator",
+   "from": "Alternator, control plug",
    "to": "front harness, right side of the engine bay"
   },
   "el_w_injf_4": {
@@ -12923,7 +12942,7 @@
    "name": "After the MAIN fuse wire, white",
    "group": "Wiring: engine",
    "what": "White wire in the engine harness.",
-   "how": "Everything behind the 80 A MAIN fuse. The alternator sends its current back to the battery through the same wire. In this harness it reaches: alternator.",
+   "how": "Everything behind the 80 A MAIN fuse. The alternator sends its current back to the battery through the same wire. In this harness it reaches: alternator, output.",
    "with": [
     "el_loom_eng"
    ],
@@ -12948,7 +12967,7 @@
    ],
    "net": "W",
    "color": "W",
-   "from": "Alternator",
+   "from": "Alternator, output",
    "to": "front harness, right side of the engine bay"
   },
   "el_w_w_3": {

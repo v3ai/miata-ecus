@@ -93,7 +93,10 @@ DM = [(.571, .172), (.583, .1700), (.597, .1800), (.6085, .2050), (.6165, .2350)
 def dem_ol(sx, e=0): P = [(sx * p[0], p[1]) for p in smooth_path([(a, b, 0) for a, b in DM], 3, True)]; return offp(ccw(P), e)
 def slot_at(x): return .100                                       # line of the defroster slots, as b
 def slab_on(f, ol, th, d=0, holes=(), da=.012, db=.010, c=.0008, material=B_, more=()): return bent(ol, list(holes), f, th, d, da, db, c, more, material)
+# front edge drawn forward to the flange and the rubber under the glass (photos of the loose dash: the strip before the slots and nozzles is wide out to the ends); inside the foot of the pillar trim it stays
+REACHN = [(0, 0, 0), (0.05, -0.0015, 0), (0.1, -0.004, 0), (0.15, -0.0045, 0), (0.2, -0.0078, 0.001), (0.25, -0.0125, 0.0025), (0.3, -0.0165, 0.0046), (0.35, -0.016, 0.0053), (0.4, -0.0162, 0.0058), (0.45, -0.0188, 0.0085), (0.5, -0.0215, 0.0106), (0.54, -0.0185, 0.0145), (0.57, -0.0157, 0.016), (0.59, -0.013, 0.015), (0.602, -0.0095, 0.0125), (0.612, -0.0035, 0.005), (0.62, 0, 0), (0.64, 0, 0)]
 def dash_pad():
+    Sf = reach(S, lambda a: .094 + .056 * ss((a - .395) / .065), REACHN)
     top_ = [p for p in ((-a, b) for a, b in frame_outline(.0014)) if p[1] > .10]; co = []
     for a, b in top_:                                             # frame's edge seen along its axis -> (x, b) on the pad
         q = onto(S, N, [(-a, b)], a, .44)[0]; co.append(q)
@@ -109,7 +112,7 @@ def dash_pad():
     for r in (.0222, .0232, .0242, .0252, .0263, .0276, .0290, .0305, .0320, .0335): dots += onto(S, HZ, circ(r, n=int(r * 2600)), 0, .37)
     keep = lambda p: abs(p[0]) < XE - .001 and p[1] < .449
     ends = [sx * (.606 + (XE - .606) * math.sin(math.radians(a))) for sx in (1, -1) for a in range(8, 90, 9)]
-    pad = bent(out, [bag_ol(.0014)] + slots + vh + [dem_ol(sx, .0014) for sx in (1, -1)], S, .0045, -.00225, .0150, .0110, .0014, ends, dots=[p for p in dots if keep(p)])
+    pad = bent(out, [bag_ol(.0014)] + slots + vh + [dem_ol(sx, .0014) for sx in (1, -1)], Sf, .0045, -.00225, .0150, .0110, .0014, ends, dots=[p for p in dots if keep(p)])
     o = [pad, bent(bag_ol(.0120), [bag_ol(-.0100)], S, .0014, -.0070, .012, .010, .0003, material=B_)]
     o.append(tube([S(x, b, -.0018) for x, b in out[4:4 + (len(RIM) - 1) * 4 + 1]], .0036, 'vinyl_dash', 10))
     for sx in (1, -1): q = [S(sx * (XE - .0012), .45 * k / 45, -.0045) for k in range(46)]; m = [V((p.x, lerp(p.y, .79, .28), lerp(p.z, .72, .28))) for p in q]; o.append(new('e', q + m, [(k, k + 1, 47 + k, 46 + k) for k in range(45)], 'vinyl_dash'))      # rim that holds the pad's end against the lower part

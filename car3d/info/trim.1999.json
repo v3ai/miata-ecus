@@ -925,7 +925,7 @@
    "name": "Cabin carpet",
    "group": "Carpets",
    "what": "The moulded carpet from the toe boards over the floor and the tunnel to the foot of the rear wall.",
-   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, belt bolts and shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does.",
+   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, the belt bolts and the shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does.",
    "with": [
     "tr_carpet_rear",
     "tr_scuff_plate_l",

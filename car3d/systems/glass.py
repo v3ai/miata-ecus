@@ -652,4 +652,5 @@ def outward(o):          # turns every closed shell whose faces look inwards
         if vol < 0: bmesh.ops.reverse_faces(bm, faces=isl)
     bm.to_mesh(o.data); bm.free()
 for k in ('gl_top_rain_rail', 'gl_top_cable_rear_l', 'gl_top_cable_rear_r'): outward(PARTS[k])
+if YEAR < 1999: from lean import lean; lean(.05, 'gl_window_motor_wheel.*', 'gl_mirror_motor_(pan|tilt).*', 'gl_window_motor_armature.*', 'gl_regulator_adjusters.*')      # they stand inside closed housings
 export('glass')

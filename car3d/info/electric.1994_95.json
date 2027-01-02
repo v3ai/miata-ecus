@@ -1,21 +1,5 @@
 {
  "parts": {
-  "el_branch_f2": {
-   "name": "Front harness, branch to the ECU: branches",
-   "group": "Harness covers",
-   "what": "The taped branches that leave the main bundle for the single pieces.",
-   "how": "Each branch is just long enough for its plug, so a plug can hardly end up in the wrong place. The cover stops a few centimetres before the plug.",
-   "with": [
-    "el_loom_f2"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 7,
-   "sure": "estimate"
-  },
   "el_dlc": {
    "name": "Diagnosis box",
    "group": "Fuses and relays",
@@ -51,8 +35,8 @@
    ],
    "off": [
     0.0,
-    0.604,
-    0.797
+    -0.92,
+    0.392
    ],
    "step": 3,
    "sure": "estimate",
@@ -68,24 +52,23 @@
   "el_ecu_bracket": {
    "name": "ECU bracket",
    "group": "Computers",
-   "what": "Steel strips on the toe board that carry the engine computer.",
-   "how": "The computer sits on two strips and a cross rail. The bolts that stick up beside it hold the steel cover. The catalogue shows these strips one by one; their exact shape is an estimate.",
+   "what": "The steel bracket that holds the engine computer on the rear wall.",
+   "how": "Three nuts with a 10 mm head hold it: two on the door side, one on the tunnel side. Fold the carpet behind the passenger seat down to reach them.",
    "with": [
-    "el_ecu_case",
-    "el_ecu_cover"
+    "el_ecu_case"
    ],
    "off": [
     0.0,
-    0.604,
-    0.797
+    -0.92,
+    0.392
    ],
    "step": 6,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Place",
-     "passenger’s footwell",
-     "component locations, Mitchell service manual 1994 (drawings: Mazda)"
+     "behind the passenger seat, on the rear wall",
+     "two installation guides for the 1994-95 car, with photos"
     ]
    ]
   },
@@ -93,20 +76,19 @@
    "name": "ECU case",
    "group": "Computers",
    "what": "The metal shell of the stock engine computer.",
-   "how": "It lies on the sloping floor in front of the passenger, under the carpet and a ribbed steel cover. The case leads the heat of the output transistors away and shields the board from radio noise.",
+   "how": "It stands upright on the rear wall behind the passenger seat, under the carpet, with its plugs down and its label to the front. Two installation guides for these cars show it there in photos; a sketch in a data book of 1994 still has it in the footwell. The case leads the heat of the output transistors away and shields the board from radio noise.",
    "with": [
     "el_ecu_lid",
     "el_ecu_board",
-    "el_ecu_bracket",
-    "el_ecu_cover"
+    "el_ecu_bracket"
    ],
    "off": [
     0.0,
-    0.604,
-    0.797
+    -0.92,
+    0.392
    ],
    "step": 5,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Board",
@@ -115,43 +97,34 @@
     ],
     [
      "Place",
-     "passenger’s footwell",
-     "component locations, Mitchell service manual 1994 (drawings: Mazda)"
+     "behind the passenger seat, on the rear wall",
+     "two installation guides for the 1994-95 car, with photos"
     ]
    ],
-   "fails": "Water from a leaking windscreen or heater runs to this place. Wet carpet in front of the passenger is a danger for the computer."
+   "fails": "Water from a leaking top collects behind the seats. A wet carpet there is a danger for the computer."
   },
-  "el_ecu_cover": {
-   "name": "Cover of the ECU",
+  "el_ecu_header": {
+   "name": "ECU header",
    "group": "Computers",
-   "what": "A ribbed steel cover over the engine computer, under the carpet in front of the passenger.",
-   "how": "The passenger’s feet rest on this place, so the computer needs a roof that carries a person. Lift the floor mat and the carpet, undo five nuts, and the cover comes off.",
+   "what": "The plastic connector on the edge of the board, with two bays.",
+   "how": "Bay 1 has 22 pins and bay 2 has 26. Pins are named by bay and letter: 2U is letter U in bay 2.",
    "with": [
-    "el_ecu_lid",
-    "el_ecu_bracket"
+    "el_ecu_board",
+    "el_p_ecu_1",
+    "el_p_ecu_2"
    ],
    "off": [
     0.0,
-    0.604,
-    0.797
+    -0.92,
+    0.392
    ],
-   "step": 1,
-   "sure": "photos",
+   "step": 4,
+   "sure": "measured",
    "specs": [
     [
-     "Place",
-     "toe board, on the side of the console",
-     "component locations, Mitchell service manual 1994 (drawings: Mazda)"
-    ],
-    [
-     "Shape",
-     "ribbed sheet steel",
-     "Mazda 1990 workshop manual, section F, engine control unit (drawing)"
-    ],
-    [
-     "Size",
-     "estimate",
-     "from the size of the computer below it"
+     "Places",
+     "48",
+     "Mazda terminal tables"
     ]
    ]
   },
@@ -258,15 +231,15 @@
    "fails": "Where the cover is rubbed through, a wire can touch the body: a fuse then blows when the car moves."
   },
   "el_loom_f2": {
-   "name": "Front harness, branch to the ECU: tape",
+   "name": "Front harness no. 2, to the ECU: tape",
    "group": "Harness covers",
-   "what": "The black tape round the bundle. Mazda calls this harness F.",
+   "what": "The black tape round the bundle. Mazda calls this harness F2.",
    "how": "It holds 62 different wires together and keeps them from chafing on sheet metal. The tape is wound with gaps, so the wires show through; near a plug it stops, so that the wires can spread to their places.",
    "with": [],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 7,
    "sure": "photos",
@@ -333,6 +306,29 @@
      "Outline",
      "154.1 x 162.1 mm",
      "the board’s own 3D model"
+    ]
+   ]
+  },
+  "el_our_case": {
+   "name": "Case of the replacement ECU",
+   "group": "Computers",
+   "what": "The printed case of the replacement board.",
+   "how": "It has the outline and the six screws of the stock case, so it goes in the same place, on the rear wall behind the passenger seat. The drawing files for printing it come with the project.",
+   "with": [
+    "el_our_board"
+   ],
+   "off": [
+    0.0,
+    -0.92,
+    0.392
+   ],
+   "step": 5,
+   "sure": "measured",
+   "specs": [
+    [
+     "Size",
+     "159.9 x 171.9 x 34.7 mm",
+     "the case’s own 3D model"
     ]
    ]
   },
@@ -534,14 +530,14 @@
    "name": "ECU plug 1",
    "group": "Plugs",
    "what": "Harness plug 1 of the engine computer, 22 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 2 sits on the door side, plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; the two rows take turns.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
     0.0,
-    -0.797,
-    0.604
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "photos",
@@ -556,22 +552,22 @@
   "el_p_ecu_2": {
    "name": "ECU plug 2",
    "group": "Plugs",
-   "what": "Harness plug 2 of the engine computer, 12 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "what": "Harness plug 2 of the engine computer, 26 places.",
+   "how": "It clicks into the header from below. Pull it only with the key out and never by its wires. Plug 2 sits on the door side, plug 1 on the tunnel side. In each plug the pin letters start with A at the tunnel end; the two rows take turns.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
     0.0,
-    -0.797,
-    0.604
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "photos",
    "specs": [
     [
      "Places",
-     "12",
+     "26",
      "Mazda terminal tables"
     ]
    ]
@@ -823,9 +819,9 @@
     "gb_switch_neutral"
    ],
    "off": [
-    -0.958,
     0.0,
-    0.287
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -1006,6 +1002,46 @@
     ]
    ]
   },
+  "el_w_1d_1": {
+   "name": "Wire to ECU pin 1D, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, behind the dash.",
+   "how": "The monitor lamp line to the diagnosis box. Mazda’s test tool shows with it which switches work. Here it only passes through, from the front harness, left side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "1D",
+   "color": "W/G",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_1d_4": {
+   "name": "Wire to ECU pin 1D, white with a green stripe",
+   "group": "Wiring: floor and rear",
+   "what": "White with a green stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The monitor lamp line to the diagnosis box. Mazda’s test tool shows with it which switches work. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "1D",
+   "color": "W/G",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_1i_1": {
    "name": "Wire to ECU pin 2H, light green with a yellow stripe",
    "group": "Wiring: engine bay",
@@ -1030,7 +1066,7 @@
    "name": "Wire to ECU pin 2H, light green with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Light green with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "The test line TEN. Bridged to ground in the diagnosis box it puts the ECU in its test mode, for setting the timing. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The test line TEN. Bridged to ground in the diagnosis box it puts the ECU in its test mode, for setting the timing. Here it only passes through, from the front harness, left side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1044,20 +1080,20 @@
    "net": "1I",
    "color": "LG/Y",
    "from": "front harness, left side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_1i_3": {
    "name": "Wire to ECU pin 2H, light green with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Light green with a yellow stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green with a yellow stripe wire in the front harness no. 2, to the ECU.",
    "how": "The test line TEN. Bridged to ground in the diagnosis box it puts the ECU in its test mode, for setting the timing. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1070,7 +1106,7 @@
    "name": "Wire to ECU pin 1M, green with a red stripe",
    "group": "Wiring: dash",
    "what": "Green with a red stripe wire in the front harness, behind the dash.",
-   "how": "The speed signal: pulses from the speedometer, more per second the faster the car goes. Here it only passes through, from the front harness, branch to the ECU to the instrument panel harness.",
+   "how": "The speed signal: pulses from the speedometer, more per second the faster the car goes. Here it only passes through, from the front harness no. 2, to the ECU to the instrument panel harness.",
    "with": [
     "el_loom_dash"
    ],
@@ -1083,7 +1119,7 @@
    "sure": "photos",
    "net": "1M",
    "color": "G/R",
-   "from": "front harness, branch to the ECU",
+   "from": "front harness no. 2, to the ECU",
    "to": "instrument panel harness"
   },
   "el_w_1m_2": {
@@ -1108,16 +1144,16 @@
   },
   "el_w_1m_3": {
    "name": "Wire to ECU pin 1M, green with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a red stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Green with a red stripe wire in the front harness no. 2, to the ECU.",
    "how": "The speed signal: pulses from the speedometer, more per second the faster the car goes. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1153,7 +1189,7 @@
    "name": "Wire to ECU pin 2F, black with a light green stripe",
    "group": "Wiring: dash",
    "what": "Black with a light green stripe wire in the front harness, behind the dash.",
-   "how": "The ground of the airflow sensor’s hot wire, back to the ECU. At the ECU’s plug it is black with a red stripe. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The ground of the airflow sensor’s hot wire, back to the ECU. At the ECU’s plug it is black with a red stripe. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1170,20 +1206,20 @@
    "net": "2F",
    "color": "B/LG",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_2f_3": {
    "name": "Wire to ECU pin 2F, black with a light green stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a light green stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a light green stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ground of the airflow sensor’s hot wire, back to the ECU. At the ECU’s plug it is black with a red stripe. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1192,6 +1228,46 @@
    ],
    "net": "2F",
    "color": "B/LG",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3c_2": {
+   "name": "Wire to ECU pin 2N, red with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The signal of the oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "3C",
+   "color": "R/L",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_3c_3": {
+   "name": "Wire to ECU pin 2N, red with a blue stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a blue stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The signal of the oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "3C",
+   "color": "R/L",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -1239,7 +1315,7 @@
    "name": "Wire to ECU pin 2M, red with a black stripe",
    "group": "Wiring: dash",
    "what": "Red with a black stripe wire in the front harness, behind the dash.",
-   "how": "The throttle position: from under 1 volt closed to about 4 volts wide open. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The throttle position: from under 1 volt closed to about 4 volts wide open. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1253,25 +1329,65 @@
    "net": "3F",
    "color": "R/B",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3f_4": {
    "name": "Wire to ECU pin 2M, red with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a black stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a black stripe wire in the front harness no. 2, to the ECU.",
    "how": "The throttle position: from under 1 volt closed to about 4 volts wide open. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
    "net": "3F",
    "color": "R/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3g_2": {
+   "name": "Wire to ECU pin 2Q, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
+   "how": "The coolant temperature: about 3 volts at 20 °C, under 1 volt warm. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "3G",
+   "color": "L/W",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_3g_3": {
+   "name": "Wire to ECU pin 2Q, blue with a white stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a white stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The coolant temperature: about 3 volts at 20 °C, under 1 volt warm. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "3G",
+   "color": "L/W",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -1319,7 +1435,7 @@
    "name": "Wire to ECU pin 2K, light green with a white stripe",
    "group": "Wiring: dash",
    "what": "Light green with a white stripe wire in the front harness, behind the dash.",
-   "how": "The 5 volt supply that the ECU makes for the sensors with a variable resistor. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The 5 volt supply that the ECU makes for the sensors with a variable resistor. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1333,20 +1449,20 @@
    "net": "3I",
    "color": "LG/W",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3i_5": {
    "name": "Wire to ECU pin 2K, light green with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Light green with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The 5 volt supply that the ECU makes for the sensors with a variable resistor. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1379,7 +1495,7 @@
    "name": "Wire to ECU pin 2J, light green with a red stripe",
    "group": "Wiring: dash",
    "what": "Light green with a red stripe wire in the front harness, behind the dash.",
-   "how": "The position of the EGR valve, sent back to the ECU. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The position of the EGR valve, sent back to the ECU. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1393,20 +1509,20 @@
    "net": "3J",
    "color": "LG/R",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3j_3": {
    "name": "Wire to ECU pin 2J, light green with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Light green with a red stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green with a red stripe wire in the front harness no. 2, to the ECU.",
    "how": "The position of the EGR valve, sent back to the ECU. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1442,7 +1558,7 @@
    "name": "Wire to ECU pin 2P, red with a black stripe",
    "group": "Wiring: dash",
    "what": "Red with a black stripe wire in the front harness, behind the dash.",
-   "how": "The intake air temperature. The sensor sits inside the airflow meter; its voltage falls as the air gets warmer. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The intake air temperature. The sensor sits inside the airflow meter; its voltage falls as the air gets warmer. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1459,20 +1575,20 @@
    "net": "3K",
    "color": "R/B",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3k_3": {
    "name": "Wire to ECU pin 2P, red with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a black stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a black stripe wire in the front harness no. 2, to the ECU.",
    "how": "The intake air temperature. The sensor sits inside the airflow meter; its voltage falls as the air gets warmer. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1528,7 +1644,7 @@
    "name": "Wire to ECU pin 1N, red",
    "group": "Wiring: dash",
    "what": "Red wire in the front harness, behind the dash.",
-   "how": "The idle contact in the throttle sensor. It is grounded while the pedal is up. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The idle contact in the throttle sensor. It is grounded while the pedal is up. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1542,20 +1658,20 @@
    "net": "3L",
    "color": "R",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_3l_4": {
    "name": "Wire to ECU pin 1N, red",
-   "group": "Wiring: dash",
-   "what": "Red wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red wire in the front harness no. 2, to the ECU.",
    "how": "The idle contact in the throttle sensor. It is grounded while the pedal is up. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1637,7 +1753,7 @@
    "name": "Wire to ECU pin 2D, black with a blue stripe",
    "group": "Wiring: dash",
    "what": "Black with a blue stripe wire in the front harness, behind the dash.",
-   "how": "The clean ground of the sensors. It goes back to the ECU and not to the body, so that the current of motors and lamps cannot disturb the readings. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The clean ground of the sensors. It goes back to the ECU and not to the body, so that the current of motors and lamps cannot disturb the readings. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1654,20 +1770,20 @@
    "net": "3O",
    "color": "B/L",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, along the firewall, front harness, branch to the ECU"
+   "to": "front harness, along the firewall, front harness no. 2, to the ECU"
   },
   "el_w_3o_5": {
    "name": "Wire to ECU pin 2D, black with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a blue stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a blue stripe wire in the front harness no. 2, to the ECU.",
    "how": "The clean ground of the sensors. It goes back to the ECU and not to the body, so that the current of motors and lamps cannot disturb the readings. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1676,6 +1792,98 @@
    ],
    "net": "3O",
    "color": "B/L",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4f_2": {
+   "name": "Wire to ECU pin 2E, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, behind the dash.",
+   "how": "The crank angle signal: 5 volt pulses from the cam angle sensor, four for each turn of the camshaft. The ECU times spark and fuel by them. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4F",
+   "color": "W",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_4f_3": {
+   "name": "Wire to ECU pin 2E, white",
+   "group": "Wiring: floor and rear",
+   "what": "White wire in the front harness no. 2, to the ECU.",
+   "how": "The crank angle signal: 5 volt pulses from the cam angle sensor, four for each turn of the camshaft. The ECU times spark and fuel by them. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4F",
+   "color": "W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4g_2": {
+   "name": "Wire to ECU pin 2G, yellow with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The cylinder signal from the cam angle sensor. It tells the ECU which cylinder comes next. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4G",
+   "color": "Y/L",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_4g_3": {
+   "name": "Wire to ECU pin 2G, yellow with a blue stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a blue stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The cylinder signal from the cam angle sensor. It tells the ECU which cylinder comes next. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4G",
+   "color": "Y/L",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -1717,7 +1925,7 @@
    "net": "4L",
    "color": "B/W",
    "from": "front harness, along the firewall",
-   "to": "front harness, left side of the engine bay, front harness, branch to the ECU, instrument panel harness"
+   "to": "front harness, left side of the engine bay, front harness no. 2, to the ECU, instrument panel harness"
   },
   "el_w_4l_3": {
    "name": "Wire to ECU pin 2I, black with a white stripe",
@@ -1741,16 +1949,16 @@
   },
   "el_w_4l_4": {
    "name": "Wire to ECU pin 2I, black with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "A pulse for each spark, from the igniters in the coils. It drives the tachometer, and the ECU checks by it that the coils fire. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1803,7 +2011,7 @@
    "name": "Wire to ECU pin 1G, brown with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Brown with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "The trigger for the coil of cylinders 1 and 4: a pulse from the ECU, about 0.2 volt on average at idle. The igniter in the coil does the switching. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The trigger for the coil of cylinders 1 and 4: a pulse from the ECU, about 0.2 volt on average at idle. The igniter in the coil does the switching. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1817,20 +2025,20 @@
    "net": "4N",
    "color": "BR/Y",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_4n_3": {
    "name": "Wire to ECU pin 1G, brown with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Brown with a yellow stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a yellow stripe wire in the front harness no. 2, to the ECU.",
    "how": "The trigger for the coil of cylinders 1 and 4: a pulse from the ECU, about 0.2 volt on average at idle. The igniter in the coil does the switching. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1863,7 +2071,7 @@
    "name": "Wire to ECU pin 1H, brown",
    "group": "Wiring: dash",
    "what": "Brown wire in the front harness, behind the dash.",
-   "how": "The trigger for the coil of cylinders 2 and 3. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The trigger for the coil of cylinders 2 and 3. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1877,7 +2085,27 @@
    "net": "4R",
    "color": "BR",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_4r_3": {
+   "name": "Wire to ECU pin 1H, brown",
+   "group": "Wiring: floor and rear",
+   "what": "Brown wire in the front harness no. 2, to the ECU.",
+   "how": "The trigger for the coil of cylinders 2 and 3. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "4R",
+   "color": "BR",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_abfl1_1": {
    "name": "ABS wire, red",
@@ -1903,7 +2131,7 @@
    "name": "ABS wire, red",
    "group": "Wiring: dash",
    "what": "Red wire in the front harness, behind the dash.",
-   "how": "The left front wheel speed sensor: a small alternating voltage whose frequency follows the wheel. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The left front wheel speed sensor: a small alternating voltage whose frequency follows the wheel. Here it only passes through, from the front harness, left side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1917,20 +2145,20 @@
    "net": "abfl1",
    "color": "R",
    "from": "front harness, left side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abfl1_3": {
    "name": "ABS wire, red",
-   "group": "Wiring: dash",
-   "what": "Red wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red wire in the front harness no. 2, to the ECU.",
    "how": "The left front wheel speed sensor: a small alternating voltage whose frequency follows the wheel. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -1963,7 +2191,7 @@
    "name": "ABS wire, white",
    "group": "Wiring: dash",
    "what": "White wire in the front harness, behind the dash.",
-   "how": "The return of the left front wheel speed sensor. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The return of the left front wheel speed sensor. Here it only passes through, from the front harness, left side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -1977,20 +2205,20 @@
    "net": "abfl2",
    "color": "W",
    "from": "front harness, left side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abfl2_3": {
    "name": "ABS wire, white",
-   "group": "Wiring: dash",
-   "what": "White wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "White wire in the front harness no. 2, to the ECU.",
    "how": "The return of the left front wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2023,7 +2251,7 @@
    "name": "ABS wire, orange",
    "group": "Wiring: dash",
    "what": "Orange wire in the front harness, behind the dash.",
-   "how": "The right front wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The right front wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2037,20 +2265,20 @@
    "net": "abfr1",
    "color": "O",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abfr1_3": {
    "name": "ABS wire, orange",
-   "group": "Wiring: dash",
-   "what": "Orange wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Orange wire in the front harness no. 2, to the ECU.",
    "how": "The right front wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2083,7 +2311,7 @@
    "name": "ABS wire, yellow",
    "group": "Wiring: dash",
    "what": "Yellow wire in the front harness, behind the dash.",
-   "how": "The return of the right front wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The return of the right front wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2097,20 +2325,20 @@
    "net": "abfr2",
    "color": "Y",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abfr2_3": {
    "name": "ABS wire, yellow",
-   "group": "Wiring: dash",
-   "what": "Yellow wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow wire in the front harness no. 2, to the ECU.",
    "how": "The return of the right front wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2143,7 +2371,7 @@
    "name": "ABS wire, red with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Red with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "Shows the ABS computer whether the pump gets its current. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "Shows the ABS computer whether the pump gets its current. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2157,20 +2385,20 @@
    "net": "abpm",
    "color": "R/Y",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abpm_3": {
    "name": "ABS wire, red with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a yellow stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a yellow stripe wire in the front harness no. 2, to the ECU.",
    "how": "Shows the ABS computer whether the pump gets its current. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2203,7 +2431,7 @@
    "name": "ABS wire, blue with an orange stripe",
    "group": "Wiring: dash",
    "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
-   "how": "Pulls in the relay of the ABS pump. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "Pulls in the relay of the ABS pump. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2217,20 +2445,20 @@
    "net": "abpr",
    "color": "L/O",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abpr_3": {
    "name": "ABS wire, blue with an orange stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with an orange stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with an orange stripe wire in the front harness no. 2, to the ECU.",
    "how": "Pulls in the relay of the ABS pump. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2243,7 +2471,7 @@
    "name": "ABS wire, yellow with a blue stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a blue stripe wire in the front harness, behind the dash.",
-   "how": "The left rear wheel speed sensor. Here it only passes through, from the rear harness, cabin to the front harness, branch to the ECU.",
+   "how": "The left rear wheel speed sensor. Here it only passes through, from the rear harness, cabin to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2257,20 +2485,20 @@
    "net": "abrl1",
    "color": "Y/L",
    "from": "rear harness, cabin",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abrl1_2": {
    "name": "ABS wire, yellow with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Yellow with a blue stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a blue stripe wire in the front harness no. 2, to the ECU.",
    "how": "The left rear wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2323,7 +2551,7 @@
    "name": "ABS wire, light green",
    "group": "Wiring: dash",
    "what": "Light green wire in the front harness, behind the dash.",
-   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the rear harness, cabin to the front harness, branch to the ECU.",
+   "how": "The return of the left rear wheel speed sensor. Here it only passes through, from the rear harness, cabin to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2337,20 +2565,20 @@
    "net": "abrl2",
    "color": "LG",
    "from": "rear harness, cabin",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abrl2_2": {
    "name": "ABS wire, light green",
-   "group": "Wiring: dash",
-   "what": "Light green wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the front harness no. 2, to the ECU.",
    "how": "The return of the left rear wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2463,7 +2691,7 @@
    "name": "ABS wire, blue",
    "group": "Wiring: dash",
    "what": "Blue wire in the front harness, behind the dash.",
-   "how": "The right rear wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The right rear wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2477,20 +2705,20 @@
    "net": "abrr1",
    "color": "L",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abrr1_5": {
    "name": "ABS wire, blue",
-   "group": "Wiring: dash",
-   "what": "Blue wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue wire in the front harness no. 2, to the ECU.",
    "how": "The right rear wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2583,7 +2811,7 @@
    "name": "ABS wire, red with a white stripe",
    "group": "Wiring: dash",
    "what": "Red with a white stripe wire in the front harness, behind the dash.",
-   "how": "The return of the right rear wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The return of the right rear wheel speed sensor. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2597,20 +2825,20 @@
    "net": "abrr2",
    "color": "R/W",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abrr2_5": {
    "name": "ABS wire, red with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Red with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The return of the right rear wheel speed sensor. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2663,7 +2891,7 @@
    "name": "ABS wire, violet",
    "group": "Wiring: dash",
    "what": "Violet wire in the front harness, behind the dash.",
-   "how": "The common supply of the two relay coils on the hydraulic unit, from the ABS computer. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The common supply of the two relay coils on the hydraulic unit, from the ABS computer. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2677,20 +2905,20 @@
    "net": "abrs",
    "color": "V",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abrs_3": {
    "name": "ABS wire, violet",
-   "group": "Wiring: dash",
-   "what": "Violet wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Violet wire in the front harness no. 2, to the ECU.",
    "how": "The common supply of the two relay coils on the hydraulic unit, from the ABS computer. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2746,7 +2974,7 @@
    "name": "ABS wire, black with a white stripe",
    "group": "Wiring: dash",
    "what": "Black with a white stripe wire in the front harness, behind the dash.",
-   "how": "The valve wire for the left front wheel. The ABS computer grounds it for a few thousandths of a second to hold or release the pressure there. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The valve wire for the left front wheel. The ABS computer grounds it for a few thousandths of a second to hold or release the pressure there. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2760,20 +2988,20 @@
    "net": "abv1",
    "color": "B/W",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abv1_3": {
    "name": "ABS wire, black with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The valve wire for the left front wheel. The ABS computer grounds it for a few thousandths of a second to hold or release the pressure there. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2806,7 +3034,7 @@
    "name": "ABS wire, brown",
    "group": "Wiring: dash",
    "what": "Brown wire in the front harness, behind the dash.",
-   "how": "The valve wire for the right front wheel. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The valve wire for the right front wheel. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2820,20 +3048,20 @@
    "net": "abv2",
    "color": "BR",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abv2_3": {
    "name": "ABS wire, brown",
-   "group": "Wiring: dash",
-   "what": "Brown wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Brown wire in the front harness no. 2, to the ECU.",
    "how": "The valve wire for the right front wheel. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2866,7 +3094,7 @@
    "name": "ABS wire, yellow with a green stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a green stripe wire in the front harness, behind the dash.",
-   "how": "The valve wire for both rear wheels together. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The valve wire for both rear wheels together. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2880,20 +3108,20 @@
    "net": "abv3",
    "color": "Y/G",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abv3_3": {
    "name": "ABS wire, yellow with a green stripe",
-   "group": "Wiring: dash",
-   "what": "Yellow with a green stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a green stripe wire in the front harness no. 2, to the ECU.",
    "how": "The valve wire for both rear wheels together. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2926,7 +3154,7 @@
    "name": "ABS wire, green with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Green with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "Shows the ABS computer whether the valves get their current. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "Shows the ABS computer whether the valves get their current. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -2940,20 +3168,20 @@
    "net": "abvm",
    "color": "G/Y",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abvm_3": {
    "name": "ABS wire, green with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a yellow stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Green with a yellow stripe wire in the front harness no. 2, to the ECU.",
    "how": "Shows the ABS computer whether the valves get their current. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -2986,7 +3214,7 @@
    "name": "ABS wire, black with a blue stripe",
    "group": "Wiring: dash",
    "what": "Black with a blue stripe wire in the front harness, behind the dash.",
-   "how": "Pulls in the relay of the ABS valves. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "Pulls in the relay of the ABS valves. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -3000,20 +3228,20 @@
    "net": "abvr",
    "color": "B/L",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_abvr_3": {
    "name": "ABS wire, black with a blue stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a blue stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a blue stripe wire in the front harness no. 2, to the ECU.",
    "how": "Pulls in the relay of the ABS valves. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -3072,7 +3300,7 @@
    "name": "ABS lamp wire, blue with a yellow stripe",
    "group": "Wiring: dash",
    "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
-   "how": "The ABS computer lights its lamp through it. Here it only passes through, from the front harness, branch to the ECU to the instrument panel harness.",
+   "how": "The ABS computer lights its lamp through it. Here it only passes through, from the front harness no. 2, to the ECU to the instrument panel harness.",
    "with": [
     "el_loom_dash"
    ],
@@ -3088,7 +3316,7 @@
    ],
    "net": "ASL",
    "color": "L/Y",
-   "from": "front harness, branch to the ECU",
+   "from": "front harness no. 2, to the ECU",
    "to": "instrument panel harness"
   },
   "el_w_asl_2": {
@@ -3116,16 +3344,16 @@
   },
   "el_w_asl_3": {
    "name": "ABS lamp wire, blue with a yellow stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a yellow stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a yellow stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ABS computer lights its lamp through it. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -3135,6 +3363,58 @@
    "net": "ASL",
    "color": "L/Y",
    "from": "ABS computer",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_brk_1": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: brake light switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "sw_brk",
+    "b_l",
+    "b_r",
+    "b_h"
+   ],
+   "net": "BRK",
+   "color": "G",
+   "from": "Brake light switch",
+   "to": "Cruise control unit, rear harness, cabin, front harness no. 2, to the ECU"
+  },
+  "el_w_brk_2": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: floor and rear",
+   "what": "Green wire in the front harness no. 2, to the ECU.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "sw_brk",
+    "b_l",
+    "b_r",
+    "b_h"
+   ],
+   "net": "BRK",
+   "color": "G",
+   "from": "ECU",
    "to": "front harness, behind the dash"
   },
   "el_w_btn_1": {
@@ -3186,7 +3466,7 @@
    "net": "DEFC",
    "color": "L/R",
    "from": "rear harness, cabin",
-   "to": "front harness, branch to the ECU, instrument panel harness"
+   "to": "front harness no. 2, to the ECU, instrument panel harness"
   },
   "el_w_defc_2": {
    "name": "Defroster switch wire, blue with a red stripe",
@@ -3262,16 +3542,16 @@
   },
   "el_w_defc_5": {
    "name": "Defroster switch wire, blue with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a red stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a red stripe wire in the front harness no. 2, to the ECU.",
    "how": "The defroster switch grounds it and pulls in the relay in the trunk. The ECU sees it too, for a steadier idle under the load. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -3351,18 +3631,38 @@
    "from": "Left headlight",
    "to": "Left headlight motor, Left fog light, Lid relay, Left front turn and parking lamp, Left front marker, Brake fluid level switch, Washer pump, Diagnosis box, ground point 1"
   },
-  "el_w_g4_2": {
+  "el_w_g4_1": {
    "name": "Ground wires to point 4, black",
    "group": "Wiring: dash",
-   "what": "Black wires in the front harness, branch to the ECU.",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 4, behind the right end of the dash, upper. Here it only passes through, from the ground point 4 to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "net": "G",
+   "color": "B",
+   "from": "ground point 4",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_g4_2": {
+   "name": "Ground wires to point 4, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the front harness no. 2, to the ECU.",
    "how": "They carry the current of the pieces they serve back to the body at ground point 4, behind the right end of the dash, upper. In this harness they reach: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "estimate",
@@ -3422,6 +3722,58 @@
    "color": "B",
    "from": "ground point 6",
    "to": "front harness, along the firewall"
+  },
+  "el_w_g6_6": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "cas",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, along the firewall, front harness no. 2, to the ECU"
+  },
+  "el_w_g6_7": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: floor and rear",
+   "what": "Black wires in the front harness no. 2, to the ECU.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "cas",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_g8_1": {
    "name": "Ground wires to point 8, black",
@@ -3880,20 +4232,20 @@
    "net": "MR",
    "color": "W/R",
    "from": "Fuel pump relay",
-   "to": "front harness, right side of the engine bay, front harness, along the firewall, front harness, left side of the engine bay, front harness, branch to the ECU"
+   "to": "front harness, right side of the engine bay, front harness, along the firewall, front harness, left side of the engine bay, front harness no. 2, to the ECU"
   },
   "el_w_mr_5": {
    "name": "Main relay output wire, white with a red stripe",
-   "group": "Wiring: dash",
-   "what": "White with a red stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "White with a red stripe wire in the front harness no. 2, to the ECU.",
    "how": "Live while the main relay is closed. Feeds the ECU, the injectors, the valves, the airflow meter, the cam sensor and the pump relay: if it is dead, nothing in the engine bay moves. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -3958,7 +4310,7 @@
    "name": "Radiator fan relay, ECU side wire, black with a green stripe",
    "group": "Wiring: dash",
    "what": "Black with a green stripe wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -3972,20 +4324,20 @@
    "net": "P1A",
    "color": "B/G",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, left side of the engine bay, front harness, branch to the ECU"
+   "to": "front harness, left side of the engine bay, front harness no. 2, to the ECU"
   },
   "el_w_p1a_3": {
    "name": "Radiator fan relay, ECU side wire, black with a green stripe",
-   "group": "Wiring: dash",
-   "what": "Black with a green stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Black with a green stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it to run the radiator fan, at 97 °C coolant or with the A/C on. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4038,7 +4390,7 @@
    "name": "Second fan relay, ECU side wire, blue with a white stripe",
    "group": "Wiring: dash",
    "what": "Blue with a white stripe wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it to run the second fan. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it to run the second fan. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4052,20 +4404,20 @@
    "net": "P1B",
    "color": "L/W",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p1b_3": {
    "name": "Second fan relay, ECU side wire, blue with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Blue with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it to run the second fan. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4098,7 +4450,7 @@
    "name": "Starter signal wire, violet",
    "group": "Wiring: dash",
    "what": "Violet wire in the front harness, behind the dash.",
-   "how": "Tells the engine computer that the engine is being cranked. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "Tells the engine computer that the engine is being cranked. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4112,25 +4464,105 @@
    "net": "P1C",
    "color": "V",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p1c_3": {
    "name": "Starter signal wire, violet",
-   "group": "Wiring: dash",
-   "what": "Violet wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Violet wire in the front harness no. 2, to the ECU.",
    "how": "Tells the engine computer that the engine is being cranked. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
    "net": "P1C",
    "color": "V",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1e_1": {
+   "name": "Check-engine lamp wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to light the check-engine lamp. The fault codes blink out on it too. Here it only passes through, from the front harness, left side of the engine bay to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1E",
+   "color": "Y/B",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness no. 2, to the ECU, instrument panel harness"
+  },
+  "el_w_p1e_3": {
+   "name": "Check-engine lamp wire, yellow with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a black stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The ECU grounds it to light the check-engine lamp. The fault codes blink out on it too. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1E",
+   "color": "Y/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1g_2": {
+   "name": "A/C relay, ECU side wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to switch the compressor on. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1G",
+   "color": "L/B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p1g_3": {
+   "name": "A/C relay, ECU side wire, blue with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a black stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The ECU grounds it to switch the compressor on. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1G",
+   "color": "L/B",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -4158,7 +4590,7 @@
    "name": "A/C request wire, light green with a black stripe",
    "group": "Wiring: dash",
    "what": "Light green with a black stripe wire in the front harness, behind the dash.",
-   "how": "The A/C request. The ECU holds it at battery voltage; it falls when button, thermoswitch and pressure switch are all closed. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The A/C request. The ECU holds it at battery voltage; it falls when button, thermoswitch and pressure switch are all closed. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4172,25 +4604,105 @@
    "net": "P1K",
    "color": "LG/B",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p1k_3": {
    "name": "A/C request wire, light green with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Light green with a black stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green with a black stripe wire in the front harness no. 2, to the ECU.",
    "how": "The A/C request. The ECU holds it at battery voltage; it falls when button, thermoswitch and pressure switch are all closed. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
    "net": "P1K",
    "color": "LG/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1l_4": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: clutch switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Clutch switch",
+   "to": "Cruise control unit, front harness, right side of the engine bay, front harness no. 2, to the ECU"
+  },
+  "el_w_p1l_5": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Brown with a white stripe wire in the front harness no. 2, to the ECU.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1p_1": {
+   "name": "Blower on 2 or more wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "Grounded with the fan switch on 2 or more. The stock ECU raises the idle a little then. Here it only passes through, from the instrument panel harness to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1P",
+   "color": "L/O",
+   "from": "instrument panel harness",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p1p_4": {
+   "name": "Blower on 2 or more wire, blue with an orange stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with an orange stripe wire in the front harness no. 2, to the ECU.",
+   "how": "Grounded with the fan switch on 2 or more. The stock ECU raises the idle a little then. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1P",
+   "color": "L/O",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -4212,20 +4724,20 @@
    "net": "P1U",
    "color": "LG",
    "from": "Fuel pump relay",
-   "to": "front harness, left side of the engine bay, front harness, branch to the ECU"
+   "to": "front harness, left side of the engine bay, front harness no. 2, to the ECU"
   },
   "el_w_p1u_2": {
    "name": "Pump relay, ECU side wire, light green",
-   "group": "Wiring: dash",
-   "what": "Light green wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Light green wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it to close the fuel pump relay. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4252,6 +4764,46 @@
    "net": "P1U",
    "color": "LG",
    "from": "Diagnosis box",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p3p_2": {
+   "name": "Power steering pressure wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the switch on the power steering pump while the steering is turned hard. The stock ECU then raises the idle. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P3P",
+   "color": "L/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p3p_3": {
+   "name": "Power steering pressure wire, blue with a yellow stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a yellow stripe wire in the front harness no. 2, to the ECU.",
+   "how": "Grounded by the switch on the power steering pump while the steering is turned hard. The stock ECU then raises the idle. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P3P",
+   "color": "L/Y",
+   "from": "ECU",
    "to": "front harness, behind the dash"
   },
   "el_w_p4j_1": {
@@ -4298,7 +4850,7 @@
    "name": "Fuel pressure solenoid wire, yellow with a green stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a green stripe wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it after a hot start to raise the fuel pressure for a while. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it after a hot start to raise the fuel pressure for a while. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4312,20 +4864,20 @@
    "net": "P4J",
    "color": "Y/G",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4j_4": {
    "name": "Fuel pressure solenoid wire, yellow with a green stripe",
-   "group": "Wiring: dash",
-   "what": "Yellow with a green stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a green stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it after a hot start to raise the fuel pressure for a while. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4358,7 +4910,7 @@
    "name": "EGR vacuum wire, yellow with a red stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a red stripe wire in the front harness, behind the dash.",
-   "how": "The vacuum side of the EGR control. The ECU grounds it to open the EGR valve. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "how": "The vacuum side of the EGR control. The ECU grounds it to open the EGR valve. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4372,24 +4924,104 @@
    "net": "P4P",
    "color": "Y/R",
    "from": "front harness, right side of the engine bay",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4p_3": {
    "name": "EGR vacuum wire, yellow with a red stripe",
-   "group": "Wiring: dash",
-   "what": "Yellow with a red stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a red stripe wire in the front harness no. 2, to the ECU.",
    "how": "The vacuum side of the EGR control. The ECU grounds it to open the EGR valve. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
    "net": "P4P",
+   "color": "Y/R",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p4q_3": {
+   "name": "Idle valve wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "The ECU switches it to ground several hundred times a second. The longer the on time, the more air passes the shut throttle. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P4Q",
+   "color": "L/O",
+   "from": "front harness, along the firewall",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p4q_4": {
+   "name": "Idle valve wire, blue with an orange stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with an orange stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The ECU switches it to ground several hundred times a second. The longer the on time, the more air passes the shut throttle. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P4Q",
+   "color": "L/O",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p4t_2": {
+   "name": "Purge valve wire, yellow with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a red stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. Here it only passes through, from the front harness, right side of the engine bay to the front harness no. 2, to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P4T",
+   "color": "Y/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness no. 2, to the ECU"
+  },
+  "el_w_p4t_3": {
+   "name": "Purge valve wire, yellow with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a red stripe wire in the front harness no. 2, to the ECU.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P4T",
    "color": "Y/R",
    "from": "ECU",
    "to": "front harness, behind the dash"
@@ -4438,7 +5070,7 @@
    "name": "Injector 1 wire, yellow",
    "group": "Wiring: dash",
    "what": "Yellow wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it for each shot of injector 1: a few thousandths of a second. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it for each shot of injector 1: a few thousandths of a second. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4452,20 +5084,20 @@
    "net": "P4U",
    "color": "Y",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4u_4": {
    "name": "Injector 1 wire, yellow",
-   "group": "Wiring: dash",
-   "what": "Yellow wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it for each shot of injector 1: a few thousandths of a second. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4518,7 +5150,7 @@
    "name": "Injector 2 wire, yellow with a black stripe",
    "group": "Wiring: dash",
    "what": "Yellow with a black stripe wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it for each shot of injector 2. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it for each shot of injector 2. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4532,20 +5164,20 @@
    "net": "P4V",
    "color": "Y/B",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4v_4": {
    "name": "Injector 2 wire, yellow with a black stripe",
-   "group": "Wiring: dash",
-   "what": "Yellow with a black stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Yellow with a black stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it for each shot of injector 2. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4598,7 +5230,7 @@
    "name": "Injector 3 wire, green with a white stripe",
    "group": "Wiring: dash",
    "what": "Green with a white stripe wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it for each shot of injector 3. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it for each shot of injector 3. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4612,20 +5244,20 @@
    "net": "P4W",
    "color": "G/W",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4w_4": {
    "name": "Injector 3 wire, green with a white stripe",
-   "group": "Wiring: dash",
-   "what": "Green with a white stripe wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Green with a white stripe wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it for each shot of injector 3. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4678,7 +5310,7 @@
    "name": "Injector 4 wire, green",
    "group": "Wiring: dash",
    "what": "Green wire in the front harness, behind the dash.",
-   "how": "The ECU grounds it for each shot of injector 4. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "how": "The ECU grounds it for each shot of injector 4. Here it only passes through, from the front harness, along the firewall to the front harness no. 2, to the ECU.",
    "with": [
     "el_loom_dash"
    ],
@@ -4692,20 +5324,20 @@
    "net": "P4X",
    "color": "G",
    "from": "front harness, along the firewall",
-   "to": "front harness, branch to the ECU"
+   "to": "front harness no. 2, to the ECU"
   },
   "el_w_p4x_4": {
    "name": "Injector 4 wire, green",
-   "group": "Wiring: dash",
-   "what": "Green wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Green wire in the front harness no. 2, to the ECU.",
    "how": "The ECU grounds it for each shot of injector 4. In this harness it reaches: ECU.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",
@@ -4822,6 +5454,33 @@
    "from": "Second fan relay",
    "to": "front harness, behind the dash"
   },
+  "el_w_room_1": {
+   "name": "Always-on supply wire, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
+   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. In this harness it reaches: cabin fuse block, key-in switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_room",
+    "mem",
+    "dome",
+    "sw_keyin",
+    "trunkl"
+   ],
+   "net": "ROOM",
+   "color": "L/R",
+   "from": "Cabin fuse block",
+   "to": "Key-in switch, front harness, right side of the engine bay, front harness no. 2, to the ECU, instrument panel harness"
+  },
   "el_w_room_3": {
    "name": "Always-on supply wire, blue with a red stripe",
    "group": "Wiring: dash",
@@ -4848,6 +5507,99 @@
    "color": "L/R",
    "from": "Radio",
    "to": "Interior light, instrument panel harness"
+  },
+  "el_w_room_4": {
+   "name": "Always-on supply wire, blue with a red stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Blue with a red stripe wire in the front harness no. 2, to the ECU.",
+   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "f_room",
+    "mem",
+    "dome",
+    "sw_keyin",
+    "trunkl"
+   ],
+   "net": "ROOM",
+   "color": "L/R",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_tns_3": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the front harness, behind the dash.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "pk_l",
+    "pk_r",
+    "fm_l",
+    "fm_r",
+    "tl_l",
+    "tl_r",
+    "rm_l",
+    "rm_r",
+    "lp_l",
+    "lp_r",
+    "ill"
+   ],
+   "net": "TNS",
+   "color": "R/B",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay, rear harness, cabin, front harness no. 2, to the ECU, instrument panel harness"
+  },
+  "el_w_tns_6": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: floor and rear",
+   "what": "Red with a black stripe wire in the front harness no. 2, to the ECU.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "pk_l",
+    "pk_r",
+    "fm_l",
+    "fm_r",
+    "tl_l",
+    "tl_r",
+    "rm_l",
+    "rm_r",
+    "lp_l",
+    "lp_r",
+    "ill"
+   ],
+   "net": "TNS",
+   "color": "R/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_wip_1": {
    "name": "Wiper supply wire, blue",
@@ -4934,7 +5686,7 @@
    "net": "WIP",
    "color": "L",
    "from": "Cabin fuse block",
-   "to": "Light, turn and wiper switches, front harness, right side of the engine bay, front harness, along the firewall, rear harness, cabin, front harness, branch to the ECU, instrument panel harness"
+   "to": "Light, turn and wiper switches, front harness, right side of the engine bay, front harness, along the firewall, rear harness, cabin, front harness no. 2, to the ECU, instrument panel harness"
   },
   "el_w_wip_4": {
    "name": "Wiper supply wire, blue",
@@ -5054,16 +5806,16 @@
   },
   "el_w_wip_8": {
    "name": "Wiper supply wire, blue",
-   "group": "Wiring: dash",
-   "what": "Blue wire in the front harness, branch to the ECU.",
+   "group": "Wiring: floor and rear",
+   "what": "Blue wire in the front harness no. 2, to the ECU.",
    "how": "Live in ON. Feeds wipers and washer, and the coils of the A/C and defroster relays. In this harness it reaches: ABS computer.",
    "with": [
     "el_loom_f2"
    ],
    "off": [
     0.0,
-    0.958,
-    0.287
+    0.0,
+    1.0
    ],
    "step": 8,
    "sure": "photos",

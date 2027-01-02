@@ -1,22 +1,5 @@
 {
  "parts": {
-  "el_clips_f2": {
-   "name": "Front harness, branch to the ECU: clips",
-   "group": "Harness covers",
-   "what": "Plastic bands with a push-in peg that hold the harness to the body.",
-   "how": "Each peg snaps into a hole in the sheet metal. To take one off, squeeze the peg from behind or lift it with a forked tool.",
-   "with": [
-    "el_loom_f2"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 6,
-   "sure": "estimate",
-   "fails": "A harness with broken clips hangs into moving or hot parts."
-  },
   "el_ground_4": {
    "name": "Ground point 4",
    "group": "Grounds",
@@ -115,26 +98,6 @@
    "color": "W/R",
    "from": "Parking light relay",
    "to": "front harness, behind the dash"
-  },
-  "el_w_g4_1": {
-   "name": "Ground wires to point 4, black",
-   "group": "Wiring: dash",
-   "what": "Black wires in the front harness, behind the dash.",
-   "how": "They carry the current of the pieces they serve back to the body at ground point 4, behind the right end of the dash, upper. Here it only passes through, from the ground point 4 to the front harness, branch to the ECU.",
-   "with": [
-    "el_loom_dash"
-   ],
-   "off": [
-    0.0,
-    0.958,
-    0.287
-   ],
-   "step": 9,
-   "sure": "estimate",
-   "net": "G",
-   "color": "B",
-   "from": "ground point 4",
-   "to": "front harness, branch to the ECU"
   }
  },
  "drop": [],

@@ -805,7 +805,7 @@ def console_edge():                    # where the console and the centre panel 
     return (lambda y, s_: (L_ if s_ > 0 else R_)(y) if y >= 1.0 else max(e(y, s_), .109)), (min(on) if on else .86), 1.796
 BOXES = ('el_ecu_cover', 'el_ecu_case', 'el_ecu_bracket', 'el_ecu_lid', 'el_ecu_board', 'el_our_case', 'br_abs_ecu', 'el_branch_f2')
 def over_boxes(o, gap=.0100):
-    """Until 1995 the computers lie on the toe board in front of the passenger: lift the carpet over them, square to the board, as a tent of heights."""
+    """Until 1993 the engine computer, in 1994-95 that of the brakes, lies on the toe board in front of the passenger: lift the carpet over them, square to the board, as a tent of heights."""
     T = metal(*BOXES)
     if not T: return
     N = V((0, .604, .797)); A = V((0, .797, -.604)); h = lambda p: p.dot(N); xin = -.232 if YEAR > 1993 else -.256; zone = lambda p: ss(.74, .69, p.y) * ss(.50, .46, p.z) if p.x < -.13 else 0
@@ -871,12 +871,12 @@ def carpet():
                 for i in far[-2::-1]:
                     if R_[i].z < R_[i + 1].z + .0003 and abs(R_[i].x) > .135: R_[i].z = R_[i + 1].z + .0003; up = True
                 if up: n_ = len(far); R_[:n_] = resample(R_[:n_], n_)
-            if s < 0 and ia < ip < ib and 1995 < YEAR < 1999:
+            if s < 0 and ia < ip < ib and 1993 < YEAR < 1999:
                 for q in R_: k = ss(-.160, -.186, q.x); q.y += (box_[ip - ia].y - y) * k; q.z += (box_[ip - ia].z - max(z0, FL)) * k
             return R_
         rows.append(side_(-1)[::-1] + side_(1))
     FLOORS = ('sh_dash_lower', 'sh_dash_pad', 'sh_tunnel', 'sh_floor', 'sh_seat_member', 'sh_seat_bracket_in', 'sh_seat_bracket_out', 'sh_bulkhead', 'sh_shelf_cover', 'sh_cross_member_3', 'sh_park_cable_bracket', 'sh_tunnel_gusset', 'sh_cowl_side', 'sh_sill_inner', 'sh_torque_box', 'ex_line_supply', 'ex_line_return', 'ex_line_evap', 'el_ecu_case', 'el_ecu_bracket', 'el_our_case', 'el_ecu_lid', 'el_ecu_board', 'el_loom_rear', 'el_loom_bat', 'el_clips_rear', 'el_loom_f2')
-    if YEAR < 1996: FLOORS = tuple(n for n in FLOORS if n not in BOXES)
+    if YEAR < 1994: FLOORS = tuple(n for n in FLOORS if n not in BOXES)
     def cabin(p, n):                   # from which side the carpet is seen
         q = V((math.copysign(.42, p.x) if abs(p.x) > .10 else 0, 1.1, .7)) - p; return p + n * (.075 if p.y < 1.6 else .115) * (1 if n.dot(q) > 0 else -1)
     feet = [(sx * a, b) for a, b, _ in SEAT_BOLTS for sx in (1, -1)]
@@ -890,7 +890,7 @@ def carpet():
         s = {61: -1, 62: 1}.get(i)
         if s and YC0 < c.y < YC1 and c.z < .500: c.x = s * (XE(c.y, s) + .0008)
     rear_mat = lambda c: YEAR > 1998 and c.z > FL + .028 and c.y > BY0 + (c.z - BZ0) * (BY1 - BY0) / (BZ1 - BZ0) - .034      # 1999-2005: the rear wall has a mat of its own, open over the tunnel
-    rug_ = lambda no: rug(rows, .0056, snap=butt, holes=lambda c: hole(c) or no(c), on=(FLOORS, cabin, .0092, .055, 6, 2, lambda p: (0 if seat_top(p.x, p.y) else 1) * (1 - edge_on(p.y) * ss(.545, .570, abs(p.x))) * (1 - ss(1.140, 1.175, p.y) * ss(1.330, 1.300, p.y) * ss(.095, .110, p.x) * ss(.30, .27, p.x) * ss(.225, .245, p.z)) * (1 - ss(1.605, 1.625, p.y) * ss(-.150, -.175, p.x) * (1995 < YEAR < 1999)) * (1 - ss(1.66, 1.70, p.y) * ss(.180, .160, abs(p.x))) * (1 - ss(.525, .495, p.y) * ss(.32, .28, abs(p.x)) * ss(.30, .33, p.z))))
+    rug_ = lambda no: rug(rows, .0056, snap=butt, holes=lambda c: hole(c) or no(c), on=(FLOORS, cabin, .0092, .055, 6, 2, lambda p: (0 if seat_top(p.x, p.y) else 1) * (1 - edge_on(p.y) * ss(.545, .570, abs(p.x))) * (1 - ss(1.140, 1.175, p.y) * ss(1.330, 1.300, p.y) * ss(.095, .110, p.x) * ss(.30, .27, p.x) * ss(.225, .245, p.z)) * (1 - ss(1.605, 1.625, p.y) * ss(-.150, -.175, p.x) * (1993 < YEAR < 1999)) * (1 - ss(1.66, 1.70, p.y) * ss(.180, .160, abs(p.x))) * (1 - ss(.525, .495, p.y) * ss(.32, .28, abs(p.x)) * ss(.30, .33, p.z))))
     part('tr_carpet_main', rug_(rear_mat), smooth=60)
     if YEAR < 1999: [past_loom(PARTS['tr_carpet_main'], n_, s_) for n_, s_ in (('el_loom_rear', 1), ('el_loom_f2', -1))]
     for _ in range(2): over_wires(PARTS['tr_carpet_main'])
@@ -1000,22 +1000,23 @@ SH = .5575; WF = TRUNK_FLOOR_Z + .0065
 SPZ = .6265                            # its height
 SPC = (-.264, 2.370)                   # middle of the spare wheel
 def pipe_way(u):                       # 1990-93: way of the cover's foot from the boot's front wall to the left wheel housing -> point, direction to the hidden side
-    P = [V((a, b, 0)) for a, b in ((.262, 2.160), (.268, 2.250), (.312, 2.338), (.395, 2.390), (.462, 2.412), (.502, 2.462), (.532, 2.522), (.566, 2.566), (.622, 2.584))]; Q = smooth_path(P, 6); L = [0]
+    P = [V((a, b, 0)) for a, b in ((.156, 2.296), (.168, 2.314), (.200, 2.348), (.262, 2.378), (.340, 2.400), (.420, 2.424), (.468, 2.447), (.497, 2.482), (.520, 2.520), (.566, 2.566), (.622, 2.584))]; Q = smooth_path(P, 6); L = [0]
     for a, b in zip(Q, Q[1:]): L.append(L[-1] + (b - a).length)
     f = lambda t: V((float(np.interp(t * L[-1], L, [q.x for q in Q])), float(np.interp(t * L[-1], L, [q.y for q in Q])), 0)); t = (f(min(1, u + .02)) - f(max(0, u - .02))).normalized(); return f(u), V((t.y, -t.x, 0))
 def pipe_cover():
     """1990-93: black pressed steel cover over the filler hose, in full view because the boot has no lining there (1991 cars, boot from behind)."""
     SM = metal('sh_floor_rear', 'sh_floor_side_l', 'sh_wheelhouse_l', 'sh_tower_r_l'); CE = metal('sh_boot_partition'); rows = []; bump = lambda x, c, w: math.exp(-((x - c) / w) ** 4)
+    gz = lambda x, y: max([h_.z for h_ in (SM.ray_cast(V((x + a, y + b, .74)), -Z)[0] for a, b in ((0, 0), (.006, 0), (-.006, 0), (0, .006), (0, -.006))) if h_], default=0) if SM else 0      # the sheet under the point and 6 mm round it: the side of the hump is steep
     for i in range(97):
-        u = i / 96; p, n = pipe_way(u); h = SM.ray_cast(V((p.x, p.y, .74)) - n * .004, -Z)[0] if SM else None; zf = max(SH - .004, h.z + .0015 if h else 0); k = 1 - ss(.55, .68, u); top = .746 - .040 * ss(.50, .62, u) - .012 * ss(.0, .06, .06 - u); r = []; ce = [c_[0].z for w_ in (-.012, .035, .075, .098) for c_ in (CE.ray_cast(V((p.x + n.x * w_, p.y + n.y * w_, max(.60, zf + .012))), Z, .25),) if c_[0]] if CE else []; roof_ = min([top] + [c_ - .006 for c_ in ce])      # it ends below the shelf's sheet
+        u = i / 96; p, n = pipe_way(u); h = gz(p.x, p.y); zf = max(SH - .004, h + .0015); k = 1 - ss(.42, .60, u); top = .746 - .040 * ss(.44, .56, u) - .012 * ss(.0, .06, .06 - u); r = []; ce = [c_[0].z for w_ in (-.012, .035, .075, .098) for c_ in (CE.ray_cast(V((p.x + n.x * w_, p.y + n.y * w_, max(.60, zf + .012))), Z, .25),) if c_[0]] if CE else []; roof_ = min([top] + [c_ - .006 for c_ in ce])      # it ends below the shelf's sheet
         fl = .010 * (bump(u, .20, .035) + bump(u, .47, .03) + .8 * bump(u, .80, .04))                                            # upright flutes that stiffen the sheet
         for d, z in ((-.012, zf), (-.003, zf + .001), (0, zf + .006), (.001, zf + .030), (.002, .610), (.003, .628), (.006 + .002 * k, .642), (.010 + .012 * k, .660), (.010 + .034 * k, .690), (.011 + .048 * k, .712), (.012 + .054 * k, top - .012), (.014 + .058 * k, top - .003), (.022 + .062 * k, top), (.034 + .064 * k, top)):
-            z = max(z, zf + .002) if z > zf + .031 else z; z = z if z < .628 else .628 + (z - .628) * (roof_ - .628) / (top - .628); q = p + n * (d + fl * ss(zf + .02, zf + .05, z) * ss(top - .004, top - .03, z)); h_ = SM.ray_cast(V((q.x, q.y, .74)), -Z)[0] if SM else None; r.append(V((q.x, q.y, max(z, h_.z + .0015) if h_ and h_.z + .0015 < roof_ else z)))      # every point over the sheet: the hump's side is steep
+            z = max(z, zf + .002) if z > zf + .031 else z; z = z if z < .628 else .628 + (z - .628) * (roof_ - .628) / (top - .628); q = p + n * (d + fl * ss(zf + .02, zf + .05, z) * ss(top - .004, top - .03, z)); h_ = gz(q.x, q.y); r.append(V((q.x, q.y, max(z, h_ + .0015) if h_ + .0015 < roof_ else z)))
         rows.append(r)
     o = grid_mesh('pc', rows, False, False, 'black_paint'); bm = bmesh.new(); bm.from_mesh(o.data)
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if (lambda c: c.z > .668 and c.x > .500 and c.y < 2.552)(f.calc_center_median())], context='FACES'); bm.to_mesh(o.data); bm.free()          # cut-out for the filler neck
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if (lambda c: c.z > .668 and c.x > .442 and c.y < 2.552)(f.calc_center_median())], context='FACES'); bm.to_mesh(o.data); bm.free()          # cut-out for the filler neck and the arm of the lid's hinge
     mod(o, 'SUBSURF', levels=1, render_levels=1); apply(o); mod(o, 'SOLIDIFY', thickness=.0010, offset=0); apply(o); ex = []
-    for u in (.16, .42):                                         # two feet screwed to the floor
+    for u in (.34, .58):                                         # two feet screwed to the floor
         p, n = pipe_way(u); q = p - n * .016; ex += [box((q.x, q.y, SH + .0065), (.026, .030, .0016), 'black_paint', .0005), bolt((q.x, q.y, SH + .0073), Z, .006, .014, 'zinc_yellow')]
     part('tr_boot_pipe_cover', o, *ex, smooth=50)
 def spare_wheel():
@@ -1041,23 +1042,29 @@ def spare_wheel():
     return ax, C, tp
 def boot():
     cx = curve([(2.05, .545), (2.45, .545), (2.62, .590), (2.80, .615), (2.915, .600)])
-    way = resample(fillet_path([(0, 2.174, SH), (0, 2.500, SH), (0, 2.860, SH), (0, 2.872, SH + .010)], .030, 6), 108); rows = []; WELL = round_poly([(-.312, 2.534), (.312, 2.534), (.312, 2.893), (-.312, 2.893)], [.10, .15, .05, .05], 6)
+    way = resample(fillet_path([(0, 2.174 if YEAR > 1993 else 2.342, SH), (0, 2.500, SH), (0, 2.860, SH), (0, 2.872, SH + .010)], .030, 6), 108); rows = []; WELL = round_poly([(-.312, 2.534), (.312, 2.534), (.312, 2.893), (-.312, 2.893)], [.10, .15, .05, .05], 6)
     for p in way:
         w = cx(p.y); r = []
         for k in range(105):
             x = w * (-1 + 2 * k / 104); e = sdf(WELL, x, p.y) if p.y > 2.51 else -1; z = p.z + (WF - SH) * ss(.004, .040, e) if e > 0 else p.z; r.append(V((x, p.y, z + .012 * ss(w - .03, w, abs(x)))))
         rows.append(r)
-    pn = [lathe([(0, .0105), (.0018, .0100), (.0028, .0070), (.0030, 0)], V((x, y, SH + .0030)), Z, 20, 'black_plastic') for x, y in ((-.44, 2.462), (.46, 2.44), (0, 2.462), (-.50, 2.83), (.50, 2.70), (.50, 2.86))]
-    part('tr_boot_mat', rug(rows, .0056, seed=5, on=(('sh_floor_rear', 'sh_floor_side', 'sh_wheelhouse', 'sh_tower_r', 'sh_boot_partition', 'ex_filler_hose', 'ex_breather_hose', 'ex_filler_guard', 'ex_tank_upper'), lambda p, n: p + Z * .128, .0085), holes=lambda c: (abs(c.x) > .388 and c.y > 2.785) or (-.605 < c.x < -.4265 and 2.535 < c.y < 2.808) or math.hypot(c.x + .302, c.y - 2.322) < .034 or (c.x > .470 and 2.345 < c.y < 2.440) or (c.x < -.500 and 2.410 < c.y < 2.470)), *pn, smooth=60)
+    pn = [lathe([(0, .0105), (.0018, .0100), (.0028, .0070), (.0030, 0)], V((x, y, SH + .0030)), Z, 20, 'black_plastic') for x, y in ((-.44, 2.462), *([(.46, 2.44)] if YEAR > 1993 else []), (0, 2.462), (-.50, 2.83), (.50, 2.70), (.50, 2.86))]
+    def studs(o):                                               # 1990-97: two studs of the left rear damper's top mount stand 2 mm higher than the mat's underside allows (on the right the spare wheel's floor is free of them)
+        for v in o.data.vertices if YEAR < 1999 else (): v.co.z += .0155 * max(ss(.036, .013, math.hypot(v.co.x - .4880, v.co.y - a)) for a in (2.2590, 2.3630)) * ss(.600, .585, v.co.z) * (YEAR > 1993)
+        if YEAR < 1994:                                        # smooth edge along the foot of the steel cover
+            w = [pipe_way(i / 60) for i in range(61)]; cut(o, plate([(p.x - n.x * .005, p.y - n.y * .005) for p, n in w] + [(.70, 2.584), (.70, 2.10), (.150, 2.10)], .30, (0, 0, .60), X, Y, (), 'carpet', 0))
+        return o
+    part('tr_boot_mat', studs(rug(rows, .0056, seed=5, on=(('sh_floor_rear', 'sh_floor_side', 'sh_wheelhouse', 'sh_tower_r', 'sh_boot_partition') + (('ex_filler_hose', 'ex_breather_hose', 'ex_filler_guard', 'ex_tank_upper') if YEAR > 1993 else ()), lambda p, n: p + Z * .128, .0085), holes=lambda c: (abs(c.x) > .388 and c.y > 2.785) or (-.605 < c.x < -.4265 and 2.535 < c.y < 2.808) or math.hypot(c.x + .302, c.y - 2.322) < .034 or (c.x > .470 and 2.345 < c.y < 2.440 if YEAR > 1998 else (c.x > .476 and 2.316 < c.y < 2.424) or (c.x > .455 and 2.368 < c.y < 2.420)) or (c.x < -.500 and 2.410 < c.y < 2.470))), *pn, smooth=60)
     topz = curve([(2.10, .655), (2.20, .670), (2.35, .680), (2.43, .695), (2.48, .742), (2.60, .755), (2.72, .750), (2.86, .725)])
+    foot = curve([(2.15, .636), (2.262, .640), (2.300, .6690), (2.356, .6690), (2.392, .5710), (2.430, .5710), (2.460, .5765), (2.500, .5755), (2.540, .5675), (2.80, .5680)]); crest = curve([(2.15, 0), (2.262, 0), (2.300, .020), (2.356, .020), (2.400, 0), (2.80, 0)])      # 1990-97: the hump of the mat over hose and breather (left side only)
     def side(s, name):
-        g = []
+        g = []; hump = s > 0 and YEAR < 1999
         for i in range(56):
-            y = 2.150 + (2.795 - 2.150) * i / 55; top = topz(y); r = []
+            y = 2.150 + (2.795 - 2.150) * i / 55; top = topz(y) + (crest(y) if hump else 0); zb = foot(y) if hump else SH + .010; r = []
             for j in range(26):
-                t = j / 25; x = cx(y) + .004 - (.016 * math.exp(-((y - 2.44) / .045) ** 2) if s < 0 else 0) - .035 * ss(2.42, 2.27, y) * ss(0, .4, t) * (1 - .5 * t) + .030 * t * ss(2.45, 2.7, y) - .012 * math.exp(-((y - 2.56) / .05) ** 2) * sin(pi * t); x -= max(0, x - .464) * ss(2.235, 2.285, y) * ss(2.44, 2.385, y) if s > 0 else 0; r.append(V((s * x, y, SH + .010 + (top - SH - .010) * t)))
+                t = j / 25; x = cx(y) + .004 - (.016 * math.exp(-((y - 2.44) / .045) ** 2) if s < 0 else 0) - .035 * ss(2.42, 2.27, y) * ss(0, .4, t) * (1 - .5 * t) + .030 * t * ss(2.45, 2.7, y) - .012 * math.exp(-((y - 2.56) / .05) ** 2) * sin(pi * t); x -= max(0, x - .464) * ss(2.235, 2.285, y) * ss(2.44, 2.385, y) if s > 0 else 0; x -= ((.040 * math.exp(-((y - 2.414) / .032) ** 2) + .009 * ss(2.43, 2.47, y)) * (1 - t) ** 3) if hump else 0; r.append(V((s * x, y, zb + (top - zb) * t)))
             g.append(r)
-        o = rug(g, .0050, seed=9 + s, bump=.0024, on=(('sh_wheelhouse', 'sh_quarter_inner', 'sh_tail_gusset', 'sh_floor_side', 'ex_filler_neck'), lambda p, n: p - X * s * .22, .0085), holes=lambda c: (abs(c.y - 2.755) < .030 and abs(c.z - .655) < .030) or (s < 0 and 2.540 < c.y and c.z < .748) or (s > 0 and c.y < 2.330 and c.z < .640) or (YEAR < 1994 and c.y < 2.445) or (s < 0 and 1993 < YEAR < 1999 and 2.494 < c.y < 2.556 and c.z > .716)); T = bvh(o); pp = []      # the last one: round the fuse box in the boot
+        o = rug(g, .0050, seed=9 + s, bump=.0024, on=(('sh_wheelhouse', 'sh_quarter_inner', 'sh_tail_gusset', 'sh_floor_side', 'ex_filler_neck'), lambda p, n: p - X * s * .22, .0085), holes=lambda c: (abs(c.y - 2.755) < .030 and abs(c.z - .655) < .030) or (s < 0 and 2.540 < c.y and c.z < .748) or (s > 0 and c.y < 2.330 and c.z < .640 and not hump) or (YEAR < 1994 and c.y < 2.445) or (s < 0 and 1993 < YEAR < 1999 and 2.494 < c.y < 2.556 and c.z > .716)); T = bvh(o); pp = []      # the last one: round the fuse box in the boot
         for a, b in ((2.20, .66), (2.47, .72), (2.68, .725), (2.770, .69)):
             h = T.ray_cast(V((0, a, b)), V((s, 0, 0)))[0]
             if h and abs(h.x) > .3 and (YEAR > 1993 or a > 2.45): pp.append(lathe([(-.002, .0105), (.0015, .0100), (.0028, .0065), (.0030, 0)], h, V((-s, 0, 0)), 20, 'black_plastic'))
@@ -1120,12 +1127,17 @@ def boot():
         *[loft([[sz + X * s_ * a + Y * b * w_ + ax * (d + h_ * sin(TAU * k / 14) * .5) for b, k in ((cos(TAU * k / 14), k) for k in range(14))] for a, d, h_, w_ in ((.0035, -.0015, .0060, .0022), (.0090, .0010, .0075, .0018), (.0145, .0050, .0100, .0016), (.0185, .0085, .0080, .0014), (.0200, .0100, .0030, .0010))], 'zinc') for s_ in (1, -1)], smooth=40)
     # crank for the jack: hooked rod along the front of the floor, bent up along the lining on the left; three white clips (shell/bat97_66_112)
     TM, TS = bvh(PARTS['tr_boot_mat']), bvh(PARTS['tr_boot_side_l' if YEAR > 1993 else 'tr_boot_pipe_cover']); up_ = lambda x, y: (TM.ray_cast(V((x, y, .9)), -Z)[0] or V((x, y, SH + .006))).z; wl = lambda y, z: (TS.ray_cast(V((.30, y, z)), X)[0] or V((.50, y, z))).x
-    yr = 2.388; zr_ = max(up_(.165 + .235 * k / 24, yr) for k in range(25)) + .0068; p2 = V((wl(2.440, .672) - .0095, 2.440, .672)); p3 = V((wl(2.520, .700) - .0095, 2.520, .700)); cr = fillet_path([V((.182, yr - .020, zr_ + .020)), V((.160, yr - .012, zr_ + .014)), V((.150, yr, zr_ + .002)), V((.175, yr, zr_)), V((.412, yr, zr_)), p2, p3], .010, 6)
+    yr = 2.388; zr_ = max(up_(.165 + .235 * k / 24, yr) for k in range(25)) + .0068; p2 = V((wl(2.440, .672) - .0095, 2.440, .672)); p3 = V((wl(2.520, .700) - .0095, 2.520, .700)); p1 = V((.412, yr, zr_))
+    if 1993 < YEAR < 1999:
+        free = lambda a, b: all(wl(q.y, q.z) - q.x > .0078 for q in (a.lerp(b, k / 24) for k in range(25)))
+        while not free(p1, p2) and p2.x > .42: p2.x -= .001
+        while not free(p2, p3) and p3.x > .42: p3.x -= .001
+    cr = fillet_path([V((.182, yr - .020, zr_ + .020)), V((.160, yr - .012, zr_ + .014)), V((.150, yr, zr_ + .002)), V((.175, yr, zr_)), V((.412, yr, zr_)), p2, p3], .010, 6)
     lay3 = ((V((.235, yr, zr_)), X, V((0, -.45, -1))), (V((.355, yr, zr_)), X, V((0, -.45, -1))), (V((.412, yr, zr_)).lerp(p2, .70), p2 - V((.412, yr, zr_)), X))
     if YEAR < 1994:                                              # clipped to the steel cover, blue on the cars in the pictures
         def on(u, z, gap=.0070):
             p, n_ = pipe_way(u); q_ = V((p.x, p.y, z)) - n_ * .12; h = TS.ray_cast(q_, n_, .3)[0] or V((p.x, p.y, z)); return h - n_ * gap, n_
-        ks = [on(u, z)[0] for u, z in ((.20, .640), (.225, .612), (.27, .606), (.40, .608), (.56, .612), (.70, .668), (.86, .700))]; cr = fillet_path(ks, .012, 6); lay3 = []
+        ks = [on(u, z)[0] for u, z in ((.29, .624), (.325, .600), (.37, .594), (.50, .592), (.69, .594), (.80, .655), (.93, .686))]; cr = fillet_path(ks, .012, 6); lay3 = []
         for i, t in ((2, .30), (3, .75), (4, .75)): p = ks[i].lerp(ks[i + 1], t); q_ = V((p.x, p.y, p.z)); k = TS.find_nearest(q_); lay3.append((q_, ks[i + 1] - ks[i], k[0] - q_))
     part('tr_jack_handle', tube(cr, .0048, 'black_paint' if YEAR > 1993 else 'blue_paint' if 'blue_paint' in MATS else 'wire_L', 16)); cl = []
     for p, d_, n_ in lay3 if YEAR < 1994 else ((V((.235, yr, zr_)), X, V((0, -.45, -1))), (V((.355, yr, zr_)), X, V((0, -.45, -1))), (V((.412, yr, zr_)).lerp(p2, .70), p2 - V((.412, yr, zr_)), X)):

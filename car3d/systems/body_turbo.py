@@ -43,17 +43,21 @@ def pipe_arch(x):
     """Lower edge of the insert over the tail pipe (car's right): from the insert's lower edge beside the tip up to 7 mm under the painted edge, and along that down the painted corner. Read from three photos, within about 6 mm."""
     return .288 + (.3205 - .288) * ss((x - .466) / .032)
 def insert_rear():
-    """Dark lower piece: two upright steps beside the silencer, its ends run up under the painted corners; on the right an arch over the tail pipe, its edge turned in like the lower edge."""
+    """Dark lower piece: two upright ribs beside the silencer (photos from below and from behind: narrow under the painted edge, about 45 mm wide at the lower edge, steep outside, flatter towards the middle; how far they stand out is an estimate), its ends run up under the painted corners; on the right an arch over the tail pipe, its edge turned in like the lower edge."""
     def half(right):
-        t = np.arange(len(_px)); u = np.unique(np.r_[t, np.linspace(t[0], t[-1], 4 * (len(t) - 1) + 1)[(lambda q: (q > .455) & (q < .580))(np.interp(np.linspace(t[0], t[-1], 4 * (len(t) - 1) + 1), t, _px))]]) if right else t.astype(float)
+        t = np.arange(len(_px)); v = np.linspace(t[0], t[-1], 4 * (len(t) - 1) + 1); q = np.interp(v, t, _px); u = np.unique(np.r_[t, v[((q > .190) & (q < .275)) | (right & (q > .455) & (q < .580))]])      # closer stations at the ribs and the arch
         at = lambda a: np.interp(u, t, a) if a.ndim == 1 else np.stack([np.interp(u, t, a[:, i]) for i in range(a.shape[1])], 1); S = tuple(at(a) for a in STATIONS); px, zl, zb = at(_px), at(_zl), S[3]
-        k = px < .572; up = ss((px - .530) / .044); f = np.exp(-((px - .24) / .018) ** 4) * .006; cor = ss((px - .532) / .043); edge = even(np.minimum(.3275 * (1 - cor) + zl * cor - .007, np.maximum(zb, .3292 - 9.2 * (px - .495) ** 2) - .005), 2)      # edge: 7 mm under the painted lip and 5 mm under the notch that the cover has over the tail pipe
+        k = px < .572; up = ss((px - .530) / .044); cor = ss((px - .532) / .043); edge = even(np.minimum(.3275 * (1 - cor) + zl * cor - .007, np.maximum(zb, .3292 - 9.2 * (px - .495) ** 2) - .005), 2)      # edge: 7 mm under the painted lip and 5 mm under the notch that the cover has over the tail pipe
+        def rib(h):
+            s_ = np.clip((.3225 - h) / .031, 0, 1); d = px - .243; return ss(1 - np.where(d > 0, d / (.007 + .009 * s_), -d / (.011 + .022 * s_))) * s_ ** .8
         def z(h):
             q = h * (1 - up) + (zl + .003 + (h - .288) * .35) * up
+            q = q - .005 * rib(h)
             if not right: return q
             lo, hi = (c * (1 - up) + (zl + .003 + (c - .288) * .35) * up for c in (.288, .3262)); a = np.maximum(lo, np.minimum(pipe_arch(px), edge)); a = np.minimum(a, hi - .0015); return a + (q - lo) * (hi - a) / (hi - lo)
         w = ss((px - .462) / .022) if right else 0 * px; out = lambda o, h: np.where(z(h) > zb - .003, np.maximum(o, .0010), o)      # never into the cover
-        rows = [(.0008, .0008, .3262), (.0024 + f * .2, .0018, .3225), (-.002 + f * .8, .0010, .306), (-.012 + f, .0002, .2915), (-.018 + f * .5, -.0030, .2880), (-.040, -.016 + .006 * cor, .2890 if right else .2915)]      # offsets along the lower edge, in the arch, heights: the arch ends in a level shelf 16 mm deep that stays below the cover's own turned-in edge
+        rows = [(.0008, .0008, .3262), (.0024, .0018, .3225), (.0016, .0016, .3150), (-.002, .0010, .306), (-.0060, .0006, .2990), (-.012, .0002, .2915), (-.018, -.0030, .2880), (-.040, -.016 + .006 * cor, .2890 if right else .2915)]      # offsets along the lower edge, in the arch, heights: the arch ends in a level shelf 16 mm deep that stays below the cover's own turned-in edge
+        rows = [(a + .011 * rib(h) * (a > -.03), b, h) for a, b, h in rows]
         return [on_tail(a * (1 - w) + b * w if right else out(a, h), z(h), S)[k][::-1] for a, b, h in rows]
     return strip([np.vstack([l[::-1], (r * [-1, 1, 1])[1:]]) for l, r in zip(half(False), half(True))], 'black_plastic', thick=.002)
 part('bd_lip_rear', lip_rear(), insert_rear(), smooth=40)

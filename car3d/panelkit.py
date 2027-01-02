@@ -59,9 +59,9 @@ class Skin:
     """A surface over a plane whose two directions are close to metres: the body's skin or the rear bumper."""
     def __init__(s, surf, normals, place, lines, offs): s.surf, s.normals, s.place, s.lines, s.offs = surf, normals, place, lines, {id(l): o for l, o in zip(lines, offs)}
 MAIN = SK = None; SILL = .279; TRUE_N = []      # the body script sets the surface and the height of the sill line
-def resample(q, step, closed=True):
-    """Even points along a closed line of the plane; corners sharper than 25 degrees stay."""
-    q = np.asarray(q, float); q = q[np.r_[True, np.linalg.norm(np.diff(q, axis=0), axis=1) > 1e-6]]; n = len(q); X = SK.surf(q[:, 0], q[:, 1]); d0 = q - np.roll(q, 1, 0); d1 = np.roll(q, -1, 0) - q; an = np.arccos(np.clip((d0 * d1).sum(1) / np.maximum(np.linalg.norm(d0, axis=1) * np.linalg.norm(d1, axis=1), 1e-12), -1, 1)); c = np.where(an > math.radians(25))[0]
+def resample(q, step, closed=True, tight=None):
+    """Even points along a closed line of the plane; corners sharper than 25 degrees stay, and the points for which tight(q) is true."""
+    q = np.asarray(q, float); q = q[np.r_[True, np.linalg.norm(np.diff(q, axis=0), axis=1) > 1e-6]]; n = len(q); X = SK.surf(q[:, 0], q[:, 1]); d0 = q - np.roll(q, 1, 0); d1 = np.roll(q, -1, 0) - q; an = np.arccos(np.clip((d0 * d1).sum(1) / np.maximum(np.linalg.norm(d0, axis=1) * np.linalg.norm(d1, axis=1), 1e-12), -1, 1)); c = np.where((an > math.radians(25)) | (tight(q) if tight else False))[0]
     if len(c) == 0: c = A([0])
     o = []; cor = []
     for a, b in zip(c, np.r_[c[1:], c[0] + n]):
@@ -78,12 +78,12 @@ def inside(P, q):
     for (x0, y0), (x1, y1) in zip(a, b):
         if y0 != y1: o ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
     return o
-def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=FL, roll=ROLL, weld=(), mirror_a0=False, material='paint', matfn=None, lift=0, hole_flange=None, hole_gap=0, fl_at=None, rise=1, sk=None, offs=(), near_=.0025, tie=False, n_at=None, fine=(), hstep=.006):
+def panel(name, outline, holes=(), step=.009, bstep=.0075, gap=GAP / 2, flange=FL, roll=ROLL, weld=(), mirror_a0=False, material='paint', matfn=None, lift=0, hole_flange=None, hole_gap=0, fl_at=None, rise=1, sk=None, offs=(), near_=.0025, tie=False, n_at=None, fine=(), hstep=.006, tight=None):
     """Cut a panel out of the skin. outline, holes: closed lines in the (a, b) plane. weld: lines along which the edge is not rolled and keeps no gap. mirror_a0: the panel crosses the middle of the car (outline runs from a=0 to a=0) and is mirrored. fine: sharp corners (point, second point on the leg that must keep its line; car coordinates) where the rolled edge grows thinner towards the tip, so that the two edges do not run through each other."""
     global SK
     SK = sk or MAIN; loops = []; vs = []; fs = []; rim = []; lift_ = (lambda P: lift(P, loops)) if callable(lift) else (lambda P: lift)
     for k, q0 in enumerate([outline] + list(holes)):
-        q, cor = resample(q0, bstep if k == 0 else min(bstep, hstep)); s = np.sign(area(q)); inward = -s if k == 0 else s        # out of the metal
+        q, cor = resample(q0, bstep if k == 0 else min(bstep, hstep), tight=tight if k == 0 else None); s = np.sign(area(q)); inward = -s if k == 0 else s        # out of the metal
         N, B, mit, dq = frame_at(q, inward); 
         if (np.einsum('ij,ij->i', SK.surf(q[:, 0] + dq[:, 0] * .001, q[:, 1] + dq[:, 1] * .001) - SK.surf(q[:, 0], q[:, 1]), B) < 0).mean() > .5: raise ValueError(name)
         test = inside(q + dq * .0015, q); good = (~test if k == 0 else test)

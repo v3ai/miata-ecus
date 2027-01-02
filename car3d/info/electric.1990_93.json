@@ -225,6 +225,23 @@
    "step": 4,
    "sure": "estimate"
   },
+  "el_clips_f2": {
+   "name": "Front harness, branch to the ECU: clips",
+   "group": "Harness covers",
+   "what": "Plastic bands with a push-in peg that hold the harness to the body.",
+   "how": "Each peg snaps into a hole in the sheet metal. To take one off, squeeze the peg from behind or lift it with a forked tool.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 6,
+   "sure": "estimate",
+   "fails": "A harness with broken clips hangs into moving or hot parts."
+  },
   "el_coil_leads": {
    "name": "Wires of the coils",
    "group": "Plugs",
@@ -296,8 +313,8 @@
   "el_ecu_bracket": {
    "name": "ECU bracket",
    "group": "Computers",
-   "what": "Steel strips on the toe board that carry the engine computer.",
-   "how": "The computer sits on two strips and a cross rail. The bolts that stick up beside it hold the steel cover. The catalogue shows these strips one by one; their exact shape is an estimate.",
+   "what": "The steel feet that carry the engine computer on the toe board.",
+   "how": "Two legs stand on a ribbed rail at the edge of the floor, and an ear at the top goes to a stud on the firewall. The same bolts hold the steel cover.",
    "with": [
     "el_ecu_case",
     "el_ecu_cover"
@@ -308,12 +325,12 @@
     0.797
    ],
    "step": 6,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Place",
-     "passenger’s footwell",
-     "component locations, Mitchell service manual 1991 (drawings: Mazda)"
+     "passenger’s toe board, on the console side",
+     "Mazda 1990 workshop manual, F-127 (drawing); photos in two cars"
     ]
    ]
   },
@@ -321,7 +338,7 @@
    "name": "ECU case",
    "group": "Computers",
    "what": "The metal shell of the stock engine computer.",
-   "how": "It lies on the sloping floor in front of the passenger, under the carpet and a ribbed steel cover. The case leads the heat of the output transistors away and shields the board from radio noise.",
+   "how": "It lies on the sloping floor in front of the passenger, on the console side, under the carpet and a ribbed steel cover. Its plugs point down to the floor. The case leads the heat of the output transistors away and shields the board from radio noise.",
    "with": [
     "el_ecu_lid",
     "el_ecu_board",
@@ -334,7 +351,7 @@
     0.797
    ],
    "step": 5,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Board",
@@ -343,8 +360,8 @@
     ],
     [
      "Place",
-     "passenger’s footwell",
-     "component locations, Mitchell service manual 1991 (drawings: Mazda)"
+     "passenger’s toe board, on the console side",
+     "Mazda 1990 workshop manual, F-127 (drawing); photos in two cars"
     ]
    ],
    "fails": "Water from a leaking windscreen or heater runs to this place. Wet carpet in front of the passenger is a danger for the computer."
@@ -353,7 +370,7 @@
    "name": "Cover of the ECU",
    "group": "Computers",
    "what": "A ribbed steel cover over the engine computer, under the carpet in front of the passenger.",
-   "how": "The passenger’s feet rest on this place, so the computer needs a roof that carries a person. Lift the floor mat and the carpet, undo five nuts, and the cover comes off.",
+   "how": "The passenger’s feet rest on this place, so the computer needs a roof that carries a person. Lift the floor mat and the carpet, undo four nuts and the bolt at the top right, and the cover comes off.",
    "with": [
     "el_ecu_lid",
     "el_ecu_bracket"
@@ -368,18 +385,38 @@
    "specs": [
     [
      "Shape and place",
-     "outer end of the toe board, beside the kick panel",
-     "Mazda 1990 workshop manual, section F, engine control unit (drawing)"
-    ],
-    [
-     "Shape",
-     "ribbed sheet steel",
-     "Mazda 1990 workshop manual, section F, engine control unit (drawing)"
+     "over most of the passenger’s toe board",
+     "Mazda 1990 workshop manual, F-127 (drawing); photo in the car"
     ],
     [
      "Size",
      "estimate",
-     "from the size of the computer below it"
+     "from photos"
+    ]
+   ]
+  },
+  "el_ecu_header": {
+   "name": "ECU header",
+   "group": "Computers",
+   "what": "The plastic connector on the edge of the board, with two bays.",
+   "how": "Bay 1 has 22 pins and bay 2 has 26. Pins are named by bay and letter: 2U is letter U in bay 2.",
+   "with": [
+    "el_ecu_board",
+    "el_p_ecu_1",
+    "el_p_ecu_2"
+   ],
+   "off": [
+    0.0,
+    0.604,
+    0.797
+   ],
+   "step": 4,
+   "sure": "measured",
+   "specs": [
+    [
+     "Places",
+     "48",
+     "Mazda terminal tables"
     ]
    ]
   },
@@ -793,6 +830,29 @@
     ]
    ]
   },
+  "el_our_case": {
+   "name": "Case of the replacement ECU",
+   "group": "Computers",
+   "what": "The printed case of the replacement board.",
+   "how": "It has the outline and the six screws of the stock case, so it goes in the same place, under the steel cover in the passenger’s footwell. The drawing files for printing it come with the project.",
+   "with": [
+    "el_our_board"
+   ],
+   "off": [
+    0.0,
+    -0.92,
+    0.392
+   ],
+   "step": 5,
+   "sure": "measured",
+   "specs": [
+    [
+     "Size",
+     "159.9 x 171.9 x 34.7 mm",
+     "the case’s own 3D model"
+    ]
+   ]
+  },
   "el_p_acps": {
    "name": "Refrigerant pressure switch plug",
    "group": "Plugs",
@@ -845,23 +905,42 @@
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
   "el_p_alt": {
-   "name": "Alternator plug",
+   "name": "Alternator, control plug plug",
    "group": "Plugs",
-   "what": "The grey plug of the harness for: alternator.",
-   "how": "Wires in it: white, white with a green stripe, white with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
+   "what": "The grey plug of the harness for: alternator, control plug.",
+   "how": "Wires in it: white with a green stripe, white with a black stripe. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
    "with": [
     "co_alt_terminals"
    ],
    "off": [
-    -0.892,
     0.0,
-    0.451
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
    "wire": [
-    "alternator",
     "alt_l"
+   ],
+   "fails": "Green or loose contacts give faults that come and go with bumps and rain."
+  },
+  "el_p_altb": {
+   "name": "Alternator, output cable eyes",
+   "group": "Plugs",
+   "what": "The cable eyes of the harness for: alternator, output.",
+   "how": "Wires in it: white. Bolted under a nut; take the battery off before touching it.",
+   "with": [
+    "co_alt_terminals"
+   ],
+   "off": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "wire": [
+    "alternator"
    ],
    "fails": "Green or loose contacts give faults that come and go with bumps and rain."
   },
@@ -959,8 +1038,8 @@
    ],
    "off": [
     0.0,
-    -0.707,
-    -0.707
+    -0.975,
+    -0.221
    ],
    "step": 2,
    "sure": "estimate",
@@ -1018,7 +1097,7 @@
    "what": "The grey plug of the harness for: ignition coils.",
    "how": "Wires in it: blue, black, white, red. Press the tab and pull at the housing, never at the wires. A rubber seal keeps water out.",
    "with": [
-    "in_coil_bracket"
+    "el_coil_leads"
    ],
    "off": [
     -1.0,
@@ -1237,8 +1316,8 @@
    ],
    "off": [
     0.0,
-    0.498,
-    0.867
+    0.42,
+    0.908
    ],
    "step": 2,
    "sure": "estimate",
@@ -1248,17 +1327,17 @@
    "name": "ECU plug 1",
    "group": "Plugs",
    "what": "Harness plug 1 of the engine computer, 22 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "how": "It clicks into the header from the floor side. Pull it only with the key out and never by its wires. Plug 2 sits on the console side, plug 1 on the door side. In each plug the pin letters start with A at the door end; the two rows take turns.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
-    0.0,
-    -0.797,
-    0.604
+    -0.0,
+    0.797,
+    -0.604
    ],
    "step": 2,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Places",
@@ -1270,22 +1349,22 @@
   "el_p_ecu_2": {
    "name": "ECU plug 2",
    "group": "Plugs",
-   "what": "Harness plug 2 of the engine computer, 12 places.",
-   "how": "It clicks into the header. Pull it only with the key out and never by its wires. The pin letters start at A on one end; top and bottom row take turns.",
+   "what": "Harness plug 2 of the engine computer, 26 places.",
+   "how": "It clicks into the header from the floor side. Pull it only with the key out and never by its wires. Plug 2 sits on the console side, plug 1 on the door side. In each plug the pin letters start with A at the door end; the two rows take turns.",
    "with": [
     "el_ecu_header"
    ],
    "off": [
-    0.0,
-    -0.797,
-    0.604
+    -0.0,
+    0.797,
+    -0.604
    ],
    "step": 2,
-   "sure": "estimate",
+   "sure": "photos",
    "specs": [
     [
      "Places",
-     "12",
+     "26",
      "Mazda terminal tables"
     ]
    ]
@@ -2027,9 +2106,9 @@
     "tr_door_speaker_l"
    ],
    "off": [
-    0.451,
     0.0,
-    -0.892
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -2045,9 +2124,9 @@
     "tr_door_speaker_r"
    ],
    "off": [
-    -0.451,
     0.0,
-    -0.892
+    0.0,
+    -1.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -2146,7 +2225,7 @@
    ],
    "off": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
    "step": 2,
@@ -2182,9 +2261,9 @@
     "gb_switch_neutral"
    ],
    "off": [
-    -0.958,
     0.0,
-    0.287
+    1.0,
+    0.0
    ],
    "step": 2,
    "sure": "estimate",
@@ -2761,6 +2840,46 @@
    "step": 5,
    "sure": "estimate"
   },
+  "el_w_1d_1": {
+   "name": "Wire to ECU pin 1D, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, behind the dash.",
+   "how": "The monitor lamp line to the diagnosis box. Mazda’s test tool shows with it which switches work. Here it only passes through, from the front harness, left side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "1D",
+   "color": "W/G",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_1d_4": {
+   "name": "Wire to ECU pin 1D, white with a green stripe",
+   "group": "Wiring: dash",
+   "what": "White with a green stripe wire in the front harness, branch to the ECU.",
+   "how": "The monitor lamp line to the diagnosis box. Mazda’s test tool shows with it which switches work. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "1D",
+   "color": "W/G",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_1f_1": {
    "name": "Wire to ECU pin 1F, white with a yellow stripe",
    "group": "Wiring: engine bay",
@@ -3081,6 +3200,86 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
+  "el_w_3c_2": {
+   "name": "Wire to ECU pin 2N, red with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The signal of the oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "3C",
+   "color": "R/L",
+   "from": "front harness, along the firewall",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_3c_3": {
+   "name": "Wire to ECU pin 2N, red with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a blue stripe wire in the front harness, branch to the ECU.",
+   "how": "The signal of the oxygen sensor: near 0.9 volt when the mixture is rich, near 0.1 volt when it is lean. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "3C",
+   "color": "R/L",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_3g_2": {
+   "name": "Wire to ECU pin 2Q, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, behind the dash.",
+   "how": "The coolant temperature: about 3 volts at 20 °C, under 1 volt warm. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "3G",
+   "color": "L/W",
+   "from": "front harness, along the firewall",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_3g_3": {
+   "name": "Wire to ECU pin 2Q, blue with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a white stripe wire in the front harness, branch to the ECU.",
+   "how": "The coolant temperature: about 3 volts at 20 °C, under 1 volt warm. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "3G",
+   "color": "L/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_3i_1": {
    "name": "Wire to ECU pin 2K, light green with a red stripe",
    "group": "Wiring: engine bay",
@@ -3381,6 +3580,98 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
+  "el_w_4f_2": {
+   "name": "Wire to ECU pin 2E, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, behind the dash.",
+   "how": "The crank angle signal: 5 volt pulses from the cam angle sensor, four for each turn of the camshaft. The ECU times spark and fuel by them. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4F",
+   "color": "W",
+   "from": "front harness, along the firewall",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_4f_3": {
+   "name": "Wire to ECU pin 2E, white",
+   "group": "Wiring: dash",
+   "what": "White wire in the front harness, branch to the ECU.",
+   "how": "The crank angle signal: 5 volt pulses from the cam angle sensor, four for each turn of the camshaft. The ECU times spark and fuel by them. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4F",
+   "color": "W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_4g_2": {
+   "name": "Wire to ECU pin 2G, yellow with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a blue stripe wire in the front harness, behind the dash.",
+   "how": "The cylinder signal from the cam angle sensor. It tells the ECU which cylinder comes next. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4G",
+   "color": "Y/L",
+   "from": "front harness, along the firewall",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_4g_3": {
+   "name": "Wire to ECU pin 2G, yellow with a blue stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a blue stripe wire in the front harness, branch to the ECU.",
+   "how": "The cylinder signal from the cam angle sensor. It tells the ECU which cylinder comes next. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "cas"
+   ],
+   "net": "4G",
+   "color": "Y/L",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_4l_1": {
    "name": "Tachometer wire, yellow with a blue stripe",
    "group": "Wiring: engine bay",
@@ -3552,6 +3843,26 @@
    "color": "BR",
    "from": "front harness, right side of the engine bay",
    "to": "front harness, branch to the ECU"
+  },
+  "el_w_4r_3": {
+   "name": "Wire to ECU pin 1H, brown",
+   "group": "Wiring: dash",
+   "what": "Brown wire in the front harness, branch to the ECU.",
+   "how": "The trigger for the coil of cylinders 2 and 3. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "4R",
+   "color": "BR",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_4r_4": {
    "name": "Wire to ECU pin 1H, brown",
@@ -4056,6 +4367,58 @@
    "from": "Heater panel",
    "to": "instrument panel harness"
   },
+  "el_w_brk_1": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, behind the dash.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: brake light switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "sw_brk",
+    "b_l",
+    "b_r",
+    "b_h"
+   ],
+   "net": "BRK",
+   "color": "G",
+   "from": "Brake light switch",
+   "to": "Cruise control unit, rear harness, cabin, front harness, branch to the ECU"
+  },
+  "el_w_brk_2": {
+   "name": "Brake lights wire, green",
+   "group": "Wiring: dash",
+   "what": "Green wire in the front harness, branch to the ECU.",
+   "how": "Live while the brake pedal is pressed. Lights the three brake lights and tells the ECU and the cruise unit. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "sw_brk",
+    "b_l",
+    "b_r",
+    "b_h"
+   ],
+   "net": "BRK",
+   "color": "G",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_bspw_1": {
    "name": "Air bag wire, green with a yellow stripe",
    "group": "Wiring: dash",
@@ -4282,6 +4645,58 @@
    "color": "B",
    "from": "Cam angle sensor",
    "to": "Ignition coils, ground point 6, front harness, along the firewall"
+  },
+  "el_w_g6_6": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, behind the dash.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "cas",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, along the firewall, front harness, branch to the ECU"
+  },
+  "el_w_g6_7": {
+   "name": "Ground wires to point 6, black",
+   "group": "Wiring: dash",
+   "what": "Black wires in the front harness, branch to the ECU.",
+   "how": "They carry the current of the pieces they serve back to the body at ground point 6, on the intake manifold, at the rear. In this harness they reach: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "estimate",
+   "wire": [
+    "mainrc",
+    "cas",
+    "wm_lo",
+    "wm_hi"
+   ],
+   "net": "G",
+   "color": "B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_ig1_1": {
    "name": "Key: IG1 wire, blue",
@@ -4736,6 +5151,86 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
+  "el_w_p1e_1": {
+   "name": "Check-engine lamp wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to light the check-engine lamp. The fault codes blink out on it too. Here it only passes through, from the front harness, left side of the engine bay to the instrument panel harness.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1E",
+   "color": "Y/B",
+   "from": "front harness, left side of the engine bay",
+   "to": "front harness, branch to the ECU, instrument panel harness"
+  },
+  "el_w_p1e_3": {
+   "name": "Check-engine lamp wire, yellow with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a black stripe wire in the front harness, branch to the ECU.",
+   "how": "The ECU grounds it to light the check-engine lamp. The fault codes blink out on it too. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1E",
+   "color": "Y/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1g_2": {
+   "name": "A/C relay, ECU side wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to switch the compressor on. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1G",
+   "color": "L/B",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p1g_3": {
+   "name": "A/C relay, ECU side wire, blue with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a black stripe wire in the front harness, branch to the ECU.",
+   "how": "The ECU grounds it to switch the compressor on. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1G",
+   "color": "L/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
   "el_w_p1k_2": {
    "name": "A/C request wire, light green with a black stripe",
    "group": "Wiring: dash",
@@ -4773,6 +5268,86 @@
    "sure": "photos",
    "net": "P1K",
    "color": "LG/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1l_4": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: clutch switch, cruise control unit.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "Clutch switch",
+   "to": "Cruise control unit, front harness, right side of the engine bay, front harness, branch to the ECU"
+  },
+  "el_w_p1l_5": {
+   "name": "Clutch and neutral wire, brown with a white stripe",
+   "group": "Wiring: dash",
+   "what": "Brown with a white stripe wire in the front harness, branch to the ECU.",
+   "how": "Grounded by the clutch switch or the neutral switch. It tells the ECU that the engine runs without load. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1L",
+   "color": "BR/W",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p1p_1": {
+   "name": "Blower on 2 or more wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "Grounded with the fan switch on 2 or more. The stock ECU raises the idle a little then. Here it only passes through, from the instrument panel harness to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P1P",
+   "color": "L/O",
+   "from": "instrument panel harness",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p1p_4": {
+   "name": "Blower on 2 or more wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, branch to the ECU.",
+   "how": "Grounded with the fan switch on 2 or more. The stock ECU raises the idle a little then. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P1P",
+   "color": "L/O",
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
@@ -4834,6 +5409,126 @@
    "net": "P1U",
    "color": "LG",
    "from": "Airflow meter",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p3p_2": {
+   "name": "Power steering pressure wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, behind the dash.",
+   "how": "Grounded by the switch on the power steering pump while the steering is turned hard. The stock ECU then raises the idle. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P3P",
+   "color": "L/Y",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p3p_3": {
+   "name": "Power steering pressure wire, blue with a yellow stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a yellow stripe wire in the front harness, branch to the ECU.",
+   "how": "Grounded by the switch on the power steering pump while the steering is turned hard. The stock ECU then raises the idle. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P3P",
+   "color": "L/Y",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p4q_3": {
+   "name": "Idle valve wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, behind the dash.",
+   "how": "The ECU switches it to ground several hundred times a second. The longer the on time, the more air passes the shut throttle. Here it only passes through, from the front harness, along the firewall to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P4Q",
+   "color": "L/O",
+   "from": "front harness, along the firewall",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p4q_4": {
+   "name": "Idle valve wire, blue with an orange stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with an orange stripe wire in the front harness, branch to the ECU.",
+   "how": "The ECU switches it to ground several hundred times a second. The longer the on time, the more air passes the shut throttle. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P4Q",
+   "color": "L/O",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_p4t_2": {
+   "name": "Purge valve wire, yellow with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a red stripe wire in the front harness, behind the dash.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. Here it only passes through, from the front harness, right side of the engine bay to the front harness, branch to the ECU.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "net": "P4T",
+   "color": "Y/R",
+   "from": "front harness, right side of the engine bay",
+   "to": "front harness, branch to the ECU"
+  },
+  "el_w_p4t_3": {
+   "name": "Purge valve wire, yellow with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Yellow with a red stripe wire in the front harness, branch to the ECU.",
+   "how": "The ECU grounds it to draw fuel vapour from the canister into the engine. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "net": "P4T",
+   "color": "Y/R",
+   "from": "ECU",
    "to": "front harness, behind the dash"
   },
   "el_w_p4u_1": {
@@ -4996,6 +5691,33 @@
    "from": "ECU",
    "to": "front harness, behind the dash"
   },
+  "el_w_room_1": {
+   "name": "Always-on supply wire, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, behind the dash.",
+   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. In this harness it reaches: cabin fuse block, key-in switch.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "f_room",
+    "mem",
+    "dome",
+    "sw_keyin",
+    "trunkl"
+   ],
+   "net": "ROOM",
+   "color": "L/R",
+   "from": "Cabin fuse block",
+   "to": "Key-in switch, front harness, right side of the engine bay, front harness, branch to the ECU, instrument panel harness"
+  },
   "el_w_room_3": {
    "name": "Always-on supply wire, blue with a red stripe",
    "group": "Wiring: dash",
@@ -5022,6 +5744,99 @@
    "color": "L/R",
    "from": "Radio",
    "to": "Interior light, right, Interior light, left, instrument panel harness"
+  },
+  "el_w_room_4": {
+   "name": "Always-on supply wire, blue with a red stripe",
+   "group": "Wiring: dash",
+   "what": "Blue with a red stripe wire in the front harness, branch to the ECU.",
+   "how": "Always live. Keeps the clock, the radio memory and the ECU’s memory alive, and feeds the interior and trunk lights and the chime. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "f_room",
+    "mem",
+    "dome",
+    "sw_keyin",
+    "trunkl"
+   ],
+   "net": "ROOM",
+   "color": "L/R",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
+  },
+  "el_w_tns_3": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the front harness, behind the dash.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: cabin fuse block.",
+   "with": [
+    "el_loom_dash"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 9,
+   "sure": "photos",
+   "wire": [
+    "pk_l",
+    "pk_r",
+    "fm_l",
+    "fm_r",
+    "tl_l",
+    "tl_r",
+    "rm_l",
+    "rm_r",
+    "lp_l",
+    "lp_r",
+    "ill"
+   ],
+   "net": "TNS",
+   "color": "R/B",
+   "from": "Cabin fuse block",
+   "to": "front harness, right side of the engine bay, front harness, left side of the engine bay, rear harness, cabin, front harness, branch to the ECU, instrument panel harness"
+  },
+  "el_w_tns_6": {
+   "name": "Parking, tail and dash lights wire, red with a black stripe",
+   "group": "Wiring: dash",
+   "what": "Red with a black stripe wire in the front harness, branch to the ECU.",
+   "how": "Live with the parking lights on. Feeds tail, parking, marker and licence lamps and all lighting in the dash. In this harness it reaches: ECU.",
+   "with": [
+    "el_loom_f2"
+   ],
+   "off": [
+    0.0,
+    0.958,
+    0.287
+   ],
+   "step": 8,
+   "sure": "photos",
+   "wire": [
+    "pk_l",
+    "pk_r",
+    "fm_l",
+    "fm_r",
+    "tl_l",
+    "tl_r",
+    "rm_l",
+    "rm_r",
+    "lp_l",
+    "lp_r",
+    "ill"
+   ],
+   "net": "TNS",
+   "color": "R/B",
+   "from": "ECU",
+   "to": "front harness, behind the dash"
   },
   "el_w_wlev_2": {
    "name": "Tachometer wire, blue",

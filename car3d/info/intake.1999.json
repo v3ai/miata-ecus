@@ -1429,7 +1429,7 @@
    "name": "Air temperature sensor",
    "group": "Air cleaner",
    "what": "Small sensor with a two-pin plug, pushed into the lid of the air box.",
-   "how": "A tiny bead inside changes its resistance with the temperature of the air. Cold air is denser, so the ECU needs to know. In 1996-97 this sensor sat inside the airflow meter.",
+   "how": "A tiny bead inside changes its resistance with the temperature of the air. Cold air is denser, so the ECU needs to know. In 1996 this sensor sat inside the airflow meter.",
    "with": [
     "in_box_lid"
    ],

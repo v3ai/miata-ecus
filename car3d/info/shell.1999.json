@@ -133,18 +133,17 @@
   "sh_latch_stay": {
    "name": "Bonnet lock stay",
    "group": "Body: engine bay",
-   "what": "A black upright plate in the middle in front of the radiator.",
-   "how": "It holds up the middle of the radiator support, where the bonnet lock pulls. It is bolted on, so the radiator and condenser can come out to the front.",
+   "what": "A short black plate in the middle, below the bonnet lock.",
+   "how": "It stiffens the middle of the radiator support, where the bonnet lock pulls. Photos from the front show nothing of it in the opening of the nose, so it is drawn to end above it.",
    "off": [
     0,
     -1,
     0
    ],
    "step": 1,
-   "sure": "photos",
+   "sure": "estimate",
    "with": [
-    "sh_rad_support",
-    "sh_front_member"
+    "sh_rad_support"
    ]
   },
   "sh_under_cover": {
@@ -519,6 +518,42 @@
      "984 mm",
      "Mazda 1990 workshop manual, underbody dimensions"
     ]
+   ]
+  },
+  "sh_front_member": {
+   "name": "Front cross member, end plates",
+   "group": "Body: engine bay",
+   "what": "Two black steel plates with windows, one below the front end of each side member.",
+   "how": "Each plate hangs below the front end of a side member and holds the towing eye; the windows in it let you reach the bolts behind. The cross member itself is the wide sheet of the radiator support above the opening in the nose, so nothing of it crosses the opening. The shape of the plates is taken over from the earlier cars.",
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 2,
+   "sure": "estimate",
+   "with": [
+    "sh_rail_f_l",
+    "sh_rail_f_r",
+    "sh_rad_support",
+    "gl_tow_hook_front_l"
+   ]
+  },
+  "sh_air_plate": {
+   "name": "Air guide in the nose",
+   "group": "Body: covers and braces",
+   "what": "A piece of black plastic: a ribbed floor with low side walls, a bar above it, and four uprights between them. You see the uprights through the opening in the nose.",
+   "how": "It leads the air that enters the mouth to the condenser and the radiator, and keeps it from escaping downwards. The under cover is screwed to its rear edge. There is no grille: behind the uprights you look straight at the condenser. The places of the four uprights are read from photos of stock cars. The bar, the side walls and the shape of the uprights are estimates after the earlier cars, because no photo of the loose part was found.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "estimate",
+   "with": [
+    "sh_under_cover",
+    "bd_bumper_cover_f"
    ]
   }
  }

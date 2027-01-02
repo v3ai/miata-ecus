@@ -374,6 +374,138 @@
    "color": "LG/R",
    "from": "ECU",
    "to": "emission harness, engine"
+  },
+  "el_x_x20": {
+   "name": "Harness connector X-06",
+   "group": "Plugs",
+   "what": "A connector with 18 places. It joins the front harness and the instrument panel harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.825,
+    0.019,
+    -0.564
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "18",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x21": {
+   "name": "Harness connector X-05",
+   "group": "Plugs",
+   "what": "A connector with 34 places. It joins the front harness and the instrument panel harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.825,
+    0.019,
+    -0.564
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "34",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x24": {
+   "name": "Harness connector X-07",
+   "group": "Plugs",
+   "what": "A connector with 34 places. It joins the front harness and the rear harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.0,
+    -0.918,
+    0.396
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "34",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x26": {
+   "name": "Harness connector X-10",
+   "group": "Plugs",
+   "what": "A connector with 18 places. It joins the front harness and the left door harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    -1.0,
+    -0.011,
+    -0.007
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "18",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x28": {
+   "name": "Harness connector X-11",
+   "group": "Plugs",
+   "what": "A connector with 18 places. It joins the front harness and the right door harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    -0.981,
+    0.167,
+    0.095
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "18",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
+  },
+  "el_x_x36": {
+   "name": "Harness connector X-12",
+   "group": "Plugs",
+   "what": "A connector with 2 places. It joins the front harness and the interior light harness.",
+   "how": "The car is wired in several harnesses that are laid in at different steps of its assembly; this connector joins two of them. Press the tab and pull the two halves apart.",
+   "with": [],
+   "off": [
+    0.0,
+    0.998,
+    0.068
+   ],
+   "step": 3,
+   "sure": "photos",
+   "specs": [
+    [
+     "Places",
+     "2",
+     "Mazda 2005 workshop manual, electrical component locations"
+    ]
+   ],
+   "fails": "Pull it apart and look for green contacts when several pieces behind it fail together."
   }
  },
  "drop": [],

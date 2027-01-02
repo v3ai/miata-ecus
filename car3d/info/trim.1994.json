@@ -128,7 +128,7 @@
    "name": "Cabin carpet",
    "group": "Carpets",
    "what": "The one-piece moulded carpet from the toe boards over the floor and the tunnel up to the top of the rear wall.",
-   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, belt bolts and shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does. In front of the passenger it also covers the computers of the engine and the brakes, on the toe board.",
+   "how": "It is moulded to the shape of the floor and damps noise and heat from below. Openings let the seat feet, belt bolts and shift lever through. The dash, the heater unit, the seats and the belts all have to come out before it does. Behind the passenger seat it also covers the engine’s computer, and on the toe board in front of the passenger the computer of the brakes.",
    "fails": "Leaking top or blocked drains: it holds the water and the floor rusts under it.",
    "with": [
     "tr_carpet_shelf",

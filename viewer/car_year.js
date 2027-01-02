@@ -22,19 +22,19 @@ export async function loadYear(Q) {
     return [s.k, [...by].map(([l, ids]) => l ? {u: `car/y${l.year}/${s.k}`, ...pick(l.sys[s.k]), ids} : {u: `car/${s.k}`, ...pick(s), ids})];
   }));
   for (const s of doc.systems) { const F = files.get(s.k), r = F.filter(f => f.lr).map(f => f.lr); s.bytes = F.reduce((n, f) => n + f.bytes, 0); s.lr = r.length ? r.reduce((a, b) => [a[0] + b[0], a[1] + b[1]]) : undefined; }
-  const label = own ? own.label || key : list.base.join('–').replace(/–19/, '–'), Y = own ? y : list.base[0];
+  const first = list.base.join('–').replace(/–19/, '–'), label = own ? own.label || key : first, Y = own ? y : list.base[0], like = !own || y === 1997;          // like: the electrics, the ECU and the explanations of the base hold (1997)
   const yr = {
-    y: Y, key: own ? key : String(Y), base: !own,          // y: the number of the year, for comparing; key: which car, `2004t` is the Mazdaspeed of 2004-05
+    y: Y, key: own ? key : String(Y), base: like, first,          // y: the number of the year, for comparing; key: which car, `2004t` is the Mazdaspeed of 2004-05
     doc, label, was, engine: {...BASE, ...own?.engine}, paints: own?.paints?.length ? own.paints : null, files: k => files.get(k),
     text: k => TEXT[k] ??= Promise.all([J(`car/text_${k}.json?v=${doc.systems[keys.indexOf(k)].th}`).catch(() => ({})), ...L.filter(l => l.sys[k]?.th).map(l => J(`car/y${l.year}/text_${k}.json?v=${l.sys[k].th}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
     /* how it comes apart; the middle lines of pipes for the explanations */
     apart: () => { const l = [...L].reverse().find(l => l.apart); return l ? J(`car/y${l.year}/apart.json?v=${l.apart}`) : doc.apart ? J('car/apart.json?v=' + doc.apart) : Promise.reject('no ways'); },
     lines: () => Promise.all([J('car/explain.json?t=' + now()).catch(() => ({})), ...L.filter(l => l.explain).map(l => J(`car/y${l.year}/explain.json?v=${l.explain}`).catch(() => ({})))]).then(l => Object.assign({}, ...l)),
     /* the circuits are those of 1996-97 */
-    wiring: id => `<section><h3>Wiring</h3><p class="muted">Worked out for 1996–97 only.</p><div class="acts"><a class="mini" href="car.html?part=${encodeURIComponent(id)}">See it on the 1996–97 car</a></div></section>`,
+    wiring: id => `<section><h3>Wiring</h3><p class="muted">Worked out for 1996 and 1997 only.</p><div class="acts"><a class="mini" href="car.html?part=${encodeURIComponent(id)}">See it on the ${first} car</a></div></section>`,
     start: c => start(yr, list, own, c),
   };
-  document.title = document.title.replace('1996–97', label); window.carYear = yr; return yr;
+  document.title = document.title.replace('1996', label); window.carYear = yr; return yr;
 }
 
 /* ---- the picker, the list of differences, and the view that was kept. c: what car_hooks.js gets, and {car, open, groups, tab, tree} */
@@ -46,7 +46,7 @@ const CSS = `.yr{font:inherit;font-weight:700;border:1px solid #000;border-radiu
 function start(yr, list, own, c) {
   const $ = id => document.getElementById(id), {car, ID, P} = c, years = Object.keys(list.years), base = String(list.base[0]); Object.assign(yr, {need: c.need, alone: c.alone}); if (!years.length) return; document.head.append(Object.assign(document.createElement('style'), {textContent: CSS}));
   // picker
-  const h = document.querySelector('.top h1'), all = [...years, base].sort((a, b) => parseInt(a) - parseInt(b) || a.length - b.length); h.innerHTML = `<select class="yr" id="year" aria-label="Model year">${all.map(q => `<option value="${q}"${q === yr.key ? ' selected' : ''}>${q === base ? '1996–97' : list.years[q].label || q}</option>`).join('')}</select><span>Miata</span>`; $('year').onchange = e => go(e.target.value);
+  const h = document.querySelector('.top h1'), all = [...years, base].sort((a, b) => parseInt(a) - parseInt(b) || a.length - b.length); h.innerHTML = `<select class="yr" id="year" aria-label="Model year">${all.map(q => `<option value="${q}"${q === yr.key ? ' selected' : ''}>${q === base ? yr.first : list.years[q].label || q}</option>`).join('')}</select><span>Miata</span>`; $('year').onchange = e => go(e.target.value);
   function go(q) {
     let pic = null; try { car.g.frame(true, car.ctl.target); pic = c.canvas.toDataURL('image/jpeg', .7); } catch {} const flat = c.cam.flat, o = c.save(), id = i => P[i]?.i, ids = l => l && [...l].map(id), {motor, ...ang} = o.ang;
     const st = {to_: q, ...o, ang, sel: o.sel >= 0 ? id(o.sel) : null, v: {...o.v, hide: ids(o.v.hide), only: ids(o.v.only)}, eye: o.eye.toArray(), to: o.to.toArray(), flat, paint: document.querySelector('#p-look [data-p][aria-pressed=true]')?.title, tab: c.app.dataset.tab, find: $('find').value, scroll: document.querySelector('.pages').scrollTop,
@@ -55,15 +55,17 @@ function start(yr, list, own, c) {
     const u = new URL(location); u.searchParams.delete('part'); u.searchParams.delete('explain'); q === base ? u.searchParams.delete('year') : u.searchParams.set('year', q); location.assign(u);
   }
   yr.go = go;
-  // what holds only for 1996-97
-  if (own) {
+  // what holds only for 1996 and 1997
+  if (own && !yr.base) {
     for (const [q, re] of NEEDS) if (!P.some(p => re.test(p.i))) for (const x of document.querySelectorAll('#p-drive ' + q)) x.hidden = true;
-    document.querySelector('#p-drive .nums')?.insertAdjacentHTML('afterend', '<p class="muted" style="margin:-4px 0 12px">Worked out with the electrics of 1996–97.</p>');
+    document.querySelector('#p-drive .nums')?.insertAdjacentHTML('afterend', '<p class="muted" style="margin:-4px 0 12px">Worked out with the electrics of 1996 and 1997.</p>');
+  }
+  if (own) {
     // what is different
     const t = document.createElement('button'), page = document.createElement('div'), item = (d, k) => { const n = d.parts.length; return `<li><h3>${n ? `<button type="button" data-show="${k}">${esc(d.t)}</button>` : esc(d.t)}</h3><p>${esc(d.w)}</p><details><summary>${n ? `${n} part${n > 1 ? 's' : ''}, sources` : 'Sources'}</summary>${n ? `<div class="links">${d.parts.slice(0, 40).map(i => `<button type="button" class="mini" data-part="${i}">${esc(P[ID.get(i)].n)}</button>`).join('')}</div>` : ''}<ul>${d.src.map(([a, b]) => `<li>${b ? `<a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a>` : esc(a)}</li>`).join('')}${d.sure === 'one' ? '<li>Only one source.</li>' : ''}</ul></details></li>`; };
     const D = own.changes.map(d => ({...d, parts: d.parts.filter(i => ID.has(i))})), part = o => D.map((d, k) => !!d.opt === o ? item(d, k) : '').join('');
     Object.assign(t, {type: 'button', id: 't-year', textContent: own.label ? 'Turbo' : yr.y}); t.dataset.tab = 'year'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', false); $('tabs').prepend(t); page.className = 'page'; page.id = 'p-year'; page.hidden = true; document.querySelector('.pages').prepend(page);
-    page.innerHTML = `<p>${esc(own.sum)}</p><h2>Different from 1996–97</h2><ul class="dif">${part(false)}</ul>${D.some(d => d.opt) ? `<h2>Options</h2><ul class="dif">${part(true)}</ul>` : ''}`;
+    page.innerHTML = `<p>${esc(own.sum)}</p><h2>Different from ${yr.first}</h2><ul class="dif">${part(false)}</ul>${D.some(d => d.opt) ? `<h2>Options</h2><ul class="dif">${part(true)}</ul>` : ''}`;
     page.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.part) { const i = ID.get(b.dataset.part); c.reveal([i]); await car.select(i); c.focus([i]); return; } const l = D[b.dataset.show].parts.map(i => ID.get(i)); await c.need(l); c.alone(l); if (l.length === 1) await car.select(l[0]); c.focus(l); };
   }
   const paint = n => document.querySelector(`#p-look [data-p][title="${n}"]`)?.click(); if (yr.paints && yr.paints[0][0] !== 'Classic Red') paint(yr.paints[0][0]);

@@ -302,6 +302,16 @@ def hood_line(d, e=0):
 def run(P):
     """The points of a loop between two gaps (None), from the car's left to its right."""
     k = next(i for i, p in enumerate(P) if p is None); Q = [p for p in P[k:] + P[:k] if p]; return Q if Q[0][0] > Q[-1][0] else Q[::-1]
+# front edge of the pad: it runs under the rubber below the glass over the whole width (photos from above and from the seats); x, way forward, way up of the edge; it stays behind the blocks under the glass (x .45) and the clips of the moulding (x .196, .392, .588)
+REACH = [(0, 0, 0), (0.05, -0.0036, -0.0007), (0.1, -0.0123, -0.0021), (0.15, -0.0214, -0.003), (0.178, -0.0215, -0.0029), (0.196, -0.0224, -0.0028), (0.212, -0.0235, -0.0027), (0.25, -0.0282, -0.0022), (0.3, -0.0311, -0.0016), (0.35, -0.0334, -0.0009), (0.372, -0.0294, -0.001), (0.392, -0.0298, -0.0011), (0.406, -0.0299, -0.001), (0.42, -0.0292, -0.0005), (0.432, -0.0225, 0.0), (0.45, -0.031, 0.0007), (0.469, -0.0348, 0.0011), (0.485, -0.0357, 0.0013), (0.5, -0.0356, 0.0015), (0.54, -0.035, 0.0023), (0.565, -0.0338, 0.003), (0.582, -0.029, 0.0027), (0.6, -0.0286, 0.0022), (0.612, -0.0323, 0.0023), (0.622, -0.0329, 0.0026), (0.63, -0.0318, 0.004)]
+def reach(f, b1=.076, T=REACH):
+    """Surface f with its front edge (b below .05) drawn forward; from b1 (a number, or by |x|) on it is f itself."""
+    bx = b1 if callable(b1) else lambda a: b1
+    def pos(x, b): w = 1 - ss((b - .05) / (bx(abs(x)) - .05)); e = table(T, abs(x)); return f(x, b) + V((0, e[0] * w, e[1] * w))
+    def g(x, b, d=0):
+        if not d: return pos(x, b)
+        e = .002; n = (pos(x + e, b) - pos(x - e, b)).cross(pos(x, b + e) - pos(x, b - e)).normalized(); return pos(x, b) + n * d
+    return g
 def dash_pad():
     # upper pad: one skin with the openings for the centre panel, the cluster and the air bag, bent over the surface
     co = run([p if p and p[1] < .4495 else None for p in [(-a * N.k, hit(S, -a * N.k, N, b)) if b > .12 else None for a, b in panel_outline(.0012)]])
@@ -311,7 +321,7 @@ def dash_pad():
     slots = []
     for sx in (1, -1):
         for k in range(16): x0 = sx * (.062 + k * .0225); slots.append(rr(min(x0, x0 + sx * .019), .078, max(x0, x0 + sx * .019), .0875, .002, 2))
-    pad = bent(out, [bag] + slots + [onto(S, vent_f(sx), circ(.0375, n=96), .577 * sx, .328) for sx in (1, -1)] + [onto(S, vent_d(sx), DEM(.001, sx), .573 * sx, .190) for sx in (1, -1)], S, .0045, -.00225, .0150, .0120, .0014, [sx * q for sx in (1, -1) for q in (.6055, .6085, .6110, .6135, .6160, .6180, .6200, .6220, .6240, .6260, .6275)], dots=[(sx * (.6055 + .0017 * i), .262 + .0032 * j) for sx in (1, -1) for i in range(13) for j in range(43)])
+    pad = bent(out, [bag] + slots + [onto(S, vent_f(sx), circ(.0375, n=96), .577 * sx, .328) for sx in (1, -1)] + [onto(S, vent_d(sx), DEM(.001, sx), .573 * sx, .190) for sx in (1, -1)], reach(S), .0045, -.00225, .0150, .0120, .0014, [sx * q for sx in (1, -1) for q in (.6055, .6085, .6110, .6135, .6160, .6180, .6200, .6220, .6240, .6260, .6275)], dots=[(sx * (.6055 + .0017 * i), .262 + .0032 * j) for sx in (1, -1) for i in range(13) for j in range(43)])
     pad = neat(pad, lambda e: [loft([[C.p(a, b, d) for a, b in hood_line(d, .0004 + e)] for d in (-.090, -.075, -.040, -.005, .0, .070)], 'vinyl_dash')])      # edge cut to the meter hood
     o = [pad, wrap(flat([(x + (.010 if x > -.36 else -.010), b + (.010 if b > .22 else -.010)) for x, b in bag], .0014, -.0065, [[(x - (.012 if x > -.36 else -.012), b - (.012 if b > .22 else -.012)) for x, b in bag]], 'black_plastic', .0003, 1), S, .012, .010)]
     # dish round the outer vents

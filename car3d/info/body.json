@@ -1959,40 +1959,6 @@
     "bd_rear_deck"
    ],
    "fails": "The chrome pits, and water creeps under a loose plate."
-  },
-  "bd_mouth_post_l": {
-   "name": "Upright in the nose opening, left",
-   "group": "Front bumper",
-   "what": "A tapered black plastic post between the beam and the lower lip of the nose, just in front of the cooler.",
-   "how": "The post holds the lower lip of the soft bumper cover at the right height, so that air pressure and light knocks do not press it in.",
-   "off": [
-    0,
-    -1,
-    0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "with": [
-    "bd_bumper_cover_f",
-    "bd_beam_f"
-   ]
-  },
-  "bd_mouth_post_r": {
-   "name": "Upright in the nose opening, right",
-   "group": "Front bumper",
-   "what": "A tapered black plastic post between the beam and the lower lip of the nose, just in front of the cooler.",
-   "how": "The post holds the lower lip of the soft bumper cover at the right height, so that air pressure and light knocks do not press it in.",
-   "off": [
-    0,
-    -1,
-    0
-   ],
-   "step": 2,
-   "sure": "photos",
-   "with": [
-    "bd_bumper_cover_f",
-    "bd_beam_f"
-   ]
   }
  }
 }

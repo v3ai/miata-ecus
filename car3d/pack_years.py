@@ -131,7 +131,7 @@ def pack(y, ROOT, TO, skip, ways_on, see=False):
         keep = own(s, under[-1]) - own(s, y) if under and not f else set()          # not built for this year, and its texts end with the year below: they still hold
         if f: G = Glb(light.ready(open(f + '.glb', 'rb').read(), s, f'{ROOT}/.light')[0][0]); box = {i: b['min'] + b['max'] for i, b in json.load(open(f + '.json')).items()}
         else: G = None; box = {i: old[i]['b'] for i in here}
-        have = [i for i in box if i not in gone and (G is None or i in G.at)]; have = [i for i in have if not (i.startswith('el_our_') and (G is None and src.get(i) == 'base' or G is not None and i in packed('base', s).at and packed('base', s).mark(i) == G.mark(i)))]           # our board is another one in other years
+        have = [i for i in box if i not in gone and (G is None or i in G.at)]; have = [i for i in have if not (i.startswith('el_our_') and y != 1997 and (G is None and src.get(i) == 'base' or G is not None and i in packed('base', s).at and packed('base', s).mark(i) == G.mark(i)))]           # our board is another one in other years, only 1997 has that of the base
         lost = [i for i in here if i not in set(have)]; changed, fresh, T, bare = [], [], {}, []
         for i in have:
             if i in keep and i in old: continue
@@ -196,6 +196,7 @@ if __name__ == '__main__':
     for s in json.load(open(TO + '/parts.json'))['systems']:
         if sha(gzip.decompress(open(f"{TO}/{s['k']}.glb.gz", 'rb').read())) != s['h']: sys.exit(f"{s['k']}: the packed 1996-97 car does not fit its index; run pack.py to the end first")
     for y in a or [y for y in US if y not in BASE and y in there]: Y['years'][str(y)] = pack(y, ROOT, TO, skip, ways_on, see)
+    Y['base'] = [b for b in BASE if str(b) not in Y['years']]          # 1997 packed as a year of its own: the base is then only 1996
     Y['years'] = dict(sorted(Y['years'].items())); open(f, 'w').write(tidy(Y))
     if any(open(x, 'rb').read() != b for x, b in before.items()): sys.exit('A file of the 1996-97 car has changed; that must not happen')
     print(f'\nyears.json: {" ".join(Y["years"])}; the 1996-97 car is untouched')

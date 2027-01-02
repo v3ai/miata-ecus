@@ -125,12 +125,13 @@ def bumper_bracket_nb(s):                               # ribbed plate over the 
     return r + [bolt((x, y0 - .0018, z), (0, -1, 0), .008, .016) for x, z in ((.364, .5285), (.364, .4115), (.268, .5195), (.268, .4205), (.143, BRZ), (.4585, BRZ))] + [bolt((.392 + a, yb - .0022, BRZ + b), (0, -1, 0), .006, .010, 'steel_dark') for a in (-.044, .044) for b in (-.022, .022)]
 both_('sh_bumper_bracket', bumper_bracket_nb)
 
-SHORT = YEAR >= 2004 and 'CAR_TURBO' in os.environ   # Mazdaspeed: nothing stands before the charge air cooler (photos from the front), so the stay ends above it; where it ends is an estimate
-S = Surf([y3([(x - .008, y + .008, z), (x, y, z), (-x, y, z), (-x + .008, y + .008, z)]) for x, y, z in (((-.047, -.6227, .6200), (-.047, -.6227, .5350), (-.034, -.6227, .5000), (-.034, -.6227, .4620)) if SHORT else ((-.047, -.6227, .6200), (-.047, -.6227, .5350), (-.034, -.6227, .5000), (-.034, -.6227, .3300), (-.035, -.6120, .2900), (-.036, -.6092, .2520)))], rv=.004, ru=.02, up=(0, -1, 0)); m = S.vs[-1] / 2; q_ = lambda x, z: S.at(x, None, z)
+SHORT = YEAR >= 2004 and 'CAR_TURBO' in os.environ   # Mazdaspeed
+# the lock stay ends on the wide front sheet (sh_rad_support), above the mouth: no photo of a car from the front shows it in the opening
+S = Surf([y3([(x - .008, y + .008, z), (x, y, z), (-x, y, z), (-x + .008, y + .008, z)]) for x, y, z in ((-.047, -.6227, .6200), (-.047, -.6227, .5350), (-.034, -.6227, .5000), (-.034, -.6227, .4340))], rv=.004, ru=.02, up=(0, -1, 0)); m = S.vs[-1] / 2; q_ = lambda x, z: S.at(x, None, z)
 A_ = Surf([y3([(x, -.6200, .5700), (x, -.6200, .5805), (x, -.6165, .5835), (x, -.5450, .5843)]) for x in (-.062, .062)], [-.062, .062], rv=[0, .001, .001, 0], up=(0, 0, 1))
-one_('sh_latch_stay', panel(S, None, [F(q_(x, z), .0045) for x in (-.022, .022) for z in (.553, .601)] + ([] if SHORT else [F(q_(0, .455), .010, .016), F(q_(0, .390), .010, .016)] + [F((S.us[-1] - .012, m + a), .0042) for a in (-.018, .018)]), [] if SHORT else [bead(q_(0, .500), q_(0, .345), .030, .003)], .0018, 'black_paint', 'black_paint', .03),
+one_('sh_latch_stay', panel(S, None, [F(q_(x, z), .0045) for x in (-.022, .022) for z in (.553, .601)] + [F(q_(x, .4440), .0042) for x in (-.018, .018)], [], .0018, 'black_paint', 'black_paint', .03),
      panel(A_, round_poly([(-.062, .012), (-.040, .002), (.040, .002), (.062, .012), (.062, A_.vs[-1]), (.030, A_.vs[-1]), (.026, .035), (-.026, .035), (-.030, A_.vs[-1]), (-.062, A_.vs[-1])], .004, 3), [F(A_.at(s * .045, -.556 - YS), .0042) for s in (1, -1)], [], .0018, 'black_paint', 'black_paint', .03),
-     *[bolt((s * .045, -.556 - YS, .5868), (0, 0, 1), .006, .014) for s in (1, -1)], *[bolt((x, -.6106 - YS, .264), (0, -1, 0), .006, .014) for x in (() if SHORT else (-.018, .018))])
+     *[bolt((s * .045, -.556 - YS, .5868), (0, 0, 1), .006, .014) for s in (1, -1)], *[bolt((x, -.6229 - YS, .4440), (0, -1, 0), .006, .014) for x in (-.018, .018)])
 
 def tray():                                             # one flat plastic tray from the condenser to the steering rack: pressed ribs like a fan, a hatch at the left rear, a round hole in front (1999 car and 2004 turbo from below)
     MY = lambda y: ip(y, [(-.640, -.468), (-.618, -.455), (-.560, -.355), (-.272, -.150), (-.200, -.066)])      # from the old drawing of the relief to its place: the same solved picture as 1990-97, as b99_065 and msm04r_201 show the same tray

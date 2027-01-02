@@ -10,8 +10,8 @@
   "sh_latch_stay": {
    "name": "Bonnet lock stay",
    "group": "Body: engine bay",
-   "what": "A short black plate in the middle below the bonnet lock. On the other cars it reaches down to the front cross member; here it ends above the charge air cooler.",
-   "how": "It stiffens the middle of the radiator support, where the bonnet lock pulls. In front of the cooler the way for the air stays free.",
+   "what": "A short black plate in the middle, below the bonnet lock.",
+   "how": "It stiffens the middle of the radiator support, where the bonnet lock pulls. Photos from the front show nothing of it in the opening of the nose, so it is drawn to end above it.",
    "specs": [
     [
      "Lower end",
@@ -68,20 +68,39 @@
    "fails": "Often missing after repairs. Then the engine can run hot in slow traffic."
   },
   "sh_front_member": {
-   "name": "Front cross member",
+   "name": "Front cross member, end plates",
    "group": "Body: engine bay",
-   "what": "The lower beam between the front ends of the side members.",
-   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black. On the Mazdaspeed it lies about 40 mm lower, because the charge air cooler and its hoses stand in full view behind the mouth. Its top is measured from a photo, its own height is an estimate.",
+   "what": "Two black steel plates with windows, one below the front end of each side member.",
+   "how": "Each plate hangs below the front end of a side member and holds the towing eye; the windows in it let you reach the bolts behind. The cross member itself is the wide sheet of the radiator support above the opening in the nose, so nothing of it crosses the opening. The shape of the plates is taken over from the earlier cars.",
    "off": [
     0,
     -1,
     0
    ],
    "step": 2,
-   "sure": "photos",
+   "sure": "estimate",
    "with": [
     "sh_rail_f_l",
-    "sh_under_cover"
+    "sh_rail_f_r",
+    "sh_rad_support",
+    "gl_tow_hook_front_l"
+   ]
+  },
+  "sh_air_plate": {
+   "name": "Lower nose plate",
+   "group": "Body: covers and braces",
+   "what": "A ribbed plate of black plastic with low side walls that closes the floor of the nose, from the lower edge of the bumper to the radiator.",
+   "how": "It keeps the air that enters the mouth from escaping downwards, so that it goes through the charge air cooler, the condenser and the radiator. The Mazdaspeed has no uprights in the opening: photos show the cooler and its hoses standing free behind it. Outline and place come from photos of the car’s underside; the heights and the side walls are estimates.",
+   "off": [
+    0,
+    0,
+    -1
+   ],
+   "step": 1,
+   "sure": "photos",
+   "with": [
+    "sh_under_cover",
+    "bd_bumper_cover_f"
    ]
   }
  }

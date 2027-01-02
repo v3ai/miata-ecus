@@ -322,8 +322,8 @@
   "sh_front_member": {
    "name": "Front cross member",
    "group": "Body: engine bay",
-   "what": "The lower beam between the front ends of the side members.",
-   "how": "It ties both side members together and carries the radiator’s lower rubber feet. The windows in its end plates let you reach the bolts behind. Its lower edge ends above the nose plate. Photos of red cars show no body colour through the opening in the nose, so its front side is drawn black.",
+   "what": "A wide steel sheet with a groove along its middle, between the front ends of the side members.",
+   "how": "It ties both side members together behind the bumper beam, above the opening in the nose. The mounts of the beam and the bonnet lock stay are bolted to it. At each end a black plate hangs below the side member and holds the towing eye; the windows in it let you reach the bolts behind. Shape after Mazda’s parts drawing and photos of a bare body; the sizes are estimates.",
    "off": [
     0,
     -1,
@@ -333,7 +333,11 @@
    "sure": "photos",
    "with": [
     "sh_rail_f_l",
-    "sh_under_cover"
+    "sh_rail_f_r",
+    "sh_latch_stay",
+    "bd_beam_stay_f_l",
+    "bd_beam_stay_f_r",
+    "gl_tow_hook_front_l"
    ]
   },
   "sh_bumper_bracket_l": {
@@ -372,8 +376,8 @@
   "sh_latch_stay": {
    "name": "Bonnet lock stay",
    "group": "Body: engine bay",
-   "what": "A black upright strip in the middle in front of the radiator.",
-   "how": "It holds up the middle of the radiator support, where the bonnet lock pulls. It is bolted on, so the radiator and condenser can come out to the front.",
+   "what": "A short black strip in the middle, from the bonnet lock down to the front cross member.",
+   "how": "It holds up the middle of the radiator support, where the bonnet lock pulls. It is bolted on, so the radiator and condenser can come out to the front. It ends above the opening in the nose, so you do not see it from the front.",
    "off": [
     0,
     -1,
@@ -1893,10 +1897,10 @@
    "fails": "The usual rust place of this car: when the drain is blocked, water stands behind this panel."
   },
   "sh_air_plate": {
-   "name": "Lower nose plate",
+   "name": "Air guide in the nose",
    "group": "Body: covers and braces",
-   "what": "A ribbed plate of black plastic that closes the floor of the nose, from the lower edge of the bumper to the radiator.",
-   "how": "It keeps the air that enters the mouth from escaping downwards, so that it goes through the condenser and the radiator. The under cover is screwed to its rear edge. Outline and place come from photos of the car’s underside; the heights are estimates.",
+   "what": "A single piece of black plastic: a ribbed floor, a bar above it, and four uprights between them. You see the uprights through the opening in the nose.",
+   "how": "It leads the air that enters the mouth to the condenser and the radiator, and keeps it from escaping downwards or to the sides. Its floor reaches from the lower edge of the bumper to the radiator; the under cover is screwed to its rear edge. There is no grille: behind the uprights you look straight at the condenser. Shape after photos of the loose part and of stock cars; the heights are estimates.",
    "off": [
     0,
     0,
@@ -1906,6 +1910,7 @@
    "sure": "photos",
    "with": [
     "sh_under_cover",
+    "bd_bumper_cover_f",
     "sh_front_member"
    ]
   }

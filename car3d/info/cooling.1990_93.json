@@ -326,6 +326,60 @@
    ],
    "step": 4,
    "sure": "photos"
+  },
+  "co_condenser": {
+   "name": "Condenser",
+   "group": "Air conditioning lines",
+   "what": "Flat aluminium heat exchanger in front of the radiator. One flat tube runs to and fro between two end plates.",
+   "how": "Hot high pressure gas from the compressor enters at the top on the car’s right. On its way down through the winding tube the air takes its heat, so that it turns liquid and leaves at the bottom on the same side. It gives off the heat of the cabin and the work of the compressor together.",
+   "fails": "Stones make leaks, bent fins cost cooling.",
+   "with": [
+    "co_condenser_mounts",
+    "co_rad_core",
+    "co_ac_pipe_discharge",
+    "co_ac_pipe_condenser_drier"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 6,
+   "sure": "photos"
+  },
+  "co_ac_pipe_discharge": {
+   "name": "Pipe to the condenser",
+   "group": "Air conditioning lines",
+   "what": "Aluminium pipe up to the upper connection of the condenser.",
+   "how": "It leads the hot gas into the top of the condenser. It gets hot enough to burn a hand.",
+   "with": [
+    "co_ac_hose_discharge",
+    "co_condenser"
+   ],
+   "off": [
+    0,
+    0,
+    1
+   ],
+   "step": 5,
+   "sure": "photos"
+  },
+  "co_ac_pipe_condenser_drier": {
+   "name": "Pipe to the drier",
+   "group": "Air conditioning lines",
+   "what": "Short thin pipe from the lower right end of the condenser up to the head of the drier.",
+   "how": "The refrigerant is liquid here and needs little room, so the pipe is thin.",
+   "with": [
+    "co_condenser",
+    "co_drier"
+   ],
+   "off": [
+    0,
+    -1,
+    0
+   ],
+   "step": 4,
+   "sure": "estimate"
   }
  },
  "drop": [],

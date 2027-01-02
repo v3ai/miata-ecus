@@ -297,18 +297,18 @@ def rad_support():
 part('sh_rad_support', *rad_support())
 for s, e in ((1, '_l'), (-1, '_r')): part('sh_bonnet_stop' + e, lathe([(-.010, 0), (-.010, .006), (0, .006), (0, .0145), (.003, .016), (.012, .0155), (.013, .013), (.016, .013), (.018, .0135), (.0215, .011), (.022, .004), (.020, 0)], (s * .290, -.505, ZS(.29) + .003), (0, 0, 1), 32, RU))
 
-def front_member_hi():                                   # lower edge above the ribbed plate; none of it is seen from below (bat97_59_161)
-    y = -.600; xs = [-.336, -.30, 0, .30, .336]; e = lambda x: abs(x) > .33
-    S = Surf([[(x, y + .012, .335 if e(x) else .312), (x, y, .330 if e(x) else .306), (x, y - (0 if e(x) else .014), .290), (x, y - (0 if e(x) else .014), .270), (x, y, .262), (x, y, .252), (x, y + .030, .2475)] for x in xs], xs, rv=.007, ru=.012, up=(0, -1, 0)); at = S.at
-    H = [F(at(s * x, z=z), r) for s in (1, -1) for x, z, r in ((.20, .280, .006), (.08, .280, .005), (.25, .257, .0025), (.05, .257, .0025))]; f = [bead(at(a, z=.280), at(b, z=.280), .016, .003) for a, b in ((-.29, -.23), (.23, .29), (-.05, .05))]
-    B = Surf([[(x, y + .012, .312), (x, y + .055, .300), (x, y + .055, .260), (x, y + .030, .2475)] for x in xs], xs, rv=.008, ru=.01, up=(0, 1, 0)); o = [panel(S, None, H, f, .0014, US, PU), panel(B, None, [F((s * x, B.vs[-1] / 2), .010) for s in (1, -1) for x in (.22, .07)], [], .0014, PU, US), spots(S, (-.32, S.vs[-1] - .006), (.32, S.vs[-1] - .006), .05, material=US)]
-    if YEAR == 2004 and os.environ.get('CAR_TURBO'):        # Mazdaspeed: lower, for through the mouth the cooler and its hoses are seen down to z .275 (msm04r_184, solved); how high the beam itself is remains an estimate
-        for q in o[:3]:
-            for v_ in q.data.vertices: v_.co.z = float(np.interp(v_.co.z, (.2475, .312, .335), (.2315, .270, .293)))
-    for s in (1, -1):                                   # end plates with their windows, hanging from the side members
-        T = Surf([[(s * x, y + .010, z), (s * x, y, z), (s * x, y, z2), (s * x, y + .008, z2 + .002)] for x, z, z2 in ((.330, .2475, .433), (.400, .256, .433), (.462, .300, .433))], [0, .070, .132], rv=.004, ru=.012, up=(0, -1, 0)); w = lambda x, z: T.at(s * x, None, z)
-        o.append(panel(T, None, [F(w(.372, .355), .015, .028, .005), F(w(.425, .365), .014, .022, .005), F(w(.372, .290), .006)], [lipped(w(.372, .355), .015, .028, .005, h=.004, w=.005), lipped(w(.425, .365), .014, .022, .005, h=.004, w=.005)], .0014, US, PU, .04))
-        o.append(panel(Surf([[(s * x, y + .001, z), (s * x, y + .055, z)] for x, z in ((.334, .2495), (.334, .433))], up=(-s, 0, 0)), None, [F((.12, .028), .012)], [], .0014, PU, PU))
+# ---- what one sees through the mouth, 1990-97: cross member, lock stay and the plastic air guide. Heights and depths here are the car's own; W_ takes them into this file's stations
+W_ = lambda q: [[(x, y - YS, z) for x, y, z in s] for s in q]
+def front_member_hi():
+    """Mazda's catalogue, group 5310 (53-160B), and photos of a bare 1994 shell: a wide sheet at the height of the bumper brackets with a groove along its middle, its ends behind the flanges of the
+    side members; below it at each end a plate with two windows that carries the towing eye. Nothing of it stands in the mouth."""
+    xs = [-.3422, -.326, -.312, 0, .312, .326, .3422]; f = lambda x: -.6192 if abs(x) > .32 else -.6145
+    S = Surf(W_([[(x, -.5915, .5345), (x, f(x), .5345), (x, f(x), .494), (x, f(x) + .008, .485), (x, f(x) + .008, .464), (x, f(x), .455), (x, f(x), .428), (x, -.6040, .428)] for x in xs]), xs, rv=[0, .005, .005, .004, .004, .005, .005, 0], ru=.006, up=(0, -1, 0)); at = S.at
+    o = [] if YEAR > 1998 else [panel(S, None, [F(at(x, z=z), r) for x, z, r in ((.285, .512, .0045), (-.285, .512, .0045), (.110, .512, .0035), (-.110, .512, .0035), (.018, .512, .0042), (-.018, .512, .0042), (.060, .4745, .006), (-.060, .4745, .006), (.165, .4745, .005), (-.165, .4745, .005))], [], .0014, PU, PU)]
+    for s in (1, -1):
+        T = Surf(W_([[(s * x, -.5670, z), (s * x, -.5830, z), (s * x, -.5830, .4332), (s * x, -.5750, .4348)] for x, z in ((.300, .2912), (.345, .2912), (.400, .2912), (.462, .3070))]), [0, .045, .100, .162], rv=[0, .004, .004, 0], ru=.012, up=(0, -1, 0)); w = lambda x, z: T.at(s * x, None, z); v0, v1, v2, e = w(.31, .2913)[1], w(.31, .362)[1], w(.31, .406)[1], T.vs[-1]
+        o.append(panel(T, [(0, 0), (.162, 0), (.162, v2), (.126, v2 + .004), (.122, v2 + .008), (.122, e), (.046, e), (.0445, e - .004), (.0430, v1 + .016), (.036, v1 + .004), (.028, v1), (.004, v1), (0, v1 - .004)], [F(w(.372, .360), .013, .028, .005), F(w(.425, .368), .014, .022, .005), F(w(.330 - .018, .343), .0066), F(w(.330 + .018, .343), .0066), F((.065, .008), .0038)],
+                       [lipped(w(.425, .368), .014, .022, .005, h=.004, w=.005)], .0016, US, PU, .03))
     return o
 part('sh_front_member', *front_member_hi())
 
@@ -318,9 +318,11 @@ def bumper_bracket(s):
     return o + [bolt((a, y - .003, b), (0, -1, 0), .008, .018) for a, b in B]
 pair('sh_bumper_bracket', bumper_bracket)
 
-zt = ZS(0); S = Surf([[(x - .010, y - .010, z), (x, y, z), (-x, y, z), (-x + .010, y - .010, z)] for x, y, z in ((-.024, -.553, zt - .010), (-.028, -.555, zt - .05), (-.032, -.570, zt - .16), (-.034, -.612, .320), (-.036, -.6265, .287), (-.036, -.6265, .252))], rv=.004, ru=.02, up=(0, -1, 0)); m = S.vs[-1] / 2
-part('sh_latch_stay', panel(S, None, [F((S.us[0] + .013, m), .005), F((S.us[1] + .05, m), .008, .014), F((S.us[2] + .07, m), .008, .014), F((S.us[-1] - .012, m - .018), .0042), F((S.us[-1] - .012, m + .018), .0042)], [bead((S.us[1] + .01, m), (S.us[3], m), .026, .003)], .0020, 'black_paint', 'black_paint', .03),
-     *[bolt((x, -.628, .264), (0, -1, 0), .006, .014) for x in (-.018, .018)], bolt((0, -.5555, zt - .023), (0, -1, 0), .006, .014))
+zt = ZS(0)
+_st = [(-.024, -.5360, zt - .010), (-.028, -.5380, zt - .050), (-.030, -.5430, .5560), (-.033, -.5960, .5415), (-.034, -.6168, .5372), (-.034, -.6168, .4600)]
+S = Surf(W_([[(x - .010, y - (.010 if k < 2 else .0055 if k == 2 else 0), z + (0 if k < 2 else .0055 if k == 2 else .008 if k == 3 else 0)), (x, y, z), (-x, y, z), (-x + .010, y - (.010 if k < 2 else .0055 if k == 2 else 0), z + (0 if k < 2 else .0055 if k == 2 else .008 if k == 3 else 0))] for k, (x, y, z) in enumerate(_st)]), rv=.004, ru=.007, up=(0, -1, 0)); m = S.vs[-1] / 2
+part('sh_latch_stay', panel(S, None, [F((S.us[0] + .013, m), .005)] + [F((S.us[-1] - .050, m + a), .0042) for a in (-.018, .018)], [bead((S.us[2] + .012, m), (S.us[3] - .008, m), .022, .0025)], .0020, 'black_paint', 'black_paint', .02),
+     *[bolt((x, -.6180 - YS, .5100), (0, -1, 0), .006, .014) for x in (-.018, .018)], bolt((0, -.5555, zt - .023), (0, -1, 0), .006, .014))
 
 # ------------------------------------------------------------------------------------------------ firewall
 FY = FIREWALL_Y; XE = .634; FZ = .2055; FB = FZ + .0025
@@ -347,7 +349,7 @@ part('sh_dash_grommets', *[grommet(g(x, z), n, .017, tube_r=.0085) for x, z in H
      *[plug_at(DASH, (x, DV(.260)), .015) for x in (-.40, .50)])
 OF = ((0, .010, .012), (0, .007, .011), (0, .007, .011), (0, .009, .006), (0, .010, .001), (0, .010, 0)); S = Surf([[tuple(A(p) + A(d)) for p, d in zip(dash_profile(x)[1:7], OF)] for x in DX], DX, rv=.03, up=(0, 1, 0)); v = lambda z: S.at(.4, None, z)[1]; e = S.vs[-1]
 PAD_CUT = [box(((x0 + x1) / 2, .490 - YS, .285), (x1 - x0, .240, .200), 'carpet', .012) for x0, x1 in ([] if YEAR > 1995 else [(-.561, -.215)] if YEAR > 1993 else [(-.612, -.418)])]      # until 1995 the computers lie on the bare toe board, in an opening of the pad
-part('sh_dash_pad', cut(panel(S, [(-.60, .02), (-.295, .02), (-.281, v(.30)), (-.281, v(.432)), (-.252, v(.440)), (-.219, v(.525)), (-.212, v(.566)), (-.160, v(.566)), (-.155, v(.545)), (.212, v(.545)), (.258, v(.420)), (.278, v(.30)), (.295, .02), (.60, .02), (.60, v(.547)), (.505, v(.547)), (.505, v(.743)), (.60, v(.743)), (.60, e), (-.60, e)], [F((x, v(z)), r) for x, z, r in ((sum(p[0] for p in HP) / 2, HP[0][1], .052), (STX, STZ, .046), (-.35, .615, .055), (-.56, .69, .024), (-.545, .61, .052))] + [F((.369, v(.650)), .105, .094, .02), F((.205, v(.672)), .017), F((-.265, v(.675)), .046, .042, .016), F((.045, v(.690)), .066, .044, .02), F((-.115, v(.690)), .074, .036, .016), F((-.455, v(.640)), .026, .049, .014)], [F((s * .48, v(.50)), .07, .025, .02, .004) for s in (1, -1)], .0060, 'carpet', 'carpet', .06), [TCH(), hole((.283, .402, .747), (.3, 1, -.3), .017, .02)] + PAD_CUT))
+part('sh_dash_pad', cut(panel(S, [(-.60, .02), (-.295, .02), (-.281, v(.30)), (-.281, v(.432)), (-.252, v(.440)), (-.219, v(.525)), (-.212, v(.566)), (-.160, v(.566)), (-.155, v(.545)), (.212, v(.545)), (.258, v(.420)), (.278, v(.30)), (.295, .02), (.60, .02), (.60, v(.547)), (.505, v(.547)), (.505, v(.743)), (.60, v(.743)), (.60, e), (-.60, e)], [F((x, v(z)), r) for x, z, r in ((sum(p[0] for p in HP) / 2, HP[0][1], .052), (STX, STZ, .046), (-.35, .615, .055), (-.56, .69, .024), (-.545, .61, .052))] + [F((.369, v(.650)), .105, .094, .02), F((.205, v(.672)), .017), F((-.265, v(.675)), .046, .042, .016), F((.045, v(.690)), .066, .044, .02), F((-.115, v(.690)), .074, .036, .016), F((-.455, v(.640)), .026, .049, .014)], [F((s * .48, v(.50)), .07, .025, .02, .004) for s in (1, -1)], .0060, 'carpet', 'carpet', .06), [TCH(), hole((.283, .402, .747), (.3, 1, -.3), .017, .02)] + PAD_CUT + ([hole((.450, .406, .4823), (0, .9816, .1908), .004, .03)] if YEAR > 1998 else [])))      # 1999-2005: stud of the engine computer's lower arm
 
 CX = [-.655, -.50, -.30, 0, .30, .50, .655]; CZ = lambda x: .800 - .012 * (abs(x) / .655) ** 2; CR = lambda x: .24 * (abs(x) / .66) ** 2.4 - .012 * max(0, 1 - (abs(x) / .24) ** 4); CB = lambda x: .24 * (abs(x) / .66) ** 2.4
 WMS = lambda: cyl((-.440, FY - .04, .790), (-.440, FY + .07, .790), .018, PU, 32)          # room for the wiper motor's shaft
@@ -760,9 +762,49 @@ def air_plate(yf=-.589, zf=.2398, tx=(.329, .113, -.113, -.329)):               
     fb = [at(x, -.455) for x in (.216, 0, -.296)]; tb = [at(x, (yf if YEAR < 2001 else yl(x) - .005) + .012) for x in tx]
     H = [F(k, .0048) for k in fb + tb]; f = [bead(at(x, yl(x) + .007), at(x, -.470), .005, .0014) for x in (-.285, -.17, -.06, .06, .17, .285)] + [bead(at(-.335, y), at(.335, y), .005, .0014) for y in (-.500, -.540)] + [F(at(x, yl(x) + .023), .016, .013, .006, .003) for x in (-.215, 0, .215)] + [F(at(-.245, -.478), .052, .020, .006, .0016)]
     o = panel(S, None, H, f, .0020, PL, PL, .05)
-    if YEAR < 1999: cut(o, [box((x, -.625, .240), (.0130, .040, .030), PL, 0) for x in (.135, -.135)])      # notches for the two posts of the mouth
     return [o] + [bolt(S.p(k) + S.n(k) * (.0024 if YEAR < 1999 else 0), S.n(k), .006, .010, 'zinc_yellow') for k in tb]      # 1990-97 the heads lie under the bumper's tabs
-part('sh_under_cover', *under_cover()); part('sh_air_plate', *(air_plate() if YEAR < 1999 else air_plate(-.622, .2390, (.30, 0, -.30)) if YEAR < 2001 else air_plate(-.598, .2170, (.30, 0, -.30))))
+def air_guide_na():
+    """NA01-50-A20B, after two dealers' photos of the loose piece and the view into the mouth of two 1996 cars: on the floor stand four uprights, two broad ones and two thin short ones, they carry a bar that
+    runs level in the middle and drops to both sides; side walls with an ear under each side member."""
+    PM = [(0, -.622, .398), (.120, -.619, .398), (.186, -.614, .398), (.206, -.604, .380), (.236, -.5710, .3498), (.298, -.5710, .2880), (.318, -.5775, .2855), (.3760, -.5775, .2855)]; full = [(-a, b, c) for a, b, c in PM[:0:-1]] + PM
+    B = Surf(W_([[(x, y + .0205, z), (x, y, z), (x, y, z + (.0145 if abs(x) < .31 else .0042))] for x, y, z in full]), rv=[0, .0025, 0], ru=.010, up=(0, 1, 1)); e1 = B.us[-1]; hole = lambda s: B.at(s * .3655, -.568 - YS, None)
+    o = [panel(B, None, [F(hole(s), .0062, .0038, .0037) for s in (1, -1)] + [F(B.at(s * .075, -.611 - YS, None), .0060, .0038, .0037) for s in (1, -1)], [], .0022, PL, PL, .03)]
+    X, Y_, Z_ = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+    def post(x, a, b, top, wf, wt, t):      # a: front and rear edge of the foot, b: of the head
+        (f0, r0), (f1, r1) = a, b; z0, z1 = .2412, top; L = math.hypot(f1 - f0, z1 - z0); rm = .55 * r1 + .45 * r0 - .006
+        o.append(plate([(f0 - YS, z0), (r0 - YS, z0), (rm - YS, z0 + .55 * (z1 - z0)), (r1 - YS, z1), (f1 - YS, z1)], t, (x, 0, 0), Y_, Z_, material=PL, bevel=.0005))
+        o.append(plate([(-wf, 0), (wf, 0), (wt, L), (-wt, L)], .0024, (x, f0 - YS, z0), X, (0, (f1 - f0) / L, (z1 - z0) / L), material=PL, bevel=.0005))
+    for s in (1, -1):
+        post(s * .128, (-.5970, -.5560), (-.6170, -.5985), .3990, .0075, .0055, .0034); post(s * .272, (-.5900, -.5660), (-.5765, -.5600), .3135, .0045, .0035, .0030)
+        o.append(plate([(y - YS, z) for y, z in ((-.5960, .2505), (-.5960, .2850), (-.5640, .2850), (-.5560, .345), (-.5480, .4322), (-.5120, .4322), (-.5060, .372), (-.4420, .300), (-.4420, .2505))], .0022, (s * .3572, 0, 0), Y_, Z_, material=PL, bevel=.0005))
+        o.append(plate(round_poly([(.3562, -.5480 - YS), (.3900, -.5440 - YS), (.3900, -.5160 - YS), (.3562, -.5120 - YS)], [0, .006, .006, 0]), .0022, (0, 0, .4333), (s, 0, 0), Y_, [(.3750, -.530 - YS, .0036)], PL, .0004))
+        o.append(box((s * .1165, -.5590 - YS, .2468), (.030, .026, .0112), PL, .0016))      # hollow foot over the nut of the bumper's tab
+        o += [plate([(.3575, .2850), (.3575, .4300), (.3700, .4300)], .0020, (0, y - YS, 0), (s, 0, 0), Z_, material=PL, bevel=.0004) for y in (-.5440, -.5160)]      # stiffening gussets under the ear
+        o += [bolt((s * .3655, -.568 - YS, .2833), (0, 0, -1), .006, .014, 'zinc_yellow'), bolt((s * .3750, -.530 - YS, .4322), (0, 0, -1), .006, .012, 'zinc_yellow')]
+    o += [plate([(.2930, .2510), (.3575, .2510), (.3575, .3000), (.3190, .2990), (.3190, .2885), (.2930, .2885)], .0020, (0, -.4478 - YS, 0), (s, 0, 0), (0, 0, 1), material=PL, bevel=.0004) for s in (1, -1)]      # the side walls are turned in at the rear, in front of the radiator's feet: estimated, closes the view to the road
+    L = Surf(W_([[(x, -.4290, .2376 + e), (x, -.4232, .2390 + e), (x, -.4130, .2640 if abs(x) < .33 else .2535)] for x, e in ((-.3555, .0095), (-.3450, .0095), (-.3350, 0), (-.3180, 0), (.3180, 0), (.3350, 0), (.3450, .0095), (.3555, .0095))]), rv=[0, .004, 0], ru=.003, up=(0, 0, 1)); o.append(panel(L, None, [], [], .0020, PL, PL, .04))      # rear edge, turned up
+    return o
+def air_guide_nb():
+    """NC10-50-A21A. No photo of the loose piece: the places of the four uprights are read from three photos (2004 brochure, two 1999 cars), the shape is taken over from the earlier one and is an estimate. The side walls are in `body` (bd_air_guide)."""
+    X, Y_, Z_ = (1, 0, 0), (0, 1, 0), (0, 0, 1); old = YEAR < 2001; f0, r0, za, zb_ = (-.6000, -.5580, .2398, .2398) if old else (-.5780, -.5380, .2182, .2232); f1, r1, z1 = -.6045, -.5860, .4226
+    B = Surf(W_([[(x, -.5840, .4247), (x, -.6060, .4247), (x, -.6060, .4150)] for x in (-.300, 0, .300)]), rv=[0, .0025, 0], up=(0, -1, 1)); hole = lambda s: B.at(s * .060, -.5990 - YS, None)
+    o = [panel(B, None, [F(hole(s), .0040) for s in (1, -1)], [], .0022, PL, PL, .04)] + [bolt((s * .060, -.5990 - YS, .4225), (0, 0, -1), .006, .010, 'zinc_yellow') for s in (1, -1)]
+    for s in (1, -1):
+        for x in (.136, .271):
+            L = math.hypot(f1 - f0, z1 - za); zm = .55 * z1 + .45 * za; rm = .55 * r1 + .45 * r0 - .005
+            o.append(plate([(f0 - YS, za), (r0 - YS, zb_), (rm - YS, zm), (r1 - YS, z1), (f1 - YS, z1)], .0034, (s * x, 0, 0), Y_, Z_, material=PL, bevel=.0005))
+            o.append(plate([(-.0070, 0), (.0070, 0), (.0055, L), (-.0055, L)], .0024, (s * x, f0 - YS, za), X, (0, (f1 - f0) / L, (z1 - za) / L), material=PL, bevel=.0005))
+    return o
+def air_guide_lip():      # rear edge of the floor, turned up in front of the condenser's pipe: estimated, it closes the view down to the road
+    z0 = .2445 if YEAR < 2001 else .2440; L = Surf(W_([[(x, -.4520, z0), (x, -.4432, z0 + .0012), (x, -.4400, .2665 if 'CAR_TURBO' in os.environ else .2785)] for x in (-.335, 0, .335)]), rv=[0, .004, 0], up=(0, -1, 1)); o = [panel(L, None, [], [], .0020, PL, PL, .04)]
+    # low side walls on the floor, before and behind the bumper's own guide, and turned-in corners at the rear: estimated, they close the view past the floor to the road
+    zb = lambda y: .2400 if YEAR < 2001 else .2355 if y > -.455 else .2165 + (.0160 * min(max((y + .575) / .060, 0), 1)); Y_, Z_ = (0, 1, 0), (0, 0, 1); tu = 'CAR_TURBO' in os.environ
+    for s in (1, -1):
+        for q in ([(-.5880, zb(-.5880)), (-.5265, zb(-.5265)), (-.5265, .2895), (-.5880, .2895)], [(-.5195, zb(-.5195)), (-.4475, zb(-.4475)), (-.4475, .2590 if tu else .2945), (-.4900, .2590 if tu else .3000), (-.5195, .2895)]):
+            o.append(plate([(y - YS, z) for y, z in q], .0022, (s * .3572, 0, 0), Y_, Z_, material=PL, bevel=.0005))
+        o.append(plate([(.2900, zb(-.4478)), (.3575, zb(-.4478)), (.3575, .2945), (.3195, .2945), (.3195, .2865), (.2900, .2865)] if tu and s > 0 else [(.3195, zb(-.4478)), (.3575, zb(-.4478)), (.3575, .2590 if tu else .2945), (.3195, .2590 if tu else .2945)], .0020, (0, -.4478 - YS, 0), (s, 0, 0), Z_, material=PL, bevel=.0004))
+    return o
+part('sh_under_cover', *under_cover()); part('sh_air_plate', *(air_plate() + air_guide_na() if YEAR < 1999 else air_plate(-.622, .2390, (.30, 0, -.30)) + air_guide_nb() + air_guide_lip() if YEAR < 2001 else air_plate(-.598, .2170, (.30, 0, -.30)) + air_guide_lip() + ([] if 'CAR_TURBO' in os.environ else air_guide_nb())))
 
 def liner(s):
     prof = [(.600, .366), (.612, .372), (.690, .3735), (.772, .3700), (.780, .362)]; TT = np.linspace(-13, 176, 32); mx = lambda y, z: min(1., (skin_x(y, min(.5, max(.28, z))) - .035 - ip(y, [(-.30, .024), (-.15, 0)])) / .780); u = lambda a: math.radians(a) * .37

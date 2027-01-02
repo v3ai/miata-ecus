@@ -97,21 +97,22 @@ part('in_air_hose_5', rub([(.4900, -.3450, .6230), (.4900, -.3450, .6000), (.490
 IZ_, IY_, OZ_ = .3470, -.4950, .2950     # between the front cross member and the condenser; both outlets sit at the bottom of the ends (photo of the cooler in the bumper's mouth)
 P4 = sp8([(.1570, IY_, OZ_), (.1860, IY_, OZ_), (.2150, -.4940, OZ_), (.2550, -.4928, .2990), (.3000, -.4866, .3100), (.3330, -.4680, .3265), (.3620, -.4365, .3460), (.3890, -.3995, .3655), (.4155, -.3675, .3820), (.4450, -.3478, .3960), (.4720, -.3450, .4130), (.4870, -.3450, .4400), (.4900, -.3450, .4750), (.4900, -.3450, .5450)])
 ja, jb = [next(i for i, q in enumerate(P4) if q.x > x) for x in (.1885, .2230)]
-part('in_air_pipe_4', *pipe(P4[ja:], raw=1), plate(rr(.026, .034, .004), .0025, (.4600, -.3450, .4900), X, Z, [(-.006, 0, .0034)], 'steel_dark', .0004), bolt((.4540, -.3435, .4900), Y, .006, .014))
-# cooler: eight flat tubes with folded fins between two cast ends
+part('in_air_pipe_4', *pipe(P4[ja:], raw=1, m='black_paint'), plate(rr(.026, .034, .004), .0025, (.4600, -.3450, .4900), X, Z, [(-.006, 0, .0034)], 'steel_dark', .0004), bolt((.4540, -.3435, .4900), Y, .006, .014))
+# cooler: fourteen flat tubes, 13.7 mm apart, with fine folded fins between two upright end bars and the cast ends (counted in photos of the mouth of the bumper)
 def b_ic():
-    al = 'mach_alu'; HW, H, D = .1080, .1840, .0520; zc = lambda k: IZ_ - H / 2 + .0060 + k * (H - .0120) / 8; tb = []; fins = []
-    for k in range(9): tb.append(box((0, IY_, zc(k)), (2 * HW + .004, D, .0070 if 0 < k < 8 else .0040), al, .0010, 2))
-    for k in range(8):
-        a, b = zc(k) + (.0035 if k else .0020), zc(k + 1) - (.0035 if k < 7 else .0020); vs = []; m = 72
-        for i in range(m + 1): x = -HW + .004 + (2 * HW - .008) * i / m; z = b if i % 2 else a; vs += [(x, IY_ - D / 2 + .002, z), (x, IY_ + D / 2 - .002, z)]
-        f = new('fin', vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(m)], al); mod(f, 'SOLIDIFY', thickness=.0004); fins.append(f)
+    al = 'mach_alu'; HW, H, D, N, TH = .1080, .1840, .0520, 13, .0032; BW = .0090; zc = lambda k: IZ_ - H / 2 + .0030 + k * (H - .0060) / N; tb = []; fins = []; W = HW - BW
+    for k in range(N + 1): tb.append(box((0, IY_, zc(k)), (2 * W + .002, D, TH), al, .0008, 1))
+    tb += [box((s * (HW - BW / 2), IY_, IZ_), (BW, D + .002, H), al, .0008, 1) for s in (-1, 1)]
+    for k in range(N):
+        a, b = zc(k) + TH / 2, zc(k + 1) - TH / 2; vs = []; m = 84
+        for i in range(m + 1): x = -W + .0005 + (2 * W - .001) * i / m; z = b if i % 2 else a; vs += [(x, IY_ - D / 2 + .002, z), (x, IY_ + D / 2 - .002, z)]
+        f = new('fin', vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(m)], 'cast_iron'); mod(f, 'SOLIDIFY', thickness=.0002); fins.append(f)
     part('in_ic_core', *tb); part('in_ic_fins', *fins)
     for s, nm in ((1, 'l'), (-1, 'r')):
         def sec(x, w, h, r, d, e=0): q = max(r - d, .001); return [V((s * x, IY_ + sy * (w / 2 - d - q) + q * math.cos(math.radians(a0 + k * 9)), IZ_ + e + sz * (h / 2 - d - q) + q * math.sin(math.radians(a0 + k * 9)))) for sy, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for k in range(11)]
         W2 = 2 * RP; dz = OZ_ - IZ_; O = [(.1080, D + .006, H + .004, .004, 0), (.1170, D + .006, H + .004, .006, 0), (.1300, .0560, .1460, .016, -.0190), (.1450, .0530, .0880, .022, dz + .0060), (.1540, W2, W2, RP, dz), (.1840, W2, W2, RP, dz)]
-        t = loft([sec(*q[:4], 0, q[4]) for q in O] + [sec(x + (.0025 if i == 1 else 0), w, h, r, .0028 if i < 5 else .0022, e) for i, (x, w, h, r, e) in reversed(list(enumerate(O)))], 'cast_alu', closed=True)
-        part(f'in_ic_tank_{nm}', t, *[cyl((s * .1170, IY_ + .010, IZ_ + j * .070), (s * .1170, IY_ + .0345, IZ_ + j * .070), .0065, 'cast_alu', 16, bevel=.0008) for j in (-1, 1)])
+        t = loft([sec(*q[:4], 0, q[4]) for q in O] + [sec(x + (.0025 if i == 1 else 0), w, h, r, .0028 if i < 5 else .0022, e) for i, (x, w, h, r, e) in reversed(list(enumerate(O)))], 'black_plastic', closed=True)
+        part(f'in_ic_tank_{nm}', t, *[cyl((s * .1170, IY_ + .010, IZ_ + j * .070), (s * .1170, IY_ + .0345, IZ_ + j * .070), .0065, 'black_plastic', 16, bevel=.0008) for j in (-1, 1)])
     part('in_ic_bracket', *[o for s in (-1, 1) for o in (plate(round_poly([(-.010, -.085), (.010, -.085), (.010, .110), (-.010, .110)], .004), .0025, (s * .1170, IY_ + .0360, IZ_), X, Z, [(0, -.070, .0034), (0, .070, .0034), (0, .102, .0034)], 'steel_dark', .0004), *[bolt((s * .1170, IY_ + .0375, IZ_ + j * .070), Y, .006, .014) for j in (-1, 1)])])
 b_ic()
 t4 = (P4[jb - 1] - P4[jb - 5]).normalized()
@@ -120,7 +121,7 @@ part('in_air_hose_6', tube(P4[:jb + 1], RP + .0042, 'hose', 40, wall=.0040)); gr
 P5 = sp8([(-.1570, IY_, OZ_), (-.1850, IY_, OZ_), (-.2100, -.4905, .2865), (-.2400, -.4840, .2715), (-.2700, -.4810, .2660), (-.3000, -.4750, .2710), (-.3300, -.4560, .2920), (-.3580, -.4270, .3220), (-.3850, -.3950, .3535), (-.4130, -.3650, .3800), (-.4440, -.3470, .3970), (-.4720, -.3450, .4130), (-.4870, -.3450, .4400), (-.4900, -.3450, .4750), (-.4900, -.3450, .5300), (-.4900, -.3450, .5900), (-.4850, -.3440, .6200), (-.4660, -.3420, .6440), (-.4350, -.3390, .6540), (-.4050, -.3370, .6560)])
 ia = next(i for i, q in enumerate(P5) if q.x < -.1885); ib = next(i for i, q in enumerate(P5) if q.x < -.2230); t5 = (P5[ib - 1] - P5[ib - 5]).normalized()
 part('in_air_hose_7', tube(P5[:ib + 1], RP + .0042, 'hose', 40, wall=.0040)); grip((-.1660, IY_, OZ_), X, RP, (0, -.3, 1)); grip(P5[ib - 3], t5, RP, (0, -.3, 1))
-part('in_air_pipe_5', *pipe(P5[ia:], raw=1), plate(rr(.026, .034, .004), .0025, (-.4600, -.3450, .4900), X, Z, [(.006, 0, .0034)], 'steel_dark', .0004), bolt((-.4540, -.3435, .4900), Y, .006, .014))
+part('in_air_pipe_5', *pipe(P5[ia:], raw=1, m='black_paint'), plate(rr(.026, .034, .004), .0025, (-.4600, -.3450, .4900), X, Z, [(.006, 0, .0034)], 'steel_dark', .0004), bolt((-.4540, -.3435, .4900), Y, .006, .014))
 part('in_air_hose_8', rub([(-.4260, -.3385, .6550), (-.4050, -.3370, .6560), (-.3750, -.3320, .6590), (-.3400, -.3230, .6700), (-.3080, -.3170, .6790), (-.2890, -.3140, .6830)])); grip((-.4170, -.3380, .6555), X, RP, (0, -.3, 1)); grip((-.2980, -.3155, .6812), V((1, .16, .20)), RP, (0, -.3, 1))
 E6 = [(-.3110, -.3175, .6785), (-.2850, -.3130, .6840), (-.2540, -.3060, .6910), (-.2270, -.2920, .6960), (-.2100, -.2730, .6990), (TX, -.2520, .7000), (TX, LIP + .004, TZ), (TX, LIP + .0185, TZ)]
 P = sp8(E6); n = len(P) - 1; cb = V((-.2330, -.2960, .6950)); cd = V((.75, -.62, .10)).normalized(); ia = V((-.75, -.1, .65)).normalized(); iat = V((-.2250, -.2880, .6965)) + ia * .0295
